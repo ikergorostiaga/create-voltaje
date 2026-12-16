@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "voltaje:block/iman_side",
+    "top": "voltaje:block/iman_top",
+    "bottom": "voltaje:block/iman_top"
+  }
+}

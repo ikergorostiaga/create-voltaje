@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SWS",
+    "BXB",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "W": {
+      "item": "create:crushing_wheel"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje:trituradora",
+    "count": 1
+  }
+}

@@ -36,6 +36,18 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue TESLA_RANGE;
     public static final ModConfigSpec.IntValue TESLA_CHARGE_PER_TICK;
 
+    public static final ModConfigSpec.IntValue SOLAR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue LAMPARA_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue IMAN_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue IMAN_RANGE;
+    public static final ModConfigSpec.IntValue TRITURADORA_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue TRITURADORA_TICKS_PER_ITEM;
+    public static final ModConfigSpec.IntValue BATERIA_PORTATIL_CAPACITY;
+    public static final ModConfigSpec.IntValue BATERIA_PORTATIL_TRANSFER;
+    public static final ModConfigSpec.IntValue TALADRO_CAPACITY;
+    public static final ModConfigSpec.IntValue TALADRO_FE_PER_BLOCK;
+    public static final ModConfigSpec.DoubleValue TALADRO_SPEED;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -79,6 +91,35 @@ public class VoltajeConfig {
         TESLA_DAMAGE = b.comment("Dano de cada rayo (2 = un corazon)").defineInRange("dano", 6.0, 0.0, 1000.0);
         TESLA_RANGE = b.comment("Alcance en bloques").defineInRange("alcance", 8, 1, 32);
         TESLA_CHARGE_PER_TICK = b.comment("FE por tick que da a cada objeto cargable de los jugadores cercanos").defineInRange("cargaPorTick", 500, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("panel_solar");
+        SOLAR_FE_PER_TICK = b.comment("FE por tick a pleno sol (de noche, con lluvia o con techo: 0)").defineInRange("fePorTick", 20, 0, 100_000);
+        b.pop();
+
+        b.push("lampara_electrica");
+        LAMPARA_FE_PER_TICK = b.comment("FE por tick mientras da luz").defineInRange("fePorTick", 2, 0, 100_000);
+        b.pop();
+
+        b.push("electroiman");
+        IMAN_FE_PER_TICK = b.comment("FE por tick mientras esta encendido").defineInRange("fePorTick", 10, 0, 100_000);
+        IMAN_RANGE = b.comment("Alcance en bloques").defineInRange("alcance", 6, 1, 16);
+        b.pop();
+
+        b.push("trituradora_electrica");
+        TRITURADORA_FE_PER_TICK = b.comment("FE por tick mientras tritura").defineInRange("fePorTick", 40, 0, 100_000);
+        TRITURADORA_TICKS_PER_ITEM = b.comment("Ticks que tarda en triturar un objeto").defineInRange("ticksPorObjeto", 100, 1, 10_000);
+        b.pop();
+
+        b.push("bateria_portatil");
+        BATERIA_PORTATIL_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 200_000, 1, Integer.MAX_VALUE);
+        BATERIA_PORTATIL_TRANSFER = b.comment("FE por tick que da a las herramientas").defineInRange("maxTransferencia", 1_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("taladro_electrico");
+        TALADRO_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 100_000, 1, Integer.MAX_VALUE);
+        TALADRO_FE_PER_BLOCK = b.comment("FE que gasta por cada bloque").defineInRange("fePorBloque", 50, 0, 100_000);
+        TALADRO_SPEED = b.comment("Cuanto mas rapido mina que un pico de diamante").defineInRange("velocidad", 1.5, 0.1, 10.0);
         b.pop();
 
         SPEC = b.build();

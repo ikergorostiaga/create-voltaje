@@ -2,22 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "pattern": [
-    "CKC",
-    "KSK",
-    "CRC"
+    "CBC",
+    "BSB",
+    "CXC"
   ],
   "key": {
     "C": {
       "item": "create:andesite_casing"
     },
-    "K": {
-      "item": "minecraft:copper_ingot"
+    "B": {
+      "item": "voltaje:bobina_cobre"
     },
     "S": {
       "item": "create:shaft"
     },
-    "R": {
-      "item": "minecraft:redstone"
+    "X": {
+      "item": "voltaje:circuito"
     }
   },
   "result": {

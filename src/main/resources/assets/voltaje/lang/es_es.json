@@ -35,5 +35,14 @@
   "voltaje.ponder.bobina_tesla.header": "Defender la base con la Bobina Tesla",
   "voltaje.ponder.bobina_tesla.text_1": "La Bobina Tesla lanza rayos a los monstruos que se acercan, gastando mucha energía",
   "voltaje.ponder.bobina_tesla.text_2": "También carga los objetos eléctricos de otros mods que lleven los jugadores cercanos",
-  "voltaje.ponder.bobina_tesla.text_3": "Con una señal de redstone se apaga"
+  "voltaje.ponder.bobina_tesla.text_3": "Con una señal de redstone se apaga",
+  "block.voltaje.panel_solar": "Panel solar",
+  "block.voltaje.lampara_electrica": "Lámpara eléctrica",
+  "block.voltaje.electroiman": "Electroimán",
+  "block.voltaje.trituradora": "Trituradora eléctrica",
+  "item.voltaje.bateria_portatil": "Batería portátil",
+  "item.voltaje.taladro_electrico": "Taladro eléctrico",
+  "item.voltaje.bobina_cobre": "Bobina de cobre",
+  "item.voltaje.circuito": "Circuito eléctrico",
+  "item.voltaje.circuito_incompleto": "Circuito incompleto"
 }

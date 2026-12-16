@@ -1,0 +1,30 @@
+package com.voltaje;
+
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.function.Supplier;
+
+import com.voltaje.gui.TipoGui;
+import com.voltaje.gui.VoltajeMenu;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.MenuType;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Registra un tipo de pantalla por cada {@link TipoGui}. */
+public class VoltajeMenus {
+
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Voltaje.MOD_ID);
+    private static final Map<TipoGui, Supplier<MenuType<VoltajeMenu>>> TYPES = new EnumMap<>(TipoGui.class);
+
+    static {
+        for (TipoGui tipo : TipoGui.values())
+            TYPES.put(tipo, MENUS.register(tipo.nombre,
+                    () -> IMenuTypeExtension.create((id, inv, buf) -> VoltajeMenu.fromNetwork(tipo, id, inv, buf))));
+    }
+
+    public static MenuType<VoltajeMenu> get(TipoGui tipo) {
+        return TYPES.get(tipo).get();
+    }
+}

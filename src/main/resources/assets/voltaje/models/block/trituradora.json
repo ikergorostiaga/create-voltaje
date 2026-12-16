@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "voltaje:block/trituradora_front",
+    "side": "voltaje:block/trituradora_side",
+    "top": "voltaje:block/trituradora_top"
+  }
+}

@@ -5,6 +5,10 @@ import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.voltaje.bateria.BateriaBlockEntity;
 import com.voltaje.calentador.CalentadorBlockEntity;
+import com.voltaje.iman.ElectroimanBlockEntity;
+import com.voltaje.lampara.LamparaBlockEntity;
+import com.voltaje.solar.PanelSolarBlockEntity;
+import com.voltaje.trituradora.TrituradoraBlockEntity;
 import com.voltaje.horno.HornoBlockEntity;
 import com.voltaje.medidor.MedidorBlockEntity;
 import com.voltaje.tesla.TeslaBlockEntity;
@@ -54,6 +58,26 @@ public class VoltajeBlockEntityTypes {
     public static final BlockEntityEntry<TeslaBlockEntity> TESLA = Voltaje.REGISTRATE
             .blockEntity("bobina_tesla", TeslaBlockEntity::new)
             .validBlocks(VoltajeBlocks.TESLA)
+            .register();
+
+    public static final BlockEntityEntry<PanelSolarBlockEntity> PANEL_SOLAR = Voltaje.REGISTRATE
+            .blockEntity("panel_solar", PanelSolarBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PANEL_SOLAR)
+            .register();
+
+    public static final BlockEntityEntry<LamparaBlockEntity> LAMPARA = Voltaje.REGISTRATE
+            .blockEntity("lampara_electrica", LamparaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.LAMPARA)
+            .register();
+
+    public static final BlockEntityEntry<ElectroimanBlockEntity> ELECTROIMAN = Voltaje.REGISTRATE
+            .blockEntity("electroiman", ElectroimanBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ELECTROIMAN)
+            .register();
+
+    public static final BlockEntityEntry<TrituradoraBlockEntity> TRITURADORA = Voltaje.REGISTRATE
+            .blockEntity("trituradora", TrituradoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TRITURADORA)
             .register();
 
     public static void register() {

@@ -9,6 +9,8 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.voltaje.VoltajeConfig;
+import com.voltaje.gui.MaquinaConGui;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -33,7 +35,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-public class HornoBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class HornoBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, MaquinaConGui {
 
     public static final int CAPACITY = 20_000;
     public static final int MAX_INPUT = 1_000;
@@ -86,6 +88,37 @@ public class HornoBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 
     public IEnergyStorage getEnergyStorage() {
         return energy;
+    }
+
+    // --- Pantalla ---
+    @Override
+    public int getEnergiaGui() {
+        return energy.getEnergyStored();
+    }
+
+    @Override
+    public int getCapacidadGui() {
+        return energy.getMaxEnergyStored();
+    }
+
+    @Override
+    public int getProgresoGui() {
+        return progress;
+    }
+
+    @Override
+    public int getProgresoMaxGui() {
+        return VoltajeConfig.get(VoltajeConfig.HORNO_TICKS_PER_ITEM);
+    }
+
+    @Override
+    public IItemHandlerModifiable getItemsGui() {
+        return items;
+    }
+
+    @Override
+    public void onSalidaRecogida(Player player) {
+        dropXp(player.position());
     }
 
     public IItemHandler getItemHandler(@Nullable Direction side) {

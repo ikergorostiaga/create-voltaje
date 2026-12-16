@@ -3,6 +3,8 @@ package com.voltaje.horno;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import com.voltaje.VoltajeBlockEntityTypes;
+import com.voltaje.gui.AbrirGui;
+import com.voltaje.gui.TipoGui;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -23,9 +25,8 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Horno eléctrico: funde con FE en vez de con carbón. No tiene pantalla:
- * - Clic derecho con un objeto: lo mete para fundir.
- * - Clic derecho con la mano vacía: saca lo que ya está fundido.
+ * Horno eléctrico: funde con FE en vez de con carbón.
+ * - Clic derecho: abre su pantalla, como un horno normal.
  * - Tolvas, embudos y brazos de Create: meten por arriba y los lados, sacan por abajo.
  */
 public class HornoBlock extends Block implements IWrenchable, IBE<HornoBlockEntity> {
@@ -48,27 +49,20 @@ public class HornoBlock extends Block implements IWrenchable, IBE<HornoBlockEnti
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
+    /** Con la llave inglesa de Create se gira; con cualquier otra cosa se abre la pantalla. */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (level.isClientSide)
-            return ItemInteractionResult.SUCCESS;
-        HornoBlockEntity be = getBlockEntity(level, pos);
-        if (be == null)
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        ItemStack rest = be.insertFromPlayer(stack);
-        if (rest.getCount() == stack.getCount())
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        player.setItemInHand(hand, rest);
-        return ItemInteractionResult.SUCCESS;
+        if (AbrirGui.esLlave(stack))
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             BlockHitResult hitResult) {
-        if (level.isClientSide)
-            return InteractionResult.SUCCESS;
-        withBlockEntityDo(level, pos, be -> be.giveOutputTo(player));
+        if (!level.isClientSide)
+            AbrirGui.abrir(player, level.getBlockEntity(pos), TipoGui.HORNO);
         return InteractionResult.SUCCESS;
     }
 

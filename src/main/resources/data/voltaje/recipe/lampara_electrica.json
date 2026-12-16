@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone_lamp"
+    },
+    {
+      "item": "voltaje:bobina_cobre"
+    }
+  ],
+  "result": {
+    "id": "voltaje:lampara_electrica",
+    "count": 1
+  }
+}

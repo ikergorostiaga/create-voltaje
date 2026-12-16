@@ -7,6 +7,10 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.voltaje.VoltajeConfig;
+import com.voltaje.gui.HuecoDeCarga;
+import com.voltaje.gui.MaquinaConGui;
+import net.minecraft.world.Containers;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -29,7 +33,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
-public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, MaquinaConGui {
 
     public static final int CAPACITY = 100_000;
     public static final int MAX_INPUT = 10_000;
@@ -43,6 +47,7 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
     private int chargeTimer = 0;
     private int syncTimer = 0;
     private int zaps = 0;
+    private final HuecoDeCarga carga = new HuecoDeCarga(this::setChanged);
 
     public TeslaBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -69,6 +74,7 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
             syncTimer = 0;
             sendData();
         }
+        carga.cargar(Math.min(energy.getEnergyStored(), 10_000), energy::consume);
         if (isDisabled())
             return;
 
@@ -124,6 +130,28 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
         }
     }
 
+    // --- Pantalla ---
+    @Override
+    public int getEnergiaGui() {
+        return energy.getEnergyStored();
+    }
+
+    @Override
+    public int getCapacidadGui() {
+        return energy.getMaxEnergyStored();
+    }
+
+    @Override
+    public IItemHandlerModifiable getItemsGui() {
+        return carga;
+    }
+
+    public void dropContents() {
+        if (level != null)
+            Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
+                    carga.getStackInSlot(0));
+    }
+
     /** Dibuja un rayo de chispas en zigzag entre dos puntos. */
     private static void drawArc(ServerLevel level, Vec3 from, Vec3 to) {
         int steps = (int) Math.max(4, from.distanceTo(to) * 4);
@@ -154,6 +182,7 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
         super.write(compound, registries, clientPacket);
         compound.putInt("Energy", energy.getEnergyStored());
         compound.putInt("Zaps", zaps);
+        compound.put("Carga", carga.serializeNBT(registries));
     }
 
     @Override
@@ -161,6 +190,8 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
         super.read(compound, registries, clientPacket);
         energy.setEnergy(compound.getInt("Energy"));
         zaps = compound.getInt("Zaps");
+        if (compound.contains("Carga"))
+            carga.deserializeNBT(registries, compound.getCompound("Carga"));
     }
 
     public static class TeslaEnergy extends EnergyStorage {

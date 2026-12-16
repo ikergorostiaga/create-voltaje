@@ -2,12 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "pattern": [
-    " E ",
+    " X ",
     "CAC"
   ],
   "key": {
-    "E": {
-      "item": "create:electron_tube"
+    "X": {
+      "item": "voltaje:circuito"
     },
     "C": {
       "item": "voltaje:cable"

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " DD",
+    "SXD",
+    "P S"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "P": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje:taladro_electrico",
+    "count": 1
+  }
+}

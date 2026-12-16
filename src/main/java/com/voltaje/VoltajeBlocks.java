@@ -6,6 +6,10 @@ import com.voltaje.cable.CableBlock;
 import com.voltaje.calentador.CalentadorBlock;
 import com.voltaje.bateria.BateriaBlock;
 import com.voltaje.dinamo.DinamoBlock;
+import com.voltaje.iman.ElectroimanBlock;
+import com.voltaje.lampara.LamparaBlock;
+import com.voltaje.solar.PanelSolarBlock;
+import com.voltaje.trituradora.TrituradoraBlock;
 import com.voltaje.horno.HornoBlock;
 import com.voltaje.medidor.MedidorBlock;
 import com.voltaje.tesla.TeslaBlock;
@@ -101,6 +105,49 @@ public class VoltajeBlocks {
                     .sound(SoundType.METAL)
                     .noOcclusion()
                     .lightLevel(s -> 5)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<PanelSolarBlock> PANEL_SOLAR = Voltaje.REGISTRATE
+            .block("panel_solar", PanelSolarBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<LamparaBlock> LAMPARA = Voltaje.REGISTRATE
+            .block("lampara_electrica", LamparaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(LamparaBlock::lightFor)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<ElectroimanBlock> ELECTROIMAN = Voltaje.REGISTRATE
+            .block("electroiman", ElectroimanBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<TrituradoraBlock> TRITURADORA = Voltaje.REGISTRATE
+            .block("trituradora", TrituradoraBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(TrituradoraBlock::lightFor)
                     .requiresCorrectToolForDrops())
             .item()
             .build()

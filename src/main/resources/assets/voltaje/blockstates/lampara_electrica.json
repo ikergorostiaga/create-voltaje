@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "voltaje:block/lampara_electrica_off"
+    },
+    "lit=true": {
+      "model": "voltaje:block/lampara_electrica_on"
+    }
+  }
+}

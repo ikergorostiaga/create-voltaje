@@ -12,6 +12,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.energy.ComponentEnergyStorage;
 import com.voltaje.cable.CableEnergyHandler;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -45,6 +46,14 @@ public class Voltaje {
                         output.accept(VoltajeBlocks.MEDIDOR.get());
                         output.accept(VoltajeBlocks.HORNO.get());
                         output.accept(VoltajeBlocks.TESLA.get());
+                        output.accept(VoltajeBlocks.PANEL_SOLAR.get());
+                        output.accept(VoltajeBlocks.LAMPARA.get());
+                        output.accept(VoltajeBlocks.ELECTROIMAN.get());
+                        output.accept(VoltajeBlocks.TRITURADORA.get());
+                        output.accept(VoltajeItems.BATERIA_PORTATIL.get());
+                        output.accept(VoltajeItems.TALADRO.get());
+                        output.accept(VoltajeItems.BOBINA_COBRE.get());
+                        output.accept(VoltajeItems.CIRCUITO.get());
                     })
                     .build());
 
@@ -53,10 +62,19 @@ public class Voltaje {
 
         VoltajeBlocks.register();
         VoltajeBlockEntityTypes.register();
+        VoltajeItems.register();
+        VoltajeComponents.COMPONENTS.register(modEventBus);
+        VoltajeMenus.MENUS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, VoltajeConfig.SPEC);
         modEventBus.addListener(this::registerCapabilities);
+    }
+
+    /** Para bloques cuyo block entity tiene getEnergyStorage(). */
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity & TieneEnergia> void registerEnergy(
+            RegisterCapabilitiesEvent event, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type, (be, side) -> be.getEnergyStorage());
     }
 
     /** Dice a otros mods que el dínamo y el motor tienen una batería de FE. */
@@ -93,6 +111,29 @@ public class Voltaje {
                 Capabilities.EnergyStorage.BLOCK,
                 VoltajeBlockEntityTypes.TESLA.get(),
                 (be, side) -> be.getEnergyStorage());
+        registerEnergy(event, VoltajeBlockEntityTypes.PANEL_SOLAR.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.LAMPARA.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.ELECTROIMAN.get());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                VoltajeBlockEntityTypes.TRITURADORA.get(),
+                (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                VoltajeBlockEntityTypes.TRITURADORA.get(),
+                (be, side) -> be.getItemHandler(side));
+        // Objetos con energía (la guardan en el componente "energia")
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                        VoltajeItems.BATERIA_PORTATIL.get().getCapacidad(),
+                        VoltajeItems.BATERIA_PORTATIL.get().getMaxTransferencia(),
+                        VoltajeItems.BATERIA_PORTATIL.get().getMaxTransferencia()),
+                VoltajeItems.BATERIA_PORTATIL.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                        VoltajeItems.TALADRO.get().getCapacidad(),
+                        VoltajeItems.TALADRO.get().getMaxTransferencia(), 0),
+                VoltajeItems.TALADRO.get());
         // Los cables no tienen "block entity": la energía se reparte al momento.
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,

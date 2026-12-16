@@ -3,19 +3,19 @@
   "category": "redstone",
   "pattern": [
     "KKK",
-    "CCC",
+    "SSS",
     "KKK"
   ],
   "key": {
     "K": {
       "item": "minecraft:dried_kelp"
     },
-    "C": {
-      "item": "minecraft:copper_ingot"
+    "S": {
+      "tag": "c:plates/copper"
     }
   },
   "result": {
     "id": "voltaje:cable",
-    "count": 6
+    "count": 8
   }
 }

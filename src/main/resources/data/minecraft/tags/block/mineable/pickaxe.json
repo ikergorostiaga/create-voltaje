@@ -7,6 +7,10 @@
     "voltaje:bateria",
     "voltaje:medidor",
     "voltaje:horno_electrico",
-    "voltaje:bobina_tesla"
+    "voltaje:bobina_tesla",
+    "voltaje:panel_solar",
+    "voltaje:lampara_electrica",
+    "voltaje:electroiman",
+    "voltaje:trituradora"
   ]
 }

@@ -35,5 +35,14 @@
   "voltaje.ponder.bobina_tesla.header": "Defending your base with the Tesla Coil",
   "voltaje.ponder.bobina_tesla.text_1": "The Tesla Coil zaps monsters that come close, using a lot of energy",
   "voltaje.ponder.bobina_tesla.text_2": "It also charges electric items from other mods carried by nearby players",
-  "voltaje.ponder.bobina_tesla.text_3": "A redstone signal turns it off"
+  "voltaje.ponder.bobina_tesla.text_3": "A redstone signal turns it off",
+  "block.voltaje.panel_solar": "Solar Panel",
+  "block.voltaje.lampara_electrica": "Electric Lamp",
+  "block.voltaje.electroiman": "Electromagnet",
+  "block.voltaje.trituradora": "Electric Crusher",
+  "item.voltaje.bateria_portatil": "Portable Battery",
+  "item.voltaje.taladro_electrico": "Electric Drill",
+  "item.voltaje.bobina_cobre": "Copper Coil",
+  "item.voltaje.circuito": "Electric Circuit",
+  "item.voltaje.circuito_incompleto": "Incomplete Circuit"
 }

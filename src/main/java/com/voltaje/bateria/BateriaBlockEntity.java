@@ -8,6 +8,10 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.voltaje.VoltajeConfig;
+import com.voltaje.gui.HuecoDeCarga;
+import com.voltaje.gui.MaquinaConGui;
+import net.minecraft.world.Containers;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -25,7 +29,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
-public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, MaquinaConGui {
 
     private final BatteryStorage energy = new BatteryStorage(
             VoltajeConfig.get(VoltajeConfig.BATERIA_CAPACITY), VoltajeConfig.get(VoltajeConfig.BATERIA_MAX_TRANSFER));
@@ -50,6 +54,7 @@ public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleI
         public boolean canReceive() { return true; }
     };
 
+    private final HuecoDeCarga carga = new HuecoDeCarga(this::setChanged);
     private int syncTimer = 0;
     private int lastIn = 0, lastOut = 0;
 
@@ -85,6 +90,10 @@ public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleI
             energy.extractEnergy(sent, false);
         }
 
+        // Carga el objeto que haya en su hueco
+        if (carga.cargar(Math.min(energy.getEnergyStored(), energy.getMaxTransfer()), n -> energy.extractEnergy(n, false)) > 0)
+            sent++;
+
         // Cambia la textura según lo llena que esté
         int charge = (int) Math.ceil(4.0 * energy.getEnergyStored() / energy.getMaxEnergyStored());
         if (getBlockState().getValue(BateriaBlock.CHARGE) != charge)
@@ -99,6 +108,28 @@ public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleI
             lastIn = energy.takeIn() / 10;
             sendData();
         }
+    }
+
+    // --- Pantalla ---
+    @Override
+    public int getEnergiaGui() {
+        return energy.getEnergyStored();
+    }
+
+    @Override
+    public int getCapacidadGui() {
+        return energy.getMaxEnergyStored();
+    }
+
+    @Override
+    public IItemHandlerModifiable getItemsGui() {
+        return carga;
+    }
+
+    public void dropContents() {
+        if (level != null)
+            Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
+                    carga.getStackInSlot(0));
     }
 
     @Override
@@ -127,6 +158,7 @@ public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleI
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(compound, registries, clientPacket);
         compound.putInt("Energy", energy.getEnergyStored());
+        compound.put("Carga", carga.serializeNBT(registries));
         if (clientPacket) {
             compound.putInt("In", lastIn);
             compound.putInt("Out", lastOut);
@@ -137,6 +169,8 @@ public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleI
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
         energy.setEnergy(compound.getInt("Energy"));
+        if (compound.contains("Carga"))
+            carga.deserializeNBT(registries, compound.getCompound("Carga"));
         if (clientPacket) {
             lastIn = compound.getInt("In");
             lastOut = compound.getInt("Out");

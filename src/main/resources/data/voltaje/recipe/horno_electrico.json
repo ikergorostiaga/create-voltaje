@@ -2,19 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "pattern": [
-    "CCC",
-    "CFC",
-    "CRC"
+    "SSS",
+    "BFB",
+    "SXS"
   ],
   "key": {
-    "C": {
-      "item": "minecraft:copper_ingot"
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
     },
     "F": {
       "item": "minecraft:furnace"
     },
-    "R": {
-      "item": "minecraft:redstone"
+    "X": {
+      "item": "voltaje:circuito"
     }
   },
   "result": {

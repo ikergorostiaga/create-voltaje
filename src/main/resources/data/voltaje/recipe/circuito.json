@@ -1,0 +1,62 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/brass"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "voltaje:circuito"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "voltaje:circuito_incompleto"
+        },
+        {
+          "item": "minecraft:redstone"
+        }
+      ],
+      "results": [
+        {
+          "id": "voltaje:circuito_incompleto"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "voltaje:circuito_incompleto"
+        },
+        {
+          "tag": "c:nuggets/copper"
+        }
+      ],
+      "results": [
+        {
+          "id": "voltaje:circuito_incompleto"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "voltaje:circuito_incompleto"
+        }
+      ],
+      "results": [
+        {
+          "id": "voltaje:circuito_incompleto"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "voltaje:circuito_incompleto"
+  }
+}
