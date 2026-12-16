@@ -20,6 +20,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Compilar con Gradle
         run: ./gradlew build --no-daemon --stacktrace
+      - name: Probar que un servidor arranca con el mod
+        run: .github/scripts/probar-servidor.sh
+      - name: Guardar el log del servidor
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-log
+          path: server.log
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: voltaje-jar
@@ -33,3 +42,4 @@ jobs:
           prerelease: true
           make_latest: false
           files: build/libs/*.jar
+          fail_on_unmatched_files: true
