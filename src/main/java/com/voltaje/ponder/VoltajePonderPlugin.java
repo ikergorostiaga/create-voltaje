@@ -51,5 +51,15 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("cargador", VoltajePonderScenes::cargador);
         h.forComponents(VoltajeBlocks.CABLE, VoltajeBlocks.CABLE_ORO, VoltajeBlocks.CABLE_SUPER)
                 .addStoryBoard("cables_niveles", VoltajePonderScenes::cables);
+        h.forComponents(VoltajeBlocks.MOTOR_POTENTE)
+                .addStoryBoard("motor_potente", VoltajePonderScenes::motorPotente);
+        h.forComponents(VoltajeBlocks.BOMBA)
+                .addStoryBoard("bomba_electrica", VoltajePonderScenes::bomba);
+        h.forComponents(VoltajeBlocks.PARARRAYOS)
+                .addStoryBoard("pararrayos_electrico", VoltajePonderScenes::pararrayos);
+        h.forComponents(VoltajeBlocks.GEOTERMICO)
+                .addStoryBoard("generador_geotermico", VoltajePonderScenes::geotermico);
+        h.forComponents(VoltajeBlocks.VALLA)
+                .addStoryBoard("valla_electrica", VoltajePonderScenes::valla);
     }
 }

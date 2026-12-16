@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " P ",
+    "BKB",
+    " X "
+  ],
+  "key": {
+    "P": {
+      "item": "create:mechanical_pump"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "K": {
+      "item": "create:copper_casing"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:bomba_electrica",
+    "count": 1
+  }
+}

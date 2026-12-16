@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "KRK",
+    "BXB",
+    "KAK"
+  ],
+  "key": {
+    "K": {
+      "item": "create:copper_sheet"
+    },
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje:pararrayos_electrico",
+    "count": 1
+  }
+}

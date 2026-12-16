@@ -1,0 +1,265 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/valla_poste",
+    "cable": "voltaje:block/valla_cable_on",
+    "poste": "voltaje:block/valla_poste"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        3.5,
+        0
+      ],
+      "to": [
+        8.5,
+        4.5,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        7.5,
+        0
+      ],
+      "to": [
+        8.5,
+        8.5,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        11.5,
+        0
+      ],
+      "to": [
+        8.5,
+        12.5,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " II",
+    "SXI",
+    "P S"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "P": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje:motosierra",
+    "count": 1
+  }
+}

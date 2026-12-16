@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "voltaje:block/generador_geotermico"
+    },
+    "lit=true": {
+      "model": "voltaje:block/generador_geotermico_on"
+    }
+  }
+}

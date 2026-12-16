@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SXS",
+    "BPB",
+    "F F"
+  ],
+  "key": {
+    "S": {
+      "item": "create:brass_sheet"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "P": {
+      "item": "voltaje:bateria_portatil"
+    },
+    "F": {
+      "item": "create:propeller"
+    }
+  },
+  "result": {
+    "id": "voltaje:jetpack",
+    "count": 1
+  }
+}

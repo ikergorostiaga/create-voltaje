@@ -55,6 +55,25 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue ANTENA_RANGE;
     public static final ModConfigSpec.IntValue CARGADOR_FE_PER_TICK;
 
+    public static final ModConfigSpec.IntValue BOMBA_VELOCIDAD;
+    public static final ModConfigSpec.IntValue BOMBA_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue MOTOR_POTENTE_FE_PER_RPM;
+    public static final ModConfigSpec.DoubleValue MOTOR_POTENTE_STRESS_PER_RPM;
+    public static final ModConfigSpec.IntValue MOTOR_POTENTE_CAPACITY;
+    public static final ModConfigSpec.IntValue PARARRAYOS_FE_PER_RAYO;
+    public static final ModConfigSpec.IntValue PARARRAYOS_CAPACITY;
+    public static final ModConfigSpec.IntValue PARARRAYOS_SALIDA;
+    public static final ModConfigSpec.IntValue PARARRAYOS_TICKS_ENTRE_RAYOS;
+    public static final ModConfigSpec.IntValue GEOTERMICO_FE_POR_LAVA;
+    public static final ModConfigSpec.IntValue JETPACK_CAPACITY;
+    public static final ModConfigSpec.IntValue JETPACK_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue MOTOSIERRA_CAPACITY;
+    public static final ModConfigSpec.IntValue MOTOSIERRA_FE_PER_BLOCK;
+    public static final ModConfigSpec.IntValue MOTOSIERRA_MAX_TRONCOS;
+    public static final ModConfigSpec.IntValue VALLA_FE_PER_DESCARGA;
+    public static final ModConfigSpec.DoubleValue VALLA_DAMAGE;
+    public static final ModConfigSpec.BooleanValue VALLA_DANA_JUGADORES;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -147,6 +166,45 @@ public class VoltajeConfig {
         CARGADOR_FE_PER_TICK = b.comment("FE por tick que da al objeto que se esta cargando").defineInRange("fePorTick", 2_000, 1, Integer.MAX_VALUE);
         b.pop();
 
+        b.push("bomba_electrica");
+        BOMBA_VELOCIDAD = b.comment("Fuerza con la que empuja (igual que una bomba mecanica de Create girando a estas RPM)").defineInRange("velocidadEquivalente", 128, 1, 256);
+        BOMBA_FE_PER_TICK = b.comment("FE por tick mientras bombea").defineInRange("fePorTick", 60, 0, 100_000);
+        b.pop();
+
+        b.push("motor_potente");
+        MOTOR_POTENTE_FE_PER_RPM = b.comment("FE por tick que gasta por cada RPM").defineInRange("fePorRpm", 6, 0, 1000);
+        MOTOR_POTENTE_STRESS_PER_RPM = b.comment("Estres (SU) que aporta por cada RPM").defineInRange("estresPorRpm", 32.0, 0.0, 10000.0);
+        MOTOR_POTENTE_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 200_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("pararrayos_electrico");
+        PARARRAYOS_FE_PER_RAYO = b.comment("FE que gana con cada rayo").defineInRange("fePorRayo", 500_000, 0, Integer.MAX_VALUE);
+        PARARRAYOS_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 2_000_000, 1, Integer.MAX_VALUE);
+        PARARRAYOS_SALIDA = b.comment("FE por tick que suelta como maximo").defineInRange("maxSalida", 5_000, 1, Integer.MAX_VALUE);
+        PARARRAYOS_TICKS_ENTRE_RAYOS = b.comment("Durante una tormenta, atrae un rayo de media cada estos ticks (0 = solo los rayos normales)").defineInRange("ticksEntreRayos", 1_200, 0, 1_000_000);
+        b.pop();
+
+        b.push("generador_geotermico");
+        GEOTERMICO_FE_POR_LAVA = b.comment("FE por tick por cada bloque de lava (fuente) pegado").defineInRange("fePorLava", 15, 0, 100_000);
+        b.pop();
+
+        b.push("jetpack");
+        JETPACK_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 400_000, 1, Integer.MAX_VALUE);
+        JETPACK_FE_PER_TICK = b.comment("FE por tick mientras vuelas").defineInRange("fePorTick", 25, 0, 100_000);
+        b.pop();
+
+        b.push("motosierra");
+        MOTOSIERRA_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 100_000, 1, Integer.MAX_VALUE);
+        MOTOSIERRA_FE_PER_BLOCK = b.comment("FE que gasta por cada bloque o tronco").defineInRange("fePorBloque", 50, 0, 100_000);
+        MOTOSIERRA_MAX_TRONCOS = b.comment("Troncos que tala como maximo de una vez").defineInRange("maxTroncos", 128, 1, 1024);
+        b.pop();
+
+        b.push("valla_electrica");
+        VALLA_FE_PER_DESCARGA = b.comment("FE que gasta cada descarga").defineInRange("fePorDescarga", 200, 0, Integer.MAX_VALUE);
+        VALLA_DAMAGE = b.comment("Dano de cada descarga (2 = un corazon)").defineInRange("dano", 4.0, 0.0, 1000.0);
+        VALLA_DANA_JUGADORES = b.comment("Si tambien da descargas a los jugadores").define("danaJugadores", false);
+        b.pop();
+
         SPEC = b.build();
     }
 
@@ -156,6 +214,10 @@ public class VoltajeConfig {
     }
 
     public static double get(ModConfigSpec.DoubleValue v) {
+        return SPEC.isLoaded() ? v.get() : v.getDefault();
+    }
+
+    public static boolean get(ModConfigSpec.BooleanValue v) {
         return SPEC.isLoaded() ? v.get() : v.getDefault();
     }
 }

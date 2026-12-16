@@ -67,6 +67,11 @@ public class TaladroItem extends DiggerItem implements ObjetoConEnergia {
     public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
     }
 
+    /** No se desgasta nunca: solo gasta energía. */
+    @Override
+    public void setDamage(ItemStack stack, int damage) {
+    }
+
     @Override
     public boolean isBarVisible(ItemStack stack) {
         return true;

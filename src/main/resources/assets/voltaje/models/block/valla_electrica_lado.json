@@ -1,0 +1,190 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/valla_poste",
+    "cable": "voltaje:block/valla_cable",
+    "poste": "voltaje:block/valla_poste"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        3.5,
+        0
+      ],
+      "to": [
+        8.5,
+        4.5,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        7.5,
+        0
+      ],
+      "to": [
+        8.5,
+        8.5,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        11.5,
+        0
+      ],
+      "to": [
+        8.5,
+        12.5,
+        5.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#cable",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}

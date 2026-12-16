@@ -17,6 +17,11 @@
     "voltaje:cable_superconductor",
     "voltaje:antena",
     "voltaje:bateria_creativa",
-    "voltaje:cargador"
+    "voltaje:cargador",
+    "voltaje:motor_potente",
+    "voltaje:bomba_electrica",
+    "voltaje:pararrayos_electrico",
+    "voltaje:generador_geotermico",
+    "voltaje:valla_electrica"
   ]
 }

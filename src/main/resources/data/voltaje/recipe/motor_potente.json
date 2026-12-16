@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BCB",
+    "MXM",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:motor_potente",
+    "count": 1
+  }
+}

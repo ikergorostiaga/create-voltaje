@@ -67,6 +67,13 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeItems.BATERIA_PORTATIL.get(), "Guarda 200.000 FE. Clic derecho para activarla: entonces recarga las herramientas eléctricas de tu inventario.");
         info(registration, VoltajeItems.TALADRO.get(), "Pico y pala a la vez, más rápido que uno de diamante. Gasta 50 FE por bloque en vez de desgastarse.");
         info(registration, VoltajeItems.BOBINA_COBRE.get(), "Se hace compactando 3 láminas de cobre en una cubeta con prensa mecánica.");
+        info(registration, VoltajeBlocks.MOTOR_POTENTE.get(), "Motor eléctrico de segundo nivel: aporta 32 SU por RPM (4 veces más) y gasta 6 FE/t por cada RPM. La velocidad se elige en sus laterales.");
+        info(registration, VoltajeBlocks.BOMBA.get(), "Mueve fluidos por las tuberías de Create como una bomba mecánica a 128 RPM, sin rotación. Gasta 60 FE/t. Con redstone se para.");
+        info(registration, VoltajeBlocks.PARARRAYOS.get(), "Con un pararrayos normal encima, cada rayo le da 500.000 FE. En las tormentas atrae rayos él solo si ve el cielo. Guarda 2.000.000 FE.");
+        info(registration, VoltajeBlocks.GEOTERMICO.get(), "Genera energía con la lava que lo toca: 15 FE/t por cada fuente de lava pegada. La lava que corre y el magma dan menos.");
+        info(registration, VoltajeBlocks.VALLA.get(), "Valla que da descargas a los monstruos que la tocan (200 FE cada una). La energía pasa de un tramo a otro. A los jugadores no les hace daño.");
+        info(registration, VoltajeItems.JETPACK.get(), "Póntelo en el pecho y podrás volar como en creativo mientras tenga carga (25 FE/t volando). Se recarga en el Cargador o con la batería portátil.");
+        info(registration, VoltajeItems.MOTOSIERRA.get(), "Hacha eléctrica: tala el árbol entero de un golpe (agáchate para cortar solo un tronco). Gasta 50 FE por bloque.");
         info(registration, VoltajeItems.CIRCUITO.get(), "Se hace con montaje secuencial sobre una lámina de latón: redstone, pepita de cobre y prensa, 2 vueltas.");
     }
 

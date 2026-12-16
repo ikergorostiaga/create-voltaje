@@ -93,6 +93,16 @@ public class MedidorBlockEntity extends SmartBlockEntity implements IHaveGoggleI
         }
     }
 
+    /** FE/t que pasaron en la última medida. */
+    public int getFlow() {
+        return flow;
+    }
+
+    /** FE que han pasado en total. */
+    public long getTotal() {
+        return total;
+    }
+
     public int getRedstoneSignal() {
         if (flow <= 0)
             return 0;

@@ -165,6 +165,37 @@ La llave inglesa de Create sigue sirviendo para girar los bloques en vez de abri
 ## Batería creativa
 - Energía infinita para probar cosas en creativo. Lo que se le mete desaparece.
 
+## Motor eléctrico potente
+- El hermano mayor del motor: 32 SU por RPM (4 veces más fuerza) y gasta 6 FE/t por cada RPM.
+- La velocidad se elige en sus laterales, igual que en el motor normal.
+
+## Bomba eléctrica
+- Mueve fluidos por las tuberías de Create igual que una bomba mecánica a 128 RPM, pero sin rotación.
+- Gasta 60 FE/t. Empuja hacia la cara de la flecha. Con redstone se para. La llave inglesa le da la vuelta.
+
+## Pararrayos eléctrico
+- Ponle un pararrayos normal encima: cada rayo le da 500.000 FE (guarda hasta 2.000.000).
+- En las tormentas, si ve el cielo, atrae rayos él solo de vez en cuando. Suelta la energía por abajo y los lados.
+
+## Generador geotérmico
+- Genera energía con la lava que lo toca: 15 FE/t por cada fuente pegada. La lava que corre y el magma dan menos.
+
+## Valla eléctrica
+- Se une como una valla normal y la energía pasa de un tramo a otro. Con energía da descargas a los monstruos
+  que la tocan (200 FE cada una). A los jugadores no les hace daño, salvo que lo cambies en la configuración.
+
+## Jetpack eléctrico
+- Póntelo en el pecho y vuela como en creativo mientras tenga carga (25 FE/t volando, guarda 400.000 FE).
+- Se recarga en el Cargador, con la bobina Tesla o con la batería portátil. No te haces daño al caer con él puesto.
+
+## Motosierra eléctrica
+- Hacha eléctrica que tala el árbol entero de un golpe. Agáchate para cortar un solo tronco. Gasta 50 FE por bloque.
+
+## Display Link de Create
+- Pon un Display Link de Create mirando a una batería, dínamo, motor o generador y mostrará su energía en
+  una pantalla o tablón (barra, porcentaje, FE guardados o capacidad).
+- Mirando a un medidor, muestra los FE/t que pasan o el total que ha pasado.
+
 ## JEI
 - El horno eléctrico sale como máquina en las recetas de fundir, la trituradora en las de triturar y moler
   de Create, y el generador en la lista de combustibles.

@@ -56,8 +56,15 @@ public class Voltaje {
                         output.accept(VoltajeBlocks.ANTENA.get());
                         output.accept(VoltajeBlocks.CARGADOR.get());
                         output.accept(VoltajeBlocks.BATERIA_CREATIVA.get());
+                        output.accept(VoltajeBlocks.MOTOR_POTENTE.get());
+                        output.accept(VoltajeBlocks.BOMBA.get());
+                        output.accept(VoltajeBlocks.PARARRAYOS.get());
+                        output.accept(VoltajeBlocks.GEOTERMICO.get());
+                        output.accept(VoltajeBlocks.VALLA.get());
                         output.accept(VoltajeItems.BATERIA_PORTATIL.get());
                         output.accept(VoltajeItems.TALADRO.get());
+                        output.accept(VoltajeItems.MOTOSIERRA.get());
+                        output.accept(VoltajeItems.JETPACK.get());
                         output.accept(VoltajeItems.BOBINA_COBRE.get());
                         output.accept(VoltajeItems.CIRCUITO.get());
                     })
@@ -69,12 +76,19 @@ public class Voltaje {
         VoltajeBlocks.register();
         VoltajeBlockEntityTypes.register();
         VoltajeItems.register();
+        VoltajeDisplay.register();
+        VoltajeArmor.MATERIALS.register(modEventBus);
         VoltajeComponents.COMPONENTS.register(modEventBus);
         VoltajeMenus.MENUS.register(modEventBus);
         CREATIVE_TABS.register(modEventBus);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, VoltajeConfig.SPEC);
         modEventBus.addListener(this::registerCapabilities);
+        modEventBus.addListener(this::commonSetup);
+    }
+
+    private void commonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) {
+        event.enqueueWork(VoltajeDisplay::enlazar);
     }
 
     /** Para bloques cuyo block entity tiene getEnergyStorage(). */
@@ -155,6 +169,24 @@ public class Voltaje {
                         VoltajeItems.TALADRO.get().getCapacidad(),
                         VoltajeItems.TALADRO.get().getMaxTransferencia(), 0),
                 VoltajeItems.TALADRO.get());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                VoltajeBlockEntityTypes.MOTOR_POTENTE.get(),
+                (be, side) -> be.getEnergyStorage());
+        registerEnergy(event, VoltajeBlockEntityTypes.BOMBA.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.PARARRAYOS.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.GEOTERMICO.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.VALLA.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                        VoltajeItems.JETPACK.get().getCapacidad(),
+                        VoltajeItems.JETPACK.get().getMaxTransferencia(), 0),
+                VoltajeItems.JETPACK.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                        VoltajeItems.MOTOSIERRA.get().getCapacidad(),
+                        VoltajeItems.MOTOSIERRA.get().getMaxTransferencia(), 0),
+                VoltajeItems.MOTOSIERRA.get());
         // Los cables no tienen "block entity": la energía se reparte al momento.
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,

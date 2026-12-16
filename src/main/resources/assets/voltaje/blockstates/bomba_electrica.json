@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "activa=false,facing=north,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica"
+    },
+    "activa=false,facing=north,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica"
+    },
+    "activa=true,facing=north,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica_on"
+    },
+    "activa=true,facing=north,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica_on"
+    },
+    "activa=false,facing=south,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica",
+      "y": 180
+    },
+    "activa=false,facing=south,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica",
+      "y": 180
+    },
+    "activa=true,facing=south,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "y": 180
+    },
+    "activa=true,facing=south,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "y": 180
+    },
+    "activa=false,facing=east,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica",
+      "y": 90
+    },
+    "activa=false,facing=east,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica",
+      "y": 90
+    },
+    "activa=true,facing=east,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "y": 90
+    },
+    "activa=true,facing=east,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "y": 90
+    },
+    "activa=false,facing=west,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica",
+      "y": 270
+    },
+    "activa=false,facing=west,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica",
+      "y": 270
+    },
+    "activa=true,facing=west,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "y": 270
+    },
+    "activa=true,facing=west,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "y": 270
+    },
+    "activa=false,facing=up,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica",
+      "x": 270
+    },
+    "activa=false,facing=up,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica",
+      "x": 270
+    },
+    "activa=true,facing=up,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "x": 270
+    },
+    "activa=true,facing=up,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "x": 270
+    },
+    "activa=false,facing=down,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica",
+      "x": 90
+    },
+    "activa=false,facing=down,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica",
+      "x": 90
+    },
+    "activa=true,facing=down,waterlogged=false": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "x": 90
+    },
+    "activa=true,facing=down,waterlogged=true": {
+      "model": "voltaje:block/bomba_electrica_on",
+      "x": 90
+    }
+  }
+}

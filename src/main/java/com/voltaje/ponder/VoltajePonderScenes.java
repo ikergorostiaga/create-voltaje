@@ -321,4 +321,71 @@ public class VoltajePonderScenes {
         texto(scene, "El superconductor, hasta 1.000.000 FE/t. Se hace en la mezcladora de Create", util.vector().topOf(util.grid().at(3, 1, 2)), true);
         texto(scene, "El límite que cuenta es el del cable por el que entra la energía", util.vector().topOf(util.grid().at(2, 1, 2)), false);
     }
+
+    public static void motorPotente(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("motor_potente", "Mucha más fuerza con el Motor potente");
+        intro(scene, util, 0, 4, 1);
+        BlockPos motor = util.grid().at(2, 1, 2);
+        scene.world().setKineticSpeed(util.select().fromTo(2, 1, 2, 4, 1, 2), 64);
+        scene.effects().rotationSpeedIndicator(motor);
+        texto(scene, "El Motor potente es la versión grande del Motor eléctrico: aguanta 4 veces más carga (32 SU por RPM)", util.vector().topOf(motor), true);
+        texto(scene, "A cambio gasta 6 FE por tick por cada RPM, así que necesita una buena fuente de energía", util.vector().topOf(util.grid().at(0, 1, 2)), false);
+        Vec3 side = util.vector().blockSurface(motor, Direction.NORTH);
+        scene.overlay().showControls(side, Pointing.DOWN, 60).rightClick();
+        texto(scene, "La velocidad se elige igual que en el Motor eléctrico, desde sus laterales", side, true);
+    }
+
+    public static void bomba(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("bomba_electrica", "Mover fluidos con la Bomba eléctrica");
+        introTodo(scene, util);
+        BlockPos bomba = util.grid().at(2, 1, 2);
+        texto(scene, "La Bomba eléctrica mueve fluidos por las tuberías de Create como una bomba mecánica, pero sin rotación", util.vector().topOf(bomba), true);
+        scene.world().modifyBlock(bomba, st -> st.setValue(com.voltaje.bomba.BombaElectricaBlock.ACTIVA, true), false);
+        texto(scene, "Con energía empuja el fluido hacia la cara de la flecha, como una bomba girando a 128 RPM. Gasta 60 FE/t", util.vector().blockSurface(bomba, Direction.EAST), true);
+        texto(scene, "La energía le entra por los lados. Con una señal de redstone se para", util.vector().topOf(util.grid().at(2, 1, 1)), false);
+        Vec3 top = util.vector().topOf(bomba);
+        scene.overlay().showControls(top, Pointing.DOWN, 60).rightClick().withItem(com.simibubi.create.AllItems.WRENCH.asStack());
+        texto(scene, "Con la llave inglesa de Create le das la vuelta para cambiar el sentido", top, false);
+    }
+
+    public static void pararrayos(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("pararrayos_electrico", "Cazar rayos con el Pararrayos eléctrico");
+        introTodo(scene, util);
+        BlockPos para = util.grid().at(2, 1, 2);
+        BlockPos rod = util.grid().at(2, 2, 2);
+        texto(scene, "Pon un pararrayos normal justo encima del Pararrayos eléctrico", util.vector().topOf(rod), true);
+        scene.world().modifyBlock(rod, st -> st.setValue(net.minecraft.world.level.block.LightningRodBlock.POWERED, true), false);
+        scene.world().modifyBlock(para, st -> st.setValue(com.voltaje.pararrayos.PararrayosBlock.CARGADO, true), false);
+        texto(scene, "Cada vez que le cae un rayo, guarda 500.000 FE de golpe", util.vector().topOf(para), true);
+        scene.world().modifyBlock(rod, st -> st.setValue(net.minecraft.world.level.block.LightningRodBlock.POWERED, false), false);
+        texto(scene, "En las tormentas, si ve el cielo, él mismo atrae rayos cada cierto tiempo", util.vector().topOf(rod), false);
+        texto(scene, "Suelta la energía poco a poco por abajo y por los lados", util.vector().topOf(util.grid().at(3, 1, 2)), true);
+    }
+
+    public static void geotermico(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("generador_geotermico", "Energía de la lava con el Generador geotérmico");
+        introTodo(scene, util);
+        BlockPos geo = util.grid().at(2, 1, 2);
+        scene.world().modifyBlock(geo, st -> st.setValue(com.voltaje.geotermico.GeotermicoBlock.LIT, true), false);
+        scene.world().modifyBlock(util.grid().at(2, 1, 4), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "El Generador geotérmico saca energía del calor de la lava que lo toca, sin gastar nada", util.vector().topOf(geo), true);
+        texto(scene, "Cada fuente de lava pegada da 15 FE/t. La lava que corre y los bloques de magma dan menos", util.vector().topOf(util.grid().at(1, 1, 2)), false);
+        texto(scene, "Cuantas más caras tenga con lava, más genera. Suelta la energía por todas sus caras", util.vector().topOf(util.grid().at(2, 1, 3)), true);
+    }
+
+    public static void valla(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("valla_electrica", "Proteger tu base con la Valla eléctrica");
+        introTodo(scene, util);
+        BlockPos centro = util.grid().at(2, 1, 2);
+        texto(scene, "La Valla eléctrica se une como una valla normal, y la energía pasa sola de un tramo a otro", util.vector().topOf(centro), true);
+        for (int x = 0; x <= 4; x++)
+            scene.world().modifyBlock(util.grid().at(x, 1, 2), st -> st.setValue(com.voltaje.valla.VallaElectricaBlock.ACTIVA, true), false);
+        texto(scene, "Con energía, sus cables se iluminan y dan descargas a los monstruos que la tocan", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        texto(scene, "Cada descarga gasta 200 FE. A los jugadores no les hace daño (se puede cambiar en la configuración)", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
 }

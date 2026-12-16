@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "cargado=false": {
+      "model": "voltaje:block/pararrayos_electrico"
+    },
+    "cargado=true": {
+      "model": "voltaje:block/pararrayos_electrico_on"
+    }
+  }
+}

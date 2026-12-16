@@ -38,7 +38,7 @@ public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
     public static final int DEFAULT_SPEED = 32;
     public static final int MAX_SPEED = 256;
 
-    private final MotorEnergyStorage energy = new MotorEnergyStorage(VoltajeConfig.get(VoltajeConfig.MOTOR_CAPACITY), MAX_INPUT);
+    private final MotorEnergyStorage energy;
     public ScrollValueBehaviour generatedSpeed;
     /** true si tiene energía suficiente para girar. */
     private boolean running = false;
@@ -46,6 +46,25 @@ public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
 
     public MotorElectricoBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+        energy = new MotorEnergyStorage(capacidad(), maxEntrada());
+    }
+
+    /** FE que puede guardar (el motor potente guarda más). */
+    protected int capacidad() {
+        return VoltajeConfig.get(VoltajeConfig.MOTOR_CAPACITY);
+    }
+
+    protected int maxEntrada() {
+        return MAX_INPUT;
+    }
+
+    /** FE por tick por cada RPM. */
+    protected int fePorRpm() {
+        return VoltajeConfig.get(VoltajeConfig.MOTOR_FE_PER_RPM);
+    }
+
+    protected String nombre() {
+        return "Motor eléctrico";
     }
 
     public IEnergyStorage getEnergyStorage() {
@@ -72,7 +91,7 @@ public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
 
     /** FE por tick que gasta a la velocidad elegida. */
     public int getConsumption() {
-        return Math.abs(generatedSpeed.getValue()) * VoltajeConfig.get(VoltajeConfig.MOTOR_FE_PER_RPM);
+        return Math.abs(generatedSpeed.getValue()) * fePorRpm();
     }
 
     @Override
@@ -108,7 +127,7 @@ public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-        tooltip.add(Component.literal("    Motor eléctrico").withStyle(ChatFormatting.WHITE));
+        tooltip.add(Component.literal("    " + nombre()).withStyle(ChatFormatting.WHITE));
         if (running)
             tooltip.add(Component.literal("    Consumiendo: " + getConsumption() + " FE/t").withStyle(ChatFormatting.AQUA));
         else

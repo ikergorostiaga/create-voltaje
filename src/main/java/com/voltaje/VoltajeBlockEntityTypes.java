@@ -19,6 +19,11 @@ import com.voltaje.tesla.TeslaBlockEntity;
 import com.voltaje.client.EjeGiratorioRenderer;
 import com.voltaje.dinamo.DinamoBlockEntity;
 import com.voltaje.motor.MotorElectricoBlockEntity;
+import com.voltaje.motor.MotorPotenteBlockEntity;
+import com.voltaje.bomba.BombaElectricaBlockEntity;
+import com.voltaje.pararrayos.PararrayosBlockEntity;
+import com.voltaje.geotermico.GeotermicoBlockEntity;
+import com.voltaje.valla.VallaElectricaBlockEntity;
 
 public class VoltajeBlockEntityTypes {
 
@@ -102,6 +107,33 @@ public class VoltajeBlockEntityTypes {
     public static final BlockEntityEntry<CargadorBlockEntity> CARGADOR = Voltaje.REGISTRATE
             .blockEntity("cargador", CargadorBlockEntity::new)
             .validBlocks(VoltajeBlocks.CARGADOR)
+            .register();
+
+    public static final BlockEntityEntry<MotorPotenteBlockEntity> MOTOR_POTENTE = Voltaje.REGISTRATE
+            .blockEntity("motor_potente", MotorPotenteBlockEntity::new)
+            .visual(() -> OrientedRotatingVisual.of(AllPartialModels.SHAFT_HALF), false)
+            .validBlocks(VoltajeBlocks.MOTOR_POTENTE)
+            .renderer(() -> EjeGiratorioRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<BombaElectricaBlockEntity> BOMBA = Voltaje.REGISTRATE
+            .blockEntity("bomba_electrica", BombaElectricaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.BOMBA)
+            .register();
+
+    public static final BlockEntityEntry<PararrayosBlockEntity> PARARRAYOS = Voltaje.REGISTRATE
+            .blockEntity("pararrayos_electrico", PararrayosBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PARARRAYOS)
+            .register();
+
+    public static final BlockEntityEntry<GeotermicoBlockEntity> GEOTERMICO = Voltaje.REGISTRATE
+            .blockEntity("generador_geotermico", GeotermicoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.GEOTERMICO)
+            .register();
+
+    public static final BlockEntityEntry<VallaElectricaBlockEntity> VALLA = Voltaje.REGISTRATE
+            .blockEntity("valla_electrica", VallaElectricaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.VALLA)
             .register();
 
     public static void register() {

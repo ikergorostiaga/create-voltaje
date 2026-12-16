@@ -9,3 +9,4 @@ runs/
 *.iws
 .vscode/
 bin/
+__pycache__/

@@ -4,6 +4,8 @@ import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.voltaje.item.BateriaPortatilItem;
 import com.voltaje.item.TaladroItem;
+import com.voltaje.item.JetpackItem;
+import com.voltaje.item.MotosierraItem;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -23,6 +25,14 @@ public class VoltajeItems {
 
     public static final ItemEntry<TaladroItem> TALADRO = Voltaje.REGISTRATE
             .item("taladro_electrico", p -> new TaladroItem(MINEABLE_TALADRO, p))
+            .register();
+
+    public static final ItemEntry<JetpackItem> JETPACK = Voltaje.REGISTRATE
+            .item("jetpack", JetpackItem::new)
+            .register();
+
+    public static final ItemEntry<MotosierraItem> MOTOSIERRA = Voltaje.REGISTRATE
+            .item("motosierra", MotosierraItem::new)
             .register();
 
     // Piezas que se fabrican con máquinas de Create

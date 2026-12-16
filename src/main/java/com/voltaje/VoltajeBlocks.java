@@ -18,6 +18,11 @@ import com.voltaje.horno.HornoBlock;
 import com.voltaje.medidor.MedidorBlock;
 import com.voltaje.tesla.TeslaBlock;
 import com.voltaje.motor.MotorElectricoBlock;
+import com.voltaje.motor.MotorPotenteBlock;
+import com.voltaje.bomba.BombaElectricaBlock;
+import com.voltaje.pararrayos.PararrayosBlock;
+import com.voltaje.geotermico.GeotermicoBlock;
+import com.voltaje.valla.VallaElectricaBlock;
 
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
@@ -215,6 +220,61 @@ public class VoltajeBlocks {
             .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
                     .strength(3.0f, 6.0f)
                     .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<MotorPotenteBlock> MOTOR_POTENTE = Voltaje.REGISTRATE
+            .block("motor_potente", MotorPotenteBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_YELLOW)
+                    .strength(3.5f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .onRegister(block -> BlockStressValues.CAPACITIES.register(block, () -> VoltajeConfig.get(VoltajeConfig.MOTOR_POTENTE_STRESS_PER_RPM)))
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<BombaElectricaBlock> BOMBA = Voltaje.REGISTRATE
+            .block("bomba_electrica", BombaElectricaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<PararrayosBlock> PARARRAYOS = Voltaje.REGISTRATE
+            .block("pararrayos_electrico", PararrayosBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(PararrayosBlock::lightFor)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<GeotermicoBlock> GEOTERMICO = Voltaje.REGISTRATE
+            .block("generador_geotermico", GeotermicoBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(GeotermicoBlock::lightFor)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<VallaElectricaBlock> VALLA = Voltaje.REGISTRATE
+            .block("valla_electrica", VallaElectricaBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops())
             .item()
             .build()
