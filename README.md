@@ -110,6 +110,41 @@ Para cambiar el equilibrio del mod no hace falta tocar código: usa el archivo d
 - Receta: pararrayos arriba, bloque de cobre + tubo de electrones + bloque de cobre en medio,
   hierro + casing de andesita + hierro abajo.
 
+## Pantallas
+El horno, la trituradora, la batería y la bobina Tesla tienen pantalla (clic derecho), con barra de energía.
+La batería y la bobina tienen un hueco para cargar objetos eléctricos (batería portátil, taladro...).
+La llave inglesa de Create sigue sirviendo para girar los bloques en vez de abrir la pantalla.
+
+## Panel solar
+- Genera 20 FE/t de día, si no llueve y ve el cielo. Suelta la energía por abajo y los lados.
+
+## Lámpara eléctrica
+- Da luz (nivel 15) mientras le llegue energía. Gasta 2 FE/t.
+
+## Electroimán
+- Con energía (10 FE/t) atrae los objetos del suelo a 6 bloques y los mete en el cofre
+  o inventario que tenga pegado (primero abajo). Con redstone se apaga.
+
+## Trituradora eléctrica
+- Hace las recetas de las ruedas trituradoras de Create (y si no hay, las de la piedra de molino)
+  en un solo bloque, con 40 FE/t. Tiene 9 huecos de salida. Embudos y tolvas: entran por arriba
+  y los lados, salen por abajo.
+
+## Batería portátil
+- Guarda 200.000 FE. Clic derecho la activa y entonces recarga poco a poco las herramientas
+  eléctricas de tu inventario. Se carga en la batería, en la bobina Tesla o estando cerca de una bobina.
+
+## Taladro eléctrico
+- Pico y pala a la vez, 1,5 veces más rápido que uno de diamante. Gasta 50 FE por bloque
+  en vez de desgastarse. Sin energía mina como con la mano.
+
+## Piezas con máquinas de Create
+- **Bobina de cobre**: 3 láminas de cobre en una cubeta con prensa (compactar).
+- **Circuito eléctrico**: montaje secuencial sobre una lámina de latón, 2 vueltas de:
+  desplegador con redstone → desplegador con pepita de cobre → prensa.
+- Casi todas las máquinas llevan bobinas y circuitos en su receta.
+- La **bobina Tesla** se hace en la mesa de crafteo mecánica de Create.
+
 ## Escenas de ayuda (Ponder)
 Mantén la **W** con el ratón encima de cualquier bloque del mod para ver una escena animada que lo explica,
 igual que con los bloques de Create.
