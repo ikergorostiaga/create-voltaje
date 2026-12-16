@@ -33,6 +33,14 @@ jobs:
         with:
           name: voltaje-jar
           path: build/libs/*.jar
+      - name: Borrar los .jar viejos de la release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for a in $(gh api repos/${{ github.repository }}/releases/tags/ultima-version --jq '.assets[].id' 2>/dev/null); do
+            gh api -X DELETE repos/${{ github.repository }}/releases/assets/$a
+          done
       - name: Publicar el .jar como release "ultima-version"
         if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
