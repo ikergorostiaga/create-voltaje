@@ -3,6 +3,7 @@ package com.voltaje;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
+import com.voltaje.calentador.CalentadorBlockEntity;
 import com.voltaje.client.EjeGiratorioRenderer;
 import com.voltaje.dinamo.DinamoBlockEntity;
 import com.voltaje.motor.MotorElectricoBlockEntity;
@@ -24,6 +25,11 @@ public class VoltajeBlockEntityTypes {
             .visual(() -> OrientedRotatingVisual.of(AllPartialModels.SHAFT_HALF), false)
             .validBlocks(VoltajeBlocks.MOTOR_ELECTRICO)
             .renderer(() -> EjeGiratorioRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<CalentadorBlockEntity> CALENTADOR = Voltaje.REGISTRATE
+            .blockEntity("calentador", CalentadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CALENTADOR)
             .register();
 
     public static void register() {

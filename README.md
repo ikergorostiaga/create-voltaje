@@ -52,6 +52,8 @@ El archivo sale en `build/libs/`.
 | `src/main/java/com/voltaje/dinamo/DinamoBlock.java` | El bloque: por qué cara entra el eje |
 | `src/main/java/com/voltaje/dinamo/DinamoBlockEntity.java` | La lógica: genera y reparte la energía |
 | `src/main/java/com/voltaje/motor/` | El motor eléctrico: gasta FE y genera rotación |
+| `src/main/java/com/voltaje/cable/` | Los cables y cómo reparten la energía |
+| `src/main/java/com/voltaje/calentador/` | El calentador eléctrico para las cubetas |
 | `src/main/java/com/voltaje/client/EjeGiratorioRenderer.java` | Dibuja el eje girando dentro de los bloques |
 | `src/main/resources/assets/voltaje/` | Modelos, texturas e idiomas |
 | `src/main/resources/data/voltaje/` | Receta y lo que suelta al romperlo |
@@ -60,5 +62,22 @@ El archivo sale en `build/libs/`.
 Para cambiar el equilibrio del mod, toca `DINAMO_STRESS_IMPACT` en `VoltajeBlocks.java`
 y `FE_PER_RPM` en `DinamoBlockEntity.java` (y lo mismo en `MotorElectricoBlockEntity.java`).
 
+## Cable de cobre
+- Se conecta solo a otros cables y a cualquier bloque con energía FE (de este mod o de otros).
+- No guarda energía: lo que mete un generador se reparte al momento, a partes iguales,
+  entre todas las máquinas conectadas a la red. Pasa hasta 10.000 FE/t por cada entrada.
+- Receta: 3 lingotes de cobre en el centro y 6 algas secas arriba y abajo → 6 cables.
+
+## Calentador eléctrico
+- Ponlo debajo de una **cubeta (basin)** de Create y la calienta como un quemador de blaze,
+  para las recetas de mezclar y prensar que necesitan calor.
+- Clic derecho con la mano vacía cambia el modo:
+  **calentado** (30 FE/t) o **supercalentado** (120 FE/t, como el pastel de blaze).
+- Se apaga si le falta energía, y para volver a encenderse espera a tener un segundo de reserva.
+- No calienta calderas de motores de vapor (sería energía infinita con un dínamo).
+- Receta: 3 lingotes de cobre arriba, redstone + quemador de blaze vacío + redstone en medio,
+  3 aleaciones de andesita abajo.
+
 ## Siguientes pasos posibles
-- Cables para mover la energía.
+- Una batería para guardar energía.
+- Que el dínamo o el motor salgan en el Ponder de Create (las escenas de ayuda con la W).

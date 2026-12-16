@@ -11,6 +11,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.voltaje.cable.CableEnergyHandler;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -37,6 +38,8 @@ public class Voltaje {
                     .displayItems((params, output) -> {
                         output.accept(VoltajeBlocks.DINAMO.get());
                         output.accept(VoltajeBlocks.MOTOR_ELECTRICO.get());
+                        output.accept(VoltajeBlocks.CABLE.get());
+                        output.accept(VoltajeBlocks.CALENTADOR.get());
                     })
                     .build());
 
@@ -60,5 +63,14 @@ public class Voltaje {
                 Capabilities.EnergyStorage.BLOCK,
                 VoltajeBlockEntityTypes.MOTOR_ELECTRICO.get(),
                 (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                VoltajeBlockEntityTypes.CALENTADOR.get(),
+                (be, side) -> be.getEnergyStorage());
+        // Los cables no tienen "block entity": la energía se reparte al momento.
+        event.registerBlock(
+                Capabilities.EnergyStorage.BLOCK,
+                (level, pos, state, be, side) -> new CableEnergyHandler(level, pos, side),
+                VoltajeBlocks.CABLE.get());
     }
 }

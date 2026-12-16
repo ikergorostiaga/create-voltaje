@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=none": {
+      "model": "voltaje:block/calentador"
+    },
+    "blaze=smouldering": {
+      "model": "voltaje:block/calentador"
+    },
+    "blaze=fading": {
+      "model": "voltaje:block/calentador_on"
+    },
+    "blaze=kindled": {
+      "model": "voltaje:block/calentador_on"
+    },
+    "blaze=seething": {
+      "model": "voltaje:block/calentador_super"
+    }
+  }
+}

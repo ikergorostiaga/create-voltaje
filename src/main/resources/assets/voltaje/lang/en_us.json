@@ -2,5 +2,7 @@
   "block.voltaje.dinamo": "Dynamo",
   "block.voltaje.motor_electrico": "Electric Motor",
   "itemGroup.voltaje": "Create: Voltaje",
-  "voltaje.motor_electrico.velocidad": "Rotation speed"
+  "voltaje.motor_electrico.velocidad": "Rotation speed",
+  "block.voltaje.cable": "Copper Cable",
+  "block.voltaje.calentador": "Electric Heater"
 }

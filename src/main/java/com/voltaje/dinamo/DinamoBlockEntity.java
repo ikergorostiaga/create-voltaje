@@ -29,6 +29,8 @@ public class DinamoBlockEntity extends KineticBlockEntity {
 
     private final DinamoEnergyStorage energy = new DinamoEnergyStorage(CAPACITY, MAX_OUTPUT);
     private int lastGenerated = 0;
+    /** Cada cuántos ticks se manda la energía al jugador para que las gafas la muestren al día. */
+    private int syncTimer = 0;
 
     public DinamoBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -70,6 +72,10 @@ public class DinamoBlockEntity extends KineticBlockEntity {
         }
         if (energy.getEnergyStored() > 0)
             setChanged();
+        if (++syncTimer >= 10) { // dos veces por segundo
+            syncTimer = 0;
+            sendData();
+        }
     }
 
     /** Lo que se ve al mirar el dínamo con las gafas del ingeniero de Create. */

@@ -43,6 +43,7 @@ public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
     public ScrollValueBehaviour generatedSpeed;
     /** true si tiene energía suficiente para girar. */
     private boolean running = false;
+    private int syncTimer = 0;
 
     public MotorElectricoBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -98,6 +99,10 @@ public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
             updateGeneratedRotation(); // avisa a la red de Create de que arranca o se para
         }
         setChanged();
+        if (++syncTimer >= 10) { // manda la energía al jugador dos veces por segundo (para las gafas)
+            syncTimer = 0;
+            sendData();
+        }
     }
 
     /** Lo que se ve al mirar el motor con las gafas del ingeniero de Create. */

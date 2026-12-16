@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "voltaje:block/calentador_side_on",
+    "top": "voltaje:block/calentador_top_on",
+    "bottom": "voltaje:block/calentador_bottom"
+  }
+}

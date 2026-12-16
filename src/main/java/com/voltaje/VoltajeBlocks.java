@@ -2,6 +2,8 @@ package com.voltaje;
 
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.voltaje.cable.CableBlock;
+import com.voltaje.calentador.CalentadorBlock;
 import com.voltaje.dinamo.DinamoBlock;
 import com.voltaje.motor.MotorElectricoBlock;
 
@@ -42,6 +44,27 @@ public class VoltajeBlocks {
                     .noOcclusion()
                     .requiresCorrectToolForDrops())
             .onRegister(block -> BlockStressValues.CAPACITIES.register(block, () -> MOTOR_STRESS_CAPACITY))
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<CableBlock> CABLE = Voltaje.REGISTRATE
+            .block("cable", CableBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK)
+                    .strength(0.5f)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<CalentadorBlock> CALENTADOR = Voltaje.REGISTRATE
+            .block("calentador", CalentadorBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(CalentadorBlock::lightFor)
+                    .requiresCorrectToolForDrops())
             .item()
             .build()
             .register();
