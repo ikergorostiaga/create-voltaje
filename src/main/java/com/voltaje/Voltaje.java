@@ -2,15 +2,17 @@ package com.voltaje;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Clase principal del mod. NeoForge la crea al arrancar el juego.
@@ -24,28 +26,39 @@ public class Voltaje {
     public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MOD_ID)
             .defaultCreativeTab((ResourceKey<CreativeModeTab>) null);
 
+    /** Pestaña propia del modo creativo con todos los bloques del mod. */
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("voltaje",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.voltaje"))
+                    .icon(() -> VoltajeBlocks.DINAMO.asStack())
+                    .displayItems((params, output) -> {
+                        output.accept(VoltajeBlocks.DINAMO.get());
+                        output.accept(VoltajeBlocks.MOTOR_ELECTRICO.get());
+                    })
+                    .build());
+
     public Voltaje(IEventBus modEventBus, ModContainer modContainer) {
         REGISTRATE.registerEventListeners(modEventBus);
 
         VoltajeBlocks.register();
         VoltajeBlockEntityTypes.register();
+        CREATIVE_TABS.register(modEventBus);
 
         modEventBus.addListener(this::registerCapabilities);
-        modEventBus.addListener(this::addToCreativeTabs);
     }
 
-    /** Dice a otros mods que el dínamo tiene una batería de FE que pueden leer. */
+    /** Dice a otros mods que el dínamo y el motor tienen una batería de FE. */
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 VoltajeBlockEntityTypes.DINAMO.get(),
                 (be, side) -> be.getEnergyStorage());
-    }
-
-    /** Pone el dínamo en la pestaña "Bloques funcionales" del modo creativo. */
-    private void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(VoltajeBlocks.DINAMO.get());
-        }
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                VoltajeBlockEntityTypes.MOTOR_ELECTRICO.get(),
+                (be, side) -> be.getEnergyStorage());
     }
 }

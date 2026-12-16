@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje:block/motor_electrico"
+    },
+    "facing=east": {
+      "model": "voltaje:block/motor_electrico",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje:block/motor_electrico",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje:block/motor_electrico",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "voltaje:block/motor_electrico",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "voltaje:block/motor_electrico",
+      "x": 90
+    }
+  }
+}

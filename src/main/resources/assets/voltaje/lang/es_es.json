@@ -1,3 +1,6 @@
 {
-  "block.voltaje.dinamo": "Dínamo"
+  "block.voltaje.dinamo": "Dínamo",
+  "block.voltaje.motor_electrico": "Motor eléctrico",
+  "itemGroup.voltaje": "Create: Voltaje",
+  "voltaje.motor_electrico.velocidad": "Velocidad de giro"
 }

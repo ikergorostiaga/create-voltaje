@@ -1,3 +1,6 @@
 {
-  "block.voltaje.dinamo": "Dynamo"
+  "block.voltaje.dinamo": "Dynamo",
+  "block.voltaje.motor_electrico": "Electric Motor",
+  "itemGroup.voltaje": "Create: Voltaje",
+  "voltaje.motor_electrico.velocidad": "Rotation speed"
 }

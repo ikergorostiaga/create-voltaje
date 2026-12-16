@@ -1,3 +1,6 @@
 {
-  "values": ["voltaje:dinamo"]
+  "values": [
+    "voltaje:dinamo",
+    "voltaje:motor_electrico"
+  ]
 }
