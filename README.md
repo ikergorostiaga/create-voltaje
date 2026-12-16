@@ -7,7 +7,7 @@ Los dos están en su propia pestaña del modo creativo: **Create: Voltaje**.
 
 ## Descargar el .jar
 Cada cambio se compila solo con GitHub Actions. El último .jar está en la release
-[ultima-version](../../releases/tag/ultima-version).
+[ultima-version](https://github.com/ikergorostiaga/create-voltaje/releases/tag/ultima-version).
 
 ## Cómo funciona el Dínamo
 - Se conecta un eje por la cara gris (la de casing de andesita).
