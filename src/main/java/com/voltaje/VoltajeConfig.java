@@ -48,6 +48,13 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue TALADRO_FE_PER_BLOCK;
     public static final ModConfigSpec.DoubleValue TALADRO_SPEED;
 
+    public static final ModConfigSpec.IntValue GENERADOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue CABLE_ORO_MAX_TRANSFER;
+    public static final ModConfigSpec.IntValue CABLE_SUPER_MAX_TRANSFER;
+    public static final ModConfigSpec.IntValue ANTENA_MAX_TRANSFER;
+    public static final ModConfigSpec.IntValue ANTENA_RANGE;
+    public static final ModConfigSpec.IntValue CARGADOR_FE_PER_TICK;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -120,6 +127,24 @@ public class VoltajeConfig {
         TALADRO_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 100_000, 1, Integer.MAX_VALUE);
         TALADRO_FE_PER_BLOCK = b.comment("FE que gasta por cada bloque").defineInRange("fePorBloque", 50, 0, 100_000);
         TALADRO_SPEED = b.comment("Cuanto mas rapido mina que un pico de diamante").defineInRange("velocidad", 1.5, 0.1, 10.0);
+        b.pop();
+
+        b.push("generador_combustion");
+        GENERADOR_FE_PER_TICK = b.comment("FE por tick mientras quema combustible").defineInRange("fePorTick", 40, 1, 100_000);
+        b.pop();
+
+        b.push("cables_de_nivel");
+        CABLE_ORO_MAX_TRANSFER = b.comment("FE por tick por entrada en cables de oro").defineInRange("oro", 50_000, 1, Integer.MAX_VALUE);
+        CABLE_SUPER_MAX_TRANSFER = b.comment("FE por tick por entrada en cables superconductores").defineInRange("superconductor", 1_000_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("antena");
+        ANTENA_MAX_TRANSFER = b.comment("FE por tick que puede mandar cada antena emisora").defineInRange("maxTransferencia", 5_000, 1, Integer.MAX_VALUE);
+        ANTENA_RANGE = b.comment("Distancia maxima entre antenas (0 = sin limite en la misma dimension)").defineInRange("alcance", 256, 0, 100_000);
+        b.pop();
+
+        b.push("cargador");
+        CARGADOR_FE_PER_TICK = b.comment("FE por tick que da al objeto que se esta cargando").defineInRange("fePorTick", 2_000, 1, Integer.MAX_VALUE);
         b.pop();
 
         SPEC = b.build();

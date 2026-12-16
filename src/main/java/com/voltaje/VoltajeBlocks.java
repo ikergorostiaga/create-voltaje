@@ -5,7 +5,11 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import com.voltaje.cable.CableBlock;
 import com.voltaje.calentador.CalentadorBlock;
 import com.voltaje.bateria.BateriaBlock;
+import com.voltaje.antena.AntenaBlock;
+import com.voltaje.cargador.CargadorBlock;
+import com.voltaje.creativa.BateriaCreativaBlock;
 import com.voltaje.dinamo.DinamoBlock;
+import com.voltaje.generador.GeneradorBlock;
 import com.voltaje.iman.ElectroimanBlock;
 import com.voltaje.lampara.LamparaBlock;
 import com.voltaje.solar.PanelSolarBlock;
@@ -47,10 +51,31 @@ public class VoltajeBlocks {
             .register();
 
     public static final BlockEntry<CableBlock> CABLE = Voltaje.REGISTRATE
-            .block("cable", CableBlock::new)
+            .block("cable", p -> new CableBlock(p, () -> VoltajeConfig.get(VoltajeConfig.CABLE_MAX_TRANSFER)))
             .properties(p -> p.mapColor(MapColor.COLOR_BLACK)
                     .strength(0.5f)
                     .sound(SoundType.WOOL)
+                    .noOcclusion())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<CableBlock> CABLE_ORO = Voltaje.REGISTRATE
+            .block("cable_oro", p -> new CableBlock(p, () -> VoltajeConfig.get(VoltajeConfig.CABLE_ORO_MAX_TRANSFER)))
+            .properties(p -> p.mapColor(MapColor.GOLD)
+                    .strength(0.5f)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<CableBlock> CABLE_SUPER = Voltaje.REGISTRATE
+            .block("cable_superconductor", p -> new CableBlock(p, () -> VoltajeConfig.get(VoltajeConfig.CABLE_SUPER_MAX_TRANSFER)))
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN)
+                    .strength(0.5f)
+                    .sound(SoundType.WOOL)
+                    .lightLevel(s -> 6)
                     .noOcclusion())
             .item()
             .build()
@@ -148,6 +173,48 @@ public class VoltajeBlocks {
                     .strength(3.0f, 6.0f)
                     .sound(SoundType.METAL)
                     .lightLevel(TrituradoraBlock::lightFor)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<GeneradorBlock> GENERADOR = Voltaje.REGISTRATE
+            .block("generador_combustion", GeneradorBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(GeneradorBlock::lightFor)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<AntenaBlock> ANTENA = Voltaje.REGISTRATE
+            .block("antena", AntenaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<BateriaCreativaBlock> BATERIA_CREATIVA = Voltaje.REGISTRATE
+            .block("bateria_creativa", BateriaCreativaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<CargadorBlock> CARGADOR = Voltaje.REGISTRATE
+            .block("cargador", CargadorBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
                     .requiresCorrectToolForDrops())
             .item()
             .build()

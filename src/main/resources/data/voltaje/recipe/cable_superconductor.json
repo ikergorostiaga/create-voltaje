@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "voltaje:cable_oro"
+    },
+    {
+      "item": "voltaje:cable_oro"
+    },
+    {
+      "item": "voltaje:cable_oro"
+    },
+    {
+      "item": "voltaje:cable_oro"
+    },
+    {
+      "item": "create:polished_rose_quartz"
+    },
+    {
+      "item": "minecraft:blue_ice"
+    }
+  ],
+  "results": [
+    {
+      "id": "voltaje:cable_superconductor",
+      "count": 4
+    }
+  ]
+}

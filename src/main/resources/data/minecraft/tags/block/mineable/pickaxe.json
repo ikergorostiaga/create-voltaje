@@ -11,6 +11,12 @@
     "voltaje:panel_solar",
     "voltaje:lampara_electrica",
     "voltaje:electroiman",
-    "voltaje:trituradora"
+    "voltaje:trituradora",
+    "voltaje:generador_combustion",
+    "voltaje:cable_oro",
+    "voltaje:cable_superconductor",
+    "voltaje:antena",
+    "voltaje:bateria_creativa",
+    "voltaje:cargador"
   ]
 }

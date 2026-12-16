@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SSS",
+    "BFB",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    }
+  },
+  "result": {
+    "id": "voltaje:generador_combustion",
+    "count": 1
+  }
+}

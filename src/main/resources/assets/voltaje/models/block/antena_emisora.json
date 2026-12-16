@@ -1,0 +1,107 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/antena_base",
+    "base": "voltaje:block/antena_base",
+    "palo": "voltaje:block/antena_palo",
+    "plato": "voltaje:block/antena_emisora"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#base"
+        },
+        "south": {
+          "texture": "#base"
+        },
+        "east": {
+          "texture": "#base"
+        },
+        "west": {
+          "texture": "#base"
+        },
+        "up": {
+          "texture": "#base"
+        },
+        "down": {
+          "texture": "#base"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        12,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palo"
+        },
+        "south": {
+          "texture": "#palo"
+        },
+        "east": {
+          "texture": "#palo"
+        },
+        "west": {
+          "texture": "#palo"
+        },
+        "up": {
+          "texture": "#palo"
+        },
+        "down": {
+          "texture": "#palo"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        12,
+        3
+      ],
+      "to": [
+        13,
+        15,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#palo"
+        },
+        "south": {
+          "texture": "#palo"
+        },
+        "east": {
+          "texture": "#palo"
+        },
+        "west": {
+          "texture": "#palo"
+        },
+        "up": {
+          "texture": "#plato"
+        },
+        "down": {
+          "texture": "#palo"
+        }
+      }
+    }
+  ]
+}

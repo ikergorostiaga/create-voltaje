@@ -43,6 +43,14 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
                 g.fill(leftPos + t.flechaX, topPos + t.flechaY + 6, leftPos + t.flechaX + w, topPos + t.flechaY + 11,
                         0xFFFFA530);
         }
+
+        // Llama del combustible (se va haciendo pequeña al gastarse)
+        if (t.llamaX >= 0 && menu.getProgresoMax() > 0 && menu.getProgreso() > 0) {
+            int fh = Math.max(1, menu.getProgreso() * 14 / menu.getProgresoMax());
+            int x = leftPos + t.llamaX, y = topPos + t.llamaY + 14 - fh;
+            g.fill(x + 2, y, x + 12, topPos + t.llamaY + 14, 0xFFFF8A1E);
+            g.fill(x + 5, y + Math.min(fh - 1, 3), x + 9, topPos + t.llamaY + 14, 0xFFFFE070);
+        }
     }
 
     @Override

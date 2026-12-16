@@ -41,6 +41,8 @@ public class Voltaje {
                         output.accept(VoltajeBlocks.DINAMO.get());
                         output.accept(VoltajeBlocks.MOTOR_ELECTRICO.get());
                         output.accept(VoltajeBlocks.CABLE.get());
+                        output.accept(VoltajeBlocks.CABLE_ORO.get());
+                        output.accept(VoltajeBlocks.CABLE_SUPER.get());
                         output.accept(VoltajeBlocks.CALENTADOR.get());
                         output.accept(VoltajeBlocks.BATERIA.get());
                         output.accept(VoltajeBlocks.MEDIDOR.get());
@@ -50,6 +52,10 @@ public class Voltaje {
                         output.accept(VoltajeBlocks.LAMPARA.get());
                         output.accept(VoltajeBlocks.ELECTROIMAN.get());
                         output.accept(VoltajeBlocks.TRITURADORA.get());
+                        output.accept(VoltajeBlocks.GENERADOR.get());
+                        output.accept(VoltajeBlocks.ANTENA.get());
+                        output.accept(VoltajeBlocks.CARGADOR.get());
+                        output.accept(VoltajeBlocks.BATERIA_CREATIVA.get());
                         output.accept(VoltajeItems.BATERIA_PORTATIL.get());
                         output.accept(VoltajeItems.TALADRO.get());
                         output.accept(VoltajeItems.BOBINA_COBRE.get());
@@ -114,6 +120,21 @@ public class Voltaje {
         registerEnergy(event, VoltajeBlockEntityTypes.PANEL_SOLAR.get());
         registerEnergy(event, VoltajeBlockEntityTypes.LAMPARA.get());
         registerEnergy(event, VoltajeBlockEntityTypes.ELECTROIMAN.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.GENERADOR.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.BATERIA_CREATIVA.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.CARGADOR.get());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                VoltajeBlockEntityTypes.ANTENA.get(),
+                (be, side) -> be.getEnergyStorage(side));
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                VoltajeBlockEntityTypes.GENERADOR.get(),
+                (be, side) -> be.getItemHandler(side));
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                VoltajeBlockEntityTypes.CARGADOR.get(),
+                (be, side) -> be.getItemHandler());
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 VoltajeBlockEntityTypes.TRITURADORA.get(),
@@ -138,6 +159,6 @@ public class Voltaje {
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,
                 (level, pos, state, be, side) -> new CableEnergyHandler(level, pos, side),
-                VoltajeBlocks.CABLE.get());
+                VoltajeBlocks.CABLE.get(), VoltajeBlocks.CABLE_ORO.get(), VoltajeBlocks.CABLE_SUPER.get());
     }
 }

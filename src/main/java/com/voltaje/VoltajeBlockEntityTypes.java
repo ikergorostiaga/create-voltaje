@@ -4,7 +4,11 @@ import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.voltaje.bateria.BateriaBlockEntity;
+import com.voltaje.antena.AntenaBlockEntity;
 import com.voltaje.calentador.CalentadorBlockEntity;
+import com.voltaje.cargador.CargadorBlockEntity;
+import com.voltaje.creativa.BateriaCreativaBlockEntity;
+import com.voltaje.generador.GeneradorBlockEntity;
 import com.voltaje.iman.ElectroimanBlockEntity;
 import com.voltaje.lampara.LamparaBlockEntity;
 import com.voltaje.solar.PanelSolarBlockEntity;
@@ -78,6 +82,26 @@ public class VoltajeBlockEntityTypes {
     public static final BlockEntityEntry<TrituradoraBlockEntity> TRITURADORA = Voltaje.REGISTRATE
             .blockEntity("trituradora", TrituradoraBlockEntity::new)
             .validBlocks(VoltajeBlocks.TRITURADORA)
+            .register();
+
+    public static final BlockEntityEntry<GeneradorBlockEntity> GENERADOR = Voltaje.REGISTRATE
+            .blockEntity("generador_combustion", GeneradorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.GENERADOR)
+            .register();
+
+    public static final BlockEntityEntry<AntenaBlockEntity> ANTENA = Voltaje.REGISTRATE
+            .blockEntity("antena", AntenaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ANTENA)
+            .register();
+
+    public static final BlockEntityEntry<BateriaCreativaBlockEntity> BATERIA_CREATIVA = Voltaje.REGISTRATE
+            .blockEntity("bateria_creativa", BateriaCreativaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.BATERIA_CREATIVA)
+            .register();
+
+    public static final BlockEntityEntry<CargadorBlockEntity> CARGADOR = Voltaje.REGISTRATE
+            .blockEntity("cargador", CargadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CARGADOR)
             .register();
 
     public static void register() {

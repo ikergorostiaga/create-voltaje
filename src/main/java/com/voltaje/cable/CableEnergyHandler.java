@@ -65,7 +65,7 @@ public class CableEnergyHandler implements IEnergyStorage {
                 return 0;
 
             // Primera vuelta: a partes iguales. Segunda vuelta: lo que sobre, al que aún quepa.
-            int remaining = Math.min(maxReceive, VoltajeConfig.get(VoltajeConfig.CABLE_MAX_TRANSFER));
+            int remaining = Math.min(maxReceive, limit());
             int total = 0;
             for (int i = 0; i < targets.size() && remaining > 0; i++) {
                 int share = Math.max(1, remaining / (targets.size() - i));
@@ -86,6 +86,12 @@ public class CableEnergyHandler implements IEnergyStorage {
         }
     }
 
+    /** Cuánto deja pasar el cable por el que entra la energía. */
+    private int limit() {
+        return level.getBlockState(pos).getBlock() instanceof CableBlock c ? c.getMaxTransfer()
+                : VoltajeConfig.get(VoltajeConfig.CABLE_MAX_TRANSFER);
+    }
+
     @Override
     public int extractEnergy(int maxExtract, boolean simulate) {
         return 0;
@@ -98,7 +104,7 @@ public class CableEnergyHandler implements IEnergyStorage {
 
     @Override
     public int getMaxEnergyStored() {
-        return VoltajeConfig.get(VoltajeConfig.CABLE_MAX_TRANSFER);
+        return limit();
     }
 
     @Override

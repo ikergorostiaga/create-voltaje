@@ -145,6 +145,31 @@ La llave inglesa de Create sigue sirviendo para girar los bloques en vez de abri
 - Casi todas las máquinas llevan bobinas y circuitos en su receta.
 - La **bobina Tesla** se hace en la mesa de crafteo mecánica de Create.
 
+## Generador de combustión
+- Quema lo mismo que un horno (carbón, madera, cubos de lava...) y da 40 FE/t mientras arde.
+  Tiene pantalla con un hueco para el combustible. Suelta la energía por todas las caras menos la de delante.
+
+## Cables de oro y superconductores
+- Oro: 50.000 FE/t por entrada. Receta: una lámina de oro rodeada de 8 cables de cobre → 8.
+- Superconductor: 1.000.000 FE/t. En la mezcladora de Create: 4 cables de oro + cuarzo rosa pulido + hielo azul → 4.
+- Todos los cables se unen entre sí. Cuenta el límite del cable por el que entra la energía.
+
+## Antenas (energía sin cables)
+- Emisora (luz roja): recibe energía. Receptora (luz verde): la suelta por todas sus caras.
+- Clic derecho: cambiar de canal (1 a 16). Agachado + clic derecho: emisora o receptora.
+- Una emisora reparte (hasta 5.000 FE/t) entre las receptoras de su canal a menos de 256 bloques.
+
+## Cargador
+- Pon una herramienta eléctrica en su hueco y se carga a 2.000 FE/t con la energía que le llegue.
+
+## Batería creativa
+- Energía infinita para probar cosas en creativo. Lo que se le mete desaparece.
+
+## JEI
+- El horno eléctrico sale como máquina en las recetas de fundir, la trituradora en las de triturar y moler
+  de Create, y el generador en la lista de combustibles.
+- Todos los bloques y objetos tienen una página de información en JEI (tecla U sobre ellos).
+
 ## Escenas de ayuda (Ponder)
 Mantén la **W** con el ratón encima de cualquier bloque del mod para ver una escena animada que lo explica,
 igual que con los bloques de Create.

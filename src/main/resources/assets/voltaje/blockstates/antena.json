@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "emisora=true": {
+      "model": "voltaje:block/antena_emisora"
+    },
+    "emisora=false": {
+      "model": "voltaje:block/antena_receptora"
+    }
+  }
+}

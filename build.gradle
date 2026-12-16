@@ -19,6 +19,7 @@ repositories {
     maven { url = 'https://mvn.devos.one/snapshots' }   // Registrate
     maven { url = 'https://maven.ithundxr.dev/snapshots' } // Registrate (espejo)
     maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' } // ForgeConfigAPIPort (lo necesita Ponder)
+    maven { url = 'https://maven.blamejared.com' }      // JEI
 }
 
 neoForge {
@@ -59,6 +60,10 @@ dependencies {
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+
+    // JEI: solo para compilar la integración. Si JEI no está instalado, esa parte no se carga.
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
 }
 
 // Rellena neoforge.mods.toml con los valores de gradle.properties

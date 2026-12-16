@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "voltaje:block/generador_front_on",
+    "side": "voltaje:block/generador_side",
+    "top": "voltaje:block/generador_top"
+  }
+}

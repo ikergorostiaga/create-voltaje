@@ -2,6 +2,7 @@ package com.voltaje.cable;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.IntSupplier;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,7 +21,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.capabilities.Capabilities;
 
 /**
- * Cable de cobre. Se conecta solo a otros cables y a cualquier bloque que tenga energía FE
+ * Cable (de cobre, oro o superconductor). Todos se conectan entre sí. Se conecta solo a otros cables y a cualquier bloque que tenga energía FE
  * (de este mod o de otros). No guarda energía: la pasa al momento a las máquinas conectadas.
  */
 public class CableBlock extends Block {
@@ -36,13 +37,20 @@ public class CableBlock extends Block {
             Direction.DOWN, Block.box(6, 0, 6, 10, 6, 10),
             Direction.UP, Block.box(6, 10, 6, 10, 16, 10));
     private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
+    /** FE por tick que deja pasar este tipo de cable (cobre, oro o superconductor). */
+    private final IntSupplier maxTransfer;
 
-    public CableBlock(Properties properties) {
+    public CableBlock(Properties properties, IntSupplier maxTransfer) {
         super(properties);
+        this.maxTransfer = maxTransfer;
         BlockState state = stateDefinition.any();
         for (BooleanProperty p : CONNECTIONS.values())
             state = state.setValue(p, false);
         registerDefaultState(state);
+    }
+
+    public int getMaxTransfer() {
+        return maxTransfer.getAsInt();
     }
 
     @Override

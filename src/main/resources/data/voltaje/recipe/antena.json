@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " X ",
+    " S ",
+    "BCB"
+  ],
+  "key": {
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje:antena",
+    "count": 1
+  }
+}

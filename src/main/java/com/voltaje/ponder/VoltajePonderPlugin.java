@@ -37,5 +37,19 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("red", VoltajePonderScenes::horno);
         h.forComponents(VoltajeBlocks.TESLA)
                 .addStoryBoard("bobina_tesla", VoltajePonderScenes::tesla);
+        h.forComponents(VoltajeBlocks.PANEL_SOLAR, VoltajeBlocks.LAMPARA)
+                .addStoryBoard("panel_solar", VoltajePonderScenes::panelSolar);
+        h.forComponents(VoltajeBlocks.GENERADOR)
+                .addStoryBoard("generador_combustion", VoltajePonderScenes::generador);
+        h.forComponents(VoltajeBlocks.ELECTROIMAN)
+                .addStoryBoard("electroiman", VoltajePonderScenes::electroiman);
+        h.forComponents(VoltajeBlocks.TRITURADORA)
+                .addStoryBoard("trituradora", VoltajePonderScenes::trituradora);
+        h.forComponents(VoltajeBlocks.ANTENA)
+                .addStoryBoard("antena", VoltajePonderScenes::antena);
+        h.forComponents(VoltajeBlocks.CARGADOR)
+                .addStoryBoard("cargador", VoltajePonderScenes::cargador);
+        h.forComponents(VoltajeBlocks.CABLE, VoltajeBlocks.CABLE_ORO, VoltajeBlocks.CABLE_SUPER)
+                .addStoryBoard("cables_niveles", VoltajePonderScenes::cables);
     }
 }

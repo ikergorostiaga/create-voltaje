@@ -230,4 +230,95 @@ public class VoltajePonderScenes {
                 .pointAt(util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.NORTH));
         scene.idle(80);
     }
+
+    /** Muestra el suelo y luego todo lo que hay encima de golpe. */
+    private static void introTodo(CreateSceneBuilder scene, SceneBuildingUtil util) {
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(20);
+    }
+
+    private static void texto(CreateSceneBuilder scene, String text, Vec3 donde, boolean clave) {
+        var t = scene.overlay().showText(70).text(text).placeNearTarget().pointAt(donde);
+        if (clave)
+            t.attachKeyFrame();
+        scene.idle(80);
+    }
+
+    public static void panelSolar(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("panel_solar", "Energía gratis con el Panel solar");
+        introTodo(scene, util);
+        BlockPos panel = util.grid().at(2, 1, 2);
+        texto(scene, "El Panel solar genera un poco de energía gratis durante el día", util.vector().topOf(panel), true);
+        texto(scene, "Necesita ver el cielo: de noche, con lluvia o con un techo encima no genera nada", util.vector().topOf(panel), false);
+        texto(scene, "Suelta la energía por abajo y por los lados, a cables o máquinas", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+    }
+
+    public static void generador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("generador_combustion", "Quemar combustible con el Generador");
+        introTodo(scene, util);
+        BlockPos gen = util.grid().at(2, 1, 2);
+        texto(scene, "El Generador de combustión quema lo mismo que un horno y lo convierte en FE", util.vector().topOf(gen), true);
+        scene.world().modifyBlock(gen, st -> st.setValue(com.voltaje.generador.GeneradorBlock.LIT, true), false);
+        Vec3 front = util.vector().blockSurface(gen, Direction.SOUTH);
+        scene.overlay().showControls(front, Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho para abrir su pantalla y meter el combustible. Mientras arde da 40 FE/t", front, true);
+        texto(scene, "Suelta la energía por todas sus caras menos la de delante", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void electroiman(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("electroiman", "Recoger objetos con el Electroimán");
+        introTodo(scene, util);
+        BlockPos iman = util.grid().at(2, 2, 2);
+        texto(scene, "Con energía, el Electroimán atrae los objetos que haya por el suelo a su alrededor", util.vector().topOf(iman), true);
+        texto(scene, "Los mete en el cofre o inventario que tenga pegado, empezando por el de abajo", util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.NORTH), false);
+        texto(scene, "Con una señal de redstone se apaga", util.vector().topOf(iman), true);
+    }
+
+    public static void trituradora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("trituradora", "Triturar con la Trituradora eléctrica");
+        introTodo(scene, util);
+        BlockPos tri = util.grid().at(2, 1, 2);
+        texto(scene, "La Trituradora hace las recetas de las ruedas trituradoras de Create en un solo bloque", util.vector().topOf(tri), true);
+        scene.world().modifyBlock(tri, st -> st.setValue(com.voltaje.trituradora.TrituradoraBlock.LIT, true), false);
+        texto(scene, "Gasta 40 FE/t. Clic derecho abre su pantalla, con 9 huecos de salida", util.vector().blockSurface(tri, Direction.SOUTH), false);
+        texto(scene, "Los embudos y tolvas meten por arriba y los lados, y sacan por abajo", util.vector().topOf(tri), true);
+    }
+
+    public static void antena(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("antena", "Mandar energía sin cables con las Antenas");
+        introTodo(scene, util);
+        BlockPos emisora = util.grid().at(1, 1, 1);
+        BlockPos receptora = util.grid().at(3, 1, 3);
+        texto(scene, "Las antenas emisoras (luz roja) reciben energía y la mandan sin cables...", util.vector().topOf(emisora), true);
+        texto(scene, "...a todas las antenas receptoras (luz verde) del mismo canal, hasta a 256 bloques", util.vector().topOf(receptora), false);
+        scene.overlay().showControls(util.vector().topOf(emisora), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho cambia el canal (del 1 al 16). Agachado + clic derecho cambia entre emisora y receptora", util.vector().topOf(emisora), true);
+    }
+
+    public static void cargador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cargador", "Cargar herramientas con el Cargador");
+        introTodo(scene, util);
+        BlockPos c = util.grid().at(2, 1, 2);
+        texto(scene, "Pon el taladro o la batería portátil en el hueco del Cargador y se cargarán solos", util.vector().topOf(c), true);
+        texto(scene, "Necesita que le llegue energía, por cable o pegado a una batería", util.vector().topOf(util.grid().at(1, 1, 2)), false);
+    }
+
+    public static void cables(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cables_niveles", "Cables de cobre, oro y superconductores");
+        introTodo(scene, util);
+        texto(scene, "Hay tres cables y todos se unen entre sí. El de cobre deja pasar hasta 10.000 FE/t", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        texto(scene, "El de oro, hasta 50.000 FE/t. Se hace rodeando una lámina de oro con 8 cables de cobre", util.vector().topOf(util.grid().at(2, 1, 2)), true);
+        texto(scene, "El superconductor, hasta 1.000.000 FE/t. Se hace en la mezcladora de Create", util.vector().topOf(util.grid().at(3, 1, 2)), true);
+        texto(scene, "El límite que cuenta es el del cable por el que entra la energía", util.vector().topOf(util.grid().at(2, 1, 2)), false);
+    }
 }
