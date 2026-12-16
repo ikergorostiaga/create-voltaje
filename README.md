@@ -1,0 +1,50 @@
+# Create: Voltaje
+
+Mod para Minecraft **1.21.1 (NeoForge)** que se conecta a **Create 6.0.10+**.
+Añade un **Dínamo**: lo conectas a un eje de Create y convierte la rotación en energía **FE**,
+la que usan mods como Mekanism, Thermal o Applied Energistics.
+
+## Cómo funciona el Dínamo
+- Se conecta un eje por la cara gris (la de casing de andesita).
+- Consume **8 SU por RPM** de la red de Create (a 64 RPM, 512 SU).
+- Genera **1 FE por tick por RPM** (a 64 RPM, 64 FE/t) y guarda hasta 100.000 FE.
+- Envía la energía sola a los bloques que tenga al lado (por cualquier cara menos la del eje).
+- Si miras el dínamo con las **gafas del ingeniero** ves cuánto genera y cuánta energía tiene.
+- Receta: 4 casings de latón en las esquinas, 4 redstone en los lados y un eje en el centro.
+
+## Qué instalar (una sola vez)
+1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").
+2. **IntelliJ IDEA Community**: https://www.jetbrains.com/idea/download
+3. En IntelliJ, el plugin **Minecraft Development** (Settings → Plugins).
+
+## Abrir y probar el mod
+1. Descomprime esta carpeta donde quieras.
+2. En IntelliJ: **File → Open** y elige la carpeta `voltaje` (la que tiene `build.gradle`).
+3. Espera a que Gradle termine de descargar todo (la primera vez tarda varios minutos).
+4. En el panel de Gradle (derecha): **Tasks → mod development → runClient**.
+   Se abre Minecraft con tu mod y Create ya cargados.
+5. Crea un mundo en creativo, busca el Dínamo en la pestaña "Bloques funcionales",
+   ponle un motor creativo de Create con un eje, y mira el dínamo con las gafas del ingeniero.
+
+Para generar el `.jar` y jugarlo en tu Minecraft normal: tarea **build → build**.
+El archivo sale en `build/libs/`.
+
+## Dónde está cada cosa
+| Archivo | Qué hace |
+|---|---|
+| `src/main/java/com/voltaje/Voltaje.java` | Clase principal: arranca el mod |
+| `src/main/java/com/voltaje/VoltajeBlocks.java` | Registra el bloque y cuánto estrés consume |
+| `src/main/java/com/voltaje/dinamo/DinamoBlock.java` | El bloque: por qué cara entra el eje |
+| `src/main/java/com/voltaje/dinamo/DinamoBlockEntity.java` | La lógica: genera y reparte la energía |
+| `src/main/resources/assets/voltaje/` | Modelos, texturas e idiomas |
+| `src/main/resources/data/voltaje/` | Receta y lo que suelta al romperlo |
+| `gradle.properties` | Versiones de Minecraft, NeoForge y Create |
+
+Para cambiar el equilibrio del mod, toca `DINAMO_STRESS_IMPACT` en `VoltajeBlocks.java`
+y `FE_PER_RPM` en `DinamoBlockEntity.java`.
+
+## Siguientes pasos posibles
+- Textura propia para el dínamo (ahora usa las de Create).
+- Que se vea el eje girando dentro del bloque.
+- Un **motor eléctrico**: lo contrario, gasta FE y genera rotación.
+- Cables para mover la energía.

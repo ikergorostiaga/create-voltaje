@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje:block/dinamo"
+    },
+    "facing=east": {
+      "model": "voltaje:block/dinamo",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje:block/dinamo",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje:block/dinamo",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "voltaje:block/dinamo",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "voltaje:block/dinamo",
+      "x": 90
+    }
+  }
+}
