@@ -24,7 +24,7 @@
   "voltaje.ponder.calentador.text_3": "Right-click with an empty hand to switch to superheated, which costs 4 times more",
   "voltaje.ponder.bateria_medidor.header": "Storing and measuring energy",
   "voltaje.ponder.bateria_medidor.text_1": "The Battery stores spare energy. It goes in through any face...",
-  "voltaje.ponder.bateria_medidor.text_2": "...and comes out of the copper terminal face, which points at the block you placed it against",
+  "voltaje.ponder.bateria_medidor.text_2": "...and comes out of the copper terminal face, which points where you are looking when you place it",
   "voltaje.ponder.bateria_medidor.text_3": "When broken, the battery keeps its stored energy",
   "voltaje.ponder.bateria_medidor.text_4": "Place the Meter in a cable line: energy enters at the back and leaves through the arrow",
   "voltaje.ponder.bateria_medidor.text_5": "Its needle and the engineer's goggles show how many FE/t flow through, and a comparator outputs a redstone signal",

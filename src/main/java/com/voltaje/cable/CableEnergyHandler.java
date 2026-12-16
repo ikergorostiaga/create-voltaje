@@ -1,7 +1,10 @@
 package com.voltaje.cable;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -20,8 +23,12 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 public class CableEnergyHandler implements IEnergyStorage {
 
 
-    /** Evita bucles infinitos si una máquina devuelve la energía al cable en el mismo momento. */
-    private static final ThreadLocal<Boolean> BUSY = ThreadLocal.withInitial(() -> false);
+    /**
+     * Redes que están repartiendo energía ahora mismo. Evita bucles infinitos si la energía
+     * vuelve a la misma red, pero deja pasar a otra red distinta (por ejemplo, a través de un medidor).
+     */
+    private static final ThreadLocal<Set<Set<BlockPos>>> ACTIVE =
+            ThreadLocal.withInitial(() -> Collections.newSetFromMap(new IdentityHashMap<>()));
 
     private final Level level;
     private final BlockPos pos;
@@ -36,13 +43,15 @@ public class CableEnergyHandler implements IEnergyStorage {
 
     @Override
     public int receiveEnergy(int maxReceive, boolean simulate) {
-        if (level.isClientSide || maxReceive <= 0 || BUSY.get())
+        if (level.isClientSide || maxReceive <= 0)
             return 0;
-        BUSY.set(true);
+        Set<BlockPos> network = CableNetwork.get(level, pos);
+        if (!ACTIVE.get().add(network))
+            return 0;
         try {
             BlockPos source = side == null ? null : pos.relative(side);
             List<IEnergyStorage> targets = new ArrayList<>();
-            for (BlockPos cable : CableNetwork.get(level, pos)) {
+            for (BlockPos cable : network) {
                 for (Direction d : Direction.values()) {
                     BlockPos other = cable.relative(d);
                     if (other.equals(source) || level.getBlockState(other).getBlock() instanceof CableBlock)
@@ -73,7 +82,7 @@ public class CableEnergyHandler implements IEnergyStorage {
             }
             return total;
         } finally {
-            BUSY.set(false);
+            ACTIVE.get().remove(network);
         }
     }
 

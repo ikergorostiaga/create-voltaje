@@ -106,6 +106,8 @@ public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleI
         tooltip.add(Component.literal("    Batería").withStyle(ChatFormatting.WHITE));
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + energy.getMaxEnergyStored() + " FE")
                 .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("    Sale por: " + com.voltaje.Direcciones.nombre(getBlockState().getValue(BateriaBlock.FACING)))
+                .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Entrando: " + lastIn + " FE/t").withStyle(ChatFormatting.GREEN));
         tooltip.add(Component.literal("    Saliendo: " + lastOut + " FE/t").withStyle(ChatFormatting.GOLD));
         return true;

@@ -24,7 +24,7 @@
   "voltaje.ponder.calentador.text_3": "Clic derecho con la mano vacía cambia a supercalentado, que gasta 4 veces más",
   "voltaje.ponder.bateria_medidor.header": "Guardar y medir energía",
   "voltaje.ponder.bateria_medidor.text_1": "La Batería guarda la energía que sobra. Entra por cualquier cara...",
-  "voltaje.ponder.bateria_medidor.text_2": "...y sale por la cara del borne de cobre, que mira hacia el bloque contra el que la colocas",
+  "voltaje.ponder.bateria_medidor.text_2": "...y sale por la cara del borne de cobre, que apunta hacia donde miras al colocarla",
   "voltaje.ponder.bateria_medidor.text_3": "Al romperla, la batería se guarda la energía que tenía",
   "voltaje.ponder.bateria_medidor.text_4": "El Medidor se pone en medio del cable: la energía entra por detrás y sale por la flecha",
   "voltaje.ponder.bateria_medidor.text_5": "Su aguja y las gafas del ingeniero muestran cuántos FE/t pasan, y un comparador da señal de redstone",

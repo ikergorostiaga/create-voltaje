@@ -83,13 +83,16 @@ Para cambiar el equilibrio del mod no hace falta tocar código: usa el archivo d
   3 aleaciones de andesita abajo.
 
 ## Batería
-- Guarda hasta 1.000.000 FE. Entra por cualquier cara y sale por la del borne de cobre,
-  que mira hacia el bloque contra el que la colocas.
+- Guarda hasta 1.000.000 FE. Entra por cualquier cara y sale por la del borne de cobre.
+- Al colocarla, el borne (la salida) apunta hacia donde miras. Agachado puede apuntar arriba o abajo,
+  y con la llave inglesa de Create se gira después. Las gafas dicen hacia dónde sale.
 - La barra verde del lateral enseña lo llena que está. Al romperla conserva su energía.
 - Receta: hierro en las esquinas, cobre en los lados y un bloque de redstone en el centro.
 
 ## Medidor de energía
 - Va en medio de un cable. Colócalo mirando hacia donde va la energía: entra por detrás y sale por la flecha.
+  Agachado puede apuntar arriba o abajo, y se gira con la llave inglesa de Create. Las gafas dicen por dónde entra y sale.
+- No necesita palanca ni redstone para funcionar.
 - La aguja y las gafas muestran los FE/t que pasan. Un comparador pegado da más señal cuanta más energía pasa
   (15 a partir de 1.000 FE/t, configurable).
 - Receta: un tubo de electrones arriba, y debajo cable + casing de andesita + cable.

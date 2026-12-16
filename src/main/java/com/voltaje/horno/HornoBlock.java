@@ -1,5 +1,6 @@
 package com.voltaje.horno;
 
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import com.voltaje.VoltajeBlockEntityTypes;
 
@@ -27,7 +28,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * - Clic derecho con la mano vacía: saca lo que ya está fundido.
  * - Tolvas, embudos y brazos de Create: meten por arriba y los lados, sacan por abajo.
  */
-public class HornoBlock extends Block implements IBE<HornoBlockEntity> {
+public class HornoBlock extends Block implements IWrenchable, IBE<HornoBlockEntity> {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;

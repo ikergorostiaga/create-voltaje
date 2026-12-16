@@ -1,5 +1,6 @@
 package com.voltaje.medidor;
 
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import com.voltaje.VoltajeBlockEntityTypes;
 
@@ -20,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * (la cara con la flecha), y el medidor enseña cuántos FE/t pasan.
  * Un comparador pegado a él da más señal cuanta más energía pasa.
  */
-public class MedidorBlock extends Block implements IBE<MedidorBlockEntity> {
+public class MedidorBlock extends Block implements IWrenchable, IBE<MedidorBlockEntity> {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     /** Posición de la aguja del dial, de 0 a 4. */
@@ -36,10 +37,17 @@ public class MedidorBlock extends Block implements IBE<MedidorBlockEntity> {
         builder.add(FACING, NIVEL);
     }
 
-    /** La salida mira hacia donde mira el jugador al colocarlo (la energía va "hacia delante"). */
+    /**
+     * La salida apunta hacia donde miras al colocarlo (hacia delante).
+     * Si estás agachado también puede apuntar hacia arriba o hacia abajo.
+     * Con la llave inglesa de Create se puede girar después.
+     */
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection());
+        Direction dir = context.getPlayer() != null && context.getPlayer().isShiftKeyDown()
+                ? context.getNearestLookingDirection()
+                : context.getHorizontalDirection();
+        return defaultBlockState().setValue(FACING, dir);
     }
 
     @Override

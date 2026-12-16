@@ -1,5 +1,6 @@
 package com.voltaje.bateria;
 
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.foundation.block.IBE;
 import com.voltaje.VoltajeBlockEntityTypes;
 
@@ -17,7 +18,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * Batería: guarda FE. Recibe energía por todas las caras menos una,
  * y la suelta por la cara de salida (la que tiene el borne de cobre).
  */
-public class BateriaBlock extends Block implements IBE<BateriaBlockEntity> {
+public class BateriaBlock extends Block implements IWrenchable, IBE<BateriaBlockEntity> {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     /** Cuánto de llena está, de 0 (vacía) a 4 (llena). Cambia la textura. */
@@ -33,10 +34,17 @@ public class BateriaBlock extends Block implements IBE<BateriaBlockEntity> {
         builder.add(FACING, CHARGE);
     }
 
-    /** La salida mira hacia el bloque contra el que la colocas. */
+    /**
+     * La salida apunta hacia donde miras al colocarlo (hacia delante).
+     * Si estás agachado también puede apuntar hacia arriba o hacia abajo.
+     * Con la llave inglesa de Create se puede girar después.
+     */
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getClickedFace().getOpposite());
+        Direction dir = context.getPlayer() != null && context.getPlayer().isShiftKeyDown()
+                ? context.getNearestLookingDirection()
+                : context.getHorizontalDirection();
+        return defaultBlockState().setValue(FACING, dir);
     }
 
     @Override

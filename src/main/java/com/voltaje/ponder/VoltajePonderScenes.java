@@ -151,7 +151,7 @@ public class VoltajePonderScenes {
                 .pointAt(util.vector().topOf(battery));
         scene.idle(80);
         scene.overlay().showText(70)
-                .text("...y sale por la cara del borne de cobre, que mira hacia el bloque contra el que la colocas")
+                .text("...y sale por la cara del borne de cobre, que apunta hacia donde miras al colocarla")
                 .placeNearTarget()
                 .pointAt(util.vector().blockSurface(battery, Direction.EAST));
         scene.idle(80);

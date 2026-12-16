@@ -126,6 +126,9 @@ public class MedidorBlockEntity extends SmartBlockEntity implements IHaveGoggleI
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    Medidor de energía").withStyle(ChatFormatting.WHITE));
+        Direction out = getBlockState().getValue(MedidorBlock.FACING);
+        tooltip.add(Component.literal("    Entra por: " + com.voltaje.Direcciones.nombre(out.getOpposite())
+                + "  ·  Sale por: " + com.voltaje.Direcciones.nombre(out)).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Pasando: " + flow + " FE/t").withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("    Total: " + total + " FE").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Señal de redstone: " + getRedstoneSignal()).withStyle(ChatFormatting.RED));
