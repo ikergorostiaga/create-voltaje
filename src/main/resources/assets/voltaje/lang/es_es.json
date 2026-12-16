@@ -4,5 +4,9 @@
   "itemGroup.voltaje": "Create: Voltaje",
   "voltaje.motor_electrico.velocidad": "Velocidad de giro",
   "block.voltaje.cable": "Cable de cobre",
-  "block.voltaje.calentador": "Calentador eléctrico"
+  "block.voltaje.calentador": "Calentador eléctrico",
+  "block.voltaje.bateria": "Batería",
+  "block.voltaje.medidor": "Medidor de energía",
+  "block.voltaje.horno_electrico": "Horno eléctrico",
+  "block.voltaje.bobina_tesla": "Bobina Tesla"
 }

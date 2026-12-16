@@ -3,6 +3,7 @@ package com.voltaje.dinamo;
 import java.util.List;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.voltaje.VoltajeConfig;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -22,12 +23,12 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
  */
 public class DinamoBlockEntity extends KineticBlockEntity {
 
-    /** FE generados por tick por cada RPM. A 64 RPM: 64 FE/tick. */
-    public static final int FE_PER_RPM = 1;
-    public static final int CAPACITY = 100_000;
-    public static final int MAX_OUTPUT = 1_000;
+    /** FE que puede sacar por cada cara en un tick. */
+    public static final int MAX_OUTPUT = 10_000;
 
-    private final DinamoEnergyStorage energy = new DinamoEnergyStorage(CAPACITY, MAX_OUTPUT);
+    // Cuánto genera y cuánto guarda se cambia en config/voltaje-common.toml
+    private final DinamoEnergyStorage energy =
+            new DinamoEnergyStorage(VoltajeConfig.get(VoltajeConfig.DINAMO_CAPACITY), MAX_OUTPUT);
     private int lastGenerated = 0;
     /** Cada cuántos ticks se manda la energía al jugador para que las gafas la muestren al día. */
     private int syncTimer = 0;
@@ -49,7 +50,7 @@ public class DinamoBlockEntity extends KineticBlockEntity {
         // 1. Generar energía si gira y la red no está sobrecargada
         int generated = 0;
         if (getSpeed() != 0 && !isOverStressed()) {
-            generated = (int) (Math.abs(getSpeed()) * FE_PER_RPM);
+            generated = (int) (Math.abs(getSpeed()) * VoltajeConfig.get(VoltajeConfig.DINAMO_FE_PER_RPM));
             energy.generate(generated);
         }
         if (generated != lastGenerated) {
@@ -84,7 +85,7 @@ public class DinamoBlockEntity extends KineticBlockEntity {
         super.addToGoggleTooltip(tooltip, isPlayerSneaking);
         tooltip.add(Component.literal("    Dínamo").withStyle(ChatFormatting.WHITE));
         tooltip.add(Component.literal("    Generando: " + lastGenerated + " FE/t").withStyle(ChatFormatting.AQUA));
-        tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + CAPACITY + " FE")
+        tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + energy.getMaxEnergyStored() + " FE")
                 .withStyle(ChatFormatting.GRAY));
         return true;
     }

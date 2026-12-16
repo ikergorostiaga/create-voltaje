@@ -3,6 +3,10 @@
     "voltaje:dinamo",
     "voltaje:motor_electrico",
     "voltaje:calentador",
-    "voltaje:cable"
+    "voltaje:cable",
+    "voltaje:bateria",
+    "voltaje:medidor",
+    "voltaje:horno_electrico",
+    "voltaje:bobina_tesla"
   ]
 }

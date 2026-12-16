@@ -8,6 +8,7 @@ import com.simibubi.create.content.kinetics.motor.KineticScrollValueBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.ValueBoxTransform;
 import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour;
+import com.voltaje.VoltajeConfig;
 
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import net.createmod.catnip.math.AngleHelper;
@@ -32,14 +33,12 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
  */
 public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
 
-    /** FE que gasta por tick por cada RPM. A 64 RPM: 128 FE/tick. */
-    public static final int FE_PER_RPM = 2;
-    public static final int CAPACITY = 50_000;
-    public static final int MAX_INPUT = 2_000;
+    /** FE que puede recibir por tick (de todas las caras juntas). */
+    public static final int MAX_INPUT = 10_000;
     public static final int DEFAULT_SPEED = 32;
     public static final int MAX_SPEED = 256;
 
-    private final MotorEnergyStorage energy = new MotorEnergyStorage(CAPACITY, MAX_INPUT);
+    private final MotorEnergyStorage energy = new MotorEnergyStorage(VoltajeConfig.get(VoltajeConfig.MOTOR_CAPACITY), MAX_INPUT);
     public ScrollValueBehaviour generatedSpeed;
     /** true si tiene energía suficiente para girar. */
     private boolean running = false;
@@ -73,7 +72,7 @@ public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
 
     /** FE por tick que gasta a la velocidad elegida. */
     public int getConsumption() {
-        return Math.abs(generatedSpeed.getValue()) * FE_PER_RPM;
+        return Math.abs(generatedSpeed.getValue()) * VoltajeConfig.get(VoltajeConfig.MOTOR_FE_PER_RPM);
     }
 
     @Override
@@ -115,7 +114,7 @@ public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
         else
             tooltip.add(Component.literal("    Sin energía (necesita " + getConsumption() + " FE/t)")
                     .withStyle(ChatFormatting.RED));
-        tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + CAPACITY + " FE")
+        tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + energy.getMaxEnergyStored() + " FE")
                 .withStyle(ChatFormatting.GRAY));
         return true;
     }

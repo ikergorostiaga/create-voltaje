@@ -6,6 +6,7 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.voltaje.VoltajeConfig;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -20,10 +21,6 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 
 public class CalentadorBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
 
-    /** FE por tick en modo "calentado" (como un quemador de blaze con carbón). */
-    public static final int COST_HEATED = 30;
-    /** FE por tick en modo "supercalentado" (como un quemador de blaze con pastel de blaze). */
-    public static final int COST_SUPERHEATED = 120;
     public static final int CAPACITY = 20_000;
     public static final int MAX_INPUT = 1_000;
     /** Para encenderse necesita energía para este número de ticks (así no parpadea). */
@@ -46,14 +43,14 @@ public class CalentadorBlockEntity extends SmartBlockEntity implements IHaveGogg
     }
 
     public int getCost() {
-        return superheat ? COST_SUPERHEATED : COST_HEATED;
+        return VoltajeConfig.get(superheat ? VoltajeConfig.CALENTADOR_COST_SUPERHEATED : VoltajeConfig.CALENTADOR_COST_HEATED);
     }
 
     public void toggleMode(Player player) {
         superheat = !superheat;
         player.displayClientMessage(Component.literal(superheat
-                ? "Modo: supercalentado (" + COST_SUPERHEATED + " FE/t)"
-                : "Modo: calentado (" + COST_HEATED + " FE/t)")
+                ? "Modo: supercalentado (" + getCost() + " FE/t)"
+                : "Modo: calentado (" + getCost() + " FE/t)")
                 .withStyle(superheat ? ChatFormatting.AQUA : ChatFormatting.GOLD), true);
         setChanged();
         sendData();
@@ -69,7 +66,7 @@ public class CalentadorBlockEntity extends SmartBlockEntity implements IHaveGogg
         HeatLevel current = state.getValue(CalentadorBlock.HEAT_LEVEL);
         boolean on = current != HeatLevel.NONE;
         int cost = getCost();
-        int needed = on ? cost : cost * START_TICKS;
+        int needed = on ? cost : Math.min(CAPACITY, Math.max(1, cost * START_TICKS));
 
         HeatLevel target = HeatLevel.NONE;
         if (energy.getEnergyStored() >= needed) {

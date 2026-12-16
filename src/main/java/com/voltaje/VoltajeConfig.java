@@ -1,0 +1,95 @@
+package com.voltaje;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/**
+ * Archivo de configuración: config/voltaje-common.toml (se crea la primera vez que abres el juego).
+ * Cambia los números ahí y reinicia el juego/mundo para aplicarlos.
+ */
+public class VoltajeConfig {
+
+    public static final ModConfigSpec SPEC;
+
+    public static final ModConfigSpec.IntValue DINAMO_FE_PER_RPM;
+    public static final ModConfigSpec.DoubleValue DINAMO_STRESS_PER_RPM;
+    public static final ModConfigSpec.IntValue DINAMO_CAPACITY;
+
+    public static final ModConfigSpec.IntValue MOTOR_FE_PER_RPM;
+    public static final ModConfigSpec.DoubleValue MOTOR_STRESS_PER_RPM;
+    public static final ModConfigSpec.IntValue MOTOR_CAPACITY;
+
+    public static final ModConfigSpec.IntValue CABLE_MAX_TRANSFER;
+
+    public static final ModConfigSpec.IntValue CALENTADOR_COST_HEATED;
+    public static final ModConfigSpec.IntValue CALENTADOR_COST_SUPERHEATED;
+
+    public static final ModConfigSpec.IntValue BATERIA_CAPACITY;
+    public static final ModConfigSpec.IntValue BATERIA_MAX_TRANSFER;
+
+    public static final ModConfigSpec.IntValue MEDIDOR_REDSTONE_MAX;
+
+    public static final ModConfigSpec.IntValue HORNO_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue HORNO_TICKS_PER_ITEM;
+
+    public static final ModConfigSpec.IntValue TESLA_FE_PER_ZAP;
+    public static final ModConfigSpec.DoubleValue TESLA_DAMAGE;
+    public static final ModConfigSpec.IntValue TESLA_RANGE;
+    public static final ModConfigSpec.IntValue TESLA_CHARGE_PER_TICK;
+
+    static {
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+
+        b.push("dinamo");
+        DINAMO_FE_PER_RPM = b.comment("FE por tick que genera por cada RPM").defineInRange("fePorRpm", 1, 0, 1000);
+        DINAMO_STRESS_PER_RPM = b.comment("Estres (SU) que consume por cada RPM").defineInRange("estresPorRpm", 8.0, 0.0, 10000.0);
+        DINAMO_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 100_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("motor_electrico");
+        MOTOR_FE_PER_RPM = b.comment("FE por tick que gasta por cada RPM").defineInRange("fePorRpm", 2, 0, 1000);
+        MOTOR_STRESS_PER_RPM = b.comment("Estres (SU) que aporta por cada RPM").defineInRange("estresPorRpm", 8.0, 0.0, 10000.0);
+        MOTOR_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 50_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("cable");
+        CABLE_MAX_TRANSFER = b.comment("FE por tick que puede pasar por cada entrada de una red de cables").defineInRange("maxTransferencia", 10_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("calentador");
+        CALENTADOR_COST_HEATED = b.comment("FE por tick en modo calentado").defineInRange("costeCalentado", 30, 0, 100_000);
+        CALENTADOR_COST_SUPERHEATED = b.comment("FE por tick en modo supercalentado").defineInRange("costeSupercalentado", 120, 0, 100_000);
+        b.pop();
+
+        b.push("bateria");
+        BATERIA_CAPACITY = b.comment("FE que puede guardar").defineInRange("capacidad", 1_000_000, 1, Integer.MAX_VALUE);
+        BATERIA_MAX_TRANSFER = b.comment("FE por tick que puede entrar o salir").defineInRange("maxTransferencia", 2_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("medidor");
+        MEDIDOR_REDSTONE_MAX = b.comment("FE/t con los que el medidor da la senal de redstone maxima (15)").defineInRange("feParaRedstoneMaxima", 1_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("horno_electrico");
+        HORNO_FE_PER_TICK = b.comment("FE por tick mientras funde").defineInRange("fePorTick", 20, 0, 100_000);
+        HORNO_TICKS_PER_ITEM = b.comment("Ticks que tarda en fundir un objeto (un horno normal tarda 200)").defineInRange("ticksPorObjeto", 100, 1, 10_000);
+        b.pop();
+
+        b.push("bobina_tesla");
+        TESLA_FE_PER_ZAP = b.comment("FE que gasta cada rayo").defineInRange("fePorRayo", 2_000, 0, Integer.MAX_VALUE);
+        TESLA_DAMAGE = b.comment("Dano de cada rayo (2 = un corazon)").defineInRange("dano", 6.0, 0.0, 1000.0);
+        TESLA_RANGE = b.comment("Alcance en bloques").defineInRange("alcance", 8, 1, 32);
+        TESLA_CHARGE_PER_TICK = b.comment("FE por tick que da a cada objeto cargable de los jugadores cercanos").defineInRange("cargaPorTick", 500, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        SPEC = b.build();
+    }
+
+    /** Lee un valor; si el archivo aun no se ha cargado, usa el valor por defecto. */
+    public static int get(ModConfigSpec.IntValue v) {
+        return SPEC.isLoaded() ? v.get() : v.getDefault();
+    }
+
+    public static double get(ModConfigSpec.DoubleValue v) {
+        return SPEC.isLoaded() ? v.get() : v.getDefault();
+    }
+}

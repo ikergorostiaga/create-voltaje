@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "voltaje:block/medidor_dial_2",
+    "north": "voltaje:block/medidor_salida",
+    "south": "voltaje:block/medidor_entrada",
+    "east": "voltaje:block/medidor_dial_2",
+    "west": "voltaje:block/medidor_dial_2",
+    "up": "voltaje:block/medidor_dial_2",
+    "down": "voltaje:block/medidor_dial_2"
+  }
+}

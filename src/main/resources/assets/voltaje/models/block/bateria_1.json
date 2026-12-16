@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "voltaje:block/bateria_1",
+    "north": "voltaje:block/bateria_salida",
+    "south": "voltaje:block/bateria_1",
+    "east": "voltaje:block/bateria_1",
+    "west": "voltaje:block/bateria_1",
+    "up": "voltaje:block/bateria_1",
+    "down": "voltaje:block/bateria_1"
+  }
+}

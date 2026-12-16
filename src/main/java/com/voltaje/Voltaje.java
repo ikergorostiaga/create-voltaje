@@ -9,6 +9,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.voltaje.cable.CableEnergyHandler;
@@ -40,6 +41,10 @@ public class Voltaje {
                         output.accept(VoltajeBlocks.MOTOR_ELECTRICO.get());
                         output.accept(VoltajeBlocks.CABLE.get());
                         output.accept(VoltajeBlocks.CALENTADOR.get());
+                        output.accept(VoltajeBlocks.BATERIA.get());
+                        output.accept(VoltajeBlocks.MEDIDOR.get());
+                        output.accept(VoltajeBlocks.HORNO.get());
+                        output.accept(VoltajeBlocks.TESLA.get());
                     })
                     .build());
 
@@ -50,6 +55,7 @@ public class Voltaje {
         VoltajeBlockEntityTypes.register();
         CREATIVE_TABS.register(modEventBus);
 
+        modContainer.registerConfig(ModConfig.Type.COMMON, VoltajeConfig.SPEC);
         modEventBus.addListener(this::registerCapabilities);
     }
 
@@ -66,6 +72,26 @@ public class Voltaje {
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 VoltajeBlockEntityTypes.CALENTADOR.get(),
+                (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                VoltajeBlockEntityTypes.BATERIA.get(),
+                (be, side) -> be.getEnergyStorage(side));
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                VoltajeBlockEntityTypes.MEDIDOR.get(),
+                (be, side) -> be.getEnergyStorage(side));
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                VoltajeBlockEntityTypes.HORNO.get(),
+                (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                VoltajeBlockEntityTypes.HORNO.get(),
+                (be, side) -> be.getItemHandler(side));
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                VoltajeBlockEntityTypes.TESLA.get(),
                 (be, side) -> be.getEnergyStorage());
         // Los cables no tienen "block entity": la energía se reparte al momento.
         event.registerBlock(

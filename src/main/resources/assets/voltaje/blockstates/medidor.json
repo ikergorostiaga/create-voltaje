@@ -1,0 +1,119 @@
+{
+  "variants": {
+    "facing=north,nivel=0": {
+      "model": "voltaje:block/medidor_0"
+    },
+    "facing=east,nivel=0": {
+      "model": "voltaje:block/medidor_0",
+      "y": 90
+    },
+    "facing=south,nivel=0": {
+      "model": "voltaje:block/medidor_0",
+      "y": 180
+    },
+    "facing=west,nivel=0": {
+      "model": "voltaje:block/medidor_0",
+      "y": 270
+    },
+    "facing=up,nivel=0": {
+      "model": "voltaje:block/medidor_0",
+      "x": 270
+    },
+    "facing=down,nivel=0": {
+      "model": "voltaje:block/medidor_0",
+      "x": 90
+    },
+    "facing=north,nivel=1": {
+      "model": "voltaje:block/medidor_1"
+    },
+    "facing=east,nivel=1": {
+      "model": "voltaje:block/medidor_1",
+      "y": 90
+    },
+    "facing=south,nivel=1": {
+      "model": "voltaje:block/medidor_1",
+      "y": 180
+    },
+    "facing=west,nivel=1": {
+      "model": "voltaje:block/medidor_1",
+      "y": 270
+    },
+    "facing=up,nivel=1": {
+      "model": "voltaje:block/medidor_1",
+      "x": 270
+    },
+    "facing=down,nivel=1": {
+      "model": "voltaje:block/medidor_1",
+      "x": 90
+    },
+    "facing=north,nivel=2": {
+      "model": "voltaje:block/medidor_2"
+    },
+    "facing=east,nivel=2": {
+      "model": "voltaje:block/medidor_2",
+      "y": 90
+    },
+    "facing=south,nivel=2": {
+      "model": "voltaje:block/medidor_2",
+      "y": 180
+    },
+    "facing=west,nivel=2": {
+      "model": "voltaje:block/medidor_2",
+      "y": 270
+    },
+    "facing=up,nivel=2": {
+      "model": "voltaje:block/medidor_2",
+      "x": 270
+    },
+    "facing=down,nivel=2": {
+      "model": "voltaje:block/medidor_2",
+      "x": 90
+    },
+    "facing=north,nivel=3": {
+      "model": "voltaje:block/medidor_3"
+    },
+    "facing=east,nivel=3": {
+      "model": "voltaje:block/medidor_3",
+      "y": 90
+    },
+    "facing=south,nivel=3": {
+      "model": "voltaje:block/medidor_3",
+      "y": 180
+    },
+    "facing=west,nivel=3": {
+      "model": "voltaje:block/medidor_3",
+      "y": 270
+    },
+    "facing=up,nivel=3": {
+      "model": "voltaje:block/medidor_3",
+      "x": 270
+    },
+    "facing=down,nivel=3": {
+      "model": "voltaje:block/medidor_3",
+      "x": 90
+    },
+    "facing=north,nivel=4": {
+      "model": "voltaje:block/medidor_4"
+    },
+    "facing=east,nivel=4": {
+      "model": "voltaje:block/medidor_4",
+      "y": 90
+    },
+    "facing=south,nivel=4": {
+      "model": "voltaje:block/medidor_4",
+      "y": 180
+    },
+    "facing=west,nivel=4": {
+      "model": "voltaje:block/medidor_4",
+      "y": 270
+    },
+    "facing=up,nivel=4": {
+      "model": "voltaje:block/medidor_4",
+      "x": 270
+    },
+    "facing=down,nivel=4": {
+      "model": "voltaje:block/medidor_4",
+      "x": 90
+    }
+  }
+}

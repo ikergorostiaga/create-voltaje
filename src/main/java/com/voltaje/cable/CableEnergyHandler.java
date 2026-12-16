@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.voltaje.VoltajeConfig;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -17,8 +19,6 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
  */
 public class CableEnergyHandler implements IEnergyStorage {
 
-    /** FE por tick que puede pasar por una entrada de la red. */
-    public static final int MAX_TRANSFER = 10_000;
 
     /** Evita bucles infinitos si una máquina devuelve la energía al cable en el mismo momento. */
     private static final ThreadLocal<Boolean> BUSY = ThreadLocal.withInitial(() -> false);
@@ -56,7 +56,7 @@ public class CableEnergyHandler implements IEnergyStorage {
                 return 0;
 
             // Primera vuelta: a partes iguales. Segunda vuelta: lo que sobre, al que aún quepa.
-            int remaining = Math.min(maxReceive, MAX_TRANSFER);
+            int remaining = Math.min(maxReceive, VoltajeConfig.get(VoltajeConfig.CABLE_MAX_TRANSFER));
             int total = 0;
             for (int i = 0; i < targets.size() && remaining > 0; i++) {
                 int share = Math.max(1, remaining / (targets.size() - i));
@@ -89,7 +89,7 @@ public class CableEnergyHandler implements IEnergyStorage {
 
     @Override
     public int getMaxEnergyStored() {
-        return MAX_TRANSFER;
+        return VoltajeConfig.get(VoltajeConfig.CABLE_MAX_TRANSFER);
     }
 
     @Override

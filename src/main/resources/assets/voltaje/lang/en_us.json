@@ -4,5 +4,9 @@
   "itemGroup.voltaje": "Create: Voltaje",
   "voltaje.motor_electrico.velocidad": "Rotation speed",
   "block.voltaje.cable": "Copper Cable",
-  "block.voltaje.calentador": "Electric Heater"
+  "block.voltaje.calentador": "Electric Heater",
+  "block.voltaje.bateria": "Battery",
+  "block.voltaje.medidor": "Energy Meter",
+  "block.voltaje.horno_electrico": "Electric Furnace",
+  "block.voltaje.bobina_tesla": "Tesla Coil"
 }
