@@ -1,9 +1,11 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "voltaje:block/cable_superconductor",
     "cable": "voltaje:block/cable_superconductor",
-    "end": "voltaje:block/cable_superconductor_end"
+    "end": "voltaje:block/cable_superconductor_end",
+    "g": "voltaje:block/cable_superconductor_brillo"
   },
   "elements": [
     {
@@ -25,16 +27,114 @@
           "texture": "#end"
         },
         "east": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ]
         },
         "west": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ]
         },
         "up": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "rotation": 90
         },
         "down": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        0
+      ],
+      "to": [
+        10,
+        10,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#g",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#g",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#g",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "rotation": 90,
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#g",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "rotation": 90,
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
         }
       }
     }

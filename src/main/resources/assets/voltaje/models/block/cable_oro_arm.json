@@ -23,16 +23,42 @@
           "cullface": "north"
         },
         "east": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            10,
+            6,
+            16,
+            10
+          ]
         },
         "west": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            6,
+            10
+          ]
         },
         "up": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            6,
+            10
+          ],
+          "rotation": 90
         },
         "down": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            6,
+            10
+          ],
+          "rotation": 90
         }
       }
     }

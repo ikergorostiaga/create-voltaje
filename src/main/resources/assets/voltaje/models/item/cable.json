@@ -25,16 +25,42 @@
           "texture": "#end"
         },
         "east": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ]
         },
         "west": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ]
         },
         "up": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "rotation": 90
         },
         "down": {
-          "texture": "#cable"
+          "texture": "#cable",
+          "uv": [
+            0,
+            6,
+            16,
+            10
+          ],
+          "rotation": 90
         }
       }
     }
