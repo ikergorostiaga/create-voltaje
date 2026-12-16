@@ -54,13 +54,17 @@ El archivo sale en `build/libs/`.
 | `src/main/java/com/voltaje/motor/` | El motor eléctrico: gasta FE y genera rotación |
 | `src/main/java/com/voltaje/cable/` | Los cables y cómo reparten la energía |
 | `src/main/java/com/voltaje/calentador/` | El calentador eléctrico para las cubetas |
+| `src/main/java/com/voltaje/bateria/`, `medidor/`, `horno/`, `tesla/` | El resto de máquinas |
+| `src/main/java/com/voltaje/ponder/` | Las escenas de ayuda (Ponder) |
+| `src/main/java/com/voltaje/VoltajeConfig.java` | Las opciones del archivo de configuración |
+| `src/main/resources/assets/voltaje/ponder/` | Las estructuras que salen en las escenas |
 | `src/main/java/com/voltaje/client/EjeGiratorioRenderer.java` | Dibuja el eje girando dentro de los bloques |
 | `src/main/resources/assets/voltaje/` | Modelos, texturas e idiomas |
 | `src/main/resources/data/voltaje/` | Receta y lo que suelta al romperlo |
 | `gradle.properties` | Versiones de Minecraft, NeoForge y Create |
 
-Para cambiar el equilibrio del mod, toca `DINAMO_STRESS_IMPACT` en `VoltajeBlocks.java`
-y `FE_PER_RPM` en `DinamoBlockEntity.java` (y lo mismo en `MotorElectricoBlockEntity.java`).
+Para cambiar el equilibrio del mod no hace falta tocar código: usa el archivo de configuración
+(los valores por defecto están en `VoltajeConfig.java`).
 
 ## Cable de cobre
 - Se conecta solo a otros cables y a cualquier bloque con energía FE (de este mod o de otros).
@@ -78,6 +82,35 @@ y `FE_PER_RPM` en `DinamoBlockEntity.java` (y lo mismo en `MotorElectricoBlockEn
 - Receta: 3 lingotes de cobre arriba, redstone + quemador de blaze vacío + redstone en medio,
   3 aleaciones de andesita abajo.
 
-## Siguientes pasos posibles
-- Una batería para guardar energía.
-- Que el dínamo o el motor salgan en el Ponder de Create (las escenas de ayuda con la W).
+## Batería
+- Guarda hasta 1.000.000 FE. Entra por cualquier cara y sale por la del borne de cobre,
+  que mira hacia el bloque contra el que la colocas.
+- La barra verde del lateral enseña lo llena que está. Al romperla conserva su energía.
+- Receta: hierro en las esquinas, cobre en los lados y un bloque de redstone en el centro.
+
+## Medidor de energía
+- Va en medio de un cable. Colócalo mirando hacia donde va la energía: entra por detrás y sale por la flecha.
+- La aguja y las gafas muestran los FE/t que pasan. Un comparador pegado da más señal cuanta más energía pasa
+  (15 a partir de 1.000 FE/t, configurable).
+- Receta: un tubo de electrones arriba, y debajo cable + casing de andesita + cable.
+
+## Horno eléctrico
+- Funde lo mismo que un horno normal, gastando 20 FE/t y el doble de rápido. No tiene pantalla:
+  clic derecho con un objeto para meterlo, con la mano vacía para sacar lo fundido (y la experiencia).
+- Tolvas, embudos y brazos de Create: meten por arriba y los lados, sacan por abajo.
+- Receta: un horno rodeado de 7 lingotes de cobre y una redstone abajo en el centro.
+
+## Bobina Tesla
+- Cada segundo lanza un rayo (2.000 FE, 3 corazones de daño) al monstruo más cercano a 8 bloques.
+- Carga los objetos eléctricos de otros mods que lleven los jugadores cercanos.
+- Con una señal de redstone se apaga.
+- Receta: pararrayos arriba, bloque de cobre + tubo de electrones + bloque de cobre en medio,
+  hierro + casing de andesita + hierro abajo.
+
+## Escenas de ayuda (Ponder)
+Mantén la **W** con el ratón encima de cualquier bloque del mod para ver una escena animada que lo explica,
+igual que con los bloques de Create.
+
+## Configuración
+Al abrir el juego se crea `config/voltaje-common.toml`. Ahí puedes cambiar casi todos los números
+(FE por RPM, estrés, consumos, capacidades, daño de la bobina...). Reinicia el juego para aplicarlos.
