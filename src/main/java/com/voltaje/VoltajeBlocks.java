@@ -503,8 +503,8 @@ public class VoltajeBlocks {
             .build()
             .register();
 
-    public static final BlockEntry<Block> REACTOR_CARCASA = Voltaje.REGISTRATE
-            .block("reactor_carcasa", Block::new)
+    public static final BlockEntry<com.voltaje.reactor.ReactorCarcasaBlock> REACTOR_CARCASA = Voltaje.REGISTRATE
+            .block("reactor_carcasa", com.voltaje.reactor.ReactorCarcasaBlock::new)
             .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
                     .strength(5.0f, 12.0f)
                     .sound(SoundType.NETHERITE_BLOCK)
@@ -513,8 +513,8 @@ public class VoltajeBlocks {
             .build()
             .register();
 
-    public static final BlockEntry<net.minecraft.world.level.block.TransparentBlock> REACTOR_CRISTAL = Voltaje.REGISTRATE
-            .block("reactor_cristal", net.minecraft.world.level.block.TransparentBlock::new)
+    public static final BlockEntry<com.voltaje.reactor.ReactorCristalBlock> REACTOR_CRISTAL = Voltaje.REGISTRATE
+            .block("reactor_cristal", com.voltaje.reactor.ReactorCristalBlock::new)
             .properties(p -> p.mapColor(MapColor.NONE)
                     .strength(3.0f, 12.0f)
                     .sound(SoundType.GLASS)

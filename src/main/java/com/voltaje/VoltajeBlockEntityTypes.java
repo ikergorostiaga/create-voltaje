@@ -238,6 +238,12 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.REACTOR_CONTROLADOR)
             .register();
 
+    /** Carcasa y cristal del reactor: solo pasan el hidrógeno y la energía al controlador. */
+    public static final BlockEntityEntry<com.voltaje.reactor.ReactorCarcasaBlockEntity> REACTOR_CARCASA = Voltaje.REGISTRATE
+            .blockEntity("reactor_carcasa", com.voltaje.reactor.ReactorCarcasaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.REACTOR_CARCASA, VoltajeBlocks.REACTOR_CRISTAL)
+            .register();
+
     public static final BlockEntityEntry<com.voltaje.invernadero.InvernaderoBlockEntity> INVERNADERO = Voltaje.REGISTRATE
             .blockEntity("invernadero", com.voltaje.invernadero.InvernaderoBlockEntity::new)
             .validBlocks(VoltajeBlocks.INVERNADERO)

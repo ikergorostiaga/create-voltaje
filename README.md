@@ -296,6 +296,8 @@ Cada viaje gasta 500 FE + 50 FE por bloque; el motor se carga por cable mientras
 Cubo hueco de 3x3x3 de **Carcasa del reactor** (o **Cristal del reactor**) con el **Controlador** en el centro de una
 cara, mirando hacia fuera, y el centro vacío. Se enciende con 1.000.000 FE guardados (le llegan por cable a la carcasa) y
 luego quema 20 mB/t de hidrógeno dando 4.000 FE/t por todos sus lados. Sin hidrógeno o con redstone se apaga.
+El hidrógeno entra con tuberías de Create (y una bomba) por cualquier bloque de carcasa, cristal o el controlador.
+Para encenderse necesita al menos 400 mB dentro.
 
 ## Invernadero eléctrico
 Semillas, brotes o plantas en sus 3 huecos: sin gastarlas, cada 30 segundos da la cosecha. 40 FE/t.

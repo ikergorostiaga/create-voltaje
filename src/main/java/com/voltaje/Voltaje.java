@@ -311,13 +311,12 @@ public class Voltaje {
                 (be, side) -> be.getEnergyStorage());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.REACTOR.get(),
                 (be, side) -> be.getFluidHandler());
-        // La carcasa del reactor hace de puerta al controlador (energía e hidrógeno)
-        event.registerBlock(Capabilities.EnergyStorage.BLOCK,
-                (level, pos, state, be, side) -> com.voltaje.reactor.ReactorBlockEntity.desdeCarcasa(level, pos, r -> r.getEnergyStorage()),
-                VoltajeBlocks.REACTOR_CARCASA.get(), VoltajeBlocks.REACTOR_CRISTAL.get());
-        event.registerBlock(Capabilities.FluidHandler.BLOCK,
-                (level, pos, state, be, side) -> com.voltaje.reactor.ReactorBlockEntity.desdeCarcasa(level, pos, r -> r.getFluidHandler()),
-                VoltajeBlocks.REACTOR_CARCASA.get(), VoltajeBlocks.REACTOR_CRISTAL.get());
+        // La carcasa del reactor hace de puerta al controlador (energía e hidrógeno). Tiene que ser un
+        // block entity: las tuberías de Create no se enganchan a bloques sin él.
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.REACTOR_CARCASA.get(),
+                (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.REACTOR_CARCASA.get(),
+                (be, side) -> be.getFluidHandler());
         // Los cables no tienen "block entity": la energía se reparte al momento.
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,
