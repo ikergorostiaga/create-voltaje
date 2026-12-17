@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "cerrado=false,facing=north": {
+      "model": "voltaje:block/disyuntor_off"
+    },
+    "cerrado=false,facing=east": {
+      "model": "voltaje:block/disyuntor_off",
+      "y": 90
+    },
+    "cerrado=false,facing=south": {
+      "model": "voltaje:block/disyuntor_off",
+      "y": 180
+    },
+    "cerrado=false,facing=west": {
+      "model": "voltaje:block/disyuntor_off",
+      "y": 270
+    },
+    "cerrado=false,facing=up": {
+      "model": "voltaje:block/disyuntor_off",
+      "x": 270
+    },
+    "cerrado=false,facing=down": {
+      "model": "voltaje:block/disyuntor_off",
+      "x": 90
+    },
+    "cerrado=true,facing=north": {
+      "model": "voltaje:block/disyuntor_on"
+    },
+    "cerrado=true,facing=east": {
+      "model": "voltaje:block/disyuntor_on",
+      "y": 90
+    },
+    "cerrado=true,facing=south": {
+      "model": "voltaje:block/disyuntor_on",
+      "y": 180
+    },
+    "cerrado=true,facing=west": {
+      "model": "voltaje:block/disyuntor_on",
+      "y": 270
+    },
+    "cerrado=true,facing=up": {
+      "model": "voltaje:block/disyuntor_on",
+      "x": 270
+    },
+    "cerrado=true,facing=down": {
+      "model": "voltaje:block/disyuntor_on",
+      "x": 90
+    }
+  }
+}

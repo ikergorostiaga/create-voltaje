@@ -1,0 +1,20 @@
+{
+  "values": [
+    "voltaje:neon_blanco",
+    "voltaje:neon_naranja",
+    "voltaje:neon_magenta",
+    "voltaje:neon_azul_claro",
+    "voltaje:neon_amarillo",
+    "voltaje:neon_lima",
+    "voltaje:neon_rosa",
+    "voltaje:neon_gris",
+    "voltaje:neon_gris_claro",
+    "voltaje:neon_cian",
+    "voltaje:neon_morado",
+    "voltaje:neon_azul",
+    "voltaje:neon_marron",
+    "voltaje:neon_verde",
+    "voltaje:neon_rojo",
+    "voltaje:neon_negro"
+  ]
+}

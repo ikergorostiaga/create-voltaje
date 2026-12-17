@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SCS",
+    "BFB",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "voltaje:cable"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "F": {
+      "item": "minecraft:blast_furnace"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:horno_arco",
+    "count": 1
+  }
+}

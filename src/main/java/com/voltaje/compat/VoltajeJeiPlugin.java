@@ -123,6 +123,20 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeItems.IMAN.get(), "Clic derecho para encenderlo: atrae los objetos y la experiencia a 8 bloques. 5 FE por objeto.");
         info(registration, VoltajeItems.CHATARRA.get(), "Sale del reciclador. Con 9 se fabrica una caja de chatarra.");
         info(registration, VoltajeItems.CAJA_CHATARRA.get(), "Clic derecho para abrirla: da un material al azar (hierro, cobre, zinc, oro, redstone... y a veces diamante o netherita).");
+        // v0.12
+        info(registration, VoltajeBlocks.HORNO_ARCO.get(), "Hueco de arriba: lingote de hierro. Hueco de abajo: carbón o carbón vegetal. Cada pareja da un lingote de acero en 10 segundos gastando 80 FE/t.");
+        info(registration, VoltajeItems.LINGOTE_ACERO.get(), "Se hace en el Horno de arco con un lingote de hierro y un carbón. Sirve para la torreta, el replicador, los drones, la multiherramienta y el gancho.");
+        info(registration, VoltajeBlocks.RELE.get(), "Va en medio de un cable: entra por detrás y sale por delante. Solo deja pasar la energía mientras le llega una señal de redstone.");
+        info(registration, VoltajeBlocks.DISYUNTOR.get(), "Va en medio de un cable. Deja pasar hasta un límite (clic derecho para cambiarlo, de 100 a 1.000.000 FE/t). Si se le pide más durante 2 segundos, salta; clic derecho para rearmarlo.");
+        info(registration, VoltajeBlocks.TORRETA.get(), "Dispara un láser a los monstruos que ve a 16 bloques: 400 FE y 3 corazones por disparo. No ataca a jugadores ni animales. Con redstone se apaga.");
+        info(registration, VoltajeBlocks.CONGELADOR.get(), "Con agua (fuente pegada o tuberías) hace hielo. En su hueco congela: hielo → compacto → azul, cubo de agua → nieve en polvo, bola de nieve → bloque de nieve, cubo de lava → obsidiana. 30 FE/t.");
+        info(registration, VoltajeBlocks.REPLICADOR.get(), "Copia el objeto del hueco de muestra sin gastarlo. 500.000 FE por copia (poco comunes x4, raros x10, épicos x40). Lo creativo no se copia.");
+        info(registration, VoltajeBlocks.PLATAFORMA_DRONES.get(), "Emisora (roja): coge lo del cofre pegado y lo manda en dron a una receptora (verde) del mismo canal, hasta 256 bloques. Clic derecho: canal. Agachado + clic derecho: emisora/receptora. 200 FE + 10 FE por bloque.");
+        info(registration, VoltajeItems.DRON.get(), "Pieza para fabricar la Plataforma de drones. Cada plataforma emisora ya trae su dron: sale solo, lleva un montón de objetos a la receptora y vuelve.");
+        info(registration, VoltajeItems.MULTIHERRAMIENTA.get(), "Pico, hacha, pala y azada en una. 50 FE por bloque. Agachado + clic derecho al aire: modo 3x3. Clic derecho en un bloque: descorteza, ara o hace caminos.");
+        info(registration, VoltajeItems.GANCHO.get(), "Mantén clic derecho apuntando a un bloque (hasta 32 bloques): te lleva hasta allí. 20 FE/t mientras tira. Al soltar no te haces daño de caída.");
+        for (var neon : VoltajeBlocks.NEON.values())
+            info(registration, neon.get(), "Se enciende con energía (1 FE/t) y se la pasa a los tubos de neón pegados. Se puede teñir de otro color en la mesa de trabajo.");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

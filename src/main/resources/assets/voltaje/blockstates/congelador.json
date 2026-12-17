@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/congelador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/congelador_on"
+    }
+  }
+}

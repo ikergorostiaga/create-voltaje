@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/horno_arco"
+    },
+    "activa=true": {
+      "model": "voltaje:block/horno_arco_on"
+    }
+  }
+}

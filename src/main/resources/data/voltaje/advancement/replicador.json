@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:reactor",
+  "display": {
+    "icon": {
+      "id": "voltaje:replicador"
+    },
+    "title": {
+      "translate": "advancements.voltaje.replicador.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.replicador.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:replicador"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

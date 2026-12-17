@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " AH",
+    " KA",
+    "B  "
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "H": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "K": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje:gancho_electrico",
+    "count": 1
+  }
+}

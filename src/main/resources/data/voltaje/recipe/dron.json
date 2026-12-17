@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PAP",
+    "AXA",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "item": "create:propeller"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje:dron",
+    "count": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:acero",
+  "display": {
+    "icon": {
+      "id": "voltaje:plataforma_drones"
+    },
+    "title": {
+      "translate": "advancements.voltaje.drones.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.drones.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:plataforma_drones"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

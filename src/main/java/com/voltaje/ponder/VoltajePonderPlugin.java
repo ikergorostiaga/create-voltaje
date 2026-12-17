@@ -113,5 +113,20 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("terminal", VoltajePonderScenes::terminal);
         h.forComponents(VoltajeItems.MEJORA_VELOCIDAD, VoltajeItems.MEJORA_AREA, VoltajeItems.MEJORA_EFICIENCIA)
                 .addStoryBoard("mejoras", VoltajePonderScenes::mejoras);
+        // v0.12
+        h.forComponents(VoltajeBlocks.HORNO_ARCO, VoltajeItems.LINGOTE_ACERO, VoltajeBlocks.BLOQUE_ACERO)
+                .addStoryBoard("horno_arco", VoltajePonderScenes::hornoArco);
+        h.forComponents(VoltajeBlocks.RELE, VoltajeBlocks.DISYUNTOR)
+                .addStoryBoard("interruptores", VoltajePonderScenes::interruptores);
+        h.forComponents(VoltajeBlocks.TORRETA)
+                .addStoryBoard("torreta", VoltajePonderScenes::torreta);
+        h.forComponents(VoltajeBlocks.CONGELADOR)
+                .addStoryBoard("congelador", VoltajePonderScenes::congelador);
+        h.forComponents(VoltajeBlocks.REPLICADOR)
+                .addStoryBoard("replicador", VoltajePonderScenes::replicador);
+        h.forComponents(VoltajeBlocks.PLATAFORMA_DRONES, VoltajeItems.DRON)
+                .addStoryBoard("drones", VoltajePonderScenes::drones);
+        h.forComponents(VoltajeBlocks.NEON.values().toArray(new ItemProviderEntry<?, ?>[0]))
+                .addStoryBoard("neon", VoltajePonderScenes::neon);
     }
 }

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=y,encendido=true": {
+      "model": "voltaje:block/neon_rosa"
+    },
+    "axis=z,encendido=true": {
+      "model": "voltaje:block/neon_rosa",
+      "x": 90
+    },
+    "axis=x,encendido=true": {
+      "model": "voltaje:block/neon_rosa",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,encendido=false": {
+      "model": "voltaje:block/neon_rosa_apagado"
+    },
+    "axis=z,encendido=false": {
+      "model": "voltaje:block/neon_rosa_apagado",
+      "x": 90
+    },
+    "axis=x,encendido=false": {
+      "model": "voltaje:block/neon_rosa_apagado",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

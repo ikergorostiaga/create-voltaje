@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:bateria",
+  "display": {
+    "icon": {
+      "id": "voltaje:lingote_litio"
+    },
+    "title": {
+      "translate": "advancements.voltaje.litio.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.litio.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:lingote_litio"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

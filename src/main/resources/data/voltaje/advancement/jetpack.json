@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:taladro",
+  "display": {
+    "icon": {
+      "id": "voltaje:jetpack"
+    },
+    "title": {
+      "translate": "advancements.voltaje.jetpack.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.jetpack.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:jetpack"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

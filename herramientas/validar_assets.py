@@ -25,7 +25,11 @@ def cargar(p):
 
 # ids registrados en Java
 fuente = open(os.path.join(JAVA, 'VoltajeBlocks.java')).read()
-bloques = set(re.findall(r'\.block\("([a-z0-9_]+)"', fuente)) | set(re.findall(r'(?:maquina|tubo)\("([a-z0-9_]+)"', fuente))
+bloques = set(re.findall(r'\.block\("([a-z0-9_]+)"', fuente)) | set(re.findall(r'(?:maquina|tubo|interruptor)\("([a-z0-9_]+)"', fuente))
+# tubos de neón: uno por color, registrados en un bucle
+if '"neon_"' in fuente:
+    bloques.discard('neon_')
+    bloques |= {'neon_' + c for c in re.findall(r'case [A-Z_]+ -> "([a-z_]+)"', fuente)}
 fuente_i = open(os.path.join(JAVA, 'VoltajeItems.java')).read()
 objetos = set(re.findall(r'\.item\("([a-z0-9_]+)"', fuente_i))
 todos = bloques | objetos
@@ -117,6 +121,13 @@ for n in sorted(objetos):
 # recetas y etiquetas que nombran cosas del mod
 for f in glob.glob(os.path.join(RES, 'data', '**', '*.json'), recursive=True):
     txt = open(f, encoding='utf-8').read()
+    if os.sep + 'advancement' + os.sep in f:
+        logros = {os.path.splitext(x)[0] for x in os.listdir(os.path.dirname(f))}
+        txt = re.sub(r'"parent"\s*:\s*"voltaje:([a-z0-9_]+)"', lambda m: '' if m.group(1) in logros else m.group(0), txt)
+    # etiquetas propias del mod ("tag": "voltaje:x")
+    def _etq(m):
+        return '' if glob.glob(os.path.join(RES, 'data', 'voltaje', 'tags', '*', m.group(1) + '.json')) else m.group(0)
+    txt = re.sub(r'"tag"\s*:\s*"voltaje:([a-z0-9_]+)"', _etq, txt)
     for ident in re.findall(r'"voltaje:([a-z0-9_/]+)"', txt):
         if '/' in ident:
             continue

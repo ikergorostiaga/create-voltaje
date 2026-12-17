@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AEA",
+    "PXP",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "E": {
+      "item": "minecraft:nether_star"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bateria_litio"
+    }
+  },
+  "result": {
+    "id": "voltaje:replicador",
+    "count": 1
+  }
+}

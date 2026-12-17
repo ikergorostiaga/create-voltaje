@@ -57,6 +57,14 @@
     "voltaje:invernadero",
     "voltaje:reciclador",
     "voltaje:escudo",
-    "voltaje:terminal"
+    "voltaje:terminal",
+    "voltaje:horno_arco",
+    "voltaje:congelador",
+    "voltaje:replicador",
+    "voltaje:bloque_acero",
+    "voltaje:rele",
+    "voltaje:disyuntor",
+    "voltaje:torreta_laser",
+    "voltaje:plataforma_drones"
   ]
 }

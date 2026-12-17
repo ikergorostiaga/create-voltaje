@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje:dinamo"
+    },
+    "title": {
+      "translate": "advancements.voltaje.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "voltaje:textures/block/terminal_fondo.png"
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:dinamo"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

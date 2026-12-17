@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "voltaje:bloque_acero"
+    }
+  ],
+  "result": {
+    "id": "voltaje:lingote_acero",
+    "count": 9
+  }
+}

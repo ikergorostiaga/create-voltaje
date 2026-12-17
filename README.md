@@ -317,6 +317,49 @@ Pegado a un cable: clic derecho enseña las baterías de esa red, lo que entra y
 - **Radar de minerales**: clic derecho marca las menas a 16 bloques durante 10 segundos, a través de la piedra (500 FE).
 - **Imán de bolsillo**: clic derecho para encenderlo; atrae objetos y experiencia a 8 bloques (5 FE por objeto).
 
+## Acero y Horno de arco (v0.12)
+El **Horno de arco** junta un lingote de hierro (hueco de arriba) y un carbón o carbón vegetal (hueco de abajo) y da un
+**Lingote de acero** en 10 segundos (80 FE/t). Con 9 lingotes se hace un **Bloque de acero**. El acero se usa en las
+máquinas más avanzadas.
+
+## Relé y disyuntor
+Van en medio de un cable: la energía entra por detrás y sale por delante.
+- **Relé**: solo deja pasar la energía mientras le llega una señal de redstone.
+- **Disyuntor**: deja pasar hasta un límite (clic derecho para cambiarlo, de 100 a 1.000.000 FE/t). Si se le pide más
+  durante 2 segundos, salta y corta; clic derecho para rearmarlo.
+
+## Torreta láser
+Dispara a los monstruos que ve a 16 bloques (400 FE y 3 corazones por disparo). No ataca a jugadores ni animales.
+Las paredes la tapan y la redstone la apaga.
+
+## Congelador
+Con agua (una fuente pegada o tuberías de Create) hace hielo. Lo que pongas en su hueco lo congela más: hielo →
+compacto → azul, cubo de agua → nieve en polvo, bola de nieve → bloque de nieve, cubo de lava → obsidiana. 30 FE/t.
+
+## Replicador
+Copia el objeto del hueco de muestra sin gastarlo: 500.000 FE por copia normal, x4 los poco comunes, x10 los raros y
+x40 los épicos. Las copias salen limpias (sin encantamientos ni contenido) y lo creativo no se puede copiar.
+
+## Drones de transporte
+Pon una **Plataforma de drones** emisora (luz roja) junto a un cofre y otra receptora (luz verde) donde quieras recibir.
+Clic derecho cambia el canal (1 a 16) y agachado + clic derecho cambia entre emisora y receptora. La emisora suelta su
+dron solo: lleva un montón de objetos a la receptora del mismo canal (hasta 256 bloques) y vuelve. El objeto **Dron**
+es la pieza para fabricar la plataforma.
+Cada viaje cuesta 200 FE + 10 FE por bloque.
+
+## Multiherramienta y gancho eléctrico
+- **Multiherramienta**: pico, hacha, pala y azada en una (50 FE por bloque). Agachado + clic derecho al aire activa el
+  modo 3x3. Clic derecho en un bloque descorteza, ara o hace caminos.
+- **Gancho eléctrico**: mantén clic derecho apuntando a un bloque a menos de 32 bloques y te lleva hasta allí
+  (20 FE/t). No te haces daño de caída al soltar.
+
+## Tubos de neón
+16 colores. Se encienden con energía (1 FE/t) y se la pasan unos a otros, así que un letrero entero va con un solo
+cable. Un tubo se puede teñir en la mesa de trabajo.
+
+## Logros
+El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta el reactor o el replicador.
+
 ## Display Link de Create
 - Pon un Display Link de Create mirando a una batería, dínamo, motor o generador y mostrará su energía en
   una pantalla o tablón (barra, porcentaje, FE guardados o capacidad).

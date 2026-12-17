@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SIS",
+    "BTB",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "I": {
+      "item": "minecraft:packed_ice"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:congelador",
+    "count": 1
+  }
+}

@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
 /** Dibuja el dron (cuerpo y cuatro hélices girando) con su carga colgando debajo. */
 public class DronRenderer extends EntityRenderer<DronEntity> {
 
-    private static final float[][] ROTORES = { { 2.5f, 2.5f }, { 13.5f, 2.5f }, { 2.5f, 13.5f }, { 13.5f, 13.5f } };
+    private static final float[][] ROTORES = { { 3f, 3f }, { 13f, 3f }, { 3f, 13f }, { 13f, 13f } };
 
     public DronRenderer(EntityRendererProvider.Context context) {
         super(context);

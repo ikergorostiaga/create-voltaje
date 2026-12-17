@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:electrolizador",
+  "display": {
+    "icon": {
+      "id": "voltaje:reactor_controlador"
+    },
+    "title": {
+      "translate": "advancements.voltaje.reactor.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.reactor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:reactor_controlador"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

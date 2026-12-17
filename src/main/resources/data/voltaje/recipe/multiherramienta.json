@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TAH",
+    " S ",
+    " B "
+  ],
+  "key": {
+    "T": {
+      "item": "voltaje:taladro_electrico"
+    },
+    "A": {
+      "item": "minecraft:diamond_axe"
+    },
+    "H": {
+      "item": "minecraft:diamond_hoe"
+    },
+    "S": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje:multiherramienta",
+    "count": 1
+  }
+}

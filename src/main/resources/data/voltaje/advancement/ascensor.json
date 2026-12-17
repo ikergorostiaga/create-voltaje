@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:motor",
+  "display": {
+    "icon": {
+      "id": "voltaje:motor_ascensor"
+    },
+    "title": {
+      "translate": "advancements.voltaje.ascensor.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.ascensor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:motor_ascensor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

@@ -766,4 +766,107 @@ public class VoltajePonderScenes {
         texto(scene, "Velocidad: trabaja una vez más por tick. Área: amplía su zona de trabajo. Eficiencia: gasta un 20% menos de energía", util.vector().topOf(maq), true);
         texto(scene, "Al romper la máquina recuperas las mejoras. Con las gafas ves cuáles tiene puestas", util.vector().topOf(maq), false);
     }
+    // ---- v0.12 ----
+
+    public static void hornoArco(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("horno_arco", "Hacer acero en el Horno de arco");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Horno de arco funde hierro con carbón usando un arco eléctrico", util.vector().blockSurface(maq, Direction.WEST), true);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick()
+                .withItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT));
+        texto(scene, "Arriba va el lingote de hierro y abajo el carbón (o carbón vegetal). Cada pareja da un Lingote de acero", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Gasta 80 FE/t y tarda 10 segundos por lingote. Los embudos y tubos meten cada cosa en su hueco", util.vector().topOf(util.grid().at(2, 2, 2)), true);
+        texto(scene, "El acero se usa para las máquinas más avanzadas: torreta, replicador, drones...", util.vector().topOf(maq), false);
+    }
+
+    public static void interruptores(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("interruptores", "Controlar los cables: relé y disyuntor");
+        introTodo(scene, util);
+        BlockPos rele = util.grid().at(2, 1, 1);
+        BlockPos palanca = util.grid().at(2, 1, 0);
+        BlockPos lampara1 = util.grid().at(4, 1, 1);
+        BlockPos dis = util.grid().at(2, 1, 3);
+        BlockPos lampara2 = util.grid().at(4, 1, 3);
+        texto(scene, "El Relé y el Disyuntor se ponen en medio de un cable. La energía entra por detrás y sale por delante", util.vector().topOf(rele), true);
+        scene.world().modifyBlock(palanca, st -> st.setValue(net.minecraft.world.level.block.LeverBlock.POWERED, true), false);
+        scene.world().modifyBlock(rele, st -> st.setValue(com.voltaje.interruptor.InterruptorBlock.CERRADO, true), false);
+        scene.world().modifyBlock(lampara1, st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "El Relé solo deja pasar la energía mientras le llega una señal de redstone", util.vector().topOf(palanca), true);
+        scene.overlay().showControls(util.vector().topOf(dis), Pointing.DOWN, 60).rightClick();
+        texto(scene, "El Disyuntor deja pasar hasta un límite. Clic derecho para cambiarlo (de 100 a 1.000.000 FE/t)", util.vector().topOf(dis), true);
+        scene.world().modifyBlock(dis, st -> st.setValue(com.voltaje.interruptor.InterruptorBlock.CERRADO, false), false);
+        scene.world().modifyBlock(lampara2, st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, false), false);
+        texto(scene, "Si se le pide más que el límite durante 2 segundos, salta y corta. Clic derecho para rearmarlo", util.vector().topOf(dis), false);
+    }
+
+    public static void torreta(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("torreta", "Defenderse con la Torreta láser");
+        introTodo(scene, util);
+        BlockPos t = util.grid().at(2, 1, 2);
+        var zombi = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.ZOMBIE, util.vector().topOf(util.grid().at(0, 0, 0)), 135));
+        texto(scene, "La Torreta láser dispara a los monstruos que ve a menos de 16 bloques", util.vector().topOf(t), true);
+        scene.world().modifyEntity(zombi, net.minecraft.world.entity.Entity::discard);
+        texto(scene, "Cada disparo gasta 400 FE y quita 3 corazones. Nunca dispara a jugadores ni animales", util.vector().topOf(t), true);
+        texto(scene, "Necesita ver al monstruo: las paredes la tapan. Con una señal de redstone se apaga", util.vector().topOf(t), false);
+    }
+
+    public static void congelador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("congelador", "Hacer hielo con el Congelador");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        activar(scene, maq);
+        texto(scene, "El Congelador hace hielo con agua: de una fuente de agua pegada o por tuberías de Create", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick()
+                .withItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ICE));
+        texto(scene, "Lo que pongas en su hueco lo congela más: hielo → hielo compacto → hielo azul", util.vector().topOf(maq), true);
+        texto(scene, "También: cubo de agua → cubo de nieve en polvo, bola de nieve → bloque de nieve y cubo de lava → obsidiana", util.vector().topOf(util.grid().at(2, 2, 2)), false);
+    }
+
+    public static void replicador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("replicador", "Copiar objetos con el Replicador");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick()
+                .withItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND));
+        texto(scene, "El Replicador copia el objeto de su hueco de muestra, que no se gasta", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Cada copia de un objeto normal cuesta 500.000 FE. Los raros cuestan 4, 10 o 40 veces más", util.vector().topOf(util.grid().at(2, 1, 3)), true);
+        texto(scene, "Copia el objeto limpio: sin encantamientos ni contenido. Lo creativo no se puede copiar", util.vector().topOf(util.grid().at(2, 2, 2)), false);
+    }
+
+    public static void drones(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("drones", "Repartir con Drones de transporte");
+        introTodo(scene, util);
+        BlockPos emi = util.grid().at(0, 1, 2);
+        BlockPos rec = util.grid().at(4, 1, 2);
+        texto(scene, "Pon una Plataforma de drones emisora (luz roja) al lado de un cofre con lo que quieras mandar", util.vector().topOf(emi), true);
+        scene.overlay().showControls(util.vector().topOf(rec), Pointing.DOWN, 60).rightClick().whileSneaking();
+        texto(scene, "Y una receptora (luz verde) donde lo quieras recibir. Agachado + clic derecho cambia entre las dos", util.vector().topOf(rec), true);
+        scene.overlay().showControls(util.vector().topOf(rec), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Las dos tienen que estar en el mismo canal: clic derecho para cambiarlo (1 a 16)", util.vector().topOf(rec), true);
+        texto(scene, "Un dron sale volando con hasta 64 objetos, los deja en la receptora y vuelve. Cuesta 200 FE más 10 FE por bloque", util.vector().topOf(util.grid().at(2, 1, 2)), false);
+    }
+
+    public static void neon(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("neon", "Decorar con Tubos de neón");
+        introTodo(scene, util);
+        texto(scene, "Los Tubos de neón se encienden con energía: 1 FE/t cada uno", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        BlockPos[] tubos = {util.grid().at(1, 1, 2), util.grid().at(2, 1, 2), util.grid().at(3, 1, 2),
+                util.grid().at(4, 1, 2), util.grid().at(4, 2, 2), util.grid().at(4, 3, 2)};
+        for (BlockPos p : tubos) {
+            scene.world().modifyBlock(p, st -> st.setValue(com.voltaje.neon.NeonBlock.ENCENDIDO, true), false);
+            scene.idle(4);
+        }
+        texto(scene, "Se pasan la energía de uno a otro, así que un letrero entero se enciende con un solo cable", util.vector().topOf(util.grid().at(4, 3, 2)), true);
+        texto(scene, "Hay 16 colores, y un tubo se puede teñir de otro color en la mesa de trabajo", util.vector().topOf(util.grid().at(2, 1, 2)), false);
+    }
 }
