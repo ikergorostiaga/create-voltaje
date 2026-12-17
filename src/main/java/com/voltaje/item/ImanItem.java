@@ -69,7 +69,7 @@ public class ImanItem extends Item implements ObjetoConEnergia {
             if (!player.isCreative()) {
                 if (ObjetoConEnergia.energia(stack) < fe)
                     return;
-                if (item.distanceToSqr(player) > 2.5)
+                if (item.tickCount % 10 == 0)
                     ObjetoConEnergia.setEnergia(stack, ObjetoConEnergia.energia(stack) - fe);
             }
             atraer(item, destino);

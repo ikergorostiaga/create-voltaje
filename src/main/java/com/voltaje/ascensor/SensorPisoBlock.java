@@ -63,6 +63,14 @@ public class SensorPisoBlock extends Block implements IWrenchable {
         Pisos.llamar(level, rail, pos.getY(), player);
     }
 
+    /** Con algo en la mano se coloca o se usa el objeto (para poder poner bloques, botones o cables pegados). */
+    @Override
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state,
+            Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        return stack.isEmpty() ? net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+                : net.minecraft.world.ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+    }
+
     /** Clic derecho con la mano vacía: también llama al ascensor. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
