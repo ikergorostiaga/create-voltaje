@@ -30,6 +30,20 @@ public class VoltajeFluidos {
         return new BaseFlowingFluid.Properties(HIDROGENO_TIPO, HIDROGENO, HIDROGENO_FLUYENDO);
     }
 
+    // v0.13: biocombustible (sale del fermentador y lo quema el generador de biocombustible)
+    public static final DeferredHolder<FluidType, FluidType> BIO_TIPO = TIPOS.register("biocombustible",
+            () -> new FluidType(FluidType.Properties.create().density(850).viscosity(1500).temperature(300)));
+
+    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> BIOCOMBUSTIBLE = FLUIDOS.register("biocombustible",
+            () -> new BaseFlowingFluid.Source(propiedadesBio()));
+
+    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> BIOCOMBUSTIBLE_FLUYENDO = FLUIDOS.register("biocombustible_fluyendo",
+            () -> new BaseFlowingFluid.Flowing(propiedadesBio()));
+
+    private static BaseFlowingFluid.Properties propiedadesBio() {
+        return new BaseFlowingFluid.Properties(BIO_TIPO, BIOCOMBUSTIBLE, BIOCOMBUSTIBLE_FLUYENDO);
+    }
+
     public static void register(IEventBus bus) {
         TIPOS.register(bus);
         FLUIDOS.register(bus);

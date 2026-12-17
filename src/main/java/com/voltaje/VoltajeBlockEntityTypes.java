@@ -302,6 +302,59 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.NEON.values().toArray(new com.tterrag.registrate.util.nullness.NonNullSupplier[0]))
             .register();
 
+
+    // v0.13
+    public static final BlockEntityEntry<com.voltaje.torre.TorreBlockEntity> TORRE = Voltaje.REGISTRATE
+            .blockEntity("torre_alta_tension", com.voltaje.torre.TorreBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TORRE)
+            .renderer(() -> com.voltaje.client.TorreRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.turbina.TurbinaBlockEntity> TURBINA = Voltaje.REGISTRATE
+            .blockEntity("turbina_hidraulica", com.voltaje.turbina.TurbinaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TURBINA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.solar.PanelAvanzadoBlockEntity> PANEL_AVANZADO = Voltaje.REGISTRATE
+            .blockEntity("panel_solar_avanzado", com.voltaje.solar.PanelAvanzadoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PANEL_AVANZADO, VoltajeBlocks.PANEL_GIGANTE)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.clima.ClimaBlockEntity> CLIMA = Voltaje.REGISTRATE
+            .blockEntity("controlador_clima", com.voltaje.clima.ClimaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CLIMA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.alarma.SirenaBlockEntity> SIRENA = Voltaje.REGISTRATE
+            .blockEntity("sirena", com.voltaje.alarma.SirenaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.SIRENA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.alarma.SensorBlockEntity> SENSOR = Voltaje.REGISTRATE
+            .blockEntity("sensor_movimiento", com.voltaje.alarma.SensorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.SENSOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.encantadora.EncantadoraBlockEntity> ENCANTADORA = Voltaje.REGISTRATE
+            .blockEntity("encantadora", com.voltaje.encantadora.EncantadoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ENCANTADORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.clonadora.ClonadoraBlockEntity> CLONADORA = Voltaje.REGISTRATE
+            .blockEntity("clonadora", com.voltaje.clonadora.ClonadoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CLONADORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.bio.FermentadorBlockEntity> FERMENTADOR = Voltaje.REGISTRATE
+            .blockEntity("fermentador", com.voltaje.bio.FermentadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.FERMENTADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.bio.GeneradorBioBlockEntity> GENERADOR_BIO = Voltaje.REGISTRATE
+            .blockEntity("generador_biocombustible", com.voltaje.bio.GeneradorBioBlockEntity::new)
+            .validBlocks(VoltajeBlocks.GENERADOR_BIO)
+            .register();
+
     public static void register() {
     }
 }

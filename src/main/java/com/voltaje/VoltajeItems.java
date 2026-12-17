@@ -125,6 +125,24 @@ public class VoltajeItems {
             .item("gancho_electrico", com.voltaje.item.GanchoItem::new)
             .register();
 
+
+    // v0.13
+    public static final ItemEntry<com.voltaje.torre.BobinaItem> BOBINA_ALTA_TENSION = Voltaje.REGISTRATE
+            .item("bobina_alta_tension", com.voltaje.torre.BobinaItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.vehiculo.PatineteItem> PATINETE = Voltaje.REGISTRATE
+            .item("patinete_electrico", com.voltaje.vehiculo.PatineteItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.robot.RobotItem> ROBOT = Voltaje.REGISTRATE
+            .item("robot_ayudante", com.voltaje.robot.RobotItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.clonadora.JaulaItem> JAULA = Voltaje.REGISTRATE
+            .item("jaula_captura", com.voltaje.clonadora.JaulaItem::new)
+            .register();
+
     public static void register() {
     }
 }

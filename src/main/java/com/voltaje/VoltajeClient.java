@@ -34,6 +34,8 @@ public class VoltajeClient {
     @SubscribeEvent
     public static void onRegisterRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(com.voltaje.dron.DronRegistro.DRON.get(), com.voltaje.client.DronRenderer::new);
+        event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.PATINETE.get(), com.voltaje.client.PatineteRenderer::new);
+        event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.ROBOT.get(), com.voltaje.client.RobotRenderer::new);
     }
 
     /** Las piezas 3D del jetpack. */
@@ -64,6 +66,17 @@ public class VoltajeClient {
                 return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/hidrogeno_fluyendo");
             }
         }, com.voltaje.hidrogeno.VoltajeFluidos.HIDROGENO_TIPO.get());
+        event.registerFluidType(new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
+            @Override
+            public net.minecraft.resources.ResourceLocation getStillTexture() {
+                return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/biocombustible_quieto");
+            }
+
+            @Override
+            public net.minecraft.resources.ResourceLocation getFlowingTexture() {
+                return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/biocombustible_fluyendo");
+            }
+        }, com.voltaje.hidrogeno.VoltajeFluidos.BIO_TIPO.get());
     }
 
     /** Cambia la capa de los jugadores por una que se esconde con el jetpack puesto, para que se vea. */

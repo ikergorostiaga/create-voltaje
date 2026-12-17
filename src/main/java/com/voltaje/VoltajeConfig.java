@@ -179,6 +179,36 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue GANCHO_FE_POR_TICK;
     public static final ModConfigSpec.IntValue NEON_FE_PER_TICK;
 
+    // v0.13
+    public static final ModConfigSpec.IntValue TORRE_ALCANCE;
+    public static final ModConfigSpec.IntValue TORRE_MAX_TRANSFER;
+    public static final ModConfigSpec.IntValue TORRE_MAX_ENLACES;
+    public static final ModConfigSpec.IntValue TURBINA_FE_FLUYENDO;
+    public static final ModConfigSpec.IntValue TURBINA_FE_CAYENDO;
+    public static final ModConfigSpec.IntValue PATINETE_CAPACIDAD;
+    public static final ModConfigSpec.IntValue PATINETE_FE_POR_TICK;
+    public static final ModConfigSpec.DoubleValue PATINETE_VELOCIDAD;
+    public static final ModConfigSpec.IntValue ROBOT_CAPACIDAD;
+    public static final ModConfigSpec.IntValue ROBOT_FE_POR_TICK;
+    public static final ModConfigSpec.IntValue ROBOT_FE_POR_GOLPE;
+    public static final ModConfigSpec.DoubleValue ROBOT_DANO;
+    public static final ModConfigSpec.IntValue ENCANTADORA_FE_POR_NIVEL;
+    public static final ModConfigSpec.IntValue CLONADORA_FE;
+    public static final ModConfigSpec.IntValue CLONADORA_TICKS;
+    public static final ModConfigSpec.IntValue CLONADORA_MAX_CERCA;
+    public static final ModConfigSpec.IntValue CLIMA_FE_TIEMPO;
+    public static final ModConfigSpec.IntValue CLIMA_FE_HORA;
+    public static final ModConfigSpec.IntValue SENSOR_RADIO;
+    public static final ModConfigSpec.IntValue SENSOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue SIRENA_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue SOLAR_AVANZADO_FE;
+    public static final ModConfigSpec.IntValue SOLAR_GIGANTE_FE;
+    public static final ModConfigSpec.IntValue FERMENTADOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue FERMENTADOR_TICKS;
+    public static final ModConfigSpec.IntValue FERMENTADOR_MB_POR_PLANTA;
+    public static final ModConfigSpec.IntValue GEN_BIO_MB_PER_TICK;
+    public static final ModConfigSpec.IntValue GEN_BIO_FE_PER_TICK;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -503,6 +533,64 @@ public class VoltajeConfig {
 
         b.push("neon");
         NEON_FE_PER_TICK = b.comment("FE por tick de cada tubo de neon encendido").defineInRange("fePorTick", 1, 0, 1000);
+        b.pop();
+
+        b.push("torres_alta_tension");
+        TORRE_ALCANCE = b.comment("Distancia maxima entre dos torres unidas").defineInRange("alcance", 32, 4, 128);
+        TORRE_MAX_TRANSFER = b.comment("FE por tick que pasan por las torres y la celosia").defineInRange("maxTransferencia", 100_000, 1, Integer.MAX_VALUE);
+        TORRE_MAX_ENLACES = b.comment("Cables que puede tener cada torre").defineInRange("maxCables", 6, 1, 32);
+        b.pop();
+
+        b.push("turbina_hidraulica");
+        TURBINA_FE_FLUYENDO = b.comment("FE por tick por cada lado con agua corriendo").defineInRange("fePorAguaCorriendo", 8, 0, 100_000);
+        TURBINA_FE_CAYENDO = b.comment("FE por tick por cada lado con agua cayendo (cascada)").defineInRange("fePorAguaCayendo", 24, 0, 100_000);
+        b.pop();
+
+        b.push("patinete");
+        PATINETE_CAPACIDAD = b.comment("FE que guarda").defineInRange("capacidad", 100_000, 1, Integer.MAX_VALUE);
+        PATINETE_FE_POR_TICK = b.comment("FE por tick mientras anda").defineInRange("fePorTick", 4, 0, 100_000);
+        PATINETE_VELOCIDAD = b.comment("Velocidad maxima en bloques por tick").defineInRange("velocidad", 0.5, 0.05, 2.0);
+        b.pop();
+
+        b.push("robot");
+        ROBOT_CAPACIDAD = b.comment("FE que guarda").defineInRange("capacidad", 200_000, 1, Integer.MAX_VALUE);
+        ROBOT_FE_POR_TICK = b.comment("FE por tick mientras esta encendido").defineInRange("fePorTick", 2, 0, 100_000);
+        ROBOT_FE_POR_GOLPE = b.comment("FE por cada golpe").defineInRange("fePorGolpe", 50, 0, 100_000);
+        ROBOT_DANO = b.comment("Dano por golpe (2 = un corazon)").defineInRange("dano", 6.0, 0.0, 1000.0);
+        b.pop();
+
+        b.push("encantadora");
+        ENCANTADORA_FE_POR_NIVEL = b.comment("FE por cada nivel de encantamiento").defineInRange("fePorNivel", 60_000, 0, Integer.MAX_VALUE / 10);
+        b.pop();
+
+        b.push("clonadora");
+        CLONADORA_FE = b.comment("FE por cada copia").defineInRange("fePorCopia", 40_000, 0, Integer.MAX_VALUE);
+        CLONADORA_TICKS = b.comment("Ticks entre copias").defineInRange("ticks", 400, 20, 100_000);
+        CLONADORA_MAX_CERCA = b.comment("No hace mas copias si ya hay tantos de ese bicho cerca").defineInRange("maxCerca", 6, 1, 64);
+        b.pop();
+
+        b.push("controlador_clima");
+        CLIMA_FE_TIEMPO = b.comment("FE por cambiar el tiempo (despejar, lluvia, tormenta)").defineInRange("feTiempo", 500_000, 0, Integer.MAX_VALUE);
+        CLIMA_FE_HORA = b.comment("FE por hacer de dia o de noche").defineInRange("feHora", 1_000_000, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("alarma");
+        SENSOR_RADIO = b.comment("Distancia a la que ve el sensor de movimiento").defineInRange("radioSensor", 6, 1, 32);
+        SENSOR_FE_PER_TICK = b.comment("FE por tick del sensor").defineInRange("feSensor", 1, 0, 10_000);
+        SIRENA_FE_PER_TICK = b.comment("FE por tick de la sirena sonando").defineInRange("feSirena", 5, 0, 10_000);
+        b.pop();
+
+        b.push("granja_solar");
+        SOLAR_AVANZADO_FE = b.comment("FE por tick del panel solar avanzado a pleno sol").defineInRange("feAvanzado", 80, 0, 1_000_000);
+        SOLAR_GIGANTE_FE = b.comment("FE por tick del panel solar gigante a pleno sol").defineInRange("feGigante", 300, 0, 1_000_000);
+        b.pop();
+
+        b.push("biocombustible");
+        FERMENTADOR_FE_PER_TICK = b.comment("FE por tick del fermentador").defineInRange("feFermentador", 10, 0, 100_000);
+        FERMENTADOR_TICKS = b.comment("Ticks por planta").defineInRange("ticks", 40, 1, 10_000);
+        FERMENTADOR_MB_POR_PLANTA = b.comment("mB de biocombustible por planta (se multiplica por lo que vale en el compostador)").defineInRange("mbPorPlanta", 200, 1, 8000);
+        GEN_BIO_MB_PER_TICK = b.comment("mB por tick que quema el generador").defineInRange("mbPorTick", 2, 1, 1000);
+        GEN_BIO_FE_PER_TICK = b.comment("FE por tick que da el generador").defineInRange("fePorTick", 120, 0, 1_000_000);
         b.pop();
 
         SPEC = b.build();

@@ -31,7 +31,15 @@ public enum TipoGui {
     RECICLADOR("reciclador", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), 66, 35),
     HORNO_ARCO("horno_arco", List.of(new Hueco(56, 26, false), new Hueco(56, 44, false), new Hueco(116, 35, true)), 80, 35),
     CONGELADOR("congelador", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), 66, 35),
-    REPLICADOR("replicador", List.of(new Hueco(56, 35, false), new Hueco(116, 35, true)), 80, 35);
+    REPLICADOR("replicador", List.of(new Hueco(56, 35, false), new Hueco(116, 35, true)), 80, 35),
+    ENCANTADORA("encantadora", List.of(new Hueco(34, 24, false), new Hueco(34, 48, false)), -1, -1),
+    CLONADORA("clonadora", List.of(new Hueco(56, 35, false)), 80, 35),
+    FERMENTADOR("fermentador", List.of(new Hueco(56, 35, false)), 80, 35);
+
+    /** Dónde se dibuja el depósito de líquido (x, y, ancho, alto), o null si no tiene. */
+    public int[] tanque() {
+        return this == FERMENTADOR ? new int[] { 116, 17, 18, 52 } : null;
+    }
 
     /** 9 huecos en un cuadrado de 3x3 que empieza en x (y=17). */
     private static List<Hueco> rejilla(int x, boolean salida) {

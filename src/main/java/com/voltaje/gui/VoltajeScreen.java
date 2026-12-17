@@ -30,6 +30,47 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("Caras"),
                     b -> com.voltaje.client.PantallaCaras.abrirDesdeMenu(menu.pos))
                     .bounds(leftPos + imageWidth - 50, topPos + 4, 44, 14).build());
+        // La mesa de encantar: elegir encantamiento y nivel, y encantar
+        if (menu.tipo == TipoGui.ENCANTADORA) {
+            boton("<", 58, 18, 12, 0);
+            boton(">", 158, 18, 12, 1);
+            boton("-", 58, 34, 12, 2);
+            boton("+", 158, 34, 12, 3);
+            boton("Encantar", 82, 52, 64, 4);
+        }
+    }
+
+    private void boton(String texto, int x, int y, int ancho, int id) {
+        addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal(texto),
+                b -> {
+                    if (minecraft != null && minecraft.gameMode != null)
+                        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
+                })
+                .bounds(leftPos + x, topPos + y, ancho, 13).build());
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        super.renderLabels(g, mouseX, mouseY);
+        if (menu.tipo != TipoGui.ENCANTADORA || minecraft == null || minecraft.level == null)
+            return;
+        net.minecraft.world.item.ItemStack stack = menu.getSlot(0).getItem();
+        var ops = com.voltaje.encantadora.EncantadoraBlockEntity.opciones(stack, minecraft.level.registryAccess());
+        int centro = 58 + (170 - 58) / 2;
+        if (ops.isEmpty()) {
+            g.drawCenteredString(font, Component.literal(stack.isEmpty() ? "Pon un objeto" : "Nada que poner"), centro, 21, 0xFFAAAAAA);
+            return;
+        }
+        var h = ops.get(Math.floorMod(menu.getExtra(0), ops.size()));
+        int nivel = Math.max(1, Math.min(menu.getExtra(1), h.value().getMaxLevel()));
+        Component nombre = h.value().description();
+        if (font.width(nombre) > 84)
+            nombre = Component.literal(font.plainSubstrByWidth(nombre.getString(), 80) + ".");
+        g.drawCenteredString(font, nombre, centro, 21, 0xFFC890FF);
+        g.drawCenteredString(font, Component.literal("Nivel ").append(Component.translatable("enchantment.level." + nivel)), centro, 37, 0xFFFFFFFF);
+        int fe = com.voltaje.encantadora.EncantadoraBlockEntity.coste(nivel);
+        g.drawCenteredString(font, Component.literal(String.format("%,d FE · %d lapis", fe, nivel).replace(',', '.')), centro + 6, 68,
+                menu.getEnergia() >= fe ? 0xFF55FF55 : 0xFFFF5555);
     }
 
     @Override
@@ -47,6 +88,15 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
 
         // Flecha de progreso
         TipoGui t = menu.tipo;
+
+        // Depósito de líquido (de abajo arriba)
+        int[] tq = t.tanque();
+        if (tq != null && menu.getTanque() > 0) {
+            int th = menu.getTanque() * (tq[3] - 2) / 1000;
+            int x = leftPos + tq[0] + 1, yb = topPos + tq[1] + tq[3] - 1;
+            g.fill(x, yb - th, x + tq[2] - 2, yb, 0xFFB8C23A);
+            g.fill(x, yb - th, x + 3, yb, 0xFFE4EE6A);
+        }
         if (t.flechaX >= 0 && menu.getProgresoMax() > 0) {
             int w = menu.getProgreso() * 22 / menu.getProgresoMax();
             if (w > 0)
@@ -70,5 +120,8 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
         int x = mouseX - leftPos, y = mouseY - topPos;
         if (menu.tipo.tieneEnergia() && x >= BAR_X && x < BAR_X + BAR_W && y >= BAR_Y && y < BAR_Y + BAR_H + 2)
             g.renderTooltip(font, Component.literal(menu.getEnergia() + " / " + menu.getCapacidad() + " FE"), mouseX, mouseY);
+        int[] tq = menu.tipo.tanque();
+        if (tq != null && x >= tq[0] && x < tq[0] + tq[2] && y >= tq[1] && y < tq[1] + tq[3])
+            g.renderTooltip(font, Component.literal("Biocombustible: " + Math.max(0, menu.getTanque()) * 8 + " / 8000 mB"), mouseX, mouseY);
     }
 }

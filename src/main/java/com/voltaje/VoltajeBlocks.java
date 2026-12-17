@@ -641,6 +641,109 @@ public class VoltajeBlocks {
                     .register());
     }
 
+
+    // ------------------------------------------------------------------ v0.13
+    public static final BlockEntry<com.voltaje.torre.TorreBlock> TORRE = Voltaje.REGISTRATE
+            .block("torre_alta_tension", com.voltaje.torre.TorreBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(4.0f, 8.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.torre.CelosiaBlock> CELOSIA = Voltaje.REGISTRATE
+            .block("celosia_acero", com.voltaje.torre.CelosiaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity> BlockEntry<com.voltaje.generador.BloqueConBE<T>> conBE(
+            String nombre, Class<T> clase, java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<? extends T>> tipo,
+            net.minecraft.world.phys.shapes.VoxelShape forma, int luz, MapColor color) {
+        return Voltaje.REGISTRATE
+                .block(nombre, p -> new com.voltaje.generador.BloqueConBE<T>(p, clase, tipo, forma))
+                .properties(p -> p.mapColor(color)
+                        .strength(3.0f, 6.0f)
+                        .sound(SoundType.METAL)
+                        .noOcclusion()
+                        .lightLevel(st -> st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? luz : 0)
+                        .requiresCorrectToolForDrops())
+                .item()
+                .build()
+                .register();
+    }
+
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.turbina.TurbinaBlockEntity>> TURBINA = conBE(
+            "turbina_hidraulica", com.voltaje.turbina.TurbinaBlockEntity.class, () -> VoltajeBlockEntityTypes.TURBINA.get(),
+            null, 6, MapColor.COLOR_BLUE);
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.solar.PanelAvanzadoBlockEntity>> PANEL_AVANZADO = conBE(
+            "panel_solar_avanzado", com.voltaje.solar.PanelAvanzadoBlockEntity.class, () -> VoltajeBlockEntityTypes.PANEL_AVANZADO.get(),
+            Block.box(0, 0, 0, 16, 6, 16), 0, MapColor.COLOR_BLUE);
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.clima.ClimaBlockEntity>> CLIMA = conBE(
+            "controlador_clima", com.voltaje.clima.ClimaBlockEntity.class, () -> VoltajeBlockEntityTypes.CLIMA.get(),
+            null, 10, MapColor.COLOR_CYAN);
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.alarma.SirenaBlockEntity>> SIRENA = conBE(
+            "sirena", com.voltaje.alarma.SirenaBlockEntity.class, () -> VoltajeBlockEntityTypes.SIRENA.get(),
+            Block.box(3, 0, 3, 13, 12, 13), 13, MapColor.COLOR_RED);
+
+    public static final BlockEntry<com.voltaje.solar.PanelGiganteBlock> PANEL_GIGANTE = Voltaje.REGISTRATE
+            .block("panel_solar_gigante", com.voltaje.solar.PanelGiganteBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_BLUE)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.solar.PanelGigantePartBlock> PANEL_GIGANTE_PARTE = Voltaje.REGISTRATE
+            .block("panel_solar_gigante_parte", com.voltaje.solar.PanelGigantePartBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_BLUE)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .noLootTable())
+            .register();
+
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.encantadora.EncantadoraBlockEntity>> ENCANTADORA = maquina("encantadora",
+            com.voltaje.encantadora.EncantadoraBlockEntity.class, () -> VoltajeBlockEntityTypes.ENCANTADORA.get(), TipoGui.ENCANTADORA, MapColor.COLOR_PURPLE);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.clonadora.ClonadoraBlockEntity>> CLONADORA = maquina("clonadora",
+            com.voltaje.clonadora.ClonadoraBlockEntity.class, () -> VoltajeBlockEntityTypes.CLONADORA.get(), TipoGui.CLONADORA, MapColor.COLOR_GREEN);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.bio.FermentadorBlockEntity>> FERMENTADOR = maquina("fermentador",
+            com.voltaje.bio.FermentadorBlockEntity.class, () -> VoltajeBlockEntityTypes.FERMENTADOR.get(), TipoGui.FERMENTADOR, MapColor.COLOR_YELLOW);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.bio.GeneradorBioBlockEntity>> GENERADOR_BIO = maquina("generador_biocombustible",
+            com.voltaje.bio.GeneradorBioBlockEntity.class, () -> VoltajeBlockEntityTypes.GENERADOR_BIO.get(), null, MapColor.COLOR_YELLOW);
+
+    public static final BlockEntry<com.voltaje.alarma.SensorBlock> SENSOR = Voltaje.REGISTRATE
+            .block("sensor_movimiento", com.voltaje.alarma.SensorBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.alarma.PuertaElectricaBlock> PUERTA = Voltaje.REGISTRATE
+            .block("puerta_electrica", com.voltaje.alarma.PuertaElectricaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(5.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item(net.minecraft.world.item.DoubleHighBlockItem::new)
+            .build()
+            .register();
+
     public static void register() {
     }
 }

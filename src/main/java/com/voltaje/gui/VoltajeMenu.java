@@ -28,6 +28,7 @@ public class VoltajeMenu extends AbstractContainerMenu {
     private final ContainerData data;
     private final ContainerLevelAccess access;
     private final int machineSlots;
+    private final MaquinaConGui maquina;
 
     /** Constructor del lado del jugador: lee la posición del bloque que manda el servidor. */
     public static VoltajeMenu fromNetwork(TipoGui tipo, int id, Inventory inv, RegistryFriendlyByteBuf buf) {
@@ -40,6 +41,7 @@ public class VoltajeMenu extends AbstractContainerMenu {
         this.tipo = tipo;
         this.pos = be != null ? be.getBlockPos() : net.minecraft.core.BlockPos.ZERO;
         MaquinaConGui maquina = be instanceof MaquinaConGui m ? m : null;
+        this.maquina = maquina;
         this.access = be != null && be.getLevel() != null
                 ? ContainerLevelAccess.create(be.getLevel(), be.getBlockPos())
                 : ContainerLevelAccess.NULL;
@@ -85,6 +87,9 @@ public class VoltajeMenu extends AbstractContainerMenu {
                         case 3 -> maquina.getCapacidadGui() >>> 16;
                         case 4 -> maquina.getProgresoGui();
                         case 5 -> maquina.getProgresoMaxGui();
+                        case 6 -> maquina.getExtraGui(0);
+                        case 7 -> maquina.getExtraGui(1);
+                        case 8 -> maquina.getTanqueGui();
                         default -> 0;
                     };
                 }
@@ -93,11 +98,11 @@ public class VoltajeMenu extends AbstractContainerMenu {
                 }
 
                 public int getCount() {
-                    return 6;
+                    return 9;
                 }
             };
         } else {
-            this.data = new SimpleContainerData(6);
+            this.data = new SimpleContainerData(9);
         }
         addDataSlots(data);
     }
@@ -120,6 +125,23 @@ public class VoltajeMenu extends AbstractContainerMenu {
 
     public int getProgresoMax() {
         return data.get(5);
+    }
+
+    public int getExtra(int i) {
+        return data.get(6 + i);
+    }
+
+    public int getTanque() {
+        return data.get(8);
+    }
+
+    /** Los botones de la pantalla (la mesa de encantar). */
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (maquina == null)
+            return false;
+        maquina.botonGui(player, id);
+        return true;
     }
 
     @Override
