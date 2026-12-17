@@ -276,6 +276,45 @@ cofre o inventario que tengan pegado (o lo guardan dentro; clic derecho para ver
 - Clic derecho: viajar al siguiente teletransportador del mismo canal. Agachado + clic derecho: canal (16).
 - 5.000 FE + 20 FE por bloque. A otra dimensión, 100.000 FE.
 
+## Mejoras para las máquinas (v0.11)
+Clic derecho con una mejora en una máquina para ponerla (hasta 4 de cada tipo); al romper la máquina se recuperan.
+- **Velocidad**: la máquina trabaja una vez más por tick.
+- **Área**: amplía la zona de trabajo (granjas, excavadora, matadero, cargador inalámbrico, escudo).
+- **Eficiencia**: un 20% menos de energía por mejora (como mucho un 90%).
+
+## Ascensor
+Un ascensor de verdad hecho con el pegamento de Create:
+1. **Raíl de ascensor** por la pared, de abajo arriba.
+2. **Motor de ascensor** delante del raíl, y la cabina alrededor, pegada al motor con **Pegamento de Create**.
+3. Un **Sensor de piso** al lado del raíl en cada piso, a la altura a la que debe parar el motor. Un botón o señal de
+   redstone en el sensor (o clic derecho) llama al ascensor; mientras está en ese piso el sensor da señal (para puertas).
+4. **Botonera** dentro de la cabina: clic derecho sube un piso, agachado baja uno (también en marcha).
+
+Cada viaje gasta 500 FE + 50 FE por bloque; el motor se carga por cable mientras está parado.
+
+## Reactor de fusión
+Cubo hueco de 3x3x3 de **Carcasa del reactor** (o **Cristal del reactor**) con el **Controlador** en el centro de una
+cara, mirando hacia fuera, y el centro vacío. Se enciende con 1.000.000 FE guardados (le llegan por cable a la carcasa) y
+luego quema 20 mB/t de hidrógeno dando 4.000 FE/t por todos sus lados. Sin hidrógeno o con redstone se apaga.
+
+## Invernadero eléctrico
+Semillas, brotes o plantas en sus 3 huecos: sin gastarlas, cada 30 segundos da la cosecha. 40 FE/t.
+
+## Reciclador y chatarra
+Se come cualquier objeto y a veces da **Chatarra** (50%). 9 de chatarra = **Caja de chatarra**: clic derecho para
+abrirla y sacar un material al azar.
+
+## Escudo de energía
+No deja que aparezcan monstruos a 16 bloques y echa a los que entran. 50 FE/t encendido.
+
+## Terminal de energía
+Pegado a un cable: clic derecho enseña las baterías de esa red, lo que entra y sale y cuánto falta para llenarse o vaciarse.
+
+## Espada eléctrica, radar de minerales e imán de bolsillo
+- **Espada eléctrica**: con carga, +5 de daño y la descarga salta a los monstruos cercanos (100 FE por golpe).
+- **Radar de minerales**: clic derecho marca las menas a 16 bloques durante 10 segundos, a través de la piedra (500 FE).
+- **Imán de bolsillo**: clic derecho para encenderlo; atrae objetos y experiencia a 8 bloques (5 FE por objeto).
+
 ## Display Link de Create
 - Pon un Display Link de Create mirando a una batería, dínamo, motor o generador y mostrará su energía en
   una pantalla o tablón (barra, porcentaje, FE guardados o capacidad).

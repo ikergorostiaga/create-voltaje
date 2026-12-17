@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "LXL",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:brass_sheet"
+    },
+    "L": {
+      "tag": "c:ingots/litio"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:mejora_eficiencia",
+    "count": 1
+  }
+}

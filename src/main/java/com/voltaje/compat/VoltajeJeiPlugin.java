@@ -104,6 +104,25 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeItems.LANZARRAYOS.get(), "Clic derecho: dispara un rayo eléctrico a lo que apuntes (hasta 24 bloques, 5 corazones de daño). 1.000 FE por disparo. Se recarga en el Cargador.");
         info(registration, VoltajeItems.LINGOTE_LITIO.get(), "Se funde del litio en bruto o del mineral de litio. Sirve para la batería de litio, la armadura eléctrica, el lanzarrayos y el teletransportador.");
         info(registration, VoltajeItems.CIRCUITO.get(), "Se hace con montaje secuencial sobre una lámina de latón: redstone, pepita de cobre y prensa, 2 vueltas.");
+        // v0.11
+        for (var m : List.of(VoltajeItems.MEJORA_VELOCIDAD.get(), VoltajeItems.MEJORA_AREA.get(), VoltajeItems.MEJORA_EFICIENCIA.get()))
+            info(registration, m, "Clic derecho con ella en una máquina para ponerla (hasta 4 de cada tipo). Velocidad: trabaja una vez más por tick. Área: más zona de trabajo. Eficiencia: un 20% menos de energía cada una. Al romper la máquina se recuperan.");
+        info(registration, VoltajeBlocks.RAIL_ASCENSOR.get(), "Ponlo en una pared, de abajo arriba. El Motor de ascensor sube y baja pegado a él, con la cabina que le pegues con Pegamento de Create.");
+        info(registration, VoltajeBlocks.MOTOR_ASCENSOR.get(), "Va delante del raíl. Todo lo que le pegues con Pegamento de Create viaja con él. Cada viaje gasta 500 FE + 50 FE por bloque; se carga por cable mientras está parado.");
+        info(registration, VoltajeBlocks.SENSOR_PISO.get(), "Un piso del ascensor: ponlo al lado del raíl, a la altura a la que debe parar el motor. Un botón o señal de redstone (o clic derecho) llama al ascensor. Da señal mientras el ascensor está en ese piso.");
+        info(registration, VoltajeBlocks.BOTONERA.get(), "Ponla en la cabina del ascensor. Clic derecho: subir un piso. Agachado + clic derecho: bajar uno. Funciona también con el ascensor en marcha.");
+        info(registration, VoltajeBlocks.REACTOR_CONTROLADOR.get(), "Cubo hueco de 3x3x3 de carcasa (o cristal) del reactor con el controlador en el centro de una cara. Se enciende con 1.000.000 FE y luego quema 20 mB/t de hidrógeno dando 4.000 FE/t por todos sus lados. Sin hidrógeno o con redstone se apaga.");
+        info(registration, VoltajeBlocks.REACTOR_CARCASA.get(), "Para montar el reactor de fusión. Por la carcasa le entran el hidrógeno y la energía de la chispa.");
+        info(registration, VoltajeBlocks.REACTOR_CRISTAL.get(), "Como la carcasa del reactor, pero deja ver el plasma de dentro.");
+        info(registration, VoltajeBlocks.INVERNADERO.get(), "Pon semillas, brotes o plantas en sus 3 huecos: sin gastarlas, cada 30 segundos da su cosecha. 40 FE/t.");
+        info(registration, VoltajeBlocks.RECICLADOR.get(), "Se come cualquier objeto y a veces saca chatarra (50%). 9 de chatarra = caja de chatarra, que da un material al azar. 20 FE/t.");
+        info(registration, VoltajeBlocks.ESCUDO.get(), "No deja que aparezcan monstruos a 16 bloques y echa a los que entran. 50 FE/t encendido y 50 FE por empujón. Acepta mejoras de área y eficiencia.");
+        info(registration, VoltajeBlocks.TERMINAL.get(), "Pégalo a un cable: clic derecho enseña las baterías de esa red, cuánta energía entra y sale y cuánto falta para llenarse o vaciarse.");
+        info(registration, VoltajeItems.ESPADA_ELECTRICA.get(), "Con carga, cada golpe hace 5 de daño extra y la descarga salta a los monstruos de alrededor. 100 FE por golpe; no se desgasta.");
+        info(registration, VoltajeItems.RADAR.get(), "Clic derecho: marca las menas a 16 bloques durante 10 segundos (se ven a través de la piedra) y dice cuáles hay. 500 FE por uso.");
+        info(registration, VoltajeItems.IMAN.get(), "Clic derecho para encenderlo: atrae los objetos y la experiencia a 8 bloques. 5 FE por objeto.");
+        info(registration, VoltajeItems.CHATARRA.get(), "Sale del reciclador. Con 9 se fabrica una caja de chatarra.");
+        info(registration, VoltajeItems.CAJA_CHATARRA.get(), "Clic derecho para abrirla: da un material al azar (hierro, cobre, zinc, oro, redstone... y a veces diamante o netherita).");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

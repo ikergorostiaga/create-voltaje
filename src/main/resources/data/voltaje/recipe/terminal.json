@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SGS",
+    "SXS",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "voltaje:cable"
+    }
+  },
+  "result": {
+    "id": "voltaje:terminal",
+    "count": 1
+  }
+}

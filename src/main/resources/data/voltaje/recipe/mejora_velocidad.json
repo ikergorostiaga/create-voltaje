@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "RXR",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:brass_sheet"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "voltaje:mejora_velocidad",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/invernadero"
+    },
+    "activa=true": {
+      "model": "voltaje:block/invernadero_on"
+    }
+  }
+}

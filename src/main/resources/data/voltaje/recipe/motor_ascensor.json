@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SBS",
+    "GMG",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "G": {
+      "item": "create:large_cogwheel"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:motor_ascensor",
+    "count": 1
+  }
+}

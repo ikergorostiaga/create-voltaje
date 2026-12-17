@@ -4,6 +4,7 @@ import com.tterrag.registrate.util.entry.ItemProviderEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.voltaje.Voltaje;
 import com.voltaje.VoltajeBlocks;
+import com.voltaje.VoltajeItems;
 
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -97,5 +98,20 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("teletransportador", VoltajePonderScenes::teletransportador);
         h.forComponents(VoltajeBlocks.BATERIA_LITIO)
                 .addStoryBoard("red", VoltajePonderScenes::bateriaYMedidor);
+        // v0.11
+        h.forComponents(VoltajeBlocks.RAIL_ASCENSOR, VoltajeBlocks.MOTOR_ASCENSOR, VoltajeBlocks.SENSOR_PISO, VoltajeBlocks.BOTONERA)
+                .addStoryBoard("ascensor", VoltajePonderScenes::ascensor);
+        h.forComponents(VoltajeBlocks.REACTOR_CONTROLADOR, VoltajeBlocks.REACTOR_CARCASA, VoltajeBlocks.REACTOR_CRISTAL)
+                .addStoryBoard("reactor", VoltajePonderScenes::reactor);
+        h.forComponents(VoltajeBlocks.INVERNADERO)
+                .addStoryBoard("invernadero", VoltajePonderScenes::invernadero);
+        h.forComponents(VoltajeBlocks.RECICLADOR)
+                .addStoryBoard("reciclador", VoltajePonderScenes::reciclador);
+        h.forComponents(VoltajeBlocks.ESCUDO)
+                .addStoryBoard("escudo", VoltajePonderScenes::escudo);
+        h.forComponents(VoltajeBlocks.TERMINAL)
+                .addStoryBoard("terminal", VoltajePonderScenes::terminal);
+        h.forComponents(VoltajeItems.MEJORA_VELOCIDAD, VoltajeItems.MEJORA_AREA, VoltajeItems.MEJORA_EFICIENCIA)
+                .addStoryBoard("mejoras", VoltajePonderScenes::mejoras);
     }
 }

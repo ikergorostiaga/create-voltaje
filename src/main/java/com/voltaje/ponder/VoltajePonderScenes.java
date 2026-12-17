@@ -5,6 +5,8 @@ import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.voltaje.calentador.CalentadorBlock;
 
 import net.createmod.catnip.math.Pointing;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.WorldSectionElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
@@ -657,5 +659,111 @@ public class VoltajePonderScenes {
         texto(scene, "Pon dos Teletransportadores en el mismo canal y haz clic derecho en uno para viajar al otro", util.vector().topOf(a), true);
         texto(scene, "Agachado + clic derecho: cambiar de canal (hay 16). Si hay más de dos en un canal, vas al siguiente", util.vector().topOf(b), true);
         texto(scene, "Cada viaje gasta 5.000 FE más 20 FE por bloque. A otra dimensión cuesta 100.000 FE", util.vector().topOf(util.grid().at(1, 1, 2)), false);
+    }
+    // ------------------------------------------------------------------ v0.11
+
+    public static void ascensor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("ascensor", "Montar un ascensor");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 1, 3, 4, 5, 4), Direction.DOWN);
+        scene.idle(20);
+        BlockPos rail = util.grid().at(2, 5, 3);
+        texto(scene, "Pon el Raíl de ascensor en una pared, de abajo arriba, por toda la altura que tenga que subir", util.vector().blockSurface(rail, Direction.NORTH), true);
+        ElementLink<WorldSectionElement> cabina = scene.world().showIndependentSection(util.select().fromTo(1, 1, 0, 3, 2, 2), Direction.DOWN);
+        scene.idle(20);
+        BlockPos motor = util.grid().at(2, 1, 2);
+        texto(scene, "Delante del raíl va el Motor de ascensor, y a su alrededor se monta la cabina", util.vector().topOf(motor), true);
+        texto(scene, "Une la cabina al motor con el Pegamento de Create: todo lo pegado viaja con el motor arriba y abajo", util.vector().topOf(util.grid().at(1, 1, 1)), true);
+        BlockPos sensorAbajo = util.grid().at(1, 1, 3);
+        BlockPos sensorArriba = util.grid().at(1, 4, 3);
+        texto(scene, "En cada piso pon un Sensor de piso al lado del raíl, a la altura a la que tiene que parar el motor", util.vector().blockSurface(sensorArriba, Direction.NORTH), true);
+        scene.overlay().showControls(util.vector().blockSurface(util.grid().at(0, 4, 3), Direction.WEST), Pointing.LEFT, 40).rightClick();
+        texto(scene, "Un botón, una palanca o cualquier señal de redstone en el sensor llama al ascensor a ese piso", util.vector().blockSurface(sensorArriba, Direction.NORTH), true);
+        scene.world().modifyBlock(sensorAbajo, st -> st.setValue(com.voltaje.ascensor.SensorPisoBlock.ACTIVO, false), false);
+        scene.world().moveSection(cabina, util.vector().of(0, 3, 0), 60);
+        scene.idle(65);
+        scene.world().modifyBlock(sensorArriba, st -> st.setValue(com.voltaje.ascensor.SensorPisoBlock.ACTIVO, true), false);
+        texto(scene, "Al llegar, el sensor de ese piso da señal de redstone: sirve para abrir puertas o encender luces", util.vector().blockSurface(sensorArriba, Direction.NORTH), true);
+        texto(scene, "En la cabina va la Botonera: clic derecho sube un piso y agachado + clic derecho baja uno", util.vector().topOf(util.grid().at(3, 4, 0)), true);
+        texto(scene, "Cada viaje gasta 500 FE más 50 FE por bloque. El motor se recarga por cable mientras está parado", util.vector().topOf(util.grid().at(2, 4, 2)), false);
+    }
+
+    public static void reactor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("reactor", "El reactor de fusión");
+        introTodo(scene, util);
+        BlockPos ctrl = util.grid().at(2, 2, 1);
+        texto(scene, "El Reactor de fusión es un cubo hueco de 3x3x3 hecho de Carcasa del reactor (o Cristal del reactor)", util.vector().topOf(util.grid().at(2, 3, 2)), true);
+        texto(scene, "En el centro de una cara va el Controlador, mirando hacia fuera. El hueco del centro tiene que quedar vacío", util.vector().blockSurface(ctrl, Direction.NORTH), true);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.reactor.ReactorControladorBlock.FORMADO, true), false);
+        texto(scene, "Para encenderlo necesita una chispa: 1.000.000 FE guardados, que le llegan por cables a cualquier carcasa", util.vector().blockSurface(ctrl, Direction.NORTH), true);
+        activar(scene, util.grid().at(0, 2, 2));
+        texto(scene, "El hidrógeno entra por la carcasa: de un Electrolizador pegado o con tuberías de Create", util.vector().topOf(util.grid().at(0, 2, 2)), true);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.reactor.ReactorControladorBlock.ACTIVA, true), false);
+        texto(scene, "Encendido quema 20 mB de hidrógeno por tick y da 4.000 FE/t, que salen por todos sus lados a cables y máquinas", util.vector().topOf(util.grid().at(4, 2, 2)), true);
+        texto(scene, "Si se queda sin hidrógeno o le llega una señal de redstone, se apaga y hay que darle la chispa otra vez", util.vector().blockSurface(ctrl, Direction.NORTH), false);
+    }
+
+    public static void invernadero(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("invernadero", "Cultivar con el Invernadero");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Invernadero eléctrico cultiva sin tierra ni sol: pon semillas, brotes o plantas en sus 3 huecos", util.vector().blockSurface(maq, Direction.WEST), true);
+        activar(scene, maq);
+        texto(scene, "No se gastan: cada 30 segundos da la cosecha de cada una (trigo, zanahorias, calabazas, madera de los brotes...)", util.vector().blockSurface(maq, Direction.WEST), true);
+        texto(scene, "La cosecha va al inventario pegado. Gasta 40 FE/t y acepta mejoras de velocidad y eficiencia", util.vector().topOf(util.grid().at(2, 2, 2)), false);
+    }
+
+    public static void reciclador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("reciclador", "Reciclar la basura");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        activar(scene, maq);
+        texto(scene, "El Reciclador se come cualquier objeto que le sobre: tierra, piedra, flechas, carne podrida...", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        texto(scene, "De cada objeto hay un 50% de sacar Chatarra. Con 9 de chatarra se fabrica una Caja de chatarra", util.vector().topOf(util.grid().at(2, 2, 2)), true);
+        texto(scene, "Clic derecho con la Caja de chatarra en la mano para abrirla: sale un material al azar (hierro, cobre, oro... ¡y a veces un diamante!)", util.vector().topOf(maq), false);
+    }
+
+    public static void escudo(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("escudo", "Protegerse con el Escudo de energía");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        activar(scene, maq);
+        texto(scene, "Mientras tiene energía, el Escudo de energía no deja que aparezcan monstruos a 16 bloques de él", util.vector().topOf(maq), true);
+        var zombi = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.ZOMBIE, util.vector().topOf(util.grid().at(1, 0, 1)), 135));
+        scene.idle(20);
+        scene.world().modifyEntity(zombi, e -> e.setPos(e.getX() - 0.8, e.getY(), e.getZ() - 0.8));
+        texto(scene, "Y a los que entran los echa a empujones (50 FE cada uno). Encendido gasta 50 FE/t", util.vector().topOf(util.grid().at(1, 1, 1)), true);
+        texto(scene, "Con mejoras de área llega más lejos. Una señal de redstone lo apaga", util.vector().topOf(maq), false);
+    }
+
+    public static void terminal(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("terminal", "Vigilar la energía con el Terminal");
+        introTodo(scene, util);
+        BlockPos t = util.grid().at(1, 1, 2);
+        texto(scene, "El Terminal de energía se pone pegado a un cable y te enseña toda esa red", util.vector().blockSurface(t, Direction.NORTH), true);
+        scene.overlay().showControls(util.vector().blockSurface(t, Direction.NORTH), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho: una pantalla con la carga de las baterías, lo que entra y sale, y cuánto falta para llenarse o vaciarse", util.vector().blockSurface(t, Direction.NORTH), true);
+        texto(scene, "Con las gafas de Create también ves el resumen", util.vector().topOf(t), false);
+    }
+
+    public static void mejoras(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("mejoras", "Mejoras para las máquinas");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick()
+                .withItem(new net.minecraft.world.item.ItemStack(com.voltaje.VoltajeItems.MEJORA_VELOCIDAD.get()));
+        texto(scene, "Las mejoras se ponen haciendo clic derecho con ellas en una máquina (hasta 4 de cada tipo)", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Velocidad: trabaja una vez más por tick. Área: amplía su zona de trabajo. Eficiencia: gasta un 20% menos de energía", util.vector().topOf(maq), true);
+        texto(scene, "Al romper la máquina recuperas las mejoras. Con las gafas ves cuáles tiene puestas", util.vector().topOf(maq), false);
     }
 }

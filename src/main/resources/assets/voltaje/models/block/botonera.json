@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/botonera",
+    "b": "voltaje:block/botonera"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        3
+      ],
+      "to": [
+        11,
+        2,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#b",
+          "uv": [
+            5,
+            3,
+            11,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#b",
+          "uv": [
+            5,
+            3,
+            11,
+            13
+          ],
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#b",
+          "uv": [
+            5,
+            3,
+            11,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#b",
+          "uv": [
+            5,
+            11,
+            11,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#b",
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#b",
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "rotation": 90
+        }
+      }
+    }
+  ]
+}

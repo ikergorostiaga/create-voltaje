@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "activo=false,llamada=false": {
+      "model": "voltaje:block/sensor_piso"
+    },
+    "activo=true,llamada=false": {
+      "model": "voltaje:block/sensor_piso_on"
+    },
+    "activo=false,llamada=true": {
+      "model": "voltaje:block/sensor_piso"
+    },
+    "activo=true,llamada=true": {
+      "model": "voltaje:block/sensor_piso_on"
+    }
+  }
+}

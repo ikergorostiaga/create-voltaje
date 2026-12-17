@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje:block/motor_ascensor"
+    },
+    "facing=east": {
+      "model": "voltaje:block/motor_ascensor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje:block/motor_ascensor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje:block/motor_ascensor",
+      "y": 270
+    }
+  }
+}

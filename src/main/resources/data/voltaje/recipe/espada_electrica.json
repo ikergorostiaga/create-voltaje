@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "B",
+    "S",
+    "P"
+  ],
+  "key": {
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "S": {
+      "item": "minecraft:diamond_sword"
+    },
+    "P": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje:espada_electrica",
+    "count": 1
+  }
+}

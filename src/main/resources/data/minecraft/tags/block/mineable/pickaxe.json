@@ -46,6 +46,17 @@
     "voltaje:almacen",
     "voltaje:bateria_litio",
     "voltaje:mineral_litio",
-    "voltaje:mineral_litio_profundo"
+    "voltaje:mineral_litio_profundo",
+    "voltaje:rail_ascensor",
+    "voltaje:motor_ascensor",
+    "voltaje:sensor_piso",
+    "voltaje:botonera",
+    "voltaje:reactor_controlador",
+    "voltaje:reactor_carcasa",
+    "voltaje:reactor_cristal",
+    "voltaje:invernadero",
+    "voltaje:reciclador",
+    "voltaje:escudo",
+    "voltaje:terminal"
   ]
 }

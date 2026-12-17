@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/reciclador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/reciclador_on"
+    }
+  }
+}

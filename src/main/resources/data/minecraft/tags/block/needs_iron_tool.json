@@ -1,0 +1,7 @@
+{
+  "values": [
+    "voltaje:reactor_controlador",
+    "voltaje:reactor_carcasa",
+    "voltaje:reactor_cristal"
+  ]
+}
