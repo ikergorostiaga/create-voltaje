@@ -87,14 +87,16 @@ public final class Cuboide {
             }
             extension[d.ordinal()] = j;
         }
-        BlockPos esquina1 = ctrl, esquina2 = ctrl.relative(in, k);
+        // La caja es la más pequeña que tiene dentro el controlador, la pared del fondo y los cuatro extremos
+        // de la cara. (Antes se perdía el fondo cuando el controlador miraba al sur, al este o hacia arriba.)
+        BlockPos fondo = ctrl.relative(in, k);
+        BlockPos min = minimo(ctrl, fondo), max = maximo(ctrl, fondo);
         for (Direction d : Direction.values())
             if (d.getAxis() != in.getAxis()) {
                 BlockPos lejos = ctrl.relative(d, extension[d.ordinal()]);
-                esquina1 = minimo(esquina1, lejos);
-                esquina2 = maximo(esquina2, lejos);
+                min = minimo(min, lejos);
+                max = maximo(max, lejos);
             }
-        BlockPos min = minimo(esquina1, esquina2), max = maximo(esquina1, esquina2);
         int[] tam = { max.getX() - min.getX() + 1, max.getY() - min.getY() + 1, max.getZ() - min.getZ() + 1 };
         for (int t : tam) {
             if (t < minTam)

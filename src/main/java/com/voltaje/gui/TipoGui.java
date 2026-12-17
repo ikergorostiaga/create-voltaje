@@ -56,6 +56,11 @@ public enum TipoGui {
         return l;
     }
 
+    /** Largo en píxeles de la flecha de progreso: la del horno y la trituradora es un poco más larga. */
+    public int largoFlecha() {
+        return this == HORNO || this == TRITURADORA ? 25 : 22;
+    }
+
     /** Si enseña la barra de energía (el tubo con filtro no gasta). */
     public boolean tieneEnergia() {
         return this != TUBO_FILTRO;

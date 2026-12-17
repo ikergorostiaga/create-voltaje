@@ -12,6 +12,8 @@ import net.minecraft.world.entity.player.Inventory;
 public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
 
     private static final int BAR_X = 10, BAR_Y = 17, BAR_W = 12, BAR_H = 52;
+    /** Dónde están en la imagen la flecha naranja y la llama encendida (herramientas/texturas/gui_progreso.py). */
+    private static final int FLECHA_U = 180, FLECHA_V = 0, LLAMA_U = 180, LLAMA_V = 20;
     private final ResourceLocation texture;
 
     public VoltajeScreen(VoltajeMenu menu, Inventory inv, Component title) {
@@ -86,7 +88,6 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             g.fill(x, y, x + 3, topPos + BAR_Y + 1 + BAR_H, 0xFFFF7B4A);
         }
 
-        // Flecha de progreso
         TipoGui t = menu.tipo;
 
         // Depósito de líquido (de abajo arriba)
@@ -97,19 +98,19 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             g.fill(x, yb - th, x + tq[2] - 2, yb, 0xFFB8C23A);
             g.fill(x, yb - th, x + 3, yb, 0xFFE4EE6A);
         }
+        // Flecha de progreso: se va enseñando la flecha naranja (guardada en la propia imagen, en x=180)
+        // de izquierda a derecha, con la misma forma que la flecha gris del fondo
         if (t.flechaX >= 0 && menu.getProgresoMax() > 0) {
-            int w = menu.getProgreso() * 22 / menu.getProgresoMax();
+            int largo = t.largoFlecha();
+            int w = Math.min(largo, (int) ((long) menu.getProgreso() * largo / menu.getProgresoMax()));
             if (w > 0)
-                g.fill(leftPos + t.flechaX, topPos + t.flechaY + 6, leftPos + t.flechaX + w, topPos + t.flechaY + 11,
-                        0xFFFFA530);
+                g.blit(texture, leftPos + t.flechaX, topPos + t.flechaY, FLECHA_U, FLECHA_V, w, 17);
         }
 
-        // Llama del combustible (se va haciendo pequeña al gastarse)
+        // Llama del combustible (se va haciendo pequeña al gastarse, de arriba abajo)
         if (t.llamaX >= 0 && menu.getProgresoMax() > 0 && menu.getProgreso() > 0) {
-            int fh = Math.max(1, menu.getProgreso() * 14 / menu.getProgresoMax());
-            int x = leftPos + t.llamaX, y = topPos + t.llamaY + 14 - fh;
-            g.fill(x + 2, y, x + 12, topPos + t.llamaY + 14, 0xFFFF8A1E);
-            g.fill(x + 5, y + Math.min(fh - 1, 3), x + 9, topPos + t.llamaY + 14, 0xFFFFE070);
+            int fh = Math.max(1, Math.min(14, (int) ((long) menu.getProgreso() * 14 / menu.getProgresoMax())));
+            g.blit(texture, leftPos + t.llamaX, topPos + t.llamaY + 14 - fh, LLAMA_U, LLAMA_V + 14 - fh, 14, fh);
         }
     }
 
