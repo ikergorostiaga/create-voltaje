@@ -7,6 +7,8 @@ import com.voltaje.granja.MaquinaGranja;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -72,5 +74,22 @@ public class CargadorInalambricoBlockEntity extends MaquinaGranja {
     protected void info(List<Component> tooltip) {
         tooltip.add(Component.literal("    Jugadores cerca: " + jugadores + " (hasta " + VoltajeConfig.get(VoltajeConfig.INALAMBRICO_RADIO)
                 + " bloques)").withStyle(ChatFormatting.GRAY));
+        if (jugadores > 0 && !trabajando)
+            tooltip.add(Component.literal("    Lo que llevan ya está cargado (o no es eléctrico)").withStyle(ChatFormatting.DARK_GRAY));
+    }
+
+    // El número de jugadores se calcula en el servidor: hay que mandarlo al cliente para que lo vean las gafas
+    @Override
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        if (clientPacket)
+            tag.putInt("Jugadores", jugadores);
+    }
+
+    @Override
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        if (clientPacket)
+            jugadores = tag.getInt("Jugadores");
     }
 }
