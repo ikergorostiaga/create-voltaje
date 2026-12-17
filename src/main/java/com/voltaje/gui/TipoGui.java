@@ -28,7 +28,10 @@ public enum TipoGui {
     /** Huecos 0-8: ingredientes (derecha). 9-17: la receta, uno de cada (izquierda). 18: resultado. */
     AUTOCRAFTEO("autocrafteo", junta(junta(rejilla(116, false), rejilla(30, false)), List.of(new Hueco(94, 35, true))), -1, -1),
     INVERNADERO("invernadero", junta(List.of(new Hueco(44, 17, false), new Hueco(44, 35, false), new Hueco(44, 53, false)), rejilla(98, true)), 68, 35),
-    RECICLADOR("reciclador", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), 66, 35);
+    RECICLADOR("reciclador", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), 66, 35),
+    HORNO_ARCO("horno_arco", List.of(new Hueco(56, 26, false), new Hueco(56, 44, false), new Hueco(116, 35, true)), 80, 35),
+    CONGELADOR("congelador", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), 66, 35),
+    REPLICADOR("replicador", List.of(new Hueco(56, 35, false), new Hueco(116, 35, true)), 80, 35);
 
     /** 9 huecos en un cuadrado de 3x3 que empieza en x (y=17). */
     private static List<Hueco> rejilla(int x, boolean salida) {

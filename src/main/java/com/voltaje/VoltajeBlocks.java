@@ -546,6 +546,101 @@ public class VoltajeBlocks {
             .build()
             .register();
 
+    // ------------------------------------------------------------------ v0.12
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.acero.HornoArcoBlockEntity>> HORNO_ARCO = maquina("horno_arco",
+            com.voltaje.acero.HornoArcoBlockEntity.class, () -> VoltajeBlockEntityTypes.HORNO_ARCO.get(), TipoGui.HORNO_ARCO, MapColor.COLOR_ORANGE);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.congelador.CongeladorBlockEntity>> CONGELADOR = maquina("congelador",
+            com.voltaje.congelador.CongeladorBlockEntity.class, () -> VoltajeBlockEntityTypes.CONGELADOR.get(), TipoGui.CONGELADOR, MapColor.ICE);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.replicador.ReplicadorBlockEntity>> REPLICADOR = maquina("replicador",
+            com.voltaje.replicador.ReplicadorBlockEntity.class, () -> VoltajeBlockEntityTypes.REPLICADOR.get(), TipoGui.REPLICADOR, MapColor.COLOR_PURPLE);
+
+    public static final BlockEntry<Block> BLOQUE_ACERO = Voltaje.REGISTRATE
+            .block("bloque_acero", Block::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(5.0f, 6.0f)
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    private static BlockEntry<com.voltaje.interruptor.InterruptorBlock> interruptor(String nombre, boolean disyuntor) {
+        return Voltaje.REGISTRATE
+                .block(nombre, p -> new com.voltaje.interruptor.InterruptorBlock(p, disyuntor))
+                .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                        .strength(2.0f, 6.0f)
+                        .sound(SoundType.METAL)
+                        .requiresCorrectToolForDrops())
+                .item()
+                .build()
+                .register();
+    }
+
+    public static final BlockEntry<com.voltaje.interruptor.InterruptorBlock> RELE = interruptor("rele", false);
+    public static final BlockEntry<com.voltaje.interruptor.InterruptorBlock> DISYUNTOR = interruptor("disyuntor", true);
+
+    public static final BlockEntry<com.voltaje.torreta.TorretaBlock> TORRETA = Voltaje.REGISTRATE
+            .block("torreta_laser", com.voltaje.torreta.TorretaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(4.0f, 8.0f)
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.dron.PlataformaDronesBlock> PLATAFORMA_DRONES = Voltaje.REGISTRATE
+            .block("plataforma_drones", com.voltaje.dron.PlataformaDronesBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> 5)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    /** Nombre en español de cada color, para los tubos de neón. */
+    public static String colorEs(net.minecraft.world.item.DyeColor c) {
+        return switch (c) {
+            case WHITE -> "blanco";
+            case ORANGE -> "naranja";
+            case MAGENTA -> "magenta";
+            case LIGHT_BLUE -> "azul_claro";
+            case YELLOW -> "amarillo";
+            case LIME -> "lima";
+            case PINK -> "rosa";
+            case GRAY -> "gris";
+            case LIGHT_GRAY -> "gris_claro";
+            case CYAN -> "cian";
+            case PURPLE -> "morado";
+            case BLUE -> "azul";
+            case BROWN -> "marron";
+            case GREEN -> "verde";
+            case RED -> "rojo";
+            case BLACK -> "negro";
+        };
+    }
+
+    public static final java.util.Map<net.minecraft.world.item.DyeColor, BlockEntry<com.voltaje.neon.NeonBlock>> NEON =
+            new java.util.EnumMap<>(net.minecraft.world.item.DyeColor.class);
+
+    static {
+        for (net.minecraft.world.item.DyeColor c : net.minecraft.world.item.DyeColor.values())
+            NEON.put(c, Voltaje.REGISTRATE
+                    .block("neon_" + colorEs(c), p -> new com.voltaje.neon.NeonBlock(p, c))
+                    .properties(p -> p.mapColor(c.getMapColor())
+                            .strength(0.6f)
+                            .sound(SoundType.GLASS)
+                            .noOcclusion()
+                            .lightLevel(com.voltaje.neon.NeonBlock::luz))
+                    .item()
+                    .build()
+                    .register());
+    }
+
     public static void register() {
     }
 }

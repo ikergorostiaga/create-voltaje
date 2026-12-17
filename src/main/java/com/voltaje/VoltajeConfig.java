@@ -157,6 +157,28 @@ public class VoltajeConfig {
     public static final ModConfigSpec.DoubleValue VALLA_DAMAGE;
     public static final ModConfigSpec.BooleanValue VALLA_DANA_JUGADORES;
 
+    // v0.12
+    public static final ModConfigSpec.IntValue HORNO_ARCO_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue HORNO_ARCO_TICKS;
+    public static final ModConfigSpec.IntValue TORRETA_RADIO;
+    public static final ModConfigSpec.DoubleValue TORRETA_DANO;
+    public static final ModConfigSpec.IntValue TORRETA_FE_DISPARO;
+    public static final ModConfigSpec.IntValue TORRETA_CADENCIA;
+    public static final ModConfigSpec.IntValue CONGELADOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue CONGELADOR_TICKS;
+    public static final ModConfigSpec.IntValue CONGELADOR_MB_HIELO;
+    public static final ModConfigSpec.IntValue REPLICADOR_FE_BASE;
+    public static final ModConfigSpec.IntValue REPLICADOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue DRON_ALCANCE;
+    public static final ModConfigSpec.IntValue DRON_FE_BASE;
+    public static final ModConfigSpec.IntValue DRON_FE_POR_BLOQUE;
+    public static final ModConfigSpec.DoubleValue DRON_VELOCIDAD;
+    public static final ModConfigSpec.IntValue MULTI_CAPACIDAD;
+    public static final ModConfigSpec.IntValue MULTI_FE_POR_BLOQUE;
+    public static final ModConfigSpec.IntValue GANCHO_ALCANCE;
+    public static final ModConfigSpec.IntValue GANCHO_FE_POR_TICK;
+    public static final ModConfigSpec.IntValue NEON_FE_PER_TICK;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -437,6 +459,50 @@ public class VoltajeConfig {
         b.push("iman");
         IMAN_RADIO = b.comment("Distancia a la que atrae objetos").defineInRange("radio", 8, 1, 32);
         IMAN_FE_POR_OBJETO = b.comment("FE por cada objeto atraido").defineInRange("fePorObjeto", 5, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("horno_arco");
+        HORNO_ARCO_FE_PER_TICK = b.comment("FE por tick mientras funde").defineInRange("fePorTick", 80, 0, Integer.MAX_VALUE);
+        HORNO_ARCO_TICKS = b.comment("Ticks por lingote de acero").defineInRange("ticks", 200, 1, 100000);
+        b.pop();
+
+        b.push("torreta_laser");
+        TORRETA_RADIO = b.comment("Alcance en bloques").defineInRange("radio", 16, 2, 64);
+        TORRETA_DANO = b.comment("Dano por disparo (2 = un corazon)").defineInRange("dano", 6.0, 0.0, 1000.0);
+        TORRETA_FE_DISPARO = b.comment("FE por disparo").defineInRange("fePorDisparo", 400, 0, Integer.MAX_VALUE);
+        TORRETA_CADENCIA = b.comment("Ticks entre disparos").defineInRange("cadencia", 10, 1, 200);
+        b.pop();
+
+        b.push("congelador");
+        CONGELADOR_FE_PER_TICK = b.comment("FE por tick mientras congela").defineInRange("fePorTick", 30, 0, Integer.MAX_VALUE);
+        CONGELADOR_TICKS = b.comment("Ticks por bloque").defineInRange("ticks", 40, 1, 100000);
+        CONGELADOR_MB_HIELO = b.comment("mB de agua por cada bloque de hielo").defineInRange("mbPorHielo", 1000, 1, 8000);
+        b.pop();
+
+        b.push("replicador");
+        REPLICADOR_FE_BASE = b.comment("FE por copia de un objeto normal (los raros cuestan mas)").defineInRange("feBase", 500_000, 1, Integer.MAX_VALUE / 64);
+        REPLICADOR_FE_PER_TICK = b.comment("FE por tick que gasta como mucho mientras copia").defineInRange("fePorTick", 20_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("drones");
+        DRON_ALCANCE = b.comment("Distancia maxima entre plataformas").defineInRange("alcance", 256, 8, 4096);
+        DRON_FE_BASE = b.comment("FE por viaje").defineInRange("fePorViaje", 200, 0, Integer.MAX_VALUE);
+        DRON_FE_POR_BLOQUE = b.comment("FE extra por bloque de distancia").defineInRange("fePorBloque", 10, 0, Integer.MAX_VALUE);
+        DRON_VELOCIDAD = b.comment("Bloques por tick").defineInRange("velocidad", 0.6, 0.1, 4.0);
+        b.pop();
+
+        b.push("multiherramienta");
+        MULTI_CAPACIDAD = b.comment("FE que guarda").defineInRange("capacidad", 1_000_000, 1, Integer.MAX_VALUE);
+        MULTI_FE_POR_BLOQUE = b.comment("FE por bloque roto").defineInRange("fePorBloque", 50, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("gancho");
+        GANCHO_ALCANCE = b.comment("Distancia maxima").defineInRange("alcance", 32, 4, 128);
+        GANCHO_FE_POR_TICK = b.comment("FE por tick mientras tira").defineInRange("fePorTick", 20, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("neon");
+        NEON_FE_PER_TICK = b.comment("FE por tick de cada tubo de neon encendido").defineInRange("fePorTick", 1, 0, 1000);
         b.pop();
 
         SPEC = b.build();

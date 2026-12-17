@@ -264,6 +264,44 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.TERMINAL)
             .register();
 
+    // v0.12
+    public static final BlockEntityEntry<com.voltaje.acero.HornoArcoBlockEntity> HORNO_ARCO = Voltaje.REGISTRATE
+            .blockEntity("horno_arco", com.voltaje.acero.HornoArcoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.HORNO_ARCO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.congelador.CongeladorBlockEntity> CONGELADOR = Voltaje.REGISTRATE
+            .blockEntity("congelador", com.voltaje.congelador.CongeladorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CONGELADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.replicador.ReplicadorBlockEntity> REPLICADOR = Voltaje.REGISTRATE
+            .blockEntity("replicador", com.voltaje.replicador.ReplicadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.REPLICADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.interruptor.InterruptorBlockEntity> INTERRUPTOR = Voltaje.REGISTRATE
+            .blockEntity("interruptor", com.voltaje.interruptor.InterruptorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.RELE, VoltajeBlocks.DISYUNTOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.torreta.TorretaBlockEntity> TORRETA = Voltaje.REGISTRATE
+            .blockEntity("torreta_laser", com.voltaje.torreta.TorretaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TORRETA)
+            .renderer(() -> com.voltaje.client.TorretaRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.dron.PlataformaDronesBlockEntity> PLATAFORMA_DRONES = Voltaje.REGISTRATE
+            .blockEntity("plataforma_drones", com.voltaje.dron.PlataformaDronesBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PLATAFORMA_DRONES)
+            .register();
+
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public static final BlockEntityEntry<com.voltaje.neon.NeonBlockEntity> NEON = Voltaje.REGISTRATE
+            .blockEntity("neon", com.voltaje.neon.NeonBlockEntity::new)
+            .validBlocks(VoltajeBlocks.NEON.values().toArray(new com.tterrag.registrate.util.nullness.NonNullSupplier[0]))
+            .register();
+
     public static void register() {
     }
 }

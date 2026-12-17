@@ -117,6 +117,21 @@ public class Voltaje {
                         output.accept(VoltajeItems.ESPADA_ELECTRICA.get());
                         output.accept(VoltajeItems.RADAR.get());
                         output.accept(VoltajeItems.IMAN.get());
+                        // v0.12
+                        output.accept(VoltajeBlocks.HORNO_ARCO.get());
+                        output.accept(VoltajeItems.LINGOTE_ACERO.get());
+                        output.accept(VoltajeBlocks.BLOQUE_ACERO.get());
+                        output.accept(VoltajeBlocks.RELE.get());
+                        output.accept(VoltajeBlocks.DISYUNTOR.get());
+                        output.accept(VoltajeBlocks.TORRETA.get());
+                        output.accept(VoltajeBlocks.CONGELADOR.get());
+                        output.accept(VoltajeBlocks.REPLICADOR.get());
+                        output.accept(VoltajeBlocks.PLATAFORMA_DRONES.get());
+                        output.accept(VoltajeItems.DRON.get());
+                        output.accept(VoltajeItems.MULTIHERRAMIENTA.get());
+                        output.accept(VoltajeItems.GANCHO.get());
+                        for (net.minecraft.world.item.DyeColor c : net.minecraft.world.item.DyeColor.values())
+                            output.accept(VoltajeBlocks.NEON.get(c).get());
                     })
                     .build());
 
@@ -142,6 +157,7 @@ public class Voltaje {
         modEventBus.addListener(com.voltaje.chunks.CargaChunks::registrar);
         com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
         com.voltaje.ascensor.AscensorRegistro.register(modEventBus);
+        com.voltaje.dron.DronRegistro.register(modEventBus);
     }
 
     private void commonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) {
@@ -317,6 +333,28 @@ public class Voltaje {
                 (be, side) -> be.getEnergyStorage());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.REACTOR_CARCASA.get(),
                 (be, side) -> be.getFluidHandler());
+        // v0.12
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.HORNO_ARCO.get(), VoltajeBlockEntityTypes.CONGELADOR.get(),
+                VoltajeBlockEntityTypes.REPLICADOR.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
+        }
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.CONGELADOR.get(),
+                (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.INTERRUPTOR.get(),
+                (be, side) -> be.getEnergyStorage(side));
+        registerEnergy(event, VoltajeBlockEntityTypes.TORRETA.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.PLATAFORMA_DRONES.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.PLATAFORMA_DRONES.get(),
+                (be, side) -> be.getItemHandler());
+        registerEnergy(event, VoltajeBlockEntityTypes.NEON.get());
+        for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.MULTIHERRAMIENTA.get(),
+                VoltajeItems.GANCHO.get()))
+            event.registerItem(Capabilities.EnergyStorage.ITEM,
+                    (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                            item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
         // Los cables no tienen "block entity": la energía se reparte al momento.
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,

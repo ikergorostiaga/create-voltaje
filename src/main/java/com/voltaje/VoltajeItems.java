@@ -105,6 +105,26 @@ public class VoltajeItems {
             .item("caja_chatarra", com.voltaje.item.CajaChatarraItem::new)
             .register();
 
+    // v0.12
+    public static final TagKey<Block> MINEABLE_MULTI =
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "mineable/multiherramienta"));
+
+    public static final ItemEntry<Item> LINGOTE_ACERO = Voltaje.REGISTRATE
+            .item("lingote_acero", Item::new)
+            .register();
+
+    public static final ItemEntry<Item> DRON = Voltaje.REGISTRATE
+            .item("dron", Item::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.MultiherramientaItem> MULTIHERRAMIENTA = Voltaje.REGISTRATE
+            .item("multiherramienta", p -> new com.voltaje.item.MultiherramientaItem(MINEABLE_MULTI, p))
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.GanchoItem> GANCHO = Voltaje.REGISTRATE
+            .item("gancho_electrico", com.voltaje.item.GanchoItem::new)
+            .register();
+
     public static void register() {
     }
 }

@@ -67,7 +67,7 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
         this.items = new ItemStackHandler(entradas + salidas) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
-                return slot >= MaquinaGranja.this.entradas || valeParaEntrada(stack);
+                return slot >= MaquinaGranja.this.entradas || (valeParaEntrada(stack) && valeParaHueco(slot, stack));
             }
 
             @Override
@@ -98,6 +98,11 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
 
     /** Cuando un jugador hace clic derecho en la máquina (antes de abrir su pantalla). */
     public void alAbrir(net.minecraft.world.entity.player.Player player) {
+    }
+
+    /** Si ese objeto puede ir en ese hueco de entrada en concreto (por defecto, en cualquiera). */
+    protected boolean valeParaHueco(int slot, ItemStack stack) {
+        return true;
     }
 
     /** Qué se puede meter en los huecos de entrada. */

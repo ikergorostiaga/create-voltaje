@@ -30,6 +30,12 @@ public class VoltajeClient {
         PonderIndex.addPlugin(new VoltajePonderPlugin());
     }
 
+    /** Cómo se dibuja el dron de transporte. */
+    @SubscribeEvent
+    public static void onRegisterRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(com.voltaje.dron.DronRegistro.DRON.get(), com.voltaje.client.DronRenderer::new);
+    }
+
     /** Las piezas 3D del jetpack. */
     @SubscribeEvent
     public static void onLayerDefinitions(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions event) {
