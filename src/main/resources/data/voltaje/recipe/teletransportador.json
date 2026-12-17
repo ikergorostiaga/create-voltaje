@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SES",
+    "XCX",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:brass_sheet"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "L": {
+      "tag": "c:ingots/litio"
+    }
+  },
+  "result": {
+    "id": "voltaje:teletransportador",
+    "count": 1
+  }
+}

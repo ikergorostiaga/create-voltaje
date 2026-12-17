@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/matadero"
+    },
+    "activa=true": {
+      "model": "voltaje:block/matadero_on"
+    }
+  }
+}

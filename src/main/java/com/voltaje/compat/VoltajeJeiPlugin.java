@@ -86,6 +86,23 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.TUBO_FILTRO.get(), "Tubo que solo deja pasar lo que diga su filtro de Create. Clic derecho: poner el filtro. Agachado + clic derecho: elegir las caras.");
         info(registration, VoltajeBlocks.ANTENA_OBJETOS.get(), "Manda objetos sin tubos a las antenas receptoras del mismo canal (10 FE por objeto). Clic derecho: canal. Agachado + clic derecho: emisora/receptora.");
         info(registration, VoltajeBlocks.MOLINO.get(), "Genera energía con el viento: más cuanto más alto (nada bajo Y=64, máximo 60 FE/t desde Y=160) y con más aire libre alrededor. Con lluvia genera más.");
+        info(registration, VoltajeBlocks.CARGADOR_CHUNKS.get(), "Mantiene cargados los chunks de su alrededor aunque no haya nadie cerca. Clic derecho con la mano vacía: tamaño (su chunk, 3x3 o 5x5). Gasta 10 FE/t por chunk. Con redstone se apaga.");
+        info(registration, VoltajeBlocks.ENRIQUECEDORA.get(), "Lava los minerales: cada bloque de mineral da 3 lingotes y cada mineral en bruto da 2. Los lingotes van al inventario pegado. Gasta 60 FE/t.");
+        info(registration, VoltajeBlocks.CARGADOR_INALAMBRICO.get(), "Carga las cosas eléctricas que llevan encima los jugadores a 16 bloques o menos: hasta 1.000 FE/t a cada una.");
+        info(registration, VoltajeBlocks.AUTOCRAFTEO.get(), "Fabrica solo cualquier receta de mesa de crafteo. Pon la receta a la izquierda de su pantalla (uno de cada, no se gastan) y los ingredientes a la derecha (también con tubos o embudos). 200 FE por crafteo.");
+        info(registration, VoltajeBlocks.ALMACEN.get(), "Guarda hasta 64 objetos distintos con 32.768 de cada uno. Pantalla con buscador: clic para coger un montón, clic derecho para coger uno, mayúsculas + clic para mandarlo al inventario. Al romperlo conserva todo. Necesita 5 FE/t.");
+        info(registration, VoltajeBlocks.MATADERO.get(), "Golpea a los monstruos que tiene encima (5x5) como un jugador: sueltan todo y dan experiencia. Recoge lo que sueltan y guarda la experiencia (clic derecho para cogerla). 300 FE por golpe.");
+        info(registration, VoltajeBlocks.ELECTROLIZADOR.get(), "Convierte agua en hidrógeno con 100 FE/t. El agua entra por tuberías o la coge de una fuente de agua pegada. El hidrógeno sale solo a lo que tenga al lado (generador de hidrógeno, tuberías o tanques).");
+        info(registration, VoltajeBlocks.GENERADOR_HIDROGENO.get(), "Quema hidrógeno y genera 120 FE/t. Ponlo pegado a un electrolizador o llévale el hidrógeno por tuberías de Create.");
+        info(registration, VoltajeBlocks.TELETRANSPORTADOR.get(), "Clic derecho: viajar al siguiente teletransportador del mismo canal. Agachado + clic derecho: cambiar de canal (16). 5.000 FE + 20 FE por bloque; a otra dimensión 100.000 FE.");
+        info(registration, VoltajeBlocks.BATERIA_LITIO.get(), "Batería grande: guarda 10.000.000 FE y mueve hasta 100.000 FE/t. Funciona igual que la batería normal.");
+        info(registration, VoltajeBlocks.MINERAL_LITIO.get(), "Sale bajo tierra entre Y=-48 e Y=48. Da litio en bruto (más con fortuna). La enriquecedora saca 3 lingotes de cada bloque.");
+        info(registration, VoltajeBlocks.MINERAL_LITIO_PROFUNDO.get(), "Sale bajo tierra entre Y=-48 e Y=48. Da litio en bruto (más con fortuna). La enriquecedora saca 3 lingotes de cada bloque.");
+        info(registration, VoltajeItems.CASCO_ELECTRICO.get(), "Te da visión nocturna mientras tenga carga (2 FE/t).");
+        info(registration, VoltajeItems.PANTALONES_ELECTRICOS.get(), "Corres mucho más rápido y subes bloques enteros sin saltar mientras tengan carga (5 FE/t andando).");
+        info(registration, VoltajeItems.BOTAS_ELECTRICAS.get(), "Anulan el daño de caída gastando 500 FE por cada punto de daño evitado.");
+        info(registration, VoltajeItems.LANZARRAYOS.get(), "Clic derecho: dispara un rayo eléctrico a lo que apuntes (hasta 24 bloques, 5 corazones de daño). 1.000 FE por disparo. Se recarga en el Cargador.");
+        info(registration, VoltajeItems.LINGOTE_LITIO.get(), "Se funde del litio en bruto o del mineral de litio. Sirve para la batería de litio, la armadura eléctrica, el lanzarrayos y el teletransportador.");
         info(registration, VoltajeItems.CIRCUITO.get(), "Se hace con montaje secuencial sobre una lámina de latón: redstone, pepita de cobre y prensa, 2 vueltas.");
     }
 

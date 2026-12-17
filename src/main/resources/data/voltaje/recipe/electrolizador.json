@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SXS",
+    "BTB",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/copper"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje:electrolizador",
+    "count": 1
+  }
+}

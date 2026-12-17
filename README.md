@@ -230,6 +230,51 @@ cofre o inventario que tengan pegado (o lo guardan dentro; clic derecho para ver
 - Genera energía con el viento: nada por debajo de Y=64 y el máximo (60 FE/t) desde Y=160. Necesita aire
   alrededor y con lluvia o tormenta genera más. Las aspas salen por delante; la energía, por las demás caras.
 
+## Cargador de chunks (v0.10)
+- Mantiene cargados los chunks de su alrededor aunque no haya nadie cerca, así las granjas y máquinas siguen
+  funcionando. Clic derecho con la mano vacía: tamaño (solo su chunk, 3x3 o 5x5).
+- Gasta 10 FE/t por chunk (5x5 = 250 FE/t). Sin energía o con una señal de redstone se apaga.
+
+## Enriquecedora de minerales
+- Lava los minerales: cada bloque de mineral da **3 lingotes** y cada mineral en bruto da **2**. Los lingotes
+  van al inventario pegado. 60 FE/t.
+
+## Litio y batería de litio
+- El **mineral de litio** sale bajo tierra (Y -48 a 48), también en pizarra profunda. Da litio en bruto, que se
+  funde en lingotes (o 3 lingotes por bloque con la enriquecedora).
+- **Batería de litio**: 10.000.000 FE y hasta 100.000 FE/t. Funciona igual que la batería normal.
+
+## Armadura eléctrica y lanzarrayos
+- **Casco**: visión nocturna. **Pantalones**: corres más y subes bloques sin saltar. **Botas**: sin daño de
+  caída (500 FE por punto de daño evitado). Se cargan en el Cargador o con el cargador inalámbrico.
+- **Lanzarrayos**: clic derecho dispara un rayo a lo que apuntes (24 bloques, 5 corazones). 1.000 FE por disparo.
+
+## Cargador inalámbrico
+- Carga las cosas eléctricas que llevan encima los jugadores a 16 bloques o menos (hasta 1.000 FE/t cada una).
+
+## Autocrafteo eléctrico
+- Pon la receta en la cuadrícula de la izquierda de su pantalla (uno de cada, no se gastan) y los ingredientes
+  a la derecha (a mano, con tubos o embudos). Fabrica cada medio segundo; el resultado va al inventario pegado.
+  200 FE por crafteo.
+
+## Almacén eléctrico
+- Guarda 64 objetos distintos con 32.768 de cada uno. Pantalla con **buscador**: clic coge un montón, clic
+  derecho coge uno, mayúsculas + clic lo manda al inventario. Los tubos meten y sacan. Al romperlo se lo lleva
+  todo dentro. Necesita 5 FE/t.
+
+## Matadero de monstruos
+- Golpea a los monstruos que tiene encima (5x5) como si fuera un jugador: sueltan todo y dan experiencia. Recoge
+  lo que sueltan y guarda la experiencia (clic derecho para cogerla). 300 FE por golpe.
+
+## Hidrógeno
+- El **electrolizador** convierte agua en hidrógeno (100 FE/t). El agua entra por tuberías de Create o la coge
+  de una fuente de agua pegada. El hidrógeno sale solo a lo que tenga al lado.
+- El **generador de hidrógeno** lo quema y da 120 FE/t. Sirve para guardar energía en tanques y llevarla lejos.
+
+## Teletransportador
+- Clic derecho: viajar al siguiente teletransportador del mismo canal. Agachado + clic derecho: canal (16).
+- 5.000 FE + 20 FE por bloque. A otra dimensión, 100.000 FE.
+
 ## Display Link de Create
 - Pon un Display Link de Create mirando a una batería, dínamo, motor o generador y mostrará su energía en
   una pantalla o tablón (barra, porcentaje, FE guardados o capacidad).

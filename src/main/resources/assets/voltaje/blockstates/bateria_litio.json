@@ -1,0 +1,119 @@
+{
+  "variants": {
+    "carga=0,facing=north": {
+      "model": "voltaje:block/bateria_litio_0"
+    },
+    "carga=0,facing=east": {
+      "model": "voltaje:block/bateria_litio_0",
+      "y": 90
+    },
+    "carga=0,facing=south": {
+      "model": "voltaje:block/bateria_litio_0",
+      "y": 180
+    },
+    "carga=0,facing=west": {
+      "model": "voltaje:block/bateria_litio_0",
+      "y": 270
+    },
+    "carga=0,facing=up": {
+      "model": "voltaje:block/bateria_litio_0",
+      "x": 270
+    },
+    "carga=0,facing=down": {
+      "model": "voltaje:block/bateria_litio_0",
+      "x": 90
+    },
+    "carga=1,facing=north": {
+      "model": "voltaje:block/bateria_litio_1"
+    },
+    "carga=1,facing=east": {
+      "model": "voltaje:block/bateria_litio_1",
+      "y": 90
+    },
+    "carga=1,facing=south": {
+      "model": "voltaje:block/bateria_litio_1",
+      "y": 180
+    },
+    "carga=1,facing=west": {
+      "model": "voltaje:block/bateria_litio_1",
+      "y": 270
+    },
+    "carga=1,facing=up": {
+      "model": "voltaje:block/bateria_litio_1",
+      "x": 270
+    },
+    "carga=1,facing=down": {
+      "model": "voltaje:block/bateria_litio_1",
+      "x": 90
+    },
+    "carga=2,facing=north": {
+      "model": "voltaje:block/bateria_litio_2"
+    },
+    "carga=2,facing=east": {
+      "model": "voltaje:block/bateria_litio_2",
+      "y": 90
+    },
+    "carga=2,facing=south": {
+      "model": "voltaje:block/bateria_litio_2",
+      "y": 180
+    },
+    "carga=2,facing=west": {
+      "model": "voltaje:block/bateria_litio_2",
+      "y": 270
+    },
+    "carga=2,facing=up": {
+      "model": "voltaje:block/bateria_litio_2",
+      "x": 270
+    },
+    "carga=2,facing=down": {
+      "model": "voltaje:block/bateria_litio_2",
+      "x": 90
+    },
+    "carga=3,facing=north": {
+      "model": "voltaje:block/bateria_litio_3"
+    },
+    "carga=3,facing=east": {
+      "model": "voltaje:block/bateria_litio_3",
+      "y": 90
+    },
+    "carga=3,facing=south": {
+      "model": "voltaje:block/bateria_litio_3",
+      "y": 180
+    },
+    "carga=3,facing=west": {
+      "model": "voltaje:block/bateria_litio_3",
+      "y": 270
+    },
+    "carga=3,facing=up": {
+      "model": "voltaje:block/bateria_litio_3",
+      "x": 270
+    },
+    "carga=3,facing=down": {
+      "model": "voltaje:block/bateria_litio_3",
+      "x": 90
+    },
+    "carga=4,facing=north": {
+      "model": "voltaje:block/bateria_litio_4"
+    },
+    "carga=4,facing=east": {
+      "model": "voltaje:block/bateria_litio_4",
+      "y": 90
+    },
+    "carga=4,facing=south": {
+      "model": "voltaje:block/bateria_litio_4",
+      "y": 180
+    },
+    "carga=4,facing=west": {
+      "model": "voltaje:block/bateria_litio_4",
+      "y": 270
+    },
+    "carga=4,facing=up": {
+      "model": "voltaje:block/bateria_litio_4",
+      "x": 270
+    },
+    "carga=4,facing=down": {
+      "model": "voltaje:block/bateria_litio_4",
+      "x": 90
+    }
+  }
+}

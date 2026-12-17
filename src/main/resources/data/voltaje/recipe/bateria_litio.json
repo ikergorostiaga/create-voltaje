@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "LXL",
+    "LBL",
+    "LXL"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:ingots/litio"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje:bateria_litio",
+    "count": 1
+  }
+}

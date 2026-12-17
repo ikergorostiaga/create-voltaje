@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/cargador_inalambrico"
+    },
+    "activa=true": {
+      "model": "voltaje:block/cargador_inalambrico_on"
+    }
+  }
+}

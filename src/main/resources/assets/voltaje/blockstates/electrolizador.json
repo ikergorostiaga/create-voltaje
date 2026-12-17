@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/electrolizador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/electrolizador_on"
+    }
+  }
+}

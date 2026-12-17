@@ -56,6 +56,20 @@ public class ElectrolizadorBlockEntity extends MaquinaGranja {
 
     @Override
     protected void trabajar(ServerLevel level) {
+        // Agua gratis si tiene una fuente de agua pegada, y el hidrógeno sale solo a lo que tenga al lado
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            net.minecraft.core.BlockPos p = worldPosition.relative(d);
+            if (agua.getSpace() > 0 && level.getFluidState(p).isSourceOfType(net.minecraft.world.level.material.Fluids.WATER))
+                agua.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 100), IFluidHandler.FluidAction.EXECUTE);
+            if (hidrogeno.getFluidAmount() > 0) {
+                IFluidHandler otro = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, p, d.getOpposite());
+                if (otro != null && !(level.getBlockEntity(p) instanceof ElectrolizadorBlockEntity)) {
+                    int metido = otro.fill(hidrogeno.getFluid().copyWithAmount(Math.min(hidrogeno.getFluidAmount(), 200)), IFluidHandler.FluidAction.EXECUTE);
+                    if (metido > 0)
+                        hidrogeno.drain(metido, IFluidHandler.FluidAction.EXECUTE);
+                }
+            }
+        }
         int mb = VoltajeConfig.get(VoltajeConfig.ELECTROLIZADOR_MB_PER_TICK);
         int fe = VoltajeConfig.get(VoltajeConfig.ELECTROLIZADOR_FE_PER_TICK);
         trabajando = agua.getFluidAmount() >= mb && TANQUE - hidrogeno.getFluidAmount() >= mb && tieneEnergia(fe);

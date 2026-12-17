@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SXS",
+    "TCT",
+    "SMS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:brass_sheet"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "M": {
+      "item": "create:mechanical_crafter"
+    }
+  },
+  "result": {
+    "id": "voltaje:autocrafteo",
+    "count": 1
+  }
+}

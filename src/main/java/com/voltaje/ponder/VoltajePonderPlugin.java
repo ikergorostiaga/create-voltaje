@@ -79,5 +79,23 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("excavadora", VoltajePonderScenes::excavadora);
         h.forComponents(VoltajeBlocks.MOLINO)
                 .addStoryBoard("molino_viento", VoltajePonderScenes::molino);
+        h.forComponents(VoltajeBlocks.CARGADOR_CHUNKS)
+                .addStoryBoard("cargador_chunks", VoltajePonderScenes::cargadorChunks);
+        h.forComponents(VoltajeBlocks.ENRIQUECEDORA)
+                .addStoryBoard("enriquecedora", VoltajePonderScenes::enriquecedora);
+        h.forComponents(VoltajeBlocks.CARGADOR_INALAMBRICO)
+                .addStoryBoard("cargador_inalambrico", VoltajePonderScenes::cargadorInalambrico);
+        h.forComponents(VoltajeBlocks.AUTOCRAFTEO)
+                .addStoryBoard("autocrafteo", VoltajePonderScenes::autocrafteo);
+        h.forComponents(VoltajeBlocks.ALMACEN)
+                .addStoryBoard("almacen", VoltajePonderScenes::almacen);
+        h.forComponents(VoltajeBlocks.MATADERO)
+                .addStoryBoard("matadero", VoltajePonderScenes::matadero);
+        h.forComponents(VoltajeBlocks.ELECTROLIZADOR, VoltajeBlocks.GENERADOR_HIDROGENO)
+                .addStoryBoard("hidrogeno", VoltajePonderScenes::hidrogeno);
+        h.forComponents(VoltajeBlocks.TELETRANSPORTADOR)
+                .addStoryBoard("teletransportador", VoltajePonderScenes::teletransportador);
+        h.forComponents(VoltajeBlocks.BATERIA_LITIO)
+                .addStoryBoard("red", VoltajePonderScenes::bateriaYMedidor);
     }
 }

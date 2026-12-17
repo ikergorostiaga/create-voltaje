@@ -34,6 +34,18 @@
     "voltaje:tubo_objetos_super",
     "voltaje:tubo_filtro",
     "voltaje:antena_objetos",
-    "voltaje:molino_viento"
+    "voltaje:molino_viento",
+    "voltaje:cargador_chunks",
+    "voltaje:enriquecedora",
+    "voltaje:cargador_inalambrico",
+    "voltaje:autocrafteo",
+    "voltaje:matadero",
+    "voltaje:electrolizador",
+    "voltaje:generador_hidrogeno",
+    "voltaje:teletransportador",
+    "voltaje:almacen",
+    "voltaje:bateria_litio",
+    "voltaje:mineral_litio",
+    "voltaje:mineral_litio_profundo"
   ]
 }

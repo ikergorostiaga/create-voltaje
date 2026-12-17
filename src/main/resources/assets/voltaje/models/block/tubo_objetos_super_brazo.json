@@ -12,13 +12,13 @@
   "elements": [
     {
       "from": [
-        5,
-        5,
-        0
+        6,
+        6,
+        1
       ],
       "to": [
-        11,
-        11,
+        10,
+        10,
         5
       ],
       "faces": {
@@ -26,27 +26,27 @@
           "texture": "#tubo",
           "uv": [
             0,
-            5,
-            5,
-            11
+            6,
+            4,
+            10
           ]
         },
         "west": {
           "texture": "#tubo",
           "uv": [
             0,
-            5,
-            5,
-            11
+            6,
+            4,
+            10
           ]
         },
         "up": {
           "texture": "#tubo",
           "uv": [
             0,
-            5,
-            5,
-            11
+            6,
+            4,
+            10
           ],
           "rotation": 90
         },
@@ -54,15 +54,11 @@
           "texture": "#tubo",
           "uv": [
             0,
-            5,
-            5,
-            11
+            6,
+            4,
+            10
           ],
           "rotation": 90
-        },
-        "north": {
-          "texture": "#fin",
-          "cullface": "north"
         }
       }
     },
@@ -75,6 +71,75 @@
       "to": [
         11,
         11,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fin",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#fin",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#fin",
+          "uv": [
+            0,
+            0,
+            1,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#fin",
+          "uv": [
+            0,
+            0,
+            1,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#fin",
+          "uv": [
+            0,
+            0,
+            6,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#fin",
+          "uv": [
+            0,
+            1,
+            6,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        1
+      ],
+      "to": [
+        10,
+        10,
         5
       ],
       "faces": {
@@ -82,9 +147,9 @@
           "texture": "#g",
           "uv": [
             0,
-            5,
-            5,
-            11
+            6,
+            4,
+            10
           ],
           "neoforge_data": {
             "block_light": 15,
@@ -96,9 +161,9 @@
           "texture": "#g",
           "uv": [
             0,
-            5,
-            5,
-            11
+            6,
+            4,
+            10
           ],
           "neoforge_data": {
             "block_light": 15,
@@ -110,9 +175,9 @@
           "texture": "#g",
           "uv": [
             0,
-            5,
-            5,
-            11
+            6,
+            4,
+            10
           ],
           "rotation": 90,
           "neoforge_data": {
@@ -125,9 +190,9 @@
           "texture": "#g",
           "uv": [
             0,
-            5,
-            5,
-            11
+            6,
+            4,
+            10
           ],
           "rotation": 90,
           "neoforge_data": {

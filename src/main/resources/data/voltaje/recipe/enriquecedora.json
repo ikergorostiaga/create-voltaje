@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SPS",
+    "BTB",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "P": {
+      "item": "create:spout"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "T": {
+      "item": "voltaje:trituradora"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:enriquecedora",
+    "count": 1
+  }
+}

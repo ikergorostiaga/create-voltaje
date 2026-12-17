@@ -554,4 +554,108 @@ public class VoltajePonderScenes {
         texto(scene, "Necesita aire alrededor: los bloques que tenga cerca le quitan viento. Con lluvia y tormenta genera más", util.vector().blockSurface(maq, Direction.EAST), true);
         texto(scene, "Las aspas salen por delante. La energía sale por todas las demás caras", util.vector().topOf(util.grid().at(2, 1, 1)), false);
     }
+
+    // ------------------------------------------------------------ v0.10
+
+    public static void cargadorChunks(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cargador_chunks", "Mantener chunks cargados");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        scene.world().modifyBlock(maq, st -> st.setValue(com.voltaje.chunks.CargadorChunksBlock.ACTIVA, true), false);
+        texto(scene, "El Cargador de chunks mantiene cargados los chunks de su alrededor aunque no haya nadie cerca, así las máquinas y granjas siguen funcionando", util.vector().topOf(maq), true);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho con la mano vacía: cambiar el tamaño, desde solo su chunk hasta 5x5 chunks", util.vector().topOf(maq), true);
+        texto(scene, "Gasta 10 FE/t por cada chunk cargado (un 5x5 son 250 FE/t). Sin energía o con una señal de redstone se apaga", util.vector().topOf(util.grid().at(2, 1, 3)), false);
+    }
+
+    public static void enriquecedora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("enriquecedora", "Más lingotes con la Enriquecedora");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "La Enriquecedora lava los minerales y saca muchos más lingotes que un horno", util.vector().blockSurface(maq, Direction.WEST), true);
+        activar(scene, maq);
+        texto(scene, "Cada bloque de mineral da 3 lingotes, y cada mineral en bruto (hierro en bruto, oro en bruto...) da 2", util.vector().blockSurface(maq, Direction.WEST), true);
+        texto(scene, "Mete los minerales con un tubo, una tolva o a mano. Los lingotes van al inventario que tenga pegado. Gasta 60 FE/t", util.vector().topOf(util.grid().at(2, 2, 2)), false);
+    }
+
+    public static void cargadorInalambrico(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cargador_inalambrico", "Cargar sin cables");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        activar(scene, maq);
+        texto(scene, "El Cargador inalámbrico carga las cosas eléctricas de los jugadores que estén a 16 bloques o menos", util.vector().topOf(maq), true);
+        texto(scene, "Carga la armadura eléctrica, el taladro, la motosierra, el jetpack, el lanzarrayos... hasta 1.000 FE/t a cada uno", util.vector().topOf(maq), false);
+    }
+
+    public static void autocrafteo(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("autocrafteo", "Fabricar solo con el Autocrafteo");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Autocrafteo fabrica solo cualquier receta de la mesa de crafteo", util.vector().topOf(maq), true);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick();
+        texto(scene, "En su pantalla pon la receta en la cuadrícula de la izquierda (uno de cada, no se gastan)", util.vector().topOf(maq), true);
+        texto(scene, "Los ingredientes van en los huecos de la derecha: mételos a mano o con tubos, tolvas y embudos", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        activar(scene, maq);
+        texto(scene, "Fabrica cada medio segundo mientras tenga ingredientes. El resultado va al inventario pegado. 200 FE por crafteo", util.vector().topOf(util.grid().at(2, 2, 2)), false);
+    }
+
+    public static void almacen(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("almacen", "Guardar mucho con el Almacén");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        activar(scene, maq);
+        texto(scene, "El Almacén eléctrico guarda hasta 64 objetos distintos, con 32.768 de cada uno", util.vector().topOf(maq), true);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho abre su pantalla, con un buscador arriba. Clic: coger un montón. Clic derecho: coger uno. Mayúsculas + clic: al inventario", util.vector().topOf(maq), true);
+        texto(scene, "Los tubos, tolvas y embudos también meten y sacan cosas. Necesita 5 FE/t para funcionar", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        texto(scene, "Al romperlo no pierdes nada: se lleva todo dentro", util.vector().topOf(maq), false);
+    }
+
+    public static void matadero(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("matadero", "Granja de monstruos con el Matadero");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.ZOMBIE, util.vector().topOf(maq), 180));
+        scene.idle(10);
+        activar(scene, maq);
+        texto(scene, "El Matadero golpea a los monstruos que tiene encima (5x5) como si fuera un jugador, así sueltan todo y dan experiencia", util.vector().topOf(maq).add(0, 1, 0), true);
+        texto(scene, "Recoge lo que sueltan y lo mete en el inventario pegado, o lo guarda dentro", util.vector().topOf(util.grid().at(2, 1, 3)), true);
+        scene.overlay().showControls(util.vector().blockSurface(maq, Direction.WEST), Pointing.LEFT, 60).rightClick();
+        texto(scene, "También guarda la experiencia: clic derecho para cogerla. Gasta 300 FE por golpe", util.vector().blockSurface(maq, Direction.WEST), false);
+    }
+
+    public static void hidrogeno(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("hidrogeno", "Energía con hidrógeno");
+        introTodo(scene, util);
+        BlockPos elec = util.grid().at(1, 1, 2);
+        BlockPos gen = util.grid().at(2, 1, 2);
+        activar(scene, elec);
+        texto(scene, "El Electrolizador convierte agua en hidrógeno gastando 100 FE/t", util.vector().topOf(elec), true);
+        texto(scene, "El agua le puede llegar por tuberías de Create, o ponle una fuente de agua al lado y la coge sola", util.vector().topOf(util.grid().at(0, 1, 2)), true);
+        activar(scene, gen);
+        scene.world().modifyBlock(util.grid().at(3, 1, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "El hidrógeno sale solo al Generador de hidrógeno que tenga pegado, o a tuberías y tanques de Create", util.vector().topOf(gen), true);
+        texto(scene, "El Generador lo quema y da 120 FE/t. Sirve para guardar energía en tanques y llevarla lejos por tuberías", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void teletransportador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("teletransportador", "Viajar con el Teletransportador");
+        introTodo(scene, util);
+        BlockPos a = util.grid().at(1, 1, 1);
+        BlockPos b = util.grid().at(3, 1, 3);
+        activar(scene, a);
+        activar(scene, b);
+        scene.overlay().showControls(util.vector().topOf(a), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Pon dos Teletransportadores en el mismo canal y haz clic derecho en uno para viajar al otro", util.vector().topOf(a), true);
+        texto(scene, "Agachado + clic derecho: cambiar de canal (hay 16). Si hay más de dos en un canal, vas al siguiente", util.vector().topOf(b), true);
+        texto(scene, "Cada viaje gasta 5.000 FE más 20 FE por bloque. A otra dimensión cuesta 100.000 FE", util.vector().topOf(util.grid().at(1, 1, 2)), false);
+    }
 }

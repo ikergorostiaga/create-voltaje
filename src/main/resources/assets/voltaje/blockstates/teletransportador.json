@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/teletransportador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/teletransportador_on"
+    }
+  }
+}

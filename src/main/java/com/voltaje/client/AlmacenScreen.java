@@ -36,7 +36,7 @@ public class AlmacenScreen extends AbstractContainerScreen<AlmacenMenu> {
 
     public AlmacenScreen(AlmacenMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
-        imageWidth = 176;
+        imageWidth = 194;
         imageHeight = 222;
         inventoryLabelY = imageHeight - 94;
     }
@@ -44,7 +44,7 @@ public class AlmacenScreen extends AbstractContainerScreen<AlmacenMenu> {
     @Override
     protected void init() {
         super.init();
-        buscador = new EditBox(font, leftPos + 82, topPos + 5, 88, 10, Component.literal("Buscar"));
+        buscador = new EditBox(font, leftPos + 99, topPos + 5, 86, 10, Component.literal("Buscar"));
         buscador.setBordered(false);
         buscador.setMaxLength(40);
         buscador.setTextColor(0xFFFFFF);
@@ -127,7 +127,9 @@ public class AlmacenScreen extends AbstractContainerScreen<AlmacenMenu> {
             int alto = FILAS * 18;
             int barra = Math.max(8, alto * FILAS / filas);
             int y = topPos + GY + (alto - barra) * scroll / Math.max(1, filas - FILAS);
-            g.fill(leftPos + 171, y, leftPos + 174, y + barra, 0xFF8B8B8B);
+            g.fill(leftPos + 175, y, leftPos + 187, y + barra, 0xFF373737);
+            g.fill(leftPos + 175, y, leftPos + 186, y + barra - 1, 0xFFFFFFFF);
+            g.fill(leftPos + 176, y + 1, leftPos + 186, y + barra - 1, 0xFFC6C6C6);
         }
         if (a != null && !a.encendido())
             g.drawCenteredString(font, "Sin energía", leftPos + GX + COLS * 9, topPos + GY + FILAS * 9 - 4, 0xFF5555);
@@ -140,7 +142,7 @@ public class AlmacenScreen extends AbstractContainerScreen<AlmacenMenu> {
         AlmacenBlockEntity a = menu.almacen();
         if (a != null) {
             String t = a.contenido().size() + "/" + AlmacenBlockEntity.tipos();
-            g.drawString(font, t, imageWidth - 8 - font.width(t), inventoryLabelY, 0x606060, false);
+            g.drawString(font, t, 168 - font.width(t), inventoryLabelY, 0x606060, false);
         }
     }
 

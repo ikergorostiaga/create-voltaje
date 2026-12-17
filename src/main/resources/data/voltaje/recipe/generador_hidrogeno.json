@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SGS",
+    "BTB",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/copper"
+    },
+    "G": {
+      "item": "voltaje:generador_combustion"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "C": {
+      "item": "create:copper_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje:generador_hidrogeno",
+    "count": 1
+  }
+}

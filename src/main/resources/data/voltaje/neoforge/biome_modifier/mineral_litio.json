@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "voltaje:mineral_litio",
+  "step": "underground_ores"
+}

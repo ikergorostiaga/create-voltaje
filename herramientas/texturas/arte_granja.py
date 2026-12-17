@@ -332,65 +332,84 @@ TUBOS = {
     'tubo_objetos_super': (CYAN, 5),
     'tubo_filtro': (PURPLE, 6),
 }
+# Tubo fino de 4x4 (6..10) con abrazaderas de 6x6 en las uniones, como una tubería de verdad.
+SECCION = {6: 1, 7: 3, 8: 0, 9: -2}   # sombreado de arriba abajo (luz arriba)
 
 
 def tubo_tex(r, base, fr=None):
-    """Franja del tubo en las filas 5..10: aros de metal y cristal en medio."""
     t = Tex()
     for x in range(16):
-        aro = x % 8 in (0, 1)
+        junta = x % 8 == 7
         for y in range(16):
-            if aro:
-                k = {5: 1, 6: 2, 7: 1, 8: 0, 9: -1, 10: -2}.get(y, 0)
-                t.px(x, y, R(r, base + k + (1 if x % 8 == 0 else 0)))
-            else:
-                if y in (5, 10):
-                    t.px(x, y, R(r, base - 2 + (1 if y == 5 else 0)))
-                elif fr is not None:
-                    w = math.sin((x - fr * 2) * 2 * math.pi / 8) * 0.5 + 0.5
-                    t.px(x, y, R(r, 5 + round(w * 4) + (1 if y == 6 else 0)))
-                else:
-                    t.px(x, y, R(GLASS, 5 - abs(y - 7) + (1 if y == 6 else 0)))
-    if fr is None:
-        for x in range(16):
-            if x % 8 in (3, 4): t.px(x, 6, lerpc(t.get(x, 6), WHITE, 0.35))
+            k = SECCION.get(y, 0)
+            if fr is not None and y in (7, 8):
+                w = math.sin((x - fr * 2) * 2 * math.pi / 8) * 0.5 + 0.5
+                t.px(x, y, R(r, 6 + round(w * 4) + (1 if y == 7 else 0)))
+                continue
+            c = R(r, base + k - (2 if junta else 0))
+            if y == 7 and (x % 8) in (2, 3):
+                c = lerpc(c, WHITE, 0.25)
+            t.px(x, y, c)
     return t
 
 
 def tubo_fin(r, base):
-    t = Tex(); t.rect(0, 0, 15, 15, R(r, base - 1))
+    """Abrazadera de 6x6 (5..10) con el agujero del tubo en medio."""
+    t = Tex(); t.rect(0, 0, 15, 15, R(STEEL, 6))
     for y in range(5, 11):
         for x in range(5, 11):
             borde = x in (5, 10) or y in (5, 10)
-            t.px(x, y, R(r, base + 1 + (1 if (x == 5 or y == 5) else 0)) if borde else R(STEEL, 1 + (1 if (x + y) % 3 == 0 else 0)))
+            if borde:
+                lt = 2 if (x == 5 or y == 5) else -1
+                t.px(x, y, R(STEEL, 7 + lt))
+            elif x in (6, 9) or y in (6, 9):
+                t.px(x, y, R(r, base + (1 if (x == 6 or y == 6) else -2)))
+            else:
+                t.px(x, y, R(STEEL, 1))
+    for (x, y) in ((5, 5), (10, 5), (5, 10), (10, 10)):
+        t.px(x, y, R(STEEL, 10))
+    # canto de la abrazadera (para los lados de 1 px)
+    for x in range(16):
+        t.px(x, 0, R(STEEL, 9)); t.px(x, 1, R(STEEL, 6))
     return t
 
 
 def tubo_nucleo(r, base, filtro=False):
-    t = Tex(); t.rect(0, 0, 15, 15, R(r, base))
+    """Caja de unión: acero con esquinas del color del tubo y un remache."""
+    t = Tex(); t.rect(0, 0, 15, 15, R(STEEL, 6))
     for y in range(5, 11):
         for x in range(5, 11):
-            if x in (5, 10) or y in (5, 10):
-                t.px(x, y, R(r, base + (2 if (x == 5 or y == 5) else -2)))
-            elif filtro:
-                t.px(x, y, R(STEEL, 8) if (x + y) % 2 == 0 else R(PURPLE, 3))
-            else:
-                t.px(x, y, R(GLASS, 4 + (1 if (x, y) in ((6, 6), (7, 6)) else 0)))
+            lt = ((8 - x - 0.5) + (8 - y - 0.5)) / 6
+            c = R(STEEL, 7 + round(lt * 2))
+            if (x in (5, 10)) and (y in (5, 10)):
+                c = R(r, base + 2)
+            elif x in (5, 10) or y in (5, 10):
+                c = R(r, base + (1 if (x == 5 or y == 5) else -2))
+            if filtro and 6 <= x <= 9 and 6 <= y <= 9:
+                c = R(STEEL, 9) if (x + y) % 2 == 0 else R(PURPLE, 3)
+            t.px(x, y, c)
+    if not filtro:
+        t.px(7, 7, R(STEEL, 11)); t.px(8, 8, R(STEEL, 3)); t.px(8, 7, R(STEEL, 8)); t.px(7, 8, R(STEEL, 6))
     return t
 
 
 def tubo_saca():
+    """Boca de extracción azul (8x8) que se pega al inventario."""
     t = Tex(); t.rect(0, 0, 15, 15, R(STEEL, 5))
     for y in range(4, 12):
         for x in range(4, 12):
             borde = x in (4, 11) or y in (4, 11)
             if borde:
-                t.px(x, y, R(BLUE, 7 if (x == 4 or y == 4) else 4))
+                t.px(x, y, R(BLUE, 8 if (x == 4 or y == 4) else 4))
             elif x in (5, 10) or y in (5, 10):
-                t.px(x, y, R(STEEL, 8 if (x == 5 or y == 5) else 4))
+                t.px(x, y, R(STEEL, 9 if (x == 5 or y == 5) else 4))
             else:
-                t.px(x, y, R(STEEL, 1))
-    for (x, y) in ((4, 4), (11, 4), (4, 11), (11, 11)): t.px(x, y, R(STEEL, 10))
+                d = math.hypot(x + 0.5 - 8, y + 0.5 - 8)
+                t.px(x, y, R(STEEL, 1) if d < 1.6 else R(BLUE, 2 + (1 if (x + y) % 2 else 0)))
+    for (x, y) in ((4, 4), (11, 4), (4, 11), (11, 11)):
+        t.px(x, y, R(STEEL, 11))
+    for x in range(16):
+        t.px(x, 0, R(BLUE, 7)); t.px(x, 1, R(BLUE, 4))
     return t
 
 
@@ -403,14 +422,19 @@ def tubo_modelos(n, glow=None):
     def lados(tx, uv, g=False):
         return {'east': fc(tx, uv=uv, glow=g), 'west': fc(tx, uv=uv, glow=g),
                 'up': fc(tx, uv=uv, rot=90, glow=g), 'down': fc(tx, uv=uv, rot=90, glow=g)}
-    brazo = [box((5, 5, 0), (11, 11, 5), dict(lados('#tubo', [0, 5, 5, 11]), north=fc('#fin', 'north')))]
+    abrazadera = box((5, 5, 0), (11, 11, 1), {'north': fc('#fin', 'north', uv=[5, 5, 11, 11]), 'south': fc('#fin', uv=[5, 5, 11, 11]),
+                                             'east': fc('#fin', uv=[0, 0, 1, 2]), 'west': fc('#fin', uv=[0, 0, 1, 2]),
+                                             'up': fc('#fin', uv=[0, 0, 6, 1]), 'down': fc('#fin', uv=[0, 1, 6, 2])})
+    brazo = [box((6, 6, 1), (10, 10, 5), lados('#tubo', [0, 6, 4, 10])), abrazadera]
     if glow:
-        brazo.append(box((5, 5, 0), (11, 11, 5), lados('#g', [0, 5, 5, 11], True)))
+        brazo.append(box((6, 6, 1), (10, 10, 5), lados('#g', [0, 6, 4, 10], True)))
     nucleo = [box((5, 5, 5), (11, 11, 11), {f: fc('#nucleo', uv=[5, 5, 11, 11]) for f in FACES})]
-    saca = [dict(e) for e in brazo]
+    saca = [box((6, 6, 2), (10, 10, 5), lados('#tubo', [0, 6, 3, 10]))]
+    if glow:
+        saca.append(box((6, 6, 2), (10, 10, 5), lados('#g', [0, 6, 3, 10], True)))
     saca.append(box((4, 4, 0), (12, 12, 2), {'north': fc('#saca', 'north', uv=[4, 4, 12, 12]), 'south': fc('#saca', uv=[4, 4, 12, 12]),
-                                             'east': fc('#saca', uv=[4, 4, 6, 12]), 'west': fc('#saca', uv=[4, 4, 6, 12]),
-                                             'up': fc('#saca', uv=[4, 4, 12, 6]), 'down': fc('#saca', uv=[4, 4, 12, 6])}))
+                                             'east': fc('#saca', uv=[0, 0, 2, 2]), 'west': fc('#saca', uv=[0, 0, 2, 2]),
+                                             'up': fc('#saca', uv=[0, 0, 8, 2]), 'down': fc('#saca', uv=[0, 0, 8, 2])}))
     model(n + '_brazo', block_model(tex, brazo, render_type=rt))
     model(n + '_nucleo', block_model(tex, nucleo))
     model(n + '_saca', block_model(tex, saca, render_type=rt))
@@ -420,15 +444,16 @@ def tubo_modelos(n, glow=None):
         mp.append({'when': {d: 'conecta'}, 'apply': dict({'model': f'voltaje:block/{n}_brazo'}, **r)})
         mp.append({'when': {d: 'saca'}, 'apply': dict({'model': f'voltaje:block/{n}_saca'}, **r)})
     blockstate(n, {'multipart': mp})
-    # objeto: tramo recto con el núcleo en medio
-    it = [box((5, 5, 0), (11, 11, 16), {'north': fc('#fin'), 'south': fc('#fin'), 'east': fc('#tubo', uv=[0, 5, 16, 11]),
-                                         'west': fc('#tubo', uv=[0, 5, 16, 11]), 'up': fc('#tubo', uv=[0, 5, 16, 11], rot=90),
-                                         'down': fc('#tubo', uv=[0, 5, 16, 11], rot=90)})]
-    it.append(box((4.5, 4.5, 6), (11.5, 11.5, 10), {f: fc('#nucleo', uv=[5, 5, 11, 11]) for f in FACES}))
+    # objeto: tramo recto con abrazaderas en los extremos y la unión en medio
+    it = [box((6, 6, 1), (10, 10, 15), lados('#tubo', [0, 6, 14, 10]))]
+    for z0 in (0, 15):
+        it.append(box((5, 5, z0), (11, 11, z0 + 1), {'north': fc('#fin', uv=[5, 5, 11, 11]), 'south': fc('#fin', uv=[5, 5, 11, 11]),
+                                                     'east': fc('#fin', uv=[0, 0, 1, 2]), 'west': fc('#fin', uv=[0, 0, 1, 2]),
+                                                     'up': fc('#fin', uv=[0, 0, 6, 1]), 'down': fc('#fin', uv=[0, 1, 6, 2])}))
+    it.append(box((5, 5, 5), (11, 11, 11), {f: fc('#nucleo', uv=[5, 5, 11, 11]) for f in FACES}))
     if glow:
-        it.append(box((5, 5, 0), (11, 11, 16), {k: fc('#g', uv=[0, 5, 16, 11], rot=(90 if k in ('up', 'down') else None), glow=True)
-                                                 for k in ('east', 'west', 'up', 'down')}))
-    item_model(n, block_model(tex, it, render_type=rt, display={'gui': {'rotation': [30, 45, 0], 'scale': [0.8, 0.8, 0.8]}}))
+        it.append(box((6, 6, 1), (10, 10, 15), lados('#g', [0, 6, 14, 10], True)))
+    item_model(n, block_model(tex, it, render_type=rt, display={'gui': {'rotation': [30, 45, 0], 'scale': [0.9, 0.9, 0.9]}}))
 
 
 def build_tubos():
@@ -436,14 +461,15 @@ def build_tubos():
     for n, (r, b) in TUBOS.items():
         if n == 'tubo_objetos_super':
             k = 8
-            save(strip([tubo_tex(r, b, f) for f in range(k)]), n, anim={'frametime': 1, 'interpolate': True})
-            glow = strip([only_glow(tubo_tex(r, b, f), lambda x, y: x % 8 not in (0, 1) and 6 <= y <= 9) for f in range(k)])
+            save(strip([tubo_tex(STEEL, 7, f) for f in range(k)]), n, anim={'frametime': 1, 'interpolate': True})
+            glow = strip([only_glow(tubo_tex(STEEL, 7, f), lambda x, y: y in (7, 8)) for f in range(k)])
             save(glow, n + '_brillo', anim={'frametime': 1, 'interpolate': True})
-            save(tubo_fin(STEEL, 6), n + '_fin'); save(tubo_nucleo(r, b), n + '_nucleo')
+            save(tubo_fin(r, b + 3), n + '_fin'); save(tubo_nucleo(r, b), n + '_nucleo')
             tubo_modelos(n, glow=n + '_brillo')
         else:
-            save(tubo_tex(r, b), n); save(tubo_fin(r, b), n + '_fin'); save(tubo_nucleo(r, b, filtro=(n == 'tubo_filtro')), n + '_nucleo')
+            save(tubo_tex(r, b), n); save(tubo_fin(r, b + 1), n + '_fin'); save(tubo_nucleo(r, b, filtro=(n == 'tubo_filtro')), n + '_nucleo')
             tubo_modelos(n)
+
 
 # ------------------------------------------------------------ antena de objetos
 def ao_base_lado(acc, seed=90):

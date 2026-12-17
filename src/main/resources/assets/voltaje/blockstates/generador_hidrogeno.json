@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/generador_hidrogeno"
+    },
+    "activa=true": {
+      "model": "voltaje:block/generador_hidrogeno_on"
+    }
+  }
+}

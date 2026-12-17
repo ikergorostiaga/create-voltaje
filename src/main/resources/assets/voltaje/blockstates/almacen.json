@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/almacen"
+    },
+    "activa=true": {
+      "model": "voltaje:block/almacen_on"
+    }
+  }
+}

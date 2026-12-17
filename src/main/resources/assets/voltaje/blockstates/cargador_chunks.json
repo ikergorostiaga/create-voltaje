@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/cargador_chunks"
+    },
+    "activa=true": {
+      "model": "voltaje:block/cargador_chunks_on"
+    }
+  }
+}
