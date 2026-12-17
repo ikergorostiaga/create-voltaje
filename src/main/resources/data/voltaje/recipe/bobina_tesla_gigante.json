@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ACA",
+    "TXT",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "C": {
+      "item": "voltaje:circuito"
+    },
+    "T": {
+      "item": "voltaje:bobina_tesla"
+    },
+    "X": {
+      "item": "minecraft:copper_block"
+    }
+  },
+  "result": {
+    "id": "voltaje:bobina_tesla_gigante",
+    "count": 1
+  }
+}

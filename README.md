@@ -298,6 +298,7 @@ cara, mirando hacia fuera, y el centro vacío. Se enciende con 1.000.000 FE guar
 luego quema 20 mB/t de hidrógeno dando 4.000 FE/t por todos sus lados. Sin hidrógeno o con redstone se apaga.
 El hidrógeno entra con tuberías de Create (y una bomba) por cualquier bloque de carcasa, cristal o el controlador.
 Para encenderse necesita al menos 400 mB dentro.
+Desde la v0.14, al montarse bien todos sus bloques cambian de textura y se ve como una sola máquina grande.
 
 ## Invernadero eléctrico
 Semillas, brotes o plantas en sus 3 huecos: sin gastarlas, cada 30 segundos da la cosecha. 40 FE/t.
@@ -404,6 +405,59 @@ redstone) lo hace. El tiempo cuesta 500.000 FE y la hora 1.000.000 FE.
 ## Biocombustible
 El **Fermentador** convierte lo que se puede compostar en Biocombustible (hasta 200 mB por objeto) y lo saca al bloque
 de al lado o por tuberías de Create. El **Generador de biocombustible** lo quema: 2 mB por tick dan 120 FE/t.
+
+## Multibloques con textura unida (v0.14)
+Cuando un multibloque se monta bien (reactor, batería gigante, fundición y presa), cada bloque cambia de textura según
+el sitio que ocupa: el marco solo sale por los bordes de fuera y sin juntas entre bloques, así que se ve como una sola
+máquina grande. Si se rompe, vuelven a su aspecto normal.
+
+## Batería gigante
+Caja hueca de 3x3x3 hasta 9x9x9 con paredes de **Carcasa**, **Cristal** y **Puertos de batería gigante**, y el
+**Controlador** en una pared mirando hacia fuera. Dentro van **Celdas de batería** (4.000.000 FE cada una) o **Celdas
+de antimateria** (64.000.000 FE). La energía entra y sale por los puertos (clic derecho: meter o sacar, hasta
+1.000.000 FE/t). La pantalla del controlador enseña la carga y, si lo rompes, guarda la energía.
+
+## Torre solar
+El **Receptor solar** va en alto. Los **Heliostatos** de alrededor (hasta 16 bloques, más bajos) giran sus espejos para
+mandarle la luz del sol: 40 FE/t por espejo, hasta 64 espejos. Necesitan ver el cielo y el receptor, de día y sin lluvia.
+
+## Aerogenerador
+Al menos 8 **Mástiles** apilados y la **Góndola** arriba. Las aspas miden 6 bloques y necesitan sitio libre delante.
+Da hasta 600 FE/t a la altura 160 (menos cuanto más bajo) y más con lluvia o tormenta. El mástil hace de cable.
+
+## Presa
+Muro plano de 3x3 hasta 15x15 de **Muro de presa** con al menos una **Compuerta** y el **Controlador** dentro del muro,
+mirando hacia donde sale el agua. Cada compuerta con agua quieta detrás y sitio libre delante da 10 FE/t por cada bloque
+de agua que tenga detrás hacia arriba. La energía sale por delante del controlador.
+
+## Fundición industrial y mesa de colada
+Cubo hueco de 3x3x3 de **Carcasa de fundición** con el **Controlador** en el centro de una cara. Funde minerales (dan el
+doble), metal en bruto, lingotes, pepitas y bloques de hierro, oro, cobre, zinc, acero y latón (200 FE/t). Cobre y zinc
+se mezclan en latón, y hierro con carbón da acero. El metal cae a la **Mesa de colada** que toque la fundición, que lo
+enfría en lingotes y los suelta al cofre de debajo. El metal también se puede sacar con tuberías de Create.
+
+## Acelerador de partículas
+Anillo cerrado y plano de **Imanes del acelerador** (16 a 256 bloques) que pase por el **Inyector**. Con 4.000 FE/t
+hace **Antimateria**: cuanto más grande el anillo, más rápido. Sale a un cofre pegado o con clic derecho.
+
+## Bobina Tesla gigante
+**Base**, 3 o más **Espiras Tesla** encima y el **Toroide** arriba. Alcance 8 bloques + 4 por espira. Lanza rayos a los
+monstruos (2.000 FE por rayo) y carga los objetos con energía de los jugadores. Con redstone se apaga.
+
+## Cúpula de fuerza
+El **Generador de cúpula** crea una cúpula azul que echa a los monstruos y para flechas y bolas de fuego. Radio 8, y 2
+más por cada **Amplificador** pegado alrededor (hasta 8). Gasta 10 FE/t por bloque de radio.
+
+## Petróleo
+- **Bomba de petróleo**: saca petróleo del suelo (40 FE/t, hasta 20 mB/t). Cada chunk tiene una cantidad y algunos
+  ninguna: clic derecho para verla.
+- **Torre de destilación**: la base con 2 a 6 **Secciones** encima. Cada sección destila 5 mB/t: sale **Gasolina** y,
+  cada 1.000 mB, un **Plástico**.
+- **Generador de gasolina**: 2 mB por tick dan 300 FE/t.
+
+## Proyector de planos
+Dibuja delante un holograma del multibloque que elijas (clic derecho cambia de plano, agachado lo apaga). Lo que falta
+sale en azul y en rojo si algo estorba.
 
 ## Logros
 El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta el reactor o el replicador.

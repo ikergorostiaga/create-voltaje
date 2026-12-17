@@ -14,6 +14,7 @@ VANILLA = {
    'west':{'texture':'#west','cullface':'west'},'east':{'texture':'#east','cullface':'east'}}}]},
  'minecraft:block/cube_all': {'parent':'minecraft:block/cube','textures':{'particle':'#all','down':'#all','up':'#all','north':'#all','south':'#all','west':'#all','east':'#all'}},
  'minecraft:block/cube_bottom_top': {'parent':'minecraft:block/cube','textures':{'particle':'#side','down':'#bottom','up':'#top','north':'#side','south':'#side','west':'#side','east':'#side'}},
+ 'minecraft:block/cube_column': {'parent':'minecraft:block/cube','textures':{'particle':'#side','down':'#end','up':'#end','north':'#side','south':'#side','west':'#side','east':'#side'}},
  'minecraft:block/orientable': {'parent':'minecraft:block/orientable_with_bottom','textures':{'bottom':'#top'}},
  'minecraft:block/orientable_with_bottom': {'parent':'minecraft:block/cube','textures':{'particle':'#front','down':'#bottom','up':'#top','north':'#front','east':'#side','south':'#side','west':'#side'}},
 }

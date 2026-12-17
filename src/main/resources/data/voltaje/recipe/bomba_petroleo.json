@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " A ",
+    "ABA",
+    "PMP"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bomba_electrica"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    }
+  },
+  "result": {
+    "id": "voltaje:bomba_petroleo",
+    "count": 1
+  }
+}

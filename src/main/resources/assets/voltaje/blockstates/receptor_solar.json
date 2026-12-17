@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/receptor_solar"
+    },
+    "activa=true": {
+      "model": "voltaje:block/receptor_solar_on"
+    }
+  }
+}

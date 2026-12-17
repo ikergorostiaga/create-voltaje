@@ -1,0 +1,85 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "voltaje:block/reactor_carcasa_u_lado11",
+    "dentro": "voltaje:block/reactor_interior",
+    "lado13": "voltaje:block/reactor_carcasa_u_lado11",
+    "glado13": "voltaje:block/reactor_carcasa_u_lado11_brillo",
+    "top01": "voltaje:block/reactor_carcasa_u_top01",
+    "gtop01": "voltaje:block/reactor_carcasa_u_top01_brillo",
+    "bottom01": "voltaje:block/reactor_carcasa_u_bottom01"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dentro",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#dentro",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#dentro",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#lado13",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top01",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bottom01",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "west": {
+          "texture": "#glado13",
+          "cullface": "west",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#gtop01",
+          "cullface": "up",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

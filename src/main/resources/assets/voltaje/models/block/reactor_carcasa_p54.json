@@ -1,0 +1,95 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "voltaje:block/reactor_carcasa_u_lado11",
+    "lado01": "voltaje:block/reactor_carcasa_u_lado01",
+    "glado01": "voltaje:block/reactor_carcasa_u_lado01_brillo",
+    "lado21": "voltaje:block/reactor_carcasa_u_lado21",
+    "glado21": "voltaje:block/reactor_carcasa_u_lado21_brillo",
+    "lado31": "voltaje:block/reactor_carcasa_u_lado11",
+    "glado31": "voltaje:block/reactor_carcasa_u_lado11_brillo",
+    "dentro": "voltaje:block/reactor_interior"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado01",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#lado21",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#lado31",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#dentro",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#dentro",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#dentro",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glado01",
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#glado21",
+          "cullface": "south",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#glado31",
+          "cullface": "east",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

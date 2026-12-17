@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/inyector_acelerador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/inyector_acelerador_on"
+    }
+  }
+}

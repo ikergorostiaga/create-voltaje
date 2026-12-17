@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ACA",
+    "MEM",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "C": {
+      "item": "voltaje:circuito"
+    },
+    "M": {
+      "item": "voltaje:iman_acelerador"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "id": "voltaje:inyector_acelerador",
+    "count": 1
+  }
+}

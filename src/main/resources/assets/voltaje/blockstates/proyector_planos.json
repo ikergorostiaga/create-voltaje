@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje:block/proyector_planos"
+    },
+    "facing=east": {
+      "model": "voltaje:block/proyector_planos",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje:block/proyector_planos",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje:block/proyector_planos",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "voltaje:block/bateria_gigante_cristal_u_lado11",
+    "lado23": "voltaje:block/bateria_gigante_cristal_u_lado23",
+    "lado03": "voltaje:block/bateria_gigante_cristal_u_lado03",
+    "top00": "voltaje:block/bateria_gigante_cristal_u_lado00",
+    "bottom02": "voltaje:block/bateria_gigante_cristal_u_lado02"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado23",
+          "cullface": "north"
+        },
+        "west": {
+          "texture": "#lado03",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top00",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bottom02",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "voltaje:block/reactor_cristal_u_lado11",
+    "lado02": "voltaje:block/reactor_cristal_u_lado02",
+    "lado22": "voltaje:block/reactor_cristal_u_lado22",
+    "bottom22": "voltaje:block/reactor_cristal_u_bottom22"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado02",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#lado22",
+          "cullface": "east"
+        },
+        "down": {
+          "texture": "#bottom22",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

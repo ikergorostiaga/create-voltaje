@@ -699,6 +699,8 @@ public class VoltajePonderScenes {
         texto(scene, "El Reactor de fusión es un cubo hueco de 3x3x3 hecho de Carcasa del reactor (o Cristal del reactor)", util.vector().topOf(util.grid().at(2, 3, 2)), true);
         texto(scene, "En el centro de una cara va el Controlador, mirando hacia fuera. El hueco del centro tiene que quedar vacío", util.vector().blockSurface(ctrl, Direction.NORTH), true);
         scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.reactor.ReactorControladorBlock.FORMADO, true), false);
+        formar(scene, util.grid().at(1, 1, 1), util.grid().at(3, 3, 3));
+        texto(scene, "Al montarse bien, todos sus bloques cambian de aspecto y se ven como una sola máquina grande", util.vector().topOf(util.grid().at(2, 3, 2)), true);
         texto(scene, "Para encenderlo necesita una chispa: 1.000.000 FE guardados, que le llegan por cables a cualquier carcasa", util.vector().blockSurface(ctrl, Direction.NORTH), true);
         activar(scene, util.grid().at(0, 2, 2));
         texto(scene, "El hidrógeno entra por la carcasa: de un Electrolizador pegado o con tuberías de Create", util.vector().topOf(util.grid().at(0, 2, 2)), true);
@@ -1006,5 +1008,181 @@ public class VoltajePonderScenes {
         activar(scene, gen);
         scene.world().modifyBlock(util.grid().at(4, 1, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
         texto(scene, "El Generador de biocombustible lo quema: 2 mB por tick dan 120 FE/t", util.vector().topOf(gen), false);
+    }
+
+    // ------------------------------------------------------------------ v0.14: multibloques
+
+    public static void bateriaGigante(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("bateria_gigante", "Guardar muchísima energía: la Batería gigante");
+        introTodo(scene, util);
+        BlockPos ctrl = util.grid().at(2, 2, 1);
+        texto(scene, "La Batería gigante es una caja hueca de 3x3x3 hasta 9x9x9 hecha de Carcasa, Cristal y Puertos", util.vector().topOf(util.grid().at(2, 3, 2)), true);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.bateriagigante.BateriaGiganteBlock.FORMADO, true).setValue(com.voltaje.bateriagigante.BateriaGiganteBlock.CARGA, 5), false);
+        formar(scene, util.grid().at(1, 1, 1), util.grid().at(3, 3, 3));
+        texto(scene, "El Controlador va en una de las paredes, mirando hacia fuera. Al montarse, toda la caja se ve como una sola batería", util.vector().blockSurface(ctrl, Direction.NORTH), true);
+        texto(scene, "Dentro van las Celdas: cada Celda de batería guarda 4.000.000 FE y cada Celda de antimateria 64.000.000 FE", util.vector().topOf(util.grid().at(2, 3, 2)), true);
+        scene.overlay().showControls(util.vector().blockSurface(util.grid().at(3, 2, 2), Direction.EAST), Pointing.RIGHT, 60).rightClick();
+        scene.world().modifyBlock(util.grid().at(4, 2, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "La energía entra y sale por los Puertos. Clic derecho en un puerto lo cambia entre meter y sacar (hasta 1.000.000 FE/t)", util.vector().blockSurface(util.grid().at(3, 2, 2), Direction.EAST), true);
+        texto(scene, "La pantalla del controlador enseña la carga. Si rompes el controlador, la energía se queda guardada en él", util.vector().blockSurface(ctrl, Direction.NORTH), false);
+    }
+
+    public static void torreSolar(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("torre_solar", "Concentrar el sol: la Torre solar");
+        introTodo(scene, util);
+        BlockPos rec = util.grid().at(2, 3, 2);
+        texto(scene, "Pon el Receptor solar en alto, encima de una torre", util.vector().topOf(rec), true);
+        for (BlockPos h : new BlockPos[] { util.grid().at(0, 1, 0), util.grid().at(4, 1, 0), util.grid().at(0, 1, 4), util.grid().at(4, 1, 4), util.grid().at(0, 1, 2), util.grid().at(4, 1, 2) })
+            activar(scene, h);
+        texto(scene, "Los Heliostatos giran sus espejos para mandarle la luz del sol al receptor que tengan cerca y más alto (hasta 16 bloques)", util.vector().topOf(util.grid().at(0, 1, 2)), true);
+        texto(scene, "Necesitan ver el cielo y el receptor, de día y sin lluvia. Cada espejo da 40 FE/t (hasta 64 espejos)", util.vector().topOf(util.grid().at(4, 1, 4)), true);
+        activar(scene, rec);
+        scene.world().modifyBlock(util.grid().at(2, 4, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "La energía sale del receptor hacia los bloques que tenga pegados", util.vector().topOf(util.grid().at(2, 4, 2)), false);
+    }
+
+    public static void aerogenerador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("aerogenerador", "Energía del viento: el Aerogenerador");
+        introTodo(scene, util);
+        BlockPos gon = util.grid().at(2, 9, 2);
+        texto(scene, "Apila al menos 8 Mástiles de aerogenerador y pon la Góndola arriba del todo", util.vector().blockSurface(util.grid().at(2, 5, 2), Direction.WEST), true);
+        texto(scene, "Las aspas miden 6 bloques: delante de la góndola tiene que haber sitio libre", util.vector().blockSurface(gon, Direction.NORTH), true);
+        scene.world().modifyBlock(gon, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        texto(scene, "Cuanto más alto, más energía (hasta 600 FE/t a la altura 160). Con lluvia o tormenta da todavía más", util.vector().topOf(gon), true);
+        scene.world().modifyBlock(util.grid().at(3, 1, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "El mástil hace de cable: la energía baja por él hasta lo que pongas pegado abajo", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void presa(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("presa", "Energía del agua embalsada: la Presa");
+        introTodo(scene, util);
+        BlockPos ctrl = util.grid().at(2, 2, 2);
+        texto(scene, "La Presa es un muro plano de 3x3 hasta 15x15 hecho de Muro de presa, con al menos una Compuerta", util.vector().blockSurface(util.grid().at(4, 2, 2), Direction.SOUTH), true);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.presa.PresaBlock.FORMADO, true), false);
+        formar(scene, util.grid().at(0, 1, 2), util.grid().at(4, 3, 2));
+        texto(scene, "El Controlador va metido en el muro, mirando hacia donde sale el agua. Al montarse, el muro se ve como una sola presa", util.vector().blockSurface(ctrl, Direction.SOUTH), true);
+        texto(scene, "Detrás tiene que haber agua quieta (fuentes). Cada compuerta da 10 FE/t por cada bloque de agua que tenga detrás hacia arriba", util.vector().topOf(util.grid().at(1, 3, 1)), true);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        scene.world().modifyBlock(util.grid().at(2, 2, 3), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "Delante de las compuertas tiene que haber sitio libre. La energía sale por delante del controlador", util.vector().blockSurface(util.grid().at(2, 2, 3), Direction.SOUTH), false);
+    }
+
+    public static void fundicion(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fundicion", "Fundir metal: la Fundición industrial");
+        introTodo(scene, util);
+        BlockPos ctrl = util.grid().at(2, 2, 1);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.fundicion.FundicionBlock.FORMADO, true), false);
+        formar(scene, util.grid().at(1, 1, 1), util.grid().at(3, 3, 3));
+        texto(scene, "La Fundición es un cubo hueco de 3x3x3 de Carcasa de fundición, con el Controlador en el centro de una cara", util.vector().blockSurface(ctrl, Direction.NORTH), true);
+        scene.overlay().showControls(util.vector().blockSurface(ctrl, Direction.NORTH), Pointing.DOWN, 60).rightClick().withItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON));
+        texto(scene, "Mete minerales, metal en bruto, lingotes, pepitas o bloques de hierro, oro, cobre, zinc, acero o latón (clic derecho o con tolvas)", util.vector().blockSurface(ctrl, Direction.NORTH), true);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        texto(scene, "Los funde con 200 FE/t. Los minerales dan el doble de metal. Cobre y zinc se mezclan en latón, y hierro con carbón da acero", util.vector().topOf(util.grid().at(2, 3, 2)), true);
+        texto(scene, "Pon una Mesa de colada pegada a la fundición: el metal cae en ella y se enfría en lingotes", util.vector().topOf(util.grid().at(4, 1, 2)), true);
+        texto(scene, "Los lingotes caen al cofre de debajo de la mesa, o los coges con clic derecho", util.vector().blockSurface(util.grid().at(4, 0, 2), Direction.EAST), false);
+    }
+
+    public static void acelerador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("acelerador", "Hacer antimateria: el Acelerador de partículas");
+        introTodo(scene, util);
+        BlockPos iny = util.grid().at(2, 1, 0);
+        texto(scene, "Haz un anillo cerrado y plano de Imanes del acelerador (de 16 a 256 bloques) que pase por el Inyector", util.vector().topOf(util.grid().at(0, 1, 2)), true);
+        scene.overlay().showControls(util.vector().topOf(iny), Pointing.DOWN, 60).rightClick();
+        anillo(scene, util);
+        texto(scene, "Clic derecho en el inyector para comprobar el anillo. Los imanes se unen en un tubo", util.vector().topOf(iny), true);
+        activar(scene, iny);
+        texto(scene, "Con 4.000 FE/t las partículas dan vueltas. Cuanto más grande el anillo, antes sale la Antimateria", util.vector().topOf(util.grid().at(4, 1, 2)), true);
+        texto(scene, "La antimateria sale a un cofre pegado al inyector, o la coges con clic derecho", util.vector().topOf(util.grid().at(2, 2, 0)), false);
+    }
+
+    public static void teslaGigante(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tesla_gigante", "Rayos por todas partes: la Bobina Tesla gigante");
+        introTodo(scene, util);
+        BlockPos base = util.grid().at(2, 1, 2);
+        texto(scene, "Pon la Base, encima al menos 3 Espiras Tesla y arriba del todo el Toroide", util.vector().blockSurface(util.grid().at(2, 3, 2), Direction.WEST), true);
+        texto(scene, "Cada espira más le da 4 bloques de alcance (8 + 4 por espira, hasta 8 espiras)", util.vector().topOf(util.grid().at(2, 5, 2)), true);
+        for (int y = 1; y <= 5; y++)
+            activar(scene, util.grid().at(2, y, 2));
+        scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.ZOMBIE, util.vector().topOf(util.grid().at(4, 0, 4)), 200));
+        texto(scene, "Lanza rayos a los monstruos cercanos (2.000 FE por rayo) y carga los objetos con energía de los jugadores", util.vector().topOf(util.grid().at(2, 5, 2)), true);
+        texto(scene, "Con una señal de redstone se apaga", util.vector().topOf(base), false);
+    }
+
+    public static void cupula(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cupula", "Protegerlo todo: la Cúpula de fuerza");
+        introTodo(scene, util);
+        BlockPos gen = util.grid().at(2, 2, 2);
+        activar(scene, gen);
+        texto(scene, "El Generador de cúpula crea una cúpula azul que echa a los monstruos y para las flechas y bolas de fuego", util.vector().topOf(gen), true);
+        texto(scene, "Mide 8 bloques de radio. Cada Amplificador pegado alrededor (en la misma altura) suma 2 bloques, hasta 8 amplificadores", util.vector().topOf(util.grid().at(1, 2, 1)), true);
+        texto(scene, "Gasta 10 FE/t por cada bloque de radio. Sin energía o con redstone se apaga", util.vector().topOf(gen), false);
+    }
+
+    public static void petroleo(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("petroleo", "Del petróleo a la gasolina");
+        introTodo(scene, util);
+        BlockPos bomba = util.grid().at(0, 1, 2);
+        scene.overlay().showControls(util.vector().topOf(bomba), Pointing.DOWN, 60).rightClick();
+        scene.world().modifyBlock(bomba, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        texto(scene, "La Bomba de petróleo saca petróleo del suelo (40 FE/t). Clic derecho dice cuánto hay en ese chunk: en algunos no hay nada", util.vector().topOf(bomba), true);
+        scene.world().modifyBlock(util.grid().at(1, 2, 2), st -> st.setValue(com.voltaje.petroleo.SeccionBlock.TRAMO, 1), false);
+        scene.world().modifyBlock(util.grid().at(1, 3, 2), st -> st.setValue(com.voltaje.petroleo.SeccionBlock.TRAMO, 3), false);
+        texto(scene, "El petróleo pasa a la Torre de destilación: la base con 2 a 6 Secciones encima", util.vector().topOf(util.grid().at(1, 3, 2)), true);
+        activar(scene, util.grid().at(1, 1, 2));
+        texto(scene, "Cada sección destila 5 mB por tick. Sale Gasolina, y cada 1.000 mB de petróleo también un Plástico", util.vector().blockSurface(util.grid().at(1, 1, 3), Direction.SOUTH), true);
+        activar(scene, util.grid().at(2, 1, 2));
+        scene.world().modifyBlock(util.grid().at(3, 1, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "El Generador de gasolina la quema: 2 mB por tick dan 300 FE/t", util.vector().topOf(util.grid().at(2, 1, 2)), false);
+    }
+
+    public static void proyector(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("proyector", "Construir sin equivocarse: el Proyector de planos");
+        introTodo(scene, util);
+        BlockPos pro = util.grid().at(2, 1, 0);
+        texto(scene, "El Proyector de planos dibuja delante un holograma del multibloque que elijas", util.vector().topOf(pro), true);
+        scene.overlay().showControls(util.vector().topOf(pro), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho cambia de plano (reactor, batería, fundición, presa, acelerador...). Agachado + clic derecho lo apaga", util.vector().topOf(pro), true);
+        texto(scene, "Cada bloque que falta sale en azul, y en rojo si hay algo estorbando. Al ponerlo bien, desaparece del holograma", util.vector().topOf(util.grid().at(2, 1, 1)), false);
+    }
+
+    /** Pone cada pieza con su "parte", como hace el juego al formarse el multibloque (textura unida). */
+    private static void formar(CreateSceneBuilder scene, BlockPos min, BlockPos max) {
+        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
+            BlockPos q = p.immutable();
+            int i = com.voltaje.multibloque.Parte.indice(q, min, max);
+            scene.world().modifyBlock(q, st -> st.hasProperty(com.voltaje.multibloque.Parte.PARTE)
+                    ? st.setValue(com.voltaje.multibloque.Parte.PARTE, i) : st, false);
+        }
+        scene.idle(10);
+    }
+
+    /** Une los imanes del borde en un tubo, como hace el inyector al comprobar el anillo. */
+    private static void anillo(CreateSceneBuilder scene, SceneBuildingUtil util) {
+        for (int x = 0; x <= 4; x++)
+            for (int z = 0; z <= 4; z++) {
+                if (x != 0 && x != 4 && z != 0 && z != 4)
+                    continue;
+                com.voltaje.particulas.ImanBlock.Forma f;
+                if (x == 0 && z == 0) f = com.voltaje.particulas.ImanBlock.Forma.SE;
+                else if (x == 4 && z == 0) f = com.voltaje.particulas.ImanBlock.Forma.SW;
+                else if (x == 0 && z == 4) f = com.voltaje.particulas.ImanBlock.Forma.NE;
+                else if (x == 4 && z == 4) f = com.voltaje.particulas.ImanBlock.Forma.NW;
+                else if (z == 0 || z == 4) f = com.voltaje.particulas.ImanBlock.Forma.X;
+                else f = com.voltaje.particulas.ImanBlock.Forma.Z;
+                final com.voltaje.particulas.ImanBlock.Forma forma = f;
+                scene.world().modifyBlock(util.grid().at(x, 1, z), st -> st.hasProperty(com.voltaje.particulas.ImanBlock.FORMA)
+                        ? st.setValue(com.voltaje.particulas.ImanBlock.FORMA, forma).setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true) : st, false);
+            }
+        scene.idle(10);
     }
 }

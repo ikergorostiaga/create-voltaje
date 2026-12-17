@@ -145,5 +145,28 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("solar_gigante", VoltajePonderScenes::solarGigante);
         h.forComponents(VoltajeBlocks.FERMENTADOR, VoltajeBlocks.GENERADOR_BIO)
                 .addStoryBoard("biocombustible", VoltajePonderScenes::biocombustible);
+        // v0.14
+        h.forComponents(VoltajeBlocks.BATERIA_GIGANTE, VoltajeBlocks.BATERIA_GIGANTE_CARCASA, VoltajeBlocks.BATERIA_GIGANTE_CRISTAL,
+                VoltajeBlocks.BATERIA_GIGANTE_PUERTO, VoltajeBlocks.CELDA_BATERIA, VoltajeBlocks.CELDA_ANTIMATERIA)
+                .addStoryBoard("bateria_gigante", VoltajePonderScenes::bateriaGigante);
+        h.forComponents(VoltajeBlocks.RECEPTOR_SOLAR, VoltajeBlocks.HELIOSTATO)
+                .addStoryBoard("torre_solar", VoltajePonderScenes::torreSolar);
+        h.forComponents(VoltajeBlocks.GONDOLA, VoltajeBlocks.MASTIL_AERO)
+                .addStoryBoard("aerogenerador", VoltajePonderScenes::aerogenerador);
+        h.forComponents(VoltajeBlocks.PRESA, VoltajeBlocks.MURO_PRESA, VoltajeBlocks.COMPUERTA_PRESA)
+                .addStoryBoard("presa", VoltajePonderScenes::presa);
+        h.forComponents(VoltajeBlocks.FUNDICION, VoltajeBlocks.CARCASA_FUNDICION, VoltajeBlocks.MESA_COLADA)
+                .addStoryBoard("fundicion", VoltajePonderScenes::fundicion);
+        h.forComponents(VoltajeBlocks.INYECTOR, VoltajeBlocks.IMAN_ACELERADOR)
+                .addStoryBoard("acelerador", VoltajePonderScenes::acelerador);
+        h.forComponents(VoltajeBlocks.TESLA_GIGANTE, VoltajeBlocks.ESPIRA_TESLA, VoltajeBlocks.TOROIDE_TESLA)
+                .addStoryBoard("tesla_gigante", VoltajePonderScenes::teslaGigante);
+        h.forComponents(VoltajeBlocks.CUPULA, VoltajeBlocks.AMPLIFICADOR_CUPULA)
+                .addStoryBoard("cupula", VoltajePonderScenes::cupula);
+        h.forComponents(VoltajeBlocks.BOMBA_PETROLEO, VoltajeBlocks.DESTILACION, VoltajeBlocks.SECCION_DESTILACION,
+                VoltajeBlocks.GENERADOR_GASOLINA)
+                .addStoryBoard("petroleo", VoltajePonderScenes::petroleo);
+        h.forComponents(VoltajeBlocks.PROYECTOR)
+                .addStoryBoard("proyector", VoltajePonderScenes::proyector);
     }
 }

@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:turbina",
+  "display": {
+    "icon": {
+      "id": "voltaje:controlador_presa"
+    },
+    "title": {
+      "translate": "advancements.voltaje.presa.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.presa.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:controlador_presa"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

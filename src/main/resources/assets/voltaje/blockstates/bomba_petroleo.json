@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,activa=false": {
+      "model": "voltaje:block/bomba_petroleo"
+    },
+    "facing=east,activa=false": {
+      "model": "voltaje:block/bomba_petroleo",
+      "y": 90
+    },
+    "facing=south,activa=false": {
+      "model": "voltaje:block/bomba_petroleo",
+      "y": 180
+    },
+    "facing=west,activa=false": {
+      "model": "voltaje:block/bomba_petroleo",
+      "y": 270
+    },
+    "facing=north,activa=true": {
+      "model": "voltaje:block/bomba_petroleo"
+    },
+    "facing=east,activa=true": {
+      "model": "voltaje:block/bomba_petroleo",
+      "y": 90
+    },
+    "facing=south,activa=true": {
+      "model": "voltaje:block/bomba_petroleo",
+      "y": 180
+    },
+    "facing=west,activa=true": {
+      "model": "voltaje:block/bomba_petroleo",
+      "y": 270
+    }
+  }
+}

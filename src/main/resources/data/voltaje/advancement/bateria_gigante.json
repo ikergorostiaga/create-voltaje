@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:bateria",
+  "display": {
+    "icon": {
+      "id": "voltaje:bateria_gigante"
+    },
+    "title": {
+      "translate": "advancements.voltaje.bateria_gigante.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.bateria_gigante.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:bateria_gigante"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

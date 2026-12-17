@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GGG",
+    " A ",
+    "SKS"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "K": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "id": "voltaje:heliostato",
+    "count": 2
+  }
+}

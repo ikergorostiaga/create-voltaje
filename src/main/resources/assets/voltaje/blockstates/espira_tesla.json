@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/espira_tesla"
+    },
+    "activa=true": {
+      "model": "voltaje:block/espira_tesla_on"
+    }
+  }
+}

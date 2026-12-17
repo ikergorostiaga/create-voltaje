@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ACA",
+    "CPC",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "P": {
+      "item": "voltaje:panel_solar_avanzado"
+    }
+  },
+  "result": {
+    "id": "voltaje:receptor_solar",
+    "count": 1
+  }
+}

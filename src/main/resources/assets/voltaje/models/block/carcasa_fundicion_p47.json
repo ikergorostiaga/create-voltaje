@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/carcasa_fundicion_u_lado11",
+    "dentro": "voltaje:block/carcasa_fundicion_interior",
+    "lado33": "voltaje:block/carcasa_fundicion_u_lado11",
+    "lado03": "voltaje:block/carcasa_fundicion_u_lado01",
+    "lado23": "voltaje:block/carcasa_fundicion_u_lado21",
+    "top32": "voltaje:block/carcasa_fundicion_u_top12",
+    "bottom30": "voltaje:block/carcasa_fundicion_u_bottom10"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dentro",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#lado33",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#lado03",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#lado23",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top32",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bottom30",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

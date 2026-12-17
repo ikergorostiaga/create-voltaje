@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:cable",
+  "display": {
+    "icon": {
+      "id": "voltaje:bobina_tesla_gigante"
+    },
+    "title": {
+      "translate": "advancements.voltaje.tesla_gigante.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.tesla_gigante.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:bobina_tesla_gigante"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

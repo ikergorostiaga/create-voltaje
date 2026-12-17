@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "voltaje:block/mastil_aerogenerador"
+      }
+    }
+  ]
+}

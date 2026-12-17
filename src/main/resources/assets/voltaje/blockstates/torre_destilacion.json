@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/torre_destilacion"
+    },
+    "activa=true": {
+      "model": "voltaje:block/torre_destilacion_on"
+    }
+  }
+}

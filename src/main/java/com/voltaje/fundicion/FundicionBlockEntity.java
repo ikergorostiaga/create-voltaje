@@ -253,9 +253,36 @@ public class FundicionBlockEntity extends SmartBlockEntity implements IHaveGoggl
         }
         if (antes != trabajando)
             BloqueConBE.activa(level, worldPosition, trabajando);
+        if (formado && timer % 10 == 5)
+            verter();
         if (timer % 20 == 0)
             sendData();
         setChanged();
+    }
+
+    /** Echa el metal a las mesas de colada que toquen la fundición por fuera (un lingote cada vez). */
+    private void verter() {
+        if (metales.isEmpty())
+            return;
+        java.util.Set<BlockPos> vistas = new java.util.HashSet<>();
+        List<BlockPos> todas = new ArrayList<>(paredes);
+        todas.add(worldPosition);
+        for (BlockPos p : todas)
+            for (Direction d : Direction.values()) {
+                BlockPos q = p.relative(d);
+                if (!vistas.add(q) || !(level.getBlockEntity(q) instanceof MesaColadaBlockEntity mesa))
+                    continue;
+                IFluidHandler h = mesa.getFluidHandler();
+                for (FluidStack f : new ArrayList<>(metales)) {
+                    int cabe = h.fill(f.copyWithAmount(Math.min(f.getAmount(), Metales.LINGOTE)), IFluidHandler.FluidAction.SIMULATE);
+                    if (cabe > 0) {
+                        h.fill(sacar(f, cabe, IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+                        break;
+                    }
+                }
+                if (metales.isEmpty())
+                    return;
+            }
     }
 
     public String estadoTexto() {

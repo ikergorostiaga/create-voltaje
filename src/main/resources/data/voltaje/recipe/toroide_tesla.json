@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " A ",
+    "AKA",
+    " A "
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "K": {
+      "item": "minecraft:copper_block"
+    }
+  },
+  "result": {
+    "id": "voltaje:toroide_tesla",
+    "count": 1
+  }
+}

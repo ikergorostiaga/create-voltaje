@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "voltaje:block/carcasa_fundicion_u_lado11",
+    "lado30": "voltaje:block/carcasa_fundicion_u_lado10",
+    "top33": "voltaje:block/carcasa_fundicion_u_top11",
+    "gtop33": "voltaje:block/carcasa_fundicion_u_top11_brillo",
+    "dentro": "voltaje:block/carcasa_fundicion_interior"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado30",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#lado30",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#lado30",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#lado30",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top33",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#dentro",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#gtop33",
+          "cullface": "up",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

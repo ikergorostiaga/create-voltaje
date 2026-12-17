@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "B",
+    "K",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "K": {
+      "item": "minecraft:copper_block"
+    }
+  },
+  "result": {
+    "id": "voltaje:espira_tesla",
+    "count": 1
+  }
+}

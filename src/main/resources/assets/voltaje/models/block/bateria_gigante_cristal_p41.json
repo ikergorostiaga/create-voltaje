@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "voltaje:block/bateria_gigante_cristal_u_lado11",
+    "lado10": "voltaje:block/bateria_gigante_cristal_u_lado10",
+    "top12": "voltaje:block/bateria_gigante_cristal_u_lado12"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#lado10",
+          "cullface": "south"
+        },
+        "up": {
+          "texture": "#top12",
+          "cullface": "up"
+        }
+      }
+    }
+  ]
+}

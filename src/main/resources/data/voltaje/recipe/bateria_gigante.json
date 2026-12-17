@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ACA",
+    "BXB",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "C": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    },
+    "X": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "voltaje:bateria_gigante",
+    "count": 1
+  }
+}

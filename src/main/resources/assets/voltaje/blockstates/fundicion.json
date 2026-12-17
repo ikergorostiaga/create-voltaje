@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,activa=false,formado=false": {
+      "model": "voltaje:block/fundicion"
+    },
+    "facing=east,activa=false,formado=false": {
+      "model": "voltaje:block/fundicion",
+      "y": 90
+    },
+    "facing=south,activa=false,formado=false": {
+      "model": "voltaje:block/fundicion",
+      "y": 180
+    },
+    "facing=west,activa=false,formado=false": {
+      "model": "voltaje:block/fundicion",
+      "y": 270
+    },
+    "facing=north,activa=true,formado=false": {
+      "model": "voltaje:block/fundicion"
+    },
+    "facing=east,activa=true,formado=false": {
+      "model": "voltaje:block/fundicion",
+      "y": 90
+    },
+    "facing=south,activa=true,formado=false": {
+      "model": "voltaje:block/fundicion",
+      "y": 180
+    },
+    "facing=west,activa=true,formado=false": {
+      "model": "voltaje:block/fundicion",
+      "y": 270
+    },
+    "facing=north,activa=false,formado=true": {
+      "model": "voltaje:block/fundicion_unida"
+    },
+    "facing=east,activa=false,formado=true": {
+      "model": "voltaje:block/fundicion_unida",
+      "y": 90
+    },
+    "facing=south,activa=false,formado=true": {
+      "model": "voltaje:block/fundicion_unida",
+      "y": 180
+    },
+    "facing=west,activa=false,formado=true": {
+      "model": "voltaje:block/fundicion_unida",
+      "y": 270
+    },
+    "facing=north,activa=true,formado=true": {
+      "model": "voltaje:block/fundicion_unida_on"
+    },
+    "facing=east,activa=true,formado=true": {
+      "model": "voltaje:block/fundicion_unida_on",
+      "y": 90
+    },
+    "facing=south,activa=true,formado=true": {
+      "model": "voltaje:block/fundicion_unida_on",
+      "y": 180
+    },
+    "facing=west,activa=true,formado=true": {
+      "model": "voltaje:block/fundicion_unida_on",
+      "y": 270
+    }
+  }
+}

@@ -155,6 +155,29 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.PANEL_GIGANTE.get(), "Panel de 3x3 bloques: 300 FE/t a pleno sol. Necesita los 8 bloques de alrededor libres para ponerlo. La energía sale por debajo del poste del centro.");
         info(registration, VoltajeBlocks.FERMENTADOR.get(), "Convierte lo que se puede compostar en Biocombustible (hasta 200 mB por objeto). Lo saca al bloque de al lado o por tuberías de Create. 10 FE/t.");
         info(registration, VoltajeBlocks.GENERADOR_BIO.get(), "Quema Biocombustible: 2 mB por tick dan 120 FE/t. Lo recibe del Fermentador pegado o por tuberías de Create.");
+        // v0.14
+        info(registration, VoltajeBlocks.BATERIA_GIGANTE.get(), "Controlador de una batería hueca de 3x3x3 hasta 9x9x9 (paredes de Carcasa, Cristal y Puertos). Va en una pared mirando hacia fuera. Dentro, cada Celda de batería guarda 4.000.000 FE y cada Celda de antimateria 64.000.000 FE. Al montarse, toda la caja se ve como una sola batería. Al romperlo guarda la energía.");
+        info(registration, VoltajeBlocks.BATERIA_GIGANTE_PUERTO.get(), "Por aquí entra o sale la energía de la batería gigante (hasta 1.000.000 FE/t). Clic derecho: cambia entre meter y sacar.");
+        info(registration, VoltajeBlocks.CELDA_BATERIA.get(), "Va dentro de la batería gigante: 4.000.000 FE cada una.");
+        info(registration, VoltajeBlocks.CELDA_ANTIMATERIA.get(), "Va dentro de la batería gigante: 64.000.000 FE cada una.");
+        info(registration, VoltajeBlocks.RECEPTOR_SOLAR.get(), "Ponlo en alto. Los Heliostatos que tenga cerca (hasta 16 bloques) y más bajos le mandan la luz del sol: 40 FE/t por espejo, hasta 64 espejos.");
+        info(registration, VoltajeBlocks.HELIOSTATO.get(), "Espejo que sigue al sol y refleja la luz al Receptor solar más cercano que esté más alto (hasta 16 bloques). Necesita ver el cielo y el receptor, de día y sin lluvia.");
+        info(registration, VoltajeBlocks.GONDOLA.get(), "Ponla encima de 8 Mástiles de aerogenerador o más. Las aspas miden 6 bloques y necesitan sitio libre delante. Da hasta 600 FE/t a la altura 160, y más con lluvia o tormenta. La energía baja por el mástil.");
+        info(registration, VoltajeBlocks.MASTIL_AERO.get(), "Torre del aerogenerador. También hace de cable: la energía baja por él.");
+        info(registration, VoltajeBlocks.PRESA.get(), "Va metido en un muro plano de 3x3 hasta 15x15 de Muro de presa, con al menos una Compuerta, mirando hacia donde sale el agua. Cada compuerta con agua quieta detrás y sitio libre delante da 10 FE/t por cada bloque de agua que tenga detrás hacia arriba. La energía sale por delante del controlador.");
+        info(registration, VoltajeBlocks.COMPUERTA_PRESA.get(), "Parte del muro de la presa por donde pasa el agua. Necesita agua quieta detrás y sitio libre delante.");
+        info(registration, VoltajeBlocks.FUNDICION.get(), "Controlador de un cubo hueco de 3x3x3 de Carcasa de fundición. Funde minerales (el doble), metal en bruto, lingotes, pepitas y bloques de hierro, oro, cobre, zinc, acero y latón con 200 FE/t. Cobre + zinc = latón; hierro + carbón = acero. El metal cae a las Mesas de colada que toquen la fundición.");
+        info(registration, VoltajeBlocks.MESA_COLADA.get(), "Recibe metal fundido (de la fundición pegada o por tuberías) y lo enfría en lingotes de 90 mB. Los suelta al inventario de debajo, o clic derecho para cogerlos.");
+        info(registration, VoltajeBlocks.INYECTOR.get(), "Hace Antimateria. Necesita un anillo cerrado y plano de Imanes del acelerador (16 a 256 bloques) que pase por él, y 4.000 FE/t. Cuanto más grande el anillo, más rápido. Clic derecho: comprueba el anillo o recoge la antimateria.");
+        info(registration, VoltajeBlocks.IMAN_ACELERADOR.get(), "Forma el anillo del acelerador de partículas. Se unen en un tubo cuando el anillo está bien.");
+        info(registration, VoltajeItems.ANTIMATERIA.get(), "Se hace en el Acelerador de partículas. Sirve para la Celda de antimateria y el Generador de cúpula.");
+        info(registration, VoltajeBlocks.TESLA_GIGANTE.get(), "Base de la bobina Tesla gigante: encima van 3 o más Espiras Tesla y arriba el Toroide. Alcance 8 + 4 por espira. Lanza rayos a los monstruos (2.000 FE cada uno) y carga los objetos de los jugadores. Con redstone se apaga.");
+        info(registration, VoltajeBlocks.CUPULA.get(), "Crea una cúpula que echa a los monstruos y para las flechas y bolas de fuego. Radio 8, y 2 más por cada Amplificador pegado alrededor (misma altura, hasta 8). Gasta 10 FE/t por bloque de radio. Con redstone se apaga.");
+        info(registration, VoltajeBlocks.BOMBA_PETROLEO.get(), "Saca petróleo del suelo con 40 FE/t (hasta 20 mB/t). Cada chunk tiene una cantidad distinta y algunos no tienen: clic derecho para verla. Lo suelta a los tanques, tuberías o la torre de destilación de al lado.");
+        info(registration, VoltajeBlocks.DESTILACION.get(), "Base de la torre: pon de 2 a 6 Secciones de destilación encima. Cada sección destila 5 mB/t de petróleo (40 FE/t): sale Gasolina y, cada 1.000 mB, un Plástico, hacia los bloques de alrededor de la base.");
+        info(registration, VoltajeBlocks.GENERADOR_GASOLINA.get(), "Quema Gasolina: 2 mB por tick dan 300 FE/t.");
+        info(registration, VoltajeItems.PLASTICO.get(), "Sale de la Torre de destilación (uno por cada 1.000 mB de petróleo).");
+        info(registration, VoltajeBlocks.PROYECTOR.get(), "Dibuja delante un holograma del multibloque elegido. Clic derecho: cambia de plano. Agachado + clic derecho: lo apaga. En azul lo que falta, en rojo si algo estorba.");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

@@ -25,7 +25,7 @@ def cargar(p):
 
 # ids registrados en Java
 fuente = open(os.path.join(JAVA, 'VoltajeBlocks.java')).read()
-bloques = set(re.findall(r'\.block\("([a-z0-9_]+)"', fuente)) | set(re.findall(r'(?:maquina|tubo|interruptor|conBE)\(\s*"([a-z0-9_]+)"', fuente))
+bloques = set(re.findall(r'\.block\("([a-z0-9_]+)"', fuente)) | set(re.findall(r'(?:maquina|tubo|interruptor|conBE|simple|cristal)\(\s*"([a-z0-9_]+)"', fuente))
 # bloques sin objeto (como las partes del panel gigante)
 sin_objeto = {m.group(1) for m in re.finditer(r'\.block\("([a-z0-9_]+)"(.*?)\.register\(\)', fuente, re.S) if 'item' not in m.group(2).lower()}
 # tubos de neón: uno por color, registrados en un bucle

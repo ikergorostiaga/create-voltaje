@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "salida=false": {
+      "model": "voltaje:block/bateria_gigante_puerto"
+    },
+    "salida=true": {
+      "model": "voltaje:block/bateria_gigante_puerto_salida"
+    }
+  }
+}

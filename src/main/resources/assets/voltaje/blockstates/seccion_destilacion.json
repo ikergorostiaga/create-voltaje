@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "tramo=0": {
+      "model": "voltaje:block/seccion_destilacion_0"
+    },
+    "tramo=1": {
+      "model": "voltaje:block/seccion_destilacion_1"
+    },
+    "tramo=2": {
+      "model": "voltaje:block/seccion_destilacion_2"
+    },
+    "tramo=3": {
+      "model": "voltaje:block/seccion_destilacion_3"
+    }
+  }
+}

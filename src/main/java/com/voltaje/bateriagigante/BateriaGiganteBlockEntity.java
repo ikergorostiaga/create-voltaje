@@ -229,6 +229,16 @@ public class BateriaGiganteBlockEntity extends SmartBlockEntity implements IHave
         return true;
     }
 
+    /** Al romper el controlador, la energía se queda guardada en el objeto. */
+    @Override
+    protected void collectImplicitComponents(net.minecraft.core.component.DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        CompoundTag tag = new CompoundTag();
+        tag.putLong("Energia", energia);
+        net.minecraft.world.level.block.entity.BlockEntity.addEntityType(tag, getType());
+        components.set(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+    }
+
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);

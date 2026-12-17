@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MBM"
+  ],
+  "key": {
+    "M": {
+      "item": "voltaje:muro_presa"
+    },
+    "B": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "result": {
+    "id": "voltaje:compuerta_presa",
+    "count": 2
+  }
+}

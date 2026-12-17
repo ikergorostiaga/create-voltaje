@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ATA",
+    "KXK",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "K": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "voltaje:calentador"
+    }
+  },
+  "result": {
+    "id": "voltaje:torre_destilacion",
+    "count": 1
+  }
+}

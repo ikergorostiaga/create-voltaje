@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "DAD",
+    "PXP",
+    "DCD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "A": {
+      "item": "voltaje:antimateria"
+    },
+    "P": {
+      "item": "voltaje:escudo"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "voltaje:bobina_tesla"
+    }
+  },
+  "result": {
+    "id": "voltaje:generador_cupula",
+    "count": 1
+  }
+}

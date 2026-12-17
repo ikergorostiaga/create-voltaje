@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/muro_presa",
+    "frente": "voltaje:block/controlador_presa_off",
+    "resto": "voltaje:block/muro_presa"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#resto",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#frente",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#resto",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#resto",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#resto",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#resto",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:petroleo",
+  "display": {
+    "icon": {
+      "id": "voltaje:plastico"
+    },
+    "title": {
+      "translate": "advancements.voltaje.plastico.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.plastico.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:plastico"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

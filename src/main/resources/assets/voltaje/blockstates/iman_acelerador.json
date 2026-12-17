@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "activa=false,forma=suelto": {
+      "model": "voltaje:block/iman_acelerador_suelto"
+    },
+    "activa=true,forma=suelto": {
+      "model": "voltaje:block/iman_acelerador_suelto_on"
+    },
+    "activa=false,forma=x": {
+      "model": "voltaje:block/iman_acelerador_x"
+    },
+    "activa=true,forma=x": {
+      "model": "voltaje:block/iman_acelerador_x_on"
+    },
+    "activa=false,forma=z": {
+      "model": "voltaje:block/iman_acelerador_z"
+    },
+    "activa=true,forma=z": {
+      "model": "voltaje:block/iman_acelerador_z_on"
+    },
+    "activa=false,forma=ne": {
+      "model": "voltaje:block/iman_acelerador_ne"
+    },
+    "activa=true,forma=ne": {
+      "model": "voltaje:block/iman_acelerador_ne_on"
+    },
+    "activa=false,forma=nw": {
+      "model": "voltaje:block/iman_acelerador_nw"
+    },
+    "activa=true,forma=nw": {
+      "model": "voltaje:block/iman_acelerador_nw_on"
+    },
+    "activa=false,forma=se": {
+      "model": "voltaje:block/iman_acelerador_se"
+    },
+    "activa=true,forma=se": {
+      "model": "voltaje:block/iman_acelerador_se_on"
+    },
+    "activa=false,forma=sw": {
+      "model": "voltaje:block/iman_acelerador_sw"
+    },
+    "activa=true,forma=sw": {
+      "model": "voltaje:block/iman_acelerador_sw_on"
+    }
+  }
+}

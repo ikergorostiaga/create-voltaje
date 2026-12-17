@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:turbina",
+  "display": {
+    "icon": {
+      "id": "voltaje:gondola_aerogenerador"
+    },
+    "title": {
+      "translate": "advancements.voltaje.aerogenerador.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.aerogenerador.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:gondola_aerogenerador"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

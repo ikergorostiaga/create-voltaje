@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PAP",
+    "ACA",
+    "PAP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje:plastico"
+    },
+    "A": {
+      "item": "voltaje:antimateria"
+    },
+    "C": {
+      "item": "voltaje:celda_bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje:celda_antimateria",
+    "count": 1
+  }
+}

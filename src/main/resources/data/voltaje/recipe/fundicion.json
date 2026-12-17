@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BKB",
+    "HXH",
+    "BKB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "K": {
+      "item": "create:basin"
+    },
+    "H": {
+      "item": "voltaje:horno_electrico"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:fundicion",
+    "count": 1
+  }
+}

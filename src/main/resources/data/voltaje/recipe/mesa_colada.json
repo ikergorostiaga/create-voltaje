@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SKS",
+    "I I"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "K": {
+      "item": "create:basin"
+    },
+    "I": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "result": {
+    "id": "voltaje:mesa_colada",
+    "count": 1
+  }
+}

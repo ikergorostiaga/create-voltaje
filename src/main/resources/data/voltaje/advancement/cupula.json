@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:escudo",
+  "display": {
+    "icon": {
+      "id": "voltaje:generador_cupula"
+    },
+    "title": {
+      "translate": "advancements.voltaje.cupula.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.cupula.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:generador_cupula"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

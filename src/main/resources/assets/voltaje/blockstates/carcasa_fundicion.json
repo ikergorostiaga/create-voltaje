@@ -1,0 +1,199 @@
+{
+  "variants": {
+    "parte=0": {
+      "model": "voltaje:block/carcasa_fundicion_p0"
+    },
+    "parte=1": {
+      "model": "voltaje:block/carcasa_fundicion_p1"
+    },
+    "parte=2": {
+      "model": "voltaje:block/carcasa_fundicion_p2"
+    },
+    "parte=3": {
+      "model": "voltaje:block/carcasa_fundicion_p3"
+    },
+    "parte=4": {
+      "model": "voltaje:block/carcasa_fundicion_p4"
+    },
+    "parte=5": {
+      "model": "voltaje:block/carcasa_fundicion_p5"
+    },
+    "parte=6": {
+      "model": "voltaje:block/carcasa_fundicion_p6"
+    },
+    "parte=7": {
+      "model": "voltaje:block/carcasa_fundicion_p7"
+    },
+    "parte=8": {
+      "model": "voltaje:block/carcasa_fundicion_p8"
+    },
+    "parte=9": {
+      "model": "voltaje:block/carcasa_fundicion_p9"
+    },
+    "parte=10": {
+      "model": "voltaje:block/carcasa_fundicion_p10"
+    },
+    "parte=11": {
+      "model": "voltaje:block/carcasa_fundicion_p11"
+    },
+    "parte=12": {
+      "model": "voltaje:block/carcasa_fundicion_p12"
+    },
+    "parte=13": {
+      "model": "voltaje:block/carcasa_fundicion_p13"
+    },
+    "parte=14": {
+      "model": "voltaje:block/carcasa_fundicion_p14"
+    },
+    "parte=15": {
+      "model": "voltaje:block/carcasa_fundicion_p15"
+    },
+    "parte=16": {
+      "model": "voltaje:block/carcasa_fundicion_p16"
+    },
+    "parte=17": {
+      "model": "voltaje:block/carcasa_fundicion_p17"
+    },
+    "parte=18": {
+      "model": "voltaje:block/carcasa_fundicion_p18"
+    },
+    "parte=19": {
+      "model": "voltaje:block/carcasa_fundicion_p19"
+    },
+    "parte=20": {
+      "model": "voltaje:block/carcasa_fundicion_p20"
+    },
+    "parte=21": {
+      "model": "voltaje:block/carcasa_fundicion_p21"
+    },
+    "parte=22": {
+      "model": "voltaje:block/carcasa_fundicion_p22"
+    },
+    "parte=23": {
+      "model": "voltaje:block/carcasa_fundicion_p23"
+    },
+    "parte=24": {
+      "model": "voltaje:block/carcasa_fundicion_p24"
+    },
+    "parte=25": {
+      "model": "voltaje:block/carcasa_fundicion_p25"
+    },
+    "parte=26": {
+      "model": "voltaje:block/carcasa_fundicion_p26"
+    },
+    "parte=27": {
+      "model": "voltaje:block/carcasa_fundicion_p27"
+    },
+    "parte=28": {
+      "model": "voltaje:block/carcasa_fundicion_p28"
+    },
+    "parte=29": {
+      "model": "voltaje:block/carcasa_fundicion_p29"
+    },
+    "parte=30": {
+      "model": "voltaje:block/carcasa_fundicion_p30"
+    },
+    "parte=31": {
+      "model": "voltaje:block/carcasa_fundicion_p31"
+    },
+    "parte=32": {
+      "model": "voltaje:block/carcasa_fundicion_p32"
+    },
+    "parte=33": {
+      "model": "voltaje:block/carcasa_fundicion_p33"
+    },
+    "parte=34": {
+      "model": "voltaje:block/carcasa_fundicion_p34"
+    },
+    "parte=35": {
+      "model": "voltaje:block/carcasa_fundicion_p35"
+    },
+    "parte=36": {
+      "model": "voltaje:block/carcasa_fundicion_p36"
+    },
+    "parte=37": {
+      "model": "voltaje:block/carcasa_fundicion_p37"
+    },
+    "parte=38": {
+      "model": "voltaje:block/carcasa_fundicion_p38"
+    },
+    "parte=39": {
+      "model": "voltaje:block/carcasa_fundicion_p39"
+    },
+    "parte=40": {
+      "model": "voltaje:block/carcasa_fundicion_p40"
+    },
+    "parte=41": {
+      "model": "voltaje:block/carcasa_fundicion_p41"
+    },
+    "parte=42": {
+      "model": "voltaje:block/carcasa_fundicion_p42"
+    },
+    "parte=43": {
+      "model": "voltaje:block/carcasa_fundicion_p43"
+    },
+    "parte=44": {
+      "model": "voltaje:block/carcasa_fundicion_p44"
+    },
+    "parte=45": {
+      "model": "voltaje:block/carcasa_fundicion_p45"
+    },
+    "parte=46": {
+      "model": "voltaje:block/carcasa_fundicion_p46"
+    },
+    "parte=47": {
+      "model": "voltaje:block/carcasa_fundicion_p47"
+    },
+    "parte=48": {
+      "model": "voltaje:block/carcasa_fundicion_p48"
+    },
+    "parte=49": {
+      "model": "voltaje:block/carcasa_fundicion_p49"
+    },
+    "parte=50": {
+      "model": "voltaje:block/carcasa_fundicion_p50"
+    },
+    "parte=51": {
+      "model": "voltaje:block/carcasa_fundicion_p51"
+    },
+    "parte=52": {
+      "model": "voltaje:block/carcasa_fundicion_p52"
+    },
+    "parte=53": {
+      "model": "voltaje:block/carcasa_fundicion_p53"
+    },
+    "parte=54": {
+      "model": "voltaje:block/carcasa_fundicion_p54"
+    },
+    "parte=55": {
+      "model": "voltaje:block/carcasa_fundicion_p55"
+    },
+    "parte=56": {
+      "model": "voltaje:block/carcasa_fundicion_p56"
+    },
+    "parte=57": {
+      "model": "voltaje:block/carcasa_fundicion_p57"
+    },
+    "parte=58": {
+      "model": "voltaje:block/carcasa_fundicion_p58"
+    },
+    "parte=59": {
+      "model": "voltaje:block/carcasa_fundicion_p59"
+    },
+    "parte=60": {
+      "model": "voltaje:block/carcasa_fundicion_p60"
+    },
+    "parte=61": {
+      "model": "voltaje:block/carcasa_fundicion_p61"
+    },
+    "parte=62": {
+      "model": "voltaje:block/carcasa_fundicion_p62"
+    },
+    "parte=63": {
+      "model": "voltaje:block/carcasa_fundicion_p63"
+    },
+    "parte=64": {
+      "model": "voltaje:block/carcasa_fundicion"
+    }
+  }
+}

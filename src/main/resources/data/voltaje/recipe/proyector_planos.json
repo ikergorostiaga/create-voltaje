@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "PXP",
+    "PPP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:light_blue_stained_glass"
+    },
+    "P": {
+      "item": "voltaje:plastico"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:proyector_planos",
+    "count": 1
+  }
+}

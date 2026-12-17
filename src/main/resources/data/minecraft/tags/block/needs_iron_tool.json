@@ -8,6 +8,12 @@
     "voltaje:replicador",
     "voltaje:encantadora",
     "voltaje:clonadora",
-    "voltaje:controlador_clima"
+    "voltaje:controlador_clima",
+    "voltaje:bateria_gigante",
+    "voltaje:celda_antimateria",
+    "voltaje:inyector_acelerador",
+    "voltaje:bobina_tesla_gigante",
+    "voltaje:generador_cupula",
+    "voltaje:fundicion"
   ]
 }

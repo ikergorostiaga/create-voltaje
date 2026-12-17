@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,activa=false": {
+      "model": "voltaje:block/gondola_aerogenerador"
+    },
+    "facing=east,activa=false": {
+      "model": "voltaje:block/gondola_aerogenerador",
+      "y": 90
+    },
+    "facing=south,activa=false": {
+      "model": "voltaje:block/gondola_aerogenerador",
+      "y": 180
+    },
+    "facing=west,activa=false": {
+      "model": "voltaje:block/gondola_aerogenerador",
+      "y": 270
+    },
+    "facing=north,activa=true": {
+      "model": "voltaje:block/gondola_aerogenerador"
+    },
+    "facing=east,activa=true": {
+      "model": "voltaje:block/gondola_aerogenerador",
+      "y": 90
+    },
+    "facing=south,activa=true": {
+      "model": "voltaje:block/gondola_aerogenerador",
+      "y": 180
+    },
+    "facing=west,activa=true": {
+      "model": "voltaje:block/gondola_aerogenerador",
+      "y": 270
+    }
+  }
+}

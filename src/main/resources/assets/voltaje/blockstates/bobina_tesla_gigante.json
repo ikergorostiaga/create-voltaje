@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/bobina_tesla_gigante"
+    },
+    "activa=true": {
+      "model": "voltaje:block/bobina_tesla_gigante_on"
+    }
+  }
+}

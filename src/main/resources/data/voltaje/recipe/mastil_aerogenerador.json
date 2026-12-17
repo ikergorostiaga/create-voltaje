@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "A",
+    "C",
+    "A"
+  ],
+  "key": {
+    "A": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "voltaje:cable"
+    }
+  },
+  "result": {
+    "id": "voltaje:mastil_aerogenerador",
+    "count": 4
+  }
+}
