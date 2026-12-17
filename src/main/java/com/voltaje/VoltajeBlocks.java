@@ -37,6 +37,7 @@ import com.voltaje.antenaobj.AntenaObjetosBlock;
 import com.voltaje.molino.MolinoBlock;
 import com.voltaje.gui.TipoGui;
 
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 
@@ -366,6 +367,80 @@ public class VoltajeBlocks {
                     .strength(2.5f, 6.0f)
                     .sound(SoundType.METAL)
                     .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    // ---------------------------------------------------------------- v0.10
+
+    public static final BlockEntry<com.voltaje.chunks.CargadorChunksBlock> CARGADOR_CHUNKS = Voltaje.REGISTRATE
+            .block("cargador_chunks", com.voltaje.chunks.CargadorChunksBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_PURPLE)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(com.voltaje.chunks.CargadorChunksBlock::luz)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.enriquecedora.EnriquecedoraBlockEntity>> ENRIQUECEDORA = maquina("enriquecedora",
+            com.voltaje.enriquecedora.EnriquecedoraBlockEntity.class, () -> VoltajeBlockEntityTypes.ENRIQUECEDORA.get(), TipoGui.ENRIQUECEDORA, MapColor.COLOR_LIGHT_BLUE);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.inalambrico.CargadorInalambricoBlockEntity>> CARGADOR_INALAMBRICO = maquina("cargador_inalambrico",
+            com.voltaje.inalambrico.CargadorInalambricoBlockEntity.class, () -> VoltajeBlockEntityTypes.CARGADOR_INALAMBRICO.get(), null, MapColor.COLOR_CYAN);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.autocrafteo.AutocrafteoBlockEntity>> AUTOCRAFTEO = maquina("autocrafteo",
+            com.voltaje.autocrafteo.AutocrafteoBlockEntity.class, () -> VoltajeBlockEntityTypes.AUTOCRAFTEO.get(), TipoGui.AUTOCRAFTEO, MapColor.WOOD);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.granja.MataderoBlockEntity>> MATADERO = maquina("matadero",
+            com.voltaje.granja.MataderoBlockEntity.class, () -> VoltajeBlockEntityTypes.MATADERO.get(), TipoGui.MATADERO, MapColor.COLOR_RED);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.hidrogeno.ElectrolizadorBlockEntity>> ELECTROLIZADOR = maquina("electrolizador",
+            com.voltaje.hidrogeno.ElectrolizadorBlockEntity.class, () -> VoltajeBlockEntityTypes.ELECTROLIZADOR.get(), null, MapColor.COLOR_BLUE);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.hidrogeno.GeneradorHidrogenoBlockEntity>> GENERADOR_HIDROGENO = maquina("generador_hidrogeno",
+            com.voltaje.hidrogeno.GeneradorHidrogenoBlockEntity.class, () -> VoltajeBlockEntityTypes.GENERADOR_HIDROGENO.get(), null, MapColor.COLOR_LIGHT_BLUE);
+
+    public static final BlockEntry<com.voltaje.almacen.AlmacenBlock> ALMACEN = Voltaje.REGISTRATE
+            .block("almacen", p -> new com.voltaje.almacen.AlmacenBlock(p, () -> VoltajeBlockEntityTypes.ALMACEN.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(MaquinaGranjaBlock::luz)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.teletransporte.TeletransportadorBlock> TELETRANSPORTADOR = Voltaje.REGISTRATE
+            .block("teletransportador", p -> new com.voltaje.teletransporte.TeletransportadorBlock(p, () -> VoltajeBlockEntityTypes.TELETRANSPORTADOR.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_PURPLE)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(MaquinaGranjaBlock::luz)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<Block> MINERAL_LITIO = Voltaje.REGISTRATE
+            .block("mineral_litio", Block::new)
+            .initialProperties(() -> net.minecraft.world.level.block.Blocks.IRON_ORE)
+            .properties(p -> p.requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<Block> MINERAL_LITIO_PROFUNDO = Voltaje.REGISTRATE
+            .block("mineral_litio_profundo", Block::new)
+            .initialProperties(() -> net.minecraft.world.level.block.Blocks.DEEPSLATE_IRON_ORE)
+            .properties(p -> p.requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.bateria.BateriaLitioBlock> BATERIA_LITIO = Voltaje.REGISTRATE
+            .block("bateria_litio", com.voltaje.bateria.BateriaLitioBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_GREEN)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
                     .requiresCorrectToolForDrops())
             .item()
             .build()

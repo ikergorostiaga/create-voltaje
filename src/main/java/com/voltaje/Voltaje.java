@@ -73,6 +73,24 @@ public class Voltaje {
                         output.accept(VoltajeBlocks.ANTENA_OBJETOS.get());
                         output.accept(VoltajeBlocks.EXCAVADORA.get());
                         output.accept(VoltajeBlocks.MOLINO.get());
+                        output.accept(VoltajeBlocks.CARGADOR_CHUNKS.get());
+                        output.accept(VoltajeBlocks.ENRIQUECEDORA.get());
+                        output.accept(VoltajeBlocks.MINERAL_LITIO.get());
+                        output.accept(VoltajeBlocks.MINERAL_LITIO_PROFUNDO.get());
+                        output.accept(VoltajeItems.LITIO_CRUDO.get());
+                        output.accept(VoltajeItems.LINGOTE_LITIO.get());
+                        output.accept(VoltajeBlocks.BATERIA_LITIO.get());
+                        output.accept(VoltajeItems.CASCO_ELECTRICO.get());
+                        output.accept(VoltajeItems.PANTALONES_ELECTRICOS.get());
+                        output.accept(VoltajeItems.BOTAS_ELECTRICAS.get());
+                        output.accept(VoltajeItems.LANZARRAYOS.get());
+                        output.accept(VoltajeBlocks.CARGADOR_INALAMBRICO.get());
+                        output.accept(VoltajeBlocks.AUTOCRAFTEO.get());
+                        output.accept(VoltajeBlocks.ALMACEN.get());
+                        output.accept(VoltajeBlocks.MATADERO.get());
+                        output.accept(VoltajeBlocks.ELECTROLIZADOR.get());
+                        output.accept(VoltajeBlocks.GENERADOR_HIDROGENO.get());
+                        output.accept(VoltajeBlocks.TELETRANSPORTADOR.get());
                         output.accept(VoltajeItems.BATERIA_PORTATIL.get());
                         output.accept(VoltajeItems.TALADRO.get());
                         output.accept(VoltajeItems.MOTOSIERRA.get());
@@ -100,6 +118,9 @@ public class Voltaje {
         modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(com.voltaje.caras.CambiarCaraPayload::registrar);
+        modEventBus.addListener(com.voltaje.almacen.AlmacenPayload::registrar);
+        modEventBus.addListener(com.voltaje.chunks.CargaChunks::registrar);
+        com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
     }
 
     private void commonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) {
@@ -217,6 +238,35 @@ public class Voltaje {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.ANTENA_OBJETOS.get(),
                 (be, side) -> be.getItemHandler());
         registerEnergy(event, VoltajeBlockEntityTypes.MOLINO.get());
+        // v0.10
+        registerEnergy(event, VoltajeBlockEntityTypes.CARGADOR_CHUNKS.get());
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.ENRIQUECEDORA.get(), VoltajeBlockEntityTypes.MATADERO.get(),
+                VoltajeBlockEntityTypes.AUTOCRAFTEO.get(), VoltajeBlockEntityTypes.ALMACEN.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
+        }
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.CARGADOR_INALAMBRICO.get(), VoltajeBlockEntityTypes.TELETRANSPORTADOR.get(),
+                VoltajeBlockEntityTypes.ELECTROLIZADOR.get(), VoltajeBlockEntityTypes.GENERADOR_HIDROGENO.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+        }
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.ELECTROLIZADOR.get(),
+                (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.GENERADOR_HIDROGENO.get(),
+                (be, side) -> be.getFluidHandler());
+        for (var item : java.util.List.of(VoltajeItems.CASCO_ELECTRICO.get(), VoltajeItems.PANTALONES_ELECTRICOS.get(),
+                VoltajeItems.BOTAS_ELECTRICAS.get()))
+            event.registerItem(Capabilities.EnergyStorage.ITEM,
+                    (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                            item.getCapacidad(), item.getMaxTransferencia(), 0), item);
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                        VoltajeItems.LANZARRAYOS.get().getCapacidad(),
+                        VoltajeItems.LANZARRAYOS.get().getMaxTransferencia(), 0),
+                VoltajeItems.LANZARRAYOS.get());
         // Los cables no tienen "block entity": la energía se reparte al momento.
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,

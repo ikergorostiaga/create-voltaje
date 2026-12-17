@@ -48,13 +48,13 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
         public int getSlots() { return items.getSlots(); }
         public ItemStack getStackInSlot(int slot) { return items.getStackInSlot(slot); }
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot < entradas ? items.insertItem(slot, stack, simulate) : stack;
+            return exteriorPuedeMeter(slot) ? items.insertItem(slot, stack, simulate) : stack;
         }
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
             return slot >= entradas ? items.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
         }
         public int getSlotLimit(int slot) { return items.getSlotLimit(slot); }
-        public boolean isItemValid(int slot, ItemStack stack) { return slot < entradas && items.isItemValid(slot, stack); }
+        public boolean isItemValid(int slot, ItemStack stack) { return exteriorPuedeMeter(slot) && items.isItemValid(slot, stack); }
     };
 
     protected MaquinaGranja(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacidad, int entradas, int salidas) {
@@ -69,10 +69,33 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
             }
 
             @Override
+            public int getSlotLimit(int slot) {
+                return limiteHueco(slot);
+            }
+
+            @Override
             protected void onContentsChanged(int slot) {
                 setChanged();
+                alCambiarHueco(slot);
             }
         };
+    }
+
+    /** En qué huecos pueden meter cosas los embudos, tolvas y tubos (por defecto, en las entradas). */
+    protected boolean exteriorPuedeMeter(int slot) {
+        return slot < entradas;
+    }
+
+    /** Cuántos objetos caben en cada hueco. */
+    protected int limiteHueco(int slot) {
+        return 64;
+    }
+
+    protected void alCambiarHueco(int slot) {
+    }
+
+    /** Cuando un jugador hace clic derecho en la máquina (antes de abrir su pantalla). */
+    public void alAbrir(net.minecraft.world.entity.player.Player player) {
     }
 
     /** Qué se puede meter en los huecos de entrada. */

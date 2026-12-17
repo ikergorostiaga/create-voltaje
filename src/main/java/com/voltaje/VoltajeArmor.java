@@ -29,4 +29,17 @@ public class VoltajeArmor {
                 List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "jetpack"))),
                 0.0f, 0.0f);
     });
+
+    /** La armadura eléctrica (casco, pantalones y botas). */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ELECTRICA = MATERIALS.register("electrica", () -> {
+        EnumMap<ArmorItem.Type, Integer> defensa = new EnumMap<>(ArmorItem.Type.class);
+        defensa.put(ArmorItem.Type.HELMET, 3);
+        defensa.put(ArmorItem.Type.CHESTPLATE, 7);
+        defensa.put(ArmorItem.Type.LEGGINGS, 6);
+        defensa.put(ArmorItem.Type.BOOTS, 3);
+        defensa.put(ArmorItem.Type.BODY, 7);
+        return new ArmorMaterial(defensa, 12, SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.EMPTY,
+                List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "electrica"))),
+                1.0f, 0.0f);
+    });
 }

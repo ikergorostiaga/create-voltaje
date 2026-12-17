@@ -63,6 +63,8 @@ public class MaquinaGranjaBlock<T extends MaquinaGranja> extends Block implement
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             BlockHitResult hit) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MaquinaGranja m)
+            m.alAbrir(player);
         if (gui == null)
             return InteractionResult.PASS;
         if (!level.isClientSide)

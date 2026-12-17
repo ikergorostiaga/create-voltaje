@@ -140,7 +140,7 @@ public class VoltajeMenu extends AbstractContainerMenu {
             if (!moveItemStackTo(stack, playerStart, playerEnd, true))
                 return ItemStack.EMPTY;
             slot.onTake(player, stack);
-        } else if (!moveItemStackTo(stack, 0, tipo.entradas(), false)) {
+        } else if (!moveItemStackTo(stack, 0, tipo.rapidas(), false)) {
             return ItemStack.EMPTY;
         }
         if (stack.isEmpty())

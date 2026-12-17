@@ -22,6 +22,7 @@ public class VoltajeClient {
     public static void onRegisterScreens(RegisterMenuScreensEvent event) {
         for (TipoGui tipo : TipoGui.values())
             event.register(VoltajeMenus.get(tipo), VoltajeScreen::new);
+        event.register(VoltajeMenus.ALMACEN.get(), com.voltaje.client.AlmacenScreen::new);
     }
 
     @SubscribeEvent
@@ -46,6 +47,17 @@ public class VoltajeClient {
                 return com.voltaje.client.JetpackModelo.get();
             }
         }, VoltajeItems.JETPACK.get());
+        event.registerFluidType(new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
+            @Override
+            public net.minecraft.resources.ResourceLocation getStillTexture() {
+                return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/hidrogeno_quieto");
+            }
+
+            @Override
+            public net.minecraft.resources.ResourceLocation getFlowingTexture() {
+                return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/hidrogeno_fluyendo");
+            }
+        }, com.voltaje.hidrogeno.VoltajeFluidos.HIDROGENO_TIPO.get());
     }
 
     /** Cambia la capa de los jugadores por una que se esconde con el jetpack puesto, para que se vea. */

@@ -31,8 +31,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 
 public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, MaquinaConGui {
 
-    private final BatteryStorage energy = new BatteryStorage(
-            VoltajeConfig.get(VoltajeConfig.BATERIA_CAPACITY), VoltajeConfig.get(VoltajeConfig.BATERIA_MAX_TRANSFER));
+    private final BatteryStorage energy;
 
     /** Lo que ven las máquinas por la cara de salida: solo se puede sacar. */
     private final IEnergyStorage output = new IEnergyStorage() {
@@ -60,6 +59,11 @@ public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 
     public BateriaBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+        // La batería de litio guarda 10 veces más
+        boolean litio = state.getBlock() instanceof BateriaLitioBlock;
+        energy = new BatteryStorage(
+                VoltajeConfig.get(litio ? VoltajeConfig.BATERIA_LITIO_CAPACITY : VoltajeConfig.BATERIA_CAPACITY),
+                VoltajeConfig.get(litio ? VoltajeConfig.BATERIA_LITIO_MAX_TRANSFER : VoltajeConfig.BATERIA_MAX_TRANSFER));
     }
 
     @Override
@@ -134,7 +138,7 @@ public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        tooltip.add(Component.literal("    Batería").withStyle(ChatFormatting.WHITE));
+        tooltip.add(Component.literal(getBlockState().getBlock() instanceof BateriaLitioBlock ? "    Batería de litio" : "    Batería").withStyle(ChatFormatting.WHITE));
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + energy.getMaxEnergyStored() + " FE")
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Sale por: " + com.voltaje.Direcciones.nombre(getBlockState().getValue(BateriaBlock.FACING)))

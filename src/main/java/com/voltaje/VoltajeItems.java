@@ -35,6 +35,30 @@ public class VoltajeItems {
             .item("motosierra", MotosierraItem::new)
             .register();
 
+    public static final ItemEntry<com.voltaje.item.ArmaduraElectricaItem> CASCO_ELECTRICO = Voltaje.REGISTRATE
+            .item("casco_electrico", p -> new com.voltaje.item.ArmaduraElectricaItem(net.minecraft.world.item.ArmorItem.Type.HELMET, p))
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.ArmaduraElectricaItem> PANTALONES_ELECTRICOS = Voltaje.REGISTRATE
+            .item("pantalones_electricos", p -> new com.voltaje.item.ArmaduraElectricaItem(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, p))
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.ArmaduraElectricaItem> BOTAS_ELECTRICAS = Voltaje.REGISTRATE
+            .item("botas_electricas", p -> new com.voltaje.item.ArmaduraElectricaItem(net.minecraft.world.item.ArmorItem.Type.BOOTS, p))
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.LanzarrayosItem> LANZARRAYOS = Voltaje.REGISTRATE
+            .item("lanzarrayos", com.voltaje.item.LanzarrayosItem::new)
+            .register();
+
+    public static final ItemEntry<net.minecraft.world.item.Item> LITIO_CRUDO = Voltaje.REGISTRATE
+            .item("litio_crudo", net.minecraft.world.item.Item::new)
+            .register();
+
+    public static final ItemEntry<net.minecraft.world.item.Item> LINGOTE_LITIO = Voltaje.REGISTRATE
+            .item("lingote_litio", net.minecraft.world.item.Item::new)
+            .register();
+
     // Piezas que se fabrican con máquinas de Create
     public static final ItemEntry<Item> BOBINA_COBRE = Voltaje.REGISTRATE
             .item("bobina_cobre", Item::new)

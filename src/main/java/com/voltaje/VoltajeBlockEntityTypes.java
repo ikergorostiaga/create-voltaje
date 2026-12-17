@@ -51,7 +51,7 @@ public class VoltajeBlockEntityTypes {
 
     public static final BlockEntityEntry<BateriaBlockEntity> BATERIA = Voltaje.REGISTRATE
             .blockEntity("bateria", BateriaBlockEntity::new)
-            .validBlocks(VoltajeBlocks.BATERIA)
+            .validBlocks(VoltajeBlocks.BATERIA, VoltajeBlocks.BATERIA_LITIO)
             .register();
 
     public static final BlockEntityEntry<MedidorBlockEntity> MEDIDOR = Voltaje.REGISTRATE
@@ -180,6 +180,51 @@ public class VoltajeBlockEntityTypes {
             .blockEntity("molino_viento", com.voltaje.molino.MolinoBlockEntity::new)
             .validBlocks(VoltajeBlocks.MOLINO)
             .renderer(() -> com.voltaje.client.MolinoRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.chunks.CargadorChunksBlockEntity> CARGADOR_CHUNKS = Voltaje.REGISTRATE
+            .blockEntity("cargador_chunks", com.voltaje.chunks.CargadorChunksBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CARGADOR_CHUNKS)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.enriquecedora.EnriquecedoraBlockEntity> ENRIQUECEDORA = Voltaje.REGISTRATE
+            .blockEntity("enriquecedora", com.voltaje.enriquecedora.EnriquecedoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ENRIQUECEDORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.inalambrico.CargadorInalambricoBlockEntity> CARGADOR_INALAMBRICO = Voltaje.REGISTRATE
+            .blockEntity("cargador_inalambrico", com.voltaje.inalambrico.CargadorInalambricoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CARGADOR_INALAMBRICO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.autocrafteo.AutocrafteoBlockEntity> AUTOCRAFTEO = Voltaje.REGISTRATE
+            .blockEntity("autocrafteo", com.voltaje.autocrafteo.AutocrafteoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.AUTOCRAFTEO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.granja.MataderoBlockEntity> MATADERO = Voltaje.REGISTRATE
+            .blockEntity("matadero", com.voltaje.granja.MataderoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.MATADERO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.hidrogeno.ElectrolizadorBlockEntity> ELECTROLIZADOR = Voltaje.REGISTRATE
+            .blockEntity("electrolizador", com.voltaje.hidrogeno.ElectrolizadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ELECTROLIZADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.hidrogeno.GeneradorHidrogenoBlockEntity> GENERADOR_HIDROGENO = Voltaje.REGISTRATE
+            .blockEntity("generador_hidrogeno", com.voltaje.hidrogeno.GeneradorHidrogenoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.GENERADOR_HIDROGENO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.almacen.AlmacenBlockEntity> ALMACEN = Voltaje.REGISTRATE
+            .blockEntity("almacen", com.voltaje.almacen.AlmacenBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ALMACEN)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.teletransporte.TeletransportadorBlockEntity> TELETRANSPORTADOR = Voltaje.REGISTRATE
+            .blockEntity("teletransportador", com.voltaje.teletransporte.TeletransportadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TELETRANSPORTADOR)
             .register();
 
     public static void register() {

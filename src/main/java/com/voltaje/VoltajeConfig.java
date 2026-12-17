@@ -93,6 +93,41 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue MOLINO_FE_MAX;
     public static final ModConfigSpec.IntValue MOLINO_ALTURA_MIN;
     public static final ModConfigSpec.IntValue MOLINO_ALTURA_MAX;
+
+    public static final ModConfigSpec.IntValue CARGADOR_CHUNKS_FE_POR_CHUNK;
+    public static final ModConfigSpec.IntValue CARGADOR_CHUNKS_RADIO_MAX;
+
+    public static final ModConfigSpec.IntValue ENRIQ_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ENRIQ_TICKS;
+    public static final ModConfigSpec.IntValue ENRIQ_MULT_MINERAL;
+    public static final ModConfigSpec.IntValue ENRIQ_MULT_CRUDO;
+    public static final ModConfigSpec.IntValue BATERIA_LITIO_CAPACITY;
+    public static final ModConfigSpec.IntValue BATERIA_LITIO_MAX_TRANSFER;
+    public static final ModConfigSpec.IntValue ARMADURA_CAPACITY;
+    public static final ModConfigSpec.IntValue ARMADURA_FE_CASCO;
+    public static final ModConfigSpec.IntValue ARMADURA_FE_PANTALONES;
+    public static final ModConfigSpec.IntValue ARMADURA_FE_BOTAS_CAIDA;
+    public static final ModConfigSpec.IntValue LANZARRAYOS_CAPACITY;
+    public static final ModConfigSpec.IntValue LANZARRAYOS_FE;
+    public static final ModConfigSpec.IntValue LANZARRAYOS_ALCANCE;
+    public static final ModConfigSpec.IntValue INALAMBRICO_RADIO;
+    public static final ModConfigSpec.IntValue INALAMBRICO_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue AUTOCRAFTEO_FE;
+    public static final ModConfigSpec.IntValue AUTOCRAFTEO_TICKS;
+    public static final ModConfigSpec.IntValue ALMACEN_TIPOS;
+    public static final ModConfigSpec.IntValue ALMACEN_POR_TIPO;
+    public static final ModConfigSpec.IntValue ALMACEN_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue MATADERO_FE_POR_GOLPE;
+    public static final ModConfigSpec.IntValue MATADERO_RADIO;
+    public static final ModConfigSpec.IntValue ELECTROLIZADOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ELECTROLIZADOR_MB_PER_TICK;
+    public static final ModConfigSpec.IntValue GEN_HIDROGENO_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue GEN_HIDROGENO_MB_PER_TICK;
+    public static final ModConfigSpec.IntValue TELE_FE_BASE;
+    public static final ModConfigSpec.IntValue TELE_FE_POR_BLOQUE;
+    public static final ModConfigSpec.IntValue TELE_FE_OTRA_DIMENSION;
+    public static final ModConfigSpec.DoubleValue LANZARRAYOS_DANO;
+    public static final ModConfigSpec.DoubleValue MATADERO_DANO;
     public static final ModConfigSpec.IntValue VALLA_FE_PER_DESCARGA;
     public static final ModConfigSpec.DoubleValue VALLA_DAMAGE;
     public static final ModConfigSpec.BooleanValue VALLA_DANA_JUGADORES;
@@ -261,6 +296,72 @@ public class VoltajeConfig {
         MOLINO_FE_MAX = b.comment("FE por tick a la altura maxima y con el cielo despejado alrededor").defineInRange("feMaximo", 60, 0, Integer.MAX_VALUE);
         MOLINO_ALTURA_MIN = b.comment("Por debajo de esta altura no genera nada").defineInRange("alturaMinima", 64, -64, 320);
         MOLINO_ALTURA_MAX = b.comment("A partir de esta altura genera el maximo").defineInRange("alturaMaxima", 160, -64, 320);
+        b.pop();
+
+        b.push("cargador_chunks");
+        CARGADOR_CHUNKS_FE_POR_CHUNK = b.comment("FE por tick que gasta por cada chunk que mantiene cargado").defineInRange("fePorChunk", 10, 0, Integer.MAX_VALUE);
+        CARGADOR_CHUNKS_RADIO_MAX = b.comment("Radio maximo en chunks (1 = 3x3, 2 = 5x5)").defineInRange("radioMaximo", 2, 0, 4);
+        b.pop();
+
+        b.push("enriquecedora");
+        ENRIQ_FE_PER_TICK = b.comment("FE por tick mientras trabaja").defineInRange("fePorTick", 60, 0, Integer.MAX_VALUE);
+        ENRIQ_TICKS = b.comment("Ticks que tarda cada mineral").defineInRange("ticks", 100, 1, 10000);
+        ENRIQ_MULT_MINERAL = b.comment("Lingotes por cada mineral (bloque)").defineInRange("porMineral", 3, 1, 16);
+        ENRIQ_MULT_CRUDO = b.comment("Lingotes por cada mineral en bruto (hierro en bruto...)").defineInRange("porCrudo", 2, 1, 16);
+        b.pop();
+
+        b.push("bateria_litio");
+        BATERIA_LITIO_CAPACITY = b.comment("FE que guarda").defineInRange("capacidad", 10_000_000, 1, Integer.MAX_VALUE);
+        BATERIA_LITIO_MAX_TRANSFER = b.comment("FE por tick que puede meter o sacar").defineInRange("maxTransferencia", 100_000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("armadura_electrica");
+        ARMADURA_CAPACITY = b.comment("FE que guarda cada pieza").defineInRange("capacidad", 200_000, 1, Integer.MAX_VALUE);
+        ARMADURA_FE_CASCO = b.comment("FE por tick del casco (vision nocturna)").defineInRange("feCasco", 2, 0, Integer.MAX_VALUE);
+        ARMADURA_FE_PANTALONES = b.comment("FE por tick de los pantalones mientras corres").defineInRange("fePantalones", 5, 0, Integer.MAX_VALUE);
+        ARMADURA_FE_BOTAS_CAIDA = b.comment("FE por cada punto de dano de caida que evitan las botas").defineInRange("feBotasPorDano", 500, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("lanzarrayos");
+        LANZARRAYOS_CAPACITY = b.comment("FE que guarda").defineInRange("capacidad", 100_000, 1, Integer.MAX_VALUE);
+        LANZARRAYOS_FE = b.comment("FE por disparo").defineInRange("fePorDisparo", 1000, 0, Integer.MAX_VALUE);
+        LANZARRAYOS_ALCANCE = b.comment("Alcance en bloques").defineInRange("alcance", 24, 1, 64);
+        LANZARRAYOS_DANO = b.comment("Dano por disparo (2 = un corazon)").defineInRange("dano", 10.0, 0.0, 1000.0);
+        b.pop();
+
+        b.push("cargador_inalambrico");
+        INALAMBRICO_RADIO = b.comment("Distancia a la que carga a los jugadores").defineInRange("radio", 16, 1, 64);
+        INALAMBRICO_FE_PER_TICK = b.comment("FE por tick que da a cada objeto").defineInRange("fePorTick", 1000, 1, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("autocrafteo");
+        AUTOCRAFTEO_FE = b.comment("FE por cada vez que fabrica").defineInRange("fePorCrafteo", 200, 0, Integer.MAX_VALUE);
+        AUTOCRAFTEO_TICKS = b.comment("Ticks entre un crafteo y el siguiente").defineInRange("ticks", 10, 1, 1000);
+        b.pop();
+
+        b.push("almacen");
+        ALMACEN_TIPOS = b.comment("Cuantos objetos distintos guarda").defineInRange("tipos", 64, 1, 1024);
+        ALMACEN_POR_TIPO = b.comment("Cuantos guarda de cada objeto").defineInRange("porTipo", 32_768, 64, Integer.MAX_VALUE);
+        ALMACEN_FE_PER_TICK = b.comment("FE por tick para estar encendido").defineInRange("fePorTick", 5, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("matadero");
+        MATADERO_FE_POR_GOLPE = b.comment("FE por cada golpe").defineInRange("fePorGolpe", 300, 0, Integer.MAX_VALUE);
+        MATADERO_RADIO = b.comment("Radio del area (2 = 5x5)").defineInRange("radio", 2, 1, 8);
+        MATADERO_DANO = b.comment("Dano de cada golpe").defineInRange("dano", 8.0, 0.0, 1000.0);
+        b.pop();
+
+        b.push("hidrogeno");
+        ELECTROLIZADOR_FE_PER_TICK = b.comment("FE por tick del electrolizador").defineInRange("electrolizadorFe", 100, 0, Integer.MAX_VALUE);
+        ELECTROLIZADOR_MB_PER_TICK = b.comment("mB de agua que convierte en hidrogeno cada tick").defineInRange("electrolizadorMb", 25, 1, 1000);
+        GEN_HIDROGENO_FE_PER_TICK = b.comment("FE por tick que genera el generador de hidrogeno").defineInRange("generadorFe", 120, 0, Integer.MAX_VALUE);
+        GEN_HIDROGENO_MB_PER_TICK = b.comment("mB de hidrogeno que quema cada tick").defineInRange("generadorMb", 40, 1, 1000);
+        b.pop();
+
+        b.push("teletransportador");
+        TELE_FE_BASE = b.comment("FE por cada viaje").defineInRange("feBase", 5000, 0, Integer.MAX_VALUE);
+        TELE_FE_POR_BLOQUE = b.comment("FE extra por cada bloque de distancia").defineInRange("fePorBloque", 20, 0, Integer.MAX_VALUE);
+        TELE_FE_OTRA_DIMENSION = b.comment("FE por viajar a otra dimension").defineInRange("feOtraDimension", 100_000, 0, Integer.MAX_VALUE);
         b.pop();
 
         SPEC = b.build();

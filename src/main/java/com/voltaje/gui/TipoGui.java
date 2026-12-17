@@ -22,7 +22,11 @@ public enum TipoGui {
     ESQUILADORA("esquiladora", junta(List.of(new Hueco(44, 26, false), new Hueco(44, 44, false)), rejilla(98, true)), -1, -1),
     TALADORA("taladora", junta(List.of(new Hueco(44, 17, false), new Hueco(44, 35, false), new Hueco(44, 53, false)), rejilla(98, true)), -1, -1),
     EXCAVADORA("excavadora", rejilla(62, true), -1, -1),
-    TUBO_FILTRO("tubo_filtro", List.of(new Hueco(80, 35, false)), -1, -1);
+    TUBO_FILTRO("tubo_filtro", List.of(new Hueco(80, 35, false)), -1, -1),
+    ENRIQUECEDORA("enriquecedora", List.of(new Hueco(56, 35, false), new Hueco(116, 35, true), new Hueco(134, 35, true)), 80, 35),
+    MATADERO("matadero", rejilla(62, true), -1, -1),
+    /** Huecos 0-8: ingredientes (derecha). 9-17: la receta, uno de cada (izquierda). 18: resultado. */
+    AUTOCRAFTEO("autocrafteo", junta(junta(rejilla(116, false), rejilla(30, false)), List.of(new Hueco(94, 35, true))), -1, -1);
 
     /** 9 huecos en un cuadrado de 3x3 que empieza en x (y=17). */
     private static List<Hueco> rejilla(int x, boolean salida) {
@@ -66,6 +70,11 @@ public enum TipoGui {
         this.flechaY = flechaY;
         this.llamaX = llamaX;
         this.llamaY = llamaY;
+    }
+
+    /** Hasta qué hueco mete las cosas el mayúsculas + clic (el autocrafteo no las mete en la receta). */
+    public int rapidas() {
+        return this == AUTOCRAFTEO ? 9 : entradas();
     }
 
     public int entradas() {
