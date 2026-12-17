@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "transportation",
+  "pattern": [
+    "  A",
+    " A ",
+    "WBW"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    },
+    "W": {
+      "item": "create:belt_connector"
+    }
+  },
+  "result": {
+    "id": "voltaje:patinete_electrico",
+    "count": 1
+  }
+}

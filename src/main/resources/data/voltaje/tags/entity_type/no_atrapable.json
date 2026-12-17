@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:player",
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    "minecraft:warden",
+    "minecraft:elder_guardian",
+    "voltaje:robot",
+    "voltaje:patinete"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AGA",
+    "PJP",
+    "AXA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "J": {
+      "item": "voltaje:jaula_captura"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:clonadora",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PPP",
+    "AXA"
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje:panel_solar"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:panel_solar_avanzado",
+    "count": 1
+  }
+}

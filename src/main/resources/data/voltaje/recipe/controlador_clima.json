@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ARA",
+    "DXD",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "D": {
+      "item": "minecraft:daylight_detector"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "minecraft:clock"
+    }
+  },
+  "result": {
+    "id": "voltaje:controlador_clima",
+    "count": 1
+  }
+}

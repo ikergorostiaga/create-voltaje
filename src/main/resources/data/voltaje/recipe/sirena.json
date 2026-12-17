@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " G ",
+    "SNS",
+    "SBS"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:red_stained_glass"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje:sirena",
+    "count": 1
+  }
+}

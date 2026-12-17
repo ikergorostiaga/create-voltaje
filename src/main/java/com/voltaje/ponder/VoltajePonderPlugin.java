@@ -128,5 +128,22 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("drones", VoltajePonderScenes::drones);
         h.forComponents(VoltajeBlocks.NEON.values().toArray(new ItemProviderEntry<?, ?>[0]))
                 .addStoryBoard("neon", VoltajePonderScenes::neon);
+        // v0.13
+        h.forComponents(VoltajeBlocks.TORRE, VoltajeBlocks.CELOSIA, VoltajeItems.BOBINA_ALTA_TENSION)
+                .addStoryBoard("torre", VoltajePonderScenes::torre);
+        h.forComponents(VoltajeBlocks.TURBINA)
+                .addStoryBoard("turbina", VoltajePonderScenes::turbina);
+        h.forComponents(VoltajeBlocks.ENCANTADORA)
+                .addStoryBoard("encantadora", VoltajePonderScenes::encantadora);
+        h.forComponents(VoltajeBlocks.CLONADORA, VoltajeItems.JAULA)
+                .addStoryBoard("clonadora", VoltajePonderScenes::clonadora);
+        h.forComponents(VoltajeBlocks.CLIMA)
+                .addStoryBoard("clima", VoltajePonderScenes::clima);
+        h.forComponents(VoltajeBlocks.SENSOR, VoltajeBlocks.SIRENA, VoltajeBlocks.PUERTA)
+                .addStoryBoard("alarma", VoltajePonderScenes::alarma);
+        h.forComponents(VoltajeBlocks.PANEL_AVANZADO, VoltajeBlocks.PANEL_GIGANTE)
+                .addStoryBoard("solar_gigante", VoltajePonderScenes::solarGigante);
+        h.forComponents(VoltajeBlocks.FERMENTADOR, VoltajeBlocks.GENERADOR_BIO)
+                .addStoryBoard("biocombustible", VoltajePonderScenes::biocombustible);
     }
 }

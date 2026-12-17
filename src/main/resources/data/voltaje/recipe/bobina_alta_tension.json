@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CAC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "voltaje:cable"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje:bobina_alta_tension",
+    "count": 4
+  }
+}

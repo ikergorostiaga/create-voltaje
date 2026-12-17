@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " L ",
+    "AEA",
+    "SXS"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:book"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "E": {
+      "item": "minecraft:enchanting_table"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:encantadora",
+    "count": 1
+  }
+}

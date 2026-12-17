@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SPS",
+    "BDB",
+    "STS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "D": {
+      "item": "voltaje:dinamo"
+    },
+    "T": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "voltaje:turbina_hidraulica",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/turbina_hidraulica"
+    },
+    "activa=true": {
+      "model": "voltaje:block/turbina_hidraulica_on"
+    }
+  }
+}

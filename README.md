@@ -357,6 +357,54 @@ Cada viaje cuesta 200 FE + 10 FE por bloque.
 16 colores. Se encienden con energía (1 FE/t) y se la pasan unos a otros, así que un letrero entero va con un solo
 cable. Un tubo se puede teñir en la mesa de trabajo.
 
+## Torres de alta tensión (v0.13)
+- La **Torre de alta tensión** lleva energía por el aire con cables que cuelgan. Con la **Bobina de cable**: clic
+  derecho en una torre y luego en otra (hasta 32 bloques, 6 cables por torre, se gasta una bobina por cable).
+- Lo que entra en una torre (por un cable, una batería...) sale por todas las demás torres de la línea, hacia lo que
+  tengan pegado. Pasan hasta 100.000 FE/t.
+- La **Celosía de acero** es el poste para subirlas; también conduce la energía como un cable.
+- Agachado + clic derecho con la mano vacía en una torre quita sus cables (te devuelve las bobinas).
+
+## Turbina hidráulica
+Genera energía con el agua que se mueve a su lado: 8 FE/t por cada lado con agua corriendo y 24 FE/t con agua cayendo
+(una cascada). Las fuentes quietas no cuentan.
+
+## Patinete eléctrico
+Clic derecho en el suelo para ponerlo y otra vez para subirte. W/S acelera y frena y giras con el ratón. Agachado +
+clic derecho (o pegarle) lo recoge con la carga que tenga. Se carga en el Cargador o con el cargador inalámbrico.
+
+## Robot ayudante
+Te sigue, pelea contra los monstruos (menos los creepers) y recoge los objetos del suelo (guarda 18 huecos).
+Clic derecho: quieto o seguir. Agachado + clic derecho: te da lo que ha recogido. Se recarga solo encima o al lado de
+una batería, o dándole un objeto con energía. Agachado + golpe lo recoge.
+
+## Mesa de encantar eléctrica
+Elige el encantamiento exacto: pon el objeto (o un libro) y lapislázuli, elige con las flechas el encantamiento y el
+nivel, y pulsa **Encantar**. Cuesta 60.000 FE y un lapislázuli por nivel, sin gastar experiencia.
+
+## Clonadora de monstruos
+Con la **Jaula de captura** haz clic derecho en un bicho para guardarlo (clic derecho en el suelo lo suelta). Mete la
+jaula llena en la Clonadora y crea una copia cada 20 segundos (40.000 FE). Para cuando hay 6 iguales cerca.
+
+## Controlador del clima
+Clic derecho elige: despejar, lluvia, tormenta, hacer de día o hacer de noche. Agachado + clic derecho (o una señal de
+redstone) lo hace. El tiempo cuesta 500.000 FE y la hora 1.000.000 FE.
+
+## Alarma
+- **Sensor de movimiento**: da señal de redstone cuando algo se mueve delante (hasta 6 bloques). Clic derecho cambia
+  lo que detecta: todo, jugadores, monstruos o animales.
+- **Sirena**: suena y se ilumina mientras le llega redstone (5 FE/t).
+- **Puerta automática**: se abre sola cuando te acercas y se cierra al irte. También con redstone.
+
+## Granja solar
+- **Panel solar avanzado**: 80 FE/t a pleno sol.
+- **Panel solar gigante**: 3x3 bloques, 300 FE/t. Necesita los 8 bloques de alrededor libres. La energía sale por
+  debajo del poste del centro.
+
+## Biocombustible
+El **Fermentador** convierte lo que se puede compostar en Biocombustible (hasta 200 mB por objeto) y lo saca al bloque
+de al lado o por tuberías de Create. El **Generador de biocombustible** lo quema: 2 mB por tick dan 120 FE/t.
+
 ## Logros
 El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta el reactor o el replicador.
 

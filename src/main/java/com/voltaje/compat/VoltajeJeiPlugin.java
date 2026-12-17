@@ -137,6 +137,24 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeItems.GANCHO.get(), "Mantén clic derecho apuntando a un bloque (hasta 32 bloques): te lleva hasta allí. 20 FE/t mientras tira. Al soltar no te haces daño de caída.");
         for (var neon : VoltajeBlocks.NEON.values())
             info(registration, neon.get(), "Se enciende con energía (1 FE/t) y se la pasa a los tubos de neón pegados. Se puede teñir de otro color en la mesa de trabajo.");
+        // v0.13
+        info(registration, VoltajeBlocks.TORRE.get(), "Lleva energía por el aire. Con la Bobina de cable: clic derecho en una torre y luego en otra (hasta 32 bloques y 6 cables por torre). Lo que entra en una torre sale por las demás de la línea. Agachado + clic derecho con la mano vacía: quita sus cables.");
+        info(registration, VoltajeBlocks.CELOSIA.get(), "Poste de acero para subir las torres. También conduce la energía como un cable (100.000 FE/t).");
+        info(registration, VoltajeItems.BOBINA_ALTA_TENSION.get(), "Clic derecho en una torre y luego en otra para tender un cable entre las dos (se gasta una bobina). Agachado + clic derecho al aire: olvida la primera torre.");
+        info(registration, VoltajeBlocks.TURBINA.get(), "Genera energía con el agua que se mueve a su lado: 8 FE/t por cada lado con agua corriendo y 24 FE/t con agua cayendo. Las fuentes quietas no cuentan.");
+        info(registration, VoltajeItems.PATINETE.get(), "Clic derecho en el suelo para ponerlo y otra vez para subirte. W/S acelera y frena, giras con el ratón. Agachado + clic derecho (o pegarle) lo recoge con su carga. Se carga en el Cargador.");
+        info(registration, VoltajeItems.ROBOT.get(), "Te sigue, pelea contra los monstruos (menos creepers) y recoge los objetos del suelo. Clic derecho: quieto/seguir. Agachado + clic derecho: te da lo que ha recogido. Se recarga solo encima o al lado de una batería, o con un objeto con energía.");
+        info(registration, VoltajeBlocks.ENCANTADORA.get(), "Elige el encantamiento exacto: pon el objeto (o un libro) y lapislázuli, elige con las flechas y pulsa Encantar. 60.000 FE y 1 lapislázuli por nivel, sin gastar experiencia.");
+        info(registration, VoltajeItems.JAULA.get(), "Clic derecho en un bicho para meterlo dentro, y clic derecho en el suelo para soltarlo. Los jefes no se pueden atrapar. Llena, va en la Clonadora.");
+        info(registration, VoltajeBlocks.CLONADORA.get(), "Con una Jaula de captura llena crea una copia del bicho cada 20 segundos (40.000 FE). Para si ya hay 6 iguales cerca. Con redstone se apaga.");
+        info(registration, VoltajeBlocks.CLIMA.get(), "Clic derecho: elige despejar, lluvia, tormenta, hacer de día o de noche. Agachado + clic derecho o una señal de redstone lo hace. El tiempo cuesta 500.000 FE y la hora 1.000.000 FE.");
+        info(registration, VoltajeBlocks.SENSOR.get(), "Da señal de redstone cuando algo se mueve delante (hasta 6 bloques). Clic derecho: detecta todo, jugadores, monstruos o animales. Gasta 1 FE/t.");
+        info(registration, VoltajeBlocks.SIRENA.get(), "Suena y se ilumina mientras le llega redstone. Gasta 5 FE/t mientras suena.");
+        info(registration, VoltajeBlocks.PUERTA.get(), "Se abre sola cuando un jugador se acerca y se cierra al irse. También se abre con redstone. No gasta energía.");
+        info(registration, VoltajeBlocks.PANEL_AVANZADO.get(), "80 FE/t a pleno sol (cuatro veces el panel normal). Suelta la energía por abajo y por los lados.");
+        info(registration, VoltajeBlocks.PANEL_GIGANTE.get(), "Panel de 3x3 bloques: 300 FE/t a pleno sol. Necesita los 8 bloques de alrededor libres para ponerlo. La energía sale por debajo del poste del centro.");
+        info(registration, VoltajeBlocks.FERMENTADOR.get(), "Convierte lo que se puede compostar en Biocombustible (hasta 200 mB por objeto). Lo saca al bloque de al lado o por tuberías de Create. 10 FE/t.");
+        info(registration, VoltajeBlocks.GENERADOR_BIO.get(), "Quema Biocombustible: 2 mB por tick dan 120 FE/t. Lo recibe del Fermentador pegado o por tuberías de Create.");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

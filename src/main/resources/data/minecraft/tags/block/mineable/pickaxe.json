@@ -65,6 +65,20 @@
     "voltaje:rele",
     "voltaje:disyuntor",
     "voltaje:torreta_laser",
-    "voltaje:plataforma_drones"
+    "voltaje:plataforma_drones",
+    "voltaje:torre_alta_tension",
+    "voltaje:celosia_acero",
+    "voltaje:turbina_hidraulica",
+    "voltaje:panel_solar_avanzado",
+    "voltaje:panel_solar_gigante",
+    "voltaje:controlador_clima",
+    "voltaje:sirena",
+    "voltaje:sensor_movimiento",
+    "voltaje:encantadora",
+    "voltaje:clonadora",
+    "voltaje:fermentador",
+    "voltaje:generador_biocombustible",
+    "voltaje:puerta_electrica",
+    "voltaje:panel_solar_gigante_parte"
   ]
 }

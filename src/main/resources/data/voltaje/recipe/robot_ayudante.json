@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "APA",
+    "ABA"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:observer"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje:robot_ayudante",
+    "count": 1
+  }
+}

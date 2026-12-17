@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Dibuja el patinete (con las ruedas girando según la velocidad). */
 public class PatineteRenderer extends EntityRenderer<PatineteEntity> {
 
-    /** Centro de cada rueda en píxeles (z delante y detrás), a 2 píxeles del suelo. */
+    /** Centro de cada rueda en píxeles (z delante y detrás), a 2 píxeles del suelo. El modelo de la rueda está en z = 8. */
     private static final float[] RUEDAS_Z = { 2.5f, 13.5f };
 
     public PatineteRenderer(EntityRendererProvider.Context context) {
@@ -37,7 +37,7 @@ public class PatineteRenderer extends EntityRenderer<PatineteEntity> {
             ms.pushPose();
             ms.translate(0.5, 2 / 16f, z / 16f);
             ms.mulPose(Axis.XP.rotationDegrees(giro));
-            ms.translate(-0.5, -2 / 16f, -z / 16f);
+            ms.translate(-0.5, -2 / 16f, -0.5);
             mr.renderModel(ms.last(), vc, null, VoltajePartials.PATINETE_RUEDA.get(), 1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
             ms.popPose();
         }

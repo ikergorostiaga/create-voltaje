@@ -1,0 +1,113 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "voltaje:block/bloque_acero",
+    "s": "voltaje:block/bloque_acero",
+    "g": "voltaje:block/dron_helice",
+    "a": "voltaje:block/torre_aislador",
+    "c": "voltaje:block/celosia_acero_tapa"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        6
+      ],
+      "to": [
+        9,
+        4,
+        10
+      ],
+      "faces": {
+        "east": {
+          "texture": "#g",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#g",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#g",
+          "uv": [
+            0,
+            0,
+            2,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#g",
+          "uv": [
+            0,
+            0,
+            2,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#g",
+          "uv": [
+            0,
+            0,
+            2,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#g",
+          "uv": [
+            0,
+            0,
+            2,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.9,
+        1.3,
+        7.3
+      ],
+      "to": [
+        9.1,
+        2.7,
+        8.7
+      ],
+      "faces": {
+        "east": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            2,
+            1.4
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            2,
+            1.4
+          ]
+        }
+      }
+    }
+  ]
+}

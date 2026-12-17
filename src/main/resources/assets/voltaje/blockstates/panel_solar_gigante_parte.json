@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "parte=0": {
+      "model": "voltaje:block/vacio"
+    },
+    "parte=1": {
+      "model": "voltaje:block/vacio"
+    },
+    "parte=2": {
+      "model": "voltaje:block/vacio"
+    },
+    "parte=3": {
+      "model": "voltaje:block/vacio"
+    },
+    "parte=4": {
+      "model": "voltaje:block/vacio"
+    },
+    "parte=5": {
+      "model": "voltaje:block/vacio"
+    },
+    "parte=6": {
+      "model": "voltaje:block/vacio"
+    },
+    "parte=7": {
+      "model": "voltaje:block/vacio"
+    },
+    "parte=8": {
+      "model": "voltaje:block/vacio"
+    }
+  }
+}

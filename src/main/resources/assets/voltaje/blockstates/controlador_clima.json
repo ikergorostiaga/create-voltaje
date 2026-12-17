@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/controlador_clima"
+    },
+    "activa=true": {
+      "model": "voltaje:block/controlador_clima_on"
+    }
+  }
+}

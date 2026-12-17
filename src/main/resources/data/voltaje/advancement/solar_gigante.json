@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:solar",
+  "display": {
+    "icon": {
+      "id": "voltaje:panel_solar_gigante"
+    },
+    "title": {
+      "translate": "advancements.voltaje.solar_gigante.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.solar_gigante.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:panel_solar_gigante"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

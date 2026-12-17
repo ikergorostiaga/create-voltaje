@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/panel_solar_avanzado"
+    },
+    "activa=true": {
+      "model": "voltaje:block/panel_solar_avanzado"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:reactor",
+  "display": {
+    "icon": {
+      "id": "voltaje:controlador_clima"
+    },
+    "title": {
+      "translate": "advancements.voltaje.clima.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.clima.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:controlador_clima"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

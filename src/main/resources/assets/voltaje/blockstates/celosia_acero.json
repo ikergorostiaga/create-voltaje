@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "voltaje:block/celosia_acero"
+      }
+    }
+  ]
+}

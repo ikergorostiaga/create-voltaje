@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "voltaje:block/puerta_electrica_bottom",
+    "top": "voltaje:block/puerta_electrica_top"
+  }
+}

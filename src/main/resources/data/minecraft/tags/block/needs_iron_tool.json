@@ -5,6 +5,9 @@
     "voltaje:reactor_cristal",
     "voltaje:bloque_acero",
     "voltaje:torreta_laser",
-    "voltaje:replicador"
+    "voltaje:replicador",
+    "voltaje:encantadora",
+    "voltaje:clonadora",
+    "voltaje:controlador_clima"
   ]
 }

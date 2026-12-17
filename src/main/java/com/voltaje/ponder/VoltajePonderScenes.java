@@ -869,4 +869,142 @@ public class VoltajePonderScenes {
         texto(scene, "Se pasan la energía de uno a otro, así que un letrero entero se enciende con un solo cable", util.vector().topOf(util.grid().at(4, 3, 2)), true);
         texto(scene, "Hay 16 colores, y un tubo se puede teñir de otro color en la mesa de trabajo", util.vector().topOf(util.grid().at(2, 1, 2)), false);
     }
+
+    // ---- v0.13 ----
+
+    private static net.minecraft.world.item.ItemStack pila(net.minecraft.world.level.ItemLike i) {
+        return new net.minecraft.world.item.ItemStack(i);
+    }
+
+    public static void torre(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("torre", "Llevar energía lejos con Torres de alta tensión");
+        introTodo(scene, util);
+        BlockPos a = util.grid().at(0, 3, 0);
+        BlockPos b = util.grid().at(4, 3, 4);
+        BlockPos lampara = util.grid().at(3, 1, 4);
+        texto(scene, "Las Torres de alta tensión llevan la energía por el aire, con cables colgantes de hasta 32 bloques", util.vector().topOf(a), true);
+        scene.overlay().showControls(util.vector().topOf(a), Pointing.DOWN, 40).rightClick()
+                .withItem(pila(com.voltaje.VoltajeItems.BOBINA_ALTA_TENSION.get()));
+        scene.idle(30);
+        scene.overlay().showControls(util.vector().topOf(b), Pointing.DOWN, 40).rightClick()
+                .withItem(pila(com.voltaje.VoltajeItems.BOBINA_ALTA_TENSION.get()));
+        scene.world().modifyBlockEntityNBT(util.select().position(a), com.voltaje.torre.TorreBlockEntity.class,
+                nbt -> nbt.putLongArray("Enlaces", new long[] { b.asLong() }));
+        scene.world().modifyBlockEntityNBT(util.select().position(b), com.voltaje.torre.TorreBlockEntity.class,
+                nbt -> nbt.putLongArray("Enlaces", new long[] { a.asLong() }));
+        texto(scene, "Haz clic derecho en una torre con la Bobina de cable y luego en otra: se tiende un cable entre las dos", util.vector().topOf(b), true);
+        scene.world().modifyBlock(lampara, st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "La energía que entra en una torre sale por las demás torres de la línea, hacia lo que tengan pegado", util.vector().topOf(lampara), true);
+        texto(scene, "Ponlas encima de Celosías de acero para hacerlas altas. Agachado + clic derecho con la mano vacía quita sus cables", util.vector().blockSurface(util.grid().at(0, 2, 0), Direction.EAST), false);
+    }
+
+    public static void turbina(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("turbina", "Energía del agua con la Turbina hidráulica");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        activar(scene, maq);
+        scene.world().modifyBlock(util.grid().at(3, 1, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "La Turbina hidráulica genera energía con el agua que corre a su lado", util.vector().topOf(maq), true);
+        texto(scene, "Cada lado con agua corriendo da 8 FE/t, y con agua cayendo (una cascada) da 24 FE/t", util.vector().blockSurface(util.grid().at(1, 2, 2), Direction.EAST), true);
+        texto(scene, "Las fuentes de agua quietas no cuentan: tiene que moverse", util.vector().topOf(util.grid().at(1, 3, 2)), false);
+    }
+
+    public static void encantadora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("encantadora", "Elegir encantamientos con la Mesa de encantar eléctrica");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "La Mesa de encantar eléctrica deja elegir exactamente qué encantamiento poner", util.vector().topOf(maq), true);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick()
+                .withItem(pila(net.minecraft.world.item.Items.DIAMOND_SWORD));
+        texto(scene, "Pon el objeto (o un libro) y lapislázuli. Con las flechas eliges el encantamiento y el nivel", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "No gasta experiencia: gasta 60.000 FE y un lapislázuli por cada nivel", util.vector().topOf(util.grid().at(2, 1, 3)), false);
+    }
+
+    public static void clonadora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("clonadora", "Clonar monstruos con la Clonadora");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        Vec3 sitio = util.vector().topOf(util.grid().at(0, 0, 1));
+        var cerdo = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.PIG, sitio, 90));
+        scene.idle(10);
+        scene.overlay().showControls(sitio.add(0, 1, 0), Pointing.DOWN, 40).rightClick()
+                .withItem(pila(com.voltaje.VoltajeItems.JAULA.get()));
+        scene.idle(20);
+        scene.world().modifyEntity(cerdo, net.minecraft.world.entity.Entity::discard);
+        texto(scene, "Con la Jaula de captura haz clic derecho en un bicho para guardarlo dentro", sitio, true);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 40).rightClick()
+                .withItem(pila(com.voltaje.VoltajeItems.JAULA.get()));
+        scene.idle(20);
+        activar(scene, maq);
+        scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.PIG, util.vector().topOf(util.grid().at(2, 0, 1)), 200));
+        texto(scene, "Mete la jaula llena en la Clonadora: cada 20 segundos crea una copia del bicho por 40.000 FE", util.vector().topOf(maq), true);
+        texto(scene, "Para cuando ya hay 6 iguales cerca, así no se llena el mundo. Con redstone se apaga", util.vector().topOf(maq), false);
+    }
+
+    public static void clima(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("clima", "Mandar en el tiempo con el Controlador del clima");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        activar(scene, maq);
+        texto(scene, "El Controlador del clima cambia el tiempo o la hora del día", util.vector().topOf(maq), true);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho para elegir: despejar, lluvia, tormenta, hacer de día o hacer de noche", util.vector().topOf(maq), true);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick().whileSneaking();
+        texto(scene, "Agachado + clic derecho (o una señal de redstone) lo hace. El tiempo cuesta 500.000 FE y la hora 1.000.000 FE", util.vector().topOf(maq), false);
+    }
+
+    public static void alarma(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alarma", "Montar una alarma: sensor y sirena");
+        introTodo(scene, util);
+        BlockPos sensor = util.grid().at(1, 1, 2);
+        BlockPos sirena = util.grid().at(0, 1, 2);
+        texto(scene, "El Sensor de movimiento da señal de redstone cuando algo se mueve delante de él (hasta 6 bloques)", util.vector().blockSurface(sensor, Direction.EAST), true);
+        scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.ZOMBIE, util.vector().topOf(util.grid().at(3, 0, 2)), 90));
+        scene.world().modifyBlock(sensor, st -> st.setValue(com.voltaje.alarma.SensorBlock.POWERED, true), false);
+        scene.world().modifyBlock(sirena, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        scene.overlay().showControls(util.vector().topOf(sensor), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho cambia lo que detecta: todo, jugadores, monstruos o animales", util.vector().topOf(sensor), true);
+        texto(scene, "La Sirena suena y se ilumina mientras le llega redstone. Los dos gastan un poco de energía", util.vector().topOf(sirena), true);
+        BlockPos abajo = util.grid().at(4, 1, 0);
+        BlockPos arriba = util.grid().at(4, 2, 0);
+        scene.world().modifyBlock(abajo, st -> st.setValue(net.minecraft.world.level.block.DoorBlock.OPEN, true), false);
+        scene.world().modifyBlock(arriba, st -> st.setValue(net.minecraft.world.level.block.DoorBlock.OPEN, true), false);
+        texto(scene, "La Puerta automática se abre sola cuando te acercas, o con redstone. No gasta energía", util.vector().topOf(arriba), false);
+    }
+
+    public static void solarGigante(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("solar_gigante", "Más sol: paneles avanzado y gigante");
+        introTodo(scene, util);
+        BlockPos av = util.grid().at(0, 1, 4);
+        BlockPos gig = util.grid().at(2, 2, 2);
+        activar(scene, av);
+        scene.world().modifyBlock(util.grid().at(0, 1, 3), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "El Panel solar avanzado da 80 FE/t a pleno sol, cuatro veces más que el normal", util.vector().topOf(av), true);
+        activar(scene, gig);
+        texto(scene, "El Panel solar gigante ocupa 3x3 bloques y da 300 FE/t. Necesita sitio libre alrededor para ponerlo", util.vector().topOf(gig), true);
+        scene.world().modifyBlock(util.grid().at(2, 1, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "La energía sale por debajo del poste del centro: pon el cable justo debajo", util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.WEST), false);
+    }
+
+    public static void biocombustible(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("biocombustible", "Energía de las plantas: el Biocombustible");
+        introTodo(scene, util);
+        BlockPos ferm = util.grid().at(1, 1, 2);
+        BlockPos gen = util.grid().at(3, 1, 2);
+        activar(scene, ferm);
+        texto(scene, "El Fermentador convierte lo que se puede compostar (semillas, hojas, cultivos...) en Biocombustible", util.vector().topOf(util.grid().at(1, 2, 2)), true);
+        texto(scene, "Saca el líquido solo al bloque de al lado, o se puede llevar con tuberías de Create", util.vector().topOf(util.grid().at(2, 1, 2)), true);
+        activar(scene, gen);
+        scene.world().modifyBlock(util.grid().at(4, 1, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "El Generador de biocombustible lo quema: 2 mB por tick dan 120 FE/t", util.vector().topOf(gen), false);
+    }
 }

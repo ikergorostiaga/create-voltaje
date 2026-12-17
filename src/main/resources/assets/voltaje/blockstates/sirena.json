@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/sirena"
+    },
+    "activa=true": {
+      "model": "voltaje:block/sirena_on"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:acero",
+  "display": {
+    "icon": {
+      "id": "voltaje:encantadora"
+    },
+    "title": {
+      "translate": "advancements.voltaje.encantadora.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.encantadora.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:encantadora"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

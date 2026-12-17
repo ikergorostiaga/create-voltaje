@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/generador_biocombustible"
+    },
+    "activa=true": {
+      "model": "voltaje:block/generador_biocombustible_on"
+    }
+  }
+}

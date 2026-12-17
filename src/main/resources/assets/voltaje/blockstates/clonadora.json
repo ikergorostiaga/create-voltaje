@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/clonadora"
+    },
+    "activa=true": {
+      "model": "voltaje:block/clonadora_on"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:cable",
+  "display": {
+    "icon": {
+      "id": "voltaje:sensor_movimiento"
+    },
+    "title": {
+      "translate": "advancements.voltaje.alarma.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.alarma.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:sensor_movimiento"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

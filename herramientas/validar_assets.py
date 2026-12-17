@@ -25,7 +25,9 @@ def cargar(p):
 
 # ids registrados en Java
 fuente = open(os.path.join(JAVA, 'VoltajeBlocks.java')).read()
-bloques = set(re.findall(r'\.block\("([a-z0-9_]+)"', fuente)) | set(re.findall(r'(?:maquina|tubo|interruptor)\("([a-z0-9_]+)"', fuente))
+bloques = set(re.findall(r'\.block\("([a-z0-9_]+)"', fuente)) | set(re.findall(r'(?:maquina|tubo|interruptor|conBE)\(\s*"([a-z0-9_]+)"', fuente))
+# bloques sin objeto (como las partes del panel gigante)
+sin_objeto = {m.group(1) for m in re.finditer(r'\.block\("([a-z0-9_]+)"(.*?)\.register\(\)', fuente, re.S) if 'item' not in m.group(2).lower()}
 # tubos de neón: uno por color, registrados en un bucle
 if '"neon_"' in fuente:
     bloques.discard('neon_')
@@ -33,6 +35,12 @@ if '"neon_"' in fuente:
 fuente_i = open(os.path.join(JAVA, 'VoltajeItems.java')).read()
 objetos = set(re.findall(r'\.item\("([a-z0-9_]+)"', fuente_i))
 todos = bloques | objetos
+# entidades (patinete, robot, dron...)
+entidades = set()
+for raiz, _, archivos in os.walk(JAVA):
+    for a in archivos:
+        if a.endswith('.java'):
+            entidades |= set(re.findall(r'register\(\s*"([a-z0-9_]+)",\s*\(\)\s*->\s*EntityType', open(os.path.join(raiz, a)).read()))
 
 lang = {f: cargar(os.path.join(A, 'lang', f)) for f in ('es_es.json', 'en_us.json')}
 
@@ -109,7 +117,7 @@ for n in sorted(bloques):
 for n in sorted(todos):
     im = os.path.join(A, 'models', 'item', n + '.json')
     if not os.path.exists(im):
-        if n not in ('circuito_incompleto',):
+        if n not in ('circuito_incompleto',) and n not in sin_objeto:
             err(f'falta modelo de objeto {n}')
     else:
         modelo('voltaje:item/' + n, 'item')
@@ -131,7 +139,7 @@ for f in glob.glob(os.path.join(RES, 'data', '**', '*.json'), recursive=True):
     for ident in re.findall(r'"voltaje:([a-z0-9_/]+)"', txt):
         if '/' in ident:
             continue
-        if ident not in todos and 'worldgen' not in f and 'biome_modifier' not in f and not ident.startswith('mineral_litio'):
+        if ident not in todos and ident not in entidades and 'worldgen' not in f and 'biome_modifier' not in f and not ident.startswith('mineral_litio'):
             err(f'{os.path.relpath(f, RES)} nombra voltaje:{ident}, que no existe')
 
 # escenas Ponder: estructura y traducciones

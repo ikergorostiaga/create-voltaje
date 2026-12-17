@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/fermentador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/fermentador_on"
+    }
+  }
+}

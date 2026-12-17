@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "A A",
+    " C ",
+    "A A"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "C": {
+      "item": "voltaje:cable_oro"
+    }
+  },
+  "result": {
+    "id": "voltaje:celosia_acero",
+    "count": 4
+  }
+}
