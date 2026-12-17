@@ -158,7 +158,7 @@ public class VoltajePonderPlugin implements PonderPlugin {
         h.forComponents(VoltajeBlocks.FUNDICION, VoltajeBlocks.CARCASA_FUNDICION, VoltajeBlocks.MESA_COLADA)
                 .addStoryBoard("fundicion", VoltajePonderScenes::fundicion);
         h.forComponents(VoltajeBlocks.INYECTOR, VoltajeBlocks.IMAN_ACELERADOR)
-                .addStoryBoard("acelerador", VoltajePonderScenes::acelerador);
+                .addStoryBoard("acelerador", VoltajePonderScenes::aceleradorParticulas);
         h.forComponents(VoltajeBlocks.TESLA_GIGANTE, VoltajeBlocks.ESPIRA_TESLA, VoltajeBlocks.TOROIDE_TESLA)
                 .addStoryBoard("tesla_gigante", VoltajePonderScenes::teslaGigante);
         h.forComponents(VoltajeBlocks.CUPULA, VoltajeBlocks.AMPLIFICADOR_CUPULA)

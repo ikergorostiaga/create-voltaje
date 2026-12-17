@@ -1087,7 +1087,7 @@ public class VoltajePonderScenes {
         texto(scene, "Los lingotes caen al cofre de debajo de la mesa, o los coges con clic derecho", util.vector().blockSurface(util.grid().at(4, 0, 2), Direction.EAST), false);
     }
 
-    public static void acelerador(SceneBuilder builder, SceneBuildingUtil util) {
+    public static void aceleradorParticulas(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("acelerador", "Hacer antimateria: el Acelerador de partículas");
         introTodo(scene, util);
