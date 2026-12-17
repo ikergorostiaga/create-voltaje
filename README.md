@@ -215,7 +215,8 @@ cofre o inventario que tengan pegado (o lo guardan dentro; clic derecho para ver
 - Clic derecho con la mano vacía abre la pantalla de caras: cada clic en una cara la cambia entre meter, sacar
   o nada (clic derecho, al revés). Entre dos tubos, el clic corta o vuelve a unir la conexión.
 - Tres niveles: cobre (8 objetos por segundo), oro (32 cada medio segundo) y superrápido (64 cada 2 ticks).
-- **Tubo con filtro**: solo deja pasar lo que diga el filtro de Create que le pongas (clic derecho para abrirlo;
+- **Tubo con filtro**: solo deja pasar lo que diga el filtro de Create que le pongas. Ponlo pegado al inventario
+  de donde sacas o al de destino (clic derecho para abrirlo;
   agachado + clic derecho para las caras).
 
 ## Antena de objetos
