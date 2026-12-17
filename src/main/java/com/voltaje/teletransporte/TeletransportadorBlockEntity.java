@@ -118,4 +118,9 @@ public class TeletransportadorBlockEntity extends MaquinaGranja {
         super.read(tag, registries, clientPacket);
         canal = tag.getInt("Canal");
     }
+
+    @Override
+    public boolean aceptaMejora(com.voltaje.item.MejoraItem.Tipo tipo) {
+        return false;
+    }
 }

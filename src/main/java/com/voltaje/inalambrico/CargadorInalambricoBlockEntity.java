@@ -36,7 +36,7 @@ public class CargadorInalambricoBlockEntity extends MaquinaGranja {
         if (++timer < CADA)
             return;
         timer = 0;
-        int r = VoltajeConfig.get(VoltajeConfig.INALAMBRICO_RADIO);
+        int r = VoltajeConfig.get(VoltajeConfig.INALAMBRICO_RADIO) + extraArea();
         int porObjeto = VoltajeConfig.get(VoltajeConfig.INALAMBRICO_FE_PER_TICK) * CADA;
         boolean cargo = false;
         jugadores = 0;
@@ -72,7 +72,7 @@ public class CargadorInalambricoBlockEntity extends MaquinaGranja {
 
     @Override
     protected void info(List<Component> tooltip) {
-        tooltip.add(Component.literal("    Jugadores cerca: " + jugadores + " (hasta " + VoltajeConfig.get(VoltajeConfig.INALAMBRICO_RADIO)
+        tooltip.add(Component.literal("    Jugadores cerca: " + jugadores + " (hasta " + (VoltajeConfig.get(VoltajeConfig.INALAMBRICO_RADIO) + extraArea())
                 + " bloques)").withStyle(ChatFormatting.GRAY));
         if (jugadores > 0 && !trabajando)
             tooltip.add(Component.literal("    Lo que llevan ya está cargado (o no es eléctrico)").withStyle(ChatFormatting.DARK_GRAY));
@@ -91,5 +91,10 @@ public class CargadorInalambricoBlockEntity extends MaquinaGranja {
         super.read(tag, registries, clientPacket);
         if (clientPacket)
             jugadores = tag.getInt("Jugadores");
+    }
+
+    @Override
+    public boolean aceptaMejora(com.voltaje.item.MejoraItem.Tipo tipo) {
+        return tipo != com.voltaje.item.MejoraItem.Tipo.EFICIENCIA;
     }
 }

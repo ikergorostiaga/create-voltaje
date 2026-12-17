@@ -129,4 +129,9 @@ public class EnriquecedoraBlockEntity extends MaquinaGranja {
         super.read(tag, registries, clientPacket);
         progreso = tag.getInt("Progreso");
     }
+
+    @Override
+    public boolean aceptaMejora(com.voltaje.item.MejoraItem.Tipo tipo) {
+        return tipo != com.voltaje.item.MejoraItem.Tipo.AREA;
+    }
 }

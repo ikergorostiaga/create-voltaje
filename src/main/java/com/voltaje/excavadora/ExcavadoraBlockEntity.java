@@ -43,7 +43,7 @@ public class ExcavadoraBlockEntity extends MaquinaGranja {
     }
 
     @Override
-    protected int radio() {
+    protected int radioBase() {
         return VoltajeConfig.get(VoltajeConfig.EXCAVADORA_RADIO);
     }
 

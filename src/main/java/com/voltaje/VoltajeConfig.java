@@ -126,6 +126,31 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue TELE_FE_BASE;
     public static final ModConfigSpec.IntValue TELE_FE_POR_BLOQUE;
     public static final ModConfigSpec.IntValue TELE_FE_OTRA_DIMENSION;
+
+    // v0.11
+    public static final ModConfigSpec.IntValue ASCENSOR_FE_BASE;
+    public static final ModConfigSpec.IntValue ASCENSOR_FE_POR_BLOQUE;
+    public static final ModConfigSpec.DoubleValue ASCENSOR_VELOCIDAD;
+    public static final ModConfigSpec.IntValue MEJORAS_MAXIMO;
+    public static final ModConfigSpec.IntValue MEJORA_AREA;
+    public static final ModConfigSpec.IntValue MEJORA_EFICIENCIA;
+    public static final ModConfigSpec.IntValue REACTOR_FE_ENCENDIDO;
+    public static final ModConfigSpec.IntValue REACTOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue REACTOR_MB_PER_TICK;
+    public static final ModConfigSpec.IntValue INVERNADERO_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue INVERNADERO_TICKS;
+    public static final ModConfigSpec.IntValue ESCUDO_RADIO;
+    public static final ModConfigSpec.IntValue ESCUDO_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ESCUDO_FE_EMPUJON;
+    public static final ModConfigSpec.IntValue RADAR_FE;
+    public static final ModConfigSpec.IntValue RADAR_RADIO;
+    public static final ModConfigSpec.IntValue ESPADA_FE;
+    public static final ModConfigSpec.DoubleValue ESPADA_DANO_EXTRA;
+    public static final ModConfigSpec.IntValue RECICLADOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue RECICLADOR_TICKS;
+    public static final ModConfigSpec.IntValue RECICLADOR_PROBABILIDAD;
+    public static final ModConfigSpec.IntValue IMAN_RADIO;
+    public static final ModConfigSpec.IntValue IMAN_FE_POR_OBJETO;
     public static final ModConfigSpec.DoubleValue LANZARRAYOS_DANO;
     public static final ModConfigSpec.DoubleValue MATADERO_DANO;
     public static final ModConfigSpec.IntValue VALLA_FE_PER_DESCARGA;
@@ -362,6 +387,56 @@ public class VoltajeConfig {
         TELE_FE_BASE = b.comment("FE por cada viaje").defineInRange("feBase", 5000, 0, Integer.MAX_VALUE);
         TELE_FE_POR_BLOQUE = b.comment("FE extra por cada bloque de distancia").defineInRange("fePorBloque", 20, 0, Integer.MAX_VALUE);
         TELE_FE_OTRA_DIMENSION = b.comment("FE por viajar a otra dimension").defineInRange("feOtraDimension", 100_000, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("ascensor");
+        ASCENSOR_FE_BASE = b.comment("FE por cada viaje del ascensor").defineInRange("feBase", 500, 0, Integer.MAX_VALUE);
+        ASCENSOR_FE_POR_BLOQUE = b.comment("FE extra por cada bloque que sube o baja").defineInRange("fePorBloque", 50, 0, Integer.MAX_VALUE);
+        ASCENSOR_VELOCIDAD = b.comment("Bloques por tick (0.25 = 5 bloques por segundo)").defineInRange("velocidad", 0.25, 0.05, 2.0);
+        b.pop();
+
+        b.push("mejoras");
+        MEJORAS_MAXIMO = b.comment("Cuantas mejoras de cada tipo caben en una maquina").defineInRange("maximo", 4, 1, 16);
+        MEJORA_AREA = b.comment("Bloques de radio que suma cada mejora de area").defineInRange("area", 2, 1, 16);
+        MEJORA_EFICIENCIA = b.comment("Porcentaje de energia que ahorra cada mejora de eficiencia").defineInRange("eficiencia", 20, 1, 25);
+        b.pop();
+
+        b.push("reactor_fusion");
+        REACTOR_FE_ENCENDIDO = b.comment("FE que necesita tener guardados para encenderse").defineInRange("feEncendido", 1_000_000, 0, Integer.MAX_VALUE);
+        REACTOR_FE_PER_TICK = b.comment("FE por tick que genera encendido").defineInRange("fePorTick", 4000, 0, Integer.MAX_VALUE);
+        REACTOR_MB_PER_TICK = b.comment("mB de hidrogeno que quema cada tick").defineInRange("mbPorTick", 20, 1, 1000);
+        b.pop();
+
+        b.push("invernadero");
+        INVERNADERO_FE_PER_TICK = b.comment("FE por tick mientras crece").defineInRange("fePorTick", 40, 0, Integer.MAX_VALUE);
+        INVERNADERO_TICKS = b.comment("Ticks que tarda cada cosecha").defineInRange("ticks", 600, 20, 100000);
+        b.pop();
+
+        b.push("escudo");
+        ESCUDO_RADIO = b.comment("Radio del escudo en bloques").defineInRange("radio", 16, 2, 64);
+        ESCUDO_FE_PER_TICK = b.comment("FE por tick encendido").defineInRange("fePorTick", 50, 0, Integer.MAX_VALUE);
+        ESCUDO_FE_EMPUJON = b.comment("FE por cada monstruo que echa").defineInRange("fePorEmpujon", 50, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("radar");
+        RADAR_FE = b.comment("FE por cada uso del radar de minerales").defineInRange("fePorUso", 500, 0, Integer.MAX_VALUE);
+        RADAR_RADIO = b.comment("Radio en bloques").defineInRange("radio", 16, 4, 48);
+        b.pop();
+
+        b.push("espada_electrica");
+        ESPADA_FE = b.comment("FE por golpe cargado").defineInRange("fePorGolpe", 100, 0, Integer.MAX_VALUE);
+        ESPADA_DANO_EXTRA = b.comment("Dano extra de la descarga (2 = un corazon)").defineInRange("danoExtra", 5.0, 0.0, 1000.0);
+        b.pop();
+
+        b.push("reciclador");
+        RECICLADOR_FE_PER_TICK = b.comment("FE por tick mientras recicla").defineInRange("fePorTick", 20, 0, Integer.MAX_VALUE);
+        RECICLADOR_TICKS = b.comment("Ticks por objeto").defineInRange("ticks", 20, 1, 10000);
+        RECICLADOR_PROBABILIDAD = b.comment("Probabilidad (%) de sacar chatarra de cada objeto").defineInRange("probabilidad", 50, 1, 100);
+        b.pop();
+
+        b.push("iman");
+        IMAN_RADIO = b.comment("Distancia a la que atrae objetos").defineInRange("radio", 8, 1, 32);
+        IMAN_FE_POR_OBJETO = b.comment("FE por cada objeto atraido").defineInRange("fePorObjeto", 5, 0, Integer.MAX_VALUE);
         b.pop();
 
         SPEC = b.build();

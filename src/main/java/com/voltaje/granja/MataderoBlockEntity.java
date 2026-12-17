@@ -39,7 +39,7 @@ public class MataderoBlockEntity extends MaquinaGranja {
     }
 
     private AABB zona() {
-        int r = VoltajeConfig.get(VoltajeConfig.MATADERO_RADIO);
+        int r = VoltajeConfig.get(VoltajeConfig.MATADERO_RADIO) + extraArea();
         return new AABB(worldPosition.getX() - r, worldPosition.getY() + 1, worldPosition.getZ() - r,
                 worldPosition.getX() + r + 1, worldPosition.getY() + 4, worldPosition.getZ() + r + 1);
     }

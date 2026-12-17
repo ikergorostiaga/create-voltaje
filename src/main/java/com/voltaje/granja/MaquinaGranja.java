@@ -41,6 +41,8 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
     protected final ItemStackHandler items;
     protected final int entradas, salidas;
     protected boolean trabajando = false;
+    /** Mejoras instaladas (v0.11): cada una de 0 al máximo de la configuración. */
+    protected int mejVelocidad = 0, mejArea = 0, mejEficiencia = 0;
     private int syncTimer = 0, vaciarTimer = 0;
 
     /** Lo que ven los embudos, tolvas y tubos: meten en las entradas y sacan de las salidas. */
@@ -135,7 +137,8 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
         if (level.hasNeighborSignal(worldPosition))
             trabajando = false;
         else
-            trabajar(server);
+            for (int i = 0; i <= mejVelocidad; i++)
+                trabajar(server);
         if (++vaciarTimer >= 10) {
             vaciarTimer = 0;
             vaciarSalidas();
@@ -155,6 +158,7 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
 
     /** Gasta energía si hay bastante. */
     protected boolean gastar(int fe) {
+        fe = conEficiencia(fe);
         if (energy.getEnergyStored() < fe)
             return false;
         energy.consume(fe);
@@ -163,7 +167,51 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
     }
 
     protected boolean tieneEnergia(int fe) {
-        return energy.getEnergyStored() >= fe;
+        return energy.getEnergyStored() >= conEficiencia(fe);
+    }
+
+    /** Lo que gasta de verdad con las mejoras de eficiencia puestas. */
+    protected int conEficiencia(int fe) {
+        int ahorro = Math.min(90, mejEficiencia * VoltajeConfig.get(VoltajeConfig.MEJORA_EFICIENCIA));
+        return (int) ((long) fe * (100 - ahorro) / 100);
+    }
+
+    // ------------------------------------------------------------------ mejoras
+
+    /** Si esta máquina admite ese tipo de mejora. */
+    public boolean aceptaMejora(com.voltaje.item.MejoraItem.Tipo tipo) {
+        return true;
+    }
+
+    /** Bloques de radio que suman las mejoras de área. */
+    protected int extraArea() {
+        return mejArea * VoltajeConfig.get(VoltajeConfig.MEJORA_AREA);
+    }
+
+    public int mejoras(com.voltaje.item.MejoraItem.Tipo tipo) {
+        return switch (tipo) {
+            case VELOCIDAD -> mejVelocidad;
+            case AREA -> mejArea;
+            case EFICIENCIA -> mejEficiencia;
+        };
+    }
+
+    /** Pone una mejora. Devuelve un mensaje para el jugador. */
+    public Component instalarMejora(com.voltaje.item.MejoraItem.Tipo tipo) {
+        if (!aceptaMejora(tipo))
+            return Component.literal("Esta máquina no usa mejoras de " + tipo.nombre).withStyle(ChatFormatting.RED);
+        int max = VoltajeConfig.get(VoltajeConfig.MEJORAS_MAXIMO);
+        int ahora = mejoras(tipo);
+        if (ahora >= max)
+            return Component.literal("Ya tiene el máximo de mejoras de " + tipo.nombre + " (" + max + ")").withStyle(ChatFormatting.RED);
+        switch (tipo) {
+            case VELOCIDAD -> mejVelocidad++;
+            case AREA -> mejArea++;
+            case EFICIENCIA -> mejEficiencia++;
+        }
+        setChanged();
+        sendData();
+        return Component.literal("Mejora de " + tipo.nombre + " puesta (" + (ahora + 1) + "/" + max + ")").withStyle(ChatFormatting.GREEN);
     }
 
     /** El cuadrado de trabajo alrededor de la máquina, de {@code abajo} a {@code arriba} bloques en altura. */
@@ -174,6 +222,10 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
     }
 
     protected int radio() {
+        return radioBase() + extraArea();
+    }
+
+    protected int radioBase() {
         return VoltajeConfig.get(VoltajeConfig.GRANJA_RADIO);
     }
 
@@ -260,9 +312,23 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
     public void soltarContenido() {
         if (level == null)
             return;
+        soltarMejoras();
         for (int i = 0; i < items.getSlots(); i++)
             Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
                     items.getStackInSlot(i));
+    }
+
+    /** Devuelve las mejoras puestas al romper la máquina. */
+    protected void soltarMejoras() {
+        if (level == null)
+            return;
+        for (com.voltaje.item.MejoraItem.Tipo t : com.voltaje.item.MejoraItem.Tipo.values()) {
+            int n = mejoras(t);
+            if (n > 0)
+                Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
+                        new ItemStack(t.item(), n));
+        }
+        mejVelocidad = mejArea = mejEficiencia = 0;
     }
 
     // ------------------------------------------------------------------ pantalla y gafas
@@ -292,6 +358,13 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
         else
             tooltip.add(Component.literal("    Esperando").withStyle(ChatFormatting.DARK_GRAY));
         info(tooltip);
+        if (mejVelocidad + mejArea + mejEficiencia > 0) {
+            StringBuilder sb = new StringBuilder("    Mejoras:");
+            if (mejVelocidad > 0) sb.append(" velocidad x").append(mejVelocidad);
+            if (mejArea > 0) sb.append(" área x").append(mejArea);
+            if (mejEficiencia > 0) sb.append(" eficiencia x").append(mejEficiencia);
+            tooltip.add(Component.literal(sb.toString()).withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + energy.getMaxEnergyStored() + " FE")
                 .withStyle(ChatFormatting.GRAY));
         return true;
@@ -302,6 +375,9 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
         super.write(tag, registries, clientPacket);
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putBoolean("Trabajando", trabajando);
+        tag.putInt("MejVelocidad", mejVelocidad);
+        tag.putInt("MejArea", mejArea);
+        tag.putInt("MejEficiencia", mejEficiencia);
         if (!clientPacket)
             tag.put("Items", items.serializeNBT(registries));
     }
@@ -311,6 +387,9 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
         super.read(tag, registries, clientPacket);
         energy.setEnergy(tag.getInt("Energy"));
         trabajando = tag.getBoolean("Trabajando");
+        mejVelocidad = tag.getInt("MejVelocidad");
+        mejArea = tag.getInt("MejArea");
+        mejEficiencia = tag.getInt("MejEficiencia");
         if (!clientPacket && tag.contains("Items"))
             items.deserializeNBT(registries, tag.getCompound("Items"));
     }

@@ -97,6 +97,26 @@ public class Voltaje {
                         output.accept(VoltajeItems.JETPACK.get());
                         output.accept(VoltajeItems.BOBINA_COBRE.get());
                         output.accept(VoltajeItems.CIRCUITO.get());
+                        // v0.11
+                        output.accept(VoltajeItems.MEJORA_VELOCIDAD.get());
+                        output.accept(VoltajeItems.MEJORA_AREA.get());
+                        output.accept(VoltajeItems.MEJORA_EFICIENCIA.get());
+                        output.accept(VoltajeBlocks.RAIL_ASCENSOR.get());
+                        output.accept(VoltajeBlocks.MOTOR_ASCENSOR.get());
+                        output.accept(VoltajeBlocks.SENSOR_PISO.get());
+                        output.accept(VoltajeBlocks.BOTONERA.get());
+                        output.accept(VoltajeBlocks.REACTOR_CONTROLADOR.get());
+                        output.accept(VoltajeBlocks.REACTOR_CARCASA.get());
+                        output.accept(VoltajeBlocks.REACTOR_CRISTAL.get());
+                        output.accept(VoltajeBlocks.INVERNADERO.get());
+                        output.accept(VoltajeBlocks.ESCUDO.get());
+                        output.accept(VoltajeBlocks.TERMINAL.get());
+                        output.accept(VoltajeBlocks.RECICLADOR.get());
+                        output.accept(VoltajeItems.CHATARRA.get());
+                        output.accept(VoltajeItems.CAJA_CHATARRA.get());
+                        output.accept(VoltajeItems.ESPADA_ELECTRICA.get());
+                        output.accept(VoltajeItems.RADAR.get());
+                        output.accept(VoltajeItems.IMAN.get());
                     })
                     .build());
 
@@ -121,6 +141,7 @@ public class Voltaje {
         modEventBus.addListener(com.voltaje.almacen.AlmacenPayload::registrar);
         modEventBus.addListener(com.voltaje.chunks.CargaChunks::registrar);
         com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
+        com.voltaje.ascensor.AscensorRegistro.register(modEventBus);
     }
 
     private void commonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) {
@@ -267,6 +288,36 @@ public class Voltaje {
                         VoltajeItems.LANZARRAYOS.get().getCapacidad(),
                         VoltajeItems.LANZARRAYOS.get().getMaxTransferencia(), 0),
                 VoltajeItems.LANZARRAYOS.get());
+        // v0.11: objetos con energía
+        for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.ESPADA_ELECTRICA.get(),
+                VoltajeItems.RADAR.get(), VoltajeItems.IMAN.get()))
+            event.registerItem(Capabilities.EnergyStorage.ITEM,
+                    (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                            item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
+        // v0.11: máquinas
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.INVERNADERO.get(), VoltajeBlockEntityTypes.RECICLADOR.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
+        }
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.ESCUDO.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+        }
+        registerEnergy(event, VoltajeBlockEntityTypes.MOTOR_ASCENSOR.get());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.REACTOR.get(),
+                (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.REACTOR.get(),
+                (be, side) -> be.getFluidHandler());
+        // La carcasa del reactor hace de puerta al controlador (energía e hidrógeno)
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK,
+                (level, pos, state, be, side) -> com.voltaje.reactor.ReactorBlockEntity.desdeCarcasa(level, pos, r -> r.getEnergyStorage()),
+                VoltajeBlocks.REACTOR_CARCASA.get(), VoltajeBlocks.REACTOR_CRISTAL.get());
+        event.registerBlock(Capabilities.FluidHandler.BLOCK,
+                (level, pos, state, be, side) -> com.voltaje.reactor.ReactorBlockEntity.desdeCarcasa(level, pos, r -> r.getFluidHandler()),
+                VoltajeBlocks.REACTOR_CARCASA.get(), VoltajeBlocks.REACTOR_CRISTAL.get());
         // Los cables no tienen "block entity": la energía se reparte al momento.
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,

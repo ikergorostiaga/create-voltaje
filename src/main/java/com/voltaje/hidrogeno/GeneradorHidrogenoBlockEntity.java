@@ -105,4 +105,9 @@ public class GeneradorHidrogenoBlockEntity extends MaquinaGranja {
         hidrogeno.readFromNBT(registries, tag.getCompound("Hidrogeno"));
         generando = tag.getInt("Generando");
     }
+
+    @Override
+    public boolean aceptaMejora(com.voltaje.item.MejoraItem.Tipo tipo) {
+        return tipo == com.voltaje.item.MejoraItem.Tipo.VELOCIDAD;
+    }
 }

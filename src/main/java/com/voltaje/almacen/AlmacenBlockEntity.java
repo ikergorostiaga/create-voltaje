@@ -226,4 +226,9 @@ public class AlmacenBlockEntity extends MaquinaGranja {
         BlockEntity.addEntityType(tag, getType());
         components.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(tag));
     }
+
+    @Override
+    public boolean aceptaMejora(com.voltaje.item.MejoraItem.Tipo tipo) {
+        return false;
+    }
 }

@@ -72,6 +72,39 @@ public class VoltajeItems {
             .item("circuito_incompleto", SequencedAssemblyItem::new)
             .register();
 
+    // v0.11
+    public static final ItemEntry<com.voltaje.item.MejoraItem> MEJORA_VELOCIDAD = Voltaje.REGISTRATE
+            .item("mejora_velocidad", p -> new com.voltaje.item.MejoraItem(p, com.voltaje.item.MejoraItem.Tipo.VELOCIDAD))
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.MejoraItem> MEJORA_AREA = Voltaje.REGISTRATE
+            .item("mejora_area", p -> new com.voltaje.item.MejoraItem(p, com.voltaje.item.MejoraItem.Tipo.AREA))
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.MejoraItem> MEJORA_EFICIENCIA = Voltaje.REGISTRATE
+            .item("mejora_eficiencia", p -> new com.voltaje.item.MejoraItem(p, com.voltaje.item.MejoraItem.Tipo.EFICIENCIA))
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.EspadaElectricaItem> ESPADA_ELECTRICA = Voltaje.REGISTRATE
+            .item("espada_electrica", com.voltaje.item.EspadaElectricaItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.RadarItem> RADAR = Voltaje.REGISTRATE
+            .item("radar_minerales", com.voltaje.item.RadarItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.ImanItem> IMAN = Voltaje.REGISTRATE
+            .item("iman_bolsillo", com.voltaje.item.ImanItem::new)
+            .register();
+
+    public static final ItemEntry<Item> CHATARRA = Voltaje.REGISTRATE
+            .item("chatarra", Item::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.CajaChatarraItem> CAJA_CHATARRA = Voltaje.REGISTRATE
+            .item("caja_chatarra", com.voltaje.item.CajaChatarraItem::new)
+            .register();
+
     public static void register() {
     }
 }

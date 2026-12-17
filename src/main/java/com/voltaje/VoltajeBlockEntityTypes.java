@@ -227,6 +227,37 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.TELETRANSPORTADOR)
             .register();
 
+    // v0.11
+    public static final BlockEntityEntry<com.voltaje.ascensor.MotorAscensorBlockEntity> MOTOR_ASCENSOR = Voltaje.REGISTRATE
+            .blockEntity("motor_ascensor", com.voltaje.ascensor.MotorAscensorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.MOTOR_ASCENSOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.reactor.ReactorBlockEntity> REACTOR = Voltaje.REGISTRATE
+            .blockEntity("reactor", com.voltaje.reactor.ReactorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.REACTOR_CONTROLADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.invernadero.InvernaderoBlockEntity> INVERNADERO = Voltaje.REGISTRATE
+            .blockEntity("invernadero", com.voltaje.invernadero.InvernaderoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.INVERNADERO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.reciclador.RecicladorBlockEntity> RECICLADOR = Voltaje.REGISTRATE
+            .blockEntity("reciclador", com.voltaje.reciclador.RecicladorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.RECICLADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.escudo.EscudoBlockEntity> ESCUDO = Voltaje.REGISTRATE
+            .blockEntity("escudo", com.voltaje.escudo.EscudoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ESCUDO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.terminal.TerminalBlockEntity> TERMINAL = Voltaje.REGISTRATE
+            .blockEntity("terminal", com.voltaje.terminal.TerminalBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TERMINAL)
+            .register();
+
     public static void register() {
     }
 }

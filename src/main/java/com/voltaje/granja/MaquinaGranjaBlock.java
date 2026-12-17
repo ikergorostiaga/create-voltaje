@@ -57,6 +57,16 @@ public class MaquinaGranjaBlock<T extends MaquinaGranja> extends Block implement
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (AbrirGui.esLlave(stack))
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        if (stack.getItem() instanceof com.voltaje.item.MejoraItem mejora) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof MaquinaGranja m) {
+                int antes = m.mejoras(mejora.tipo);
+                net.minecraft.network.chat.Component msg = m.instalarMejora(mejora.tipo);
+                if (m.mejoras(mejora.tipo) > antes && !player.isCreative())
+                    stack.shrink(1);
+                player.displayClientMessage(msg, true);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 

@@ -446,6 +446,106 @@ public class VoltajeBlocks {
             .build()
             .register();
 
+    // ------------------------------------------------------------------ v0.11
+    public static final BlockEntry<com.voltaje.ascensor.RailAscensorBlock> RAIL_ASCENSOR = Voltaje.REGISTRATE
+            .block("rail_ascensor", com.voltaje.ascensor.RailAscensorBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.ascensor.MotorAscensorBlock> MOTOR_ASCENSOR = Voltaje.REGISTRATE
+            .block("motor_ascensor", com.voltaje.ascensor.MotorAscensorBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_YELLOW)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.ascensor.SensorPisoBlock> SENSOR_PISO = Voltaje.REGISTRATE
+            .block("sensor_piso", com.voltaje.ascensor.SensorPisoBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(com.voltaje.ascensor.SensorPisoBlock::luz)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.ascensor.BotoneraBlock> BOTONERA = Voltaje.REGISTRATE
+            .block("botonera", com.voltaje.ascensor.BotoneraBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.5f)
+                    .sound(SoundType.METAL)
+                    .noCollission()
+                    .noOcclusion())
+            .onRegister(com.simibubi.create.api.behaviour.interaction.MovingInteractionBehaviour
+                    .interactionBehaviour(new com.voltaje.ascensor.BotoneraMovimiento()))
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.reactor.ReactorControladorBlock> REACTOR_CONTROLADOR = Voltaje.REGISTRATE
+            .block("reactor_controlador", com.voltaje.reactor.ReactorControladorBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN)
+                    .strength(5.0f, 12.0f)
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .lightLevel(com.voltaje.reactor.ReactorControladorBlock::luz)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<Block> REACTOR_CARCASA = Voltaje.REGISTRATE
+            .block("reactor_carcasa", Block::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(5.0f, 12.0f)
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<net.minecraft.world.level.block.TransparentBlock> REACTOR_CRISTAL = Voltaje.REGISTRATE
+            .block("reactor_cristal", net.minecraft.world.level.block.TransparentBlock::new)
+            .properties(p -> p.mapColor(MapColor.NONE)
+                    .strength(3.0f, 12.0f)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .isValidSpawn((st, l, ps, t) -> false)
+                    .isRedstoneConductor((st, l, ps) -> false)
+                    .isSuffocating((st, l, ps) -> false)
+                    .isViewBlocking((st, l, ps) -> false)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.invernadero.InvernaderoBlockEntity>> INVERNADERO = maquina("invernadero",
+            com.voltaje.invernadero.InvernaderoBlockEntity.class, () -> VoltajeBlockEntityTypes.INVERNADERO.get(), TipoGui.INVERNADERO, MapColor.COLOR_GREEN);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.reciclador.RecicladorBlockEntity>> RECICLADOR = maquina("reciclador",
+            com.voltaje.reciclador.RecicladorBlockEntity.class, () -> VoltajeBlockEntityTypes.RECICLADOR.get(), TipoGui.RECICLADOR, MapColor.COLOR_BROWN);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.escudo.EscudoBlockEntity>> ESCUDO = maquina("escudo",
+            com.voltaje.escudo.EscudoBlockEntity.class, () -> VoltajeBlockEntityTypes.ESCUDO.get(), null, MapColor.COLOR_LIGHT_BLUE);
+
+    public static final BlockEntry<com.voltaje.terminal.TerminalBlock> TERMINAL = Voltaje.REGISTRATE
+            .block("terminal", com.voltaje.terminal.TerminalBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(st -> 6)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
     public static void register() {
     }
 }

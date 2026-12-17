@@ -171,4 +171,9 @@ public class AutocrafteoBlockEntity extends MaquinaGranja {
         else
             recetaCambiada = true;
     }
+
+    @Override
+    public boolean aceptaMejora(com.voltaje.item.MejoraItem.Tipo tipo) {
+        return tipo != com.voltaje.item.MejoraItem.Tipo.AREA;
+    }
 }

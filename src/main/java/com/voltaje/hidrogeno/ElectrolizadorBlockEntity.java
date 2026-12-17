@@ -104,4 +104,9 @@ public class ElectrolizadorBlockEntity extends MaquinaGranja {
         agua.readFromNBT(registries, tag.getCompound("Agua"));
         hidrogeno.readFromNBT(registries, tag.getCompound("Hidrogeno"));
     }
+
+    @Override
+    public boolean aceptaMejora(com.voltaje.item.MejoraItem.Tipo tipo) {
+        return tipo != com.voltaje.item.MejoraItem.Tipo.AREA;
+    }
 }
