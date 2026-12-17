@@ -143,6 +143,16 @@ public class VoltajeItems {
             .item("jaula_captura", com.voltaje.clonadora.JaulaItem::new)
             .register();
 
+    // v0.14
+    public static final ItemEntry<net.minecraft.world.item.Item> ANTIMATERIA = Voltaje.REGISTRATE
+            .item("antimateria", net.minecraft.world.item.Item::new)
+            .properties(p -> p.rarity(net.minecraft.world.item.Rarity.EPIC))
+            .register();
+
+    public static final ItemEntry<net.minecraft.world.item.Item> PLASTICO = Voltaje.REGISTRATE
+            .item("plastico", net.minecraft.world.item.Item::new)
+            .register();
+
     public static void register() {
     }
 }

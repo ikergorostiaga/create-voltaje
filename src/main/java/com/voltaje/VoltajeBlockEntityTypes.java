@@ -355,6 +355,95 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.GENERADOR_BIO)
             .register();
 
+    // v0.14
+    public static final BlockEntityEntry<com.voltaje.bateriagigante.BateriaGiganteBlockEntity> BATERIA_GIGANTE = Voltaje.REGISTRATE
+            .blockEntity("bateria_gigante", com.voltaje.bateriagigante.BateriaGiganteBlockEntity::new)
+            .validBlocks(VoltajeBlocks.BATERIA_GIGANTE)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.bateriagigante.PuertoBateriaBlockEntity> PUERTO_BATERIA = Voltaje.REGISTRATE
+            .blockEntity("bateria_gigante_puerto", com.voltaje.bateriagigante.PuertoBateriaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.BATERIA_GIGANTE_PUERTO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.helio.ReceptorSolarBlockEntity> RECEPTOR_SOLAR = Voltaje.REGISTRATE
+            .blockEntity("receptor_solar", com.voltaje.helio.ReceptorSolarBlockEntity::new)
+            .validBlocks(VoltajeBlocks.RECEPTOR_SOLAR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.helio.HeliostatoBlockEntity> HELIOSTATO = Voltaje.REGISTRATE
+            .blockEntity("heliostato", com.voltaje.helio.HeliostatoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.HELIOSTATO)
+            .renderer(() -> com.voltaje.client.HeliostatoRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.aero.GondolaBlockEntity> GONDOLA = Voltaje.REGISTRATE
+            .blockEntity("gondola_aerogenerador", com.voltaje.aero.GondolaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.GONDOLA)
+            .renderer(() -> com.voltaje.client.GondolaRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.presa.PresaBlockEntity> PRESA = Voltaje.REGISTRATE
+            .blockEntity("controlador_presa", com.voltaje.presa.PresaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PRESA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.fundicion.FundicionBlockEntity> FUNDICION = Voltaje.REGISTRATE
+            .blockEntity("fundicion", com.voltaje.fundicion.FundicionBlockEntity::new)
+            .validBlocks(VoltajeBlocks.FUNDICION)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.multibloque.PiezaBlockEntity> PIEZA = Voltaje.REGISTRATE
+            .blockEntity("pieza_multibloque", com.voltaje.multibloque.PiezaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CARCASA_FUNDICION)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.fundicion.MesaColadaBlockEntity> MESA_COLADA = Voltaje.REGISTRATE
+            .blockEntity("mesa_colada", com.voltaje.fundicion.MesaColadaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.MESA_COLADA)
+            .renderer(() -> com.voltaje.client.MesaColadaRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.particulas.AceleradorParticulasBlockEntity> ACELERADOR_PARTICULAS = Voltaje.REGISTRATE
+            .blockEntity("inyector_acelerador", com.voltaje.particulas.AceleradorParticulasBlockEntity::new)
+            .validBlocks(VoltajeBlocks.INYECTOR)
+            .renderer(() -> com.voltaje.client.AceleradorRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.teslagigante.TeslaGiganteBlockEntity> TESLA_GIGANTE = Voltaje.REGISTRATE
+            .blockEntity("bobina_tesla_gigante", com.voltaje.teslagigante.TeslaGiganteBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TESLA_GIGANTE)
+            .renderer(() -> com.voltaje.client.TeslaGiganteRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.cupula.CupulaBlockEntity> CUPULA = Voltaje.REGISTRATE
+            .blockEntity("generador_cupula", com.voltaje.cupula.CupulaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CUPULA)
+            .renderer(() -> com.voltaje.client.CupulaRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.petroleo.BombaPetroleoBlockEntity> BOMBA_PETROLEO = Voltaje.REGISTRATE
+            .blockEntity("bomba_petroleo", com.voltaje.petroleo.BombaPetroleoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.BOMBA_PETROLEO)
+            .renderer(() -> com.voltaje.client.BombaPetroleoRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.petroleo.DestilacionBlockEntity> DESTILACION = Voltaje.REGISTRATE
+            .blockEntity("torre_destilacion", com.voltaje.petroleo.DestilacionBlockEntity::new)
+            .validBlocks(VoltajeBlocks.DESTILACION)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.petroleo.GeneradorGasolinaBlockEntity> GENERADOR_GASOLINA = Voltaje.REGISTRATE
+            .blockEntity("generador_gasolina", com.voltaje.petroleo.GeneradorGasolinaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.GENERADOR_GASOLINA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.proyector.ProyectorBlockEntity> PROYECTOR = Voltaje.REGISTRATE
+            .blockEntity("proyector_planos", com.voltaje.proyector.ProyectorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PROYECTOR)
+            .renderer(() -> com.voltaje.client.ProyectorRenderer::new)
+            .register();
+
     public static void register() {
     }
 }

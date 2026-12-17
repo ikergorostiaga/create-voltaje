@@ -208,6 +208,37 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue FERMENTADOR_MB_POR_PLANTA;
     public static final ModConfigSpec.IntValue GEN_BIO_MB_PER_TICK;
     public static final ModConfigSpec.IntValue GEN_BIO_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue BATERIA_GIGANTE_CELDA;
+    public static final ModConfigSpec.IntValue BATERIA_GIGANTE_CELDA_ANTI;
+    public static final ModConfigSpec.IntValue BATERIA_GIGANTE_TRANSFER;
+    public static final ModConfigSpec.IntValue HELIO_FE_POR_ESPEJO;
+    public static final ModConfigSpec.IntValue HELIO_MAX_ESPEJOS;
+    public static final ModConfigSpec.IntValue HELIO_ALCANCE;
+    public static final ModConfigSpec.IntValue AERO_FE_MAX;
+    public static final ModConfigSpec.IntValue AERO_MIN_MASTIL;
+    public static final ModConfigSpec.IntValue PRESA_FE_POR_BLOQUE;
+    public static final ModConfigSpec.IntValue FUNDICION_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue FUNDICION_TICKS;
+    public static final ModConfigSpec.IntValue COLADA_TICKS;
+    public static final ModConfigSpec.IntValue ACEL_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ACEL_MIN_ANILLO;
+    public static final ModConfigSpec.IntValue ACEL_MAX_ANILLO;
+    public static final ModConfigSpec.IntValue ACEL_PROGRESO;
+    public static final ModConfigSpec.IntValue TESLA_G_MIN_ESPIRAS;
+    public static final ModConfigSpec.IntValue TESLA_G_RADIO_BASE;
+    public static final ModConfigSpec.IntValue TESLA_G_FE_RAYO;
+    public static final ModConfigSpec.IntValue TESLA_G_DANO;
+    public static final ModConfigSpec.IntValue TESLA_G_CARGA;
+    public static final ModConfigSpec.IntValue CUPULA_RADIO_BASE;
+    public static final ModConfigSpec.IntValue CUPULA_FE_POR_BLOQUE;
+    public static final ModConfigSpec.IntValue PETROLEO_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue PETROLEO_MB_MAX;
+    public static final ModConfigSpec.IntValue DESTILACION_MIN_SECCIONES;
+    public static final ModConfigSpec.IntValue DESTILACION_FE_POR_SECCION;
+    public static final ModConfigSpec.IntValue DESTILACION_MB_POR_SECCION;
+    public static final ModConfigSpec.IntValue DESTILACION_MB_PLASTICO;
+    public static final ModConfigSpec.IntValue GEN_GASOLINA_MB_PER_TICK;
+    public static final ModConfigSpec.IntValue GEN_GASOLINA_FE_PER_TICK;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -591,6 +622,64 @@ public class VoltajeConfig {
         FERMENTADOR_MB_POR_PLANTA = b.comment("mB de biocombustible por planta (se multiplica por lo que vale en el compostador)").defineInRange("mbPorPlanta", 200, 1, 8000);
         GEN_BIO_MB_PER_TICK = b.comment("mB por tick que quema el generador").defineInRange("mbPorTick", 2, 1, 1000);
         GEN_BIO_FE_PER_TICK = b.comment("FE por tick que da el generador").defineInRange("fePorTick", 120, 0, 1_000_000);
+        b.pop();
+
+        b.push("bateria_gigante");
+        BATERIA_GIGANTE_CELDA = b.comment("FE que guarda cada celda de batería").defineInRange("feCelda", 4_000_000, 1, 1_000_000_000);
+        BATERIA_GIGANTE_CELDA_ANTI = b.comment("FE que guarda cada celda de antimateria").defineInRange("feCeldaAntimateria", 64_000_000, 1, 1_000_000_000);
+        BATERIA_GIGANTE_TRANSFER = b.comment("FE por tick que entra o sale por cada puerto").defineInRange("transferencia", 1_000_000, 1, 1_000_000_000);
+        b.pop();
+
+        b.push("torre_solar");
+        HELIO_FE_POR_ESPEJO = b.comment("FE por tick que da cada espejo que apunta al receptor").defineInRange("fePorEspejo", 40, 0, 100_000);
+        HELIO_MAX_ESPEJOS = b.comment("Espejos como máximo por receptor").defineInRange("maxEspejos", 64, 1, 1_024);
+        HELIO_ALCANCE = b.comment("Distancia máxima entre espejo y receptor").defineInRange("alcance", 16, 2, 64);
+        b.pop();
+
+        b.push("aerogenerador");
+        AERO_FE_MAX = b.comment("FE por tick a gran altura").defineInRange("feMax", 600, 0, 1_000_000);
+        AERO_MIN_MASTIL = b.comment("Bloques de mástil necesarios debajo de la góndola").defineInRange("mastilMinimo", 8, 1, 64);
+        b.pop();
+
+        b.push("presa");
+        PRESA_FE_POR_BLOQUE = b.comment("FE por tick por cada bloque de altura de agua detrás de una compuerta").defineInRange("fePorBloque", 10, 0, 100_000);
+        b.pop();
+
+        b.push("fundicion");
+        FUNDICION_FE_PER_TICK = b.comment("FE por tick mientras funde").defineInRange("fePorTick", 200, 0, 1_000_000);
+        FUNDICION_TICKS = b.comment("Ticks que tarda en fundir cada objeto").defineInRange("ticks", 20, 1, 10_000);
+        COLADA_TICKS = b.comment("Ticks que tarda un lingote en enfriarse en la mesa de colada").defineInRange("ticksColada", 40, 1, 10_000);
+        b.pop();
+
+        b.push("acelerador");
+        ACEL_FE_PER_TICK = b.comment("FE por tick del acelerador").defineInRange("fePorTick", 4_000, 0, 10_000_000);
+        ACEL_MIN_ANILLO = b.comment("Imanes mínimos del anillo").defineInRange("anilloMinimo", 16, 4, 1_024);
+        ACEL_MAX_ANILLO = b.comment("Imanes máximos del anillo").defineInRange("anilloMaximo", 256, 8, 4_096);
+        ACEL_PROGRESO = b.comment("Trabajo para hacer una antimateria (cada tick suma el largo del anillo)").defineInRange("progreso", 19_200, 1, 100_000_000);
+        b.pop();
+
+        b.push("tesla_gigante");
+        TESLA_G_MIN_ESPIRAS = b.comment("Espiras mínimas").defineInRange("espirasMinimas", 3, 1, 16);
+        TESLA_G_RADIO_BASE = b.comment("Radio base (cada espira suma 4)").defineInRange("radioBase", 8, 1, 64);
+        TESLA_G_FE_RAYO = b.comment("FE por rayo").defineInRange("feRayo", 2_000, 0, 1_000_000);
+        TESLA_G_DANO = b.comment("Daño por rayo").defineInRange("dano", 8, 0, 1_000);
+        TESLA_G_CARGA = b.comment("FE que carga a cada objeto del jugador cada medio segundo").defineInRange("carga", 20_000, 0, 10_000_000);
+        b.pop();
+
+        b.push("cupula");
+        CUPULA_RADIO_BASE = b.comment("Radio de la cúpula sin amplificadores (cada uno suma 2)").defineInRange("radioBase", 8, 1, 64);
+        CUPULA_FE_POR_BLOQUE = b.comment("FE por tick por cada bloque de radio").defineInRange("fePorBloque", 10, 0, 100_000);
+        b.pop();
+
+        b.push("petroleo");
+        PETROLEO_FE_PER_TICK = b.comment("FE por tick de la bomba de petróleo").defineInRange("feBomba", 40, 0, 100_000);
+        PETROLEO_MB_MAX = b.comment("mB por tick en un chunk con 100% de petróleo").defineInRange("mbMax", 20, 1, 1_000);
+        DESTILACION_MIN_SECCIONES = b.comment("Secciones mínimas de la torre de destilación").defineInRange("seccionesMinimas", 2, 1, 6);
+        DESTILACION_FE_POR_SECCION = b.comment("FE por tick por cada sección").defineInRange("fePorSeccion", 40, 0, 100_000);
+        DESTILACION_MB_POR_SECCION = b.comment("mB de petróleo por tick por cada sección").defineInRange("mbPorSeccion", 5, 1, 1_000);
+        DESTILACION_MB_PLASTICO = b.comment("mB de petróleo destilado por cada plástico").defineInRange("mbPlastico", 1_000, 1, 100_000);
+        GEN_GASOLINA_MB_PER_TICK = b.comment("mB por tick que quema el generador de gasolina").defineInRange("mbGasolina", 2, 1, 1_000);
+        GEN_GASOLINA_FE_PER_TICK = b.comment("FE por tick del generador de gasolina").defineInRange("feGasolina", 300, 0, 1_000_000);
         b.pop();
 
         SPEC = b.build();

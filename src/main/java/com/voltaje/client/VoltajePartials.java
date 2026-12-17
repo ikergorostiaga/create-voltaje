@@ -15,6 +15,11 @@ public class VoltajePartials {
     public static final PartialModel PATINETE_RUEDA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/patinete_rueda"));
     public static final PartialModel DRON_HELICE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/dron_helice"));
 
+    public static final PartialModel HELIO_ESPEJO = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/heliostato_espejo"));
+    public static final PartialModel AERO_BUJE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/gondola_buje"));
+    public static final PartialModel AERO_ASPA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/gondola_aspa"));
+    public static final PartialModel BOMBA_BALANCIN = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/bomba_petroleo_balancin"));
+
     /** Se llama al arrancar el juego para que los modelos se carguen a tiempo. */
     public static void init() {
     }

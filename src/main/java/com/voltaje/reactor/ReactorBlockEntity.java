@@ -146,6 +146,7 @@ public class ReactorBlockEntity extends SmartBlockEntity implements IHaveGoggleI
         boolean ok = error.isEmpty();
         fallo = error;
         if (ok != formado || (ok && !nuevas.equals(carcasa))) {
+            List<BlockPos> antes = new ArrayList<>(carcasa);
             quitarCarcasas();
             formado = ok;
             if (ok) {
@@ -154,8 +155,14 @@ public class ReactorBlockEntity extends SmartBlockEntity implements IHaveGoggleI
                 for (BlockPos p : carcasa)
                     m.put(p, worldPosition);
                 calcularSalidas();
+                // textura unida: cada bloque dibuja su trozo del reactor
+                com.voltaje.multibloque.Parte.marcar(level, nuevas, c.offset(-1, -1, -1), c.offset(1, 1, 1));
             } else
                 apagar();
+            antes.removeAll(nuevas);
+            if (!ok)
+                antes.addAll(nuevas);
+            com.voltaje.multibloque.Parte.soltar(level, antes);
             for (BlockPos p : nuevas)
                 level.invalidateCapabilities(p);
             level.invalidateCapabilities(worldPosition);
@@ -193,9 +200,12 @@ public class ReactorBlockEntity extends SmartBlockEntity implements IHaveGoggleI
         quitarCarcasas();
         formado = false;
         encendido = false;
-        if (level != null)
+        if (level != null) {
             for (BlockPos p : antes)
                 level.invalidateCapabilities(p);
+            if (!level.isClientSide)
+                com.voltaje.multibloque.Parte.soltar(level, antes);
+        }
     }
 
     private void apagar() {

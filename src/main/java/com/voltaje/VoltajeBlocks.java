@@ -744,6 +744,126 @@ public class VoltajeBlocks {
             .build()
             .register();
 
+    // ------------------------------------------------------------------ v0.14: multibloques
+    private static <T extends net.minecraft.world.level.block.Block> BlockEntry<T> simple(String nombre,
+            com.tterrag.registrate.util.nullness.NonNullFunction<net.minecraft.world.level.block.state.BlockBehaviour.Properties, T> f,
+            MapColor color, float dureza, java.util.function.ToIntFunction<net.minecraft.world.level.block.state.BlockState> luz,
+            boolean hueco) {
+        return Voltaje.REGISTRATE
+                .block(nombre, f)
+                .properties(p -> {
+                    p = p.mapColor(color).strength(dureza, dureza * 2).sound(SoundType.METAL).lightLevel(luz).requiresCorrectToolForDrops();
+                    return hueco ? p.noOcclusion() : p;
+                })
+                .item()
+                .build()
+                .register();
+    }
+
+    private static BlockEntry<com.voltaje.multibloque.CristalBlock> cristal(String nombre) {
+        return Voltaje.REGISTRATE
+                .block(nombre, com.voltaje.multibloque.CristalBlock::new)
+                .properties(p -> p.mapColor(MapColor.NONE)
+                        .strength(3.0f, 12.0f)
+                        .sound(SoundType.GLASS)
+                        .noOcclusion()
+                        .isValidSpawn((st, l, ps, t) -> false)
+                        .isRedstoneConductor((st, l, ps) -> false)
+                        .isSuffocating((st, l, ps) -> false)
+                        .isViewBlocking((st, l, ps) -> false)
+                        .requiresCorrectToolForDrops())
+                .item()
+                .build()
+                .register();
+    }
+
+    private static int activa(net.minecraft.world.level.block.state.BlockState st, int luz) {
+        return st.hasProperty(com.voltaje.generador.BloqueConBE.ACTIVA) && st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? luz : 0;
+    }
+
+    // batería gigante
+    public static final BlockEntry<com.voltaje.bateriagigante.BateriaGiganteBlock> BATERIA_GIGANTE = simple("bateria_gigante",
+            com.voltaje.bateriagigante.BateriaGiganteBlock::new, MapColor.COLOR_CYAN, 5f,
+            st -> st.getValue(com.voltaje.bateriagigante.BateriaGiganteBlock.FORMADO) ? 8 : 0, false);
+    public static final BlockEntry<com.voltaje.multibloque.CarcasaBlock> BATERIA_GIGANTE_CARCASA = simple("bateria_gigante_carcasa",
+            com.voltaje.multibloque.CarcasaBlock::new, MapColor.COLOR_GRAY, 5f, st -> 0, false);
+    public static final BlockEntry<com.voltaje.multibloque.CristalBlock> BATERIA_GIGANTE_CRISTAL = cristal("bateria_gigante_cristal");
+    public static final BlockEntry<com.voltaje.bateriagigante.PuertoBateriaBlock> BATERIA_GIGANTE_PUERTO = simple("bateria_gigante_puerto",
+            com.voltaje.bateriagigante.PuertoBateriaBlock::new, MapColor.COLOR_GRAY, 5f, st -> 4, false);
+    public static final BlockEntry<net.minecraft.world.level.block.Block> CELDA_BATERIA = simple("celda_bateria",
+            net.minecraft.world.level.block.Block::new, MapColor.COLOR_LIGHT_BLUE, 3f, st -> 6, false);
+    public static final BlockEntry<net.minecraft.world.level.block.Block> CELDA_ANTIMATERIA = simple("celda_antimateria",
+            net.minecraft.world.level.block.Block::new, MapColor.COLOR_PURPLE, 4f, st -> 11, false);
+
+    // torre solar
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.helio.ReceptorSolarBlockEntity>> RECEPTOR_SOLAR = conBE(
+            "receptor_solar", com.voltaje.helio.ReceptorSolarBlockEntity.class, () -> VoltajeBlockEntityTypes.RECEPTOR_SOLAR.get(),
+            null, 14, MapColor.COLOR_ORANGE);
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.helio.HeliostatoBlockEntity>> HELIOSTATO = conBE(
+            "heliostato", com.voltaje.helio.HeliostatoBlockEntity.class, () -> VoltajeBlockEntityTypes.HELIOSTATO.get(),
+            Block.box(4, 0, 4, 12, 9, 12), 0, MapColor.COLOR_LIGHT_GRAY);
+
+    // aerogenerador gigante
+    public static final BlockEntry<com.voltaje.aero.MastilAeroBlock> MASTIL_AERO = simple("mastil_aerogenerador",
+            com.voltaje.aero.MastilAeroBlock::new, MapColor.SNOW, 3f, st -> 0, true);
+    public static final BlockEntry<com.voltaje.aero.GondolaBlock> GONDOLA = simple("gondola_aerogenerador",
+            com.voltaje.aero.GondolaBlock::new, MapColor.SNOW, 4f, st -> 0, true);
+
+    // presa
+    public static final BlockEntry<com.voltaje.presa.PresaBlock> PRESA = simple("controlador_presa",
+            com.voltaje.presa.PresaBlock::new, MapColor.STONE, 5f, st -> activa(st, 8), false);
+    public static final BlockEntry<com.voltaje.multibloque.CarcasaBlock> MURO_PRESA = simple("muro_presa",
+            com.voltaje.multibloque.CarcasaBlock::new, MapColor.STONE, 4f, st -> 0, false);
+    public static final BlockEntry<com.voltaje.multibloque.CarcasaBlock> COMPUERTA_PRESA = simple("compuerta_presa",
+            com.voltaje.multibloque.CarcasaBlock::new, MapColor.STONE, 4f, st -> 0, false);
+
+    // fundición
+    public static final BlockEntry<com.voltaje.fundicion.FundicionBlock> FUNDICION = simple("fundicion",
+            com.voltaje.fundicion.FundicionBlock::new, MapColor.COLOR_ORANGE, 5f, st -> activa(st, 13), false);
+    public static final BlockEntry<com.voltaje.multibloque.CarcasaConBEBlock> CARCASA_FUNDICION = simple("carcasa_fundicion",
+            p -> new com.voltaje.multibloque.CarcasaConBEBlock(p, () -> VoltajeBlockEntityTypes.PIEZA.get()), MapColor.COLOR_BROWN, 5f, st -> 0, false);
+    public static final BlockEntry<com.voltaje.fundicion.MesaColadaBlock> MESA_COLADA = simple("mesa_colada",
+            com.voltaje.fundicion.MesaColadaBlock::new, MapColor.COLOR_GRAY, 3f, st -> 0, true);
+
+    // acelerador de partículas
+    public static final BlockEntry<com.voltaje.particulas.ImanBlock> IMAN_ACELERADOR = simple("iman_acelerador",
+            com.voltaje.particulas.ImanBlock::new, MapColor.COLOR_BLUE, 4f, st -> activa(st, 10), false);
+    public static final BlockEntry<com.voltaje.particulas.InyectorBlock> INYECTOR = simple("inyector_acelerador",
+            com.voltaje.particulas.InyectorBlock::new, MapColor.COLOR_PURPLE, 5f, st -> activa(st, 12), false);
+
+    // bobina Tesla gigante
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.teslagigante.TeslaGiganteBlockEntity>> TESLA_GIGANTE = conBE(
+            "bobina_tesla_gigante", com.voltaje.teslagigante.TeslaGiganteBlockEntity.class, () -> VoltajeBlockEntityTypes.TESLA_GIGANTE.get(),
+            null, 8, MapColor.COLOR_CYAN);
+    public static final BlockEntry<com.voltaje.teslagigante.ToroideBlock> ESPIRA_TESLA = simple("espira_tesla",
+            p -> new com.voltaje.teslagigante.ToroideBlock(p, Block.box(2, 0, 2, 14, 16, 14)), MapColor.COLOR_ORANGE, 3f,
+            st -> activa(st, 6), true);
+    public static final BlockEntry<com.voltaje.teslagigante.ToroideBlock> TOROIDE_TESLA = simple("toroide_tesla",
+            p -> new com.voltaje.teslagigante.ToroideBlock(p, Block.box(0, 2, 0, 16, 14, 16)), MapColor.METAL, 3f,
+            st -> activa(st, 13), true);
+
+    // cúpula de fuerza
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.cupula.CupulaBlockEntity>> CUPULA = conBE(
+            "generador_cupula", com.voltaje.cupula.CupulaBlockEntity.class, () -> VoltajeBlockEntityTypes.CUPULA.get(),
+            null, 13, MapColor.COLOR_LIGHT_BLUE);
+    public static final BlockEntry<net.minecraft.world.level.block.Block> AMPLIFICADOR_CUPULA = simple("amplificador_cupula",
+            net.minecraft.world.level.block.Block::new, MapColor.COLOR_LIGHT_BLUE, 4f, st -> 5, false);
+
+    // petróleo
+    public static final BlockEntry<com.voltaje.petroleo.BombaPetroleoBlock> BOMBA_PETROLEO = simple("bomba_petroleo",
+            com.voltaje.petroleo.BombaPetroleoBlock::new, MapColor.COLOR_BLACK, 4f, st -> 0, true);
+    public static final BlockEntry<com.voltaje.petroleo.DestilacionBlock> DESTILACION = simple("torre_destilacion",
+            com.voltaje.petroleo.DestilacionBlock::new, MapColor.COLOR_GRAY, 5f, st -> activa(st, 9), false);
+    public static final BlockEntry<com.voltaje.petroleo.SeccionBlock> SECCION_DESTILACION = simple("seccion_destilacion",
+            com.voltaje.petroleo.SeccionBlock::new, MapColor.COLOR_GRAY, 4f, st -> 0, false);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.petroleo.GeneradorGasolinaBlockEntity>> GENERADOR_GASOLINA = maquina(
+            "generador_gasolina", com.voltaje.petroleo.GeneradorGasolinaBlockEntity.class,
+            () -> VoltajeBlockEntityTypes.GENERADOR_GASOLINA.get(), null, MapColor.COLOR_RED);
+
+    // proyector
+    public static final BlockEntry<com.voltaje.proyector.ProyectorBlock> PROYECTOR = simple("proyector_planos",
+            com.voltaje.proyector.ProyectorBlock::new, MapColor.COLOR_CYAN, 2f, st -> 6, true);
+
     public static void register() {
     }
 }

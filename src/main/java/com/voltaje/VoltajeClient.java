@@ -77,6 +77,25 @@ public class VoltajeClient {
                 return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/biocombustible_fluyendo");
             }
         }, com.voltaje.hidrogeno.VoltajeFluidos.BIO_TIPO.get());
+        for (var l : com.voltaje.hidrogeno.VoltajeFluidos.LIQUIDOS) {
+            String tex = l.metal() ? "metal_fundido" : l.nombre();
+            event.registerFluidType(new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
+                @Override
+                public net.minecraft.resources.ResourceLocation getStillTexture() {
+                    return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/" + tex + "_quieto");
+                }
+
+                @Override
+                public net.minecraft.resources.ResourceLocation getFlowingTexture() {
+                    return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/" + tex + "_fluyendo");
+                }
+
+                @Override
+                public int getTintColor() {
+                    return l.color();
+                }
+            }, l.tipo().get());
+        }
     }
 
     /** Cambia la capa de los jugadores por una que se esconde con el jetpack puesto, para que se vea. */

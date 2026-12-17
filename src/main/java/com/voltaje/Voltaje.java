@@ -150,6 +150,19 @@ public class Voltaje {
                         output.accept(VoltajeBlocks.PANEL_GIGANTE.get());
                         output.accept(VoltajeBlocks.FERMENTADOR.get());
                         output.accept(VoltajeBlocks.GENERADOR_BIO.get());
+                        // v0.14
+                        for (var b : java.util.List.of(VoltajeBlocks.BATERIA_GIGANTE, VoltajeBlocks.BATERIA_GIGANTE_CARCASA,
+                                VoltajeBlocks.BATERIA_GIGANTE_CRISTAL, VoltajeBlocks.BATERIA_GIGANTE_PUERTO, VoltajeBlocks.CELDA_BATERIA,
+                                VoltajeBlocks.CELDA_ANTIMATERIA, VoltajeBlocks.RECEPTOR_SOLAR, VoltajeBlocks.HELIOSTATO,
+                                VoltajeBlocks.MASTIL_AERO, VoltajeBlocks.GONDOLA, VoltajeBlocks.PRESA, VoltajeBlocks.MURO_PRESA,
+                                VoltajeBlocks.COMPUERTA_PRESA, VoltajeBlocks.FUNDICION, VoltajeBlocks.CARCASA_FUNDICION, VoltajeBlocks.MESA_COLADA,
+                                VoltajeBlocks.INYECTOR, VoltajeBlocks.IMAN_ACELERADOR, VoltajeBlocks.TESLA_GIGANTE, VoltajeBlocks.ESPIRA_TESLA,
+                                VoltajeBlocks.TOROIDE_TESLA, VoltajeBlocks.CUPULA, VoltajeBlocks.AMPLIFICADOR_CUPULA, VoltajeBlocks.BOMBA_PETROLEO,
+                                VoltajeBlocks.DESTILACION, VoltajeBlocks.SECCION_DESTILACION, VoltajeBlocks.GENERADOR_GASOLINA,
+                                VoltajeBlocks.PROYECTOR))
+                            output.accept(b.get());
+                        output.accept(VoltajeItems.ANTIMATERIA.get());
+                        output.accept(VoltajeItems.PLASTICO.get());
                     })
                     .build());
 
@@ -394,6 +407,38 @@ public class Voltaje {
                     (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
                             item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
         // Los cables no tienen "block entity": la energía se reparte al momento.
+        // v0.14
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.PUERTO_BATERIA.get(),
+                (be, side) -> be.getEnergyStorage());
+        registerEnergy(event, VoltajeBlockEntityTypes.RECEPTOR_SOLAR.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.GONDOLA.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.PRESA.get());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.FUNDICION.get(), (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.FUNDICION.get(), (be, side) -> be.objetos());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.FUNDICION.get(), (be, side) -> be.fluidos());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.PIEZA.get(), (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.PIEZA.get(), (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.PIEZA.get(), (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.MESA_COLADA.get(), (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.MESA_COLADA.get(), (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.ACELERADOR_PARTICULAS.get(),
+                (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.ACELERADOR_PARTICULAS.get(),
+                (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.TESLA_GIGANTE.get(), (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.CUPULA.get(), (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.BOMBA_PETROLEO.get(), (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.BOMBA_PETROLEO.get(), (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.DESTILACION.get(), (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.DESTILACION.get(), (be, side) -> be.getFluidHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.DESTILACION.get(), (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.GENERADOR_GASOLINA.get(), (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.GENERADOR_GASOLINA.get(), (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.GENERADOR_GASOLINA.get(), (be, side) -> be.getFluidHandler());
+        event.registerBlock(
+                Capabilities.EnergyStorage.BLOCK,
+                (level, pos, state, be, side) -> new CableEnergyHandler(level, pos, side),
+                VoltajeBlocks.MASTIL_AERO.get());
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,
                 (level, pos, state, be, side) -> new CableEnergyHandler(level, pos, side),
