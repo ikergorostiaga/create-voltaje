@@ -107,13 +107,15 @@ def render(models, size=320, yaw=225, pitch=30, frame=0, scale=None, bg=(54,57,6
     N = O.shape[0]
     best_t = np.full(N, np.inf); out = np.zeros((N,4))
     hits = []
-    for (mname, bx, by) in models:
+    for m in models:
+        mname, bx, by = m[:3]
+        off = np.array(m[3], float) if len(m) > 3 else np.zeros(3)  # desplazamiento en píxeles (otro bloque)
         textures, elements = load_model(mname)
         Ms = state_matrix(bx, by)
         for el in elements or []:
             f = np.array(el['from'], float); t = np.array(el['to'], float)
             # transformar rayo a espacio local: primero deshacer rotación de blockstate (alrededor de 8,8,8)
-            Ol = (O - center) @ Ms + center  # inversa de Ms es Ms.T => (Ms.T @ v) = v @ Ms
+            Ol = (O - off - center) @ Ms + center  # inversa de Ms es Ms.T => (Ms.T @ v) = v @ Ms
             Dl = D @ Ms
             r = el.get('rotation')
             if r:

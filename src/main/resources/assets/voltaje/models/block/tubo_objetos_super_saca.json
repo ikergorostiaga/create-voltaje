@@ -4,7 +4,6 @@
   "textures": {
     "particle": "voltaje:block/tubo_objetos_super_nucleo",
     "tubo": "voltaje:block/tubo_objetos_super",
-    "fin": "voltaje:block/tubo_objetos_super_fin",
     "nucleo": "voltaje:block/tubo_objetos_super_nucleo",
     "saca": "voltaje:block/tubo_saca",
     "g": "voltaje:block/tubo_objetos_super_brillo"
@@ -19,7 +18,7 @@
       "to": [
         10,
         10,
-        5
+        8
       ],
       "faces": {
         "east": {
@@ -27,7 +26,7 @@
           "uv": [
             0,
             6,
-            3,
+            6,
             10
           ]
         },
@@ -36,7 +35,7 @@
           "uv": [
             0,
             6,
-            3,
+            6,
             10
           ]
         },
@@ -45,7 +44,7 @@
           "uv": [
             0,
             6,
-            3,
+            6,
             10
           ],
           "rotation": 90
@@ -55,7 +54,7 @@
           "uv": [
             0,
             6,
-            3,
+            6,
             10
           ],
           "rotation": 90
@@ -71,7 +70,7 @@
       "to": [
         10,
         10,
-        5
+        8
       ],
       "faces": {
         "east": {
@@ -79,7 +78,7 @@
           "uv": [
             0,
             6,
-            3,
+            6,
             10
           ],
           "neoforge_data": {
@@ -93,7 +92,7 @@
           "uv": [
             0,
             6,
-            3,
+            6,
             10
           ],
           "neoforge_data": {
@@ -107,7 +106,7 @@
           "uv": [
             0,
             6,
-            3,
+            6,
             10
           ],
           "rotation": 90,
@@ -122,7 +121,7 @@
           "uv": [
             0,
             6,
-            3,
+            6,
             10
           ],
           "rotation": 90,

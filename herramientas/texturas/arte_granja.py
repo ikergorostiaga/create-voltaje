@@ -332,24 +332,21 @@ TUBOS = {
     'tubo_objetos_super': (CYAN, 5),
     'tubo_filtro': (PURPLE, 6),
 }
-# Tubo fino de 4x4 (6..10) con abrazaderas de 6x6 en las uniones, como una tubería de verdad.
-SECCION = {6: 1, 7: 3, 8: 0, 9: -2}   # sombreado de arriba abajo (luz arriba)
+# Tubo fino de 4x4 (6..10), liso en los tramos rectos; la caja de unión (6x6) solo sale en cruces, giros y finales.
+SECCION = {6: -1, 7: 2, 8: 2, 9: -1}   # simétrico: así no se ve en zigzag al girar las piezas
 
 
 def tubo_tex(r, base, fr=None):
+    """Tubo liso a lo largo (las uniones solo se ven en cruces, giros y finales)."""
     t = Tex()
     for x in range(16):
-        junta = x % 8 == 7
         for y in range(16):
             k = SECCION.get(y, 0)
             if fr is not None and y in (7, 8):
                 w = math.sin((x - fr * 2) * 2 * math.pi / 8) * 0.5 + 0.5
                 t.px(x, y, R(r, 6 + round(w * 4) + (1 if y == 7 else 0)))
                 continue
-            c = R(r, base + k - (2 if junta else 0))
-            if y == 7 and (x % 8) in (2, 3):
-                c = lerpc(c, WHITE, 0.25)
-            t.px(x, y, c)
+            t.px(x, y, R(r, base + k))
     return t
 
 
@@ -413,8 +410,20 @@ def tubo_saca():
     return t
 
 
+OPUESTA = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east', 'up': 'down', 'down': 'up'}
+SI = 'conecta|saca'
+
+
+def no_recto():
+    """Condición del núcleo: cualquier cosa que no sea un tramo recto (dos caras opuestas y nada más)."""
+    c = [{d: SI, OPUESTA[d]: 'nada'} for d in OPUESTA]          # final de tubo o giro
+    c += [{'north': SI, 'east': SI}, {'north': SI, 'up': SI}, {'east': SI, 'up': SI}]  # cruces
+    c.append({d: 'nada' for d in OPUESTA})                      # tubo suelto
+    return {'OR': c}
+
+
 def tubo_modelos(n, glow=None):
-    tex = {'particle': V(n + '_nucleo'), 'tubo': V(n), 'fin': V(n + '_fin'), 'nucleo': V(n + '_nucleo'), 'saca': V('tubo_saca')}
+    tex = {'particle': V(n + '_nucleo'), 'tubo': V(n), 'nucleo': V(n + '_nucleo'), 'saca': V('tubo_saca')}
     rt = None
     if glow:
         tex['g'] = V(glow); rt = 'minecraft:cutout'
@@ -422,37 +431,34 @@ def tubo_modelos(n, glow=None):
     def lados(tx, uv, g=False):
         return {'east': fc(tx, uv=uv, glow=g), 'west': fc(tx, uv=uv, glow=g),
                 'up': fc(tx, uv=uv, rot=90, glow=g), 'down': fc(tx, uv=uv, rot=90, glow=g)}
-    abrazadera = box((5, 5, 0), (11, 11, 1), {'north': fc('#fin', 'north', uv=[5, 5, 11, 11]), 'south': fc('#fin', uv=[5, 5, 11, 11]),
-                                             'east': fc('#fin', uv=[0, 0, 1, 2]), 'west': fc('#fin', uv=[0, 0, 1, 2]),
-                                             'up': fc('#fin', uv=[0, 0, 6, 1]), 'down': fc('#fin', uv=[0, 1, 6, 2])})
-    brazo = [box((6, 6, 1), (10, 10, 5), lados('#tubo', [0, 6, 4, 10])), abrazadera]
+    # brazo: del borde del bloque al centro, así dos brazos opuestos forman un tubo liso
+    brazo = [box((6, 6, 0), (10, 10, 8), dict(lados('#tubo', [0, 6, 8, 10]), north=fc('#tubo', 'north', uv=[6, 6, 10, 10])))]
     if glow:
-        brazo.append(box((6, 6, 1), (10, 10, 5), lados('#g', [0, 6, 4, 10], True)))
+        brazo.append(box((6, 6, 0), (10, 10, 8), lados('#g', [0, 6, 8, 10], True)))
     nucleo = [box((5, 5, 5), (11, 11, 11), {f: fc('#nucleo', uv=[5, 5, 11, 11]) for f in FACES})]
-    saca = [box((6, 6, 2), (10, 10, 5), lados('#tubo', [0, 6, 3, 10]))]
+    saca = [box((6, 6, 2), (10, 10, 8), lados('#tubo', [0, 6, 6, 10]))]
     if glow:
-        saca.append(box((6, 6, 2), (10, 10, 5), lados('#g', [0, 6, 3, 10], True)))
+        saca.append(box((6, 6, 2), (10, 10, 8), lados('#g', [0, 6, 6, 10], True)))
     saca.append(box((4, 4, 0), (12, 12, 2), {'north': fc('#saca', 'north', uv=[4, 4, 12, 12]), 'south': fc('#saca', uv=[4, 4, 12, 12]),
                                              'east': fc('#saca', uv=[0, 0, 2, 2]), 'west': fc('#saca', uv=[0, 0, 2, 2]),
                                              'up': fc('#saca', uv=[0, 0, 8, 2]), 'down': fc('#saca', uv=[0, 0, 8, 2])}))
     model(n + '_brazo', block_model(tex, brazo, render_type=rt))
     model(n + '_nucleo', block_model(tex, nucleo))
     model(n + '_saca', block_model(tex, saca, render_type=rt))
-    mp = [{'apply': {'model': f'voltaje:block/{n}_nucleo'}}]
+    # el tubo con filtro enseña siempre su caja (es donde va el filtro)
+    mp = [{'apply': {'model': f'voltaje:block/{n}_nucleo'}} if n == 'tubo_filtro' else
+          {'when': no_recto(), 'apply': {'model': f'voltaje:block/{n}_nucleo'}}]
     rots = {'north': {}, 'east': {'y': 90}, 'south': {'y': 180}, 'west': {'y': 270}, 'up': {'x': 270}, 'down': {'x': 90}}
     for d, r in rots.items():
         mp.append({'when': {d: 'conecta'}, 'apply': dict({'model': f'voltaje:block/{n}_brazo'}, **r)})
         mp.append({'when': {d: 'saca'}, 'apply': dict({'model': f'voltaje:block/{n}_saca'}, **r)})
     blockstate(n, {'multipart': mp})
-    # objeto: tramo recto con abrazaderas en los extremos y la unión en medio
-    it = [box((6, 6, 1), (10, 10, 15), lados('#tubo', [0, 6, 14, 10]))]
-    for z0 in (0, 15):
-        it.append(box((5, 5, z0), (11, 11, z0 + 1), {'north': fc('#fin', uv=[5, 5, 11, 11]), 'south': fc('#fin', uv=[5, 5, 11, 11]),
-                                                     'east': fc('#fin', uv=[0, 0, 1, 2]), 'west': fc('#fin', uv=[0, 0, 1, 2]),
-                                                     'up': fc('#fin', uv=[0, 0, 6, 1]), 'down': fc('#fin', uv=[0, 1, 6, 2])}))
+    # objeto: tramo recto liso con la caja de unión en medio
+    it = [box((6, 6, 0), (10, 10, 16), dict(lados('#tubo', [0, 6, 16, 10]), north=fc('#tubo', uv=[6, 6, 10, 10]),
+                                             south=fc('#tubo', uv=[6, 6, 10, 10])))]
     it.append(box((5, 5, 5), (11, 11, 11), {f: fc('#nucleo', uv=[5, 5, 11, 11]) for f in FACES}))
     if glow:
-        it.append(box((6, 6, 1), (10, 10, 15), lados('#g', [0, 6, 14, 10], True)))
+        it.append(box((6, 6, 0), (10, 10, 16), lados('#g', [0, 6, 16, 10], True)))
     item_model(n, block_model(tex, it, render_type=rt, display={'gui': {'rotation': [30, 45, 0], 'scale': [0.9, 0.9, 0.9]}}))
 
 
@@ -464,10 +470,10 @@ def build_tubos():
             save(strip([tubo_tex(STEEL, 7, f) for f in range(k)]), n, anim={'frametime': 1, 'interpolate': True})
             glow = strip([only_glow(tubo_tex(STEEL, 7, f), lambda x, y: y in (7, 8)) for f in range(k)])
             save(glow, n + '_brillo', anim={'frametime': 1, 'interpolate': True})
-            save(tubo_fin(r, b + 3), n + '_fin'); save(tubo_nucleo(r, b), n + '_nucleo')
+            save(tubo_nucleo(r, b), n + '_nucleo')
             tubo_modelos(n, glow=n + '_brillo')
         else:
-            save(tubo_tex(r, b), n); save(tubo_fin(r, b + 1), n + '_fin'); save(tubo_nucleo(r, b, filtro=(n == 'tubo_filtro')), n + '_nucleo')
+            save(tubo_tex(r, b), n); save(tubo_nucleo(r, b, filtro=(n == 'tubo_filtro')), n + '_nucleo')
             tubo_modelos(n)
 
 

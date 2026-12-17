@@ -3,7 +3,6 @@
   "textures": {
     "particle": "voltaje:block/tubo_objetos_oro_nucleo",
     "tubo": "voltaje:block/tubo_objetos_oro",
-    "fin": "voltaje:block/tubo_objetos_oro_fin",
     "nucleo": "voltaje:block/tubo_objetos_oro_nucleo",
     "saca": "voltaje:block/tubo_saca"
   },
@@ -12,186 +11,68 @@
       "from": [
         6,
         6,
-        1
-      ],
-      "to": [
-        10,
-        10,
-        15
-      ],
-      "faces": {
-        "east": {
-          "texture": "#tubo",
-          "uv": [
-            0,
-            6,
-            14,
-            10
-          ]
-        },
-        "west": {
-          "texture": "#tubo",
-          "uv": [
-            0,
-            6,
-            14,
-            10
-          ]
-        },
-        "up": {
-          "texture": "#tubo",
-          "uv": [
-            0,
-            6,
-            14,
-            10
-          ],
-          "rotation": 90
-        },
-        "down": {
-          "texture": "#tubo",
-          "uv": [
-            0,
-            6,
-            14,
-            10
-          ],
-          "rotation": 90
-        }
-      }
-    },
-    {
-      "from": [
-        5,
-        5,
         0
       ],
       "to": [
-        11,
-        11,
-        1
-      ],
-      "faces": {
-        "north": {
-          "texture": "#fin",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        },
-        "south": {
-          "texture": "#fin",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        },
-        "east": {
-          "texture": "#fin",
-          "uv": [
-            0,
-            0,
-            1,
-            2
-          ]
-        },
-        "west": {
-          "texture": "#fin",
-          "uv": [
-            0,
-            0,
-            1,
-            2
-          ]
-        },
-        "up": {
-          "texture": "#fin",
-          "uv": [
-            0,
-            0,
-            6,
-            1
-          ]
-        },
-        "down": {
-          "texture": "#fin",
-          "uv": [
-            0,
-            1,
-            6,
-            2
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        5,
-        5,
-        15
-      ],
-      "to": [
-        11,
-        11,
+        10,
+        10,
         16
       ],
       "faces": {
-        "north": {
-          "texture": "#fin",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        },
-        "south": {
-          "texture": "#fin",
-          "uv": [
-            5,
-            5,
-            11,
-            11
-          ]
-        },
         "east": {
-          "texture": "#fin",
+          "texture": "#tubo",
           "uv": [
             0,
-            0,
-            1,
-            2
+            6,
+            16,
+            10
           ]
         },
         "west": {
-          "texture": "#fin",
+          "texture": "#tubo",
           "uv": [
             0,
-            0,
-            1,
-            2
+            6,
+            16,
+            10
           ]
         },
         "up": {
-          "texture": "#fin",
+          "texture": "#tubo",
           "uv": [
             0,
-            0,
             6,
-            1
-          ]
+            16,
+            10
+          ],
+          "rotation": 90
         },
         "down": {
-          "texture": "#fin",
+          "texture": "#tubo",
           "uv": [
             0,
-            1,
             6,
-            2
+            16,
+            10
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#tubo",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#tubo",
+          "uv": [
+            6,
+            6,
+            10,
+            10
           ]
         }
       }

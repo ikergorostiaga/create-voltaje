@@ -1,6 +1,54 @@
 {
   "multipart": [
     {
+      "when": {
+        "OR": [
+          {
+            "north": "conecta|saca",
+            "south": "nada"
+          },
+          {
+            "south": "conecta|saca",
+            "north": "nada"
+          },
+          {
+            "east": "conecta|saca",
+            "west": "nada"
+          },
+          {
+            "west": "conecta|saca",
+            "east": "nada"
+          },
+          {
+            "up": "conecta|saca",
+            "down": "nada"
+          },
+          {
+            "down": "conecta|saca",
+            "up": "nada"
+          },
+          {
+            "north": "conecta|saca",
+            "east": "conecta|saca"
+          },
+          {
+            "north": "conecta|saca",
+            "up": "conecta|saca"
+          },
+          {
+            "east": "conecta|saca",
+            "up": "conecta|saca"
+          },
+          {
+            "north": "nada",
+            "south": "nada",
+            "east": "nada",
+            "west": "nada",
+            "up": "nada",
+            "down": "nada"
+          }
+        ]
+      },
       "apply": {
         "model": "voltaje:block/tubo_objetos_super_nucleo"
       }

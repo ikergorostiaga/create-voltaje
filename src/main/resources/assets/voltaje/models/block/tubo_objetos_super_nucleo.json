@@ -3,7 +3,6 @@
   "textures": {
     "particle": "voltaje:block/tubo_objetos_super_nucleo",
     "tubo": "voltaje:block/tubo_objetos_super",
-    "fin": "voltaje:block/tubo_objetos_super_fin",
     "nucleo": "voltaje:block/tubo_objetos_super_nucleo",
     "saca": "voltaje:block/tubo_saca",
     "g": "voltaje:block/tubo_objetos_super_brillo"

@@ -3,7 +3,6 @@
   "textures": {
     "particle": "voltaje:block/tubo_filtro_nucleo",
     "tubo": "voltaje:block/tubo_filtro",
-    "fin": "voltaje:block/tubo_filtro_fin",
     "nucleo": "voltaje:block/tubo_filtro_nucleo",
     "saca": "voltaje:block/tubo_saca"
   },
