@@ -15,6 +15,8 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 @EventBusSubscriber(modid = Voltaje.MOD_ID, value = Dist.CLIENT)
 public class VoltajeClient {
 
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
+
     /** Une cada tipo de pantalla con la clase que la dibuja. */
     @SubscribeEvent
     public static void onRegisterScreens(RegisterMenuScreensEvent event) {
@@ -25,5 +27,44 @@ public class VoltajeClient {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         PonderIndex.addPlugin(new VoltajePonderPlugin());
+    }
+
+    /** Las piezas 3D del jetpack. */
+    @SubscribeEvent
+    public static void onLayerDefinitions(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(com.voltaje.client.JetpackModelo.CAPA, com.voltaje.client.JetpackModelo::crear);
+    }
+
+    /** Puesto en el pecho, el jetpack se dibuja con su modelo 3D en vez de pintado sobre el cuerpo. */
+    @SubscribeEvent
+    public static void onClientExtensions(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event) {
+        event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(net.minecraft.world.entity.LivingEntity entity,
+                    net.minecraft.world.item.ItemStack stack, net.minecraft.world.entity.EquipmentSlot slot,
+                    net.minecraft.client.model.HumanoidModel<?> original) {
+                return com.voltaje.client.JetpackModelo.get();
+            }
+        }, VoltajeItems.JETPACK.get());
+    }
+
+    /** Cambia la capa de los jugadores por una que se esconde con el jetpack puesto, para que se vea. */
+    @SubscribeEvent
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public static void onAddLayers(net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers event) {
+        for (net.minecraft.client.resources.PlayerSkin.Model skin : event.getSkins()) {
+            Object r = event.getSkin(skin);
+            if (!(r instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer renderer))
+                continue;
+            try {
+                java.util.List layers = net.neoforged.fml.util.ObfuscationReflectionHelper.getPrivateValue(
+                        net.minecraft.client.renderer.entity.LivingEntityRenderer.class, renderer, "layers");
+                for (int i = 0; i < layers.size(); i++)
+                    if (layers.get(i).getClass() == net.minecraft.client.renderer.entity.layers.CapeLayer.class)
+                        layers.set(i, new com.voltaje.client.CapaSinJetpack(renderer));
+            } catch (RuntimeException e) {
+                LOGGER.warn("No se pudo cambiar la capa para el jetpack", e);
+            }
+        }
     }
 }

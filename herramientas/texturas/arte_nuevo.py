@@ -325,39 +325,86 @@ def motosierra_icono():
     t.px(2, 13, R(RUBBER, 3)); t.px(1, 12, R(RUBBER, 7))
     return outline(t)
 
+def caja_uv(t, u, v, w, h, d, pint):
+    """Pinta la plantilla de un cubo de modelo de entidad (texOffs u,v; tamaño w,h,d).
+    pint(cara, x, y, ancho, alto) devuelve el color de cada píxel de esa cara."""
+    caras = {'arriba': (u + d, v, w, d), 'abajo': (u + d + w, v, w, d),
+             'oeste': (u, v + d, d, h), 'delante': (u + d, v + d, w, h),
+             'este': (u + d + w, v + d, d, h), 'detras': (u + 2 * d + w, v + d, w, h)}
+    for cara, (x0, y0, cw, ch) in caras.items():
+        for y in range(ch):
+            for x in range(cw):
+                c = pint(cara, x, y, cw, ch)
+                if c is not None:
+                    t.px(x0 + x, y0 + y, c)
+
 def jetpack_armadura():
-    t = Tex(64, 32)
-    # espalda (32..39, 20..31): dos depósitos de latón y toberas
-    for y in range(20, 32):
-        for x in range(32, 40):
-            t.px(x, y, R(STEEL, 4))
-    for tx in (32, 37):
-        for y in range(20, 30):
-            for x in (tx, tx + 1, tx + 2):
-                k = {0: 1, 1: 2, 2: -1}[x - tx]
-                t.px(x, y, R(BRASS, 5 + k))
-        t.hline(tx, tx + 2, 20, R(BRASS, 8)); t.hline(tx, tx + 2, 24, R(COPPER, 5)); t.hline(tx, tx + 2, 29, R(COPPER, 4))
-        t.hline(tx, tx + 2, 30, R(STEEL, 2)); t.hline(tx, tx + 2, 31, R(FIRE, 7))
-    t.vline(35, 21, 28, R(STEEL, 6)); t.vline(36, 21, 28, R(STEEL, 3))
-    t.px(35, 23, R(CYAN, 8)); t.px(36, 23, R(CYAN, 6))
-    # frente (20..27, 20..31): arnés con correas y caja de control
-    for y in range(20, 32):
-        for x in (21, 26):
-            t.px(x, y, R(RUBBER, 4)); 
-    for x in range(21, 27):
-        t.px(x, 25, R(RUBBER, 4))
-    t.rect(22, 24, 25, 26, R(STEEL, 6)); t.hline(22, 25, 24, R(STEEL, 9)); t.px(23, 25, R(CYAN, 8)); t.px(24, 25, R(GREEN, 7))
-    t.px(21, 25, R(BRASS, 7)); t.px(26, 25, R(BRASS, 7))
-    # lados (16..19 y 28..31): correas
-    for y in range(20, 32):
-        t.px(17, y, R(RUBBER, 3)); t.px(30, y, R(RUBBER, 3))
-    for x in range(16, 20): t.px(x, 25, R(RUBBER, 4))
-    for x in range(28, 32): t.px(x, 25, R(RUBBER, 4))
-    # hombros (arriba del cuerpo 20..27, 16..19)
-    for y in range(16, 20):
-        t.px(21, y, R(RUBBER, 5)); t.px(26, y, R(RUBBER, 5))
+    """Textura del modelo 3D del jetpack (JetpackModelo.java): 64x64."""
+    t = Tex(64, 64)
+
+    def placa(cara, x, y, w, h):
+        return R(STEEL, 3 + (1 if (x + y) % 5 == 0 else 0))
+
+    def deposito(cara, x, y, w, h):
+        if cara == 'arriba':
+            return R(BRASS, 8) if (x, y) == (1, 1) else R(BRASS, 6)
+        if cara == 'abajo':
+            return R(STEEL, 2)
+        k = {0: 7, 1: 5, 2: 3}[x] if cara in ('detras', 'delante') else {0: 4, 1: 5, 2: 6}[x]
+        if y in (2, 7):
+            return R(COPPER, k)
+        if y == 0:
+            return R(BRASS, k + 2)
+        if y == h - 1:
+            return R(BRASS, max(1, k - 2))
+        return R(BRASS, k)
+
+    def control(cara, x, y, w, h):
+        if cara == 'detras':
+            if y == 1 and x == 1:
+                return R(CYAN, 9)
+            if y == 1:
+                return R(CYAN, 6)
+            if y == 3 and x == 1:
+                return R(GREEN, 7)
+            if y >= 4:
+                return R(STEEL, 3) if x % 2 == 0 else R(STEEL, 5)
+            return R(STEEL, 7)
+        if cara == 'arriba':
+            return R(STEEL, 9)
+        return R(STEEL, 5 + (1 if y == 0 else 0))
+
+    def tobera(cara, x, y, w, h):
+        if cara == 'abajo':
+            return R(FIRE, 9 if (x + y) % 2 == 0 else 7)
+        if cara == 'arriba':
+            return R(STEEL, 2)
+        return R(STEEL, 6) if y == 0 else R(STEEL, 3)
+
+    def tapon(cara, x, y, w, h):
+        return R(STEEL, 10) if cara == 'arriba' else R(STEEL, 7)
+
+    def cinturon(cara, x, y, w, h):
+        if cara == 'delante' and x in (3, 4):
+            return R(BRASS, 8 if x == 3 else 6)
+        return R(RUBBER, 5 if cara in ('arriba', 'abajo') else 4)
+
+    def tirante(cara, x, y, w, h):
+        if cara == 'delante' and y == 2:
+            return R(BRASS, 7)
+        return R(RUBBER, 4 + (1 if cara == 'arriba' else 0))
+
+    caja_uv(t, 0, 0, 7, 9, 1, placa)
+    caja_uv(t, 0, 16, 3, 10, 3, deposito)
+    caja_uv(t, 16, 16, 3, 10, 3, deposito)
+    caja_uv(t, 32, 0, 3, 6, 2, control)
+    caja_uv(t, 0, 32, 2, 2, 2, tobera)
+    caja_uv(t, 16, 32, 2, 1, 2, tapon)
+    caja_uv(t, 32, 16, 8, 1, 4, cinturon)
+    caja_uv(t, 32, 24, 1, 5, 4, tirante)
     p = os.path.join(OUT, 'textures', 'models', 'armor'); os.makedirs(p, exist_ok=True)
     t.img().save(os.path.join(p, 'jetpack_layer_1.png'))
+    return t
 
 def build_items():
     save(jetpack_icono(), 'jetpack', 'item'); save(motosierra_icono(), 'motosierra', 'item')

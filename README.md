@@ -187,6 +187,7 @@ La llave inglesa de Create sigue sirviendo para girar los bloques en vez de abri
 ## Jetpack eléctrico
 - Póntelo en el pecho y vuela como en creativo mientras tenga carga (25 FE/t volando, guarda 400.000 FE).
 - Se recarga en el Cargador, con la bobina Tesla o con la batería portátil. No te haces daño al caer con él puesto.
+- Se ve en 3D en la espalda (depósitos, toberas y correas). Mientras lo llevas puesto la capa se esconde, como con las élitros.
 
 ## Motosierra eléctrica
 - Hacha eléctrica que tala el árbol entero de un golpe. Agáchate para cortar un solo tronco. Gasta 50 FE por bloque.
