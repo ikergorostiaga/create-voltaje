@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "WHW",
+    "BXB",
+    "SAS"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wheat"
+    },
+    "H": {
+      "item": "minecraft:hay_block"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje:criadora",
+    "count": 1
+  }
+}

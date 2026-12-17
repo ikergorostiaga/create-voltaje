@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "voltaje:tubo_objetos_oro"
+    },
+    {
+      "item": "create:filter"
+    }
+  ],
+  "result": {
+    "id": "voltaje:tubo_filtro",
+    "count": 1
+  }
+}

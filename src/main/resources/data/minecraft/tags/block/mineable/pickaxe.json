@@ -22,6 +22,18 @@
     "voltaje:bomba_electrica",
     "voltaje:pararrayos_electrico",
     "voltaje:generador_geotermico",
-    "voltaje:valla_electrica"
+    "voltaje:valla_electrica",
+    "voltaje:cosechadora",
+    "voltaje:acelerador_cultivos",
+    "voltaje:criadora",
+    "voltaje:esquiladora",
+    "voltaje:taladora",
+    "voltaje:excavadora",
+    "voltaje:tubo_objetos",
+    "voltaje:tubo_objetos_oro",
+    "voltaje:tubo_objetos_super",
+    "voltaje:tubo_filtro",
+    "voltaje:antena_objetos",
+    "voltaje:molino_viento"
   ]
 }

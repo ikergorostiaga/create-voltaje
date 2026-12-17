@@ -74,6 +74,18 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.VALLA.get(), "Valla que da descargas a los monstruos que la tocan (200 FE cada una). La energía pasa de un tramo a otro. A los jugadores no les hace daño.");
         info(registration, VoltajeItems.JETPACK.get(), "Póntelo en el pecho y podrás volar como en creativo mientras tenga carga (25 FE/t volando). Se recarga en el Cargador o con la batería portátil.");
         info(registration, VoltajeItems.MOTOSIERRA.get(), "Hacha eléctrica: tala el árbol entero de un golpe (agáchate para cortar solo un tronco). Gasta 50 FE por bloque.");
+        info(registration, VoltajeBlocks.COSECHADORA.get(), "Recoge los cultivos maduros en 9x9 a su alrededor y los vuelve a plantar. Lo recogido va al inventario pegado. 100 FE por planta. Con redstone se para.");
+        info(registration, VoltajeBlocks.ACELERADOR.get(), "Hace crecer mucho más rápido los cultivos, brotes, caña, cactus y verrugas que tiene en 9x9. Gasta 40 FE/t.");
+        info(registration, VoltajeBlocks.CRIADORA.get(), "Mete comida de animales en ella: da de comer a parejas cercanas (9x9) para que críen. 200 FE por animal. Se para con 16 animales o más.");
+        info(registration, VoltajeBlocks.ESQUILADORA.get(), "Esquila las ovejas cercanas, ordeña vacas si le metes cubos vacíos y recoge lana y huevos del suelo. 150 FE cada vez.");
+        info(registration, VoltajeBlocks.TALADORA.get(), "Planta los brotes que le metas (uno cada 3 bloques, en 9x9) y tala los árboles enteros cuando crecen. 40 FE por bloque.");
+        info(registration, VoltajeBlocks.EXCAVADORA.get(), "Cava todo lo que tiene debajo en 9x9, capa a capa, hasta abajo del todo. Lo que saca va al inventario pegado. 200 FE por bloque. Con redstone se para.");
+        info(registration, VoltajeBlocks.TUBO_COBRE.get(), "Mueve 8 objetos por segundo de un inventario a otro. Clic derecho con la mano vacía: elegir qué hace cada cara (meter, sacar o nada).");
+        info(registration, VoltajeBlocks.TUBO_ORO.get(), "Tubo rápido: mueve 32 objetos cada medio segundo. Clic derecho con la mano vacía: elegir qué hace cada cara.");
+        info(registration, VoltajeBlocks.TUBO_SUPER.get(), "Tubo de final de partida: mueve 64 objetos cada 2 ticks. Clic derecho con la mano vacía: elegir qué hace cada cara.");
+        info(registration, VoltajeBlocks.TUBO_FILTRO.get(), "Tubo que solo deja pasar lo que diga su filtro de Create. Clic derecho: poner el filtro. Agachado + clic derecho: elegir las caras.");
+        info(registration, VoltajeBlocks.ANTENA_OBJETOS.get(), "Manda objetos sin tubos a las antenas receptoras del mismo canal (10 FE por objeto). Clic derecho: canal. Agachado + clic derecho: emisora/receptora.");
+        info(registration, VoltajeBlocks.MOLINO.get(), "Genera energía con el viento: más cuanto más alto (nada bajo Y=64, máximo 60 FE/t desde Y=160) y con más aire libre alrededor. Con lluvia genera más.");
         info(registration, VoltajeItems.CIRCUITO.get(), "Se hace con montaje secuencial sobre una lámina de latón: redstone, pepita de cobre y prensa, 2 vueltas.");
     }
 

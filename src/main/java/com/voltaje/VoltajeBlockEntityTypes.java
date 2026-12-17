@@ -136,6 +136,52 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.VALLA)
             .register();
 
+    public static final BlockEntityEntry<com.voltaje.granja.CosechadoraBlockEntity> COSECHADORA = Voltaje.REGISTRATE
+            .blockEntity("cosechadora", com.voltaje.granja.CosechadoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.COSECHADORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.granja.AceleradorBlockEntity> ACELERADOR = Voltaje.REGISTRATE
+            .blockEntity("acelerador_cultivos", com.voltaje.granja.AceleradorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ACELERADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.granja.CriadoraBlockEntity> CRIADORA = Voltaje.REGISTRATE
+            .blockEntity("criadora", com.voltaje.granja.CriadoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CRIADORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.granja.EsquiladoraBlockEntity> ESQUILADORA = Voltaje.REGISTRATE
+            .blockEntity("esquiladora", com.voltaje.granja.EsquiladoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ESQUILADORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.granja.TaladoraBlockEntity> TALADORA = Voltaje.REGISTRATE
+            .blockEntity("taladora", com.voltaje.granja.TaladoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TALADORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.excavadora.ExcavadoraBlockEntity> EXCAVADORA = Voltaje.REGISTRATE
+            .blockEntity("excavadora", com.voltaje.excavadora.ExcavadoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.EXCAVADORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.tubo.TuboBlockEntity> TUBO = Voltaje.REGISTRATE
+            .blockEntity("tubo_objetos", com.voltaje.tubo.TuboBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TUBO_COBRE, VoltajeBlocks.TUBO_ORO, VoltajeBlocks.TUBO_SUPER, VoltajeBlocks.TUBO_FILTRO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.antenaobj.AntenaObjetosBlockEntity> ANTENA_OBJETOS = Voltaje.REGISTRATE
+            .blockEntity("antena_objetos", com.voltaje.antenaobj.AntenaObjetosBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ANTENA_OBJETOS)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.molino.MolinoBlockEntity> MOLINO = Voltaje.REGISTRATE
+            .blockEntity("molino_viento", com.voltaje.molino.MolinoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.MOLINO)
+            .renderer(() -> com.voltaje.client.MolinoRenderer::new)
+            .register();
+
     public static void register() {
     }
 }

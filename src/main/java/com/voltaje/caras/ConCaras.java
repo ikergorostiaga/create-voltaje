@@ -17,6 +17,20 @@ public interface ConCaras {
     /** Qué hace esa cara del bloque. */
     RolCara rol(BlockState state, Direction cara);
 
+    /** Igual, pero mirando también el mundo (los tubos necesitan saber qué tienen al lado). */
+    default RolCara rol(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state, Direction cara) {
+        return rol(state, cara);
+    }
+
+    /** Si cada cara se cambia por separado (tubos) en vez de girar el bloque entero. */
+    default boolean caraPorCara() {
+        return false;
+    }
+
+    /** Para los bloques cara por cara: pasa esa cara al siguiente modo (o al anterior). Solo en el servidor. */
+    default void ciclar(Level level, BlockPos pos, BlockState state, Direction cara, boolean atras) {
+    }
+
     /** Explicación corta que sale debajo de las caras. */
     String explicacion();
 

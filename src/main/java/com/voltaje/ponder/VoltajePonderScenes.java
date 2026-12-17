@@ -388,4 +388,170 @@ public class VoltajePonderScenes {
         texto(scene, "Con energía, sus cables se iluminan y dan descargas a los monstruos que la tocan", util.vector().topOf(util.grid().at(1, 1, 2)), true);
         texto(scene, "Cada descarga gasta 200 FE. A los jugadores no les hace daño (se puede cambiar en la configuración)", util.vector().topOf(util.grid().at(3, 1, 2)), false);
     }
+
+    // ------------------------------------------------------------ v0.9: granjas, tubos y más
+
+    private static void activar(CreateSceneBuilder scene, BlockPos pos) {
+        scene.world().modifyBlock(pos, st -> st.setValue(com.voltaje.granja.MaquinaGranjaBlock.ACTIVA, true), false);
+    }
+
+    private static net.minecraft.world.entity.Entity animal(net.minecraft.world.level.Level w,
+            net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Entity> tipo, Vec3 donde, float giro) {
+        net.minecraft.world.entity.Entity e = tipo.create(w);
+        if (e != null) {
+            e.setPos(donde);
+            e.setYRot(giro);
+            e.setYHeadRot(giro);
+            e.yRotO = giro;
+        }
+        return e;
+    }
+
+    public static void cosechadora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cosechadora", "Cosechar solo con la Cosechadora");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "La Cosechadora recoge los cultivos maduros que tiene alrededor, en un cuadrado de 9x9", util.vector().topOf(util.grid().at(0, 1, 0)), true);
+        activar(scene, maq);
+        for (int x = 0; x < 5; x++)
+            for (int z = 0; z < 5; z++)
+                if (x != 2 || z != 2)
+                    scene.world().modifyBlock(util.grid().at(x, 1, z),
+                            st -> st.hasProperty(net.minecraft.world.level.block.CropBlock.AGE) ? st.setValue(net.minecraft.world.level.block.CropBlock.AGE, 0) : st, false);
+        texto(scene, "Después vuelve a plantar con una de las semillas que saca, así que el campo nunca se queda vacío", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        texto(scene, "Lo recogido lo mete en el cofre o inventario que tenga pegado. Si no hay, lo guarda dentro", util.vector().topOf(util.grid().at(2, 2, 2)), true);
+        texto(scene, "Gasta 100 FE por planta. Vale para trigo, zanahorias, patatas, remolacha, verrugas, cacao, bayas, calabazas, sandías, caña, cactus y bambú", util.vector().topOf(maq), false);
+    }
+
+    public static void acelerador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("acelerador_cultivos", "Hacer crecer las plantas más rápido");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Acelerador de cultivos hace que las plantas de su alrededor (9x9) crezcan mucho más rápido", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        for (int x = 0; x < 5; x++)
+            for (int z = 0; z < 5; z++)
+                if (x != 2 || z != 2)
+                    scene.world().modifyBlock(util.grid().at(x, 1, z),
+                            st -> st.hasProperty(net.minecraft.world.level.block.CropBlock.AGE) ? st.setValue(net.minecraft.world.level.block.CropBlock.AGE, 5) : st, false);
+        texto(scene, "Funciona con cultivos, brotes de árbol, caña, cactus y verrugas. Gasta 40 FE/t mientras trabaja", util.vector().topOf(util.grid().at(3, 1, 3)), true);
+        texto(scene, "Ponlo junto a una Cosechadora y tendrás una granja que no para", util.vector().topOf(maq), false);
+    }
+
+    public static void criadora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("criadora", "Criar animales con la Criadora");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.COW, util.vector().topOf(util.grid().at(0, 0, 1)), 90));
+        scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.COW, util.vector().topOf(util.grid().at(0, 0, 3)), 120));
+        scene.idle(10);
+        texto(scene, "Mete en la Criadora la comida de los animales: trigo para vacas y ovejas, zanahorias para cerdos, semillas para gallinas...", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Cada poco tiempo da de comer a dos animales iguales que tenga cerca (9x9) para que tengan una cría", util.vector().topOf(util.grid().at(0, 1, 2)), true);
+        scene.world().createEntity(w -> {
+            net.minecraft.world.entity.Entity e = animal(w, net.minecraft.world.entity.EntityType.COW, util.vector().topOf(util.grid().at(1, 0, 2)), 90);
+            if (e instanceof net.minecraft.world.entity.AgeableMob m)
+                m.setAge(-24000);
+            return e;
+        });
+        texto(scene, "Gasta 200 FE por cada animal que alimenta, y se para sola si ya hay 16 animales o más", util.vector().topOf(maq), false);
+    }
+
+    public static void esquiladora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("esquiladora", "Lana y leche con la Esquiladora");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        var oveja = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.SHEEP, util.vector().topOf(util.grid().at(0, 0, 2)), 270));
+        scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.COW, util.vector().topOf(util.grid().at(4, 0, 2)), 90));
+        scene.idle(10);
+        texto(scene, "La Esquiladora esquila sola a las ovejas que tiene cerca (9x9)", util.vector().topOf(util.grid().at(0, 1, 2)), true);
+        activar(scene, maq);
+        scene.world().modifyEntity(oveja, e -> {
+            if (e instanceof net.minecraft.world.entity.animal.Sheep s)
+                s.setSheared(true);
+        });
+        scene.world().createItemEntity(util.vector().topOf(util.grid().at(1, 0, 2)), Vec3.ZERO,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHITE_WOOL, 2));
+        texto(scene, "Si le metes cubos vacíos, también ordeña a las vacas y te da cubos de leche", util.vector().topOf(util.grid().at(4, 1, 2)), true);
+        texto(scene, "Recoge la lana y los huevos que haya por el suelo y lo mete todo en el cofre de al lado. Gasta 150 FE cada vez", util.vector().topOf(util.grid().at(2, 2, 2)), false);
+    }
+
+    public static void taladora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("taladora", "Madera sin parar con la Taladora");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(1, 1, 2);
+        texto(scene, "Pon brotes en la Taladora: los planta a su alrededor, uno cada 3 bloques, a su misma altura", util.vector().topOf(util.grid().at(1, 1, 0)), true);
+        texto(scene, "Usa el acelerador de cultivos o polvo de hueso para que crezcan antes", util.vector().topOf(maq), false);
+        activar(scene, maq);
+        texto(scene, "Cuando un árbol ha crecido, lo tala entero de golpe: troncos y hojas", util.vector().topOf(util.grid().at(3, 4, 2)), true);
+        scene.world().hideSection(util.select().fromTo(2, 1, 1, 4, 5, 3), Direction.UP);
+        scene.idle(15);
+        texto(scene, "La madera, las manzanas y los brotes van al cofre de al lado. Gasta 40 FE por bloque cortado", util.vector().topOf(util.grid().at(1, 2, 2)), false);
+    }
+
+    public static void tubos(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tubos_objetos", "Mover objetos con los Tubos");
+        introTodo(scene, util);
+        BlockPos saca = util.grid().at(1, 1, 2);
+        texto(scene, "Los Tubos de objetos llevan objetos de un inventario a otro, como los cables llevan energía", util.vector().topOf(util.grid().at(2, 1, 2)), true);
+        texto(scene, "La cara azul (con el aro) saca objetos del cofre pegado. Las demás caras que tocan un inventario meten objetos en él", util.vector().blockSurface(saca, Direction.WEST), true);
+        scene.overlay().showControls(util.vector().topOf(saca), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho con la mano vacía abre la pantalla de caras: cada clic cambia esa cara entre meter, sacar o nada", util.vector().topOf(saca), true);
+        texto(scene, "Hay tres niveles: cobre (8 objetos cada segundo), oro (32 cada medio segundo) y superrápido (64 cada 2 ticks)", util.vector().topOf(util.grid().at(3, 1, 2)), true);
+        texto(scene, "El Tubo con filtro solo deja pasar lo que diga el filtro de Create que le pongas dentro (clic derecho para abrirlo)", util.vector().topOf(util.grid().at(2, 1, 2)), false);
+    }
+
+    public static void antenaObjetos(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("antena_objetos", "Mandar objetos sin tubos con la Antena de objetos");
+        introTodo(scene, util);
+        BlockPos emisora = util.grid().at(2, 1, 1);
+        BlockPos receptora = util.grid().at(2, 1, 3);
+        texto(scene, "Lo que entre en una Antena de objetos emisora (con un tubo, una tolva o un embudo)...", util.vector().topOf(emisora), true);
+        texto(scene, "...aparece en las antenas receptoras del mismo canal, que lo meten en el inventario que tengan pegado", util.vector().topOf(receptora), true);
+        scene.overlay().showControls(util.vector().topOf(emisora), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho: cambiar de canal. Agachado + clic derecho: cambiar entre emisora y receptora", util.vector().topOf(emisora), true);
+        texto(scene, "No importa la distancia, pero gasta 10 FE por cada objeto que manda", util.vector().topOf(receptora), false);
+    }
+
+    public static void excavadora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("excavadora", "Cavar una mina entera con la Excavadora");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 2, 2);
+        texto(scene, "La Excavadora cava todo lo que tiene debajo, en un cuadrado de 9x9, capa a capa hasta abajo del todo", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        for (int x = 0; x < 5; x++) {
+            scene.world().destroyBlock(util.grid().at(x, 1, 0));
+            scene.idle(4);
+        }
+        for (int x = 4; x >= 0; x--) {
+            scene.world().destroyBlock(util.grid().at(x, 1, 1));
+            scene.idle(4);
+        }
+        scene.world().hideSection(util.select().fromTo(0, 1, 2, 4, 1, 4), Direction.DOWN);
+        scene.idle(15);
+        texto(scene, "Todo lo que saca va al cofre de encima. Se salta los líquidos, la roca madre y los bloques con inventario", util.vector().topOf(util.grid().at(2, 3, 2)), true);
+        texto(scene, "Gasta 200 FE por bloque. Con una señal de redstone se para", util.vector().topOf(maq), false);
+    }
+
+    public static void molino(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("molino_viento", "Energía del viento con el Molino");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 2, 2);
+        texto(scene, "El Molino de viento genera energía gratis con el viento", util.vector().topOf(maq), true);
+        scene.world().modifyBlockEntityNBT(util.select().position(maq), com.voltaje.molino.MolinoBlockEntity.class,
+                nbt -> nbt.putInt("Generando", 40));
+        scene.world().modifyBlock(util.grid().at(2, 1, 0), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "Cuanto más alto lo pongas, más genera: nada por debajo de Y=64 y el máximo (60 FE/t) a partir de Y=160", util.vector().topOf(maq), true);
+        texto(scene, "Necesita aire alrededor: los bloques que tenga cerca le quitan viento. Con lluvia y tormenta genera más", util.vector().blockSurface(maq, Direction.EAST), true);
+        texto(scene, "Las aspas salen por delante. La energía sale por todas las demás caras", util.vector().topOf(util.grid().at(2, 1, 1)), false);
+    }
 }

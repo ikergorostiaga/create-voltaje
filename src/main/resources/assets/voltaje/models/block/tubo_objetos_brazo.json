@@ -1,0 +1,68 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/tubo_objetos_nucleo",
+    "tubo": "voltaje:block/tubo_objetos",
+    "fin": "voltaje:block/tubo_objetos_fin",
+    "nucleo": "voltaje:block/tubo_objetos_nucleo",
+    "saca": "voltaje:block/tubo_saca"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        5,
+        0
+      ],
+      "to": [
+        11,
+        11,
+        5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#tubo",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#tubo",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#tubo",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#tubo",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#fin",
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}

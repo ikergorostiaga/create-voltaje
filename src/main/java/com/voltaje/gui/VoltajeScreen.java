@@ -26,7 +26,7 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
     protected void init() {
         super.init();
         // La batería tiene un botón para elegir por qué cara sale la energía
-        if (menu.tipo == TipoGui.BATERIA)
+        if (menu.tipo == TipoGui.BATERIA || menu.tipo == TipoGui.TUBO_FILTRO)
             addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.literal("Caras"),
                     b -> com.voltaje.client.PantallaCaras.abrirDesdeMenu(menu.pos))
                     .bounds(leftPos + imageWidth - 50, topPos + 4, 44, 14).build());
@@ -68,7 +68,7 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
         int x = mouseX - leftPos, y = mouseY - topPos;
-        if (x >= BAR_X && x < BAR_X + BAR_W && y >= BAR_Y && y < BAR_Y + BAR_H + 2)
+        if (menu.tipo.tieneEnergia() && x >= BAR_X && x < BAR_X + BAR_W && y >= BAR_Y && y < BAR_Y + BAR_H + 2)
             g.renderTooltip(font, Component.literal(menu.getEnergia() + " / " + menu.getCapacidad() + " FE"), mouseX, mouseY);
     }
 }

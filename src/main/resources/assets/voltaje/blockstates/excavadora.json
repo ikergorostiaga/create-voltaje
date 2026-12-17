@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/excavadora"
+    },
+    "activa=true": {
+      "model": "voltaje:block/excavadora_on"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "voltaje:tubo_objetos_oro"
+    },
+    {
+      "item": "voltaje:tubo_objetos_oro"
+    },
+    {
+      "item": "voltaje:tubo_objetos_oro"
+    },
+    {
+      "item": "voltaje:tubo_objetos_oro"
+    },
+    {
+      "item": "create:polished_rose_quartz"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ],
+  "results": [
+    {
+      "id": "voltaje:tubo_objetos_super",
+      "count": 4
+    }
+  ]
+}

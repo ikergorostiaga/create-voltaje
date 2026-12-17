@@ -127,7 +127,7 @@ public class PantallaCaras extends Screen {
         Set<RolCara> usados = new LinkedHashSet<>();
         for (Celda c : celdas) {
             int x = left + GX + c.col() * PX, y = top + GY + c.fila() * PY;
-            RolCara rol = bloque.rol(st, c.dir());
+            RolCara rol = bloque.rol(minecraft.level, pos, st, c.dir());
             usados.add(rol);
             boolean hover = mouseX >= x && mouseX < x + CW && mouseY >= y && mouseY < y + CH;
             if (hover)
@@ -165,7 +165,9 @@ public class PantallaCaras extends Screen {
             g.drawString(font, line, left + 8, ty, 0xFF404040, false);
             ty += 10;
         }
-        String ayuda = bloque.entradaUnica()
+        String ayuda = bloque.caraPorCara()
+                ? "Haz clic en una cara para cambiar lo que hace (clic derecho: al revés)."
+                : bloque.entradaUnica()
                 ? "Clic izquierdo: poner la salida. Clic derecho: poner la entrada."
                 : "Haz clic en una cara para poner ahí la salida.";
         ty += 2;
@@ -175,7 +177,7 @@ public class PantallaCaras extends Screen {
         }
 
         if (encima != null) {
-            RolCara rol = bloque.rol(st, encima.dir());
+            RolCara rol = bloque.rol(minecraft.level, pos, st, encima.dir());
             g.renderComponentTooltip(font, List.of(
                     Component.literal(encima.nombre() + " (" + Direcciones.nombre(encima.dir()) + ")"),
                     Component.literal(bloque.texto(rol)).withColor(rol.color & 0xFFFFFF)), mouseX, mouseY);

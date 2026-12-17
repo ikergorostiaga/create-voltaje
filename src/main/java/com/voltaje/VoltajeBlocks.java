@@ -23,6 +23,19 @@ import com.voltaje.bomba.BombaElectricaBlock;
 import com.voltaje.pararrayos.PararrayosBlock;
 import com.voltaje.geotermico.GeotermicoBlock;
 import com.voltaje.valla.VallaElectricaBlock;
+import com.voltaje.granja.MaquinaGranjaBlock;
+import com.voltaje.granja.CosechadoraBlockEntity;
+import com.voltaje.granja.AceleradorBlockEntity;
+import com.voltaje.granja.CriadoraBlockEntity;
+import com.voltaje.granja.EsquiladoraBlockEntity;
+import com.voltaje.granja.TaladoraBlockEntity;
+import com.voltaje.excavadora.ExcavadoraBlockEntity;
+import com.voltaje.tubo.TuboBlock;
+import com.voltaje.tubo.TuboFiltroBlock;
+import com.voltaje.tubo.NivelTubo;
+import com.voltaje.antenaobj.AntenaObjetosBlock;
+import com.voltaje.molino.MolinoBlock;
+import com.voltaje.gui.TipoGui;
 
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
@@ -281,6 +294,83 @@ public class VoltajeBlocks {
             .register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */
+    // ---------------------------------------------------------------- v0.9: granjas, tubos y más
+
+    private static <T extends com.voltaje.granja.MaquinaGranja> BlockEntry<MaquinaGranjaBlock<T>> maquina(String nombre,
+            Class<T> clase, java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<? extends T>> tipo,
+            TipoGui gui, MapColor color) {
+        return Voltaje.REGISTRATE
+                .block(nombre, p -> new MaquinaGranjaBlock<T>(p, clase, tipo, gui))
+                .properties(p -> p.mapColor(color)
+                        .strength(3.0f, 6.0f)
+                        .sound(SoundType.METAL)
+                        .lightLevel(MaquinaGranjaBlock::luz)
+                        .requiresCorrectToolForDrops())
+                .item()
+                .build()
+                .register();
+    }
+
+    public static final BlockEntry<MaquinaGranjaBlock<CosechadoraBlockEntity>> COSECHADORA = maquina("cosechadora",
+            CosechadoraBlockEntity.class, () -> VoltajeBlockEntityTypes.COSECHADORA.get(), TipoGui.COSECHADORA, MapColor.COLOR_GREEN);
+    public static final BlockEntry<MaquinaGranjaBlock<AceleradorBlockEntity>> ACELERADOR = maquina("acelerador_cultivos",
+            AceleradorBlockEntity.class, () -> VoltajeBlockEntityTypes.ACELERADOR.get(), null, MapColor.COLOR_GREEN);
+    public static final BlockEntry<MaquinaGranjaBlock<CriadoraBlockEntity>> CRIADORA = maquina("criadora",
+            CriadoraBlockEntity.class, () -> VoltajeBlockEntityTypes.CRIADORA.get(), TipoGui.CRIADORA, MapColor.COLOR_YELLOW);
+    public static final BlockEntry<MaquinaGranjaBlock<EsquiladoraBlockEntity>> ESQUILADORA = maquina("esquiladora",
+            EsquiladoraBlockEntity.class, () -> VoltajeBlockEntityTypes.ESQUILADORA.get(), TipoGui.ESQUILADORA, MapColor.WOOL);
+    public static final BlockEntry<MaquinaGranjaBlock<TaladoraBlockEntity>> TALADORA = maquina("taladora",
+            TaladoraBlockEntity.class, () -> VoltajeBlockEntityTypes.TALADORA.get(), TipoGui.TALADORA, MapColor.WOOD);
+    public static final BlockEntry<MaquinaGranjaBlock<ExcavadoraBlockEntity>> EXCAVADORA = maquina("excavadora",
+            ExcavadoraBlockEntity.class, () -> VoltajeBlockEntityTypes.EXCAVADORA.get(), TipoGui.EXCAVADORA, MapColor.COLOR_ORANGE);
+
+    private static BlockEntry<TuboBlock> tubo(String nombre, NivelTubo nivel, MapColor color) {
+        return Voltaje.REGISTRATE
+                .block(nombre, p -> new TuboBlock(p, nivel))
+                .properties(p -> p.mapColor(color)
+                        .strength(0.5f)
+                        .sound(SoundType.COPPER)
+                        .noOcclusion())
+                .item()
+                .build()
+                .register();
+    }
+
+    public static final BlockEntry<TuboBlock> TUBO_COBRE = tubo("tubo_objetos", NivelTubo.COBRE, MapColor.COLOR_ORANGE);
+    public static final BlockEntry<TuboBlock> TUBO_ORO = tubo("tubo_objetos_oro", NivelTubo.ORO, MapColor.GOLD);
+    public static final BlockEntry<TuboBlock> TUBO_SUPER = tubo("tubo_objetos_super", NivelTubo.SUPER, MapColor.COLOR_CYAN);
+    public static final BlockEntry<TuboFiltroBlock> TUBO_FILTRO = Voltaje.REGISTRATE
+            .block("tubo_filtro", TuboFiltroBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_PURPLE)
+                    .strength(0.5f)
+                    .sound(SoundType.COPPER)
+                    .noOcclusion())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<AntenaObjetosBlock> ANTENA_OBJETOS = Voltaje.REGISTRATE
+            .block("antena_objetos", AntenaObjetosBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<MolinoBlock> MOLINO = Voltaje.REGISTRATE
+            .block("molino_viento", MolinoBlock::new)
+            .properties(p -> p.mapColor(MapColor.WOOL)
+                    .strength(2.5f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
     public static void register() {
     }
 }

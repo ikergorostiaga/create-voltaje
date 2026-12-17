@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " W ",
+    "WDW",
+    " A "
+  ],
+  "key": {
+    "W": {
+      "item": "create:white_sail"
+    },
+    "D": {
+      "item": "voltaje:dinamo"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje:molino_viento",
+    "count": 1
+  }
+}

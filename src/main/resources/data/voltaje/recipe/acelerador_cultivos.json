@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " L ",
+    "HXH",
+    "SAS"
+  ],
+  "key": {
+    "L": {
+      "item": "voltaje:lampara_electrica"
+    },
+    "H": {
+      "item": "minecraft:bone_block"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje:acelerador_cultivos",
+    "count": 1
+  }
+}

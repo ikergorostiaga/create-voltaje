@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/cosechadora"
+    },
+    "activa=true": {
+      "model": "voltaje:block/cosechadora_on"
+    }
+  }
+}

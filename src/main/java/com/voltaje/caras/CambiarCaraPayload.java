@@ -56,6 +56,11 @@ public record CambiarCaraPayload(BlockPos pos, Direction cara, boolean entrada) 
             BlockState state = level.getBlockState(pos);
             if (!(state.getBlock() instanceof ConCaras bloque))
                 return;
+            if (bloque.caraPorCara()) {
+                bloque.ciclar(level, pos, state, msg.cara(), msg.entrada());
+                level.playSound(null, pos, SoundEvents.ITEM_FRAME_ROTATE_ITEM, SoundSource.BLOCKS, 0.8f, 1.3f);
+                return;
+            }
             if (msg.entrada() && !bloque.entradaUnica())
                 return;
             Direction salida = msg.entrada() ? msg.cara().getOpposite() : msg.cara();

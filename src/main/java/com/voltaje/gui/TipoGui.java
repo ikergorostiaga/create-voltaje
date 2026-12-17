@@ -16,7 +16,33 @@ public enum TipoGui {
     BATERIA("bateria", List.of(new Hueco(80, 35, false)), -1, -1),
     TESLA("bobina_tesla", List.of(new Hueco(80, 35, false)), -1, -1),
     GENERADOR("generador_combustion", List.of(new Hueco(80, 53, false)), -1, -1, 81, 35),
-    CARGADOR("cargador", List.of(new Hueco(80, 35, false)), -1, -1);
+    CARGADOR("cargador", List.of(new Hueco(80, 35, false)), -1, -1),
+    COSECHADORA("cosechadora", rejilla(62, true), -1, -1),
+    CRIADORA("criadora", rejilla(62, false), -1, -1),
+    ESQUILADORA("esquiladora", junta(List.of(new Hueco(44, 26, false), new Hueco(44, 44, false)), rejilla(98, true)), -1, -1),
+    TALADORA("taladora", junta(List.of(new Hueco(44, 17, false), new Hueco(44, 35, false), new Hueco(44, 53, false)), rejilla(98, true)), -1, -1),
+    EXCAVADORA("excavadora", rejilla(62, true), -1, -1),
+    TUBO_FILTRO("tubo_filtro", List.of(new Hueco(80, 35, false)), -1, -1);
+
+    /** 9 huecos en un cuadrado de 3x3 que empieza en x (y=17). */
+    private static List<Hueco> rejilla(int x, boolean salida) {
+        java.util.ArrayList<Hueco> l = new java.util.ArrayList<>();
+        for (int r = 0; r < 3; r++)
+            for (int c = 0; c < 3; c++)
+                l.add(new Hueco(x + 18 * c, 17 + 18 * r, salida));
+        return l;
+    }
+
+    private static List<Hueco> junta(List<Hueco> a, List<Hueco> b) {
+        java.util.ArrayList<Hueco> l = new java.util.ArrayList<>(a);
+        l.addAll(b);
+        return l;
+    }
+
+    /** Si enseña la barra de energía (el tubo con filtro no gasta). */
+    public boolean tieneEnergia() {
+        return this != TUBO_FILTRO;
+    }
 
     /** Un hueco para objetos. Los de salida no aceptan que el jugador meta cosas. */
     public record Hueco(int x, int y, boolean salida) {

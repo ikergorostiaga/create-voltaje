@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/taladora"
+    },
+    "activa=true": {
+      "model": "voltaje:block/taladora_on"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_nucleo"
+      }
+    },
+    {
+      "when": {
+        "north": "conecta"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_brazo"
+      }
+    },
+    {
+      "when": {
+        "north": "saca"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_saca"
+      }
+    },
+    {
+      "when": {
+        "east": "conecta"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_brazo",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "saca"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_saca",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "conecta"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_brazo",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "saca"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_saca",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "conecta"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_brazo",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "saca"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_saca",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "conecta"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_brazo",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "saca"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_saca",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "conecta"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_brazo",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "saca"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_objetos_oro_saca",
+        "x": 90
+      }
+    }
+  ]
+}

@@ -70,6 +70,28 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue MOTOSIERRA_CAPACITY;
     public static final ModConfigSpec.IntValue MOTOSIERRA_FE_PER_BLOCK;
     public static final ModConfigSpec.IntValue MOTOSIERRA_MAX_TRONCOS;
+    public static final ModConfigSpec.IntValue GRANJA_RADIO;
+    public static final ModConfigSpec.IntValue COSECHADORA_FE_POR_COSECHA;
+    public static final ModConfigSpec.IntValue ACELERADOR_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ACELERADOR_TICKS_EXTRA;
+    public static final ModConfigSpec.IntValue CRIADORA_FE_POR_COMIDA;
+    public static final ModConfigSpec.IntValue CRIADORA_MAX_ANIMALES;
+    public static final ModConfigSpec.IntValue ESQUILADORA_FE_POR_USO;
+    public static final ModConfigSpec.IntValue TALADORA_FE_POR_BLOQUE;
+    public static final ModConfigSpec.IntValue TALADORA_MAX_BLOQUES;
+    public static final ModConfigSpec.IntValue TUBO_COBRE_OBJETOS;
+    public static final ModConfigSpec.IntValue TUBO_COBRE_TICKS;
+    public static final ModConfigSpec.IntValue TUBO_ORO_OBJETOS;
+    public static final ModConfigSpec.IntValue TUBO_ORO_TICKS;
+    public static final ModConfigSpec.IntValue TUBO_SUPER_OBJETOS;
+    public static final ModConfigSpec.IntValue TUBO_SUPER_TICKS;
+    public static final ModConfigSpec.IntValue ANTENA_OBJETOS_FE_POR_OBJETO;
+    public static final ModConfigSpec.IntValue EXCAVADORA_FE_POR_BLOQUE;
+    public static final ModConfigSpec.IntValue EXCAVADORA_TICKS_POR_BLOQUE;
+    public static final ModConfigSpec.IntValue EXCAVADORA_RADIO;
+    public static final ModConfigSpec.IntValue MOLINO_FE_MAX;
+    public static final ModConfigSpec.IntValue MOLINO_ALTURA_MIN;
+    public static final ModConfigSpec.IntValue MOLINO_ALTURA_MAX;
     public static final ModConfigSpec.IntValue VALLA_FE_PER_DESCARGA;
     public static final ModConfigSpec.DoubleValue VALLA_DAMAGE;
     public static final ModConfigSpec.BooleanValue VALLA_DANA_JUGADORES;
@@ -203,6 +225,40 @@ public class VoltajeConfig {
         VALLA_FE_PER_DESCARGA = b.comment("FE que gasta cada descarga").defineInRange("fePorDescarga", 200, 0, Integer.MAX_VALUE);
         VALLA_DAMAGE = b.comment("Dano de cada descarga (2 = un corazon)").defineInRange("dano", 4.0, 0.0, 1000.0);
         VALLA_DANA_JUGADORES = b.comment("Si tambien da descargas a los jugadores").define("danaJugadores", false);
+        b.pop();
+
+        b.push("granjas");
+        GRANJA_RADIO = b.comment("Radio del area de las maquinas de granja (4 = un cuadrado de 9x9)").defineInRange("radio", 4, 1, 16);
+        COSECHADORA_FE_POR_COSECHA = b.comment("FE por cada cultivo cosechado").defineInRange("cosechadoraFePorCosecha", 100, 0, Integer.MAX_VALUE);
+        ACELERADOR_FE_PER_TICK = b.comment("FE por tick que gasta el acelerador de cultivos").defineInRange("aceleradorFePorTick", 40, 0, Integer.MAX_VALUE);
+        ACELERADOR_TICKS_EXTRA = b.comment("Cuantos 'ticks de crecimiento' extra reparte el acelerador cada tick").defineInRange("aceleradorTicksExtra", 6, 1, 200);
+        CRIADORA_FE_POR_COMIDA = b.comment("FE por cada animal alimentado").defineInRange("criadoraFePorComida", 200, 0, Integer.MAX_VALUE);
+        CRIADORA_MAX_ANIMALES = b.comment("La criadora para cuando hay estos animales en su area").defineInRange("criadoraMaxAnimales", 16, 2, 256);
+        ESQUILADORA_FE_POR_USO = b.comment("FE por cada oveja esquilada o cubo ordenado").defineInRange("esquiladoraFePorUso", 150, 0, Integer.MAX_VALUE);
+        TALADORA_FE_POR_BLOQUE = b.comment("FE por cada bloque de arbol cortado").defineInRange("taladoraFePorBloque", 40, 0, Integer.MAX_VALUE);
+        TALADORA_MAX_BLOQUES = b.comment("Bloques maximos de un arbol").defineInRange("taladoraMaxBloques", 256, 1, 4096);
+        b.pop();
+
+        b.push("tubos_objetos");
+        TUBO_COBRE_OBJETOS = b.comment("Objetos que mueve el tubo de cobre cada vez").defineInRange("cobreObjetos", 8, 1, 64);
+        TUBO_COBRE_TICKS = b.comment("Ticks entre cada movimiento del tubo de cobre").defineInRange("cobreTicks", 20, 1, 200);
+        TUBO_ORO_OBJETOS = b.comment("Objetos que mueve el tubo de oro cada vez").defineInRange("oroObjetos", 32, 1, 64);
+        TUBO_ORO_TICKS = b.comment("Ticks entre cada movimiento del tubo de oro").defineInRange("oroTicks", 10, 1, 200);
+        TUBO_SUPER_OBJETOS = b.comment("Objetos que mueve el tubo superconductor cada vez").defineInRange("superObjetos", 64, 1, 64);
+        TUBO_SUPER_TICKS = b.comment("Ticks entre cada movimiento del tubo superconductor").defineInRange("superTicks", 2, 1, 200);
+        ANTENA_OBJETOS_FE_POR_OBJETO = b.comment("FE que gasta la antena de objetos por cada objeto enviado").defineInRange("antenaFePorObjeto", 10, 0, Integer.MAX_VALUE);
+        b.pop();
+
+        b.push("excavadora");
+        EXCAVADORA_FE_POR_BLOQUE = b.comment("FE por cada bloque excavado").defineInRange("fePorBloque", 200, 0, Integer.MAX_VALUE);
+        EXCAVADORA_TICKS_POR_BLOQUE = b.comment("Ticks que tarda en excavar cada bloque").defineInRange("ticksPorBloque", 4, 1, 200);
+        EXCAVADORA_RADIO = b.comment("Radio del area que excava (4 = un cuadrado de 9x9)").defineInRange("radio", 4, 1, 16);
+        b.pop();
+
+        b.push("molino_viento");
+        MOLINO_FE_MAX = b.comment("FE por tick a la altura maxima y con el cielo despejado alrededor").defineInRange("feMaximo", 60, 0, Integer.MAX_VALUE);
+        MOLINO_ALTURA_MIN = b.comment("Por debajo de esta altura no genera nada").defineInRange("alturaMinima", 64, -64, 320);
+        MOLINO_ALTURA_MAX = b.comment("A partir de esta altura genera el maximo").defineInRange("alturaMaxima", 160, -64, 320);
         b.pop();
 
         SPEC = b.build();

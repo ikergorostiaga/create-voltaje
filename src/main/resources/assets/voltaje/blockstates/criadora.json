@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/criadora"
+    },
+    "activa=true": {
+      "model": "voltaje:block/criadora_on"
+    }
+  }
+}

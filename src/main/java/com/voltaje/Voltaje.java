@@ -61,6 +61,18 @@ public class Voltaje {
                         output.accept(VoltajeBlocks.PARARRAYOS.get());
                         output.accept(VoltajeBlocks.GEOTERMICO.get());
                         output.accept(VoltajeBlocks.VALLA.get());
+                        output.accept(VoltajeBlocks.COSECHADORA.get());
+                        output.accept(VoltajeBlocks.ACELERADOR.get());
+                        output.accept(VoltajeBlocks.CRIADORA.get());
+                        output.accept(VoltajeBlocks.ESQUILADORA.get());
+                        output.accept(VoltajeBlocks.TALADORA.get());
+                        output.accept(VoltajeBlocks.TUBO_COBRE.get());
+                        output.accept(VoltajeBlocks.TUBO_ORO.get());
+                        output.accept(VoltajeBlocks.TUBO_SUPER.get());
+                        output.accept(VoltajeBlocks.TUBO_FILTRO.get());
+                        output.accept(VoltajeBlocks.ANTENA_OBJETOS.get());
+                        output.accept(VoltajeBlocks.EXCAVADORA.get());
+                        output.accept(VoltajeBlocks.MOLINO.get());
                         output.accept(VoltajeItems.BATERIA_PORTATIL.get());
                         output.accept(VoltajeItems.TALADRO.get());
                         output.accept(VoltajeItems.MOTOSIERRA.get());
@@ -72,6 +84,8 @@ public class Voltaje {
 
     public Voltaje(IEventBus modEventBus, ModContainer modContainer) {
         REGISTRATE.registerEventListeners(modEventBus);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
+            com.voltaje.client.VoltajePartials.init();
 
         VoltajeBlocks.register();
         VoltajeBlockEntityTypes.register();
@@ -188,6 +202,21 @@ public class Voltaje {
                         VoltajeItems.MOTOSIERRA.get().getCapacidad(),
                         VoltajeItems.MOTOSIERRA.get().getMaxTransferencia(), 0),
                 VoltajeItems.MOTOSIERRA.get());
+        // v0.9: granjas, excavadora, tubos, antena de objetos y molino
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.COSECHADORA.get(), VoltajeBlockEntityTypes.ACELERADOR.get(),
+                VoltajeBlockEntityTypes.CRIADORA.get(), VoltajeBlockEntityTypes.ESQUILADORA.get(),
+                VoltajeBlockEntityTypes.TALADORA.get(), VoltajeBlockEntityTypes.EXCAVADORA.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
+        }
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.TUBO.get(),
+                (be, side) -> be.getEntrada(side));
+        registerEnergy(event, VoltajeBlockEntityTypes.ANTENA_OBJETOS.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.ANTENA_OBJETOS.get(),
+                (be, side) -> be.getItemHandler());
+        registerEnergy(event, VoltajeBlockEntityTypes.MOLINO.get());
         // Los cables no tienen "block entity": la energía se reparte al momento.
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,

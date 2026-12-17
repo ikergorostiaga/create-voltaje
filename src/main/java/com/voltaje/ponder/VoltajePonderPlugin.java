@@ -61,5 +61,23 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("generador_geotermico", VoltajePonderScenes::geotermico);
         h.forComponents(VoltajeBlocks.VALLA)
                 .addStoryBoard("valla_electrica", VoltajePonderScenes::valla);
+        h.forComponents(VoltajeBlocks.COSECHADORA)
+                .addStoryBoard("cosechadora", VoltajePonderScenes::cosechadora);
+        h.forComponents(VoltajeBlocks.ACELERADOR)
+                .addStoryBoard("acelerador_cultivos", VoltajePonderScenes::acelerador);
+        h.forComponents(VoltajeBlocks.CRIADORA)
+                .addStoryBoard("criadora", VoltajePonderScenes::criadora);
+        h.forComponents(VoltajeBlocks.ESQUILADORA)
+                .addStoryBoard("esquiladora", VoltajePonderScenes::esquiladora);
+        h.forComponents(VoltajeBlocks.TALADORA)
+                .addStoryBoard("taladora", VoltajePonderScenes::taladora);
+        h.forComponents(VoltajeBlocks.TUBO_COBRE, VoltajeBlocks.TUBO_ORO, VoltajeBlocks.TUBO_SUPER, VoltajeBlocks.TUBO_FILTRO)
+                .addStoryBoard("tubos_objetos", VoltajePonderScenes::tubos);
+        h.forComponents(VoltajeBlocks.ANTENA_OBJETOS)
+                .addStoryBoard("antena_objetos", VoltajePonderScenes::antenaObjetos);
+        h.forComponents(VoltajeBlocks.EXCAVADORA)
+                .addStoryBoard("excavadora", VoltajePonderScenes::excavadora);
+        h.forComponents(VoltajeBlocks.MOLINO)
+                .addStoryBoard("molino_viento", VoltajePonderScenes::molino);
     }
 }

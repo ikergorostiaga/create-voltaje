@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/esquiladora"
+    },
+    "activa=true": {
+      "model": "voltaje:block/esquiladora_on"
+    }
+  }
+}

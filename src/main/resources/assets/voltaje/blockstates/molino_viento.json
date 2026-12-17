@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje:block/molino_viento"
+    },
+    "facing=east": {
+      "model": "voltaje:block/molino_viento",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje:block/molino_viento",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje:block/molino_viento",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/tubo_filtro_nucleo",
+    "tubo": "voltaje:block/tubo_filtro",
+    "fin": "voltaje:block/tubo_filtro_fin",
+    "nucleo": "voltaje:block/tubo_filtro_nucleo",
+    "saca": "voltaje:block/tubo_saca"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        5,
+        0
+      ],
+      "to": [
+        11,
+        11,
+        5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#tubo",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#tubo",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#tubo",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ],
+          "rotation": 90
+        },
+        "down": {
+          "texture": "#tubo",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ],
+          "rotation": 90
+        },
+        "north": {
+          "texture": "#fin",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        0
+      ],
+      "to": [
+        12,
+        12,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#saca",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#saca",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#saca",
+          "uv": [
+            4,
+            4,
+            6,
+            12
+          ]
+        },
+        "west": {
+          "texture": "#saca",
+          "uv": [
+            4,
+            4,
+            6,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#saca",
+          "uv": [
+            4,
+            4,
+            12,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#saca",
+          "uv": [
+            4,
+            4,
+            12,
+            6
+          ]
+        }
+      }
+    }
+  ]
+}

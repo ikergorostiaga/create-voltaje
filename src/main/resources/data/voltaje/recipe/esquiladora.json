@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ZXZ",
+    "KBK",
+    "SAS"
+  ],
+  "key": {
+    "Z": {
+      "item": "minecraft:shears"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "K": {
+      "item": "minecraft:bucket"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "create:andesite_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje:esquiladora",
+    "count": 1
+  }
+}

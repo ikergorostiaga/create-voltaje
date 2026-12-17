@@ -192,6 +192,41 @@ La llave inglesa de Create sigue sirviendo para girar los bloques en vez de abri
 ## Motosierra eléctrica
 - Hacha eléctrica que tala el árbol entero de un golpe. Agáchate para cortar un solo tronco. Gasta 50 FE por bloque.
 
+## Granjas (v0.9)
+Todas trabajan en un cuadrado de 9x9 a su alrededor, se paran con redstone y meten lo que consiguen en el
+cofre o inventario que tengan pegado (o lo guardan dentro; clic derecho para ver su pantalla).
+- **Cosechadora eléctrica**: recoge los cultivos maduros y los vuelve a plantar. Trigo, zanahorias, patatas,
+  remolacha, verrugas, cacao, bayas, calabazas, sandías, caña, cactus y bambú. 100 FE por planta.
+- **Acelerador de cultivos**: hace crecer mucho más rápido cultivos, brotes, caña, cactus y verrugas. 40 FE/t.
+- **Criadora de animales**: métele la comida (trigo, zanahorias, semillas...) y da de comer a parejas para que
+  críen. 200 FE por animal. Se para sola si ya hay 16 animales o más.
+- **Esquiladora y ordeñadora**: esquila ovejas, ordeña vacas si le metes cubos vacíos y recoge lana y huevos
+  del suelo. 150 FE cada vez.
+- **Taladora automática**: planta los brotes que le metas (uno cada 3 bloques, a su altura) y tala los árboles
+  enteros cuando crecen. 40 FE por bloque.
+
+## Excavadora eléctrica
+- Cava todo lo que tiene debajo en 9x9, capa a capa, hasta abajo del todo. Se salta líquidos, roca madre y
+  bloques con inventario. 200 FE por bloque. Lo que saca va al inventario pegado.
+
+## Tubos de objetos
+- Llevan objetos de un inventario a otro. La cara con el aro azul **saca** del inventario pegado y las demás
+  caras que tocan un inventario **meten** en él.
+- Clic derecho con la mano vacía abre la pantalla de caras: cada clic en una cara la cambia entre meter, sacar
+  o nada (clic derecho, al revés). Entre dos tubos, el clic corta o vuelve a unir la conexión.
+- Tres niveles: cobre (8 objetos por segundo), oro (32 cada medio segundo) y superrápido (64 cada 2 ticks).
+- **Tubo con filtro**: solo deja pasar lo que diga el filtro de Create que le pongas (clic derecho para abrirlo;
+  agachado + clic derecho para las caras).
+
+## Antena de objetos
+- Lo que entra en una antena emisora (con un tubo, tolva o embudo) aparece en las receptoras del mismo canal,
+  que lo meten en el inventario pegado. Sin límite de distancia, 10 FE por objeto.
+- Clic derecho: canal. Agachado + clic derecho: emisora o receptora.
+
+## Molino de viento
+- Genera energía con el viento: nada por debajo de Y=64 y el máximo (60 FE/t) desde Y=160. Necesita aire
+  alrededor y con lluvia o tormenta genera más. Las aspas salen por delante; la energía, por las demás caras.
+
 ## Display Link de Create
 - Pon un Display Link de Create mirando a una batería, dínamo, motor o generador y mostrará su energía en
   una pantalla o tablón (barra, porcentaje, FE guardados o capacidad).

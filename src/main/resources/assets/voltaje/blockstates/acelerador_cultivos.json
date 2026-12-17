@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/acelerador_cultivos"
+    },
+    "activa=true": {
+      "model": "voltaje:block/acelerador_cultivos_on"
+    }
+  }
+}
