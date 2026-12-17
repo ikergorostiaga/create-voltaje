@@ -86,6 +86,7 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue TUBO_SUPER_OBJETOS;
     public static final ModConfigSpec.IntValue TUBO_SUPER_TICKS;
     public static final ModConfigSpec.IntValue ANTENA_OBJETOS_FE_POR_OBJETO;
+    public static final ModConfigSpec.IntValue ANTENA_OBJETOS_ALCANCE;
     public static final ModConfigSpec.IntValue EXCAVADORA_FE_POR_BLOQUE;
     public static final ModConfigSpec.IntValue EXCAVADORA_TICKS_POR_BLOQUE;
     public static final ModConfigSpec.IntValue EXCAVADORA_RADIO;
@@ -247,6 +248,7 @@ public class VoltajeConfig {
         TUBO_SUPER_OBJETOS = b.comment("Objetos que mueve el tubo superconductor cada vez").defineInRange("superObjetos", 64, 1, 64);
         TUBO_SUPER_TICKS = b.comment("Ticks entre cada movimiento del tubo superconductor").defineInRange("superTicks", 2, 1, 200);
         ANTENA_OBJETOS_FE_POR_OBJETO = b.comment("FE que gasta la antena de objetos por cada objeto enviado").defineInRange("antenaFePorObjeto", 10, 0, Integer.MAX_VALUE);
+        ANTENA_OBJETOS_ALCANCE = b.comment("Distancia maxima de la antena de objetos (0 = sin limite en la misma dimension)").defineInRange("antenaObjetosAlcance", 0, 0, 1_000_000);
         b.pop();
 
         b.push("excavadora");

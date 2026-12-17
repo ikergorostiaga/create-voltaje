@@ -119,7 +119,7 @@ public class AntenaObjetosBlockEntity extends SmartBlockEntity implements IHaveG
     /** Emisora: reparte lo que tiene entre las receptoras de su canal. */
     private void enviar() {
         Map<BlockPos, Long> lista = RECEPTORAS.getOrDefault(level, Map.of()).getOrDefault(canal, Map.of());
-        int range = VoltajeConfig.get(VoltajeConfig.ANTENA_RANGE);
+        int range = VoltajeConfig.get(VoltajeConfig.ANTENA_OBJETOS_ALCANCE);
         long now = level.getGameTime();
         lista.entrySet().removeIf(e -> now - e.getValue() > 5);
         List<AntenaObjetosBlockEntity> destinos = new ArrayList<>();
@@ -132,6 +132,7 @@ public class AntenaObjetosBlockEntity extends SmartBlockEntity implements IHaveG
         if (destinos.isEmpty())
             return;
         destinos.sort((a, b) -> a.worldPosition.compareTo(b.worldPosition));
+        aspirar();
         int fe = VoltajeConfig.get(VoltajeConfig.ANTENA_OBJETOS_FE_POR_OBJETO);
         int cupo = 16;
         for (int slot = 0; slot < buffer.getSlots() && cupo > 0; slot++) {
@@ -153,6 +154,35 @@ public class AntenaObjetosBlockEntity extends SmartBlockEntity implements IHaveG
                 cupo -= n;
                 turno = (turno + k + 1) % destinos.size();
                 sim = resto;
+            }
+        }
+    }
+
+    /** Emisora: saca objetos de los cofres e inventarios que tenga pegados (hasta 16 cada vez). */
+    private void aspirar() {
+        int cupo = 16;
+        for (Direction d : Direction.values()) {
+            if (cupo <= 0)
+                return;
+            BlockPos n = worldPosition.relative(d);
+            if (level.getBlockEntity(n) instanceof AntenaObjetosBlockEntity)
+                continue;
+            IItemHandler src = level.getCapability(Capabilities.ItemHandler.BLOCK, n, d.getOpposite());
+            if (src == null)
+                continue;
+            for (int i = 0; i < src.getSlots() && cupo > 0; i++) {
+                ItemStack sim = src.extractItem(i, cupo, true);
+                if (sim.isEmpty())
+                    continue;
+                ItemStack resto = ItemHandlerHelper.insertItemStacked(buffer, sim, true);
+                int n2 = sim.getCount() - resto.getCount();
+                if (n2 <= 0)
+                    continue;
+                ItemStack real = src.extractItem(i, n2, false);
+                ItemStack sobra = ItemHandlerHelper.insertItemStacked(buffer, real, false);
+                if (!sobra.isEmpty())
+                    src.insertItem(i, sobra, false);
+                cupo -= real.getCount() - sobra.getCount();
             }
         }
     }

@@ -211,7 +211,8 @@ cofre o inventario que tengan pegado (o lo guardan dentro; clic derecho para ver
 
 ## Tubos de objetos
 - Llevan objetos de un inventario a otro. La cara con el aro azul **saca** del inventario pegado y las demás
-  caras que tocan un inventario **meten** en él.
+  caras que tocan un inventario **meten** en él. Si colocas el tubo haciendo clic en un cofre, esa cara ya
+  sale puesta en sacar.
 - Clic derecho con la mano vacía abre la pantalla de caras: cada clic en una cara la cambia entre meter, sacar
   o nada (clic derecho, al revés). Entre dos tubos, el clic corta o vuelve a unir la conexión.
 - Tres niveles: cobre (8 objetos por segundo), oro (32 cada medio segundo) y superrápido (64 cada 2 ticks).
@@ -220,8 +221,9 @@ cofre o inventario que tengan pegado (o lo guardan dentro; clic derecho para ver
   agachado + clic derecho para las caras).
 
 ## Antena de objetos
-- Lo que entra en una antena emisora (con un tubo, tolva o embudo) aparece en las receptoras del mismo canal,
-  que lo meten en el inventario pegado. Sin límite de distancia, 10 FE por objeto.
+- La antena emisora saca los objetos del cofre que tenga pegado (o le llegan por un tubo, tolva o embudo) y
+  aparecen en las receptoras del mismo canal, que los meten en el inventario pegado. Sin límite de distancia
+  (en la misma dimensión), 10 FE por objeto.
 - Clic derecho: canal. Agachado + clic derecho: emisora o receptora.
 
 ## Molino de viento

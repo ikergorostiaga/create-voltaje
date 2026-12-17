@@ -106,6 +106,15 @@ public class TuboBlock extends Block implements IBE<TuboBlockEntity>, ConCaras {
         BlockState st = defaultBlockState();
         for (Direction d : Direction.values())
             st = st.setValue(PROPS.get(d), calcular(context.getLevel(), context.getClickedPos(), st, d));
+        // Si lo pones haciendo clic en un cofre (o en otro inventario), esa cara saca de él
+        Direction hacia = context.getClickedFace().getOpposite();
+        if (st.getValue(PROPS.get(hacia)) == ModoTubo.CONECTA
+                && !(context.getLevel().getBlockState(context.getClickedPos().relative(hacia)).getBlock() instanceof TuboBlock)) {
+            st = st.setValue(PROPS.get(hacia), ModoTubo.SACA);
+            if (!context.getLevel().isClientSide && context.getPlayer() != null)
+                context.getPlayer().displayClientMessage(net.minecraft.network.chat.Component.literal(
+                        "El tubo saca objetos de ese inventario (clic derecho con la mano vacía para cambiarlo)"), true);
+        }
         return st;
     }
 
