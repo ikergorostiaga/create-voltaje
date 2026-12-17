@@ -18,6 +18,7 @@ public class VoltajePartials {
     public static final PartialModel HELIO_ESPEJO = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/heliostato_espejo"));
     public static final PartialModel AERO_BUJE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/gondola_buje"));
     public static final PartialModel AERO_ASPA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/gondola_aspa"));
+    public static final PartialModel BOQUILLA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/mesa_colada_boquilla"));
     public static final PartialModel BOMBA_BALANCIN = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/bomba_petroleo_balancin"));
 
     /** Se llama al arrancar el juego para que los modelos se carguen a tiempo. */

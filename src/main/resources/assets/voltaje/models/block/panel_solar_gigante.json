@@ -5,7 +5,16 @@
     "c": "voltaje:block/solar_gigante_celda",
     "s": "voltaje:block/bloque_acero",
     "side": "voltaje:block/solar_side",
-    "bottom": "voltaje:block/solar_bottom"
+    "bottom": "voltaje:block/solar_bottom",
+    "c00": "voltaje:block/solar_gigante_celda_00",
+    "c01": "voltaje:block/solar_gigante_celda_01",
+    "c02": "voltaje:block/solar_gigante_celda_02",
+    "c10": "voltaje:block/solar_gigante_celda_10",
+    "c11": "voltaje:block/solar_gigante_celda_11",
+    "c12": "voltaje:block/solar_gigante_celda_12",
+    "c20": "voltaje:block/solar_gigante_celda_20",
+    "c21": "voltaje:block/solar_gigante_celda_21",
+    "c22": "voltaje:block/solar_gigante_celda_22"
   },
   "elements": [
     {
@@ -134,10 +143,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#c"
+          "texture": "#c00",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "north": {
           "texture": "#side",
@@ -172,10 +193,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#c"
+          "texture": "#c10",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "north": {
           "texture": "#side",
@@ -201,10 +234,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#c"
+          "texture": "#c20",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "north": {
           "texture": "#side",
@@ -239,10 +284,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#c"
+          "texture": "#c01",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "west": {
           "texture": "#side",
@@ -268,10 +325,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#c"
+          "texture": "#c11",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },
@@ -288,10 +357,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#c"
+          "texture": "#c21",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
           "texture": "#side",
@@ -317,10 +398,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#c"
+          "texture": "#c02",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
           "texture": "#side",
@@ -355,10 +448,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#c"
+          "texture": "#c12",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
           "texture": "#side",
@@ -384,10 +489,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#c"
+          "texture": "#c22",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
           "texture": "#side",

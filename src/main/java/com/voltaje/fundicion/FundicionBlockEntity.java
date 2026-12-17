@@ -260,7 +260,7 @@ public class FundicionBlockEntity extends SmartBlockEntity implements IHaveGoggl
         setChanged();
     }
 
-    /** Echa el metal a las mesas de colada que toquen la fundición por fuera (un lingote cada vez). */
+    /** Echa el metal a las mesas de colada que toquen la fundición por fuera, un lingote cada vez. */
     private void verter() {
         if (metales.isEmpty())
             return;
@@ -273,10 +273,15 @@ public class FundicionBlockEntity extends SmartBlockEntity implements IHaveGoggl
                 if (!vistas.add(q) || !(level.getBlockEntity(q) instanceof MesaColadaBlockEntity mesa))
                     continue;
                 IFluidHandler h = mesa.getFluidHandler();
+                // se llena el molde poco a poco (30 mB cada medio segundo) hasta tener un lingote
+                int falta = Metales.LINGOTE - mesa.getFluido().getAmount();
+                if (falta <= 0)
+                    continue;
                 for (FluidStack f : new ArrayList<>(metales)) {
-                    int cabe = h.fill(f.copyWithAmount(Math.min(f.getAmount(), Metales.LINGOTE)), IFluidHandler.FluidAction.SIMULATE);
+                    int cabe = h.fill(f.copyWithAmount(Math.min(f.getAmount(), Math.min(30, falta))), IFluidHandler.FluidAction.SIMULATE);
                     if (cabe > 0) {
                         h.fill(sacar(f, cabe, IFluidHandler.FluidAction.EXECUTE), IFluidHandler.FluidAction.EXECUTE);
+                        mesa.chorro(d.getOpposite());
                         break;
                     }
                 }

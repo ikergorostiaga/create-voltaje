@@ -855,7 +855,7 @@ public class VoltajeBlocks {
     public static final BlockEntry<com.voltaje.petroleo.DestilacionBlock> DESTILACION = simple("torre_destilacion",
             com.voltaje.petroleo.DestilacionBlock::new, MapColor.COLOR_GRAY, 5f, st -> activa(st, 9), false);
     public static final BlockEntry<com.voltaje.petroleo.SeccionBlock> SECCION_DESTILACION = simple("seccion_destilacion",
-            com.voltaje.petroleo.SeccionBlock::new, MapColor.COLOR_GRAY, 4f, st -> 0, false);
+            com.voltaje.petroleo.SeccionBlock::new, MapColor.COLOR_GRAY, 4f, st -> 0, true);
     public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.petroleo.GeneradorGasolinaBlockEntity>> GENERADOR_GASOLINA = maquina(
             "generador_gasolina", com.voltaje.petroleo.GeneradorGasolinaBlockEntity.class,
             () -> VoltajeBlockEntityTypes.GENERADOR_GASOLINA.get(), null, MapColor.COLOR_RED);

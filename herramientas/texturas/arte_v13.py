@@ -467,6 +467,32 @@ def gigante_celda(seed=419):
     return t
 
 
+def gigante_grande():
+    """Panel de 48x48: marco de acero por fuera, células azules con sus líneas plateadas y un brillo en diagonal."""
+    t = Tex(48, 48)
+    for y in range(48):
+        for x in range(48):
+            k = 3 if y % 2 else 2
+            s = (x + y) % 48
+            if 30 <= s <= 34: k += 2
+            elif s in (29, 35): k += 1
+            t.px(x, y, R(BLUE, k))
+            if x % 8 == 3 or y % 8 == 3:
+                t.px(x, y, R(BLUE, k + 2))
+            if x % 8 == 7 or y % 8 == 7:
+                t.px(x, y, R(STEEL, 7))
+    for y in range(48):
+        for x in range(48):
+            d = min(x, y, 47 - x, 47 - y)
+            if d < 2:
+                t.px(x, y, R(STEEL, 10 if d == 0 and (x == 0 or y == 0) else (5 if d == 0 else 8)))
+            elif d == 2:
+                t.px(x, y, shade(t.get(x, y), -0.3))
+    for (x, y) in ((0, 0), (46, 0), (0, 46), (46, 46), (23, 0), (0, 23), (46, 23), (23, 46)):
+        t.rect(x, y, x + 1, y + 1, R(STEEL, 11))
+    return t
+
+
 def build_paneles():
     save(solar_av_top(), 'solar_avanzado_top'); save(solar_av_lado(), 'solar_avanzado_lado')
     tex = {'particle': V('solar_avanzado_lado'), 'top': V('solar_avanzado_top'), 'side': V('solar_avanzado_lado'),
@@ -482,13 +508,22 @@ def build_paneles():
     item_model('panel_solar_avanzado', {'parent': 'voltaje:block/panel_solar_avanzado'})
 
     save(gigante_celda(), 'solar_gigante_celda')
+    # el panel grande es una sola imagen de 48x48 cortada en 9 trozos (sin juntas entre bloques)
+    grande = gigante_grande()
+    for a in range(3):
+        for b in range(3):
+            t = Tex(); t.a = grande.a[b * 16:(b + 1) * 16, a * 16:(a + 1) * 16].copy()
+            save(t, f'solar_gigante_celda_{a}{b}')
     tex = {'particle': V('solar_gigante_celda'), 'c': V('solar_gigante_celda'), 's': V('bloque_acero'),
            'side': V('solar_side'), 'bottom': V('solar_bottom')}
+    for a in range(3):
+        for b in range(3):
+            tex[f'c{a}{b}'] = V(f'solar_gigante_celda_{a}{b}')
     els = [box((5, 0, 5), (11, 10, 11), {**{f: fc('#s', uv=[5, 0, 11, 10]) for f in LADOS}, 'down': fc('#s', 'down')}),
            box((3, 0, 3), (13, 1, 13), {**{f: fc('#s', uv=[3, 0, 13, 1]) for f in LADOS}, 'up': fc('#s', uv=[3, 3, 13, 13])})]
     for i in range(9):
         dx, dz = (i % 3 - 1) * 16, (i // 3 - 1) * 16
-        caras = {'up': fc('#c'), 'down': fc('#bottom')}
+        caras = {'up': fc(f'#c{i % 3}{i // 3}', uv=[0, 0, 16, 16]), 'down': fc('#bottom', uv=[0, 0, 16, 16])}
         if i // 3 == 0: caras['north'] = fc('#side', uv=[0, 10, 16, 13])
         if i // 3 == 2: caras['south'] = fc('#side', uv=[0, 10, 16, 13])
         if i % 3 == 0: caras['west'] = fc('#side', uv=[0, 10, 16, 13])

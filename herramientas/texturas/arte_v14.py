@@ -784,7 +784,31 @@ def build_presa():
 
 
 # ====================================================================== máquinas sueltas
+def uv_defecto(face, f, t):
+    if face == 'down': return [f[0], 16 - t[2], t[0], 16 - f[2]]
+    if face == 'up': return [f[0], f[2], t[0], t[2]]
+    if face == 'north': return [16 - t[0], 16 - t[1], 16 - f[0], 16 - f[1]]
+    if face == 'south': return [f[0], 16 - t[1], t[0], 16 - f[1]]
+    if face == 'west': return [f[2], 16 - t[1], t[2], 16 - f[1]]
+    return [16 - t[2], 16 - t[1], 16 - f[2], 16 - f[1]]
+
+
+def arreglar_uv(els):
+    """Las piezas que se salen del bloque tendrían UV fuera de 0..16 y cogerían trozos de otras texturas:
+    se les pone una UV dentro de la textura del mismo tamaño."""
+    for e in els:
+        for face, fa in e['faces'].items():
+            if 'uv' in fa:
+                continue
+            uv = uv_defecto(face, e['from'], e['to'])
+            if min(uv) < 0 or max(uv) > 16:
+                w, h = min(16, abs(uv[2] - uv[0])), min(16, abs(uv[3] - uv[1]))
+                fa['uv'] = [0, 0, round(w, 3), round(h, 3)]
+    return els
+
+
 def simple_model(nombre, tex, els, rt=None, parent='minecraft:block/block', display=None):
+    arreglar_uv(els)
     t = {k: (v if ':' in v else V(v)) for k, v in tex.items()}
     model(nombre, block_model(t, els, parent=parent, render_type=rt, display=display))
 
@@ -930,6 +954,14 @@ def build_mesa():
         box((13, 0, 1), (15, 6, 3), todas('#b', {f: [0, 0, 2, 6] for f in FACES})),
         box((1, 0, 13), (3, 6, 15), todas('#b', {f: [0, 0, 2, 6] for f in FACES})),
         box((13, 0, 13), (15, 6, 15), todas('#b', {f: [0, 0, 2, 6] for f in FACES})),
+    ])
+    # boquilla que sale de la fundición (la dibuja el juego solo si hay una fundición pegada)
+    simple_model('mesa_colada_boquilla', {'particle': 'mesa_colada', 't': 'mesa_colada', 'b': 'marco', 'l': 'carcasa_fundicion'}, [
+        box((5, 10, 0), (11, 15, 0.8), todas('#t', {f: [5, 1, 11, 6] for f in FACES})),
+        box((6.5, 11, 0.8), (9.5, 11.8, 5), todas('#b', {f: [0, 0, 3, 1] for f in FACES})),
+        box((6, 11, 0.8), (6.5, 13, 5), todas('#b', {f: [0, 0, 4, 2] for f in FACES})),
+        box((9.5, 11, 0.8), (10, 13, 5), todas('#b', {f: [0, 0, 4, 2] for f in FACES})),
+        box((6.5, 10.4, 4.2), (9.5, 11, 5), todas('#b', {f: [0, 0, 3, 1] for f in FACES})),
     ])
     blockstate('mesa_colada', {'variants': {'': {'model': V('mesa_colada')}}})
     item_model('mesa_colada', {'parent': V('mesa_colada')})
@@ -1204,8 +1236,8 @@ def build_petroleo():
     ])
     blockstate('bomba_petroleo', {'variants': {**girar('', 'bomba_petroleo', ',activa=false'), **girar('', 'bomba_petroleo', ',activa=true')}})
     item_model('bomba_petroleo', {'parent': 'minecraft:block/block', 'textures': {k: V(v) for k, v in tx.items()},
-                                  'elements': els + [box((7, 13, 0), (9, 15, 18), todas('#n')), box((6.5, 8.5, -1), (9.5, 16, 2), todas('#n')),
-                                                     box((6, 10, 15), (10, 14, 19), todas('#a'))]})
+                                  'elements': arreglar_uv(els + [box((7, 13, 0), (9, 15, 18), todas('#n')), box((6.5, 8.5, -1), (9.5, 16, 2), todas('#n')),
+                                                                 box((6, 10, 15), (10, 14, 19), todas('#a'))])})
 
     # torre de destilación (base) y secciones
     def dest_lado(on, fr=0, seed=663):
@@ -1340,7 +1372,9 @@ def build_liquidos():
                     yy = (y - f) % 16
                     w = (math.sin(x * 0.7 + yy * 0.4) * 0.5 + 0.5) * 0.7 + h2(x, yy, 5) * 0.3
                     if ramp_ is None:
-                        g1, g2 = 170 + round(v * 85), 170 + round(w * 85)
+                        g1, g2 = 120 + round(v ** 1.6 * 135), 120 + round(w ** 1.6 * 135)
+                        if h2(x, y, f // 3 + 40) > 0.94: g1 = 255
+                        if h2(x, yy, 41) > 0.94: g2 = 255
                         a.px(x, y, (g1, g1, g1, 255)); b.px(x, y, (g2, g2, g2, 255))
                     else:
                         a.px(x, y, (*R(ramp_, base + round(v * 3))[:3], al)); b.px(x, y, (*R(ramp_, base + round(w * 3))[:3], al))

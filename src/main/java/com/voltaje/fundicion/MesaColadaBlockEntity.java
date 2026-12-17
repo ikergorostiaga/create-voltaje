@@ -77,6 +77,30 @@ public class MesaColadaBlockEntity extends SmartBlockEntity {
         return salida.getStackInSlot(0);
     }
 
+    /** Última vez (tiempo del mundo) que le cayó metal de la fundición, y desde qué lado. */
+    private long chorro = -100;
+    @org.jetbrains.annotations.Nullable
+    private net.minecraft.core.Direction desde;
+
+    public void chorro(net.minecraft.core.Direction lado) {
+        if (level == null)
+            return;
+        boolean avisar = level.getGameTime() - chorro > 10 || lado != desde;
+        chorro = level.getGameTime();
+        desde = lado;
+        if (avisar)
+            sendData();
+    }
+
+    public boolean echando(float pt) {
+        return level != null && level.getGameTime() + pt - chorro < 14;
+    }
+
+    @org.jetbrains.annotations.Nullable
+    public net.minecraft.core.Direction desde() {
+        return desde;
+    }
+
     public float progreso() {
         return enfriando / (float) Math.max(1, VoltajeConfig.get(VoltajeConfig.COLADA_TICKS));
     }
@@ -130,6 +154,11 @@ public class MesaColadaBlockEntity extends SmartBlockEntity {
         tag.put("Tanque", tanque.writeToNBT(registries, new CompoundTag()));
         tag.put("Salida", salida.serializeNBT(registries));
         tag.putInt("Enfriando", enfriando);
+        if (clientPacket) {
+            tag.putLong("Chorro", chorro);
+            if (desde != null)
+                tag.putInt("Desde", desde.get3DDataValue());
+        }
     }
 
     @Override
@@ -138,5 +167,9 @@ public class MesaColadaBlockEntity extends SmartBlockEntity {
         tanque.readFromNBT(registries, tag.getCompound("Tanque"));
         salida.deserializeNBT(registries, tag.getCompound("Salida"));
         enfriando = tag.getInt("Enfriando");
+        if (clientPacket) {
+            chorro = tag.getLong("Chorro");
+            desde = tag.contains("Desde") ? net.minecraft.core.Direction.from3DDataValue(tag.getInt("Desde")) : null;
+        }
     }
 }
