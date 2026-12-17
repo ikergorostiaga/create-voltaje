@@ -36,7 +36,6 @@ public class ElectroimanBlockEntity extends SmartBlockEntity implements IHaveGog
 
     private final MagnetEnergy energy = new MagnetEnergy(CAPACITY);
     private boolean active = false;
-    private int collected = 0;
     private int syncTimer = 0;
 
     public ElectroimanBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -94,9 +93,7 @@ public class ElectroimanBlockEntity extends SmartBlockEntity implements IHaveGog
                     d.getOpposite());
             if (inv == null)
                 continue;
-            int before = stack.getCount();
             stack = ItemHandlerHelper.insertItemStacked(inv, stack, false);
-            collected += before - stack.getCount();
             if (stack.isEmpty())
                 break;
         }
@@ -111,7 +108,6 @@ public class ElectroimanBlockEntity extends SmartBlockEntity implements IHaveGog
         tooltip.add(Component.literal("    Electroimán").withStyle(ChatFormatting.WHITE));
         tooltip.add(active ? Component.literal("    Encendido").withStyle(ChatFormatting.GREEN)
                 : Component.literal("    Apagado (sin energía o con redstone)").withStyle(ChatFormatting.RED));
-        tooltip.add(Component.literal("    Objetos guardados: " + collected).withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + CAPACITY + " FE")
                 .withStyle(ChatFormatting.GRAY));
         return true;
@@ -121,7 +117,6 @@ public class ElectroimanBlockEntity extends SmartBlockEntity implements IHaveGog
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(compound, registries, clientPacket);
         compound.putInt("Energy", energy.getEnergyStored());
-        compound.putInt("Collected", collected);
         compound.putBoolean("Active", active);
     }
 
@@ -129,7 +124,6 @@ public class ElectroimanBlockEntity extends SmartBlockEntity implements IHaveGog
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
         energy.setEnergy(compound.getInt("Energy"));
-        collected = compound.getInt("Collected");
         active = compound.getBoolean("Active");
     }
 

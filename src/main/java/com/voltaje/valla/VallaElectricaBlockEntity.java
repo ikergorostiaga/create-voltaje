@@ -36,7 +36,6 @@ public class VallaElectricaBlockEntity extends SmartBlockEntity implements IHave
     private final MotorEnergyStorage energy = new MotorEnergyStorage(CAPACITY, 2_000);
     private int timer = 0;
     private int syncTimer = 0;
-    private int descargas = 0;
 
     public VallaElectricaBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -87,7 +86,6 @@ public class VallaElectricaBlockEntity extends SmartBlockEntity implements IHave
                 if (energy.getEnergyStored() < coste)
                     break;
                 energy.consume(coste);
-                descargas++;
                 e.hurt(server.damageSources().lightningBolt(), (float) VoltajeConfig.get(VoltajeConfig.VALLA_DAMAGE));
                 Vec3 empuje = e.position().subtract(Vec3.atCenterOf(worldPosition)).multiply(1, 0, 1);
                 if (empuje.lengthSqr() > 1.0E-4)
@@ -120,7 +118,6 @@ public class VallaElectricaBlockEntity extends SmartBlockEntity implements IHave
             tooltip.add(Component.literal("    Encendida").withStyle(ChatFormatting.AQUA));
         else
             tooltip.add(Component.literal("    Sin energía").withStyle(ChatFormatting.RED));
-        tooltip.add(Component.literal("    Descargas dadas: " + descargas).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + CAPACITY + " FE")
                 .withStyle(ChatFormatting.GRAY));
         return true;
@@ -130,13 +127,11 @@ public class VallaElectricaBlockEntity extends SmartBlockEntity implements IHave
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(compound, registries, clientPacket);
         compound.putInt("Energy", energy.getEnergyStored());
-        compound.putInt("Descargas", descargas);
     }
 
     @Override
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
         energy.setEnergy(compound.getInt("Energy"));
-        descargas = compound.getInt("Descargas");
     }
 }

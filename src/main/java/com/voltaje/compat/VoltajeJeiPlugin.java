@@ -52,8 +52,8 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.CABLE_ORO.get(), "Cable rápido: hasta 50.000 FE/t por cada entrada. Se une a los demás cables.");
         info(registration, VoltajeBlocks.CABLE_SUPER.get(), "Cable de final de partida: hasta 1.000.000 FE/t por cada entrada.");
         info(registration, VoltajeBlocks.CALENTADOR.get(), "Calienta la cubeta de Create que tenga encima. Calentado: 30 FE/t. Supercalentado: 120 FE/t (clic derecho para cambiar).");
-        info(registration, VoltajeBlocks.BATERIA.get(), "Guarda 1.000.000 FE. Entra por cualquier cara y sale por la del borne de cobre. Conserva la energía al romperla.");
-        info(registration, VoltajeBlocks.MEDIDOR.get(), "Mide los FE/t que pasan por él. Entra por detrás y sale por la flecha. Da señal a un comparador.");
+        info(registration, VoltajeBlocks.BATERIA.get(), "Guarda 1.000.000 FE. Entra por cualquier cara y sale por la del borne de cobre. Agachado + clic derecho (o el botón Caras de su pantalla): elegir la cara de salida. Conserva la energía al romperla.");
+        info(registration, VoltajeBlocks.MEDIDOR.get(), "Mide los FE/t que pasan por él. Entra por detrás y sale por la flecha. Clic derecho con la mano vacía: elegir por dónde entra y sale. Da señal a un comparador.");
         info(registration, VoltajeBlocks.HORNO.get(), "Funde como un horno normal, el doble de rápido, gastando 20 FE/t.");
         info(registration, VoltajeBlocks.TESLA.get(), "Lanza rayos a los monstruos cercanos (2.000 FE cada uno) y carga los objetos eléctricos de los jugadores. Con redstone se apaga.");
         info(registration, VoltajeBlocks.PANEL_SOLAR.get(), "Genera 20 FE/t de día, sin lluvia y viendo el cielo.");
@@ -68,7 +68,7 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeItems.TALADRO.get(), "Pico y pala a la vez, más rápido que uno de diamante. Gasta 50 FE por bloque en vez de desgastarse.");
         info(registration, VoltajeItems.BOBINA_COBRE.get(), "Se hace compactando 3 láminas de cobre en una cubeta con prensa mecánica.");
         info(registration, VoltajeBlocks.MOTOR_POTENTE.get(), "Motor eléctrico de segundo nivel: aporta 32 SU por RPM (4 veces más) y gasta 6 FE/t por cada RPM. La velocidad se elige en sus laterales.");
-        info(registration, VoltajeBlocks.BOMBA.get(), "Mueve fluidos por las tuberías de Create como una bomba mecánica a 128 RPM, sin rotación. Gasta 60 FE/t. Con redstone se para.");
+        info(registration, VoltajeBlocks.BOMBA.get(), "Mueve fluidos por las tuberías de Create como una bomba mecánica a 128 RPM, sin rotación. Gasta 60 FE/t. Clic derecho con la mano vacía: elegir por dónde aspira y por dónde empuja. Con redstone se para.");
         info(registration, VoltajeBlocks.PARARRAYOS.get(), "Con un pararrayos normal encima, cada rayo le da 500.000 FE. En las tormentas atrae rayos él solo si ve el cielo. Guarda 2.000.000 FE.");
         info(registration, VoltajeBlocks.GEOTERMICO.get(), "Genera energía con la lava que lo toca: 15 FE/t por cada fuente de lava pegada. La lava que corre y el magma dan menos.");
         info(registration, VoltajeBlocks.VALLA.get(), "Valla que da descargas a los monstruos que la tocan (200 FE cada una). La energía pasa de un tramo a otro. A los jugadores no les hace daño.");

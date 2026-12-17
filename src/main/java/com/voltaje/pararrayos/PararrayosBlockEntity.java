@@ -32,7 +32,6 @@ public class PararrayosBlockEntity extends SmartBlockEntity implements IHaveGogg
 
     private final SolarEnergy energy = new SolarEnergy(VoltajeConfig.get(VoltajeConfig.PARARRAYOS_CAPACITY));
     private boolean rodPowered = false;
-    private int rayos = 0;
     private int syncTimer = 0;
 
     public PararrayosBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -66,7 +65,6 @@ public class PararrayosBlockEntity extends SmartBlockEntity implements IHaveGogg
         boolean powered = hasRod && rodState.getValue(LightningRodBlock.POWERED);
         if (powered && !rodPowered) {
             energy.generate(VoltajeConfig.get(VoltajeConfig.PARARRAYOS_FE_PER_RAYO));
-            rayos++;
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
                     worldPosition.getZ() + 0.5, 40, 0.6, 0.6, 0.6, 0.3);
             sendData();
@@ -117,7 +115,6 @@ public class PararrayosBlockEntity extends SmartBlockEntity implements IHaveGogg
             tooltip.add(Component.literal("    ¡Tormenta! Atrayendo rayos...").withStyle(ChatFormatting.YELLOW));
         else
             tooltip.add(Component.literal("    Esperando una tormenta").withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.literal("    Rayos recogidos: " + rayos).withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("    Energía: " + Formato.miles(energy.getEnergyStored()) + " / "
                 + Formato.miles(energy.getMaxEnergyStored()) + " FE").withStyle(ChatFormatting.GRAY));
         return true;
@@ -127,7 +124,6 @@ public class PararrayosBlockEntity extends SmartBlockEntity implements IHaveGogg
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(compound, registries, clientPacket);
         compound.putInt("Energy", energy.getEnergyStored());
-        compound.putInt("Rayos", rayos);
         compound.putBoolean("RodPowered", rodPowered);
     }
 
@@ -135,7 +131,6 @@ public class PararrayosBlockEntity extends SmartBlockEntity implements IHaveGogg
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
         energy.setEnergy(compound.getInt("Energy"));
-        rayos = compound.getInt("Rayos");
         rodPowered = compound.getBoolean("RodPowered");
     }
 }

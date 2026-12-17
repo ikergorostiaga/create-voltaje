@@ -75,6 +75,18 @@ public class BombaElectricaBlockEntity extends PumpBlockEntity implements TieneE
         }
     }
 
+    /** Después de girarla: las tuberías de antes y las de ahora tienen que recalcular por dónde va el fluido. */
+    public void alGirar(Direction antes) {
+        if (level == null || level.isClientSide)
+            return;
+        for (Direction d : new Direction[] { antes, antes.getOpposite() }) {
+            BlockPos p = worldPosition.relative(d);
+            com.simibubi.create.content.fluids.FluidPropagator.propagateChangedPipe(level, p, level.getBlockState(p));
+        }
+        updatePressureChange();
+        sendData();
+    }
+
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    Bomba eléctrica").withStyle(ChatFormatting.WHITE));

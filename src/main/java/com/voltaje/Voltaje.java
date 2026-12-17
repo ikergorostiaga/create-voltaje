@@ -85,6 +85,7 @@ public class Voltaje {
         modContainer.registerConfig(ModConfig.Type.COMMON, VoltajeConfig.SPEC);
         modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(com.voltaje.caras.CambiarCaraPayload::registrar);
     }
 
     private void commonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) {

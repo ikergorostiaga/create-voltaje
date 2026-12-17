@@ -103,7 +103,7 @@
   "voltaje.ponder.bomba_electrica.text_1": "The Electric Pump moves fluids through Create pipes like a mechanical pump, but without rotation",
   "voltaje.ponder.bomba_electrica.text_2": "When powered it pushes fluid towards the arrow face, like a pump spinning at 128 RPM. Uses 60 FE/t",
   "voltaje.ponder.bomba_electrica.text_3": "Power goes in through the sides. A redstone signal stops it",
-  "voltaje.ponder.bomba_electrica.text_4": "Use Create's wrench to flip it and change the direction",
+  "voltaje.ponder.bomba_electrica.text_4": "Right-click with an empty hand opens a screen to choose where it sucks in and where it pushes out: the pump rotates by itself",
   "voltaje.ponder.pararrayos_electrico.header": "Catching lightning with the Lightning Collector",
   "voltaje.ponder.pararrayos_electrico.text_1": "Place a normal lightning rod right on top of the Lightning Collector",
   "voltaje.ponder.pararrayos_electrico.text_2": "Every time lightning strikes it, it stores 500,000 FE at once",

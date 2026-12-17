@@ -46,7 +46,6 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
     private int cooldown = 0;
     private int chargeTimer = 0;
     private int syncTimer = 0;
-    private int zaps = 0;
     private final HuecoDeCarga carga = new HuecoDeCarga(this::setChanged);
 
     public TeslaBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -95,7 +94,6 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
             if (target != null) {
                 energy.consume(zapCost);
                 cooldown = ZAP_COOLDOWN;
-                zaps++;
                 target.hurt(server.damageSources().lightningBolt(), (float) VoltajeConfig.get(VoltajeConfig.TESLA_DAMAGE));
                 drawArc(server, top, target.position().add(0, target.getBbHeight() / 2, 0));
                 server.playSound(null, worldPosition, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.BLOCKS, 0.4f, 1.6f);
@@ -171,7 +169,6 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
         tooltip.add(Component.literal("    Bobina Tesla").withStyle(ChatFormatting.WHITE));
         if (isDisabled())
             tooltip.add(Component.literal("    Apagada por redstone").withStyle(ChatFormatting.RED));
-        tooltip.add(Component.literal("    Rayos lanzados: " + zaps).withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + CAPACITY + " FE")
                 .withStyle(ChatFormatting.GRAY));
         return true;
@@ -181,7 +178,6 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
     protected void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(compound, registries, clientPacket);
         compound.putInt("Energy", energy.getEnergyStored());
-        compound.putInt("Zaps", zaps);
         compound.put("Carga", carga.serializeNBT(registries));
     }
 
@@ -189,7 +185,6 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
     protected void read(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(compound, registries, clientPacket);
         energy.setEnergy(compound.getInt("Energy"));
-        zaps = compound.getInt("Zaps");
         if (compound.contains("Carga"))
             carga.deserializeNBT(registries, compound.getCompound("Carga"));
     }

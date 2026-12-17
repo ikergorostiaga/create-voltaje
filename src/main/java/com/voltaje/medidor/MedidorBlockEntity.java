@@ -140,7 +140,6 @@ public class MedidorBlockEntity extends SmartBlockEntity implements IHaveGoggleI
         tooltip.add(Component.literal("    Entra por: " + com.voltaje.Direcciones.nombre(out.getOpposite())
                 + "  ·  Sale por: " + com.voltaje.Direcciones.nombre(out)).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Pasando: " + flow + " FE/t").withStyle(ChatFormatting.AQUA));
-        tooltip.add(Component.literal("    Total: " + total + " FE").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Señal de redstone: " + getRedstoneSignal()).withStyle(ChatFormatting.RED));
         return true;
     }

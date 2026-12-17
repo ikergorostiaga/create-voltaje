@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * Batería: guarda FE. Recibe energía por todas las caras menos una,
  * y la suelta por la cara de salida (la que tiene el borne de cobre).
  */
-public class BateriaBlock extends Block implements IWrenchable, IBE<BateriaBlockEntity> {
+public class BateriaBlock extends Block implements IWrenchable, IBE<BateriaBlockEntity>, com.voltaje.caras.ConCaras {
 
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     /** Cuánto de llena está, de 0 (vacía) a 4 (llena). Cambia la textura. */
@@ -67,12 +67,33 @@ public class BateriaBlock extends Block implements IWrenchable, IBE<BateriaBlock
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
+    /** Clic derecho: su pantalla. Agachado + clic derecho: la pantalla de caras. */
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
             BlockHitResult hitResult) {
+        if (player.isShiftKeyDown()) {
+            if (level.isClientSide)
+                com.voltaje.client.PantallaCaras.abrir(pos);
+            return InteractionResult.SUCCESS;
+        }
         if (!level.isClientSide)
             AbrirGui.abrir(player, level.getBlockEntity(pos), TipoGui.BATERIA);
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public com.voltaje.caras.RolCara rol(BlockState state, Direction cara) {
+        return cara == state.getValue(FACING) ? com.voltaje.caras.RolCara.SALIDA : com.voltaje.caras.RolCara.ENTRADA;
+    }
+
+    @Override
+    public boolean entradaUnica() {
+        return false;
+    }
+
+    @Override
+    public String explicacion() {
+        return "La energía entra por todas las caras azules y sale por la naranja, la del borne de cobre.";
     }
 
     @Override

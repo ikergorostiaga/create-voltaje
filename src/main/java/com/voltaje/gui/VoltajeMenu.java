@@ -23,6 +23,8 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 public class VoltajeMenu extends AbstractContainerMenu {
 
     public final TipoGui tipo;
+    /** Dónde está la máquina (la pantalla de la batería lo usa para abrir la de caras). */
+    public final net.minecraft.core.BlockPos pos;
     private final ContainerData data;
     private final ContainerLevelAccess access;
     private final int machineSlots;
@@ -36,6 +38,7 @@ public class VoltajeMenu extends AbstractContainerMenu {
     public VoltajeMenu(TipoGui tipo, int id, Inventory inv, BlockEntity be) {
         super(VoltajeMenus.get(tipo), id);
         this.tipo = tipo;
+        this.pos = be != null ? be.getBlockPos() : net.minecraft.core.BlockPos.ZERO;
         MaquinaConGui maquina = be instanceof MaquinaConGui m ? m : null;
         this.access = be != null && be.getLevel() != null
                 ? ContainerLevelAccess.create(be.getLevel(), be.getBlockPos())

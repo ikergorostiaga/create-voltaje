@@ -171,7 +171,7 @@ La llave inglesa de Create sigue sirviendo para girar los bloques en vez de abri
 
 ## Bomba eléctrica
 - Mueve fluidos por las tuberías de Create igual que una bomba mecánica a 128 RPM, pero sin rotación.
-- Gasta 60 FE/t. Empuja hacia la cara de la flecha. Con redstone se para. La llave inglesa le da la vuelta.
+- Gasta 60 FE/t. Empuja hacia la cara de la flecha. Con redstone se para.
 
 ## Pararrayos eléctrico
 - Ponle un pararrayos normal encima: cada rayo le da 500.000 FE (guarda hasta 2.000.000).
@@ -195,6 +195,12 @@ La llave inglesa de Create sigue sirviendo para girar los bloques en vez de abri
 - Pon un Display Link de Create mirando a una batería, dínamo, motor o generador y mostrará su energía en
   una pantalla o tablón (barra, porcentaje, FE guardados o capacidad).
 - Mirando a un medidor, muestra los FE/t que pasan o el total que ha pasado.
+
+## Pantalla de caras
+- Clic derecho con la mano vacía en la bomba o el medidor (o agachado + clic derecho en la batería, o su botón
+  **Caras**) abre una pantalla con las 6 caras del bloque vistas desde donde estás tú.
+- Naranja = salida, azul = entrada, amarillo = entra energía, gris = nada. Clic izquierdo en una cara pone ahí la
+  salida y clic derecho pone ahí la entrada. El bloque gira solo para que el dibujo coincida.
 
 ## JEI
 - El horno eléctrico sale como máquina en las recetas de fundir, la trituradora en las de triturar y moler

@@ -346,8 +346,8 @@ public class VoltajePonderScenes {
         texto(scene, "Con energía empuja el fluido hacia la cara de la flecha, como una bomba girando a 128 RPM. Gasta 60 FE/t", util.vector().blockSurface(bomba, Direction.EAST), true);
         texto(scene, "La energía le entra por los lados. Con una señal de redstone se para", util.vector().topOf(util.grid().at(2, 1, 1)), false);
         Vec3 top = util.vector().topOf(bomba);
-        scene.overlay().showControls(top, Pointing.DOWN, 60).rightClick().withItem(com.simibubi.create.AllItems.WRENCH.asStack());
-        texto(scene, "Con la llave inglesa de Create le das la vuelta para cambiar el sentido", top, false);
+        scene.overlay().showControls(top, Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho con la mano vacía abre una pantalla para elegir por dónde aspira y por dónde empuja: la bomba gira sola", top, false);
     }
 
     public static void pararrayos(SceneBuilder builder, SceneBuildingUtil util) {

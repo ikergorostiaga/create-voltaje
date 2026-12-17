@@ -103,7 +103,7 @@
   "voltaje.ponder.bomba_electrica.text_1": "La Bomba eléctrica mueve fluidos por las tuberías de Create como una bomba mecánica, pero sin rotación",
   "voltaje.ponder.bomba_electrica.text_2": "Con energía empuja el fluido hacia la cara de la flecha, como una bomba girando a 128 RPM. Gasta 60 FE/t",
   "voltaje.ponder.bomba_electrica.text_3": "La energía le entra por los lados. Con una señal de redstone se para",
-  "voltaje.ponder.bomba_electrica.text_4": "Con la llave inglesa de Create le das la vuelta para cambiar el sentido",
+  "voltaje.ponder.bomba_electrica.text_4": "Clic derecho con la mano vacía abre una pantalla para elegir por dónde aspira y por dónde empuja: la bomba gira sola",
   "voltaje.ponder.pararrayos_electrico.header": "Cazar rayos con el Pararrayos eléctrico",
   "voltaje.ponder.pararrayos_electrico.text_1": "Pon un pararrayos normal justo encima del Pararrayos eléctrico",
   "voltaje.ponder.pararrayos_electrico.text_2": "Cada vez que le cae un rayo, guarda 500.000 FE de golpe",
