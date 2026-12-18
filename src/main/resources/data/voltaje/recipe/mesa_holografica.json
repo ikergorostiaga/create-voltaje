@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GMG",
+    "TXT",
+    "HBH"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "M": {
+      "item": "minecraft:map"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "voltaje:mesa_holografica",
+    "count": 1
+  }
+}

@@ -1371,6 +1371,103 @@ public class VoltajePonderScenes {
         texto(scene, "Las pociones terminadas van al cofre que tenga pegado. Gasta 20 FE/t", util.vector().topOf(util.grid().at(3, 1, 2)), false);
     }
 
+    // ------------------------------------------------------------------ v0.17
+    public static void pescador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("pescador", "Pescar sin parar con el Pescador automático");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Pescador automático pesca solo si tiene agua alrededor: en un cuadrado de 5x5, a su altura o justo debajo", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Ponle una caña en su hueco. La va gastando; con Atracción pesca más rápido y con Suerte marina saca más tesoros", util.vector().topOf(maq), true);
+        texto(scene, "Con 16 bloques de agua o más también saca tesoros, como en mar abierto. Lo que pesca va al cofre pegado", util.vector().topOf(util.grid().at(2, 1, 3)), false);
+        texto(scene, "La experiencia va a un banco de experiencia si lo tiene pegado. Gasta 10 FE/t", util.vector().topOf(maq), false);
+    }
+
+    public static void desencantador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("desencantador", "Recuperar encantamientos con el Desencantador");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Desencantador quita los encantamientos de un objeto y los pasa a libros", util.vector().topOf(maq), true);
+        texto(scene, "Arriba va el objeto encantado y abajo libros normales. Saca los encantamientos de uno en uno, cada uno a su libro", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Cuando no le queda ninguno, el objeto sale limpio y sin el coste de reparación acumulado", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+        texto(scene, "Un libro encantado con varios encantamientos también se separa en libros de uno solo", util.vector().topOf(maq), false);
+    }
+
+    public static void comerciante(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("comerciante", "Comerciar sin parar con el Comerciante automático");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Comerciante automático comercia con un aldeano guardado en una jaula de captura", util.vector().topOf(maq), true);
+        texto(scene, "Captura un aldeano con la jaula y ponla en su hueco. Con las flechas de arriba eliges el trato", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Pon el pago en los huecos de la izquierda, o mételo con tubos. Cada trato tarda 2 segundos y nunca se agota", util.vector().topOf(maq), true);
+        texto(scene, "Lo comprado va al cofre pegado. También vale el vendedor ambulante", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void autocrafteoRed(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("autocrafteo_red", "Fabricar desde la Terminal");
+        introTodo(scene, util);
+        BlockPos term = util.grid().at(2, 1, 2);
+        texto(scene, "En la pantalla de la Terminal, el botón Fabricar enseña todo lo que se puede fabricar", util.vector().topOf(term), true);
+        texto(scene, "Elige cuántos con el botón xN y pulsa lo que quieras: también fabrica las piezas intermedias con lo que haya en la red", util.vector().topOf(term), true);
+        activar(scene, term);
+        texto(scene, "Lo fabricado va a tu inventario, o a la red si pulsas con mayúsculas. Lo que se ve más oscuro no se puede fabricar", util.vector().topOf(term), false);
+        texto(scene, "Gasta 20 FE por cada vez que craftea, de la energía de la terminal", util.vector().topOf(util.grid().at(2, 1, 3)), false);
+    }
+
+    public static void puertosRed(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("puertos_red", "Meter y sacar cosas de la red con el Importador y el Exportador");
+        introTodo(scene, util);
+        BlockPos imp = util.grid().at(1, 1, 2), exp = util.grid().at(3, 1, 2);
+        texto(scene, "El Importador mete en la red todo lo que hay en el inventario al que mira: cofres, hornos, granjas...", util.vector().topOf(imp), true);
+        activar(scene, imp);
+        texto(scene, "Si le pones muestras en su pantalla, solo mete esos objetos", util.vector().topOf(imp), false);
+        texto(scene, "El Exportador hace lo contrario: deja en el inventario al que mira una cantidad de cada muestra, sacándola de la red", util.vector().topOf(exp), true);
+        activar(scene, exp);
+        texto(scene, "Se unen a la terminal pegados a ella o por tubos de objetos. Gastan 2 FE por objeto", util.vector().topOf(util.grid().at(2, 1, 2)), false);
+    }
+
+    public static void seguridad(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("seguridad", "Guardar tus cosas con la Caja fuerte y la Puerta con código");
+        introTodo(scene, util);
+        BlockPos caja = util.grid().at(1, 1, 2), puerta = util.grid().at(3, 1, 2);
+        texto(scene, "La Caja fuerte es como un cofre doble que solo abre su dueño... o quien sepa el código", util.vector().topOf(caja), true);
+        scene.overlay().showControls(util.vector().topOf(caja), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Agáchate y haz clic derecho para ponerle un código de hasta 8 cifras. Los demás tendrán que teclearlo", util.vector().topOf(caja), true);
+        texto(scene, "Solo su dueño puede romperla, y aguanta cualquier explosión", util.vector().topOf(caja), false);
+        texto(scene, "La Puerta con código va igual: su dueño la abre y la cierra, y los demás con el código. Se cierra sola a los 3 segundos", util.vector().topOf(puerta.above()), true);
+    }
+
+    public static void mesaHolografica(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("mesa_holografica", "Ver el terreno con la Mesa holográfica");
+        introTodo(scene, util);
+        BlockPos mesa = util.grid().at(2, 1, 2);
+        scene.world().modifyBlock(mesa, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        texto(scene, "La Mesa holográfica proyecta encima un mapa en 3D del terreno de alrededor", util.vector().topOf(mesa), true);
+        scene.overlay().showControls(util.vector().topOf(mesa), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Con clic derecho cambias de modo: Terreno, o Subsuelo, que enseña las cuevas, la lava, el agua y los minerales", util.vector().topOf(mesa), true);
+        texto(scene, "Gasta 8 FE/t. Una señal de redstone la apaga", util.vector().topOf(util.grid().at(1, 1, 2)), false);
+    }
+
+    public static void iluminador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("iluminador", "Adiós a los monstruos con el Iluminador");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Iluminador pone antorchas solo en los sitios oscuros, donde podrían salir monstruos", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Mételas en su pantalla: antorchas o faroles de cualquier tipo. Llega a 16 bloques a la redonda y a 8 hacia arriba y hacia abajo", util.vector().topOf(maq), true);
+        texto(scene, "Gasta 50 FE por cada luz que pone. Con mejoras de área llega más lejos", util.vector().topOf(maq), false);
+    }
+
     private static void formar(CreateSceneBuilder scene, BlockPos min, BlockPos max) {
         for (BlockPos p : BlockPos.betweenClosed(min, max)) {
             BlockPos q = p.immutable();

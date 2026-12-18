@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HTH",
+    "AXA",
+    "HDH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "A": {
+      "item": "voltaje:tubo_objetos"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "D": {
+      "item": "minecraft:dropper"
+    }
+  },
+  "result": {
+    "id": "voltaje:exportador_red",
+    "count": 1
+  }
+}

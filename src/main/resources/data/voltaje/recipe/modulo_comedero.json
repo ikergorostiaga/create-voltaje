@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HAH",
+    "BXB"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "minecraft:apple"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:modulo_comedero",
+    "count": 1
+  }
+}

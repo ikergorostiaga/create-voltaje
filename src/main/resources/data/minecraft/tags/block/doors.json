@@ -1,5 +1,6 @@
 {
   "values": [
-    "voltaje:puerta_electrica"
+    "voltaje:puerta_electrica",
+    "voltaje:puerta_codigo"
   ]
 }

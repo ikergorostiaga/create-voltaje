@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HLH",
+    "BXB",
+    "HGH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "L": {
+      "item": "minecraft:book"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "G": {
+      "item": "minecraft:grindstone"
+    }
+  },
+  "result": {
+    "id": "voltaje:desencantador",
+    "count": 1
+  }
+}

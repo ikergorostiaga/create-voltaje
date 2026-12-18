@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/iluminador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/iluminador_on"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "parent": "voltaje:root",
+  "display": {
+    "icon": {
+      "id": "voltaje:caja_fuerte"
+    },
+    "title": {
+      "translate": "advancements.voltaje.caja_fuerte.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.caja_fuerte.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje:caja_fuerte",
+              "voltaje:puerta_codigo"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

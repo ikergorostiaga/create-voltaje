@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/desencantador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/desencantador_on"
+    }
+  }
+}

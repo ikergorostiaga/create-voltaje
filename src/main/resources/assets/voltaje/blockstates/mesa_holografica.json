@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/mesa_holografica"
+    },
+    "activa=true": {
+      "model": "voltaje:block/mesa_holografica_on"
+    }
+  }
+}

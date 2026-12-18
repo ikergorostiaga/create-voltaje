@@ -208,5 +208,22 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("inhibidor_explosiones", VoltajePonderScenes::inhibidor);
         h.forComponents(VoltajeBlocks.ALQUIMISTA)
                 .addStoryBoard("alquimista", VoltajePonderScenes::alquimista);
+        // v0.17
+        h.forComponents(VoltajeBlocks.PESCADOR)
+                .addStoryBoard("pescador", VoltajePonderScenes::pescador);
+        h.forComponents(VoltajeBlocks.DESENCANTADOR)
+                .addStoryBoard("desencantador", VoltajePonderScenes::desencantador);
+        h.forComponents(VoltajeBlocks.COMERCIANTE)
+                .addStoryBoard("comerciante", VoltajePonderScenes::comerciante);
+        h.forComponents(VoltajeBlocks.TERMINAL_RED)
+                .addStoryBoard("terminal_red", VoltajePonderScenes::autocrafteoRed);
+        h.forComponents(VoltajeBlocks.IMPORTADOR_RED, VoltajeBlocks.EXPORTADOR_RED)
+                .addStoryBoard("puertos_red", VoltajePonderScenes::puertosRed);
+        h.forComponents(VoltajeBlocks.CAJA_FUERTE, VoltajeBlocks.PUERTA_CODIGO)
+                .addStoryBoard("seguridad", VoltajePonderScenes::seguridad);
+        h.forComponents(VoltajeBlocks.MESA_HOLOGRAFICA)
+                .addStoryBoard("mesa_holografica", VoltajePonderScenes::mesaHolografica);
+        h.forComponents(VoltajeBlocks.ILUMINADOR)
+                .addStoryBoard("iluminador", VoltajePonderScenes::iluminador);
     }
 }

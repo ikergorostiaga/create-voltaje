@@ -130,6 +130,15 @@
     "voltaje:inhibidor_explosiones",
     "voltaje:alquimista",
     "voltaje:banco_experiencia",
-    "voltaje:tumba"
+    "voltaje:tumba",
+    "voltaje:pescador",
+    "voltaje:desencantador",
+    "voltaje:comerciante",
+    "voltaje:iluminador",
+    "voltaje:importador_red",
+    "voltaje:exportador_red",
+    "voltaje:caja_fuerte",
+    "voltaje:mesa_holografica",
+    "voltaje:puerta_codigo"
   ]
 }

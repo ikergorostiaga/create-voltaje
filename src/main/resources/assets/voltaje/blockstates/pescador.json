@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/pescador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/pescador_on"
+    }
+  }
+}

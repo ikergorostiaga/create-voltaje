@@ -531,6 +531,25 @@ El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta
 - **Alquimista eléctrico**: hace pociones de 3 en 3 sin soporte ni polvo de blaze. Arriba van hasta 4 ingredientes (se
   echan en orden), abajo las botellas; llena las vacías con el agua de su depósito (tuberías o una fuente al lado).
 
+## Más utilidades (v0.17)
+- **Pescador automático**: pesca solo con energía si tiene agua alrededor (5x5, a su altura o debajo). Con una caña en su
+  hueco usa sus encantamientos; con 16 bloques de agua o más también saca tesoros.
+- **Desencantador**: pasa los encantamientos de un objeto a libros normales, de uno en uno, y deja el objeto limpio.
+- **Comerciante automático**: comercia sin parar con un aldeano metido en una jaula de captura. Eliges el trato con las
+  flechas, el pago va a la izquierda (o por tubos) y lo comprado sale al cofre de al lado.
+- **Fabricar desde la terminal**: el botón *Fabricar* de la terminal enseña todo lo que se puede hacer. Eliges la cantidad
+  (x1 a x64) y fabrica también las piezas intermedias con lo que hay en la red. 20 FE por crafteo.
+- **Importador y Exportador de la red**: el importador vacía en la red el inventario al que mira (o solo las muestras que
+  le pongas); el exportador mantiene en ese inventario una cantidad de cada muestra. Se unen pegados a la terminal o por tubos.
+- **Tableta**: agachado + clic derecho en máquinas, baterías o terminales para añadirlas (hasta 24). Luego ves su
+  energía y si trabajan desde cualquier sitio, y abres las terminales a distancia.
+- **Caja fuerte** (un cofre doble) y **Puerta con código**: solo las abre su dueño o quien sepa el código (agachado +
+  clic derecho para ponerlo). Nadie más las puede romper.
+- **Mesa holográfica**: proyecta un mapa en 3D del terreno de alrededor; clic derecho cambia a *Subsuelo* (cuevas,
+  lava, agua y minerales).
+- **Iluminador**: pone las antorchas o faroles que le metas en los sitios oscuros donde podrían salir monstruos (16 bloques).
+- **Módulo comedero**: se instala en el casco eléctrico y te da de comer solo, cogiendo la comida de tus mochilas.
+
 ## Tumba
 Al morir, tus cosas se guardan en una **Tumba** donde caíste (el chat te dice las coordenadas). Clic derecho en ella te
 lo devuelve todo y te vuelve a poner la armadura. Nadie más puede romperla. Se puede quitar en la configuración.

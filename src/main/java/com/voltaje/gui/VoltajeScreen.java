@@ -112,7 +112,7 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             g.renderItem(r, 116, 17);
             g.renderItemDecorations(font, r, 116, 17);
             String n = (menu.getExtra(0) + 1) + "/" + menu.getExtra(1);
-            g.drawString(font, n, 168 - font.width(n), 21, 0xFF606060, false);
+            g.drawString(font, n, 102 - font.width(n) / 2, 35, 0xFF606060, false);
             return;
         }
         if (menu.tipo == TipoGui.EXPORTADOR_RED) {

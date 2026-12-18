@@ -252,10 +252,17 @@ public class HologramaRenderer implements BlockEntityRenderer<HologramaBlockEnti
             return;
         long t = level.getGameTime();
         if (!(be.cache instanceof Geometria) || be.cacheModo != be.modo() || t - be.cacheTick > 60 || t < be.cacheTick) {
-            be.cache = be.modo() == 1 ? subsuelo(level, be.getBlockPos()) : terreno(level, be.getBlockPos());
+            try {
+                be.cache = be.modo() == 1 ? subsuelo(level, be.getBlockPos()) : terreno(level, be.getBlockPos());
+            } catch (RuntimeException e) {
+                // Mundos raros (escenas de Ponder, esquemas...) sin mapa de alturas: no se dibuja nada
+                be.cache = null;
+            }
             be.cacheModo = be.modo();
             be.cacheTick = t;
         }
+        if (!(be.cache instanceof Geometria))
+            return;
         Geometria g = (Geometria) be.cache;
         float parpadeo = 0.88f + 0.12f * (float) Math.sin((t + pt) * 0.35);
 
