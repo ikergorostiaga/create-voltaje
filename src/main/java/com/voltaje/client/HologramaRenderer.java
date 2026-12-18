@@ -41,9 +41,10 @@ public class HologramaRenderer implements BlockEntityRenderer<HologramaBlockEnti
                     .createCompositeState(false));
 
     /** Terreno: bloques a cada lado y tamaño de cada uno. Subsuelo: lo mismo y la profundidad. */
-    private static final int R_TERRENO = 24, R_SUBSUELO = 12, PROFUNDIDAD = 32, ALTO_MAX = 48, MAX_CARAS = 24000;
-    private static final float S_TERRENO = 2.6f / (2 * R_TERRENO + 1), S_SUBSUELO = 0.08f;
-    private static final float BASE = 1.05f;
+    private static final int R_TERRENO = 20, R_SUBSUELO = 12, PROFUNDIDAD = 32, ALTO_MAX = 40, MAX_CARAS = 24000;
+    // Del tamaño de la mesa con un poco de vuelo (1,5 bloques), para que no tape lo de alrededor
+    private static final float S_TERRENO = 1.5f / (2 * R_TERRENO + 1), S_SUBSUELO = 1.5f / (2 * R_SUBSUELO + 1);
+    private static final float BASE = 0.9f;
 
     /** Las caras ya calculadas: 4 esquinas (x, y, z) y un color por cara. */
     private static final class Geometria {
@@ -125,7 +126,7 @@ public class HologramaRenderer implements BlockEntityRenderer<HologramaBlockEnti
                 float y1 = (h + 1) * s;
                 maxAlto = Math.max(maxAlto, y1);
                 int col = color[i][j];
-                g.cara(x0, y1, z0, x1, y1, z0, x1, y1, z1, x0, y1, z1, argb(col, 0.62f));
+                g.cara(x0, y1, z0, x1, y1, z0, x1, y1, z1, x0, y1, z1, argb(col, 0.55f));
                 // Lados: solo lo que asoma por encima del vecino
                 int[][] vec = { { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } };
                 for (int k = 0; k < 4; k++) {
