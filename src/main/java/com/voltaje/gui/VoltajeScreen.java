@@ -52,11 +52,6 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             boton("<", 50, 17, 12, 0);
             boton(">", 136, 17, 12, 1);
         }
-        if (menu.tipo == TipoGui.COMPACTADOR) {
-            String m = menu.getExtra(0) == 1 ? "1→9" : "9→1";
-            g.drawString(font, m, 100 - font.width(m) / 2, 22, 0xFF2F6FB0, false);
-            return;
-        }
         if (menu.tipo == TipoGui.EXPORTADOR_RED) {
             boton("-", 100, 44, 20, 0);
             boton("+", 124, 44, 20, 1);
@@ -120,6 +115,11 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             g.renderItemDecorations(font, r, 116, 17);
             String n = (menu.getExtra(0) + 1) + "/" + menu.getExtra(1);
             g.drawString(font, n, 102 - font.width(n) / 2, 35, 0xFF606060, false);
+            return;
+        }
+        if (menu.tipo == TipoGui.COMPACTADOR) {
+            String m = menu.getExtra(0) == 1 ? "1→9" : "9→1";
+            g.drawString(font, m, 100 - font.width(m) / 2, 22, 0xFF2F6FB0, false);
             return;
         }
         if (menu.tipo == TipoGui.EXPORTADOR_RED) {

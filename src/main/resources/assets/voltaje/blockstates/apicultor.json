@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/apicultor"
+    },
+    "activa=true": {
+      "model": "voltaje:block/apicultor_on"
+    }
+  }
+}

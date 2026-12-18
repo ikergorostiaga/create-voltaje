@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "opaco=false,powered=false": {
+      "model": "voltaje:block/cristal_inteligente"
+    },
+    "opaco=false,powered=true": {
+      "model": "voltaje:block/cristal_inteligente"
+    },
+    "opaco=true,powered=false": {
+      "model": "voltaje:block/cristal_inteligente_opaco"
+    },
+    "opaco=true,powered=true": {
+      "model": "voltaje:block/cristal_inteligente_opaco"
+    }
+  }
+}

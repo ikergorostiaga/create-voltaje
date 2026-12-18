@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/compactador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/compactador_on"
+    }
+  }
+}

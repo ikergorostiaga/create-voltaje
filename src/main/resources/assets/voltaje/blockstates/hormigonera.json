@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/hormigonera"
+    },
+    "activa=true": {
+      "model": "voltaje:block/hormigonera_on"
+    }
+  }
+}

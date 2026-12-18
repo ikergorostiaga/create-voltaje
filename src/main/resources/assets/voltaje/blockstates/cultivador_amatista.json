@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/cultivador_amatista"
+    },
+    "activa=true": {
+      "model": "voltaje:block/cultivador_amatista_on"
+    }
+  }
+}
