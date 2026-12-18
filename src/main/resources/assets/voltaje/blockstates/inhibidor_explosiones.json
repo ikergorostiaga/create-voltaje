@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/inhibidor_explosiones"
+    },
+    "activa=true": {
+      "model": "voltaje:block/inhibidor_explosiones_on"
+    }
+  }
+}

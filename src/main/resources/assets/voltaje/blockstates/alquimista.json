@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/alquimista"
+    },
+    "activa=true": {
+      "model": "voltaje:block/alquimista_on"
+    }
+  }
+}

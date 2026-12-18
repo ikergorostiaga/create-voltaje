@@ -122,6 +122,14 @@
     "voltaje:superordenador",
     "voltaje:controlador_logico",
     "voltaje:mineral_uranio",
-    "voltaje:mineral_uranio_profundo"
+    "voltaje:mineral_uranio_profundo",
+    "voltaje:terminal_red",
+    "voltaje:reparador",
+    "voltaje:aspiradora",
+    "voltaje:generador_bloques",
+    "voltaje:inhibidor_explosiones",
+    "voltaje:alquimista",
+    "voltaje:banco_experiencia",
+    "voltaje:tumba"
   ]
 }

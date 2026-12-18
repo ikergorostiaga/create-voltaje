@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/terminal_red"
+    },
+    "activa=true": {
+      "model": "voltaje:block/terminal_red_on"
+    }
+  }
+}

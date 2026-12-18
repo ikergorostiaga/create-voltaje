@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/generador_bloques"
+    },
+    "activa=true": {
+      "model": "voltaje:block/generador_bloques_on"
+    }
+  }
+}

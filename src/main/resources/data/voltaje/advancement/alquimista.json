@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:root",
+  "display": {
+    "icon": {
+      "id": "voltaje:alquimista"
+    },
+    "title": {
+      "translate": "advancements.voltaje.alquimista.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.alquimista.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:alquimista"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

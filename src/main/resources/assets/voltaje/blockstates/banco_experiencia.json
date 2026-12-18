@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/banco_experiencia"
+    },
+    "activa=true": {
+      "model": "voltaje:block/banco_experiencia_on"
+    }
+  }
+}

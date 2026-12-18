@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/reparador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/reparador_on"
+    }
+  }
+}

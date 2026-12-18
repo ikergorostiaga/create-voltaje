@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/aspiradora"
+    },
+    "activa=true": {
+      "model": "voltaje:block/aspiradora_on"
+    }
+  }
+}

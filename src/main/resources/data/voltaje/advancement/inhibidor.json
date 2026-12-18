@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:escudo",
+  "display": {
+    "icon": {
+      "id": "voltaje:inhibidor_explosiones"
+    },
+    "title": {
+      "translate": "advancements.voltaje.inhibidor.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.inhibidor.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:inhibidor_explosiones"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

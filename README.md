@@ -505,6 +505,36 @@ refinería, la cuenta atrás y el despegue del cohete, el coche, la impresora, e
 ## Logros
 El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta el reactor o el replicador.
 
+## Mochila eléctrica (v0.16)
+- **Mochila eléctrica** (27 huecos) y **Mochila grande** (54). Clic derecho o la tecla **B** la abren (la tecla se puede
+  cambiar en Controles).
+- Agachado + clic derecho cambia lo que recoge sola del suelo: nada, solo lo que ya lleva dentro, o todo. Cada montón
+  que recoge gasta 5 FE (se carga en el cargador como las demás herramientas).
+
+## Red de almacenamiento
+- La **Terminal de almacenamiento** junta en una sola pantalla todo lo que hay en los cofres, barriles y almacenes que
+  toca, y en los que llegan por tubos de objetos (por lejos que estén).
+- Buscador, orden por cantidad o por nombre, clic izquierdo coge un montón, clic derecho uno, mayúsculas lo manda a tu
+  inventario. Abajo tiene una mesa de crafteo que vuelve a coger los ingredientes de la red cada vez que fabricas.
+- **Mando inalámbrico**: clic derecho en la terminal para vincularlo y luego ábrela desde cualquier sitio (250 FE).
+
+## Máquinas útiles
+- **Reparador eléctrico**: arregla herramientas, armas y armaduras con solo energía (40 FE por punto).
+- **Banco de experiencia**: guarda tus niveles (botones de guardar y sacar), hace botellas de experiencia con botellas
+  vacías y guarda los puntos aunque lo rompas. El matadero y la aspiradora le pasan la experiencia si está pegado.
+- **Aspiradora**: recoge lo que hay en el suelo a 6 bloques y lo pasa al cofre de al lado. En su hueco de filtro puedes
+  poner un objeto o un filtro de Create. Las mejoras de área le dan más alcance.
+- **Generador de bloques**: hace roca, piedra, pizarra profunda, andesita, granito, diorita, toba, calcita, basalto,
+  piedra negra, netherrack, caliza, escoria y obsidiana con solo energía. Se elige con < y >.
+- **Inhibidor de explosiones**: con energía, las explosiones (creepers, TNT, ghasts...) no rompen bloques a 16 bloques
+  de él. Gasta 5 FE/t y 2.000 FE por explosión. Con redstone se apaga.
+- **Alquimista eléctrico**: hace pociones de 3 en 3 sin soporte ni polvo de blaze. Arriba van hasta 4 ingredientes (se
+  echan en orden), abajo las botellas; llena las vacías con el agua de su depósito (tuberías o una fuente al lado).
+
+## Tumba
+Al morir, tus cosas se guardan en una **Tumba** donde caíste (el chat te dice las coordenadas). Clic derecho en ella te
+lo devuelve todo y te vuelve a poner la armadura. Nadie más puede romperla. Se puede quitar en la configuración.
+
 ## Display Link de Create
 - Pon un Display Link de Create mirando a una batería, dínamo, motor o generador y mostrará su energía en
   una pantalla o tablón (barra, porcentaje, FE guardados o capacidad).

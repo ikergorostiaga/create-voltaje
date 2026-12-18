@@ -16,7 +16,8 @@ G = 'src/main/resources/assets/voltaje/textures/gui/'
 FLECHAS = [('horno_electrico', 80, 35), ('trituradora', 66, 35), ('enriquecedora', 80, 35),
            ('invernadero', 68, 35), ('reciclador', 66, 35), ('horno_arco', 80, 35),
            ('congelador', 66, 35), ('replicador', 80, 35), ('clonadora', 80, 35),
-           ('fermentador', 80, 35), ('impresora_3d', 100, 44), ('superordenador', 80, 35)]
+           ('fermentador', 80, 35), ('impresora_3d', 100, 44), ('superordenador', 80, 35),
+           ('reparador', 80, 35), ('generador_bloques', 72, 35), ('alquimista', 89, 53)]
 FLECHA_U, FLECHA_V, FW, FH = 180, 0, 26, 17
 LLAMA_U, LLAMA_V = 180, 20
 

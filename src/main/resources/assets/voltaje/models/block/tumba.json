@@ -1,0 +1,257 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "piedra": "voltaje:block/tumba_piedra",
+    "frente": "voltaje:block/tumba_frente",
+    "tierra": "voltaje:block/tumba_tierra",
+    "particle": "voltaje:block/tumba_piedra"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#tierra",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#tierra",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "cullface": "down"
+        },
+        "north": {
+          "texture": "#tierra",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#tierra",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#tierra",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#tierra",
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        11
+      ],
+      "to": [
+        13,
+        13,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frente",
+          "uv": [
+            3,
+            3,
+            13,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#piedra",
+          "uv": [
+            3,
+            3,
+            13,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#piedra",
+          "uv": [
+            11,
+            3,
+            14,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#piedra",
+          "uv": [
+            2,
+            3,
+            5,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#piedra",
+          "uv": [
+            3,
+            2,
+            13,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        13,
+        11
+      ],
+      "to": [
+        12,
+        14,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#piedra",
+          "uv": [
+            4,
+            2,
+            12,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#piedra",
+          "uv": [
+            4,
+            2,
+            12,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#piedra",
+          "uv": [
+            11,
+            2,
+            14,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#piedra",
+          "uv": [
+            2,
+            2,
+            5,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#piedra",
+          "uv": [
+            4,
+            2,
+            12,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        10
+      ],
+      "to": [
+        14,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#piedra",
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#piedra",
+          "uv": [
+            2,
+            13,
+            14,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#piedra",
+          "uv": [
+            10,
+            13,
+            15,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#piedra",
+          "uv": [
+            1,
+            13,
+            6,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#piedra",
+          "uv": [
+            2,
+            10,
+            14,
+            15
+          ]
+        }
+      }
+    }
+  ]
+}
