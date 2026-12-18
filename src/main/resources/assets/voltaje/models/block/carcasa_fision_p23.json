@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "voltaje:block/carcasa_fision_u_lado11",
+    "dentro": "voltaje:block/fision_interior",
+    "lado11": "voltaje:block/carcasa_fision_u_lado11",
+    "glado11": "voltaje:block/carcasa_fision_u_lado11_brillo"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#dentro",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#dentro",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#lado11",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#lado11",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#dentro",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#dentro",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "texture": "#glado11",
+          "cullface": "east",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#glado11",
+          "cullface": "west",
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

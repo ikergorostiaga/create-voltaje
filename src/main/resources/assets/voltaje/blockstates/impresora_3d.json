@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/impresora_3d"
+    },
+    "activa=true": {
+      "model": "voltaje:block/impresora_3d_on"
+    }
+  }
+}

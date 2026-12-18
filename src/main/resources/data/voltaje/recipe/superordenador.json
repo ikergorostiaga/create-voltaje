@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "TXT",
+    "XDX",
+    "TXT"
+  ],
+  "key": {
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    }
+  },
+  "result": {
+    "id": "voltaje:superordenador",
+    "count": 1
+  }
+}

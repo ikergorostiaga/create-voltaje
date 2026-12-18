@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/superordenador"
+    },
+    "activa=true": {
+      "model": "voltaje:block/superordenador_on"
+    }
+  }
+}

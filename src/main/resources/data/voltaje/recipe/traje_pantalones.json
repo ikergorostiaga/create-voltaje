@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "YYY",
+    "Y Y",
+    "Y Y"
+  ],
+  "key": {
+    "Y": {
+      "item": "minecraft:yellow_wool"
+    }
+  },
+  "result": {
+    "id": "voltaje:traje_pantalones",
+    "count": 1
+  }
+}

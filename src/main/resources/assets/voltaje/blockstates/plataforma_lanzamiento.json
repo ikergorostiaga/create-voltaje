@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formado=false": {
+      "model": "voltaje:block/plataforma_lanzamiento"
+    },
+    "formado=true": {
+      "model": "voltaje:block/plataforma_lanzamiento_formada"
+    }
+  }
+}

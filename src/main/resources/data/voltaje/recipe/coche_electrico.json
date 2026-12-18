@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "APA",
+    "WBW"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "P": {
+      "item": "voltaje:patinete_electrico"
+    },
+    "W": {
+      "item": "create:belt_connector"
+    },
+    "B": {
+      "item": "voltaje:bateria_litio"
+    }
+  },
+  "result": {
+    "id": "voltaje:coche_electrico",
+    "count": 1
+  }
+}

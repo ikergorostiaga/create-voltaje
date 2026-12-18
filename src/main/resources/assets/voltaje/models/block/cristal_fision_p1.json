@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "voltaje:block/cristal_fision_u_lado11",
+    "lado12": "voltaje:block/cristal_fision_u_lado12",
+    "bottom12": "voltaje:block/cristal_fision_u_bottom12"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado12",
+          "cullface": "north"
+        },
+        "down": {
+          "texture": "#bottom12",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

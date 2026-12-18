@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SAS",
+    "A A",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:smooth_stone"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje:suelo_plataforma",
+    "count": 8
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:cohete",
+  "display": {
+    "icon": {
+      "id": "voltaje:satelite"
+    },
+    "title": {
+      "translate": "advancements.voltaje.satelite.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.satelite.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

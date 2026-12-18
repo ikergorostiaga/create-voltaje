@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:uranio",
+  "display": {
+    "icon": {
+      "id": "voltaje:contador_geiger"
+    },
+    "title": {
+      "translate": "advancements.voltaje.geiger.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.geiger.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:contador_geiger"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

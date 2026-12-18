@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:petroleo",
+  "display": {
+    "icon": {
+      "id": "voltaje:cohete"
+    },
+    "title": {
+      "translate": "advancements.voltaje.cohete.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.cohete.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:cohete"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

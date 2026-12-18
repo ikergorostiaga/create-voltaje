@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SFS",
+    "PXP",
+    "SDS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "F": {
+      "item": "create:spout"
+    },
+    "P": {
+      "item": "voltaje:plastico"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "D": {
+      "item": "create:depot"
+    }
+  },
+  "result": {
+    "id": "voltaje:impresora_3d",
+    "count": 1
+  }
+}

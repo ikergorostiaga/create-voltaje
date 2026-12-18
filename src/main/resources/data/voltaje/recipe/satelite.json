@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PAP",
+    "AXA",
+    "PAP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje:panel_solar_avanzado"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:satelite",
+    "count": 1
+  }
+}

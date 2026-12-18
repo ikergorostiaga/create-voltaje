@@ -1,6 +1,7 @@
 {
   "values": [
     "#c:ingots/litio",
-    "#c:ingots/steel"
+    "#c:ingots/steel",
+    "#c:ingots/uranio"
   ]
 }

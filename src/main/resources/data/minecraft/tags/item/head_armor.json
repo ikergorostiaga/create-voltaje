@@ -1,5 +1,6 @@
 {
   "values": [
-    "voltaje:casco_electrico"
+    "voltaje:casco_electrico",
+    "voltaje:traje_casco"
   ]
 }

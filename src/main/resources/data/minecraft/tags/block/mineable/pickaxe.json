@@ -107,6 +107,21 @@
     "voltaje:seccion_destilacion",
     "voltaje:generador_gasolina",
     "voltaje:proyector_planos",
-    "voltaje:bateria_gigante"
+    "voltaje:bateria_gigante",
+    "voltaje:bloque_residuos",
+    "voltaje:reactor_fision",
+    "voltaje:carcasa_fision",
+    "voltaje:cristal_fision",
+    "voltaje:barra_combustible",
+    "voltaje:barra_control",
+    "voltaje:plataforma_lanzamiento",
+    "voltaje:suelo_plataforma",
+    "voltaje:antena_satelite",
+    "voltaje:poste_carga",
+    "voltaje:impresora_3d",
+    "voltaje:superordenador",
+    "voltaje:controlador_logico",
+    "voltaje:mineral_uranio",
+    "voltaje:mineral_uranio_profundo"
   ]
 }

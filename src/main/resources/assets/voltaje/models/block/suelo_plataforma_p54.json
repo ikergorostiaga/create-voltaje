@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/plataforma_u_lado11",
+    "lado01": "voltaje:block/plataforma_u_lado01",
+    "lado21": "voltaje:block/plataforma_u_lado21",
+    "lado31": "voltaje:block/plataforma_u_lado31",
+    "dentro": "voltaje:block/plataforma_interior"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado01",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#lado21",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#lado31",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#dentro",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#dentro",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#dentro",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/poste_carga"
+    },
+    "activa=true": {
+      "model": "voltaje:block/poste_carga_on"
+    }
+  }
+}

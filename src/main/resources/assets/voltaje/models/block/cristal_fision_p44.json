@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "voltaje:block/cristal_fision_u_lado11",
+    "lado03": "voltaje:block/cristal_fision_u_lado01",
+    "lado23": "voltaje:block/cristal_fision_u_lado21",
+    "top02": "voltaje:block/cristal_fision_u_top02",
+    "bottom00": "voltaje:block/cristal_fision_u_bottom00"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "south": {
+          "texture": "#lado03",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#lado23",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top02",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bottom00",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

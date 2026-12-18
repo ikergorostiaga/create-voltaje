@@ -176,8 +176,27 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.BOMBA_PETROLEO.get(), "Saca petróleo del suelo con 40 FE/t (hasta 20 mB/t). Cada chunk tiene una cantidad distinta y algunos no tienen: clic derecho para verla. Lo suelta a los tanques, tuberías o la torre de destilación de al lado.");
         info(registration, VoltajeBlocks.DESTILACION.get(), "Base de la torre: pon de 2 a 6 Secciones de destilación encima. Cada sección destila 5 mB/t de petróleo (40 FE/t): sale Gasolina y, cada 1.000 mB, un Plástico, hacia los bloques de alrededor de la base.");
         info(registration, VoltajeBlocks.GENERADOR_GASOLINA.get(), "Quema Gasolina: 2 mB por tick dan 300 FE/t.");
-        info(registration, VoltajeItems.PLASTICO.get(), "Sale de la Torre de destilación (uno por cada 1.000 mB de petróleo).");
+        info(registration, VoltajeItems.PLASTICO.get(), "Sale de la Torre de destilación (uno por cada 1.000 mB de petróleo). La Impresora 3D lo usa para hacer piezas de Create.");
         info(registration, VoltajeBlocks.PROYECTOR.get(), "Dibuja delante un holograma del multibloque elegido. Clic derecho: cambia de plano. Agachado + clic derecho: lo apaga. En azul lo que falta, en rojo si algo estorba.");
+        // v0.15
+        info(registration, VoltajeBlocks.MINERAL_URANIO.get(), "Mineral radiactivo que sale en las profundidades (de Y -64 a 24), en vetas pequeñas. Hace falta pico de hierro. Cuidado: estar cerca o llevarlo encima hace daño sin traje antirradiación.");
+        info(registration, VoltajeItems.LINGOTE_URANIO.get(), "Combustible del Reactor de fisión. Cada lingote dura 20.000 ticks de barra y deja un Residuo nuclear.");
+        info(registration, VoltajeItems.RESIDUO_NUCLEAR.get(), "Lo que queda de un lingote de uranio gastado. Es muy radiactivo: guárdalo lejos o en bloques de residuos bien apartados.");
+        info(registration, VoltajeBlocks.REACTOR_FISION.get(), "Controlador del reactor de fisión: caja hueca de 3x3x3 a 7x7x7 de Carcasa del reactor de fisión (o Cristal plomado) con Barras de combustible y de control dentro. Cada barra da 300 FE/t (+50 % por cada barra pegada) y calor: enfríalo con agua por tuberías o se funde a 1000 °C y explota. Con redstone bajan las barras de control.");
+        info(registration, VoltajeBlocks.BARRA_COMBUSTIBLE.get(), "Va dentro del reactor de fisión. Da 300 FE/t y un 50 % más por cada barra de combustible pegada, pero calienta más.");
+        info(registration, VoltajeBlocks.BARRA_CONTROL.get(), "Va dentro del reactor de fisión. Cuando el controlador recibe redstone, frena la reacción de hasta 4 barras de combustible.");
+        info(registration, VoltajeItems.CONTADOR_GEIGER.get(), "Llévalo en la mano para oír la radiación (más clics = más peligro) y verla en la barra de abajo. Clic derecho: dice el nivel en el chat.");
+        info(registration, VoltajeItems.TRAJE_PECHO.get(), "Cada pieza del traje antirradiación quita un 25 % de la radiación. Con las 4 piezas, nada.");
+        info(registration, VoltajeBlocks.PLATAFORMA.get(), "Centro de la plataforma de lanzamiento: rodéalo con 8 Suelos de plataforma. Clic derecho con un Cohete y un Satélite solar, llénala con 4.000 mB de gasolina por tuberías y despega con la mano vacía o con redstone.");
+        info(registration, VoltajeItems.SATELITE.get(), "Lánzalo al espacio con un cohete. En órbita manda 1.500 FE/t de día y de noche a una Antena de satélite (una antena por satélite).");
+        info(registration, VoltajeBlocks.ANTENA_SATELITE.get(), "Recibe 1.500 FE/t de un satélite en órbita, de día y de noche. Necesita ver el cielo. Cada satélite lanzado alimenta a una antena.");
+        info(registration, VoltajeItems.COCHE.get(), "Coche de dos plazas: W/S para acelerar y frenar, A/D para girar. Agachado + clic derecho: maletero. Pégale sin nadie dentro para recogerlo. Se carga cerca de un Poste de carga.");
+        info(registration, VoltajeBlocks.POSTE_CARGA.get(), "Carga los coches y patinetes eléctricos que estén a menos de 3 bloques. La energía le llega por cables.");
+        info(registration, VoltajeBlocks.IMPRESORA.get(), "Imprime piezas de Create con Plástico y 60 FE/t. Elige la pieza con los botones < y > de su pantalla.");
+        info(registration, VoltajeBlocks.SUPERORDENADOR.get(), "Gasta 4.000 FE/t y da una esmeralda por cada 2.000.000 FE. Acepta mejoras de velocidad.");
+        info(registration, VoltajeBlocks.CONTROLADOR_LOGICO.get(), "Mira el bloque de detrás (energía, objetos, fluido, redstone o si es de día) y da redstone por delante según hasta 4 reglas que pones en su pantalla (clic derecho).");
+        info(registration, VoltajeItems.VARITA.get(), "Clic derecho en un bloque: pone copias de ese bloque, sacándolas de tu inventario (50 FE cada una). Agachado + clic derecho: cambia el modo (superficie, 3x3, 5x5, línea de 8).");
+        info(registration, VoltajeItems.RAILGUN.get(), "Mantén clic derecho para cargarlo y suéltalo para disparar. La bala atraviesa hasta 5 bichos. Gasta 5.000 FE y una pepita de hierro por disparo.");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

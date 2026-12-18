@@ -1156,6 +1156,125 @@ public class VoltajePonderScenes {
     }
 
     /** Pone cada pieza con su "parte", como hace el juego al formarse el multibloque (textura unida). */
+    // ------------------------------------------------------------------ v0.15
+
+    public static void reactorFision(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("reactor_fision", "Energía nuclear: el Reactor de fisión");
+        introTodo(scene, util);
+        BlockPos ctrl = util.grid().at(2, 2, 1);
+        BlockPos barra = util.grid().at(2, 2, 2);
+        texto(scene, "El Reactor de fisión es una caja hueca de 3x3x3 hasta 7x7x7 hecha de Carcasa del reactor de fisión y Cristal plomado", util.vector().topOf(util.grid().at(3, 3, 3)), true);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.fision.ReactorFisionBlock.FORMADO, true), false);
+        formar(scene, util.grid().at(1, 1, 1), util.grid().at(3, 3, 3));
+        texto(scene, "El Controlador va en una de las paredes, mirando hacia fuera. Dentro van las Barras de combustible y las Barras de control", util.vector().topOf(util.grid().at(2, 3, 2)), true);
+        scene.overlay().showControls(util.vector().blockSurface(ctrl, Direction.NORTH), Pointing.DOWN, 60).rightClick()
+                .withItem(new net.minecraft.world.item.ItemStack(com.voltaje.VoltajeItems.LINGOTE_URANIO.get()));
+        texto(scene, "Mete lingotes de uranio con clic derecho en el controlador, o con tolvas y tubos por la carcasa", util.vector().blockSurface(ctrl, Direction.NORTH), true);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        scene.world().modifyBlock(barra, st -> st.setValue(com.voltaje.fision.BarraCombustibleBlock.ACTIVA, true), false);
+        scene.world().modifyBlock(util.grid().at(4, 2, 2), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "Cada Barra de combustible da 300 FE/t, y un 50 % más por cada barra pegada a ella. Pero también calienta el reactor", util.vector().topOf(util.grid().at(2, 3, 2)), true);
+        texto(scene, "Hay que enfriarlo con agua por tuberías a la carcasa (o con cubos en el controlador). Si pasa de 1000 °C se funde, explota y deja residuos", util.vector().blockSurface(util.grid().at(3, 2, 2), Direction.EAST), true);
+        texto(scene, "Con redstone en el controlador bajan las Barras de control y frenan la reacción (15 = parado). Cada una frena 4 barras", util.vector().blockSurface(ctrl, Direction.NORTH), true);
+        texto(scene, "Cada lingote gastado deja un Residuo nuclear que se saca por la carcasa. Cuidado: es radiactivo", util.vector().topOf(util.grid().at(3, 3, 1)), false);
+    }
+
+    public static void radiacion(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("radiacion", "La radiación, el Contador Geiger y el traje");
+        introTodo(scene, util);
+        texto(scene, "El uranio, las barras encendidas y los residuos son radiactivos: estar cerca o llevarlos encima hace daño", util.vector().topOf(util.grid().at(3, 1, 3)), true);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(2, 1, 2)), Pointing.DOWN, 60)
+                .withItem(new net.minecraft.world.item.ItemStack(com.voltaje.VoltajeItems.CONTADOR_GEIGER.get()));
+        texto(scene, "Con el Contador Geiger en la mano oyes los clics: cuanto más rápido, más radiación. Clic derecho dice el nivel", util.vector().topOf(util.grid().at(2, 1, 2)), true);
+        scene.overlay().showControls(util.vector().topOf(util.grid().at(1, 1, 1)), Pointing.DOWN, 60)
+                .withItem(new net.minecraft.world.item.ItemStack(com.voltaje.VoltajeItems.TRAJE_PECHO.get()));
+        texto(scene, "Cada pieza del Traje antirradiación quita una cuarta parte. Con el traje entero no te pasa nada", util.vector().topOf(util.grid().at(1, 1, 1)), false);
+    }
+
+    public static void plataformaLanzamiento(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("plataforma_lanzamiento", "Al espacio: el cohete y el satélite");
+        introTodo(scene, util);
+        BlockPos pad = util.grid().at(2, 1, 2);
+        texto(scene, "La Plataforma de lanzamiento va en el centro de 8 bloques de Suelo de plataforma. Al montarse, se ve como una sola pieza", util.vector().topOf(pad), true);
+        scene.world().modifyBlock(pad, st -> st.setValue(com.voltaje.cohete.PlataformaBlock.FORMADO, true), false);
+        formar(scene, util.grid().at(1, 1, 1), util.grid().at(3, 1, 3));
+        scene.overlay().showControls(util.vector().topOf(pad), Pointing.DOWN, 60).rightClick()
+                .withItem(new net.minecraft.world.item.ItemStack(com.voltaje.VoltajeItems.COHETE.get()));
+        scene.world().modifyBlockEntityNBT(util.select().position(pad), com.voltaje.cohete.PlataformaBlockEntity.class,
+                nbt -> nbt.putBoolean("Cohete", true));
+        texto(scene, "Clic derecho con un Cohete para ponerlo encima, y luego con un Satélite solar para cargarlo", util.vector().topOf(pad), true);
+        texto(scene, "El cohete necesita 4.000 mB de gasolina, que entra por tuberías a cualquier bloque de la plataforma", util.vector().blockSurface(util.grid().at(1, 1, 2), Direction.WEST), true);
+        texto(scene, "Con todo listo, clic derecho con la mano vacía o una señal de redstone empiezan la cuenta atrás de 10 segundos", util.vector().topOf(pad), true);
+        scene.world().modifyBlockEntityNBT(util.select().position(pad), com.voltaje.cohete.PlataformaBlockEntity.class,
+                nbt -> nbt.putBoolean("Cohete", false));
+        BlockPos antena = util.grid().at(4, 1, 0);
+        activar(scene, antena);
+        scene.world().modifyBlock(util.grid().at(4, 1, 1), st -> st.setValue(com.voltaje.lampara.LamparaBlock.LIT, true), false);
+        texto(scene, "El satélite se queda en órbita y manda 1.500 FE/t, de día y de noche, a una Antena de satélite que vea el cielo", util.vector().topOf(antena), true);
+        texto(scene, "Cada satélite da energía a una antena. Para tener más antenas, lanza más satélites", util.vector().topOf(antena), false);
+    }
+
+    public static void coche(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("coche", "El Coche eléctrico y el Poste de carga");
+        introTodo(scene, util);
+        Vec3 sitio = util.vector().topOf(util.grid().at(3, 0, 2));
+        scene.world().createEntity(w -> {
+            var c = new com.voltaje.vehiculo.CocheEntity(com.voltaje.vehiculo.VehiculoRegistro.COCHE.get(), w);
+            c.setPos(sitio);
+            c.setYRot(0);
+            c.yRotO = 0;
+            return c;
+        });
+        scene.idle(10);
+        texto(scene, "Pon el Coche eléctrico en el suelo con clic derecho. Caben dos personas: la primera que sube conduce", sitio.add(0, 1, 0), true);
+        texto(scene, "Se conduce con W y S y se gira con A y D. De noche enciende los faros solo", sitio.add(0, 1, 1), true);
+        texto(scene, "Agachado + clic derecho abre el maletero. Si le pegas sin nadie dentro, lo recoges con todo lo que lleve", sitio.add(0, 0.8, -1), true);
+        BlockPos poste = util.grid().at(1, 1, 1);
+        activar(scene, poste);
+        texto(scene, "Para cargarlo, aparca a menos de 3 bloques de un Poste de carga con energía. También carga patinetes", util.vector().topOf(poste), false);
+    }
+
+    public static void impresora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("impresora_3d", "Fabricar piezas de Create con la Impresora 3D");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        scene.overlay().showControls(util.vector().topOf(maq), Pointing.DOWN, 60).rightClick()
+                .withItem(new net.minecraft.world.item.ItemStack(com.voltaje.VoltajeItems.PLASTICO.get()));
+        texto(scene, "La Impresora 3D hace piezas de Create con Plástico y energía", util.vector().topOf(maq), true);
+        texto(scene, "En su pantalla, con los botones < y > eliges qué pieza imprimir: ruedas dentadas, ejes, tubos, mecanismos...", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Cada pieza gasta su plástico y 60 FE/t mientras se imprime. Lo que sale se puede sacar con tolvas o tubos", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void superordenador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("superordenador", "Minar esmeraldas con el Superordenador");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        activar(scene, maq);
+        texto(scene, "El Superordenador minero gasta muchísima energía: 4.000 FE/t", util.vector().topOf(maq), true);
+        texto(scene, "Cada 2.000.000 FE que gasta sale una esmeralda. Las mejoras de velocidad lo hacen ir más rápido", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void controladorLogico(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("controlador_logico", "Automatizar con el Controlador lógico");
+        introTodo(scene, util);
+        BlockPos ctrl = util.grid().at(2, 1, 2);
+        texto(scene, "El Controlador lógico mira el bloque que tiene detrás: una batería, un cofre, un tanque...", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        scene.overlay().showControls(util.vector().topOf(ctrl), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho abre su pantalla: hasta 4 reglas del tipo \"si Energía < 20 %, da 15 de redstone\"", util.vector().topOf(ctrl), true);
+        texto(scene, "Puede medir la energía, lo lleno de objetos o de fluido, la redstone que le llega por detrás o si es de día", util.vector().topOf(ctrl), true);
+        scene.world().modifyBlock(ctrl, st -> st.setValue(com.voltaje.logica.LogicaBlock.ENCENDIDA, true), false);
+        scene.world().modifyBlock(util.grid().at(3, 1, 2), st -> st.setValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT, true), false);
+        texto(scene, "La señal sale por delante (la cara con el puerto rojo). Por ejemplo, para encender un generador cuando la batería se vacía", util.vector().blockSurface(ctrl, Direction.EAST), false);
+    }
+
     private static void formar(CreateSceneBuilder scene, BlockPos min, BlockPos max) {
         for (BlockPos p : BlockPos.betweenClosed(min, max)) {
             BlockPos q = p.immutable();

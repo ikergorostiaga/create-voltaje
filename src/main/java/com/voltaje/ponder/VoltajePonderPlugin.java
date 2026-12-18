@@ -168,5 +168,28 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("petroleo", VoltajePonderScenes::petroleo);
         h.forComponents(VoltajeBlocks.PROYECTOR)
                 .addStoryBoard("proyector", VoltajePonderScenes::proyector);
+        // v0.15
+        h.forComponents(VoltajeBlocks.REACTOR_FISION, VoltajeBlocks.CARCASA_FISION, VoltajeBlocks.CRISTAL_FISION,
+                VoltajeBlocks.BARRA_COMBUSTIBLE, VoltajeBlocks.BARRA_CONTROL)
+                .addStoryBoard("reactor_fision", VoltajePonderScenes::reactorFision);
+        h.forComponents(VoltajeBlocks.MINERAL_URANIO, VoltajeBlocks.BLOQUE_RESIDUOS)
+                .addStoryBoard("radiacion", VoltajePonderScenes::radiacion);
+        h.forComponents(VoltajeItems.CONTADOR_GEIGER, VoltajeItems.TRAJE_CASCO, VoltajeItems.TRAJE_PECHO,
+                VoltajeItems.TRAJE_PANTALONES, VoltajeItems.TRAJE_BOTAS, VoltajeItems.LINGOTE_URANIO)
+                .addStoryBoard("radiacion", VoltajePonderScenes::radiacion);
+        h.forComponents(VoltajeBlocks.PLATAFORMA, VoltajeBlocks.SUELO_PLATAFORMA, VoltajeBlocks.ANTENA_SATELITE)
+                .addStoryBoard("plataforma_lanzamiento", VoltajePonderScenes::plataformaLanzamiento);
+        h.forComponents(VoltajeItems.COHETE, VoltajeItems.SATELITE)
+                .addStoryBoard("plataforma_lanzamiento", VoltajePonderScenes::plataformaLanzamiento);
+        h.forComponents(VoltajeBlocks.POSTE_CARGA)
+                .addStoryBoard("coche", VoltajePonderScenes::coche);
+        h.forComponents(VoltajeItems.COCHE)
+                .addStoryBoard("coche", VoltajePonderScenes::coche);
+        h.forComponents(VoltajeBlocks.IMPRESORA)
+                .addStoryBoard("impresora_3d", VoltajePonderScenes::impresora);
+        h.forComponents(VoltajeBlocks.SUPERORDENADOR)
+                .addStoryBoard("superordenador", VoltajePonderScenes::superordenador);
+        h.forComponents(VoltajeBlocks.CONTROLADOR_LOGICO)
+                .addStoryBoard("controlador_logico", VoltajePonderScenes::controladorLogico);
     }
 }

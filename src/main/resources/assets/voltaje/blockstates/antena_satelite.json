@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/antena_satelite"
+    },
+    "activa=true": {
+      "model": "voltaje:block/antena_satelite_on"
+    }
+  }
+}

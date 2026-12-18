@@ -14,6 +14,10 @@
     "voltaje:inyector_acelerador",
     "voltaje:bobina_tesla_gigante",
     "voltaje:generador_cupula",
-    "voltaje:fundicion"
+    "voltaje:fundicion",
+    "voltaje:mineral_uranio",
+    "voltaje:mineral_uranio_profundo",
+    "voltaje:reactor_fision",
+    "voltaje:carcasa_fision"
   ]
 }

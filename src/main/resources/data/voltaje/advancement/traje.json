@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:geiger",
+  "display": {
+    "icon": {
+      "id": "voltaje:traje_pecho"
+    },
+    "title": {
+      "translate": "advancements.voltaje.traje.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.traje.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:traje_pecho"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

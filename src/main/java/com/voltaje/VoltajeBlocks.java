@@ -916,7 +916,7 @@ public class VoltajeBlocks {
 
     // controlador lógico
     public static final BlockEntry<com.voltaje.logica.LogicaBlock> CONTROLADOR_LOGICO = simple("controlador_logico",
-            com.voltaje.logica.LogicaBlock::new, MapColor.COLOR_GREEN, 2f, st -> st.getValue(com.voltaje.logica.LogicaBlock.ENCENDIDA) ? 5 : 0, true);
+            com.voltaje.logica.LogicaBlock::new, MapColor.COLOR_GREEN, 2f, st -> st.getValue(com.voltaje.logica.LogicaBlock.ENCENDIDA) ? 5 : 0, false);
 
     public static void register() {
     }

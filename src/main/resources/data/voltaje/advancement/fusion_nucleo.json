@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:reactor_fision",
+  "display": {
+    "icon": {
+      "id": "voltaje:bloque_residuos"
+    },
+    "title": {
+      "translate": "advancements.voltaje.fusion_nucleo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.fusion_nucleo.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

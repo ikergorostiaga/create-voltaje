@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "voltaje:bloque_residuos"
+    }
+  ],
+  "result": {
+    "id": "voltaje:residuo_nuclear",
+    "count": 9
+  }
+}

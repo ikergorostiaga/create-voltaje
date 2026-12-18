@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SUS",
+    "SUS",
+    "SUS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:iron_sheet"
+    },
+    "U": {
+      "item": "voltaje:lingote_uranio"
+    }
+  },
+  "result": {
+    "id": "voltaje:barra_combustible",
+    "count": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:torreta",
+  "display": {
+    "icon": {
+      "id": "voltaje:canon_riel"
+    },
+    "title": {
+      "translate": "advancements.voltaje.railgun.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.railgun.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:canon_riel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

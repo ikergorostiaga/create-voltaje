@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:plastico",
+  "display": {
+    "icon": {
+      "id": "voltaje:impresora_3d"
+    },
+    "title": {
+      "translate": "advancements.voltaje.impresora.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.impresora.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:impresora_3d"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

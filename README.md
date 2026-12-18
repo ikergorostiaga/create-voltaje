@@ -459,6 +459,49 @@ más por cada **Amplificador** pegado alrededor (hasta 8). Gasta 10 FE/t por blo
 Dibuja delante un holograma del multibloque que elijas (clic derecho cambia de plano, agachado lo apaga). Lo que falta
 sale en azul y en rojo si algo estorba.
 
+## Uranio y radiación (v0.15)
+El **Mineral de uranio** sale en vetas pequeñas de Y -64 a 24 (pico de hierro). Se funde en **Lingotes de uranio**. El
+uranio, las barras de combustible encendidas y los **Residuos nucleares** son radiactivos: estar cerca o llevarlos
+encima hace daño. El **Contador Geiger** suena más rápido cuanto más radiación hay (clic derecho dice el nivel) y cada
+pieza del **Traje antirradiación** quita un 25 %: con las 4 piezas no pasa nada.
+
+## Reactor de fisión
+Caja hueca de 3x3x3 hasta 7x7x7 de **Carcasa del reactor de fisión** (o **Cristal plomado**) con el **Controlador** en
+una pared mirando hacia fuera. Dentro van **Barras de combustible** y **Barras de control**. Cada barra de combustible da
+300 FE/t y un 50 % más por cada barra pegada, pero calienta: hay que meterle agua por tuberías (o cubos en el
+controlador). A 700 °C suena la alarma y a 1000 °C se funde, explota y deja residuos. Con redstone en el controlador
+bajan las barras de control (15 = parado; cada una frena 4 barras). Cada lingote dura 20.000 ticks de barra y deja un
+residuo, que se saca por la carcasa.
+
+## Cohete y satélite
+La **Plataforma de lanzamiento** va en el centro de 8 **Suelos de plataforma**. Clic derecho con un **Cohete** y luego con
+un **Satélite solar**, 4.000 mB de gasolina por tuberías y despega con la mano vacía o con redstone (cuenta atrás de 10
+segundos). En órbita, cada satélite manda 1.500 FE/t, de día y de noche, a una **Antena de satélite** que vea el cielo.
+
+## Coche eléctrico
+Dos plazas: W/S para acelerar y frenar, A/D para girar, faros de noche. Agachado + clic derecho abre el maletero (27
+huecos); si le pegas sin nadie dentro lo recoges con todo dentro. Se carga cerca (3 bloques) de un **Poste de carga**,
+que también carga patinetes.
+
+## Impresora 3D y superordenador
+- **Impresora 3D**: hace piezas de Create (ruedas dentadas, ejes, tubos, mecanismos de precisión...) con Plástico y
+  60 FE/t. La pieza se elige con los botones < y > de su pantalla.
+- **Superordenador minero**: gasta 4.000 FE/t y da una esmeralda por cada 2.000.000 FE.
+
+## Herramientas nuevas
+- **Varita de construcción**: clic derecho en un bloque pone copias de él (de tu inventario, 50 FE cada una). Modos con
+  agachado + clic derecho: superficie, 3x3, 5x5 y línea de 8. Enseña dónde los pondrá antes de hacerlo.
+- **Cañón de riel**: mantén clic derecho para cargarlo y suelta para disparar. Atraviesa hasta 5 bichos (5.000 FE y una
+  pepita de hierro por disparo).
+
+## Controlador lógico
+Mira el bloque que tiene detrás (energía, objetos, fluido, redstone o si es de día) y da redstone por delante según
+hasta 4 reglas que pones en su pantalla, por ejemplo "si Energía < 20 %, da 15".
+
+## Sonidos propios
+Las máquinas suenan: zumbido del motor y de las baterías, chispazos de las bobinas Tesla, el rugido del reactor, la
+refinería, la cuenta atrás y el despegue del cohete, el coche, la impresora, el superordenador y más.
+
 ## Logros
 El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta el reactor o el replicador.
 
