@@ -263,6 +263,23 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue SUPER_FE_POR_TICK;
     public static final ModConfigSpec.IntValue SUPER_FE_ESMERALDA;
 
+    // v0.16: utilidades
+    public static final ModConfigSpec.IntValue MOCHILA_FE_POR_OBJETO;
+    public static final ModConfigSpec.IntValue RED_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue MANDO_FE;
+    public static final ModConfigSpec.IntValue REPARADOR_FE;
+    public static final ModConfigSpec.IntValue REPARADOR_PUNTOS;
+    public static final ModConfigSpec.IntValue BOTELLA_XP;
+    public static final ModConfigSpec.IntValue ASPIRADORA_RADIO;
+    public static final ModConfigSpec.IntValue ASPIRADORA_FE;
+    public static final ModConfigSpec.IntValue GENBLOQUES_VELOCIDAD;
+    public static final ModConfigSpec.IntValue INHIBIDOR_RADIO;
+    public static final ModConfigSpec.IntValue INHIBIDOR_FE_TICK;
+    public static final ModConfigSpec.IntValue INHIBIDOR_FE_EXPLOSION;
+    public static final ModConfigSpec.BooleanValue TUMBA_ACTIVA;
+    public static final ModConfigSpec.IntValue ALQUIMISTA_FE;
+    public static final ModConfigSpec.IntValue ALQUIMISTA_TICKS;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -746,6 +763,49 @@ public class VoltajeConfig {
         b.push("superordenador");
         SUPER_FE_POR_TICK = b.comment("FE por tick que gasta el superordenador").defineInRange("fePorTick", 4_000, 1, 100_000_000);
         SUPER_FE_ESMERALDA = b.comment("FE que cuesta cada esmeralda").defineInRange("fePorEsmeralda", 2_000_000, 1, 2_000_000_000);
+        b.pop();
+
+        // v0.16
+        b.push("mochila");
+        MOCHILA_FE_POR_OBJETO = b.comment("FE que gasta la mochila por cada montón que recoge sola").defineInRange("fePorObjeto", 5, 0, 100_000);
+        b.pop();
+
+        b.push("red");
+        RED_FE_PER_TICK = b.comment("FE por tick de la terminal de la red de almacenamiento").defineInRange("fePorTick", 4, 0, 100_000);
+        MANDO_FE = b.comment("FE que gasta el mando inalámbrico cada vez que abre la terminal").defineInRange("feMando", 250, 0, 1_000_000);
+        b.pop();
+
+        b.push("reparador");
+        REPARADOR_FE = b.comment("FE por cada punto de durabilidad reparado").defineInRange("fePorPunto", 40, 0, 1_000_000);
+        REPARADOR_PUNTOS = b.comment("Puntos de durabilidad que repara por tick").defineInRange("puntosPorTick", 1, 1, 1_000);
+        b.pop();
+
+        b.push("experiencia");
+        BOTELLA_XP = b.comment("Puntos de experiencia que cuesta cada frasco de experiencia del banco").defineInRange("puntosPorFrasco", 11, 1, 10_000);
+        b.pop();
+
+        b.push("aspiradora");
+        ASPIRADORA_RADIO = b.comment("Radio en bloques de la aspiradora (las mejoras de área suman)").defineInRange("radio", 6, 1, 32);
+        ASPIRADORA_FE = b.comment("FE por cada montón que recoge").defineInRange("fePorMonton", 20, 0, 100_000);
+        b.pop();
+
+        b.push("generadorBloques");
+        GENBLOQUES_VELOCIDAD = b.comment("% de velocidad del generador de bloques (100 = normal)").defineInRange("velocidad", 100, 1, 10_000);
+        b.pop();
+
+        b.push("inhibidor");
+        INHIBIDOR_RADIO = b.comment("Radio en bloques que protege el inhibidor de explosiones").defineInRange("radio", 16, 1, 128);
+        INHIBIDOR_FE_TICK = b.comment("FE por tick mientras está encendido").defineInRange("fePorTick", 5, 0, 100_000);
+        INHIBIDOR_FE_EXPLOSION = b.comment("FE que gasta cada explosión que para").defineInRange("fePorExplosion", 2_000, 0, 10_000_000);
+        b.pop();
+
+        b.push("tumba");
+        TUMBA_ACTIVA = b.comment("Si al morir tus cosas se guardan en una tumba").define("activa", true);
+        b.pop();
+
+        b.push("alquimista");
+        ALQUIMISTA_FE = b.comment("FE por tick mientras hace pociones").defineInRange("fePorTick", 20, 0, 1_000_000);
+        ALQUIMISTA_TICKS = b.comment("Ticks que tarda cada paso (el soporte para pociones tarda 400)").defineInRange("ticksPorPaso", 100, 1, 100_000);
         b.pop();
 
         SPEC = b.build();

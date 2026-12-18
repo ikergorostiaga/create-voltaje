@@ -24,4 +24,8 @@ public class VoltajeComponents {
     /** El modo de la varita de construcción (0 superficie, 1 3x3, 2 5x5, 3 línea). */
     public static final Supplier<DataComponentType<Integer>> MODO = COMPONENTS.registerComponentType("modo",
             b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** A qué terminal de la red está unido el mando inalámbrico (v0.16). */
+    public static final Supplier<DataComponentType<net.minecraft.core.GlobalPos>> VINCULO = COMPONENTS.registerComponentType("vinculo",
+            b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
 }

@@ -27,6 +27,9 @@ public class VoltajeMenus {
     public static final Supplier<MenuType<com.voltaje.almacen.AlmacenMenu>> ALMACEN = MENUS.register("almacen",
             () -> IMenuTypeExtension.create(com.voltaje.almacen.AlmacenMenu::fromNetwork));
 
+    public static final Supplier<MenuType<com.voltaje.red.RedMenu>> RED = MENUS.register("terminal_red",
+            () -> IMenuTypeExtension.create(com.voltaje.red.RedMenu::fromNetwork));
+
     public static MenuType<VoltajeMenu> get(TipoGui tipo) {
         return TYPES.get(tipo).get();
     }

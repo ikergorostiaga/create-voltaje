@@ -197,6 +197,17 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.CONTROLADOR_LOGICO.get(), "Mira el bloque de detrás (energía, objetos, fluido, redstone o si es de día) y da redstone por delante según hasta 4 reglas que pones en su pantalla (clic derecho).");
         info(registration, VoltajeItems.VARITA.get(), "Clic derecho en un bloque: pone copias de ese bloque, sacándolas de tu inventario (50 FE cada una). Agachado + clic derecho: cambia el modo (superficie, 3x3, 5x5, línea de 8).");
         info(registration, VoltajeItems.RAILGUN.get(), "Mantén clic derecho para cargarlo y suéltalo para disparar. La bala atraviesa hasta 5 bichos. Gasta 5.000 FE y una pepita de hierro por disparo.");
+        // v0.16
+        info(registration, VoltajeItems.MOCHILA.get(), "27 huecos para llevar encima. Clic derecho o la tecla B (aunque no la tengas en la mano): abrir. Agachado + clic derecho: que recoja sola del suelo lo que ya lleva dentro, todo, o nada (gasta 5 FE por montón). Cárgala en un cargador.");
+        info(registration, VoltajeItems.MOCHILA_GRANDE.get(), "Como la mochila, con 54 huecos (un cofre doble).");
+        info(registration, VoltajeBlocks.TERMINAL_RED.get(), "Junta en una sola pantalla todo lo que hay en los cofres, barriles y almacenes eléctricos que tenga pegados o unidos con tubos de objetos. Buscador, orden por cantidad o nombre, y mesa de crafteo que se rellena sola desde la red. Gasta 4 FE/t.");
+        info(registration, VoltajeItems.MANDO_RED.get(), "Clic derecho en una terminal de la red para unirlo. Después, clic derecho en el aire abre esa terminal desde cualquier sitio (si su chunk está cargado). 250 FE cada vez.");
+        info(registration, VoltajeBlocks.REPARADOR.get(), "Arregla herramientas, armas y armaduras con energía (40 FE por punto de durabilidad), sin experiencia ni materiales.");
+        info(registration, VoltajeBlocks.BANCO_XP.get(), "Guarda experiencia: en su pantalla guardas o sacas un nivel o todos. Con frascos vacíos hace frascos de experiencia. El matadero y la aspiradora que tenga pegados lo llenan solos. Al romperlo no pierde la experiencia.");
+        info(registration, VoltajeBlocks.ASPIRADORA.get(), "Recoge los objetos del suelo en 6 bloques a la redonda (más con mejoras de área). En el hueco de filtro: un objeto (solo coge ese) o un filtro de Create. La experiencia la pasa a un banco de experiencia pegado.");
+        info(registration, VoltajeBlocks.GENERADOR_BLOQUES.get(), "Hace roca, piedra, pizarra, andesita, granito, diorita, toba, calcita, basalto, piedra negra, netherrack, caliza, escoria u obsidiana sin parar, solo con energía. Se elige en su pantalla.");
+        info(registration, VoltajeBlocks.INHIBIDOR.get(), "Mientras tiene energía, las explosiones (creepers, TNT, ghasts...) no rompen bloques a 16 bloques a la redonda. Gasta 5 FE/t y 2.000 FE por cada explosión que para. Con redstone se apaga.");
+        info(registration, VoltajeBlocks.ALQUIMISTA.get(), "Hace pociones de tres en tres. Arriba, hasta 4 ingredientes que se echan en orden (por ejemplo: verruga, polvo de blaze, piedra luminosa, pólvora). Abajo, frascos de agua, pociones o frascos vacíos (los llena con el agua de su depósito: tuberías o una fuente de agua pegada). 20 FE/t.");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

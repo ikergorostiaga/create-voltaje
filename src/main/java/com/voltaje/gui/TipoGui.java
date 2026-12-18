@@ -37,11 +37,39 @@ public enum TipoGui {
     FERMENTADOR("fermentador", List.of(new Hueco(56, 35, false)), 80, 35),
     /** Hueco 0: plástico. Hueco 1: la pieza impresa. Arriba se elige la pieza con las flechas. */
     IMPRESORA("impresora_3d", List.of(new Hueco(70, 44, false), new Hueco(134, 44, true)), 100, 44),
-    SUPERORDENADOR("superordenador", List.of(new Hueco(116, 35, true)), 80, 35);
+    SUPERORDENADOR("superordenador", List.of(new Hueco(116, 35, true)), 80, 35),
+    // v0.16
+    REPARADOR("reparador", List.of(new Hueco(56, 35, false), new Hueco(116, 35, true)), 80, 35),
+    /** Hueco 0: frascos vacíos. Hueco 1: frascos de experiencia. Botones para guardar y sacar niveles. */
+    BANCO_XP("banco_experiencia", List.of(new Hueco(134, 17, false), new Hueco(134, 53, true)), -1, -1),
+    /** Hueco 0: el filtro. 1-9: lo recogido. */
+    ASPIRADORA("aspiradora", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), -1, -1),
+    /** Arriba se elige el bloque con las flechas. */
+    GENERADOR_BLOQUES("generador_bloques", rejilla(98, true), 72, 35),
+    /** 0-3: ingredientes en orden. 4-6: frascos. 7-9: pociones hechas. */
+    ALQUIMISTA("alquimista", junta(junta(
+            List.of(new Hueco(30, 17, false), new Hueco(48, 17, false), new Hueco(66, 17, false), new Hueco(84, 17, false)),
+            List.of(new Hueco(30, 53, false), new Hueco(48, 53, false), new Hueco(66, 53, false))),
+            List.of(new Hueco(116, 53, true), new Hueco(134, 53, true), new Hueco(152, 53, true))), 89, 53);
 
     /** Dónde se dibuja el depósito de líquido (x, y, ancho, alto), o null si no tiene. */
     public int[] tanque() {
+        if (this == ALQUIMISTA)
+            return new int[] { 116, 17, 54, 28 };
         return this == FERMENTADOR ? new int[] { 116, 17, 18, 52 } : null;
+    }
+
+    /** Colores del líquido (oscuro y claro), cómo se llama y cuánto cabe. */
+    public int[] colorTanque() {
+        return this == ALQUIMISTA ? new int[] { 0xFF2F5FD0, 0xFF5C8CF0 } : new int[] { 0xFFB8C23A, 0xFFE4EE6A };
+    }
+
+    public String nombreTanque() {
+        return this == ALQUIMISTA ? "Agua" : "Biocombustible";
+    }
+
+    public int capacidadTanque() {
+        return this == ALQUIMISTA ? 4000 : 8000;
     }
 
     /** 9 huecos en un cuadrado de 3x3 que empieza en x (y=17). */
@@ -66,7 +94,7 @@ public enum TipoGui {
 
     /** Si enseña la barra de energía (el tubo con filtro no gasta). */
     public boolean tieneEnergia() {
-        return this != TUBO_FILTRO;
+        return this != TUBO_FILTRO && this != BANCO_XP;
     }
 
     /** Un hueco para objetos. Los de salida no aceptan que el jugador meta cosas. */

@@ -23,6 +23,13 @@ public class VoltajeClient {
         for (TipoGui tipo : TipoGui.values())
             event.register(VoltajeMenus.get(tipo), VoltajeScreen::new);
         event.register(VoltajeMenus.ALMACEN.get(), com.voltaje.client.AlmacenScreen::new);
+        event.register(VoltajeMenus.RED.get(), com.voltaje.client.RedScreen::new);
+    }
+
+    /** La tecla de la mochila. */
+    @SubscribeEvent
+    public static void onRegisterKeys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
+        event.register(com.voltaje.client.MochilaTecla.TECLA);
     }
 
     @SubscribeEvent

@@ -176,6 +176,12 @@ public class Voltaje {
                                 VoltajeItems.TRAJE_PANTALONES, VoltajeItems.TRAJE_BOTAS, VoltajeItems.COHETE, VoltajeItems.SATELITE,
                                 VoltajeItems.COCHE, VoltajeItems.VARITA, VoltajeItems.RAILGUN))
                             output.accept(i.get());
+                        // v0.16
+                        for (var b : java.util.List.of(VoltajeBlocks.TERMINAL_RED, VoltajeBlocks.REPARADOR, VoltajeBlocks.BANCO_XP,
+                                VoltajeBlocks.ASPIRADORA, VoltajeBlocks.GENERADOR_BLOQUES, VoltajeBlocks.INHIBIDOR, VoltajeBlocks.ALQUIMISTA))
+                            output.accept(b.get());
+                        for (var i : java.util.List.of(VoltajeItems.MOCHILA, VoltajeItems.MOCHILA_GRANDE, VoltajeItems.MANDO_RED))
+                            output.accept(i.get());
                     })
                     .build());
 
@@ -200,6 +206,8 @@ public class Voltaje {
         modEventBus.addListener(com.voltaje.almacen.AlmacenPayload::registrar);
         modEventBus.addListener(com.voltaje.chunks.CargaChunks::registrar);
         modEventBus.addListener(com.voltaje.logica.LogicaPayload::registrar);
+        modEventBus.addListener(com.voltaje.mochila.AbrirMochilaPayload::registrar);
+        modEventBus.addListener(com.voltaje.red.RedPayload::registrar);
         com.voltaje.sonido.VoltajeSonidos.SONIDOS.register(modEventBus);
         com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
         com.voltaje.ascensor.AscensorRegistro.register(modEventBus);
@@ -465,6 +473,23 @@ public class Voltaje {
         }
         for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.VARITA.get(), VoltajeItems.RAILGUN.get(),
                 VoltajeItems.COCHE.get()))
+            event.registerItem(Capabilities.EnergyStorage.ITEM,
+                    (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                            item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
+        // v0.16
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.TERMINAL_RED.get(), VoltajeBlockEntityTypes.REPARADOR.get(),
+                VoltajeBlockEntityTypes.ASPIRADORA.get(), VoltajeBlockEntityTypes.GENERADOR_BLOQUES.get(),
+                VoltajeBlockEntityTypes.ALQUIMISTA.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
+        }
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.BANCO_XP.get(), (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.ALQUIMISTA.get(), (be, side) -> be.getFluidHandler());
+        registerEnergy(event, VoltajeBlockEntityTypes.INHIBIDOR.get());
+        for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.MOCHILA.get(), VoltajeItems.MOCHILA_GRANDE.get(),
+                VoltajeItems.MANDO_RED.get()))
             event.registerItem(Capabilities.EnergyStorage.ITEM,
                     (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
                             item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);

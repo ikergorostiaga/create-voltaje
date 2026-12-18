@@ -1275,6 +1275,102 @@ public class VoltajePonderScenes {
         texto(scene, "La señal sale por delante (la cara con el puerto rojo). Por ejemplo, para encender un generador cuando la batería se vacía", util.vector().blockSurface(ctrl, Direction.EAST), false);
     }
 
+    // ------------------------------------------------------------------ v0.16: utilidades
+
+    public static void terminalRed(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("terminal_red", "Todo a mano con la Red de almacenamiento");
+        introTodo(scene, util);
+        BlockPos term = util.grid().at(2, 1, 2);
+        activar(scene, term);
+        texto(scene, "La Terminal de almacenamiento junta en una sola pantalla todo lo que hay en los inventarios que tiene pegados", util.vector().topOf(term), true);
+        texto(scene, "También llega a los cofres, barriles y almacenes eléctricos unidos con tubos de objetos, por lejos que estén", util.vector().topOf(util.grid().at(3, 1, 4)), true);
+        scene.overlay().showControls(util.vector().topOf(term), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho abre su pantalla: busca, coge un montón (clic izquierdo) o uno (clic derecho), o guarda lo que lleves", util.vector().topOf(term), true);
+        texto(scene, "Abajo tiene una mesa de crafteo que vuelve a coger los ingredientes de la red cada vez que fabricas algo", util.vector().topOf(term), false);
+        texto(scene, "Con el Mando inalámbrico unido a la terminal (clic derecho en ella) la abres desde cualquier sitio. Gasta 4 FE/t", util.vector().topOf(util.grid().at(2, 1, 3)), false);
+    }
+
+    public static void reparador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("reparador", "Arreglar herramientas con el Reparador");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Reparador eléctrico arregla herramientas, armas y armaduras gastadas", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Solo gasta energía: 40 FE por cada punto de durabilidad. Ni experiencia ni materiales", util.vector().topOf(maq), true);
+        texto(scene, "Cuando queda como nuevo pasa a la salida, y de ahí al cofre que tenga pegado", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void bancoXp(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("banco_experiencia", "Guardar niveles en el Banco de experiencia");
+        introTodo(scene, util);
+        BlockPos banco = util.grid().at(3, 1, 2);
+        texto(scene, "El Banco de experiencia guarda tus niveles. En su pantalla guardas o sacas uno, o todos de golpe", util.vector().topOf(banco), true);
+        texto(scene, "Con frascos vacíos hace frascos de experiencia. Al romperlo, la experiencia se queda dentro del bloque", util.vector().topOf(banco), true);
+        activar(scene, util.grid().at(2, 1, 2));
+        activar(scene, banco);
+        texto(scene, "Un matadero o una aspiradora pegados le pasan solos toda la experiencia que recogen", util.vector().topOf(util.grid().at(2, 1, 2)), false);
+    }
+
+    public static void aspiradora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("aspiradora", "Recoger lo del suelo con la Aspiradora");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        var a = scene.world().createItemEntity(util.vector().topOf(util.grid().at(0, 0, 0)), Vec3.ZERO,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COBBLESTONE, 12));
+        var b = scene.world().createItemEntity(util.vector().topOf(util.grid().at(4, 0, 1)), Vec3.ZERO,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BONE, 3));
+        var c = scene.world().createItemEntity(util.vector().topOf(util.grid().at(1, 0, 4)), Vec3.ZERO,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW, 5));
+        scene.idle(10);
+        texto(scene, "La Aspiradora recoge todo lo que hay tirado por el suelo a 6 bloques a la redonda", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        scene.world().modifyEntity(a, net.minecraft.world.entity.Entity::discard);
+        scene.world().modifyEntity(b, net.minecraft.world.entity.Entity::discard);
+        scene.world().modifyEntity(c, net.minecraft.world.entity.Entity::discard);
+        scene.idle(10);
+        texto(scene, "Lo guarda y lo pasa al cofre o tubo que tenga pegado. Las mejoras de área la hacen llegar más lejos", util.vector().topOf(util.grid().at(2, 1, 3)), true);
+        texto(scene, "En el hueco de filtro puedes poner un objeto (solo coge ese) o un filtro de Create", util.vector().topOf(maq), false);
+    }
+
+    public static void generadorBloques(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("generador_bloques", "Piedra sin parar con el Generador de bloques");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Generador de bloques mezcla agua y lava por dentro y saca bloques sin gastarlas: solo energía", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "En su pantalla eliges cuál: roca, piedra, pizarra, andesita, granito, diorita, basalto, caliza... u obsidiana", util.vector().topOf(maq), true);
+        texto(scene, "Los bloques van al cofre que tenga pegado. La obsidiana tarda mucho más y gasta más", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void inhibidor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("inhibidor_explosiones", "Proteger la base con el Inhibidor de explosiones");
+        introTodo(scene, util);
+        BlockPos inh = util.grid().at(2, 1, 2);
+        texto(scene, "Mientras tiene energía, el Inhibidor de explosiones no deja que las explosiones rompan bloques a 16 bloques a la redonda", util.vector().topOf(inh), true);
+        scene.world().modifyBlock(inh, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        texto(scene, "Vale para creepers, TNT, bolas de fuego de ghast... Las explosiones siguen haciendo daño, pero no rompen nada", util.vector().topOf(inh), true);
+        texto(scene, "Gasta 5 FE/t y 2.000 FE por cada explosión que para. Con una señal de redstone se apaga", util.vector().topOf(util.grid().at(1, 1, 2)), false);
+    }
+
+    public static void alquimista(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("alquimista", "Pociones automáticas con el Alquimista");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Alquimista eléctrico hace pociones de tres en tres, sin soporte para pociones ni polvo de blaze", util.vector().topOf(maq), true);
+        texto(scene, "Arriba van hasta 4 ingredientes, que se echan en orden de izquierda a derecha", util.vector().topOf(maq), true);
+        texto(scene, "Por ejemplo: verruga del Nether, polvo de blaze, piedra luminosa y pólvora dan pociones arrojadizas de fuerza II", util.vector().topOf(maq), false);
+        activar(scene, maq);
+        texto(scene, "Abajo, los frascos. Los vacíos los llena con el agua de su depósito: por tuberías o con una fuente de agua pegada", util.vector().topOf(util.grid().at(1, 1, 2)), true);
+        texto(scene, "Las pociones terminadas van al cofre que tenga pegado. Gasta 20 FE/t", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
     private static void formar(CreateSceneBuilder scene, BlockPos min, BlockPos max) {
         for (BlockPos p : BlockPos.betweenClosed(min, max)) {
             BlockPos q = p.immutable();

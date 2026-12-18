@@ -191,5 +191,22 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("superordenador", VoltajePonderScenes::superordenador);
         h.forComponents(VoltajeBlocks.CONTROLADOR_LOGICO)
                 .addStoryBoard("controlador_logico", VoltajePonderScenes::controladorLogico);
+        // v0.16
+        h.forComponents(VoltajeBlocks.TERMINAL_RED)
+                .addStoryBoard("terminal_red", VoltajePonderScenes::terminalRed);
+        h.forComponents(VoltajeItems.MANDO_RED)
+                .addStoryBoard("terminal_red", VoltajePonderScenes::terminalRed);
+        h.forComponents(VoltajeBlocks.REPARADOR)
+                .addStoryBoard("reparador", VoltajePonderScenes::reparador);
+        h.forComponents(VoltajeBlocks.BANCO_XP)
+                .addStoryBoard("banco_experiencia", VoltajePonderScenes::bancoXp);
+        h.forComponents(VoltajeBlocks.ASPIRADORA)
+                .addStoryBoard("aspiradora", VoltajePonderScenes::aspiradora);
+        h.forComponents(VoltajeBlocks.GENERADOR_BLOQUES)
+                .addStoryBoard("generador_bloques", VoltajePonderScenes::generadorBloques);
+        h.forComponents(VoltajeBlocks.INHIBIDOR)
+                .addStoryBoard("inhibidor_explosiones", VoltajePonderScenes::inhibidor);
+        h.forComponents(VoltajeBlocks.ALQUIMISTA)
+                .addStoryBoard("alquimista", VoltajePonderScenes::alquimista);
     }
 }

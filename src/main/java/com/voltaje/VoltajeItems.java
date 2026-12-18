@@ -209,6 +209,20 @@ public class VoltajeItems {
             .register();
 
 
+    // v0.16
+    public static final ItemEntry<com.voltaje.mochila.MochilaItem> MOCHILA = Voltaje.REGISTRATE
+            .item("mochila", p -> new com.voltaje.mochila.MochilaItem(p, 3))
+            .register();
+
+    public static final ItemEntry<com.voltaje.mochila.MochilaItem> MOCHILA_GRANDE = Voltaje.REGISTRATE
+            .item("mochila_grande", p -> new com.voltaje.mochila.MochilaItem(p, 6))
+            .properties(p -> p.rarity(net.minecraft.world.item.Rarity.UNCOMMON))
+            .register();
+
+    public static final ItemEntry<com.voltaje.red.MandoRedItem> MANDO_RED = Voltaje.REGISTRATE
+            .item("mando_red", com.voltaje.red.MandoRedItem::new)
+            .register();
+
     public static void register() {
     }
 }

@@ -481,6 +481,47 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.CONTROLADOR_LOGICO)
             .register();
 
+    // ------------------------------------------------------------------ v0.16
+    public static final BlockEntityEntry<com.voltaje.red.TerminalRedBlockEntity> TERMINAL_RED = Voltaje.REGISTRATE
+            .blockEntity("terminal_red", com.voltaje.red.TerminalRedBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TERMINAL_RED)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.reparador.ReparadorBlockEntity> REPARADOR = Voltaje.REGISTRATE
+            .blockEntity("reparador", com.voltaje.reparador.ReparadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.REPARADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.xp.BancoXpBlockEntity> BANCO_XP = Voltaje.REGISTRATE
+            .blockEntity("banco_experiencia", com.voltaje.xp.BancoXpBlockEntity::new)
+            .validBlocks(VoltajeBlocks.BANCO_XP)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.aspiradora.AspiradoraBlockEntity> ASPIRADORA = Voltaje.REGISTRATE
+            .blockEntity("aspiradora", com.voltaje.aspiradora.AspiradoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ASPIRADORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.genbloques.GeneradorBloquesBlockEntity> GENERADOR_BLOQUES = Voltaje.REGISTRATE
+            .blockEntity("generador_bloques", com.voltaje.genbloques.GeneradorBloquesBlockEntity::new)
+            .validBlocks(VoltajeBlocks.GENERADOR_BLOQUES)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.alquimista.AlquimistaBlockEntity> ALQUIMISTA = Voltaje.REGISTRATE
+            .blockEntity("alquimista", com.voltaje.alquimista.AlquimistaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ALQUIMISTA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.inhibidor.InhibidorBlockEntity> INHIBIDOR = Voltaje.REGISTRATE
+            .blockEntity("inhibidor_explosiones", com.voltaje.inhibidor.InhibidorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.INHIBIDOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.tumba.TumbaBlockEntity> TUMBA = Voltaje.REGISTRATE
+            .blockEntity("tumba", com.voltaje.tumba.TumbaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TUMBA)
+            .register();
+
     public static void register() {
     }
 }

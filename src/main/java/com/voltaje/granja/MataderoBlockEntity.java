@@ -62,6 +62,15 @@ public class MataderoBlockEntity extends MaquinaGranja {
                 setChanged();
             }
         }
+        // La experiencia pasa sola a un banco de experiencia pegado
+        if (experiencia > 0 && level.getGameTime() % 20 == 0)
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values())
+                if (level.getBlockEntity(worldPosition.relative(d)) instanceof com.voltaje.xp.BancoXpBlockEntity banco) {
+                    experiencia = banco.meterXp(experiencia);
+                    setChanged();
+                    if (experiencia <= 0)
+                        break;
+                }
         if (++timer < 10)
             return;
         timer = 0;

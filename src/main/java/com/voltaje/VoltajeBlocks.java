@@ -918,6 +918,44 @@ public class VoltajeBlocks {
     public static final BlockEntry<com.voltaje.logica.LogicaBlock> CONTROLADOR_LOGICO = simple("controlador_logico",
             com.voltaje.logica.LogicaBlock::new, MapColor.COLOR_GREEN, 2f, st -> st.getValue(com.voltaje.logica.LogicaBlock.ENCENDIDA) ? 5 : 0, false);
 
+    // ------------------------------------------------------------------ v0.16: utilidades
+    public static final BlockEntry<com.voltaje.red.TerminalRedBlock> TERMINAL_RED = Voltaje.REGISTRATE
+            .block("terminal_red", p -> new com.voltaje.red.TerminalRedBlock(p, () -> VoltajeBlockEntityTypes.TERMINAL_RED.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(MaquinaGranjaBlock::luz)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.reparador.ReparadorBlockEntity>> REPARADOR = maquina("reparador",
+            com.voltaje.reparador.ReparadorBlockEntity.class, () -> VoltajeBlockEntityTypes.REPARADOR.get(), TipoGui.REPARADOR, MapColor.COLOR_GRAY);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.xp.BancoXpBlockEntity>> BANCO_XP = maquina("banco_experiencia",
+            com.voltaje.xp.BancoXpBlockEntity.class, () -> VoltajeBlockEntityTypes.BANCO_XP.get(), TipoGui.BANCO_XP, MapColor.COLOR_LIGHT_GREEN);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.aspiradora.AspiradoraBlockEntity>> ASPIRADORA = maquina("aspiradora",
+            com.voltaje.aspiradora.AspiradoraBlockEntity.class, () -> VoltajeBlockEntityTypes.ASPIRADORA.get(), TipoGui.ASPIRADORA, MapColor.COLOR_GRAY);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.genbloques.GeneradorBloquesBlockEntity>> GENERADOR_BLOQUES = maquina("generador_bloques",
+            com.voltaje.genbloques.GeneradorBloquesBlockEntity.class, () -> VoltajeBlockEntityTypes.GENERADOR_BLOQUES.get(),
+            TipoGui.GENERADOR_BLOQUES, MapColor.STONE);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.alquimista.AlquimistaBlockEntity>> ALQUIMISTA = maquina("alquimista",
+            com.voltaje.alquimista.AlquimistaBlockEntity.class, () -> VoltajeBlockEntityTypes.ALQUIMISTA.get(), TipoGui.ALQUIMISTA, MapColor.COLOR_PURPLE);
+
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.inhibidor.InhibidorBlockEntity>> INHIBIDOR = conBE(
+            "inhibidor_explosiones", com.voltaje.inhibidor.InhibidorBlockEntity.class, () -> VoltajeBlockEntityTypes.INHIBIDOR.get(),
+            null, 7, MapColor.COLOR_BLUE);
+
+    /** La tumba no tiene objeto: solo aparece al morir. */
+    public static final BlockEntry<com.voltaje.tumba.TumbaBlock> TUMBA = Voltaje.REGISTRATE
+            .block("tumba", com.voltaje.tumba.TumbaBlock::new)
+            .properties(p -> p.mapColor(MapColor.STONE)
+                    .strength(1.5f, 3_600_000f)
+                    .sound(SoundType.STONE)
+                    .noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK))
+            .register();
+
     public static void register() {
     }
 }

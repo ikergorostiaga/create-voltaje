@@ -40,10 +40,17 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             boton("+", 158, 34, 12, 3);
             boton("Encantar", 82, 52, 64, 4);
         }
-        // La impresora 3D: elegir qué pieza imprime
-        if (menu.tipo == TipoGui.IMPRESORA) {
+        // La impresora 3D: elegir qué pieza imprime (y el generador de bloques, qué bloque)
+        if (menu.tipo == TipoGui.IMPRESORA || menu.tipo == TipoGui.GENERADOR_BLOQUES) {
             boton("<", 30, 17, 12, 0);
             boton(">", 66, 17, 12, 1);
+        }
+        // El banco de experiencia: guardar y sacar
+        if (menu.tipo == TipoGui.BANCO_XP) {
+            boton("Guardar 1", 30, 40, 46, 0);
+            boton("Todo", 78, 40, 30, 1);
+            boton("Sacar 1", 30, 56, 46, 2);
+            boton("Todo", 78, 56, 30, 3);
         }
     }
 
@@ -65,6 +72,27 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             g.renderItem(s, 46, 16);
             g.renderItemDecorations(font, s, 46, 16);
             g.drawString(font, Component.literal(p.plastico() + " plástico"), 82, 21, 0xFF404040, false);
+            return;
+        }
+        if (menu.tipo == TipoGui.GENERADOR_BLOQUES) {
+            net.minecraft.world.item.ItemStack s = com.voltaje.genbloques.GeneradorBloquesBlockEntity.bloque(menu.getExtra(0)).resultado();
+            g.renderItem(s, 46, 16);
+            return;
+        }
+        if (menu.tipo == TipoGui.BANCO_XP) {
+            long pts = (menu.getExtra(0) & 0xFFFFL) | ((menu.getExtra(1) & 0xFFFFL) << 16);
+            int nivel = com.voltaje.xp.Experiencia.nivelCon(pts);
+            g.drawString(font, Component.literal("Nivel " + nivel), 30, 18, 0xFF3F9F1F, false);
+            g.drawString(font, Component.literal(pts + " puntos"), 30, 28, 0xFF606060, false);
+            return;
+        }
+        if (menu.tipo == TipoGui.ALQUIMISTA) {
+            // Marca el ingrediente que se está echando
+            int paso = menu.getExtra(0);
+            if (paso >= 0 && paso < 4 && menu.getProgreso() > 0) {
+                int x = 29 + paso * 18;
+                g.fill(x, 35, x + 18, 37, 0xFFE07020);
+            }
             return;
         }
         if (menu.tipo != TipoGui.ENCANTADORA || minecraft == null || minecraft.level == null)
@@ -94,6 +122,8 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
 
         // Barra de energía (de abajo arriba)
         int cap = Math.max(1, menu.getCapacidad());
+        if (!menu.tipo.tieneEnergia())
+            cap = Integer.MAX_VALUE;
         int h = (int) ((long) menu.getEnergia() * BAR_H / cap);
         if (h > 0) {
             int x = leftPos + BAR_X + 1, y = topPos + BAR_Y + 1 + BAR_H - h;
@@ -108,8 +138,9 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
         if (tq != null && menu.getTanque() > 0) {
             int th = menu.getTanque() * (tq[3] - 2) / 1000;
             int x = leftPos + tq[0] + 1, yb = topPos + tq[1] + tq[3] - 1;
-            g.fill(x, yb - th, x + tq[2] - 2, yb, 0xFFB8C23A);
-            g.fill(x, yb - th, x + 3, yb, 0xFFE4EE6A);
+            int[] col = t.colorTanque();
+            g.fill(x, yb - th, x + tq[2] - 2, yb, col[0]);
+            g.fill(x, yb - th, x + 3, yb, col[1]);
         }
         // Flecha de progreso: se va enseñando la flecha naranja (guardada en la propia imagen, en x=180)
         // de izquierda a derecha, con la misma forma que la flecha gris del fondo
@@ -141,6 +172,14 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
         }
         int[] tq = menu.tipo.tanque();
         if (tq != null && x >= tq[0] && x < tq[0] + tq[2] && y >= tq[1] && y < tq[1] + tq[3])
-            g.renderTooltip(font, Component.literal("Biocombustible: " + Math.max(0, menu.getTanque()) * 8 + " / 8000 mB"), mouseX, mouseY);
+            g.renderTooltip(font, Component.literal(menu.tipo.nombreTanque() + ": " + Math.max(0, menu.getTanque()) * menu.tipo.capacidadTanque() / 1000
+                    + " / " + menu.tipo.capacidadTanque() + " mB"), mouseX, mouseY);
+        if (menu.tipo == TipoGui.GENERADOR_BLOQUES && x >= 45 && x < 63 && y >= 15 && y < 33) {
+            net.minecraft.world.item.ItemStack s = com.voltaje.genbloques.GeneradorBloquesBlockEntity.bloque(menu.getExtra(0)).resultado();
+            if (!s.isEmpty())
+                g.renderTooltip(font, s, mouseX, mouseY);
+        }
+        if (menu.tipo == TipoGui.ALQUIMISTA && y >= 7 && y < 16 && x >= 29 && x < 101)
+            g.renderTooltip(font, Component.literal("Ingredientes: se echan en orden, de izquierda a derecha"), mouseX, mouseY);
     }
 }
