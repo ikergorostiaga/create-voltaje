@@ -395,7 +395,7 @@ public class VoltajeBlockEntityTypes {
 
     public static final BlockEntityEntry<com.voltaje.multibloque.PiezaBlockEntity> PIEZA = Voltaje.REGISTRATE
             .blockEntity("pieza_multibloque", com.voltaje.multibloque.PiezaBlockEntity::new)
-            .validBlocks(VoltajeBlocks.CARCASA_FUNDICION)
+            .validBlocks(VoltajeBlocks.CARCASA_FUNDICION, VoltajeBlocks.CARCASA_FISION, VoltajeBlocks.SUELO_PLATAFORMA)
             .register();
 
     public static final BlockEntityEntry<com.voltaje.fundicion.MesaColadaBlockEntity> MESA_COLADA = Voltaje.REGISTRATE
@@ -442,6 +442,43 @@ public class VoltajeBlockEntityTypes {
             .blockEntity("proyector_planos", com.voltaje.proyector.ProyectorBlockEntity::new)
             .validBlocks(VoltajeBlocks.PROYECTOR)
             .renderer(() -> com.voltaje.client.ProyectorRenderer::new)
+            .register();
+
+    // ------------------------------------------------------------------ v0.15
+    public static final BlockEntityEntry<com.voltaje.fision.ReactorFisionBlockEntity> REACTOR_FISION = Voltaje.REGISTRATE
+            .blockEntity("reactor_fision", com.voltaje.fision.ReactorFisionBlockEntity::new)
+            .validBlocks(VoltajeBlocks.REACTOR_FISION)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.cohete.PlataformaBlockEntity> PLATAFORMA = Voltaje.REGISTRATE
+            .blockEntity("plataforma_lanzamiento", com.voltaje.cohete.PlataformaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PLATAFORMA)
+            .renderer(() -> com.voltaje.client.PlataformaRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.cohete.AntenaSateliteBlockEntity> ANTENA_SATELITE = Voltaje.REGISTRATE
+            .blockEntity("antena_satelite", com.voltaje.cohete.AntenaSateliteBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ANTENA_SATELITE)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.vehiculo.PosteCargaBlockEntity> POSTE_CARGA = Voltaje.REGISTRATE
+            .blockEntity("poste_carga", com.voltaje.vehiculo.PosteCargaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.POSTE_CARGA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.impresora.ImpresoraBlockEntity> IMPRESORA = Voltaje.REGISTRATE
+            .blockEntity("impresora_3d", com.voltaje.impresora.ImpresoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.IMPRESORA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.minero.SuperordenadorBlockEntity> SUPERORDENADOR = Voltaje.REGISTRATE
+            .blockEntity("superordenador", com.voltaje.minero.SuperordenadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.SUPERORDENADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.logica.LogicaBlockEntity> LOGICA = Voltaje.REGISTRATE
+            .blockEntity("controlador_logico", com.voltaje.logica.LogicaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CONTROLADOR_LOGICO)
             .register();
 
     public static void register() {

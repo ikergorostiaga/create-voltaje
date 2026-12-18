@@ -203,6 +203,8 @@ public class BateriaGiganteBlockEntity extends SmartBlockEntity implements IHave
             estado();
             sendData();
         }
+        if (formado && (entraMostrar > 0 || saleMostrar > 0))
+            com.voltaje.sonido.VoltajeSonidos.cada(level, worldPosition, com.voltaje.sonido.VoltajeSonidos.BATERIA, 40, 0.5f, 0.6f);
         setChanged();
     }
 

@@ -153,6 +153,62 @@ public class VoltajeItems {
             .item("plastico", net.minecraft.world.item.Item::new)
             .register();
 
+    // v0.15
+    public static final ItemEntry<net.minecraft.world.item.Item> URANIO_CRUDO = Voltaje.REGISTRATE
+            .item("uranio_crudo", net.minecraft.world.item.Item::new)
+            .register();
+
+    public static final ItemEntry<net.minecraft.world.item.Item> LINGOTE_URANIO = Voltaje.REGISTRATE
+            .item("lingote_uranio", net.minecraft.world.item.Item::new)
+            .register();
+
+    public static final ItemEntry<net.minecraft.world.item.Item> RESIDUO_NUCLEAR = Voltaje.REGISTRATE
+            .item("residuo_nuclear", net.minecraft.world.item.Item::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.radiacion.GeigerItem> CONTADOR_GEIGER = Voltaje.REGISTRATE
+            .item("contador_geiger", com.voltaje.radiacion.GeigerItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.radiacion.TrajeItem> TRAJE_CASCO = Voltaje.REGISTRATE
+            .item("traje_casco", p -> new com.voltaje.radiacion.TrajeItem(net.minecraft.world.item.ArmorItem.Type.HELMET, p))
+            .register();
+
+    public static final ItemEntry<com.voltaje.radiacion.TrajeItem> TRAJE_PECHO = Voltaje.REGISTRATE
+            .item("traje_pecho", p -> new com.voltaje.radiacion.TrajeItem(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, p))
+            .register();
+
+    public static final ItemEntry<com.voltaje.radiacion.TrajeItem> TRAJE_PANTALONES = Voltaje.REGISTRATE
+            .item("traje_pantalones", p -> new com.voltaje.radiacion.TrajeItem(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, p))
+            .register();
+
+    public static final ItemEntry<com.voltaje.radiacion.TrajeItem> TRAJE_BOTAS = Voltaje.REGISTRATE
+            .item("traje_botas", p -> new com.voltaje.radiacion.TrajeItem(net.minecraft.world.item.ArmorItem.Type.BOOTS, p))
+            .register();
+
+    public static final ItemEntry<net.minecraft.world.item.Item> COHETE = Voltaje.REGISTRATE
+            .item("cohete", net.minecraft.world.item.Item::new)
+            .properties(p -> p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON))
+            .register();
+
+    public static final ItemEntry<net.minecraft.world.item.Item> SATELITE = Voltaje.REGISTRATE
+            .item("satelite", net.minecraft.world.item.Item::new)
+            .properties(p -> p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE))
+            .register();
+
+    public static final ItemEntry<com.voltaje.vehiculo.CocheItem> COCHE = Voltaje.REGISTRATE
+            .item("coche_electrico", com.voltaje.vehiculo.CocheItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.VaritaItem> VARITA = Voltaje.REGISTRATE
+            .item("varita_construccion", com.voltaje.item.VaritaItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.item.RailgunItem> RAILGUN = Voltaje.REGISTRATE
+            .item("canon_riel", com.voltaje.item.RailgunItem::new)
+            .register();
+
+
     public static void register() {
     }
 }

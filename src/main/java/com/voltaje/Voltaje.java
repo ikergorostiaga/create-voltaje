@@ -163,6 +163,19 @@ public class Voltaje {
                             output.accept(b.get());
                         output.accept(VoltajeItems.ANTIMATERIA.get());
                         output.accept(VoltajeItems.PLASTICO.get());
+                        // v0.15
+                        for (var b : java.util.List.of(VoltajeBlocks.MINERAL_URANIO, VoltajeBlocks.MINERAL_URANIO_PROFUNDO,
+                                VoltajeBlocks.BLOQUE_RESIDUOS, VoltajeBlocks.REACTOR_FISION, VoltajeBlocks.CARCASA_FISION,
+                                VoltajeBlocks.CRISTAL_FISION, VoltajeBlocks.BARRA_COMBUSTIBLE, VoltajeBlocks.BARRA_CONTROL,
+                                VoltajeBlocks.PLATAFORMA, VoltajeBlocks.SUELO_PLATAFORMA, VoltajeBlocks.ANTENA_SATELITE,
+                                VoltajeBlocks.POSTE_CARGA, VoltajeBlocks.IMPRESORA, VoltajeBlocks.SUPERORDENADOR,
+                                VoltajeBlocks.CONTROLADOR_LOGICO))
+                            output.accept(b.get());
+                        for (var i : java.util.List.of(VoltajeItems.URANIO_CRUDO, VoltajeItems.LINGOTE_URANIO, VoltajeItems.RESIDUO_NUCLEAR,
+                                VoltajeItems.CONTADOR_GEIGER, VoltajeItems.TRAJE_CASCO, VoltajeItems.TRAJE_PECHO,
+                                VoltajeItems.TRAJE_PANTALONES, VoltajeItems.TRAJE_BOTAS, VoltajeItems.COHETE, VoltajeItems.SATELITE,
+                                VoltajeItems.COCHE, VoltajeItems.VARITA, VoltajeItems.RAILGUN))
+                            output.accept(i.get());
                     })
                     .build());
 
@@ -186,6 +199,8 @@ public class Voltaje {
         modEventBus.addListener(com.voltaje.caras.CambiarCaraPayload::registrar);
         modEventBus.addListener(com.voltaje.almacen.AlmacenPayload::registrar);
         modEventBus.addListener(com.voltaje.chunks.CargaChunks::registrar);
+        modEventBus.addListener(com.voltaje.logica.LogicaPayload::registrar);
+        com.voltaje.sonido.VoltajeSonidos.SONIDOS.register(modEventBus);
         com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
         com.voltaje.ascensor.AscensorRegistro.register(modEventBus);
         com.voltaje.dron.DronRegistro.register(modEventBus);
@@ -435,6 +450,24 @@ public class Voltaje {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.GENERADOR_GASOLINA.get(), (be, side) -> be.getEnergyStorage());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.GENERADOR_GASOLINA.get(), (be, side) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.GENERADOR_GASOLINA.get(), (be, side) -> be.getFluidHandler());
+        // v0.15
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, VoltajeBlockEntityTypes.REACTOR_FISION.get(), (be, side) -> be.energia());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.REACTOR_FISION.get(), (be, side) -> be.objetos());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.REACTOR_FISION.get(), (be, side) -> be.fluidos());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.PLATAFORMA.get(), (be, side) -> be.fluidos());
+        registerEnergy(event, VoltajeBlockEntityTypes.ANTENA_SATELITE.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.POSTE_CARGA.get());
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.IMPRESORA.get(), VoltajeBlockEntityTypes.SUPERORDENADOR.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
+        }
+        for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.VARITA.get(), VoltajeItems.RAILGUN.get(),
+                VoltajeItems.COCHE.get()))
+            event.registerItem(Capabilities.EnergyStorage.ITEM,
+                    (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                            item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,
                 (level, pos, state, be, side) -> new CableEnergyHandler(level, pos, side),

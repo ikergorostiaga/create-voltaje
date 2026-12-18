@@ -42,4 +42,17 @@ public class VoltajeArmor {
                 List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "electrica"))),
                 1.0f, 0.0f);
     });
+
+    /** El traje antirradiación (v0.15): protege poco de los golpes, pero quita la radiación. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ANTIRRADIACION = MATERIALS.register("antirradiacion", () -> {
+        EnumMap<ArmorItem.Type, Integer> defensa = new EnumMap<>(ArmorItem.Type.class);
+        defensa.put(ArmorItem.Type.HELMET, 1);
+        defensa.put(ArmorItem.Type.CHESTPLATE, 3);
+        defensa.put(ArmorItem.Type.LEGGINGS, 2);
+        defensa.put(ArmorItem.Type.BOOTS, 1);
+        defensa.put(ArmorItem.Type.BODY, 3);
+        return new ArmorMaterial(defensa, 8, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.EMPTY,
+                List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "antirradiacion"))),
+                0.0f, 0.0f);
+    });
 }

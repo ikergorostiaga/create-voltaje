@@ -565,5 +565,20 @@
   "voltaje.ponder.proyector.header": "Building without mistakes: the Blueprint Projector",
   "voltaje.ponder.proyector.text_1": "The Blueprint Projector draws a hologram of the multiblock you choose in front of it",
   "voltaje.ponder.proyector.text_2": "Right-click changes the blueprint (reactor, battery, smeltery, dam, accelerator...). Sneak + right-click turns it off",
-  "voltaje.ponder.proyector.text_3": "Every missing block shows in blue, and in red if something is in the way. Once placed correctly, it disappears from the hologram"
+  "voltaje.ponder.proyector.text_3": "Every missing block shows in blue, and in red if something is in the way. Once placed correctly, it disappears from the hologram",
+  "subtitles.voltaje.motor_zumbido": "Electric motor hums",
+  "subtitles.voltaje.bateria_zumbido": "Battery hums",
+  "subtitles.voltaje.tesla_chispazo": "Electric zap",
+  "subtitles.voltaje.reactor_rugido": "Reactor rumbles",
+  "subtitles.voltaje.refineria": "Refinery bubbles",
+  "subtitles.voltaje.geiger": "Geiger counter clicks",
+  "subtitles.voltaje.cohete": "Rocket launches",
+  "subtitles.voltaje.cuenta_atras": "Countdown beeps",
+  "subtitles.voltaje.railgun_carga": "Railgun charges",
+  "subtitles.voltaje.railgun_disparo": "Railgun fires",
+  "subtitles.voltaje.coche": "Electric car",
+  "subtitles.voltaje.alarma": "Reactor alarm",
+  "subtitles.voltaje.superordenador": "Supercomputer computes",
+  "subtitles.voltaje.impresora": "Printer whirs",
+  "subtitles.voltaje.varita": "Building wand"
 }

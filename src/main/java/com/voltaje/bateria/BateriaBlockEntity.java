@@ -112,6 +112,8 @@ public class BateriaBlockEntity extends SmartBlockEntity implements IHaveGoggleI
             lastIn = energy.takeIn() / 10;
             sendData();
         }
+        if (lastOut > 0 || lastIn > 0)
+            com.voltaje.sonido.VoltajeSonidos.cada(level, worldPosition, com.voltaje.sonido.VoltajeSonidos.BATERIA, 40, 0.18f, 1f);
     }
 
     // --- Pantalla ---

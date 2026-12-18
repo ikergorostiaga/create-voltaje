@@ -30,6 +30,13 @@ public class VehiculoRegistro {
                     .clientTrackingRange(10)
                     .build("robot"));
 
+    public static final Supplier<EntityType<CocheEntity>> COCHE = ENTIDADES.register("coche",
+            () -> EntityType.Builder.<CocheEntity>of(CocheEntity::new, MobCategory.MISC)
+                    .sized(1.5f, 1.25f)
+                    .clientTrackingRange(10)
+                    .noSummon()
+                    .build("coche"));
+
     public static void register(IEventBus bus) {
         ENTIDADES.register(bus);
         bus.addListener(VehiculoRegistro::atributos);

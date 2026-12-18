@@ -240,6 +240,29 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue GEN_GASOLINA_MB_PER_TICK;
     public static final ModConfigSpec.IntValue GEN_GASOLINA_FE_PER_TICK;
 
+    // v0.15
+    public static final ModConfigSpec.IntValue FISION_FE_POR_BARRA;
+    public static final ModConfigSpec.IntValue FISION_BONUS_VECINA;
+    public static final ModConfigSpec.IntValue FISION_COMBUSTIBLE;
+    public static final ModConfigSpec.IntValue FISION_AGUA_ENFRIA;
+    public static final ModConfigSpec.BooleanValue FISION_EXPLOTA;
+    public static final ModConfigSpec.BooleanValue RADIACION_ACTIVA;
+    public static final ModConfigSpec.IntValue SATELITE_FE;
+    public static final ModConfigSpec.IntValue COHETE_GASOLINA;
+    public static final ModConfigSpec.IntValue COCHE_CAPACIDAD;
+    public static final ModConfigSpec.IntValue COCHE_FE_POR_TICK;
+    public static final ModConfigSpec.DoubleValue COCHE_VELOCIDAD;
+    public static final ModConfigSpec.IntValue POSTE_CARGA;
+    public static final ModConfigSpec.IntValue IMPRESORA_FE;
+    public static final ModConfigSpec.IntValue IMPRESORA_TICKS;
+    public static final ModConfigSpec.IntValue VARITA_FE;
+    public static final ModConfigSpec.IntValue VARITA_MAX;
+    public static final ModConfigSpec.IntValue RAILGUN_FE;
+    public static final ModConfigSpec.IntValue RAILGUN_DANO;
+    public static final ModConfigSpec.IntValue RAILGUN_ALCANCE;
+    public static final ModConfigSpec.IntValue SUPER_FE_POR_TICK;
+    public static final ModConfigSpec.IntValue SUPER_FE_ESMERALDA;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -680,6 +703,49 @@ public class VoltajeConfig {
         DESTILACION_MB_PLASTICO = b.comment("mB de petróleo destilado por cada plástico").defineInRange("mbPlastico", 1_000, 1, 100_000);
         GEN_GASOLINA_MB_PER_TICK = b.comment("mB por tick que quema el generador de gasolina").defineInRange("mbGasolina", 2, 1, 1_000);
         GEN_GASOLINA_FE_PER_TICK = b.comment("FE por tick del generador de gasolina").defineInRange("feGasolina", 300, 0, 1_000_000);
+        b.pop();
+
+        // v0.15
+        b.push("fision");
+        FISION_FE_POR_BARRA = b.comment("FE por tick de cada barra de combustible sola").defineInRange("fePorBarra", 300, 0, 1_000_000);
+        FISION_BONUS_VECINA = b.comment("% extra de energía (y de calor) por cada barra de combustible vecina").defineInRange("bonusVecina", 50, 0, 1_000);
+        FISION_COMBUSTIBLE = b.comment("Ticks que dura un lingote de uranio en una barra").defineInRange("ticksPorLingote", 20_000, 1, 10_000_000);
+        FISION_AGUA_ENFRIA = b.comment("Calor que quita cada mB de agua").defineInRange("calorPorMbAgua", 4, 1, 1_000);
+        FISION_EXPLOTA = b.comment("Si el reactor explota al pasar de 1000 grados (si no, solo se funde y suelta residuos)").define("explota", true);
+        b.pop();
+
+        b.push("radiacion");
+        RADIACION_ACTIVA = b.comment("Si la radiación hace daño a los jugadores sin traje").define("activa", true);
+        b.pop();
+
+        b.push("satelite");
+        SATELITE_FE = b.comment("FE por tick que manda cada satélite a su antena").defineInRange("fePorSatelite", 1_500, 0, 10_000_000);
+        COHETE_GASOLINA = b.comment("mB de gasolina para lanzar un cohete").defineInRange("gasolinaCohete", 4_000, 0, 64_000);
+        b.pop();
+
+        b.push("coche");
+        COCHE_CAPACIDAD = b.comment("FE de la batería del coche").defineInRange("capacidad", 1_000_000, 1_000, 100_000_000);
+        COCHE_FE_POR_TICK = b.comment("FE por tick mientras anda").defineInRange("fePorTick", 20, 0, 100_000);
+        COCHE_VELOCIDAD = b.comment("Velocidad máxima en bloques por tick").defineInRange("velocidad", 0.55, 0.05, 3.0);
+        POSTE_CARGA = b.comment("FE por tick que da el poste de carga a cada vehículo").defineInRange("posteCarga", 2_000, 0, 10_000_000);
+        b.pop();
+
+        b.push("impresora");
+        IMPRESORA_FE = b.comment("FE por tick mientras imprime").defineInRange("fePorTick", 60, 0, 1_000_000);
+        IMPRESORA_TICKS = b.comment("Ticks que tarda cada pieza").defineInRange("ticks", 100, 1, 100_000);
+        b.pop();
+
+        b.push("herramientas");
+        VARITA_FE = b.comment("FE por cada bloque que pone la varita de construcción").defineInRange("feVarita", 50, 0, 1_000_000);
+        VARITA_MAX = b.comment("Bloques que pone la varita como mucho de una vez").defineInRange("maxVarita", 64, 1, 1_024);
+        RAILGUN_FE = b.comment("FE por disparo del cañón de riel").defineInRange("feRailgun", 5_000, 0, 10_000_000);
+        RAILGUN_DANO = b.comment("Daño del cañón de riel cargado del todo").defineInRange("danoRailgun", 30, 0, 1_000);
+        RAILGUN_ALCANCE = b.comment("Alcance del cañón de riel en bloques").defineInRange("alcanceRailgun", 64, 4, 256);
+        b.pop();
+
+        b.push("superordenador");
+        SUPER_FE_POR_TICK = b.comment("FE por tick que gasta el superordenador").defineInRange("fePorTick", 4_000, 1, 100_000_000);
+        SUPER_FE_ESMERALDA = b.comment("FE que cuesta cada esmeralda").defineInRange("fePorEsmeralda", 2_000_000, 1, 2_000_000_000);
         b.pop();
 
         SPEC = b.build();

@@ -864,6 +864,60 @@ public class VoltajeBlocks {
     public static final BlockEntry<com.voltaje.proyector.ProyectorBlock> PROYECTOR = simple("proyector_planos",
             com.voltaje.proyector.ProyectorBlock::new, MapColor.COLOR_CYAN, 2f, st -> 6, true);
 
+    // ------------------------------------------------------------------ v0.15: fisión, cohetes y más
+    public static final BlockEntry<Block> MINERAL_URANIO = Voltaje.REGISTRATE
+            .block("mineral_uranio", Block::new)
+            .initialProperties(() -> net.minecraft.world.level.block.Blocks.IRON_ORE)
+            .properties(p -> p.requiresCorrectToolForDrops().lightLevel(st -> 3))
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<Block> MINERAL_URANIO_PROFUNDO = Voltaje.REGISTRATE
+            .block("mineral_uranio_profundo", Block::new)
+            .initialProperties(() -> net.minecraft.world.level.block.Blocks.DEEPSLATE_IRON_ORE)
+            .properties(p -> p.requiresCorrectToolForDrops().lightLevel(st -> 3))
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.radiacion.ResiduosBlock> BLOQUE_RESIDUOS = simple("bloque_residuos",
+            com.voltaje.radiacion.ResiduosBlock::new, MapColor.COLOR_LIGHT_GREEN, 3f, st -> 7, false);
+
+    // reactor de fisión
+    public static final BlockEntry<com.voltaje.fision.ReactorFisionBlock> REACTOR_FISION = simple("reactor_fision",
+            com.voltaje.fision.ReactorFisionBlock::new, MapColor.COLOR_YELLOW, 5f, st -> activa(st, 12), false);
+    public static final BlockEntry<com.voltaje.multibloque.CarcasaConBEBlock> CARCASA_FISION = simple("carcasa_fision",
+            p -> new com.voltaje.multibloque.CarcasaConBEBlock(p, () -> VoltajeBlockEntityTypes.PIEZA.get()), MapColor.COLOR_GRAY, 6f, st -> 0, false);
+    public static final BlockEntry<com.voltaje.multibloque.CristalBlock> CRISTAL_FISION = cristal("cristal_fision");
+    public static final BlockEntry<com.voltaje.fision.BarraCombustibleBlock> BARRA_COMBUSTIBLE = simple("barra_combustible",
+            com.voltaje.fision.BarraCombustibleBlock::new, MapColor.COLOR_LIGHT_GREEN, 4f, com.voltaje.fision.BarraCombustibleBlock::luz, true);
+    public static final BlockEntry<net.minecraft.world.level.block.Block> BARRA_CONTROL = simple("barra_control",
+            net.minecraft.world.level.block.Block::new, MapColor.COLOR_BLACK, 4f, st -> 0, true);
+
+    // cohete y satélite
+    public static final BlockEntry<com.voltaje.cohete.PlataformaBlock> PLATAFORMA = simple("plataforma_lanzamiento",
+            com.voltaje.cohete.PlataformaBlock::new, MapColor.COLOR_GRAY, 5f, st -> 0, true);
+    public static final BlockEntry<com.voltaje.multibloque.CarcasaConBEBlock> SUELO_PLATAFORMA = simple("suelo_plataforma",
+            p -> new com.voltaje.multibloque.CarcasaConBEBlock(p, () -> VoltajeBlockEntityTypes.PIEZA.get()), MapColor.COLOR_GRAY, 4f, st -> 0, false);
+    public static final BlockEntry<com.voltaje.cohete.AntenaSateliteBlock> ANTENA_SATELITE = simple("antena_satelite",
+            com.voltaje.cohete.AntenaSateliteBlock::new, MapColor.COLOR_LIGHT_GRAY, 3f, st -> activa(st, 7), true);
+
+    // coche eléctrico
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.vehiculo.PosteCargaBlockEntity>> POSTE_CARGA = conBE(
+            "poste_carga", com.voltaje.vehiculo.PosteCargaBlockEntity.class, () -> VoltajeBlockEntityTypes.POSTE_CARGA.get(),
+            Block.box(4, 0, 4, 12, 16, 12), 9, MapColor.COLOR_GREEN);
+
+    // impresora 3D y superordenador
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.impresora.ImpresoraBlockEntity>> IMPRESORA = maquina("impresora_3d",
+            com.voltaje.impresora.ImpresoraBlockEntity.class, () -> VoltajeBlockEntityTypes.IMPRESORA.get(), TipoGui.IMPRESORA, MapColor.COLOR_LIGHT_GRAY);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.minero.SuperordenadorBlockEntity>> SUPERORDENADOR = maquina("superordenador",
+            com.voltaje.minero.SuperordenadorBlockEntity.class, () -> VoltajeBlockEntityTypes.SUPERORDENADOR.get(), TipoGui.SUPERORDENADOR, MapColor.COLOR_BLACK);
+
+    // controlador lógico
+    public static final BlockEntry<com.voltaje.logica.LogicaBlock> CONTROLADOR_LOGICO = simple("controlador_logico",
+            com.voltaje.logica.LogicaBlock::new, MapColor.COLOR_GREEN, 2f, st -> st.getValue(com.voltaje.logica.LogicaBlock.ENCENDIDA) ? 5 : 0, true);
+
     public static void register() {
     }
 }

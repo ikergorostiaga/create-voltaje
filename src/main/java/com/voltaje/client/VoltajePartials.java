@@ -21,6 +21,12 @@ public class VoltajePartials {
     public static final PartialModel BOQUILLA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/mesa_colada_boquilla"));
     public static final PartialModel BOMBA_BALANCIN = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/bomba_petroleo_balancin"));
 
+    // v0.15
+    public static final PartialModel COHETE_BASE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/cohete_base"));
+    public static final PartialModel COHETE_PUNTA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/cohete_punta"));
+    public static final PartialModel COCHE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/coche"));
+    public static final PartialModel COCHE_RUEDA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/coche_rueda"));
+
     /** Se llama al arrancar el juego para que los modelos se carguen a tiempo. */
     public static void init() {
     }

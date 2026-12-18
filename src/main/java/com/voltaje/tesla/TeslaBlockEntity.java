@@ -96,7 +96,7 @@ public class TeslaBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
                 cooldown = ZAP_COOLDOWN;
                 target.hurt(server.damageSources().lightningBolt(), (float) VoltajeConfig.get(VoltajeConfig.TESLA_DAMAGE));
                 drawArc(server, top, target.position().add(0, target.getBbHeight() / 2, 0));
-                server.playSound(null, worldPosition, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.BLOCKS, 0.4f, 1.6f);
+                server.playSound(null, worldPosition, com.voltaje.sonido.VoltajeSonidos.CHISPAZO.get(), SoundSource.BLOCKS, 0.7f, 0.9f + server.random.nextFloat() * 0.3f);
                 setChanged();
             }
         }

@@ -153,7 +153,7 @@ public class TeslaGiganteBlockEntity extends SmartBlockEntity implements IHaveGo
             n++;
         }
         if (n > 0)
-            level.playSound(null, worldPosition.above(alturaToroide()), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.BLOCKS, 0.6f, 1.6f);
+            level.playSound(null, worldPosition.above(alturaToroide()), com.voltaje.sonido.VoltajeSonidos.CHISPAZO.get(), SoundSource.BLOCKS, 1.2f, 0.7f + level.random.nextFloat() * 0.3f);
     }
 
     private void cargar() {

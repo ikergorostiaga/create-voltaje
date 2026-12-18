@@ -35,6 +35,7 @@ public class VoltajeClient {
     public static void onRegisterRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(com.voltaje.dron.DronRegistro.DRON.get(), com.voltaje.client.DronRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.PATINETE.get(), com.voltaje.client.PatineteRenderer::new);
+        event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.COCHE.get(), com.voltaje.client.CocheRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.ROBOT.get(), com.voltaje.client.RobotRenderer::new);
     }
 

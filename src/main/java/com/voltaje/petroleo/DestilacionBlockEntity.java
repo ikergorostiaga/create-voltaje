@@ -160,6 +160,8 @@ public class DestilacionBlockEntity extends SmartBlockEntity implements IHaveGog
         }
         if (antes != trabajando)
             BloqueConBE.activa(level, worldPosition, trabajando);
+        if (trabajando)
+            com.voltaje.sonido.VoltajeSonidos.cada(level, worldPosition, com.voltaje.sonido.VoltajeSonidos.REFINERIA, 60, 0.8f, 1f);
         if (timer % 10 == 0)
             soltarProductos();
         if (timer % 20 == 0)

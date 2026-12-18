@@ -1,0 +1,137 @@
+{
+  "motor_zumbido": {
+    "sounds": [
+      {
+        "name": "voltaje:motor_zumbido",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje.motor_zumbido"
+  },
+  "bateria_zumbido": {
+    "sounds": [
+      {
+        "name": "voltaje:bateria_zumbido",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje.bateria_zumbido"
+  },
+  "tesla_chispazo": {
+    "sounds": [
+      {
+        "name": "voltaje:tesla_chispazo",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje.tesla_chispazo"
+  },
+  "reactor_rugido": {
+    "sounds": [
+      {
+        "name": "voltaje:reactor_rugido",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje.reactor_rugido"
+  },
+  "refineria": {
+    "sounds": [
+      {
+        "name": "voltaje:refineria",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje.refineria"
+  },
+  "geiger": {
+    "sounds": [
+      {
+        "name": "voltaje:geiger",
+        "attenuation_distance": 8
+      }
+    ],
+    "subtitle": "subtitles.voltaje.geiger"
+  },
+  "cohete": {
+    "sounds": [
+      {
+        "name": "voltaje:cohete",
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.voltaje.cohete"
+  },
+  "cuenta_atras": {
+    "sounds": [
+      {
+        "name": "voltaje:cuenta_atras",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje.cuenta_atras"
+  },
+  "railgun_carga": {
+    "sounds": [
+      {
+        "name": "voltaje:railgun_carga",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje.railgun_carga"
+  },
+  "railgun_disparo": {
+    "sounds": [
+      {
+        "name": "voltaje:railgun_disparo",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje.railgun_disparo"
+  },
+  "coche": {
+    "sounds": [
+      {
+        "name": "voltaje:coche",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje.coche"
+  },
+  "alarma": {
+    "sounds": [
+      {
+        "name": "voltaje:alarma",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje.alarma"
+  },
+  "superordenador": {
+    "sounds": [
+      {
+        "name": "voltaje:superordenador",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje.superordenador"
+  },
+  "impresora": {
+    "sounds": [
+      {
+        "name": "voltaje:impresora",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje.impresora"
+  },
+  "varita": {
+    "sounds": [
+      {
+        "name": "voltaje:varita",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje.varita"
+  }
+}

@@ -40,6 +40,11 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             boton("+", 158, 34, 12, 3);
             boton("Encantar", 82, 52, 64, 4);
         }
+        // La impresora 3D: elegir qué pieza imprime
+        if (menu.tipo == TipoGui.IMPRESORA) {
+            boton("<", 30, 17, 12, 0);
+            boton(">", 66, 17, 12, 1);
+        }
     }
 
     private void boton(String texto, int x, int y, int ancho, int id) {
@@ -54,6 +59,14 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         super.renderLabels(g, mouseX, mouseY);
+        if (menu.tipo == TipoGui.IMPRESORA) {
+            var p = com.voltaje.impresora.ImpresoraBlockEntity.pieza(menu.getExtra(0));
+            net.minecraft.world.item.ItemStack s = p.resultado();
+            g.renderItem(s, 46, 16);
+            g.renderItemDecorations(font, s, 46, 16);
+            g.drawString(font, Component.literal(p.plastico() + " plástico"), 82, 21, 0xFF404040, false);
+            return;
+        }
         if (menu.tipo != TipoGui.ENCANTADORA || minecraft == null || minecraft.level == null)
             return;
         net.minecraft.world.item.ItemStack stack = menu.getSlot(0).getItem();
@@ -121,6 +134,11 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
         int x = mouseX - leftPos, y = mouseY - topPos;
         if (menu.tipo.tieneEnergia() && x >= BAR_X && x < BAR_X + BAR_W && y >= BAR_Y && y < BAR_Y + BAR_H + 2)
             g.renderTooltip(font, Component.literal(menu.getEnergia() + " / " + menu.getCapacidad() + " FE"), mouseX, mouseY);
+        if (menu.tipo == TipoGui.IMPRESORA && x >= 45 && x < 63 && y >= 15 && y < 33) {
+            net.minecraft.world.item.ItemStack s = com.voltaje.impresora.ImpresoraBlockEntity.pieza(menu.getExtra(0)).resultado();
+            if (!s.isEmpty())
+                g.renderTooltip(font, s, mouseX, mouseY);
+        }
         int[] tq = menu.tipo.tanque();
         if (tq != null && x >= tq[0] && x < tq[0] + tq[2] && y >= tq[1] && y < tq[1] + tq[3])
             g.renderTooltip(font, Component.literal("Biocombustible: " + Math.max(0, menu.getTanque()) * 8 + " / 8000 mB"), mouseX, mouseY);

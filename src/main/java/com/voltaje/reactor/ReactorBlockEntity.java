@@ -257,7 +257,7 @@ public class ReactorBlockEntity extends SmartBlockEntity implements IHaveGoggleI
                     for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(centro())))
                         e.hurt(level.damageSources().inFire(), 6);
                 if (timer % 60 == 0)
-                    level.playSound(null, centro(), SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 0.8f, 1.3f);
+                    level.playSound(null, centro(), com.voltaje.sonido.VoltajeSonidos.REACTOR.get(), SoundSource.BLOCKS, 1.0f, 1.1f);
             }
         }
         if (encendido)

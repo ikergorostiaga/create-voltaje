@@ -565,5 +565,20 @@
   "voltaje.ponder.proyector.header": "Construir sin equivocarse: el Proyector de planos",
   "voltaje.ponder.proyector.text_1": "El Proyector de planos dibuja delante un holograma del multibloque que elijas",
   "voltaje.ponder.proyector.text_2": "Clic derecho cambia de plano (reactor, batería, fundición, presa, acelerador...). Agachado + clic derecho lo apaga",
-  "voltaje.ponder.proyector.text_3": "Cada bloque que falta sale en azul, y en rojo si hay algo estorbando. Al ponerlo bien, desaparece del holograma"
+  "voltaje.ponder.proyector.text_3": "Cada bloque que falta sale en azul, y en rojo si hay algo estorbando. Al ponerlo bien, desaparece del holograma",
+  "subtitles.voltaje.motor_zumbido": "Motor eléctrico zumba",
+  "subtitles.voltaje.bateria_zumbido": "Batería zumba",
+  "subtitles.voltaje.tesla_chispazo": "Chispazo",
+  "subtitles.voltaje.reactor_rugido": "Reactor ruge",
+  "subtitles.voltaje.refineria": "Refinería burbujea",
+  "subtitles.voltaje.geiger": "Contador Geiger",
+  "subtitles.voltaje.cohete": "Cohete despega",
+  "subtitles.voltaje.cuenta_atras": "Cuenta atrás",
+  "subtitles.voltaje.railgun_carga": "Cañón de riel se carga",
+  "subtitles.voltaje.railgun_disparo": "Disparo del cañón de riel",
+  "subtitles.voltaje.coche": "Coche eléctrico",
+  "subtitles.voltaje.alarma": "Alarma del reactor",
+  "subtitles.voltaje.superordenador": "Superordenador calcula",
+  "subtitles.voltaje.impresora": "Impresora 3D trabaja",
+  "subtitles.voltaje.varita": "Varita de construcción"
 }

@@ -1,0 +1,261 @@
+"""Sonidos propios de Create: Voltaje (v0.15). Se hacen con matemáticas (ondas y ruido), sin grabaciones,
+y se guardan como .ogg (mono, que es lo que Minecraft necesita para que suenen desde un sitio).
+
+    python3 herramientas/sonidos/sonidos.py      (necesita numpy y ffmpeg)
+
+Escribe assets/voltaje/sounds/*.ogg y assets/voltaje/sounds.json (con los subtítulos).
+"""
+import json
+import os
+import subprocess
+import tempfile
+import wave
+
+import numpy as np
+
+SR = 44100
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'main', 'resources', 'assets', 'voltaje')
+SONIDOS = os.path.join(RAIZ, 'sounds')
+rng = np.random.default_rng(1234)
+
+
+def t_(dur):
+    return np.arange(int(SR * dur)) / SR
+
+
+def ruido(n):
+    return rng.uniform(-1, 1, n)
+
+
+def marron(n):
+    """Ruido grave (como un rugido): ruido blanco acumulado."""
+    x = np.cumsum(ruido(n))
+    x -= np.convolve(x, np.ones(2000) / 2000, mode='same')
+    return x / (np.max(np.abs(x)) + 1e-9)
+
+
+def paso_bajo(x, k):
+    return np.convolve(x, np.ones(k) / k, mode='same')
+
+
+def paso_alto(x, k):
+    return x - paso_bajo(x, k)
+
+
+def fundido(x, entra=0.05, sale=0.1):
+    n = len(x)
+    e = np.ones(n)
+    a, b = int(SR * entra), int(SR * sale)
+    if a:
+        e[:a] = np.linspace(0, 1, a)
+    if b:
+        e[n - b:] = np.linspace(1, 0, b)
+    return x * e
+
+
+def barrido(f0, f1, dur):
+    t = t_(dur)
+    f = np.linspace(f0, f1, len(t))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR)
+
+
+def normal(x, pico=0.8):
+    return x / (np.max(np.abs(x)) + 1e-9) * pico
+
+
+# ---------------------------------------------------------------- cada sonido
+def motor_zumbido():
+    t = t_(2.0)
+    x = (np.sin(2 * np.pi * 100 * t) * 0.6 + np.sin(2 * np.pi * 200 * t) * 0.35 + np.sin(2 * np.pi * 300 * t) * 0.15
+         + np.sin(2 * np.pi * 1450 * t + 2 * np.sin(2 * np.pi * 6 * t)) * 0.06)
+    x += paso_bajo(ruido(len(t)), 20) * 0.25
+    x *= 1 + 0.08 * np.sin(2 * np.pi * 3 * t)
+    return fundido(x, 0.25, 0.25)
+
+
+def bateria_zumbido():
+    t = t_(2.0)
+    x = sum(np.sin(2 * np.pi * 120 * k * t) / k ** 1.3 for k in range(1, 8))
+    chisp = (rng.uniform(0, 1, len(t)) > 0.9993) * 1.0
+    x += np.convolve(chisp, np.exp(-np.arange(200) / 30), mode='same') * ruido(len(t)) * 0.8
+    return fundido(x, 0.3, 0.3)
+
+
+def tesla_chispazo():
+    n = int(SR * 0.7)
+    t = t_(0.7)
+    puertas = np.repeat(rng.uniform(0, 1, n // 220 + 1) > 0.45, 220)[:n]
+    x = paso_alto(ruido(n), 6) * puertas
+    x += np.sign(np.sin(2 * np.pi * 120 * t)) * 0.25 * puertas
+    x *= np.exp(-t * 4.5)
+    x[:300] *= np.linspace(0, 1, 300)
+    return x
+
+
+def reactor_rugido():
+    t = t_(3.0)
+    x = marron(len(t)) * 0.8
+    x += (np.sin(2 * np.pi * 42 * t) + np.sin(2 * np.pi * 44.5 * t)) * 0.45
+    x += np.sin(2 * np.pi * 84 * t) * 0.15
+    x += paso_bajo(ruido(len(t)), 6) * 0.08
+    return fundido(x, 0.6, 0.6)
+
+
+def refineria():
+    t = t_(3.0)
+    x = paso_alto(ruido(len(t)), 4) * 0.12
+    for _ in range(26):
+        ini = rng.uniform(0, 2.8)
+        dur = rng.uniform(0.05, 0.12)
+        f0 = rng.uniform(180, 420)
+        b = barrido(f0, f0 * 2.2, dur) * np.exp(-t_(dur) * 25)
+        i = int(ini * SR)
+        x[i:i + len(b)] += b * 0.6
+    x += marron(len(t)) * 0.3
+    return fundido(x, 0.4, 0.4)
+
+
+def geiger():
+    n = int(SR * 0.03)
+    x = ruido(n) * np.exp(-np.arange(n) / 60)
+    x[:3] = [1, -0.9, 0.7]
+    return x
+
+
+def cohete():
+    t = t_(7.0)
+    x = marron(len(t)) * 1.0 + paso_bajo(ruido(len(t)), 3) * 0.5
+    crep = (rng.uniform(0, 1, len(t)) > 0.996) * ruido(len(t)) * 2.0
+    x += np.convolve(crep, np.exp(-np.arange(400) / 80), mode='same')
+    env = np.clip(t / 1.2, 0, 1) * np.clip((7.0 - t) / 3.5, 0, 1)
+    return x * env
+
+
+def cuenta_atras():
+    t = t_(0.22)
+    x = np.sin(2 * np.pi * 880 * t) + np.sin(2 * np.pi * 1760 * t) * 0.3
+    return fundido(x, 0.005, 0.05)
+
+
+def railgun_carga():
+    x = barrido(180, 2200, 1.3) * 0.7 + barrido(360, 4400, 1.3) * 0.2
+    t = t_(1.3)
+    x *= 0.4 + 0.6 * t / 1.3
+    x += paso_alto(ruido(len(t)), 5) * 0.05 * t
+    return fundido(x, 0.05, 0.05)
+
+
+def railgun_disparo():
+    t = t_(0.9)
+    x = np.zeros(len(t))
+    c = int(SR * 0.03)
+    x[:c] += ruido(c) * np.linspace(1, 0.2, c) * 1.4
+    z = barrido(3200, 160, 0.5) * np.exp(-t_(0.5) * 6)
+    x[:len(z)] += z * 0.8
+    x += np.sin(2 * np.pi * 55 * t) * np.exp(-t * 7) * 0.9
+    x += marron(len(t)) * np.exp(-t * 5) * 0.5
+    return x
+
+
+def coche():
+    t = t_(1.0)
+    vib = 4 * np.sin(2 * np.pi * 5 * t)
+    x = np.sin(2 * np.pi * (420 * t) + vib) * 0.5 + np.sin(2 * np.pi * (840 * t) + vib) * 0.25
+    x += np.sin(2 * np.pi * 70 * t) * 0.25 + paso_bajo(ruido(len(t)), 30) * 0.4
+    return fundido(x, 0.15, 0.15)
+
+
+def alarma():
+    t = t_(1.0)
+    f = np.where((t * 4).astype(int) % 2 == 0, 900, 620)
+    fase = np.cumsum(f) / SR
+    x = np.tanh(3 * np.sin(2 * np.pi * fase)) * 0.7
+    return fundido(x, 0.01, 0.05)
+
+
+def superordenador():
+    t = t_(3.0)
+    x = paso_bajo(ruido(len(t)), 12) * 0.6 + np.sin(2 * np.pi * 60 * t) * 0.1
+    for _ in range(9):
+        ini = rng.uniform(0.1, 2.7)
+        f = rng.choice([1200, 1500, 1800, 2400])
+        b = np.sin(2 * np.pi * f * t_(0.06)) * 0.35
+        i = int(ini * SR)
+        x[i:i + len(b)] += fundido(b, 0.003, 0.01)
+    return fundido(x, 0.4, 0.4)
+
+
+def impresora():
+    x = np.zeros(0)
+    for f in (300, 450, 380, 600, 520, 300, 700, 450, 380, 520):
+        tt = t_(0.18)
+        paso = np.sign(np.sin(2 * np.pi * f * tt)) * 0.3 + np.sin(2 * np.pi * f * 2 * tt) * 0.2
+        x = np.concatenate([x, fundido(paso, 0.01, 0.02), np.zeros(int(SR * 0.02))])
+    return fundido(x + paso_bajo(ruido(len(x)), 20) * 0.15, 0.05, 0.1)
+
+
+def varita():
+    t = t_(0.55)
+    x = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((1200, 0.5), (1800, 0.35), (2400, 0.25), (3600, 0.1)))
+    x *= np.exp(-t * 7)
+    br = (rng.uniform(0, 1, len(t)) > 0.995) * ruido(len(t))
+    x += np.convolve(br, np.exp(-np.arange(100) / 15), mode='same') * 0.6 * np.exp(-t * 4)
+    x[:200] *= np.linspace(0, 1, 200)
+    return x
+
+
+LISTA = {
+    # nombre: (función, subtítulo es, subtítulo en, distancia a la que se deja de oír)
+    'motor_zumbido': (motor_zumbido, 'Motor eléctrico zumba', 'Electric motor hums', 16),
+    'bateria_zumbido': (bateria_zumbido, 'Batería zumba', 'Battery hums', 12),
+    'tesla_chispazo': (tesla_chispazo, 'Chispazo', 'Electric zap', 24),
+    'reactor_rugido': (reactor_rugido, 'Reactor ruge', 'Reactor rumbles', 32),
+    'refineria': (refineria, 'Refinería burbujea', 'Refinery bubbles', 20),
+    'geiger': (geiger, 'Contador Geiger', 'Geiger counter clicks', 8),
+    'cohete': (cohete, 'Cohete despega', 'Rocket launches', 128),
+    'cuenta_atras': (cuenta_atras, 'Cuenta atrás', 'Countdown beeps', 48),
+    'railgun_carga': (railgun_carga, 'Cañón de riel se carga', 'Railgun charges', 16),
+    'railgun_disparo': (railgun_disparo, 'Disparo del cañón de riel', 'Railgun fires', 48),
+    'coche': (coche, 'Coche eléctrico', 'Electric car', 16),
+    'alarma': (alarma, 'Alarma del reactor', 'Reactor alarm', 48),
+    'superordenador': (superordenador, 'Superordenador calcula', 'Supercomputer computes', 16),
+    'impresora': (impresora, 'Impresora 3D trabaja', 'Printer whirs', 12),
+    'varita': (varita, 'Varita de construcción', 'Building wand', 16),
+}
+
+
+def guardar_ogg(nombre, x):
+    x = normal(np.asarray(x, dtype=np.float64))
+    s = (x * 32767).astype(np.int16)
+    with tempfile.TemporaryDirectory() as d:
+        w = os.path.join(d, 'a.wav')
+        with wave.open(w, 'wb') as f:
+            f.setnchannels(1)
+            f.setsampwidth(2)
+            f.setframerate(SR)
+            f.writeframes(s.tobytes())
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', w, '-ac', '1', '-c:a', 'libvorbis', '-q:a', '3',
+                        os.path.join(SONIDOS, nombre + '.ogg')], check=True)
+
+
+def main():
+    os.makedirs(SONIDOS, exist_ok=True)
+    js = {}
+    for nombre, (f, _, _, dist) in LISTA.items():
+        guardar_ogg(nombre, f())
+        js[nombre] = {'sounds': [{'name': f'voltaje:{nombre}', 'attenuation_distance': dist}],
+                      'subtitle': f'subtitles.voltaje.{nombre}'}
+    json.dump(js, open(os.path.join(RAIZ, 'sounds.json'), 'w'), indent=2)
+    # subtítulos en los idiomas
+    for idx, archivo in ((1, 'es_es.json'), (2, 'en_us.json')):
+        p = os.path.join(RAIZ, 'lang', archivo)
+        d = json.load(open(p, encoding='utf-8'))
+        for nombre, datos in LISTA.items():
+            d[f'subtitles.voltaje.{nombre}'] = datos[idx]
+        json.dump(d, open(p, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+        open(p, 'a').write('\n')
+    print('sonidos:', len(LISTA))
+
+
+if __name__ == '__main__':
+    main()

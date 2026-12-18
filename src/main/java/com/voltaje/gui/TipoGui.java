@@ -34,7 +34,10 @@ public enum TipoGui {
     REPLICADOR("replicador", List.of(new Hueco(56, 35, false), new Hueco(116, 35, true)), 80, 35),
     ENCANTADORA("encantadora", List.of(new Hueco(34, 24, false), new Hueco(34, 48, false)), -1, -1),
     CLONADORA("clonadora", List.of(new Hueco(56, 35, false)), 80, 35),
-    FERMENTADOR("fermentador", List.of(new Hueco(56, 35, false)), 80, 35);
+    FERMENTADOR("fermentador", List.of(new Hueco(56, 35, false)), 80, 35),
+    /** Hueco 0: plástico. Hueco 1: la pieza impresa. Arriba se elige la pieza con las flechas. */
+    IMPRESORA("impresora_3d", List.of(new Hueco(70, 44, false), new Hueco(134, 44, true)), 100, 44),
+    SUPERORDENADOR("superordenador", List.of(new Hueco(116, 35, true)), 80, 35);
 
     /** Dónde se dibuja el depósito de líquido (x, y, ancho, alto), o null si no tiene. */
     public int[] tanque() {

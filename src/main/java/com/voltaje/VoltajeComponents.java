@@ -20,4 +20,8 @@ public class VoltajeComponents {
 
     public static final Supplier<DataComponentType<Boolean>> ACTIVA = COMPONENTS.registerComponentType("activa",
             b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
+    /** El modo de la varita de construcción (0 superficie, 1 3x3, 2 5x5, 3 línea). */
+    public static final Supplier<DataComponentType<Integer>> MODO = COMPONENTS.registerComponentType("modo",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 }

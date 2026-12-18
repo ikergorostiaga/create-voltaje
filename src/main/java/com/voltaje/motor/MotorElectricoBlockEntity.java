@@ -116,6 +116,9 @@ public class MotorElectricoBlockEntity extends GeneratingKineticBlockEntity {
             running = canRun;
             updateGeneratedRotation(); // avisa a la red de Create de que arranca o se para
         }
+        if (running)
+            com.voltaje.sonido.VoltajeSonidos.cada(level, worldPosition, com.voltaje.sonido.VoltajeSonidos.MOTOR, 40, 0.35f,
+                    0.7f + Math.min(1f, Math.abs(getGeneratedSpeed()) / 256f) * 0.6f);
         setChanged();
         if (++syncTimer >= 10) { // manda la energía al jugador dos veces por segundo (para las gafas)
             syncTimer = 0;
