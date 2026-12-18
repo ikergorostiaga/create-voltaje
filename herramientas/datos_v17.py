@@ -128,6 +128,11 @@ INGLES = {
         'The Holographic Table projects a 3D map of the surrounding terrain above it',
         'Right-click to change mode: Terrain, or Underground, which shows caves, lava, water and ores',
         'It uses 8 FE/t. A redstone signal turns it off']),
+    'electroiman': ('Gathering animals and monsters with the Electromagnet', [
+        'When powered, the Electromagnet pulls the animals and monsters within 6 blocks towards it',
+        'Use it to gather animals in a pen or to bring monsters to the mob grinder. It does nothing to players or pets',
+        'Right-click changes what it pulls: everything, only animals or only monsters',
+        'It uses 10 FE/t. A redstone signal turns it off']),
     'iluminador': ('No more monsters with the Illuminator', [
         'The Illuminator places torches only in dark spots, where monsters could spawn',
         'Put them on its screen: torches or lanterns of any kind. It reaches 16 blocks around and 8 up and down',

@@ -40,3 +40,6 @@ build('mesa_holografica', 2, {(1, 1, 2): bat('east'), (2, 1, 2): maq('mesa_holog
 
 # Iluminador con su batería
 build('iluminador', 2, {(1, 1, 2): bat('east'), (2, 1, 2): maq('iluminador')})
+
+# Electroimán (v0.17.1: atrae bichos) con su batería detrás
+build('electroiman', 2, {(2, 1, 2): ('voltaje:electroiman',), (2, 1, 3): bat('north')})

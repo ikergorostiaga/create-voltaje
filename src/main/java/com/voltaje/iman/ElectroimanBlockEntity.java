@@ -9,30 +9,25 @@ import com.voltaje.VoltajeConfig;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 public class ElectroimanBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, com.voltaje.TieneEnergia {
 
     public static final int CAPACITY = 10_000;
-    /** Primero prueba a meter en el inventario de abajo, luego en los lados y arriba. */
-    private static final Direction[] ORDER = { Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.EAST,
-            Direction.WEST, Direction.UP };
+    public static final String[] MODOS = { "animales y monstruos", "solo animales", "solo monstruos" };
+    private int modo = 0;
 
     private final MagnetEnergy energy = new MagnetEnergy(CAPACITY);
     private boolean active = false;
@@ -67,49 +62,58 @@ public class ElectroimanBlockEntity extends SmartBlockEntity implements IHaveGog
         energy.consume(cost);
         setChanged();
 
+        // Atrae a los animales y monstruos de alrededor (no a los jugadores ni a las mascotas)
         int range = VoltajeConfig.get(VoltajeConfig.IMAN_RANGE);
-        Vec3 center = Vec3.atCenterOf(worldPosition);
-        for (ItemEntity item : server.getEntitiesOfClass(ItemEntity.class, new AABB(worldPosition).inflate(range),
-                e -> e.isAlive() && !e.getItem().isEmpty())) {
-            Vec3 toMagnet = center.subtract(item.position());
-            double dist = toMagnet.length();
-            if (dist < 1.6) {
-                tryStore(item);
-            } else {
-                // Lo empuja hacia el imán
-                item.setDeltaMovement(item.getDeltaMovement().scale(0.5).add(toMagnet.normalize().scale(0.25)));
-                item.hasImpulse = true;
-                if (server.random.nextInt(8) == 0)
-                    server.sendParticles(ParticleTypes.ELECTRIC_SPARK, item.getX(), item.getY() + 0.2, item.getZ(),
-                            1, 0, 0, 0, 0);
+        Vec3 center = Vec3.atBottomCenterOf(worldPosition);
+        for (Mob mob : server.getEntitiesOfClass(Mob.class, new AABB(worldPosition).inflate(range), this::atrae)) {
+            Vec3 hacia = new Vec3(center.x - mob.getX(), 0, center.z - mob.getZ());
+            double dist = hacia.length();
+            if (dist < 1.3) {
+                // Ya ha llegado: que se quede quieto aquí
+                mob.setDeltaMovement(mob.getDeltaMovement().multiply(0.3, 1, 0.3));
+                continue;
             }
+            mob.setDeltaMovement(mob.getDeltaMovement().add(hacia.normalize().scale(0.07)));
+            mob.hasImpulse = true;
+            if (server.random.nextInt(12) == 0)
+                server.sendParticles(ParticleTypes.ELECTRIC_SPARK, mob.getX(), mob.getY() + mob.getBbHeight() * 0.6,
+                        mob.getZ(), 2, 0.2, 0.2, 0.2, 0);
         }
     }
 
-    private void tryStore(ItemEntity item) {
-        ItemStack stack = item.getItem();
-        for (Direction d : ORDER) {
-            IItemHandler inv = level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.relative(d),
-                    d.getOpposite());
-            if (inv == null)
-                continue;
-            stack = ItemHandlerHelper.insertItemStacked(inv, stack, false);
-            if (stack.isEmpty())
-                break;
-        }
-        if (stack.isEmpty())
-            item.discard();
-        else
-            item.setItem(stack);
+    private boolean atrae(Mob mob) {
+        if (!mob.isAlive() || mob.isLeashed() || mob.isPassenger() || mob.isNoAi())
+            return false;
+        if (mob instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame())
+            return false;
+        if (mob instanceof net.minecraft.world.entity.boss.wither.WitherBoss
+                || mob instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
+            return false;
+        boolean monstruo = mob instanceof Enemy;
+        return switch (modo) {
+            case 1 -> !monstruo;
+            case 2 -> monstruo;
+            default -> true;
+        };
+    }
+
+    /** Clic derecho con la mano vacía: cambia a quién atrae. */
+    public void cambiarModo(net.minecraft.world.entity.player.Player player) {
+        modo = (modo + 1) % MODOS.length;
+        player.displayClientMessage(Component.literal("Electroimán: atrae " + MODOS[modo]).withStyle(ChatFormatting.AQUA), true);
+        setChanged();
+        sendData();
     }
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    Electroimán").withStyle(ChatFormatting.WHITE));
+        tooltip.add(Component.literal("    Atrae " + MODOS[modo]).withStyle(ChatFormatting.AQUA));
         tooltip.add(active ? Component.literal("    Encendido").withStyle(ChatFormatting.GREEN)
                 : Component.literal("    Apagado (sin energía o con redstone)").withStyle(ChatFormatting.RED));
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + CAPACITY + " FE")
                 .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("    Clic derecho: cambiar a quién atrae").withStyle(ChatFormatting.DARK_GRAY));
         return true;
     }
 
@@ -118,6 +122,7 @@ public class ElectroimanBlockEntity extends SmartBlockEntity implements IHaveGog
         super.write(compound, registries, clientPacket);
         compound.putInt("Energy", energy.getEnergyStored());
         compound.putBoolean("Active", active);
+        compound.putInt("Modo", modo);
     }
 
     @Override
@@ -125,6 +130,7 @@ public class ElectroimanBlockEntity extends SmartBlockEntity implements IHaveGog
         super.read(compound, registries, clientPacket);
         energy.setEnergy(compound.getInt("Energy"));
         active = compound.getBoolean("Active");
+        modo = Math.floorMod(compound.getInt("Modo"), MODOS.length);
     }
 
     public static class MagnetEnergy extends EnergyStorage {

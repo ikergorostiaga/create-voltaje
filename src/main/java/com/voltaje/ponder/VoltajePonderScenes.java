@@ -274,12 +274,29 @@ public class VoltajePonderScenes {
 
     public static void electroiman(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-        scene.title("electroiman", "Recoger objetos con el Electroimán");
+        scene.title("electroiman", "Juntar animales y monstruos con el Electroimán");
         introTodo(scene, util);
-        BlockPos iman = util.grid().at(2, 2, 2);
-        texto(scene, "Con energía, el Electroimán atrae los objetos que haya por el suelo a su alrededor", util.vector().topOf(iman), true);
-        texto(scene, "Los mete en el cofre o inventario que tenga pegado, empezando por el de abajo", util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.NORTH), false);
-        texto(scene, "Con una señal de redstone se apaga", util.vector().topOf(iman), true);
+        BlockPos iman = util.grid().at(2, 1, 2);
+        var vaca = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.COW, util.vector().topOf(util.grid().at(0, 0, 0)), 315));
+        var oveja = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.SHEEP, util.vector().topOf(util.grid().at(4, 0, 4)), 135));
+        var zombi = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.ZOMBIE, util.vector().topOf(util.grid().at(4, 0, 0)), 45));
+        scene.idle(10);
+        texto(scene, "Con energía, el Electroimán atrae hacia él a los animales y monstruos que haya a 6 bloques", util.vector().topOf(iman), true);
+        for (int k = 0; k < 10; k++) {
+            scene.world().modifyEntity(vaca, e -> acercar(e, 1.6, 1.6));
+            scene.world().modifyEntity(oveja, e -> acercar(e, 3.4, 3.4));
+            scene.world().modifyEntity(zombi, e -> acercar(e, 3.4, 1.6));
+            scene.idle(3);
+        }
+        texto(scene, "Sirve para juntar animales en un corral o llevar monstruos hasta el matadero. A los jugadores y a las mascotas no les hace nada", util.vector().topOf(iman), false);
+        scene.overlay().showControls(util.vector().topOf(iman), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho cambia a quién atrae: a todos, solo a los animales o solo a los monstruos", util.vector().topOf(iman), true);
+        texto(scene, "Gasta 10 FE/t. Con una señal de redstone se apaga", util.vector().topOf(iman), false);
+    }
+
+    /** Mueve un bicho de la escena un trozo hacia (x, z). */
+    private static void acercar(net.minecraft.world.entity.Entity e, double x, double z) {
+        e.setPos(e.getX() + (x - e.getX()) * 0.25, e.getY(), e.getZ() + (z - e.getZ()) * 0.25);
     }
 
     public static void trituradora(SceneBuilder builder, SceneBuildingUtil util) {

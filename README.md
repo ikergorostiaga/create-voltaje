@@ -122,8 +122,9 @@ La llave inglesa de Create sigue sirviendo para girar los bloques en vez de abri
 - Da luz (nivel 15) mientras le llegue energía. Gasta 2 FE/t.
 
 ## Electroimán
-- Con energía (10 FE/t) atrae los objetos del suelo a 6 bloques y los mete en el cofre
-  o inventario que tenga pegado (primero abajo). Con redstone se apaga.
+- Con energía (10 FE/t) atrae hacia él a los animales y monstruos que haya a 6 bloques: para juntar animales en un
+  corral o llevar monstruos al matadero. Clic derecho cambia a quién atrae (todos, solo animales o solo monstruos).
+  No afecta a jugadores ni mascotas. Con redstone se apaga. (Para recoger objetos está la aspiradora).
 
 ## Trituradora eléctrica
 - Hace las recetas de las ruedas trituradoras de Create (y si no hay, las de la piedra de molino)

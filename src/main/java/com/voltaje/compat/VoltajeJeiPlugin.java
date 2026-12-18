@@ -58,7 +58,7 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.TESLA.get(), "Lanza rayos a los monstruos cercanos (2.000 FE cada uno) y carga los objetos eléctricos de los jugadores. Con redstone se apaga.");
         info(registration, VoltajeBlocks.PANEL_SOLAR.get(), "Genera 20 FE/t de día, sin lluvia y viendo el cielo.");
         info(registration, VoltajeBlocks.LAMPARA.get(), "Da luz mientras le llega energía. Gasta 2 FE/t.");
-        info(registration, VoltajeBlocks.ELECTROIMAN.get(), "Atrae los objetos del suelo a 6 bloques y los mete en el inventario que tenga pegado. Gasta 10 FE/t.");
+        info(registration, VoltajeBlocks.ELECTROIMAN.get(), "Atrae hacia él a los animales y monstruos que haya a 6 bloques, para juntarlos en un corral o llevarlos al matadero. Clic derecho: atraer a todos, solo animales o solo monstruos. No afecta a jugadores ni mascotas. Gasta 10 FE/t; con redstone se apaga.");
         info(registration, VoltajeBlocks.TRITURADORA.get(), "Hace las recetas de las ruedas trituradoras de Create con 40 FE/t.");
         info(registration, VoltajeBlocks.GENERADOR.get(), "Quema combustible (carbón, madera, lava...) y genera 40 FE/t mientras arde.");
         info(registration, VoltajeBlocks.ANTENA.get(), "Manda energía sin cables a las antenas receptoras del mismo canal. Clic derecho: cambiar canal. Agachado + clic derecho: emisora/receptora.");
