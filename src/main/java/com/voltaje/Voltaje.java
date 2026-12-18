@@ -189,6 +189,13 @@ public class Voltaje {
                             output.accept(b.get());
                         for (var i : java.util.List.of(VoltajeItems.TABLETA, VoltajeItems.MODULO_COMEDERO))
                             output.accept(i.get());
+                        // v0.18
+                        for (var b : java.util.List.of(VoltajeBlocks.YUNQUE_ELECTRICO, VoltajeBlocks.APICULTOR, VoltajeBlocks.HORMIGONERA,
+                                VoltajeBlocks.COMPACTADOR, VoltajeBlocks.CULTIVADOR_AMATISTA, VoltajeBlocks.CRISTAL_INTELIGENTE))
+                            output.accept(b.get());
+                        for (var i : java.util.List.of(VoltajeItems.BALIZA_REGRESO, VoltajeItems.MODULO_MINIMAPA,
+                                VoltajeItems.PROPULSOR_ELITROS, VoltajeItems.BOMBA_MANO))
+                            output.accept(i.get());
                     })
                     .build());
 
@@ -512,6 +519,21 @@ public class Voltaje {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
         }
         registerEnergy(event, VoltajeBlockEntityTypes.HOLOGRAMA.get());
+        // v0.18
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.YUNQUE_ELECTRICO.get(), VoltajeBlockEntityTypes.APICULTOR.get(),
+                VoltajeBlockEntityTypes.HORMIGONERA.get(), VoltajeBlockEntityTypes.COMPACTADOR.get(),
+                VoltajeBlockEntityTypes.CULTIVADOR_AMATISTA.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
+        }
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.HORMIGONERA.get(), (be, side) -> be.getFluidHandler());
+        for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.BALIZA_REGRESO.get(),
+                VoltajeItems.PROPULSOR_ELITROS.get(), VoltajeItems.BOMBA_MANO.get()))
+            event.registerItem(Capabilities.EnergyStorage.ITEM,
+                    (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                            item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
         event.registerItem(Capabilities.EnergyStorage.ITEM,
                 (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
                         VoltajeItems.TABLETA.get().getCapacidad(), VoltajeItems.TABLETA.get().getMaxTransferencia(), 0),

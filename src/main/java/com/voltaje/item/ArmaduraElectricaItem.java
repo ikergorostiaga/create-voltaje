@@ -58,5 +58,7 @@ public class ArmaduraElectricaItem extends ArmorItem implements ObjetoConEnergia
         tooltip.add(Component.literal(texto).withStyle(ChatFormatting.DARK_GRAY));
         if (com.voltaje.comedero.ModuloComederoItem.tiene(stack))
             tooltip.add(Component.literal("Módulo comedero: te da de comer cuando tienes hambre").withStyle(ChatFormatting.GREEN));
+        if (com.voltaje.minimapa.ModuloMinimapaItem.tiene(stack))
+            tooltip.add(Component.literal("Módulo minimapa: mapa en la esquina de la pantalla").withStyle(ChatFormatting.GREEN));
     }
 }

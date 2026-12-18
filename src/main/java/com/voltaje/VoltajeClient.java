@@ -28,6 +28,13 @@ public class VoltajeClient {
     }
 
     /** La tecla de la mochila. */
+    /** El minimapa del casco eléctrico, encima de la barra de objetos. */
+    @SubscribeEvent
+    public static void onRegisterGuiLayers(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
+        event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR, com.voltaje.client.MinimapaHud.ID,
+                com.voltaje.client.MinimapaHud::dibujar);
+    }
+
     @SubscribeEvent
     public static void onRegisterKeys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
         event.register(com.voltaje.client.MochilaTecla.TECLA);

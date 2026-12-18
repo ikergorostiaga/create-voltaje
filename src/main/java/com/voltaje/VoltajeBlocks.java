@@ -1014,6 +1014,37 @@ public class VoltajeBlocks {
             "mesa_holografica", com.voltaje.holograma.HologramaBlockEntity.class, () -> VoltajeBlockEntityTypes.HOLOGRAMA.get(),
             Block.box(0, 0, 0, 16, 12, 16), 9, MapColor.COLOR_CYAN);
 
+    // ------------------------------------------------------------------ v0.18
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.yunque.YunqueBlockEntity>> YUNQUE_ELECTRICO = maquina("yunque_electrico",
+            com.voltaje.yunque.YunqueBlockEntity.class, () -> VoltajeBlockEntityTypes.YUNQUE_ELECTRICO.get(), TipoGui.YUNQUE_ELECTRICO,
+            MapColor.COLOR_GRAY);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.apicultor.ApicultorBlockEntity>> APICULTOR = maquina("apicultor",
+            com.voltaje.apicultor.ApicultorBlockEntity.class, () -> VoltajeBlockEntityTypes.APICULTOR.get(), TipoGui.APICULTOR,
+            MapColor.COLOR_YELLOW);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.hormigonera.HormigoneraBlockEntity>> HORMIGONERA = maquina("hormigonera",
+            com.voltaje.hormigonera.HormigoneraBlockEntity.class, () -> VoltajeBlockEntityTypes.HORMIGONERA.get(), TipoGui.HORMIGONERA,
+            MapColor.COLOR_LIGHT_GRAY);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.compactador.CompactadorBlockEntity>> COMPACTADOR = maquina("compactador",
+            com.voltaje.compactador.CompactadorBlockEntity.class, () -> VoltajeBlockEntityTypes.COMPACTADOR.get(), TipoGui.COMPACTADOR,
+            MapColor.COLOR_GRAY);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.amatista.CultivadorAmatistaBlockEntity>> CULTIVADOR_AMATISTA = maquina(
+            "cultivador_amatista", com.voltaje.amatista.CultivadorAmatistaBlockEntity.class,
+            () -> VoltajeBlockEntityTypes.CULTIVADOR_AMATISTA.get(), TipoGui.CULTIVADOR_AMATISTA, MapColor.COLOR_PURPLE);
+
+    public static final BlockEntry<com.voltaje.cristal.CristalInteligenteBlock> CRISTAL_INTELIGENTE = Voltaje.REGISTRATE
+            .block("cristal_inteligente", com.voltaje.cristal.CristalInteligenteBlock::new)
+            .properties(p -> p.mapColor(MapColor.NONE)
+                    .strength(0.6f, 3.0f)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .isValidSpawn((st, l, ps, t) -> false)
+                    .isRedstoneConductor((st, l, ps) -> false)
+                    .isSuffocating((st, l, ps) -> false)
+                    .isViewBlocking((st, l, ps) -> false))
+            .item()
+            .build()
+            .register();
+
     public static void register() {
     }
 }

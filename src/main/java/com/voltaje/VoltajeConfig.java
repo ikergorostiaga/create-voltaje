@@ -296,6 +296,27 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue ILUMINADOR_FE;
     public static final ModConfigSpec.IntValue ILUMINADOR_LUZ;
     public static final ModConfigSpec.IntValue COMEDERO_FE;
+    // v0.18
+    public static final ModConfigSpec.IntValue YUNQUE_FE;
+    public static final ModConfigSpec.IntValue YUNQUE_TICKS;
+    public static final ModConfigSpec.IntValue APICULTOR_FE;
+    public static final ModConfigSpec.IntValue APICULTOR_RADIO;
+    public static final ModConfigSpec.IntValue HORMIGONERA_FE;
+    public static final ModConfigSpec.IntValue HORMIGONERA_TICKS;
+    public static final ModConfigSpec.IntValue HORMIGONERA_AGUA;
+    public static final ModConfigSpec.IntValue COMPACTADOR_FE;
+    public static final ModConfigSpec.IntValue COMPACTADOR_TICKS;
+    public static final ModConfigSpec.IntValue AMATISTA_FE;
+    public static final ModConfigSpec.IntValue AMATISTA_RADIO;
+    public static final ModConfigSpec.IntValue AMATISTA_TICKS;
+    public static final ModConfigSpec.IntValue BALIZA_FE;
+    public static final ModConfigSpec.IntValue BALIZA_FE_DIMENSION;
+    public static final ModConfigSpec.IntValue BALIZA_ESPERA;
+    public static final ModConfigSpec.IntValue MINIMAPA_FE;
+    public static final ModConfigSpec.IntValue PROPULSOR_FE;
+    public static final ModConfigSpec.IntValue BOMBA_MANO_FE;
+    public static final ModConfigSpec.IntValue BOMBA_MANO_RADIO;
+    public static final ModConfigSpec.IntValue BOMBA_MANO_CUBOS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -863,6 +884,54 @@ public class VoltajeConfig {
 
         b.push("comedero");
         COMEDERO_FE = b.comment("FE del casco por cada vez que te da de comer").defineInRange("fePorComida", 50, 0, 1_000_000);
+        b.pop();
+
+        // v0.18
+        b.push("yunqueElectrico");
+        YUNQUE_FE = b.comment("FE por tick mientras junta un libro con un objeto").defineInRange("fePorTick", 40, 0, 1_000_000);
+        YUNQUE_TICKS = b.comment("Ticks que tarda cada vez").defineInRange("ticks", 60, 1, 100_000);
+        b.pop();
+
+        b.push("apicultor");
+        APICULTOR_FE = b.comment("FE por cada colmena que vacía").defineInRange("fePorColmena", 200, 0, 1_000_000);
+        APICULTOR_RADIO = b.comment("Radio en bloques en el que busca colmenas (las mejoras de área suman)").defineInRange("radio", 5, 1, 32);
+        b.pop();
+
+        b.push("hormigonera");
+        HORMIGONERA_FE = b.comment("FE por tick mientras trabaja").defineInRange("fePorTick", 10, 0, 1_000_000);
+        HORMIGONERA_TICKS = b.comment("Ticks por cada bloque de hormigón").defineInRange("ticksPorBloque", 8, 1, 100_000);
+        HORMIGONERA_AGUA = b.comment("mB de agua por cada bloque de hormigón").defineInRange("aguaPorBloque", 25, 0, 1000);
+        b.pop();
+
+        b.push("compactador");
+        COMPACTADOR_FE = b.comment("FE por cada vez que compacta o separa").defineInRange("fePorVez", 10, 0, 1_000_000);
+        COMPACTADOR_TICKS = b.comment("Ticks entre una vez y la siguiente").defineInRange("ticks", 10, 1, 100_000);
+        b.pop();
+
+        b.push("cultivadorAmatista");
+        AMATISTA_FE = b.comment("FE por cada empujón de crecimiento a un brote de amatista").defineInRange("fePorEmpujon", 40, 0, 1_000_000);
+        AMATISTA_RADIO = b.comment("Radio en bloques en el que busca amatista (las mejoras de área suman)").defineInRange("radio", 4, 1, 32);
+        AMATISTA_TICKS = b.comment("Ticks entre empujón y empujón (la amatista normal recibe uno cada ~1.400)").defineInRange("ticks", 20, 1, 100_000);
+        b.pop();
+
+        b.push("balizaRegreso");
+        BALIZA_FE = b.comment("FE por viaje en la misma dimensión").defineInRange("fePorViaje", 20_000, 0, 10_000_000);
+        BALIZA_FE_DIMENSION = b.comment("FE por viaje a otra dimensión").defineInRange("fePorViajeDimension", 100_000, 0, 10_000_000);
+        BALIZA_ESPERA = b.comment("Segundos de espera entre un viaje y el siguiente").defineInRange("espera", 10, 0, 3600);
+        b.pop();
+
+        b.push("minimapa");
+        MINIMAPA_FE = b.comment("FE del casco por segundo con el minimapa encendido").defineInRange("fePorSegundo", 10, 0, 1_000_000);
+        b.pop();
+
+        b.push("propulsor");
+        PROPULSOR_FE = b.comment("FE por tick mientras empuja").defineInRange("fePorTick", 60, 0, 1_000_000);
+        b.pop();
+
+        b.push("bombaMano");
+        BOMBA_MANO_FE = b.comment("FE por cada bloque de líquido que recoge o pone").defineInRange("fePorBloque", 20, 0, 1_000_000);
+        BOMBA_MANO_RADIO = b.comment("Hasta dónde llega desde el bloque que tocas").defineInRange("radio", 12, 1, 64);
+        BOMBA_MANO_CUBOS = b.comment("Cubos que caben dentro").defineInRange("cubos", 128, 1, 100_000);
         b.pop();
 
         SPEC = b.build();

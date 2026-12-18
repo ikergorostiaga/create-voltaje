@@ -232,6 +232,24 @@ public class VoltajeItems {
             .item("modulo_comedero", com.voltaje.comedero.ModuloComederoItem::new)
             .register();
 
+    // v0.18
+    public static final ItemEntry<com.voltaje.baliza.BalizaRegresoItem> BALIZA_REGRESO = Voltaje.REGISTRATE
+            .item("baliza_regreso", com.voltaje.baliza.BalizaRegresoItem::new)
+            .properties(p -> p.rarity(net.minecraft.world.item.Rarity.UNCOMMON))
+            .register();
+
+    public static final ItemEntry<com.voltaje.minimapa.ModuloMinimapaItem> MODULO_MINIMAPA = Voltaje.REGISTRATE
+            .item("modulo_minimapa", com.voltaje.minimapa.ModuloMinimapaItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.propulsor.PropulsorItem> PROPULSOR_ELITROS = Voltaje.REGISTRATE
+            .item("propulsor_elitros", com.voltaje.propulsor.PropulsorItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.bombamano.BombaManoItem> BOMBA_MANO = Voltaje.REGISTRATE
+            .item("bomba_mano", com.voltaje.bombamano.BombaManoItem::new)
+            .register();
+
     public static void register() {
     }
 }

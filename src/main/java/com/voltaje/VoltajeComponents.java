@@ -37,4 +37,17 @@ public class VoltajeComponents {
     public static final Supplier<DataComponentType<java.util.List<net.minecraft.core.GlobalPos>>> ENLACES = COMPONENTS.registerComponentType("enlaces",
             b -> b.persistent(net.minecraft.core.GlobalPos.CODEC.listOf())
                     .networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC.apply(ByteBufCodecs.list())));
+
+    /** v0.18: el casco eléctrico con minimapa. */
+    public static final Supplier<DataComponentType<Boolean>> MINIMAPA = COMPONENTS.registerComponentType("minimapa",
+            b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
+    /** v0.18: el punto al que vuelve la baliza de regreso. */
+    public static final Supplier<DataComponentType<net.minecraft.core.GlobalPos>> PUNTO = COMPONENTS.registerComponentType("punto",
+            b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
+
+    /** v0.18: el líquido que lleva la bomba de mano. */
+    public static final Supplier<DataComponentType<net.neoforged.neoforge.fluids.SimpleFluidContent>> LIQUIDO = COMPONENTS.registerComponentType("liquido",
+            b -> b.persistent(net.neoforged.neoforge.fluids.SimpleFluidContent.CODEC)
+                    .networkSynchronized(net.neoforged.neoforge.fluids.SimpleFluidContent.STREAM_CODEC));
 }

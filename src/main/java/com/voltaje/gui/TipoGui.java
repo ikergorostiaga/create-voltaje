@@ -69,26 +69,39 @@ public enum TipoGui {
     /** 9 muestras y, a la derecha, cuántas mantener de cada una. */
     EXPORTADOR_RED("exportador_red", rejilla(30, false), -1, -1),
     /** 9 huecos para antorchas y faroles. */
-    ILUMINADOR("iluminador", rejilla(62, false), -1, -1);
+    ILUMINADOR("iluminador", rejilla(62, false), -1, -1),
+    // v0.18
+    /** 0: el objeto. 1: el libro encantado. 2: el resultado. */
+    YUNQUE_ELECTRICO("yunque_electrico", List.of(new Hueco(35, 35, false), new Hueco(57, 35, false), new Hueco(116, 35, true)), 80, 35),
+    /** 0: frascos vacíos. 1-9: miel y panales. */
+    APICULTOR("apicultor", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), -1, -1),
+    /** 0-8: cemento en polvo. 9-17: hormigón. Depósito de agua debajo de la flecha. */
+    HORMIGONERA("hormigonera", junta(rejilla(30, false), rejilla(116, true)), 88, 35),
+    /** 0-8: lo que entra. 9-17: lo compactado (o separado). Botón para cambiar de modo. */
+    COMPACTADOR("compactador", junta(rejilla(30, false), rejilla(116, true)), 88, 35),
+    /** 9 huecos para la amatista recogida. */
+    CULTIVADOR_AMATISTA("cultivador_amatista", rejilla(62, true), -1, -1);
 
     /** Dónde se dibuja el depósito de líquido (x, y, ancho, alto), o null si no tiene. */
     public int[] tanque() {
         if (this == ALQUIMISTA)
             return new int[] { 116, 17, 54, 28 };
+        if (this == HORMIGONERA)
+            return new int[] { 89, 54, 24, 16 };
         return this == FERMENTADOR ? new int[] { 116, 17, 18, 52 } : null;
     }
 
     /** Colores del líquido (oscuro y claro), cómo se llama y cuánto cabe. */
     public int[] colorTanque() {
-        return this == ALQUIMISTA ? new int[] { 0xFF2F5FD0, 0xFF5C8CF0 } : new int[] { 0xFFB8C23A, 0xFFE4EE6A };
+        return this == ALQUIMISTA || this == HORMIGONERA ? new int[] { 0xFF2F5FD0, 0xFF5C8CF0 } : new int[] { 0xFFB8C23A, 0xFFE4EE6A };
     }
 
     public String nombreTanque() {
-        return this == ALQUIMISTA ? "Agua" : "Biocombustible";
+        return this == ALQUIMISTA || this == HORMIGONERA ? "Agua" : "Biocombustible";
     }
 
     public int capacidadTanque() {
-        return this == ALQUIMISTA ? 4000 : 8000;
+        return this == ALQUIMISTA || this == HORMIGONERA ? 4000 : 8000;
     }
 
     /** 9 huecos en un cuadrado de 3x3 que empieza en x (y=17). */

@@ -569,6 +569,32 @@ public class VoltajeBlockEntityTypes {
             .renderer(() -> com.voltaje.client.HologramaRenderer::new)
             .register();
 
+    // ------------------------------------------------------------------ v0.18
+    public static final BlockEntityEntry<com.voltaje.yunque.YunqueBlockEntity> YUNQUE_ELECTRICO = Voltaje.REGISTRATE
+            .blockEntity("yunque_electrico", com.voltaje.yunque.YunqueBlockEntity::new)
+            .validBlocks(VoltajeBlocks.YUNQUE_ELECTRICO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.apicultor.ApicultorBlockEntity> APICULTOR = Voltaje.REGISTRATE
+            .blockEntity("apicultor", com.voltaje.apicultor.ApicultorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.APICULTOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.hormigonera.HormigoneraBlockEntity> HORMIGONERA = Voltaje.REGISTRATE
+            .blockEntity("hormigonera", com.voltaje.hormigonera.HormigoneraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.HORMIGONERA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.compactador.CompactadorBlockEntity> COMPACTADOR = Voltaje.REGISTRATE
+            .blockEntity("compactador", com.voltaje.compactador.CompactadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.COMPACTADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.amatista.CultivadorAmatistaBlockEntity> CULTIVADOR_AMATISTA = Voltaje.REGISTRATE
+            .blockEntity("cultivador_amatista", com.voltaje.amatista.CultivadorAmatistaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CULTIVADOR_AMATISTA)
+            .register();
+
     public static void register() {
     }
 }
