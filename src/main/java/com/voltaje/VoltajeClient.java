@@ -24,6 +24,7 @@ public class VoltajeClient {
             event.register(VoltajeMenus.get(tipo), VoltajeScreen::new);
         event.register(VoltajeMenus.ALMACEN.get(), com.voltaje.client.AlmacenScreen::new);
         event.register(VoltajeMenus.RED.get(), com.voltaje.client.RedScreen::new);
+        event.register(VoltajeMenus.TABLETA.get(), com.voltaje.client.TabletaScreen::new);
     }
 
     /** La tecla de la mochila. */

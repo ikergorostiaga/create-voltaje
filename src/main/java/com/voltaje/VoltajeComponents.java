@@ -28,4 +28,13 @@ public class VoltajeComponents {
     /** A qué terminal de la red está unido el mando inalámbrico (v0.16). */
     public static final Supplier<DataComponentType<net.minecraft.core.GlobalPos>> VINCULO = COMPONENTS.registerComponentType("vinculo",
             b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
+
+    /** Si el casco eléctrico lleva el módulo comedero (v0.17). */
+    public static final Supplier<DataComponentType<Boolean>> COMEDERO = COMPONENTS.registerComponentType("comedero",
+            b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
+    /** Las máquinas que vigila la tableta (v0.17). */
+    public static final Supplier<DataComponentType<java.util.List<net.minecraft.core.GlobalPos>>> ENLACES = COMPONENTS.registerComponentType("enlaces",
+            b -> b.persistent(net.minecraft.core.GlobalPos.CODEC.listOf())
+                    .networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC.apply(ByteBufCodecs.list())));
 }

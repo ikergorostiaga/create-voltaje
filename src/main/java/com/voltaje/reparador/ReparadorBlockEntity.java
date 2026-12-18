@@ -82,9 +82,26 @@ public class ReparadorBlockEntity extends MaquinaGranja {
         return "Reparador eléctrico";
     }
 
+    /** Lo que se está reparando, para las gafas (en el juego del jugador no se ven los huecos). */
+    private ItemStack objCliente = ItemStack.EMPTY;
+
+    @Override
+    protected void write(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        if (clientPacket)
+            tag.put("Obj", items.getStackInSlot(0).saveOptional(registries));
+    }
+
+    @Override
+    protected void read(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        if (clientPacket)
+            objCliente = ItemStack.parseOptional(registries, tag.getCompound("Obj"));
+    }
+
     @Override
     protected void info(List<Component> tooltip) {
-        ItemStack s = items.getStackInSlot(0);
+        ItemStack s = objCliente;
         if (!s.isEmpty())
             tooltip.add(Component.literal("    Reparando: ").append(s.getHoverName())
                     .append(" (" + (s.getMaxDamage() - s.getDamageValue()) + " / " + s.getMaxDamage() + ")").withStyle(ChatFormatting.AQUA));

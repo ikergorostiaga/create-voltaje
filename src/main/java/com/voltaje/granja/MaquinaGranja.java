@@ -83,6 +83,11 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
         };
     }
 
+    /** Si está trabajando ahora (la tableta lo enseña). */
+    public boolean estaTrabajando() {
+        return trabajando;
+    }
+
     /** En qué huecos pueden meter cosas los embudos, tolvas y tubos (por defecto, en las entradas). */
     protected boolean exteriorPuedeMeter(int slot) {
         return slot < entradas;

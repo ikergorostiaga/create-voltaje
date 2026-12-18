@@ -168,6 +168,39 @@ public class TerminalRedBlockEntity extends MaquinaGranja {
         return out;
     }
 
+    /**
+     * Saca hasta {@code max} objetos (todos del mismo tipo, como mucho un montón) del primero que cumpla la condición.
+     * Lo usan el autocrafteo (los ingredientes pueden ser "cualquier tablón") y el exportador.
+     */
+    public ItemStack sacarQue(java.util.function.Predicate<ItemStack> cual, int max) {
+        ItemStack out = ItemStack.EMPTY;
+        int falta = max;
+        for (IItemHandler h : inventarios()) {
+            for (int i = 0; i < h.getSlots() && falta > 0; i++) {
+                ItemStack s = h.getStackInSlot(i);
+                if (s.isEmpty() || !cual.test(s) || (!out.isEmpty() && !ItemStack.isSameItemSameComponents(s, out)))
+                    continue;
+                ItemStack got = h.extractItem(i, Math.min(falta, s.getMaxStackSize()), false);
+                if (got.isEmpty())
+                    continue;
+                if (out.isEmpty()) {
+                    out = got;
+                    falta = Math.min(falta, got.getMaxStackSize());
+                } else
+                    out.grow(got.getCount());
+                falta = Math.min(max, out.getMaxStackSize()) - out.getCount();
+            }
+            if (falta <= 0)
+                break;
+        }
+        return out;
+    }
+
+    /** Gasta energía de la terminal (el autocrafteo). */
+    public boolean gastarFe(int fe) {
+        return fe <= 0 || gastar(fe);
+    }
+
     /** Mete en la red lo que quepa (primero donde ya hay de lo mismo) y devuelve lo que sobra. */
     public ItemStack meter(ItemStack stack) {
         if (stack.isEmpty())

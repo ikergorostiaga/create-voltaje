@@ -30,6 +30,9 @@ public class VoltajeMenus {
     public static final Supplier<MenuType<com.voltaje.red.RedMenu>> RED = MENUS.register("terminal_red",
             () -> IMenuTypeExtension.create(com.voltaje.red.RedMenu::fromNetwork));
 
+    public static final Supplier<MenuType<com.voltaje.tableta.TabletaMenu>> TABLETA = MENUS.register("tableta",
+            () -> IMenuTypeExtension.create(com.voltaje.tableta.TabletaMenu::fromNetwork));
+
     public static MenuType<VoltajeMenu> get(TipoGui tipo) {
         return TYPES.get(tipo).get();
     }

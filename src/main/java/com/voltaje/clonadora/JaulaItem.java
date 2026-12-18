@@ -55,6 +55,17 @@ public class JaulaItem extends Item {
         return tipo.orElse(null);
     }
 
+    /** Cómo era el bicho atrapado (vacío en las jaulas de antes de la v0.17). */
+    public static CompoundTag datos(ItemStack stack) {
+        CompoundTag t = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        return t.getCompound("Datos");
+    }
+
+    /** Guarda otra vez cómo es el bicho (el comerciante guarda los tratos nuevos del aldeano). */
+    public static void ponerDatos(ItemStack stack, CompoundTag datos) {
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.put("Datos", datos));
+    }
+
     public static boolean llena(ItemStack stack) {
         return bicho(stack) != null;
     }
@@ -73,6 +84,13 @@ public class JaulaItem extends Item {
         ItemStack llenaStack = new ItemStack(this);
         CompoundTag t = new CompoundTag();
         t.putString("Bicho", BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString());
+        // v0.17: también se guarda cómo es (el oficio y los tratos del aldeano, el nombre, la edad...)
+        CompoundTag datos = new CompoundTag();
+        mob.saveWithoutId(datos);
+        for (String k : new String[] { "Pos", "Motion", "Rotation", "UUID", "FallDistance", "Fire", "Air", "OnGround",
+                "PortalCooldown", "Leash", "Brain", "HurtTime", "DeathTime", "HurtByTimestamp" })
+            datos.remove(k);
+        t.put("Datos", datos);
         CustomData.set(DataComponents.CUSTOM_DATA, llenaStack, t);
         llenaStack.set(DataComponents.MAX_STACK_SIZE, 1);
         mob.discard();
@@ -94,7 +112,19 @@ public class JaulaItem extends Item {
             return InteractionResult.PASS;
         if (ctx.getLevel() instanceof ServerLevel sl) {
             BlockPos p = ctx.getClickedPos().relative(ctx.getClickedFace());
-            if (tipo.spawn(sl, p, MobSpawnType.SPAWN_EGG) != null) {
+            CompoundTag datos = datos(stack);
+            net.minecraft.world.entity.Entity e = null;
+            if (!datos.isEmpty()) {
+                e = tipo.create(sl);
+                if (e != null) {
+                    e.load(datos);
+                    e.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, ctx.getRotation() + 180f, 0f);
+                    if (!sl.addFreshEntity(e))
+                        e = null;
+                }
+            } else
+                e = tipo.spawn(sl, p, MobSpawnType.SPAWN_EGG);
+            if (e != null) {
                 stack.remove(DataComponents.CUSTOM_DATA);
                 stack.set(DataComponents.MAX_STACK_SIZE, 16);
             }

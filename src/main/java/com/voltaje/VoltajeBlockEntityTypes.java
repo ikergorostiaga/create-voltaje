@@ -522,6 +522,53 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.TUMBA)
             .register();
 
+    // ------------------------------------------------------------------ v0.17
+    public static final BlockEntityEntry<com.voltaje.pescador.PescadorBlockEntity> PESCADOR = Voltaje.REGISTRATE
+            .blockEntity("pescador", com.voltaje.pescador.PescadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PESCADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.desencantador.DesencantadorBlockEntity> DESENCANTADOR = Voltaje.REGISTRATE
+            .blockEntity("desencantador", com.voltaje.desencantador.DesencantadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.DESENCANTADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.comerciante.ComercianteBlockEntity> COMERCIANTE = Voltaje.REGISTRATE
+            .blockEntity("comerciante", com.voltaje.comerciante.ComercianteBlockEntity::new)
+            .validBlocks(VoltajeBlocks.COMERCIANTE)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.iluminador.IluminadorBlockEntity> ILUMINADOR = Voltaje.REGISTRATE
+            .blockEntity("iluminador", com.voltaje.iluminador.IluminadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ILUMINADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.red.PuertoRedBlockEntity> IMPORTADOR_RED = Voltaje.REGISTRATE
+            .blockEntity("importador_red", com.voltaje.red.PuertoRedBlockEntity::new)
+            .validBlocks(VoltajeBlocks.IMPORTADOR_RED)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.red.PuertoRedBlockEntity> EXPORTADOR_RED = Voltaje.REGISTRATE
+            .blockEntity("exportador_red", com.voltaje.red.PuertoRedBlockEntity::new)
+            .validBlocks(VoltajeBlocks.EXPORTADOR_RED)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.seguridad.CajaFuerteBlockEntity> CAJA_FUERTE = Voltaje.REGISTRATE
+            .blockEntity("caja_fuerte", com.voltaje.seguridad.CajaFuerteBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CAJA_FUERTE)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.seguridad.PuertaCodigoBlockEntity> PUERTA_CODIGO = Voltaje.REGISTRATE
+            .blockEntity("puerta_codigo", com.voltaje.seguridad.PuertaCodigoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PUERTA_CODIGO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.holograma.HologramaBlockEntity> HOLOGRAMA = Voltaje.REGISTRATE
+            .blockEntity("mesa_holografica", com.voltaje.holograma.HologramaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.MESA_HOLOGRAFICA)
+            .renderer(() -> com.voltaje.client.HologramaRenderer::new)
+            .register();
+
     public static void register() {
     }
 }

@@ -16,16 +16,23 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * De la pantalla de la terminal al servidor.
  * 0: coger un montón en el ratón. 1: coger uno. 2: un montón directo al inventario. 3: meter lo del ratón en la red.
  * 4: devolver la mesa de crafteo a la red. 5: meter uno de lo que llevas en el ratón.
+ * 6: fabricar {@code cantidad} (al inventario). 7: fabricar {@code cantidad} y guardarlo en la red.
  */
-public record RedPayload(ItemStack tipo, int modo) implements CustomPacketPayload {
+public record RedPayload(ItemStack tipo, int modo, int cantidad) implements CustomPacketPayload {
 
-    public static final int COGER = 0, COGER_UNO = 1, AL_INVENTARIO = 2, METER = 3, VACIAR_MESA = 4, METER_UNO = 5;
+    public static final int COGER = 0, COGER_UNO = 1, AL_INVENTARIO = 2, METER = 3, VACIAR_MESA = 4, METER_UNO = 5,
+            FABRICAR = 6, FABRICAR_RED = 7;
+
+    public RedPayload(ItemStack tipo, int modo) {
+        this(tipo, modo, 0);
+    }
 
     public static final Type<RedPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "red"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, RedPayload> STREAM_CODEC = StreamCodec.composite(
             ItemStack.OPTIONAL_STREAM_CODEC, RedPayload::tipo,
             ByteBufCodecs.VAR_INT, RedPayload::modo,
+            ByteBufCodecs.VAR_INT, RedPayload::cantidad,
             RedPayload::new);
 
     @Override
@@ -37,6 +44,7 @@ public record RedPayload(ItemStack tipo, int modo) implements CustomPacketPayloa
         var r = event.registrar("1");
         r.playToServer(TYPE, STREAM_CODEC, RedPayload::manejar);
         r.playToClient(RedContenidoPayload.TYPE, RedContenidoPayload.STREAM_CODEC, RedContenidoPayload::manejar);
+        r.playToClient(RedAvisoPayload.TYPE, RedAvisoPayload.STREAM_CODEC, RedAvisoPayload::manejar);
     }
 
     private static void manejar(RedPayload msg, IPayloadContext context) {
@@ -82,6 +90,13 @@ public record RedPayload(ItemStack tipo, int modo) implements CustomPacketPayloa
                     }
                     int max = msg.modo() == COGER_UNO ? 1 : msg.tipo().getMaxStackSize();
                     menu.setCarried(t.sacar(msg.tipo(), max));
+                }
+                case FABRICAR, FABRICAR_RED -> {
+                    if (msg.tipo().isEmpty())
+                        return;
+                    net.minecraft.network.chat.Component aviso = AutocrafteoRed.fabricar(t, player, msg.tipo().copyWithCount(1),
+                            Math.max(1, Math.min(576, msg.cantidad())), msg.modo() == FABRICAR_RED);
+                    net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new RedAvisoPayload(aviso));
                 }
                 case AL_INVENTARIO -> {
                     if (msg.tipo().isEmpty())

@@ -223,6 +223,15 @@ public class VoltajeItems {
             .item("mando_red", com.voltaje.red.MandoRedItem::new)
             .register();
 
+    // v0.17
+    public static final ItemEntry<com.voltaje.tableta.TabletaItem> TABLETA = Voltaje.REGISTRATE
+            .item("tableta", com.voltaje.tableta.TabletaItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.comedero.ModuloComederoItem> MODULO_COMEDERO = Voltaje.REGISTRATE
+            .item("modulo_comedero", com.voltaje.comedero.ModuloComederoItem::new)
+            .register();
+
     public static void register() {
     }
 }

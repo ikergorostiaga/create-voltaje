@@ -8,6 +8,9 @@ import java.util.Locale;
 import com.voltaje.Voltaje;
 import com.voltaje.red.RedMenu;
 import com.voltaje.red.RedPayload;
+import com.voltaje.red.TerminalRedBlockEntity;
+
+import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenCustomHashMap;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,7 +23,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
@@ -28,6 +36,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * o por nombre, y una mesa de crafteo que coge los ingredientes de la red.
  * Clic izquierdo: coger un montón. Clic derecho: coger uno. Mayúsculas + clic: a tu inventario.
  * Con algo en el ratón, clic en la lista: guardarlo (clic derecho: guardar uno).
+ * Con el botón "Fabricar" la lista enseña todo lo que se hace en una mesa de crafteo: clic para pedirlo y la terminal lo
+ * fabrica con lo que hay en la red (y las piezas intermedias también).
  */
 public class RedScreen extends AbstractContainerScreen<RedMenu> {
 
@@ -35,6 +45,25 @@ public class RedScreen extends AbstractContainerScreen<RedMenu> {
     private static final int COLS = 9, FILAS = 5, GX = 8, GY = 18;
     /** Dónde está en la imagen la flecha naranja de la mesa de crafteo. */
     private static boolean porNombre = false;
+    /** Modo fabricar: la lista son recetas en vez de lo que hay. */
+    private static boolean fabricar = false;
+    private static final int[] CANTIDADES = { 1, 8, 16, 32, 64 };
+    private static int cantidadIdx = 0;
+
+    /** Un objeto que se puede fabricar, sus recetas y si se puede con lo que hay en la red (sin piezas intermedias). */
+    private static final class Fabricable {
+        final ItemStack tipo;
+        final List<RecipeHolder<CraftingRecipe>> recetas = new ArrayList<>();
+        boolean posible;
+
+        Fabricable(ItemStack tipo) {
+            this.tipo = tipo;
+        }
+    }
+
+    private List<Fabricable> fabricables;
+    private int versionPosibles = -1;
+    private Button botonFabricar, botonCantidad;
 
     private EditBox buscador;
     private Button orden;
@@ -69,6 +98,87 @@ public class RedScreen extends AbstractContainerScreen<RedMenu> {
                 b -> PacketDistributor.sendToServer(new RedPayload(ItemStack.EMPTY, RedPayload.VACIAR_MESA)))
                 .bounds(leftPos + 10, topPos + 114, 14, 14).build());
         vaciar.setTooltip(Tooltip.create(Component.literal("Devolver la mesa de crafteo a la red")));
+        botonFabricar = addRenderableWidget(Button.builder(Component.literal(fabricar ? "Volver" : "Fabricar"), b -> {
+            fabricar = !fabricar;
+            b.setMessage(Component.literal(fabricar ? "Volver" : "Fabricar"));
+            botonCantidad.visible = fabricar;
+            version = -1;
+            scroll = 0;
+        }).bounds(leftPos + 148, topPos + 128, 40, 13).build());
+        botonFabricar.setTooltip(Tooltip.create(Component.literal("Pedir que la terminal fabrique cosas con lo que hay en la red")));
+        botonCantidad = addRenderableWidget(Button.builder(Component.literal("x" + CANTIDADES[cantidadIdx]), b -> {
+            cantidadIdx = (cantidadIdx + 1) % CANTIDADES.length;
+            b.setMessage(Component.literal("x" + CANTIDADES[cantidadIdx]));
+        }).bounds(leftPos + 148, topPos + 142, 40, 12).build());
+        botonCantidad.setTooltip(Tooltip.create(Component.literal("Cuántos fabrica cada clic")));
+        botonCantidad.visible = fabricar;
+    }
+
+    /** Todo lo que se hace en una mesa de crafteo (se calcula una vez al abrir la pantalla). */
+    private List<Fabricable> fabricables() {
+        if (fabricables != null)
+            return fabricables;
+        fabricables = new ArrayList<>();
+        if (minecraft == null || minecraft.level == null)
+            return fabricables;
+        Object2ObjectLinkedOpenCustomHashMap<ItemStack, Fabricable> m = new Object2ObjectLinkedOpenCustomHashMap<>(TerminalRedBlockEntity.IGUALES);
+        for (RecipeHolder<CraftingRecipe> r : minecraft.level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING)) {
+            if (r.value().isSpecial() || r.value().getIngredients().isEmpty())
+                continue;
+            ItemStack res = r.value().getResultItem(minecraft.level.registryAccess());
+            if (res.isEmpty())
+                continue;
+            ItemStack clave = res.copyWithCount(1);
+            m.computeIfAbsent(clave, k -> new Fabricable(clave)).recetas.add(r);
+        }
+        fabricables.addAll(m.values());
+        return fabricables;
+    }
+
+    /** Marca qué se puede fabricar ya mismo con lo que hay en la red. */
+    private void calcularPosibles() {
+        if (versionPosibles == menu.version)
+            return;
+        versionPosibles = menu.version;
+        java.util.Map<Item, List<Integer>> porItem = new java.util.HashMap<>();
+        for (int i = 0; i < menu.lista.size(); i++)
+            porItem.computeIfAbsent(menu.lista.get(i).tipo().getItem(), k -> new ArrayList<>()).add(i);
+        for (Fabricable f : fabricables()) {
+            f.posible = false;
+            for (RecipeHolder<CraftingRecipe> r : f.recetas)
+                if (posible(r.value(), porItem)) {
+                    f.posible = true;
+                    break;
+                }
+        }
+    }
+
+    private boolean posible(CraftingRecipe r, java.util.Map<Item, List<Integer>> porItem) {
+        java.util.Map<Integer, Integer> usados = new java.util.HashMap<>();
+        for (Ingredient ing : r.getIngredients()) {
+            if (ing.isEmpty())
+                continue;
+            boolean ok = false;
+            for (ItemStack op : ing.getItems()) {
+                List<Integer> idxs = porItem.get(op.getItem());
+                if (idxs == null)
+                    continue;
+                for (int i : idxs) {
+                    RedMenu.Entrada e = menu.lista.get(i);
+                    int u = usados.getOrDefault(i, 0);
+                    if (u < e.cantidad() && ing.test(e.tipo())) {
+                        usados.put(i, u + 1);
+                        ok = true;
+                        break;
+                    }
+                }
+                if (ok)
+                    break;
+            }
+            if (!ok)
+                return false;
+        }
+        return true;
     }
 
     private void actualizar() {
@@ -77,17 +187,31 @@ public class RedScreen extends AbstractContainerScreen<RedMenu> {
             version = menu.version;
             busquedaAntes = q;
             visibles.clear();
-            for (RedMenu.Entrada e : menu.lista)
-                if (q.isEmpty() || e.tipo().getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)
-                        || (q.startsWith("@") && e.tipo().getItemHolder().getRegisteredName().contains(q.substring(1))))
-                    visibles.add(e);
-            if (porNombre)
-                visibles.sort(Comparator.comparing(e -> e.tipo().getHoverName().getString().toLowerCase(Locale.ROOT)));
-            else
-                visibles.sort((x, y) -> Integer.compare(y.cantidad(), x.cantidad()));
+            if (fabricar) {
+                // En modo fabricar, "cantidad" es 1 si se puede ya con lo que hay y 0 si puede que falte algo
+                calcularPosibles();
+                for (Fabricable f : fabricables())
+                    if (coincide(f.tipo, q))
+                        visibles.add(new RedMenu.Entrada(f.tipo, f.posible ? 1 : 0));
+                Comparator<RedMenu.Entrada> c = Comparator.comparing(e -> -e.cantidad());
+                visibles.sort(c.thenComparing(e -> e.tipo().getHoverName().getString().toLowerCase(Locale.ROOT)));
+            } else {
+                for (RedMenu.Entrada e : menu.lista)
+                    if (coincide(e.tipo(), q))
+                        visibles.add(e);
+                if (porNombre)
+                    visibles.sort(Comparator.comparing(e -> e.tipo().getHoverName().getString().toLowerCase(Locale.ROOT)));
+                else
+                    visibles.sort((x, y) -> Integer.compare(y.cantidad(), x.cantidad()));
+            }
         }
         int maxScroll = Math.max(0, (visibles.size() + COLS - 1) / COLS - FILAS);
         scroll = Mth.clamp(scroll, 0, maxScroll);
+    }
+
+    private static boolean coincide(ItemStack s, String q) {
+        return q.isEmpty() || s.getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)
+                || (q.startsWith("@") && s.getItemHolder().getRegisteredName().contains(q.substring(1)));
     }
 
     private static String corto(int n) {
@@ -115,7 +239,13 @@ public class RedScreen extends AbstractContainerScreen<RedMenu> {
         if (idx >= 0 && idx < visibles.size() && menu.getCarried().isEmpty()) {
             RedMenu.Entrada e = visibles.get(idx);
             List<Component> lineas = new ArrayList<>(getTooltipFromContainerItem(e.tipo()));
-            lineas.add(Component.literal("En la red: " + e.cantidad()).withStyle(ChatFormatting.GRAY));
+            if (fabricar) {
+                lineas.add(e.cantidad() > 0 ? Component.literal("Se puede fabricar con lo que hay").withStyle(ChatFormatting.GREEN)
+                        : Component.literal("Puede que falten ingredientes").withStyle(ChatFormatting.GRAY));
+                lineas.add(Component.literal("Clic: fabricar " + CANTIDADES[cantidadIdx] + " · Clic derecho: 1").withStyle(ChatFormatting.DARK_GRAY));
+                lineas.add(Component.literal("Mayúsculas + clic: guardarlo en la red").withStyle(ChatFormatting.DARK_GRAY));
+            } else
+                lineas.add(Component.literal("En la red: " + e.cantidad()).withStyle(ChatFormatting.GRAY));
             g.renderComponentTooltip(font, lineas, mouseX, mouseY);
         } else {
             renderTooltip(g, mouseX, mouseY);
@@ -132,6 +262,15 @@ public class RedScreen extends AbstractContainerScreen<RedMenu> {
             RedMenu.Entrada e = visibles.get(idx);
             int x = leftPos + GX + (i % COLS) * 18 + 1, y = topPos + GY + (i / COLS) * 18 + 1;
             g.renderItem(e.tipo(), x, y);
+            if (fabricar) {
+                if (e.cantidad() == 0) {
+                    g.pose().pushPose();
+                    g.pose().translate(0, 0, 200);
+                    g.fill(x, y, x + 16, y + 16, 0x90303038);
+                    g.pose().popPose();
+                }
+                continue;
+            }
             String n = corto(e.cantidad());
             g.pose().pushPose();
             g.pose().translate(0, 0, 200);
@@ -156,17 +295,29 @@ public class RedScreen extends AbstractContainerScreen<RedMenu> {
         }
         if (!menu.encendida)
             g.drawCenteredString(font, "Sin energía", leftPos + GX + COLS * 9, topPos + GY + FILAS * 9 - 4, 0xFF5555);
-        else if (menu.lista.isEmpty())
+        else if (menu.lista.isEmpty() && !fabricar)
             g.drawCenteredString(font, "Conecta cofres con tubos", leftPos + GX + COLS * 9, topPos + GY + FILAS * 9 - 4, 0xAAAAAA);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, title, titleLabelX, titleLabelY, 0x404040, false);
-        String t = menu.lista.size() + " tipos";
+        g.drawString(font, fabricar ? "Fabricar" : "Terminal", titleLabelX, titleLabelY, fabricar ? 0xB05A10 : 0x404040, false);
+        String t = fabricar ? visibles.size() + " recetas" : menu.lista.size() + " tipos";
         g.drawString(font, t, 186 - font.width(t), 156, 0x606060, false);
         if (menu.remoto)
             g.drawString(font, "Mando", 150, 118, 0x3A7BD5, false);
+        // El aviso del último pedido (abajo de la lista, unos segundos)
+        if (System.currentTimeMillis() < menu.avisoHasta && !menu.aviso.getString().isEmpty()) {
+            List<net.minecraft.util.FormattedCharSequence> l = font.split(menu.aviso, COLS * 18 - 6);
+            int alto = l.size() * 10 + 4;
+            int y0 = GY + FILAS * 18 - alto;
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 300);
+            g.fill(GX, y0, GX + COLS * 18, GY + FILAS * 18, 0xE0101018);
+            for (int i = 0; i < l.size(); i++)
+                g.drawString(font, l.get(i), GX + 3, y0 + 3 + i * 10, 0xFFFFFF, false);
+            g.pose().popPose();
+        }
     }
 
     @Override
@@ -186,6 +337,11 @@ public class RedScreen extends AbstractContainerScreen<RedMenu> {
             int idx = h + scroll * COLS;
             if (idx < visibles.size()) {
                 ItemStack tipo = visibles.get(idx).tipo().copyWithCount(1);
+                if (fabricar) {
+                    int n = button == 1 ? 1 : CANTIDADES[cantidadIdx];
+                    PacketDistributor.sendToServer(new RedPayload(tipo, Screen.hasShiftDown() ? RedPayload.FABRICAR_RED : RedPayload.FABRICAR, n));
+                    return true;
+                }
                 int modo = Screen.hasShiftDown() ? RedPayload.AL_INVENTARIO
                         : button == 1 ? RedPayload.COGER_UNO : RedPayload.COGER;
                 enviar(tipo, modo);

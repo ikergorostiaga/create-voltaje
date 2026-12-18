@@ -280,6 +280,23 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue ALQUIMISTA_FE;
     public static final ModConfigSpec.IntValue ALQUIMISTA_TICKS;
 
+    // v0.17
+    public static final ModConfigSpec.IntValue PESCADOR_FE;
+    public static final ModConfigSpec.IntValue PESCADOR_TICKS;
+    public static final ModConfigSpec.IntValue DESENCANTADOR_FE;
+    public static final ModConfigSpec.IntValue DESENCANTADOR_TICKS;
+    public static final ModConfigSpec.IntValue COMERCIANTE_FE;
+    public static final ModConfigSpec.IntValue COMERCIANTE_TICKS;
+    public static final ModConfigSpec.IntValue AUTOCRAFTEO_RED_FE;
+    public static final ModConfigSpec.IntValue AUTOCRAFTEO_RED_MAX;
+    public static final ModConfigSpec.IntValue PUERTO_RED_FE;
+    public static final ModConfigSpec.IntValue PUERTO_RED_POR_VEZ;
+    public static final ModConfigSpec.IntValue HOLOGRAMA_FE;
+    public static final ModConfigSpec.IntValue ILUMINADOR_RADIO;
+    public static final ModConfigSpec.IntValue ILUMINADOR_FE;
+    public static final ModConfigSpec.IntValue ILUMINADOR_LUZ;
+    public static final ModConfigSpec.IntValue COMEDERO_FE;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -806,6 +823,46 @@ public class VoltajeConfig {
         b.push("alquimista");
         ALQUIMISTA_FE = b.comment("FE por tick mientras hace pociones").defineInRange("fePorTick", 20, 0, 1_000_000);
         ALQUIMISTA_TICKS = b.comment("Ticks que tarda cada paso (el soporte para pociones tarda 400)").defineInRange("ticksPorPaso", 100, 1, 100_000);
+        b.pop();
+
+        // v0.17
+        b.push("pescador");
+        PESCADOR_FE = b.comment("FE por tick mientras pesca").defineInRange("fePorTick", 10, 0, 1_000_000);
+        PESCADOR_TICKS = b.comment("Ticks que tarda en pescar algo sin Atracción (la caña normal tarda entre 100 y 600)").defineInRange("ticksPorPez", 300, 1, 100_000);
+        b.pop();
+
+        b.push("desencantador");
+        DESENCANTADOR_FE = b.comment("FE por tick mientras saca un encantamiento").defineInRange("fePorTick", 40, 0, 1_000_000);
+        DESENCANTADOR_TICKS = b.comment("Ticks que tarda en pasar cada encantamiento a un libro").defineInRange("ticksPorEncantamiento", 100, 1, 100_000);
+        b.pop();
+
+        b.push("comerciante");
+        COMERCIANTE_FE = b.comment("FE por tick mientras comercia").defineInRange("fePorTick", 10, 0, 1_000_000);
+        COMERCIANTE_TICKS = b.comment("Ticks que tarda cada trato").defineInRange("ticksPorTrato", 40, 1, 100_000);
+        b.pop();
+
+        b.push("autocrafteoRed");
+        AUTOCRAFTEO_RED_FE = b.comment("FE que gasta la terminal por cada crafteo que hace sola").defineInRange("fePorCrafteo", 20, 0, 1_000_000);
+        AUTOCRAFTEO_RED_MAX = b.comment("Crafteos como mucho en cada pedido (contando las piezas intermedias)").defineInRange("maxCrafteos", 1024, 1, 100_000);
+        b.pop();
+
+        b.push("puertosRed");
+        PUERTO_RED_FE = b.comment("FE por cada objeto que mueven el importador y el exportador").defineInRange("fePorObjeto", 2, 0, 100_000);
+        PUERTO_RED_POR_VEZ = b.comment("Objetos que mueven cada medio segundo (las mejoras de velocidad lo multiplican)").defineInRange("porVez", 16, 1, 4096);
+        b.pop();
+
+        b.push("holograma");
+        HOLOGRAMA_FE = b.comment("FE por tick de la mesa holográfica encendida").defineInRange("fePorTick", 8, 0, 1_000_000);
+        b.pop();
+
+        b.push("iluminador");
+        ILUMINADOR_RADIO = b.comment("Radio en bloques del iluminador (las mejoras de área suman)").defineInRange("radio", 16, 1, 64);
+        ILUMINADOR_FE = b.comment("FE por cada antorcha que pone").defineInRange("fePorAntorcha", 50, 0, 1_000_000);
+        ILUMINADOR_LUZ = b.comment("Pone antorchas donde la luz de bloques es esta o menos (los monstruos salen con 0)").defineInRange("luzMaxima", 0, 0, 14);
+        b.pop();
+
+        b.push("comedero");
+        COMEDERO_FE = b.comment("FE del casco por cada vez que te da de comer").defineInRange("fePorComida", 50, 0, 1_000_000);
         b.pop();
 
         SPEC = b.build();

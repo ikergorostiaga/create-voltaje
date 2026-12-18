@@ -182,6 +182,13 @@ public class Voltaje {
                             output.accept(b.get());
                         for (var i : java.util.List.of(VoltajeItems.MOCHILA, VoltajeItems.MOCHILA_GRANDE, VoltajeItems.MANDO_RED))
                             output.accept(i.get());
+                        // v0.17
+                        for (var b : java.util.List.of(VoltajeBlocks.PESCADOR, VoltajeBlocks.DESENCANTADOR, VoltajeBlocks.COMERCIANTE,
+                                VoltajeBlocks.IMPORTADOR_RED, VoltajeBlocks.EXPORTADOR_RED, VoltajeBlocks.CAJA_FUERTE,
+                                VoltajeBlocks.PUERTA_CODIGO, VoltajeBlocks.MESA_HOLOGRAFICA, VoltajeBlocks.ILUMINADOR))
+                            output.accept(b.get());
+                        for (var i : java.util.List.of(VoltajeItems.TABLETA, VoltajeItems.MODULO_COMEDERO))
+                            output.accept(i.get());
                     })
                     .build());
 
@@ -208,6 +215,8 @@ public class Voltaje {
         modEventBus.addListener(com.voltaje.logica.LogicaPayload::registrar);
         modEventBus.addListener(com.voltaje.mochila.AbrirMochilaPayload::registrar);
         modEventBus.addListener(com.voltaje.red.RedPayload::registrar);
+        modEventBus.addListener(com.voltaje.tableta.TabletaDatosPayload::registrar);
+        modEventBus.addListener(com.voltaje.seguridad.CodigoPayload::registrar);
         com.voltaje.sonido.VoltajeSonidos.SONIDOS.register(modEventBus);
         com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
         com.voltaje.ascensor.AscensorRegistro.register(modEventBus);
@@ -493,6 +502,20 @@ public class Voltaje {
             event.registerItem(Capabilities.EnergyStorage.ITEM,
                     (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
                             item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
+        // v0.17
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.PESCADOR.get(), VoltajeBlockEntityTypes.DESENCANTADOR.get(),
+                VoltajeBlockEntityTypes.COMERCIANTE.get(), VoltajeBlockEntityTypes.ILUMINADOR.get(),
+                VoltajeBlockEntityTypes.IMPORTADOR_RED.get(), VoltajeBlockEntityTypes.EXPORTADOR_RED.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
+        }
+        registerEnergy(event, VoltajeBlockEntityTypes.HOLOGRAMA.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                        VoltajeItems.TABLETA.get().getCapacidad(), VoltajeItems.TABLETA.get().getMaxTransferencia(), 0),
+                VoltajeItems.TABLETA.get());
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,
                 (level, pos, state, be, side) -> new CableEnergyHandler(level, pos, side),

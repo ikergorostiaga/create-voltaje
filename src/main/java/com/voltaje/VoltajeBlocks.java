@@ -956,6 +956,64 @@ public class VoltajeBlocks {
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK))
             .register();
 
+    // ------------------------------------------------------------------ v0.17: más utilidades
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.pescador.PescadorBlockEntity>> PESCADOR = maquina("pescador",
+            com.voltaje.pescador.PescadorBlockEntity.class, () -> VoltajeBlockEntityTypes.PESCADOR.get(), TipoGui.PESCADOR, MapColor.COLOR_BLUE);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.desencantador.DesencantadorBlockEntity>> DESENCANTADOR = maquina("desencantador",
+            com.voltaje.desencantador.DesencantadorBlockEntity.class, () -> VoltajeBlockEntityTypes.DESENCANTADOR.get(), TipoGui.DESENCANTADOR,
+            MapColor.COLOR_PURPLE);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.comerciante.ComercianteBlockEntity>> COMERCIANTE = maquina("comerciante",
+            com.voltaje.comerciante.ComercianteBlockEntity.class, () -> VoltajeBlockEntityTypes.COMERCIANTE.get(), TipoGui.COMERCIANTE,
+            MapColor.COLOR_GREEN);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.iluminador.IluminadorBlockEntity>> ILUMINADOR = maquina("iluminador",
+            com.voltaje.iluminador.IluminadorBlockEntity.class, () -> VoltajeBlockEntityTypes.ILUMINADOR.get(), TipoGui.ILUMINADOR,
+            MapColor.COLOR_YELLOW);
+
+    private static BlockEntry<com.voltaje.red.PuertoRedBlock> puerto(String nombre, boolean exporta) {
+        return Voltaje.REGISTRATE
+                .block(nombre, p -> new com.voltaje.red.PuertoRedBlock(p,
+                        () -> exporta ? VoltajeBlockEntityTypes.EXPORTADOR_RED.get() : VoltajeBlockEntityTypes.IMPORTADOR_RED.get(),
+                        exporta ? TipoGui.EXPORTADOR_RED : TipoGui.IMPORTADOR_RED))
+                .properties(p -> p.mapColor(MapColor.COLOR_CYAN)
+                        .strength(3.0f, 6.0f)
+                        .sound(SoundType.METAL)
+                        .noOcclusion()
+                        .lightLevel(MaquinaGranjaBlock::luz)
+                        .requiresCorrectToolForDrops())
+                .item()
+                .build()
+                .register();
+    }
+
+    public static final BlockEntry<com.voltaje.red.PuertoRedBlock> IMPORTADOR_RED = puerto("importador_red", false);
+    public static final BlockEntry<com.voltaje.red.PuertoRedBlock> EXPORTADOR_RED = puerto("exportador_red", true);
+
+    public static final BlockEntry<com.voltaje.seguridad.CajaFuerteBlock> CAJA_FUERTE = Voltaje.REGISTRATE
+            .block("caja_fuerte", com.voltaje.seguridad.CajaFuerteBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(5.0f, 3_600_000f)
+                    .sound(SoundType.NETHERITE_BLOCK)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.seguridad.PuertaCodigoBlock> PUERTA_CODIGO = Voltaje.REGISTRATE
+            .block("puerta_codigo", com.voltaje.seguridad.PuertaCodigoBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(5.0f, 3_600_000f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .requiresCorrectToolForDrops())
+            .item(net.minecraft.world.item.DoubleHighBlockItem::new)
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.generador.BloqueConBE<com.voltaje.holograma.HologramaBlockEntity>> MESA_HOLOGRAFICA = conBE(
+            "mesa_holografica", com.voltaje.holograma.HologramaBlockEntity.class, () -> VoltajeBlockEntityTypes.HOLOGRAMA.get(),
+            Block.box(0, 0, 0, 16, 12, 16), 9, MapColor.COLOR_CYAN);
+
     public static void register() {
     }
 }

@@ -55,6 +55,9 @@ public class RedMenu extends AbstractContainerMenu {
     public List<Entrada> lista = new ArrayList<>();
     public boolean encendida = true;
     public int version = 0;
+    /** El último aviso del autocrafteo y hasta cuándo se enseña. */
+    public Component aviso = Component.empty();
+    public long avisoHasta = 0;
 
     public static void abrir(ServerPlayer player, TerminalRedBlockEntity terminal, boolean remoto) {
         BlockPos pos = terminal.getBlockPos();

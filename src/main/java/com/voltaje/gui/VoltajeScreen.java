@@ -45,6 +45,15 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             boton("<", 30, 17, 12, 0);
             boton(">", 66, 17, 12, 1);
         }
+        // El comerciante: elegir el trato. El exportador: cuántos mantener.
+        if (menu.tipo == TipoGui.COMERCIANTE) {
+            boton("<", 50, 17, 12, 0);
+            boton(">", 136, 17, 12, 1);
+        }
+        if (menu.tipo == TipoGui.EXPORTADOR_RED) {
+            boton("-", 100, 44, 20, 0);
+            boton("+", 124, 44, 20, 1);
+        }
         // El banco de experiencia: guardar y sacar
         if (menu.tipo == TipoGui.BANCO_XP) {
             boton("Guardar 1", 30, 40, 46, 0);
@@ -86,6 +95,31 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             g.drawString(font, Component.literal(pts + " puntos"), 30, 28, 0xFF606060, false);
             return;
         }
+        if (menu.tipo == TipoGui.COMERCIANTE) {
+            var of = tratoElegido();
+            if (of == null) {
+                g.drawString(font, Component.literal("Pon un aldeano"), 66, 21, 0xFF606060, false);
+                return;
+            }
+            net.minecraft.world.item.ItemStack a = of.getCostA(), b = of.getCostB(), r = of.getResult();
+            g.renderItem(a, 64, 17);
+            g.renderItemDecorations(font, a, 64, 17);
+            if (!b.isEmpty()) {
+                g.renderItem(b, 82, 17);
+                g.renderItemDecorations(font, b, 82, 17);
+            }
+            g.drawString(font, "→", 103, 21, 0xFF404040, false);
+            g.renderItem(r, 116, 17);
+            g.renderItemDecorations(font, r, 116, 17);
+            String n = (menu.getExtra(0) + 1) + "/" + menu.getExtra(1);
+            g.drawString(font, n, 168 - font.width(n), 21, 0xFF606060, false);
+            return;
+        }
+        if (menu.tipo == TipoGui.EXPORTADOR_RED) {
+            g.drawString(font, Component.literal("Mantener"), 100, 19, 0xFF404040, false);
+            g.drawString(font, Component.literal(menu.getExtra(0) + " de cada"), 100, 30, 0xFF2F6FB0, false);
+            return;
+        }
         if (menu.tipo == TipoGui.ALQUIMISTA) {
             // Marca el ingrediente que se está echando
             int paso = menu.getExtra(0);
@@ -114,6 +148,18 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
         int fe = com.voltaje.encantadora.EncantadoraBlockEntity.coste(nivel);
         g.drawCenteredString(font, Component.literal(String.format("%,d FE · %d lapis", fe, nivel).replace(',', '.')), centro + 6, 68,
                 menu.getEnergia() >= fe ? 0xFF55FF55 : 0xFFFF5555);
+    }
+
+    /** El trato que tiene elegido el comerciante (lo lee del bloque, que manda sus tratos al jugador). */
+    @org.jetbrains.annotations.Nullable
+    private net.minecraft.world.item.trading.MerchantOffer tratoElegido() {
+        if (minecraft == null || minecraft.level == null
+                || !(minecraft.level.getBlockEntity(menu.pos) instanceof com.voltaje.comerciante.ComercianteBlockEntity c))
+            return null;
+        var ofs = c.ofertas();
+        if (ofs == null || ofs.isEmpty())
+            return null;
+        return ofs.get(Math.floorMod(menu.getExtra(0), ofs.size()));
     }
 
     @Override
@@ -179,6 +225,18 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             if (!s.isEmpty())
                 g.renderTooltip(font, s, mouseX, mouseY);
         }
+        if (menu.tipo == TipoGui.COMERCIANTE && y >= 16 && y < 34) {
+            var of = tratoElegido();
+            net.minecraft.world.item.ItemStack s = of == null ? net.minecraft.world.item.ItemStack.EMPTY
+                    : x >= 63 && x < 81 ? of.getCostA() : x >= 81 && x < 99 ? of.getCostB() : x >= 115 && x < 133 ? of.getResult()
+                    : net.minecraft.world.item.ItemStack.EMPTY;
+            if (!s.isEmpty())
+                g.renderTooltip(font, s, mouseX, mouseY);
+        }
+        if ((menu.tipo == TipoGui.IMPORTADOR_RED && x >= 61 && x < 116 || menu.tipo == TipoGui.EXPORTADOR_RED && x >= 29 && x < 84)
+                && y >= 16 && y < 71 && menu.getCarried().isEmpty() && (hoveredSlot == null || !hoveredSlot.hasItem()))
+            g.renderTooltip(font, Component.literal(menu.tipo == TipoGui.IMPORTADOR_RED
+                    ? "Muestras: mete en la red solo esto (vacío = todo)" : "Muestras: lo que mantiene en el cofre de delante"), mouseX, mouseY);
         if (menu.tipo == TipoGui.ALQUIMISTA && y >= 7 && y < 16 && x >= 29 && x < 101)
             g.renderTooltip(font, Component.literal("Ingredientes: se echan en orden, de izquierda a derecha"), mouseX, mouseY);
     }

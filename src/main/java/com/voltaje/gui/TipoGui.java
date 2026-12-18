@@ -50,7 +50,26 @@ public enum TipoGui {
     ALQUIMISTA("alquimista", junta(junta(
             List.of(new Hueco(30, 17, false), new Hueco(48, 17, false), new Hueco(66, 17, false), new Hueco(84, 17, false)),
             List.of(new Hueco(30, 53, false), new Hueco(48, 53, false), new Hueco(66, 53, false))),
-            List.of(new Hueco(116, 53, true), new Hueco(134, 53, true), new Hueco(152, 53, true))), 89, 53);
+            List.of(new Hueco(116, 53, true), new Hueco(134, 53, true), new Hueco(152, 53, true))), 89, 53),
+    // v0.17
+    /** Hueco 0: la caña (opcional). 1-9: lo pescado. */
+    PESCADOR("pescador", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), 66, 35),
+    /** 0: el objeto encantado. 1: libros. 2-5: libros encantados. 6: el objeto ya limpio. */
+    DESENCANTADOR("desencantador", List.of(new Hueco(44, 26, false), new Hueco(44, 44, false),
+            new Hueco(98, 26, true), new Hueco(116, 26, true), new Hueco(98, 44, true), new Hueco(116, 44, true),
+            new Hueco(148, 35, true)), 68, 35),
+    /** 0: la jaula con el aldeano. 1-6: el pago. 7-12: lo comprado. Arriba se elige el trato con las flechas. */
+    COMERCIANTE("comerciante", junta(junta(List.of(new Hueco(30, 17, false)),
+            List.of(new Hueco(30, 35, false), new Hueco(48, 35, false), new Hueco(66, 35, false),
+                    new Hueco(30, 53, false), new Hueco(48, 53, false), new Hueco(66, 53, false))),
+            List.of(new Hueco(116, 35, true), new Hueco(134, 35, true), new Hueco(152, 35, true),
+                    new Hueco(116, 53, true), new Hueco(134, 53, true), new Hueco(152, 53, true))), 89, 44),
+    /** 9 muestras (vacío = todo). */
+    IMPORTADOR_RED("importador_red", rejilla(62, false), -1, -1),
+    /** 9 muestras y, a la derecha, cuántas mantener de cada una. */
+    EXPORTADOR_RED("exportador_red", rejilla(30, false), -1, -1),
+    /** 9 huecos para antorchas y faroles. */
+    ILUMINADOR("iluminador", rejilla(62, false), -1, -1);
 
     /** Dónde se dibuja el depósito de líquido (x, y, ancho, alto), o null si no tiene. */
     public int[] tanque() {
