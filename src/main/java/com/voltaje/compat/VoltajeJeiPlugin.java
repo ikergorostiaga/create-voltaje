@@ -220,6 +220,17 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.MESA_HOLOGRAFICA.get(), "Proyecta encima un mapa en 3D del terreno de alrededor. Clic derecho: cambiar entre Terreno y Subsuelo (cuevas, lava, agua y minerales). 8 FE/t; con redstone se apaga.");
         info(registration, VoltajeBlocks.ILUMINADOR.get(), "Pone antorchas o faroles (los que le metas) en los sitios totalmente oscuros donde podrían salir monstruos, en 16 bloques a la redonda y 8 hacia arriba y abajo. 50 FE por luz.");
         info(registration, VoltajeItems.MODULO_COMEDERO.get(), "Con el casco eléctrico puesto, clic derecho con el módulo para instalarlo. Desde entonces comes solo cuando tienes hambre, sacando la comida de tus mochilas o del inventario. Gasta 50 FE del casco por bocado.");
+        // v0.18
+        info(registration, VoltajeBlocks.YUNQUE_ELECTRICO.get(), "Pone libros encantados en tus objetos sin gastar experiencia y sin el «¡Demasiado caro!». Objeto en el primer hueco y libro encantado en el segundo. Dos encantamientos iguales del mismo nivel suben uno. También junta dos libros. 40 FE/t durante 3 segundos.");
+        info(registration, VoltajeBlocks.APICULTOR.get(), "Vacía las colmenas y nidos llenos de alrededor (5 bloques) sin enfadar a las abejas. Con frascos vacíos en su hueco saca frascos de miel; sin frascos, panales. 200 FE por colmena.");
+        info(registration, VoltajeBlocks.HORMIGONERA.get(), "Convierte cemento en polvo de cualquier color en hormigón. Coge el agua de una fuente pegada a ella o por tuberías (25 mB por bloque). 10 FE/t.");
+        info(registration, VoltajeBlocks.COMPACTADOR.get(), "Junta 9 objetos iguales en su bloque (lingotes, pepitas, diamantes, trigo...) o, con el botón Modo, separa cada bloque en 9. Solo usa recetas que se pueden deshacer; lo demás lo deja pasar. 10 FE por vez.");
+        info(registration, VoltajeBlocks.CULTIVADOR_AMATISTA.get(), "Hace crecer muy rápido los brotes de la amatista brotante que tenga a 4 bloques y recoge los racimos enteros sin romper la amatista brotante. 40 FE por cada empujón.");
+        info(registration, VoltajeBlocks.CRISTAL_INTELIGENTE.get(), "Cristal que se vuelve opaco (y no deja pasar la luz) con una señal de redstone o con clic derecho. Todos los que se tocan cambian a la vez. No gasta energía.");
+        info(registration, VoltajeItems.BALIZA_REGRESO.get(), "Agachado + clic derecho: guardar dónde estás. Mantén clic derecho 2 segundos: volver allí, aunque sea en otra dimensión. 20.000 FE por viaje (100.000 si cambias de dimensión) y 10 segundos de espera. Cárgala en un cargador.");
+        info(registration, VoltajeItems.MODULO_MINIMAPA.get(), "Con el casco eléctrico puesto, clic derecho con el módulo para instalarlo. Desde entonces ves un minimapa en la esquina de la pantalla con tus coordenadas. Gasta 10 FE/s del casco.");
+        info(registration, VoltajeItems.PROPULSOR_ELITROS.get(), "Volando con élitros, mantén clic derecho para impulsarte como con un cohete, pero sin gastar cohetes: gasta 60 FE/t mientras empuja. Cárgalo en un cargador.");
+        info(registration, VoltajeItems.BOMBA_MANO.get(), "Clic derecho en agua o lava: se traga todas las fuentes conectadas (hasta 12 bloques, 128 cubos). Agachado + clic derecho: poner un bloque del líquido, o vaciarla en un depósito o tanque. 20 FE por bloque.");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

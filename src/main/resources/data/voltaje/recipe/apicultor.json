@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HCH",
+    "GXG",
+    "HFH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "minecraft:campfire"
+    },
+    "G": {
+      "item": "minecraft:glass_bottle"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "F": {
+      "item": "minecraft:shears"
+    }
+  },
+  "result": {
+    "id": "voltaje:apicultor",
+    "count": 1
+  }
+}

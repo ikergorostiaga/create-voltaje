@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:jetpack",
+  "display": {
+    "icon": {
+      "id": "voltaje:propulsor_elitros"
+    },
+    "title": {
+      "translate": "advancements.voltaje.propulsor_elitros.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.propulsor_elitros.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:propulsor_elitros"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

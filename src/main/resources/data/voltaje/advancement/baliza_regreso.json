@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje:root",
+  "display": {
+    "icon": {
+      "id": "voltaje:baliza_regreso"
+    },
+    "title": {
+      "translate": "advancements.voltaje.baliza_regreso.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.baliza_regreso.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje:baliza_regreso"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

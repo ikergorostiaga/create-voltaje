@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "H H",
+    "BXB",
+    "HCH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "create:mechanical_mixer"
+    }
+  },
+  "result": {
+    "id": "voltaje:hormigonera",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  T",
+    "HXH",
+    "HBH"
+  ],
+  "key": {
+    "T": {
+      "item": "create:fluid_pipe"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "id": "voltaje:bomba_mano",
+    "count": 1
+  }
+}

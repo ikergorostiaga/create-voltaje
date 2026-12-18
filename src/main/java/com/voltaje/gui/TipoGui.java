@@ -72,7 +72,7 @@ public enum TipoGui {
     ILUMINADOR("iluminador", rejilla(62, false), -1, -1),
     // v0.18
     /** 0: el objeto. 1: el libro encantado. 2: el resultado. */
-    YUNQUE_ELECTRICO("yunque_electrico", List.of(new Hueco(35, 35, false), new Hueco(57, 35, false), new Hueco(116, 35, true)), 80, 35),
+    YUNQUE_ELECTRICO("yunque_electrico", List.of(new Hueco(30, 35, false), new Hueco(56, 35, false), new Hueco(116, 35, true)), 80, 35),
     /** 0: frascos vacíos. 1-9: miel y panales. */
     APICULTOR("apicultor", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), -1, -1),
     /** 0-8: cemento en polvo. 9-17: hormigón. Depósito de agua debajo de la flecha. */

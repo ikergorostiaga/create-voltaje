@@ -139,6 +139,12 @@
     "voltaje:exportador_red",
     "voltaje:caja_fuerte",
     "voltaje:mesa_holografica",
-    "voltaje:puerta_codigo"
+    "voltaje:puerta_codigo",
+    "voltaje:yunque_electrico",
+    "voltaje:apicultor",
+    "voltaje:hormigonera",
+    "voltaje:compactador",
+    "voltaje:cultivador_amatista",
+    "voltaje:cristal_inteligente"
   ]
 }

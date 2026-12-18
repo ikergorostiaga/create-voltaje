@@ -225,5 +225,18 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("mesa_holografica", VoltajePonderScenes::mesaHolografica);
         h.forComponents(VoltajeBlocks.ILUMINADOR)
                 .addStoryBoard("iluminador", VoltajePonderScenes::iluminador);
+        // v0.18
+        h.forComponents(VoltajeBlocks.YUNQUE_ELECTRICO)
+                .addStoryBoard("yunque_electrico", VoltajePonderScenes::yunqueElectrico);
+        h.forComponents(VoltajeBlocks.APICULTOR)
+                .addStoryBoard("apicultor", VoltajePonderScenes::apicultor);
+        h.forComponents(VoltajeBlocks.HORMIGONERA)
+                .addStoryBoard("hormigonera", VoltajePonderScenes::hormigonera);
+        h.forComponents(VoltajeBlocks.COMPACTADOR)
+                .addStoryBoard("compactador", VoltajePonderScenes::compactador);
+        h.forComponents(VoltajeBlocks.CULTIVADOR_AMATISTA)
+                .addStoryBoard("cultivador_amatista", VoltajePonderScenes::cultivadorAmatista);
+        h.forComponents(VoltajeBlocks.CRISTAL_INTELIGENTE)
+                .addStoryBoard("cristal_inteligente", VoltajePonderScenes::cristalInteligente);
     }
 }

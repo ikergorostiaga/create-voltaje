@@ -305,8 +305,8 @@ def cristal(opaco, seed=1150):
             if borde:
                 t.px(x, y, R(STEEL, 9 if (x == 0 or y == 0) else 5))
             elif opaco:
-                k = 6 + (1 if h2(x, y, seed) > 0.7 else 0) - (1 if h2(x, y, seed + 1) > 0.85 else 0)
-                t.px(x, y, R(HORMIGON, k + 1))
+                k = 8 - (1 if h2(x, y, seed) > 0.93 else 0) - (1 if y > 9 else 0)
+                t.px(x, y, R(CREAM, k - 2))
             else:
                 c = R(GLASS, 9)
                 t.px(x, y, (c[0], c[1], c[2], 40))

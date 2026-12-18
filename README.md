@@ -551,6 +551,19 @@ El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta
 - **Iluminador**: pone las antorchas o faroles que le metas en los sitios oscuros donde podrían salir monstruos (16 bloques).
 - **Módulo comedero**: se instala en el casco eléctrico y te da de comer solo, cogiendo la comida de tus mochilas.
 
+## Más cosas útiles (v0.18)
+- **Yunque eléctrico**: pone libros encantados en tus objetos sin gastar experiencia y sin el "¡Demasiado caro!".
+- **Apicultor**: vacía las colmenas llenas de alrededor sin enfadar a las abejas (miel con frascos, panales sin ellos).
+- **Hormigonera**: cemento en polvo -> hormigón, con agua de una fuente pegada o por tuberías.
+- **Compactador**: 9 lingotes -> 1 bloque (y al revés con el botón *Modo*). Solo recetas que se pueden deshacer.
+- **Cultivador de amatista**: hace crecer muy rápido las geodas y recoge los racimos solo.
+- **Cristal inteligente**: se vuelve opaco con redstone o con clic derecho; todos los que se tocan cambian a la vez.
+- **Baliza de regreso**: agachado + clic derecho guarda un punto; mantén clic derecho 2 s para volver, incluso desde
+  otra dimensión.
+- **Módulo minimapa**: se instala en el casco eléctrico y enseña un minimapa en la esquina con tus coordenadas.
+- **Propulsor para élitros**: volando, mantén clic derecho para impulsarte con energía en vez de cohetes.
+- **Bomba de mano**: se traga un lago entero de agua o lava; agachado + clic derecho lo pone o lo vacía en un tanque.
+
 ## Tumba
 Al morir, tus cosas se guardan en una **Tumba** donde caíste (el chat te dice las coordenadas). Clic derecho en ella te
 lo devuelve todo y te vuelve a poner la armadura. Nadie más puede romperla. Se puede quitar en la configuración.

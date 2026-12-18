@@ -1485,6 +1485,102 @@ public class VoltajePonderScenes {
         texto(scene, "Gasta 50 FE por cada luz que pone. Con mejoras de área llega más lejos", util.vector().topOf(maq), false);
     }
 
+    // ------------------------------------------------------------------ v0.18
+    public static void yunqueElectrico(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("yunque_electrico", "Encantar sin experiencia con el Yunque eléctrico");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Yunque eléctrico pone libros encantados en tus objetos sin gastar niveles de experiencia", util.vector().topOf(maq), true);
+        texto(scene, "El objeto va en el primer hueco y el libro encantado en el segundo. Nunca dice «¡Demasiado caro!»", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Dos encantamientos iguales del mismo nivel suben uno, como en el yunque normal. Los que no se pueden juntar se quedan fuera", util.vector().topOf(maq), false);
+        texto(scene, "Gasta 40 FE/t mientras trabaja. El resultado va al cofre pegado", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void apicultor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("apicultor", "Miel sin picaduras con el Apicultor");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Apicultor recoge la miel de las colmenas y nidos de alrededor sin que las abejas se enfaden", util.vector().topOf(maq), true);
+        texto(scene, "Llega a 5 bloques a la redonda. Solo vacía las colmenas que están llenas", util.vector().topOf(util.grid().at(0, 1, 0)), true);
+        activar(scene, maq);
+        for (BlockPos c : new BlockPos[] { util.grid().at(0, 1, 0), util.grid().at(4, 1, 0) }) {
+            scene.idle(15);
+            scene.world().modifyBlock(c, st -> st.hasProperty(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL)
+                    ? st.setValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL, 0) : st, false);
+        }
+        texto(scene, "Con frascos vacíos en su hueco saca frascos de miel. Sin frascos saca panales", util.vector().topOf(maq), true);
+        texto(scene, "Gasta 200 FE por cada colmena que vacía. Lo recogido va al cofre pegado", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void hormigonera(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("hormigonera", "Hormigón a montones con la Hormigonera");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "La Hormigonera convierte el cemento en polvo en hormigón, sin tener que echarlo al agua a mano", util.vector().topOf(maq), true);
+        texto(scene, "Necesita agua: la saca sola de una fuente de agua pegada, o se la puedes meter con tuberías de Create", util.vector().topOf(util.grid().at(2, 1, 1)), true);
+        activar(scene, maq);
+        texto(scene, "Gasta 25 mB de agua por bloque y 10 FE/t mientras trabaja. El hormigón va al cofre pegado", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void compactador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("compactador", "Ahorrar sitio con el Compactador");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Compactador junta 9 objetos iguales en su bloque: lingotes, pepitas, diamantes, redstone, trigo...", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Con el botón Modo de su pantalla hace lo contrario: separa cada bloque en 9 objetos", util.vector().topOf(maq), true);
+        texto(scene, "Solo compacta lo que se puede volver a separar. Lo demás lo deja pasar tal cual", util.vector().topOf(maq), false);
+        texto(scene, "Gasta 10 FE por cada vez. Lo hecho va al cofre pegado", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void cultivadorAmatista(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cultivador_amatista", "Amatista sin esperar con el Cultivador de amatista");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Cultivador de amatista hace crecer mucho más rápido los brotes de la amatista brotante", util.vector().topOf(maq), true);
+        texto(scene, "Ponlo cerca de una geoda: llega a 4 bloques a la redonda", util.vector().topOf(util.grid().at(0, 1, 0)), true);
+        activar(scene, maq);
+        scene.idle(20);
+        for (BlockPos c : new BlockPos[] { util.grid().at(0, 2, 0), util.grid().at(4, 2, 4) })
+            scene.world().setBlock(c, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), true);
+        texto(scene, "Cuando un racimo está entero lo recoge y lo guarda en sus huecos, sin romper la amatista brotante", util.vector().topOf(util.grid().at(0, 1, 0)), true);
+        texto(scene, "Gasta 40 FE cada vez que hace crecer un brote", util.vector().topOf(maq), false);
+    }
+
+    public static void cristalInteligente(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cristal_inteligente", "Ventanas que se oscurecen con el Cristal inteligente");
+        introTodo(scene, util);
+        BlockPos cristal = util.grid().at(2, 2, 2);
+        BlockPos palanca = util.grid().at(0, 1, 2);
+        texto(scene, "El Cristal inteligente se vuelve opaco con una señal de redstone, y entonces no deja pasar la luz", util.vector().topOf(cristal), true);
+        scene.world().modifyBlock(palanca, st -> st.hasProperty(net.minecraft.world.level.block.LeverBlock.POWERED)
+                ? st.setValue(net.minecraft.world.level.block.LeverBlock.POWERED, true) : st, false);
+        opaco(scene, util, true);
+        texto(scene, "Todos los cristales inteligentes que se tocan cambian a la vez: con una palanca oscureces una ventana entera", util.vector().topOf(cristal), true);
+        scene.world().modifyBlock(palanca, st -> st.hasProperty(net.minecraft.world.level.block.LeverBlock.POWERED)
+                ? st.setValue(net.minecraft.world.level.block.LeverBlock.POWERED, false) : st, false);
+        opaco(scene, util, false);
+        scene.overlay().showControls(util.vector().blockSurface(cristal, Direction.NORTH), Pointing.DOWN, 60).rightClick();
+        scene.idle(10);
+        opaco(scene, util, true);
+        texto(scene, "También cambia con un clic derecho. No necesita energía", util.vector().topOf(cristal), false);
+    }
+
+    private static void opaco(CreateSceneBuilder scene, SceneBuildingUtil util, boolean valor) {
+        for (int x = 1; x <= 3; x++)
+            for (int y = 1; y <= 3; y++)
+                scene.world().modifyBlock(util.grid().at(x, y, 2), st -> st.hasProperty(com.voltaje.cristal.CristalInteligenteBlock.OPACO)
+                        ? st.setValue(com.voltaje.cristal.CristalInteligenteBlock.OPACO, valor) : st, false);
+        scene.idle(15);
+    }
+
     private static void formar(CreateSceneBuilder scene, BlockPos min, BlockPos max) {
         for (BlockPos p : BlockPos.betweenClosed(min, max)) {
             BlockPos q = p.immutable();

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HTH",
+    "BXB",
+    "HFH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "T": {
+      "item": "create:electron_tube"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "F": {
+      "item": "minecraft:firework_rocket"
+    }
+  },
+  "result": {
+    "id": "voltaje:propulsor_elitros",
+    "count": 1
+  }
+}
