@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "activa=false,facing=north": {
+      "model": "voltaje:block/pantalla_led"
+    },
+    "activa=true,facing=north": {
+      "model": "voltaje:block/pantalla_led_on"
+    },
+    "activa=false,facing=east": {
+      "model": "voltaje:block/pantalla_led",
+      "y": 90
+    },
+    "activa=true,facing=east": {
+      "model": "voltaje:block/pantalla_led_on",
+      "y": 90
+    },
+    "activa=false,facing=south": {
+      "model": "voltaje:block/pantalla_led",
+      "y": 180
+    },
+    "activa=true,facing=south": {
+      "model": "voltaje:block/pantalla_led_on",
+      "y": 180
+    },
+    "activa=false,facing=west": {
+      "model": "voltaje:block/pantalla_led",
+      "y": 270
+    },
+    "activa=true,facing=west": {
+      "model": "voltaje:block/pantalla_led_on",
+      "y": 270
+    }
+  }
+}

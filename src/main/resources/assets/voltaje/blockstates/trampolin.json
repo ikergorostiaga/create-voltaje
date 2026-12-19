@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "activa=false,altura=1": {
+      "model": "voltaje:block/trampolin"
+    },
+    "activa=true,altura=1": {
+      "model": "voltaje:block/trampolin_on_1"
+    },
+    "activa=false,altura=2": {
+      "model": "voltaje:block/trampolin"
+    },
+    "activa=true,altura=2": {
+      "model": "voltaje:block/trampolin_on_2"
+    },
+    "activa=false,altura=3": {
+      "model": "voltaje:block/trampolin"
+    },
+    "activa=true,altura=3": {
+      "model": "voltaje:block/trampolin_on_3"
+    }
+  }
+}

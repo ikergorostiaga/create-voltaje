@@ -1,0 +1,72 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje:block/pantalla_led_marco",
+    "f": "voltaje:block/pantalla_led_frente",
+    "m": "voltaje:block/pantalla_led_marco",
+    "a": "voltaje:block/pantalla_led_atras"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f"
+        },
+        "south": {
+          "texture": "#a",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#m",
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ],
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#m",
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ],
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#m",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#m",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

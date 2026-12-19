@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/ventilador_electrico"
+    },
+    "activa=true": {
+      "model": "voltaje:block/ventilador_electrico_on"
+    }
+  }
+}

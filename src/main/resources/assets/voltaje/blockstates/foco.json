@@ -1,0 +1,56 @@
+{
+  "variants": {
+    "activa=false,facing=up": {
+      "model": "voltaje:block/foco"
+    },
+    "activa=true,facing=up": {
+      "model": "voltaje:block/foco_on"
+    },
+    "activa=false,facing=down": {
+      "model": "voltaje:block/foco",
+      "x": 180
+    },
+    "activa=true,facing=down": {
+      "model": "voltaje:block/foco_on",
+      "x": 180
+    },
+    "activa=false,facing=north": {
+      "model": "voltaje:block/foco",
+      "x": 90
+    },
+    "activa=true,facing=north": {
+      "model": "voltaje:block/foco_on",
+      "x": 90
+    },
+    "activa=false,facing=south": {
+      "model": "voltaje:block/foco",
+      "x": 90,
+      "y": 180
+    },
+    "activa=true,facing=south": {
+      "model": "voltaje:block/foco_on",
+      "x": 90,
+      "y": 180
+    },
+    "activa=false,facing=west": {
+      "model": "voltaje:block/foco",
+      "x": 90,
+      "y": 270
+    },
+    "activa=true,facing=west": {
+      "model": "voltaje:block/foco_on",
+      "x": 90,
+      "y": 270
+    },
+    "activa=false,facing=east": {
+      "model": "voltaje:block/foco",
+      "x": 90,
+      "y": 90
+    },
+    "activa=true,facing=east": {
+      "model": "voltaje:block/foco_on",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

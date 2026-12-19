@@ -67,9 +67,7 @@ public class VoltajeComponents {
     public static final Supplier<DataComponentType<net.minecraft.world.item.component.CustomData>> AJUSTES = COMPONENTS.registerComponentType("ajustes",
             b -> b.persistent(net.minecraft.world.item.component.CustomData.CODEC)
                     .networkSynchronized(net.minecraft.world.item.component.CustomData.STREAM_CODEC));
-    /** Escáner: modo elegido y sitio encontrado. */
-    public static final Supplier<DataComponentType<Integer>> MODO = COMPONENTS.registerComponentType("modo",
-            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** Escáner: el sitio encontrado (el modo va en MODO). */
     public static final Supplier<DataComponentType<net.minecraft.core.GlobalPos>> OBJETIVO = COMPONENTS.registerComponentType("objetivo",
             b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
 }

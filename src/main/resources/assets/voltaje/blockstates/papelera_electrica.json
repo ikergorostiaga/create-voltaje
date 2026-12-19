@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje:block/papelera_electrica"
+    },
+    "activa=true": {
+      "model": "voltaje:block/papelera_electrica_on"
+    }
+  }
+}
