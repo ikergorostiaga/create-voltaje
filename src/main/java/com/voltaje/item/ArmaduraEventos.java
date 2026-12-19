@@ -69,6 +69,36 @@ public class ArmaduraEventos {
             gastar(p, EquipmentSlot.LEGS, VoltajeConfig.get(VoltajeConfig.ARMADURA_FE_PANTALONES));
     }
 
+    // Pechera: escudo de energía que para buena parte del daño
+    @SubscribeEvent
+    public static void onDano(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
+        if (!(event.getEntity() instanceof Player p) || p.level().isClientSide)
+            return;
+        if (!puesta(p, EquipmentSlot.CHEST, ArmorItem.Type.CHESTPLATE))
+            return;
+        if (event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)
+                || event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR))
+            return;
+        float dano = event.getAmount();
+        if (dano <= 0)
+            return;
+        float para = dano * VoltajeConfig.get(VoltajeConfig.PECHERA_ABSORBE) / 100f;
+        int porPunto = VoltajeConfig.get(VoltajeConfig.PECHERA_FE_DANO);
+        ItemStack pechera = p.getItemBySlot(EquipmentSlot.CHEST);
+        if (!p.isCreative() && porPunto > 0)
+            para = Math.min(para, ObjetoConEnergia.energia(pechera) / (float) porPunto);
+        if (para <= 0)
+            return;
+        gastar(p, EquipmentSlot.CHEST, (int) Math.ceil(para * porPunto));
+        event.setAmount(dano - para);
+        if (p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, p.getX(), p.getY() + 1.0, p.getZ(),
+                    12, 0.4, 0.6, 0.4, 0.15);
+            sl.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.SHIELD_BLOCK,
+                    net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 1.6f);
+        }
+    }
+
     // Botas: nada de daño de caída
     @SubscribeEvent
     public static void onFall(LivingFallEvent event) {

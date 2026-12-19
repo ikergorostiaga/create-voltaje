@@ -1045,6 +1045,90 @@ public class VoltajeBlocks {
             .build()
             .register();
 
+    // ------------------------------------------------------------------ v0.19
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.procesado.VentiladorElectricoBlockEntity>> VENTILADOR_ELECTRICO = maquina(
+            "ventilador_electrico", com.voltaje.procesado.VentiladorElectricoBlockEntity.class,
+            () -> VoltajeBlockEntityTypes.VENTILADOR_ELECTRICO.get(), TipoGui.VENTILADOR_ELECTRICO, MapColor.COLOR_GRAY);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.procesado.PrensaElectricaBlockEntity>> PRENSA_ELECTRICA = maquina(
+            "prensa_electrica", com.voltaje.procesado.PrensaElectricaBlockEntity.class,
+            () -> VoltajeBlockEntityTypes.PRENSA_ELECTRICA.get(), TipoGui.PRENSA_ELECTRICA, MapColor.COLOR_GRAY);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.procesado.MezcladoraElectricaBlockEntity>> MEZCLADORA_ELECTRICA = maquina(
+            "mezcladora_electrica", com.voltaje.procesado.MezcladoraElectricaBlockEntity.class,
+            () -> VoltajeBlockEntityTypes.MEZCLADORA_ELECTRICA.get(), TipoGui.MEZCLADORA_ELECTRICA, MapColor.COLOR_GRAY);
+    public static final BlockEntry<MaquinaGranjaBlock<com.voltaje.automata.PapeleraBlockEntity>> PAPELERA_ELECTRICA = maquina(
+            "papelera_electrica", com.voltaje.automata.PapeleraBlockEntity.class,
+            () -> VoltajeBlockEntityTypes.PAPELERA_ELECTRICA.get(), TipoGui.PAPELERA, MapColor.COLOR_GRAY);
+
+    private static <T extends com.voltaje.granja.MaquinaGranja> BlockEntry<com.voltaje.automata.MaquinaOrientadaBlock<T>> orientada(
+            String nombre, Class<T> clase, java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<? extends T>> tipo,
+            TipoGui gui, MapColor color) {
+        return Voltaje.REGISTRATE
+                .block(nombre, p -> new com.voltaje.automata.MaquinaOrientadaBlock<T>(p, clase, tipo, gui))
+                .properties(p -> p.mapColor(color)
+                        .strength(3.0f, 6.0f)
+                        .sound(SoundType.METAL)
+                        .lightLevel(MaquinaGranjaBlock::luz)
+                        .requiresCorrectToolForDrops())
+                .item()
+                .build()
+                .register();
+    }
+
+    public static final BlockEntry<com.voltaje.automata.MaquinaOrientadaBlock<com.voltaje.automata.RompedorBlockEntity>> ROMPEDOR = orientada(
+            "rompedor_bloques", com.voltaje.automata.RompedorBlockEntity.class, () -> VoltajeBlockEntityTypes.ROMPEDOR.get(),
+            TipoGui.ROMPEDOR, MapColor.COLOR_ORANGE);
+    public static final BlockEntry<com.voltaje.automata.MaquinaOrientadaBlock<com.voltaje.automata.ColocadorBlockEntity>> COLOCADOR = orientada(
+            "colocador_bloques", com.voltaje.automata.ColocadorBlockEntity.class, () -> VoltajeBlockEntityTypes.COLOCADOR.get(),
+            TipoGui.COLOCADOR, MapColor.COLOR_ORANGE);
+
+    public static final BlockEntry<com.voltaje.accion.TrampolinBlock> TRAMPOLIN = Voltaje.REGISTRATE
+            .block("trampolin", p -> new com.voltaje.accion.TrampolinBlock(p, () -> VoltajeBlockEntityTypes.ACCION.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? 4 : 0)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.accion.PistaBlock> PISTA = Voltaje.REGISTRATE
+            .block("pista_aceleracion", p -> new com.voltaje.accion.PistaBlock(p, () -> VoltajeBlockEntityTypes.ACCION.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? 5 : 0)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.pantalla.PantallaLedBlock> PANTALLA_LED = Voltaje.REGISTRATE
+            .block("pantalla_led", p -> new com.voltaje.pantalla.PantallaLedBlock(p, () -> VoltajeBlockEntityTypes.PANTALLA_LED.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK)
+                    .strength(1.5f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? 6 : 0)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.foco.FocoBlock> FOCO = Voltaje.REGISTRATE
+            .block("foco", p -> new com.voltaje.foco.FocoBlock(p, () -> VoltajeBlockEntityTypes.FOCO.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? 15 : 0)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
     public static void register() {
     }
 }

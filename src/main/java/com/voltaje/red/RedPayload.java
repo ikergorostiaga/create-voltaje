@@ -17,11 +17,12 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
  * 0: coger un montón en el ratón. 1: coger uno. 2: un montón directo al inventario. 3: meter lo del ratón en la red.
  * 4: devolver la mesa de crafteo a la red. 5: meter uno de lo que llevas en el ratón.
  * 6: fabricar {@code cantidad} (al inventario). 7: fabricar {@code cantidad} y guardarlo en la red.
+ * 8: marcar en el mundo dónde está ese objeto.
  */
 public record RedPayload(ItemStack tipo, int modo, int cantidad) implements CustomPacketPayload {
 
     public static final int COGER = 0, COGER_UNO = 1, AL_INVENTARIO = 2, METER = 3, VACIAR_MESA = 4, METER_UNO = 5,
-            FABRICAR = 6, FABRICAR_RED = 7;
+            FABRICAR = 6, FABRICAR_RED = 7, LOCALIZAR = 8;
 
     public RedPayload(ItemStack tipo, int modo) {
         this(tipo, modo, 0);
@@ -45,6 +46,7 @@ public record RedPayload(ItemStack tipo, int modo, int cantidad) implements Cust
         r.playToServer(TYPE, STREAM_CODEC, RedPayload::manejar);
         r.playToClient(RedContenidoPayload.TYPE, RedContenidoPayload.STREAM_CODEC, RedContenidoPayload::manejar);
         r.playToClient(RedAvisoPayload.TYPE, RedAvisoPayload.STREAM_CODEC, RedAvisoPayload::manejar);
+        r.playToClient(RedLocalizarPayload.TYPE, RedLocalizarPayload.STREAM_CODEC, RedLocalizarPayload::manejar);
     }
 
     private static void manejar(RedPayload msg, IPayloadContext context) {
@@ -97,6 +99,26 @@ public record RedPayload(ItemStack tipo, int modo, int cantidad) implements Cust
                     net.minecraft.network.chat.Component aviso = AutocrafteoRed.fabricar(t, player, msg.tipo().copyWithCount(1),
                             Math.max(1, Math.min(576, msg.cantidad())), msg.modo() == FABRICAR_RED);
                     net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new RedAvisoPayload(aviso));
+                }
+                case LOCALIZAR -> {
+                    if (msg.tipo().isEmpty())
+                        return;
+                    java.util.List<net.minecraft.core.BlockPos> donde = t.dondeEsta(msg.tipo());
+                    net.minecraft.network.chat.Component aviso;
+                    if (donde.isEmpty())
+                        aviso = net.minecraft.network.chat.Component.literal("No está en ningún cofre de la red")
+                                .withStyle(net.minecraft.ChatFormatting.RED);
+                    else if (!t.gastarFe(com.voltaje.VoltajeConfig.get(com.voltaje.VoltajeConfig.LOCALIZAR_FE)))
+                        aviso = net.minecraft.network.chat.Component.literal("A la terminal le falta energía para buscar")
+                                .withStyle(net.minecraft.ChatFormatting.RED);
+                    else {
+                        aviso = net.minecraft.network.chat.Component.literal(msg.tipo().getHoverName().getString() + ": "
+                                + (donde.size() == 1 ? "marcado el sitio donde está" : "marcados los " + donde.size() + " sitios donde está")
+                                + " (15 s)").withStyle(net.minecraft.ChatFormatting.AQUA);
+                        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new RedLocalizarPayload(donde));
+                    }
+                    net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new RedAvisoPayload(aviso));
+                    return;
                 }
                 case AL_INVENTARIO -> {
                     if (msg.tipo().isEmpty())

@@ -50,6 +50,17 @@ public class RadarCliente {
                     .setDepthTestState(RenderStateShard.NO_DEPTH_TEST)
                     .createCompositeState(false));
 
+    /** Marca esos bloques (el localizador de la terminal) durante un rato. */
+    public static void marcar(List<BlockPos> sitios, int color, int ticks) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null)
+            return;
+        MARCAS.clear();
+        for (BlockPos p : sitios)
+            MARCAS.add(new Marca(p, (color >> 16 & 255) / 255f, (color >> 8 & 255) / 255f, (color & 255) / 255f));
+        hasta = mc.level.getGameTime() + ticks;
+    }
+
     public static void escanear(Level level, BlockPos centro, int r) {
         MARCAS.clear();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();

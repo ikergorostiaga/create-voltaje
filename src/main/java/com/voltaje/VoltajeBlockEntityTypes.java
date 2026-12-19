@@ -595,6 +595,54 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.CULTIVADOR_AMATISTA)
             .register();
 
+    // ------------------------------------------------------------------ v0.19
+    public static final BlockEntityEntry<com.voltaje.procesado.VentiladorElectricoBlockEntity> VENTILADOR_ELECTRICO = Voltaje.REGISTRATE
+            .blockEntity("ventilador_electrico", com.voltaje.procesado.VentiladorElectricoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.VENTILADOR_ELECTRICO)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.procesado.PrensaElectricaBlockEntity> PRENSA_ELECTRICA = Voltaje.REGISTRATE
+            .blockEntity("prensa_electrica", com.voltaje.procesado.PrensaElectricaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PRENSA_ELECTRICA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.procesado.MezcladoraElectricaBlockEntity> MEZCLADORA_ELECTRICA = Voltaje.REGISTRATE
+            .blockEntity("mezcladora_electrica", com.voltaje.procesado.MezcladoraElectricaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.MEZCLADORA_ELECTRICA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.automata.PapeleraBlockEntity> PAPELERA_ELECTRICA = Voltaje.REGISTRATE
+            .blockEntity("papelera_electrica", com.voltaje.automata.PapeleraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PAPELERA_ELECTRICA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.automata.RompedorBlockEntity> ROMPEDOR = Voltaje.REGISTRATE
+            .blockEntity("rompedor_bloques", com.voltaje.automata.RompedorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ROMPEDOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.automata.ColocadorBlockEntity> COLOCADOR = Voltaje.REGISTRATE
+            .blockEntity("colocador_bloques", com.voltaje.automata.ColocadorBlockEntity::new)
+            .validBlocks(VoltajeBlocks.COLOCADOR)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.accion.AccionBlockEntity> ACCION = Voltaje.REGISTRATE
+            .blockEntity("accion", com.voltaje.accion.AccionBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TRAMPOLIN, VoltajeBlocks.PISTA)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.pantalla.PantallaLedBlockEntity> PANTALLA_LED = Voltaje.REGISTRATE
+            .blockEntity("pantalla_led", com.voltaje.pantalla.PantallaLedBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PANTALLA_LED)
+            .renderer(() -> com.voltaje.client.PantallaLedRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.foco.FocoBlockEntity> FOCO = Voltaje.REGISTRATE
+            .blockEntity("foco", com.voltaje.foco.FocoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.FOCO)
+            .renderer(() -> com.voltaje.client.FocoRenderer::new)
+            .register();
+
     public static void register() {
     }
 }

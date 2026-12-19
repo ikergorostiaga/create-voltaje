@@ -301,6 +301,31 @@ public abstract class MaquinaGranja extends SmartBlockEntity implements IHaveGog
         return ItemStack.EMPTY;
     }
 
+    /** Si toda esa lista cabría en las salidas a la vez (sin meter nada). */
+    protected boolean caben(List<ItemStack> lista) {
+        ItemStack[] copia = new ItemStack[salidas];
+        for (int k = 0; k < salidas; k++)
+            copia[k] = items.getStackInSlot(entradas + k).copy();
+        for (ItemStack s : lista) {
+            int quedan = s.getCount();
+            for (int k = 0; k < salidas && quedan > 0; k++) {
+                int max = Math.min(s.getMaxStackSize(), limiteHueco(entradas + k));
+                if (copia[k].isEmpty()) {
+                    int n = Math.min(max, quedan);
+                    copia[k] = s.copyWithCount(n);
+                    quedan -= n;
+                } else if (ItemStack.isSameItemSameComponents(copia[k], s) && copia[k].getCount() < max) {
+                    int n = Math.min(max - copia[k].getCount(), quedan);
+                    copia[k].grow(n);
+                    quedan -= n;
+                }
+            }
+            if (quedan > 0)
+                return false;
+        }
+        return true;
+    }
+
     /** Mete lo de las salidas en los cofres, tubos o máquinas pegados. */
     private void vaciarSalidas() {
         for (Direction d : Direction.values()) {

@@ -50,4 +50,26 @@ public class VoltajeComponents {
     public static final Supplier<DataComponentType<net.neoforged.neoforge.fluids.SimpleFluidContent>> LIQUIDO = COMPONENTS.registerComponentType("liquido",
             b -> b.persistent(net.neoforged.neoforge.fluids.SimpleFluidContent.CODEC)
                     .networkSynchronized(net.neoforged.neoforge.fluids.SimpleFluidContent.STREAM_CODEC));
+
+    // v0.19
+    /** Módulos del taladro y la multiherramienta: funde lo que pica. */
+    public static final Supplier<DataComponentType<Boolean>> FUNDIDOR = COMPONENTS.registerComponentType("fundidor",
+            b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+    /** Módulo selector: 0 sin módulo, 1 toque de seda, 2 fortuna. */
+    public static final Supplier<DataComponentType<Integer>> SELECTOR = COMPONENTS.registerComponentType("selector",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** Módulos del casco y los pantalones. */
+    public static final Supplier<DataComponentType<Boolean>> VISOR = COMPONENTS.registerComponentType("visor",
+            b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+    public static final Supplier<DataComponentType<Boolean>> DOBLE_SALTO = COMPONENTS.registerComponentType("doble_salto",
+            b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+    /** Configurador: los ajustes copiados (bloque y propiedades). */
+    public static final Supplier<DataComponentType<net.minecraft.world.item.component.CustomData>> AJUSTES = COMPONENTS.registerComponentType("ajustes",
+            b -> b.persistent(net.minecraft.world.item.component.CustomData.CODEC)
+                    .networkSynchronized(net.minecraft.world.item.component.CustomData.STREAM_CODEC));
+    /** Escáner: modo elegido y sitio encontrado. */
+    public static final Supplier<DataComponentType<Integer>> MODO = COMPONENTS.registerComponentType("modo",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final Supplier<DataComponentType<net.minecraft.core.GlobalPos>> OBJETIVO = COMPONENTS.registerComponentType("objetivo",
+            b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
 }

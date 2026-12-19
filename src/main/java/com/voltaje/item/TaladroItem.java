@@ -87,9 +87,31 @@ public class TaladroItem extends DiggerItem implements ObjetoConEnergia {
         return barColor(stack);
     }
 
+    /** Con el módulo selector: agachado + clic derecho al aire cambia entre toque de seda y fortuna. */
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        int m = com.voltaje.modulos.ModuloHerramientaItem.selector(stack);
+        if (!player.isShiftKeyDown() || m == 0)
+            return net.minecraft.world.InteractionResultHolder.pass(stack);
+        if (!level.isClientSide) {
+            int nuevo = m == 1 ? 2 : 1;
+            com.voltaje.modulos.ModuloHerramientaItem.aplicar(stack, nuevo, level.registryAccess());
+            player.displayClientMessage(Component.literal(com.voltaje.modulos.ModuloHerramientaItem.nombreModo(nuevo))
+                    .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+            level.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.LEVER_CLICK,
+                    net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, nuevo == 1 ? 1.2f : 0.9f);
+        }
+        return net.minecraft.world.InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         energyTooltip(stack, tooltip);
         tooltip.add(Component.literal("Gasta " + coste() + " FE por bloque").withStyle(ChatFormatting.DARK_GRAY));
+        com.voltaje.modulos.ModuloHerramientaItem.lineas(stack, tooltip);
+        if (com.voltaje.modulos.ModuloHerramientaItem.selector(stack) != 0)
+            tooltip.add(Component.literal("Agachado + clic derecho al aire: seda o fortuna").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

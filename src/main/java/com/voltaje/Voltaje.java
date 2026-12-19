@@ -196,6 +196,17 @@ public class Voltaje {
                         for (var i : java.util.List.of(VoltajeItems.BALIZA_REGRESO, VoltajeItems.MODULO_MINIMAPA,
                                 VoltajeItems.PROPULSOR_ELITROS, VoltajeItems.BOMBA_MANO))
                             output.accept(i.get());
+                        // v0.19
+                        for (var b : java.util.List.of(VoltajeBlocks.VENTILADOR_ELECTRICO, VoltajeBlocks.PRENSA_ELECTRICA,
+                                VoltajeBlocks.MEZCLADORA_ELECTRICA, VoltajeBlocks.ROMPEDOR, VoltajeBlocks.COLOCADOR,
+                                VoltajeBlocks.PAPELERA_ELECTRICA, VoltajeBlocks.TRAMPOLIN, VoltajeBlocks.PISTA,
+                                VoltajeBlocks.PANTALLA_LED, VoltajeBlocks.FOCO))
+                            output.accept(b.get());
+                        for (var i : java.util.List.of(VoltajeItems.PECHERA_ELECTRICA, VoltajeItems.MODULO_FUNDIDOR,
+                                VoltajeItems.MODULO_SELECTOR, VoltajeItems.CONFIGURADOR, VoltajeItems.CINTURON_HERRAMIENTAS,
+                                VoltajeItems.MODULO_VISOR, VoltajeItems.MODULO_DOBLE_SALTO, VoltajeItems.ESCANER,
+                                VoltajeItems.LANCHA_ELECTRICA))
+                            output.accept(i.get());
                     })
                     .build());
 
@@ -224,6 +235,8 @@ public class Voltaje {
         modEventBus.addListener(com.voltaje.red.RedPayload::registrar);
         modEventBus.addListener(com.voltaje.tableta.TabletaDatosPayload::registrar);
         modEventBus.addListener(com.voltaje.seguridad.CodigoPayload::registrar);
+        modEventBus.addListener(com.voltaje.modulos.DobleSaltoPayload::registrar);
+        modEventBus.addListener(com.voltaje.pantalla.PantallaLedPayload::registrar);
         com.voltaje.sonido.VoltajeSonidos.SONIDOS.register(modEventBus);
         com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
         com.voltaje.ascensor.AscensorRegistro.register(modEventBus);
@@ -538,6 +551,24 @@ public class Voltaje {
                 (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
                         VoltajeItems.TABLETA.get().getCapacidad(), VoltajeItems.TABLETA.get().getMaxTransferencia(), 0),
                 VoltajeItems.TABLETA.get());
+        // v0.19
+        for (var tipo : java.util.List.of(VoltajeBlockEntityTypes.VENTILADOR_ELECTRICO.get(), VoltajeBlockEntityTypes.PRENSA_ELECTRICA.get(),
+                VoltajeBlockEntityTypes.MEZCLADORA_ELECTRICA.get(), VoltajeBlockEntityTypes.PAPELERA_ELECTRICA.get(),
+                VoltajeBlockEntityTypes.ROMPEDOR.get(), VoltajeBlockEntityTypes.COLOCADOR.get())) {
+            @SuppressWarnings("unchecked")
+            var t = (net.minecraft.world.level.block.entity.BlockEntityType<com.voltaje.granja.MaquinaGranja>) (Object) tipo;
+            event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
+        }
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, VoltajeBlockEntityTypes.MEZCLADORA_ELECTRICA.get(),
+                (be, side) -> be.getFluidHandler());
+        registerEnergy(event, VoltajeBlockEntityTypes.ACCION.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.FOCO.get());
+        for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.PECHERA_ELECTRICA.get(),
+                VoltajeItems.ESCANER.get(), VoltajeItems.LANCHA_ELECTRICA.get()))
+            event.registerItem(Capabilities.EnergyStorage.ITEM,
+                    (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                            item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,
                 (level, pos, state, be, side) -> new CableEnergyHandler(level, pos, side),

@@ -245,7 +245,10 @@ public class RedScreen extends AbstractContainerScreen<RedMenu> {
                 lineas.add(Component.literal("Clic: fabricar " + CANTIDADES[cantidadIdx] + " · Clic derecho: 1").withStyle(ChatFormatting.DARK_GRAY));
                 lineas.add(Component.literal("Mayúsculas + clic: guardarlo en la red").withStyle(ChatFormatting.DARK_GRAY));
             } else
+            {
                 lineas.add(Component.literal("En la red: " + e.cantidad()).withStyle(ChatFormatting.GRAY));
+                lineas.add(Component.literal("Clic con la rueda: marcar en qué cofre está").withStyle(ChatFormatting.DARK_GRAY));
+            }
             g.renderComponentTooltip(font, lineas, mouseX, mouseY);
         } else {
             renderTooltip(g, mouseX, mouseY);
@@ -337,6 +340,10 @@ public class RedScreen extends AbstractContainerScreen<RedMenu> {
             int idx = h + scroll * COLS;
             if (idx < visibles.size()) {
                 ItemStack tipo = visibles.get(idx).tipo().copyWithCount(1);
+                if (button == 2 && !fabricar) {
+                    enviar(tipo, RedPayload.LOCALIZAR);
+                    return true;
+                }
                 if (fabricar) {
                     int n = button == 1 ? 1 : CANTIDADES[cantidadIdx];
                     PacketDistributor.sendToServer(new RedPayload(tipo, Screen.hasShiftDown() ? RedPayload.FABRICAR_RED : RedPayload.FABRICAR, n));

@@ -80,28 +80,44 @@ public enum TipoGui {
     /** 0-8: lo que entra. 9-17: lo compactado (o separado). Botón para cambiar de modo. */
     COMPACTADOR("compactador", junta(rejilla(30, false), rejilla(116, true)), 88, 35),
     /** 9 huecos para la amatista recogida. */
-    CULTIVADOR_AMATISTA("cultivador_amatista", rejilla(62, true), -1, -1);
+    CULTIVADOR_AMATISTA("cultivador_amatista", rejilla(62, true), -1, -1),
+    // v0.19
+    /** 0-8: lo que entra. 9-17: lo lavado, ahumado, fundido o embrujado. */
+    VENTILADOR_ELECTRICO("ventilador_electrico", junta(rejilla(30, false), rejilla(116, true)), 88, 35),
+    /** 0-8: lo que entra. 9-17: las planchas. */
+    PRENSA_ELECTRICA("prensa_electrica", junta(rejilla(30, false), rejilla(116, true)), 88, 35),
+    /** 0-8: los ingredientes. 9-17: el resultado. Depósito de líquido debajo de la flecha. */
+    MEZCLADORA_ELECTRICA("mezcladora_electrica", junta(rejilla(30, false), rejilla(116, true)), 88, 35),
+    /** 0: la herramienta. 1-9: lo que rompe. */
+    ROMPEDOR("rompedor_bloques", junta(List.of(new Hueco(44, 35, false)), rejilla(98, true)), -1, -1),
+    /** 9 huecos con los bloques que coloca. */
+    COLOCADOR("colocador_bloques", rejilla(62, false), -1, -1),
+    /** 0: el filtro (vacío = lo destruye todo). */
+    PAPELERA("papelera_electrica", List.of(new Hueco(80, 35, false)), -1, -1);
 
     /** Dónde se dibuja el depósito de líquido (x, y, ancho, alto), o null si no tiene. */
     public int[] tanque() {
         if (this == ALQUIMISTA)
             return new int[] { 116, 17, 54, 28 };
-        if (this == HORMIGONERA)
+        if (this == HORMIGONERA || this == MEZCLADORA_ELECTRICA)
             return new int[] { 89, 54, 24, 16 };
         return this == FERMENTADOR ? new int[] { 116, 17, 18, 52 } : null;
     }
 
     /** Colores del líquido (oscuro y claro), cómo se llama y cuánto cabe. */
     public int[] colorTanque() {
-        return this == ALQUIMISTA || this == HORMIGONERA ? new int[] { 0xFF2F5FD0, 0xFF5C8CF0 } : new int[] { 0xFFB8C23A, 0xFFE4EE6A };
+        return this == ALQUIMISTA || this == HORMIGONERA || this == MEZCLADORA_ELECTRICA ? new int[] { 0xFF2F5FD0, 0xFF5C8CF0 }
+                : new int[] { 0xFFB8C23A, 0xFFE4EE6A };
     }
 
     public String nombreTanque() {
+        if (this == MEZCLADORA_ELECTRICA)
+            return "Líquido";
         return this == ALQUIMISTA || this == HORMIGONERA ? "Agua" : "Biocombustible";
     }
 
     public int capacidadTanque() {
-        return this == ALQUIMISTA || this == HORMIGONERA ? 4000 : 8000;
+        return this == ALQUIMISTA || this == HORMIGONERA || this == MEZCLADORA_ELECTRICA ? 4000 : 8000;
     }
 
     /** 9 huecos en un cuadrado de 3x3 que empieza en x (y=17). */

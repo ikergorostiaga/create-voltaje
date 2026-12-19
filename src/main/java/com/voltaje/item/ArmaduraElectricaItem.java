@@ -51,6 +51,7 @@ public class ArmaduraElectricaItem extends ArmorItem implements ObjetoConEnergia
         energyTooltip(stack, tooltip);
         String texto = switch (getType()) {
             case HELMET -> "Visión nocturna mientras tenga energía";
+            case CHESTPLATE -> "Escudo de energía: para el " + VoltajeConfig.get(VoltajeConfig.PECHERA_ABSORBE) + "% del daño";
             case LEGGINGS -> "Corres más y subes bloques sin saltar";
             case BOOTS -> "Sin daño de caída mientras tengan energía";
             default -> "";
@@ -58,6 +59,10 @@ public class ArmaduraElectricaItem extends ArmorItem implements ObjetoConEnergia
         tooltip.add(Component.literal(texto).withStyle(ChatFormatting.DARK_GRAY));
         if (com.voltaje.comedero.ModuloComederoItem.tiene(stack))
             tooltip.add(Component.literal("Módulo comedero: te da de comer cuando tienes hambre").withStyle(ChatFormatting.GREEN));
+        if (stack.getOrDefault(com.voltaje.VoltajeComponents.VISOR.get(), false))
+            tooltip.add(Component.literal("Módulo visor: ves a los bichos a través de las paredes").withStyle(ChatFormatting.GREEN));
+        if (stack.getOrDefault(com.voltaje.VoltajeComponents.DOBLE_SALTO.get(), false))
+            tooltip.add(Component.literal("Módulo de doble salto: pulsa saltar otra vez en el aire").withStyle(ChatFormatting.GREEN));
         if (com.voltaje.minimapa.ModuloMinimapaItem.tiene(stack))
             tooltip.add(Component.literal("Módulo minimapa: mapa en la esquina de la pantalla").withStyle(ChatFormatting.GREEN));
     }

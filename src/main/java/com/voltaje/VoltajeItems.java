@@ -250,6 +250,45 @@ public class VoltajeItems {
             .item("bomba_mano", com.voltaje.bombamano.BombaManoItem::new)
             .register();
 
+    // v0.19
+    public static final ItemEntry<com.voltaje.item.ArmaduraElectricaItem> PECHERA_ELECTRICA = Voltaje.REGISTRATE
+            .item("pechera_electrica", p -> new com.voltaje.item.ArmaduraElectricaItem(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, p))
+            .register();
+
+    public static final ItemEntry<com.voltaje.modulos.ModuloHerramientaItem> MODULO_FUNDIDOR = Voltaje.REGISTRATE
+            .item("modulo_fundidor", p -> new com.voltaje.modulos.ModuloHerramientaItem(p, true))
+            .register();
+
+    public static final ItemEntry<com.voltaje.modulos.ModuloHerramientaItem> MODULO_SELECTOR = Voltaje.REGISTRATE
+            .item("modulo_selector", p -> new com.voltaje.modulos.ModuloHerramientaItem(p, false))
+            .register();
+
+    public static final ItemEntry<com.voltaje.configurador.ConfiguradorItem> CONFIGURADOR = Voltaje.REGISTRATE
+            .item("configurador", com.voltaje.configurador.ConfiguradorItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.cinturon.CinturonItem> CINTURON_HERRAMIENTAS = Voltaje.REGISTRATE
+            .item("cinturon_herramientas", com.voltaje.cinturon.CinturonItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.modulos.ModuloArmaduraItem> MODULO_VISOR = Voltaje.REGISTRATE
+            .item("modulo_visor", p -> new com.voltaje.modulos.ModuloArmaduraItem(p, net.minecraft.world.item.ArmorItem.Type.HELMET,
+                    VoltajeComponents.VISOR, "Módulo visor", "Ves a los bichos cercanos a través de las paredes"))
+            .register();
+
+    public static final ItemEntry<com.voltaje.modulos.ModuloArmaduraItem> MODULO_DOBLE_SALTO = Voltaje.REGISTRATE
+            .item("modulo_doble_salto", p -> new com.voltaje.modulos.ModuloArmaduraItem(p, net.minecraft.world.item.ArmorItem.Type.LEGGINGS,
+                    VoltajeComponents.DOBLE_SALTO, "Módulo de doble salto", "Pulsa saltar otra vez en el aire para dar un segundo salto"))
+            .register();
+
+    public static final ItemEntry<com.voltaje.escaner.EscanerItem> ESCANER = Voltaje.REGISTRATE
+            .item("escaner", com.voltaje.escaner.EscanerItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.vehiculo.LanchaItem> LANCHA_ELECTRICA = Voltaje.REGISTRATE
+            .item("lancha_electrica", com.voltaje.vehiculo.LanchaItem::new)
+            .register();
+
     public static void register() {
     }
 }

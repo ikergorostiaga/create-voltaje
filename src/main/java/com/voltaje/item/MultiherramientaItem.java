@@ -86,9 +86,18 @@ public class MultiherramientaItem extends DiggerItem implements ObjetoConEnergia
         if (!player.isShiftKeyDown())
             return InteractionResultHolder.pass(stack);
         if (!level.isClientSide) {
+            // Con el módulo selector hay 4 modos: un bloque o 3x3, cada uno con seda o con fortuna
+            int sel = com.voltaje.modulos.ModuloHerramientaItem.selector(stack);
             boolean nuevo = !modo3x3(stack);
+            String extra = "";
+            if (sel != 0) {
+                nuevo = sel == 2 ? !modo3x3(stack) : modo3x3(stack);
+                int nuevoSel = sel == 1 ? 2 : 1;
+                com.voltaje.modulos.ModuloHerramientaItem.aplicar(stack, nuevoSel, level.registryAccess());
+                extra = ", " + com.voltaje.modulos.ModuloHerramientaItem.nombreModo(nuevoSel);
+            }
             stack.set(VoltajeComponents.ACTIVA.get(), nuevo);
-            player.displayClientMessage(Component.literal(nuevo ? "Modo 3x3" : "Modo un bloque").withStyle(ChatFormatting.AQUA), true);
+            player.displayClientMessage(Component.literal((nuevo ? "Modo 3x3" : "Modo un bloque") + extra).withStyle(ChatFormatting.AQUA), true);
             level.playSound(null, player.blockPosition(), SoundEvents.LEVER_CLICK, SoundSource.PLAYERS, 0.5f, nuevo ? 1.2f : 0.9f);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -162,5 +171,6 @@ public class MultiherramientaItem extends DiggerItem implements ObjetoConEnergia
         tooltip.add(Component.literal(modo3x3(stack) ? "Modo 3x3" : "Modo un bloque").withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal("Agachado + clic derecho al aire: cambiar de modo").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal("Gasta " + coste() + " FE por bloque").withStyle(ChatFormatting.DARK_GRAY));
+        com.voltaje.modulos.ModuloHerramientaItem.lineas(stack, tooltip);
     }
 }

@@ -117,6 +117,17 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             g.drawString(font, n, 102 - font.width(n) / 2, 35, 0xFF606060, false);
             return;
         }
+        if (menu.tipo == TipoGui.VENTILADOR_ELECTRICO) {
+            String[] modos = { "Sin bloque", "Lavar", "Ahumar", "Fundir", "Embrujar", "Otro" };
+            int i = Math.max(0, Math.min(5, menu.getExtra(0)));
+            String m = modos[i];
+            g.drawString(font, m, 100 - font.width(m) / 2, 22, i == 0 ? 0xFFB03030 : 0xFF2F6FB0, false);
+            return;
+        }
+        if (menu.tipo == TipoGui.PAPELERA) {
+            g.drawString(font, Component.literal("Filtro"), 100, 39, 0xFF404040, false);
+            return;
+        }
         if (menu.tipo == TipoGui.COMPACTADOR) {
             String m = menu.getExtra(0) == 1 ? "1→9" : "9→1";
             g.drawString(font, m, 100 - font.width(m) / 2, 22, 0xFF2F6FB0, false);

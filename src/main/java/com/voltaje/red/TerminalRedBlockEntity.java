@@ -57,6 +57,7 @@ public class TerminalRedBlockEntity extends MaquinaGranja {
     };
 
     private List<IItemHandler> cache;
+    private List<BlockPos> cachePos;
     private long cacheTick = -1;
     /** Cuántos inventarios tiene la red (para las gafas; se calcula en el servidor). */
     private int conectados = 0;
@@ -113,6 +114,7 @@ public class TerminalRedBlockEntity extends MaquinaGranja {
             }
         }
         cache = new ArrayList<>(mapa.values());
+        cachePos = new ArrayList<>(mapa.keySet());
         cacheTick = t;
         return cache;
     }
@@ -127,6 +129,16 @@ public class TerminalRedBlockEntity extends MaquinaGranja {
         IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, p, cara);
         if (h != null && h.getSlots() > 0)
             mapa.put(p.immutable(), h);
+    }
+
+    /** Dónde está ese objeto: los inventarios de la red que lo tienen. */
+    public List<BlockPos> dondeEsta(ItemStack tipo) {
+        List<IItemHandler> invs = inventarios();
+        List<BlockPos> res = new ArrayList<>();
+        for (int i = 0; i < invs.size() && i < cachePos.size(); i++)
+            if (contiene(invs.get(i), tipo))
+                res.add(cachePos.get(i));
+        return res;
     }
 
     /** Todo lo que hay en la red, junto por tipos, en el orden en que se encuentra. */
