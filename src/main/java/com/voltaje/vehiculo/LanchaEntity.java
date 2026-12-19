@@ -39,6 +39,8 @@ public class LanchaEntity extends Boat {
 
     private boolean adelante = false;
     private int avisoTimer = 0;
+    /** Dónde estaba en el tick anterior (en el servidor la mueve el paquete del jugador, no su propio tick). */
+    private double ultX = Double.NaN, ultZ = Double.NaN;
 
     public LanchaEntity(EntityType<? extends Boat> type, Level level) {
         super(type, level);
@@ -84,7 +86,9 @@ public class LanchaEntity extends Boat {
             setDeltaMovement(getDeltaMovement().add(-Mth.sin(yaw) * 0.035, 0, Mth.cos(yaw) * 0.035));
         }
         if (level() instanceof ServerLevel sl && getControllingPassenger() instanceof Player p && agua) {
-            double dx = getX() - xo, dz = getZ() - zo;
+            double dx = Double.isNaN(ultX) ? 0 : getX() - ultX, dz = Double.isNaN(ultZ) ? 0 : getZ() - ultZ;
+            ultX = getX();
+            ultZ = getZ();
             boolean moviendo = dx * dx + dz * dz > 0.01;
             if (moviendo && getEnergia() > 0) {
                 setEnergia(getEnergia() - VoltajeConfig.get(VoltajeConfig.LANCHA_FE));
