@@ -145,6 +145,16 @@
     "voltaje:hormigonera",
     "voltaje:compactador",
     "voltaje:cultivador_amatista",
-    "voltaje:cristal_inteligente"
+    "voltaje:cristal_inteligente",
+    "voltaje:ventilador_electrico",
+    "voltaje:prensa_electrica",
+    "voltaje:mezcladora_electrica",
+    "voltaje:rompedor_bloques",
+    "voltaje:colocador_bloques",
+    "voltaje:papelera_electrica",
+    "voltaje:trampolin",
+    "voltaje:pista_aceleracion",
+    "voltaje:pantalla_led",
+    "voltaje:foco"
   ]
 }

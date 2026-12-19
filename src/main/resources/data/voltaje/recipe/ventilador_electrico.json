@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HFH",
+    "BXB",
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "F": {
+      "item": "create:encased_fan"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:ventilador_electrico",
+    "count": 1
+  }
+}

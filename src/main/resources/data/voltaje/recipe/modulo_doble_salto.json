@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HFH",
+    "BXB"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "F": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:modulo_doble_salto",
+    "count": 1
+  }
+}

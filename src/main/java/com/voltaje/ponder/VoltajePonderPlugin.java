@@ -238,5 +238,26 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("cultivador_amatista", VoltajePonderScenes::cultivadorAmatista);
         h.forComponents(VoltajeBlocks.CRISTAL_INTELIGENTE)
                 .addStoryBoard("cristal_inteligente", VoltajePonderScenes::cristalInteligente);
+        // v0.19
+        h.forComponents(VoltajeBlocks.VENTILADOR_ELECTRICO)
+                .addStoryBoard("ventilador_electrico", VoltajePonderScenes::ventiladorElectrico);
+        h.forComponents(VoltajeBlocks.PRENSA_ELECTRICA)
+                .addStoryBoard("prensa_electrica", VoltajePonderScenes::prensaElectrica);
+        h.forComponents(VoltajeBlocks.MEZCLADORA_ELECTRICA)
+                .addStoryBoard("mezcladora_electrica", VoltajePonderScenes::mezcladoraElectrica);
+        h.forComponents(VoltajeBlocks.ROMPEDOR)
+                .addStoryBoard("rompedor_bloques", VoltajePonderScenes::rompedorBloques);
+        h.forComponents(VoltajeBlocks.COLOCADOR)
+                .addStoryBoard("colocador_bloques", VoltajePonderScenes::colocadorBloques);
+        h.forComponents(VoltajeBlocks.PAPELERA_ELECTRICA)
+                .addStoryBoard("papelera_electrica", VoltajePonderScenes::papeleraElectrica);
+        h.forComponents(VoltajeBlocks.TRAMPOLIN)
+                .addStoryBoard("trampolin", VoltajePonderScenes::trampolin);
+        h.forComponents(VoltajeBlocks.PISTA)
+                .addStoryBoard("pista_aceleracion", VoltajePonderScenes::pistaAceleracion);
+        h.forComponents(VoltajeBlocks.PANTALLA_LED)
+                .addStoryBoard("pantalla_led", VoltajePonderScenes::pantallaLed);
+        h.forComponents(VoltajeBlocks.FOCO)
+                .addStoryBoard("foco", VoltajePonderScenes::foco);
     }
 }

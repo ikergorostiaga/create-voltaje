@@ -19,7 +19,8 @@ FLECHAS = [('horno_electrico', 80, 35), ('trituradora', 66, 35), ('enriquecedora
            ('fermentador', 80, 35), ('impresora_3d', 100, 44), ('superordenador', 80, 35),
            ('reparador', 80, 35), ('generador_bloques', 72, 35), ('alquimista', 89, 53),
            ('pescador', 66, 35), ('desencantador', 68, 35), ('comerciante', 89, 44),
-           ('yunque_electrico', 80, 35), ('hormigonera', 88, 35), ('compactador', 88, 35)]
+           ('yunque_electrico', 80, 35), ('hormigonera', 88, 35), ('compactador', 88, 35),
+           ('ventilador_electrico', 88, 35), ('prensa_electrica', 88, 35), ('mezcladora_electrica', 88, 35)]
 FLECHA_U, FLECHA_V, FW, FH = 180, 0, 26, 17
 LLAMA_U, LLAMA_V = 180, 20
 

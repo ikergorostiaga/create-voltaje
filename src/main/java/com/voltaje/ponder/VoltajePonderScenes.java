@@ -1573,6 +1573,141 @@ public class VoltajePonderScenes {
         texto(scene, "También cambia con un clic derecho. No necesita energía", util.vector().topOf(cristal), false);
     }
 
+    // ------------------------------------------------------------------ v0.19
+    public static void ventiladorElectrico(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("ventilador_electrico", "Lavar, ahumar y fundir con el Ventilador eléctrico");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Ventilador eléctrico hace lo mismo que el ventilador de Create, pero con energía y dentro de la máquina", util.vector().topOf(maq), true);
+        texto(scene, "Pega un bloque al lado: agua para lavar, fuego para ahumar, lava para fundir o fuego de almas para embrujar", util.vector().topOf(util.grid().at(2, 1, 1)), true);
+        activar(scene, maq);
+        texto(scene, "Su pantalla dice qué está haciendo. Trata un objeto por segundo gastando 20 FE/t", util.vector().topOf(maq), false);
+        texto(scene, "Lo tratado va al cofre pegado", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void prensaElectrica(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("prensa_electrica", "Planchas sin rotación con la Prensa eléctrica");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "La Prensa eléctrica hace las recetas de la prensa mecánica de Create: lingotes en planchas y mucho más", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "No necesita rotación ni cinta: mete los lingotes en su pantalla o con un tubo", util.vector().topOf(maq), true);
+        texto(scene, "Prensa una cosa por segundo gastando 20 FE/t. Las planchas van al cofre pegado", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void mezcladoraElectrica(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("mezcladora_electrica", "Mezclar sin cubeta con la Mezcladora eléctrica");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "La Mezcladora eléctrica hace las recetas de la mezcladora de Create que dan objetos: latón, masa, hormigón de Create...", util.vector().topOf(maq), true);
+        texto(scene, "Si la receta lleva líquido, lo saca de una fuente de agua pegada o se lo metes con tuberías", util.vector().topOf(util.grid().at(2, 1, 1)), true);
+        activar(scene, maq);
+        texto(scene, "No necesita quemador: las recetas calentadas gastan el doble de energía y las supercalentadas el cuádruple", util.vector().topOf(maq), true);
+        texto(scene, "Gasta 20 FE/t de base. Lo mezclado va al cofre pegado", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    public static void rompedorBloques(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("rompedor_bloques", "Minar sin manos con el Rompedor de bloques");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        BlockPos delante = util.grid().at(3, 1, 2);
+        texto(scene, "El Rompedor de bloques rompe el bloque que tiene delante, hacia donde mirabas al ponerlo", util.vector().topOf(delante), true);
+        texto(scene, "Necesita una herramienta en su pantalla: rompe con ella y la va gastando. Con fortuna o toque de seda, también los usa", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        scene.idle(10);
+        scene.world().setBlock(delante, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), true);
+        texto(scene, "Lo que rompe va al cofre pegado. Junto a un generador de piedra hace una cantera sin fin", util.vector().topOf(util.grid().at(2, 1, 3)), true);
+        texto(scene, "Gasta 100 FE por bloque. Con redstone se para", util.vector().topOf(maq), false);
+    }
+
+    public static void colocadorBloques(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("colocador_bloques", "Construir sin manos con el Colocador de bloques");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        BlockPos delante = util.grid().at(3, 1, 2);
+        texto(scene, "El Colocador de bloques pone los bloques de su pantalla en el hueco que tiene delante", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        scene.idle(10);
+        scene.world().setBlock(delante, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), true);
+        texto(scene, "Si el hueco está ocupado espera. Junto a un Rompedor puedes montar granjas y máquinas de bloques", util.vector().topOf(delante), true);
+        texto(scene, "Gasta 50 FE por bloque. Con redstone se para", util.vector().topOf(maq), false);
+    }
+
+    public static void papeleraElectrica(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("papelera_electrica", "Adiós a la basura con la Papelera eléctrica");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "La Papelera eléctrica destruye todo lo que le llega por tubos, tolvas o cintas", util.vector().topOf(util.grid().at(2, 2, 2)), true);
+        activar(scene, maq);
+        texto(scene, "Pon un objeto o un filtro de Create en su hueco para que solo destruya eso. Vacío, lo destruye todo", util.vector().topOf(maq), true);
+        texto(scene, "Gasta 1 FE por objeto. Sin energía no acepta nada", util.vector().topOf(maq), false);
+    }
+
+    public static void trampolin(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("trampolin", "Saltar muy alto con el Trampolín eléctrico");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Trampolín eléctrico te lanza hacia arriba cuando caes en él, y nunca te hace daño", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        texto(scene, "Clic derecho cambia la altura: unos 5, 9 o 15 bloques. Las luces del lado dicen cuál tiene", util.vector().topOf(maq), true);
+        texto(scene, "Agachado aterrizas sin rebotar. Gasta 100 FE por salto y comparte la energía con los trampolines pegados", util.vector().topOf(maq), false);
+    }
+
+    public static void pistaAceleracion(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("pista_aceleracion", "Ir más rápido con la Pista de aceleración");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "La Pista de aceleración empuja hacia delante a todo lo que pasa por encima: a ti, a los bichos y a los objetos", util.vector().topOf(maq), true);
+        for (int x = 1; x <= 3; x++)
+            activar(scene, util.grid().at(x, 1, 2));
+        texto(scene, "Empuja hacia donde mirabas al ponerla. Agachado no te empuja", util.vector().topOf(maq), true);
+        texto(scene, "Las pistas pegadas se pasan la energía: con un cable en una se carga toda. Gasta 20 FE por empujón", util.vector().topOf(util.grid().at(0, 1, 2)), false);
+    }
+
+    public static void pantallaLed(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("pantalla_led", "Carteles luminosos con la Pantalla LED");
+        introTodo(scene, util);
+        BlockPos centro = util.grid().at(2, 2, 1);
+        texto(scene, "La Pantalla LED muestra el texto que quieras. Clic derecho para escribirlo y elegir el color", util.vector().blockSurface(centro, Direction.SOUTH), true);
+        for (int x = 1; x <= 3; x++)
+            for (int y = 1; y <= 2; y++) {
+                BlockPos p = util.grid().at(x, y, 1);
+                activar(scene, p);
+                scene.world().modifyBlockEntityNBT(util.select().position(p), com.voltaje.pantalla.PantallaLedBlockEntity.class,
+                        nbt -> {
+                            nbt.putString("Texto", "VOLTAJE");
+                            nbt.putInt("Color", 0xFF681F);
+                            nbt.putInt("Velocidad", 2);
+                        });
+            }
+        texto(scene, "Varias pantallas juntas mirando al mismo lado forman una grande, y el texto ocupa todo", util.vector().blockSurface(centro, Direction.SOUTH), true);
+        texto(scene, "Si el texto no cabe se desliza. En la pantalla de editar eliges si se mueve y a qué velocidad. Con un tinte cambias el color", util.vector().blockSurface(centro, Direction.SOUTH), false);
+    }
+
+    public static void foco(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("foco", "Iluminar lejos con el Foco");
+        introTodo(scene, util);
+        BlockPos maq = util.grid().at(2, 1, 2);
+        texto(scene, "El Foco lanza un haz de luz hacia fuera de la cara donde lo pones. Con la llave inglesa lo giras", util.vector().topOf(maq), true);
+        activar(scene, maq);
+        scene.world().modifyBlockEntityNBT(util.select().position(maq), com.voltaje.foco.FocoBlockEntity.class, nbt -> {
+            nbt.putBoolean("Encendido", true);
+            nbt.putInt("Largo", 5);
+        });
+        texto(scene, "Ilumina donde acaba el haz, hasta 24 bloques, aunque sea lejos de cualquier antorcha", util.vector().topOf(util.grid().at(2, 4, 2)), true);
+        texto(scene, "Con un tinte cambias el color de la luz. Gasta 5 FE/t y con redstone se apaga", util.vector().topOf(maq), false);
+    }
+
     private static void opaco(CreateSceneBuilder scene, SceneBuildingUtil util, boolean valor) {
         for (int x = 1; x <= 3; x++)
             for (int y = 1; y <= 3; y++)

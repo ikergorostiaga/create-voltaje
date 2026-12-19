@@ -22,23 +22,24 @@ ELASTICO = ramp('#06121f', '#0a1d33', '#0f2b4a', '#153b63', '#1c4e7e', '#26649a'
 # ====================================================================== ventilador eléctrico
 def ven_lado(on, fr=0, seed=1200):
     t = base_panel(STEEL, 5, seed)
-    # rejilla redonda con la hélice girando detrás
+    # carcasa redonda con la hélice de 4 aspas girando y una cruz de rejilla delante
     for y in range(16):
         for x in range(16):
             d = dist(x, y)
-            if d < 5.2:
-                a = math.atan2(y + 0.5 - 8, x + 0.5 - 8) + (fr * 0.7 if on else 0.3)
-                aspa = math.sin(a * 3) > 0.15 and d > 1.4
-                if d < 1.5:
-                    t.px(x, y, R(STEEL, 9 if (x + y) % 2 else 7))
-                elif aspa:
-                    t.px(x, y, R(BRASS, 7 + (1 if d < 3 else 0)) if on else R(BRASS, 4))
+            if d < 5.3:
+                a = math.atan2(y + 0.5 - 8, x + 0.5 - 8) + (fr * 0.45 if on else 0.4)
+                s = math.sin(a * 2)
+                if d < 1.6:
+                    t.px(x, y, R(STEEL, 10 if (x + y) % 2 else 8))
+                elif s > 0.35:
+                    t.px(x, y, R(BRASS, 8 if s > 0.8 else 6) if on else R(BRASS, 4 if s > 0.8 else 3))
                 else:
-                    t.px(x, y, R(GRAFITO, 1))
-                if y % 2 == 0 and d > 1.6:
-                    t.px(x, y, R(STEEL, 6 if y < 8 else 4))
-            elif d < 6.2:
+                    t.px(x, y, R(GRAFITO, 1 if s < 0 else 2))
+            elif d < 6.3:
                 t.px(x, y, R(STEEL, 9 if y < 8 else 5))
+    for i in range(3, 13):
+        if dist(i, 8) > 1.6:
+            t.px(i, 8, R(STEEL, 6)); t.px(8, i, R(STEEL, 6))
     led(t, 11, 13, CYAN, on)
     panel_shadow(t)
     return t
@@ -225,13 +226,10 @@ def build_papelera():
 def flecha_lado(seed, col):
     """Lateral con una flecha que señala hacia el frente (hacia arriba de la textura = norte)."""
     t = base_panel(STEEL, 5, seed)
-    for y in range(4, 12):
-        w = max(0, 3 - abs(y - 6)) if y < 7 else 0
-    pts = [(7, 3), (8, 3), (6, 4), (7, 4), (8, 4), (9, 4), (5, 5), (6, 5), (9, 5), (10, 5)]
-    for x, y in pts:
-        t.px(x, y, R(col, 7))
-    for y in range(6, 12):
-        t.px(7, y, R(col, 6)); t.px(8, y, R(col, 5))
+    for i, y in enumerate(range(3, 7)):
+        t.hline(7 - i, 8 + i, y, R(col, 8 - (1 if i == 3 else 0)))
+    for y in range(7, 12):
+        t.px(7, y, R(col, 7)); t.px(8, y, R(col, 5))
     panel_shadow(t)
     return t
 
@@ -401,7 +399,7 @@ def pista_top(on, fr=0, seed=1270):
     for y in range(16):
         for x in range(2, 14):
             dx = abs(x + 0.5 - 8)
-            fase = (y + dx * 0.9 + (fr if on else 0)) % 8
+            fase = (y - dx * 0.9 + 8 + (fr if on else 0)) % 8
             if fase < 2.2:
                 t.px(x, y, R(NARANJA, 8 if on else 4) if fase < 1.2 else R(NARANJA, 6 if on else 3))
     return t

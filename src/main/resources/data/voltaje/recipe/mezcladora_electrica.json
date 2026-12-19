@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HMH",
+    "BXB",
+    "HCH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "M": {
+      "item": "create:mechanical_mixer"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "create:basin"
+    }
+  },
+  "result": {
+    "id": "voltaje:mezcladora_electrica",
+    "count": 1
+  }
+}

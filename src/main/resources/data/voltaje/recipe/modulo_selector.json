@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HEH",
+    "BXB"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "E": {
+      "item": "minecraft:lapis_block"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:modulo_selector",
+    "count": 1
+  }
+}

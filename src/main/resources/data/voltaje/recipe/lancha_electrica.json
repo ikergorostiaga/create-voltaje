@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M X",
+    "HOH"
+  ],
+  "key": {
+    "M": {
+      "item": "create:propeller"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "O": {
+      "item": "minecraft:oak_boat"
+    }
+  },
+  "result": {
+    "id": "voltaje:lancha_electrica",
+    "count": 1
+  }
+}

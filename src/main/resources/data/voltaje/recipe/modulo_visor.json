@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HGH",
+    "BXB"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "minecraft:spyglass"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:modulo_visor",
+    "count": 1
+  }
+}

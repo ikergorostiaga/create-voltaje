@@ -63,10 +63,30 @@ public class AccionBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         if (!(level instanceof ServerLevel) || ++timer < 5)
             return;
         timer = 0;
+        repartir();
         boolean ahora = !level.hasNeighborSignal(worldPosition) && energy.getEnergyStored() >= Math.max(coste(), 1);
         BloqueConBE.activa(level, worldPosition, ahora);
         if (level.getGameTime() % 20 == 0)
             sendData();
+    }
+
+    /**
+     * Comparte la energía con las pistas y trampolines pegados (de lado o encima/debajo), para que con un solo cable
+     * se cargue una pista entera.
+     */
+    private void repartir() {
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            if (!(level.getBlockEntity(worldPosition.relative(d)) instanceof AccionBlockEntity otro))
+                continue;
+            int mia = energy.getEnergyStored(), suya = otro.energy.getEnergyStored();
+            int pasa = (mia - suya) / 2;
+            if (pasa <= 0)
+                continue;
+            energy.consume(pasa);
+            otro.energy.setEnergy(suya + pasa);
+            otro.setChanged();
+            setChanged();
+        }
     }
 
     @Override

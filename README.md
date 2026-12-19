@@ -564,6 +564,28 @@ El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta
 - **Propulsor para élitros**: volando, mantén clic derecho para impulsarte con energía en vez de cohetes.
 - **Bomba de mano**: se traga un lago entero de agua o lava; agachado + clic derecho lo pone o lo vacía en un tanque.
 
+## Máquinas de Create con energía y más (v0.19)
+- **Ventilador eléctrico**: lava, ahuma, funde o embruja como el ventilador de Create según el bloque que tenga pegado
+  (agua, fuego, lava o fuego de almas), sin rotación.
+- **Prensa eléctrica** y **Mezcladora eléctrica**: las recetas de la prensa y la mezcladora de Create con energía. La
+  mezcladora no necesita quemador: las recetas calentadas gastan más energía.
+- **Rompedor de bloques** y **Colocador de bloques**: rompen o ponen el bloque que tienen delante (el rompedor usa la
+  herramienta de su hueco, con su fortuna o toque de seda).
+- **Papelera eléctrica**: destruye lo que le llega (o solo lo del filtro).
+- **Localizador en la terminal**: clic con la rueda en un objeto de la terminal y se marcan en el mundo los cofres donde está.
+- **Pechera eléctrica**: escudo de energía que para el 80 % del daño. Completa la armadura eléctrica.
+- **Módulos del taladro** (también para la multiherramienta): *fundidor* (lo que rompes sale fundido) y *selector*
+  (toque de seda o fortuna III; agachado + clic derecho al aire cambia).
+- **Configurador**: copia los ajustes de un bloque (agachado + clic) y los pega en otro igual.
+- **Cinturón de herramientas**: al picar, cambia sola a la mejor herramienta del inventario.
+- **Módulo visor** (casco: ves a los bichos a través de las paredes) y **módulo de doble salto** (pantalones).
+- **Escáner de exploración**: encuentra la aldea, fortaleza, monumento, mansión, ciudad antigua, templo, cámara de
+  pruebas, fortaleza del Nether o bastión más cercanos, o los chunks de slime.
+- **Lancha eléctrica**: barca con motor, casi el doble de rápida; se carga con la batería portátil.
+- **Trampolín eléctrico** (tres alturas, sin daño al caer) y **pista de aceleración** (empuja hacia delante).
+- **Pantalla LED**: texto de colores que se desliza; varias juntas forman una pantalla grande.
+- **Foco**: haz de luz que ilumina hasta 24 bloques lejos; se tiñe con tintes.
+
 ## Tumba
 Al morir, tus cosas se guardan en una **Tumba** donde caíste (el chat te dice las coordenadas). Clic derecho en ella te
 lo devuelve todo y te vuelve a poner la armadura. Nadie más puede romperla. Se puede quitar en la configuración.
