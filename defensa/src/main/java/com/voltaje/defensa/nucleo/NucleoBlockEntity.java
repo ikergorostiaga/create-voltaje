@@ -1,0 +1,565 @@
+package com.voltaje.defensa.nucleo;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
+
+import org.jetbrains.annotations.Nullable;
+
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.voltaje.TieneEnergia;
+import com.voltaje.VoltajeItems;
+import com.voltaje.defensa.BloqueDefensa;
+import com.voltaje.defensa.DefensaItems;
+import com.voltaje.defensa.DefensaLogros;
+import com.voltaje.defensa.DefensaRegistro;
+import com.voltaje.generador.BloqueConBE;
+import com.voltaje.motor.MotorElectricoBlockEntity.MotorEnergyStorage;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.Containers;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+
+/**
+ * El núcleo de la base: lo que hay que defender. Con las oleadas activadas, cada noche llama a una oleada de enemigos
+ * (también se puede empezar una con el botón o con un pulso de redstone). Si aguantas da botín y la siguiente es más dura.
+ */
+public class NucleoBlockEntity extends SmartBlockEntity
+        implements IHaveGoggleInformation, TieneEnergia, BloqueDefensa.ConPantalla, BloqueDefensa.ConDueno, BloqueDefensa.AlRomper,
+        BloqueDefensa.ConComparador {
+
+    public static final int VIDA_MAX = 200;
+    public static final int CAPACIDAD = 100_000;
+    /** A qué distancia tiene que haber un jugador, y hasta dónde se ve la barra de la oleada. */
+    private static final int RADIO_JUGADORES = 96;
+    private static final int CERCA = 24, LEJOS = 40;
+    private static final int FE_POR_VIDA = 200;
+    /** Una oleada dura como mucho 8 minutos: después los que queden se retiran. */
+    private static final int DURACION = 20 * 60 * 8;
+    /** Segundos sin encontrar a un enemigo para darlo por desaparecido. */
+    private static final int DESAPARECIDO = 10;
+
+    public static final int BOTON_AUTOMATICA = 0, BOTON_EMPEZAR = 1;
+
+    /** Los núcleos cargados de cada mundo (para las explosiones y el radar). */
+    private static final Map<Level, Set<BlockPos>> ACTIVOS = new WeakHashMap<>();
+
+    private final MotorEnergyStorage energy = new MotorEnergyStorage(CAPACIDAD, 10_000);
+    private int vida = VIDA_MAX;
+    private boolean automatica = false;
+    /** La oleada que toca (o la que está en marcha). */
+    private int oleada = 1;
+    private int superadas = 0;
+    private boolean enCurso = false;
+    private int porSalir = 0, total = 0, tiempo = 0, sinSitio = 0;
+    private boolean faltaJefe = false;
+    private double rumbo = 0;
+    private long ultimaNoche = -1;
+    private boolean conRedstone = false;
+    private final Map<UUID, Integer> enemigos = new HashMap<>();
+    private String nombreDueno = "";
+    @Nullable
+    private UUID dueno;
+    /** Solo para la pantalla: los que quedan. */
+    private int quedan = 0;
+
+    private final ServerBossEvent barra = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
+
+    public NucleoBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    public static Set<BlockPos> activos(Level level) {
+        Set<BlockPos> s = ACTIVOS.get(level);
+        return s == null ? Collections.emptySet() : s;
+    }
+
+    /** El núcleo cargado más cercano a ese sitio, o null. */
+    @Nullable
+    public static NucleoBlockEntity cercano(Level level, BlockPos pos, int radio) {
+        NucleoBlockEntity mejor = null;
+        double d = (double) radio * radio;
+        for (BlockPos p : activos(level))
+            if (p.distSqr(pos) <= d && level.isLoaded(p) && level.getBlockEntity(p) instanceof NucleoBlockEntity n) {
+                mejor = n;
+                d = p.distSqr(pos);
+            }
+        return mejor;
+    }
+
+    @Override
+    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+    }
+
+    @Override
+    public IEnergyStorage getEnergyStorage() {
+        return energy;
+    }
+
+    // ------------------------------------------------------------------ cada tick
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!(level instanceof ServerLevel server))
+            return;
+        if (enCurso)
+            tiempo++;
+        if (Math.floorMod(level.getGameTime() + worldPosition.hashCode(), 20) == 0)
+            segundo(server);
+    }
+
+    private void segundo(ServerLevel server) {
+        ACTIVOS.computeIfAbsent(level, l -> new HashSet<>()).add(worldPosition);
+
+        // se cura con energía (más despacio durante el ataque)
+        int cura = Math.min(VIDA_MAX - vida, enCurso ? 1 : 4);
+        cura = Math.min(cura, energy.getEnergyStored() / FE_POR_VIDA);
+        if (cura > 0) {
+            vida += cura;
+            energy.consume(cura * FE_POR_VIDA);
+        }
+
+        long hora = level.getDayTime() % 24000, dia = level.getDayTime() / 24000;
+        if (automatica && !enCurso && hora >= 13000 && hora < 22000 && dia != ultimaNoche && !jugadores(server).isEmpty()) {
+            ultimaNoche = dia;
+            empezar(null);
+        }
+        if (enCurso)
+            llevarOleada(server);
+        BloqueConBE.activa(level, worldPosition, enCurso || automatica);
+        level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+        setChanged();
+        sendData();
+    }
+
+    private List<ServerPlayer> jugadores(ServerLevel server) {
+        return server.getPlayers(p -> !p.isSpectator() && p.distanceToSqr(worldPosition.getCenter()) < RADIO_JUGADORES * RADIO_JUGADORES);
+    }
+
+    private void decir(ServerLevel server, Component c) {
+        for (ServerPlayer p : jugadores(server))
+            p.sendSystemMessage(c);
+    }
+
+    // ------------------------------------------------------------------ la oleada
+
+    /** Empieza la oleada que toca. {@code quien} recibe el aviso si no se puede (puede ser null). */
+    public void empezar(@Nullable Player quien) {
+        if (enCurso || !(level instanceof ServerLevel server))
+            return;
+        if (level.getDifficulty() == Difficulty.PEACEFUL) {
+            avisar(quien, "En dificultad pacífica no vienen oleadas");
+            return;
+        }
+        rumbo = level.random.nextDouble() * Math.PI * 2;
+        boolean haySitio = false;
+        for (int i = 0; i < 8 && !haySitio; i++) {
+            haySitio = sitio(server) != null;
+            if (!haySitio)
+                rumbo += Math.PI / 4;
+        }
+        if (!haySitio) {
+            avisar(quien, "No hay sitio alrededor para que lleguen enemigos (hace falta terreno al aire libre)");
+            return;
+        }
+        enCurso = true;
+        tiempo = 0;
+        sinSitio = 0;
+        enemigos.clear();
+        porSalir = total = Oleadas.cuantos(oleada);
+        faltaJefe = Oleadas.hayJefe(oleada);
+        if (faltaJefe)
+            total++;
+        quedan = total;
+        level.playSound(null, worldPosition, DefensaRegistro.SON_CUERNO.get(), SoundSource.HOSTILE, 4f, 1f);
+        decir(server, Component.literal("¡Oleada " + oleada + "! Llegan " + total + " enemigos por el " + punto(rumbo)
+                + (oleada >= 6 ? " y el " + punto(rumbo + Math.PI) : "") + (faltaJefe ? ", y con ellos un Coloso de asedio" : "") + ".")
+                .withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        setChanged();
+        sendData();
+    }
+
+    private static void avisar(@Nullable Player quien, String texto) {
+        if (quien != null)
+            quien.displayClientMessage(Component.literal(texto).withStyle(ChatFormatting.GOLD), true);
+    }
+
+    /** El punto cardinal de un ángulo (0 = este, 90 grados = sur). */
+    private static String punto(double a) {
+        String[] n = { "este", "sureste", "sur", "suroeste", "oeste", "noroeste", "norte", "noreste" };
+        return n[Math.floorMod((int) Math.round(a / (Math.PI / 4)), 8)];
+    }
+
+    /** Un sitio al aire libre por donde llegan, o null si no lo encuentra. Desde la oleada 6 llegan por dos lados. */
+    @Nullable
+    private BlockPos sitio(ServerLevel server) {
+        for (int i = 0; i < 12; i++) {
+            double a = rumbo + (level.random.nextDouble() - 0.5) * 1.2 + (oleada >= 6 && level.random.nextBoolean() ? Math.PI : 0);
+            double d = CERCA + level.random.nextDouble() * (LEJOS - CERCA);
+            int x = worldPosition.getX() + (int) Math.round(Math.cos(a) * d), z = worldPosition.getZ() + (int) Math.round(Math.sin(a) * d);
+            BlockPos p = new BlockPos(x, worldPosition.getY(), z);
+            if (!server.isLoaded(p))
+                continue;
+            p = p.atY(server.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z));
+            if (Math.abs(p.getY() - worldPosition.getY()) > 24 || !server.getFluidState(p.below()).isEmpty())
+                continue;
+            return p;
+        }
+        return null;
+    }
+
+    private void llevarOleada(ServerLevel server) {
+        // van saliendo poco a poco
+        for (int i = 0; i < 2 && (porSalir > 0 || faltaJefe); i++) {
+            BlockPos p = sitio(server);
+            Mob m = p == null ? null : faltaJefe ? Oleadas.crearJefe(server, worldPosition, p, oleada)
+                    : Oleadas.crear(server, worldPosition, p, oleada);
+            if (m == null) {
+                // algo les impide aparecer (un escudo, terreno raro...): a los 30 segundos se da por perdido
+                if (++sinSitio > 30) {
+                    total -= porSalir + (faltaJefe ? 1 : 0);
+                    porSalir = 0;
+                    faltaJefe = false;
+                }
+                break;
+            }
+            sinSitio = 0;
+            enemigos.put(m.getUUID(), 0);
+            if (faltaJefe)
+                faltaJefe = false;
+            else
+                porSalir--;
+            server.sendParticles(ParticleTypes.LARGE_SMOKE, m.getX(), m.getY() + 1, m.getZ(), 10, 0.3, 0.6, 0.3, 0.02);
+        }
+        // si uno falta varios segundos seguidos (se ha ido a otro sitio o ha desaparecido), ya no cuenta
+        enemigos.entrySet().removeIf(en -> {
+            Entity e = server.getEntity(en.getKey());
+            if (e != null && e.isAlive()) {
+                en.setValue(0);
+                return false;
+            }
+            en.setValue(en.getValue() + 1);
+            return en.getValue() > DESAPARECIDO;
+        });
+        quedan = enemigos.size() + porSalir + (faltaJefe ? 1 : 0);
+
+        barra.setName(Component.literal("Oleada " + oleada + ": quedan " + quedan + "  ·  Núcleo " + vida * 100 / VIDA_MAX + "%"));
+        barra.setProgress(Math.max(0, Math.min(1, quedan / (float) Math.max(1, total))));
+        List<ServerPlayer> cerca = jugadores(server);
+        for (ServerPlayer p : List.copyOf(barra.getPlayers()))
+            if (!cerca.contains(p))
+                barra.removePlayer(p);
+        cerca.forEach(barra::addPlayer);
+
+        if (quedan == 0)
+            victoria(server);
+        else if (tiempo > DURACION)
+            retirada(server);
+    }
+
+    /** Lo llama {@link NucleoEventos} cuando muere uno de sus enemigos. */
+    void haCaido(Mob m) {
+        enemigos.remove(m.getUUID());
+    }
+
+    private void victoria(ServerLevel server) {
+        boolean jefe = Oleadas.hayJefe(oleada);
+        decir(server, Component.literal("¡Oleada " + oleada + " superada! El botín está encima del núcleo.")
+                .withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
+        soltar(DefensaItems.CHATARRA_ASEDIO.get(), 2 + oleada);
+        soltar(Items.IRON_INGOT, 2 + level.random.nextInt(3 + oleada));
+        soltar(VoltajeItems.CHATARRA.get(), 3 + level.random.nextInt(4));
+        if (oleada >= 3)
+            soltar(VoltajeItems.LINGOTE_ACERO.get(), 1 + level.random.nextInt(oleada));
+        if (jefe) {
+            soltar(DefensaItems.MEJORA_DANO.get(), 1);
+            soltar(Items.DIAMOND, 1 + level.random.nextInt(3));
+        }
+        ExperienceOrb.award(server, arriba(), 20 + 15 * oleada);
+        Vec3 c = arriba();
+        server.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, c.x, c.y, c.z, 60, 0.4, 0.5, 0.4, 0.4);
+        level.playSound(null, worldPosition, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1f, 1f);
+        superadas = Math.max(superadas, oleada);
+        for (ServerPlayer p : jugadores(server)) {
+            DefensaLogros.dar(p, "primera_oleada");
+            if (oleada >= 10)
+                DefensaLogros.dar(p, "oleada_10");
+        }
+        oleada++;
+        terminar();
+    }
+
+    /** Se acabó el tiempo: los que quedan se marchan. No hay botín, pero tampoco se pierde. */
+    private void retirada(ServerLevel server) {
+        decir(server, Component.literal("Los enemigos que quedaban se retiran. La oleada " + oleada + " volverá.")
+                .withStyle(ChatFormatting.GOLD));
+        echar(server);
+        terminar();
+    }
+
+    private void derrota(ServerLevel server) {
+        decir(server, Component.literal("El núcleo ha caído en la oleada " + oleada + ". Repáralo y prepárate mejor: la próxima será más fácil.")
+                .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+        Vec3 c = worldPosition.getCenter();
+        server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, c.x, c.y, c.z, 1, 0, 0, 0, 0);
+        level.playSound(null, worldPosition, SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 2f, 0.6f);
+        level.playSound(null, worldPosition, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 2f, 0.7f);
+        echar(server);
+        oleada = Math.max(1, oleada - 1);
+        vida = VIDA_MAX / 4;
+        terminar();
+    }
+
+    private void echar(ServerLevel server) {
+        for (UUID id : List.copyOf(enemigos.keySet())) {
+            Entity e = server.getEntity(id);
+            if (e == null)
+                continue;
+            server.sendParticles(ParticleTypes.POOF, e.getX(), e.getY() + 1, e.getZ(), 12, 0.3, 0.6, 0.3, 0.02);
+            e.discard();
+        }
+    }
+
+    private void terminar() {
+        enCurso = false;
+        porSalir = total = quedan = 0;
+        faltaJefe = false;
+        enemigos.clear();
+        barra.removeAllPlayers();
+        setChanged();
+        sendData();
+    }
+
+    private Vec3 arriba() {
+        return Vec3.atLowerCornerOf(worldPosition).add(0.5, 1.2, 0.5);
+    }
+
+    private void soltar(Item item, int n) {
+        while (n > 0 && level != null) {
+            int k = Math.min(n, 64);
+            Vec3 c = arriba();
+            Containers.dropItemStack(level, c.x, c.y, c.z, new ItemStack(item, k));
+            n -= k;
+        }
+    }
+
+    /** Un enemigo lo golpea, o algo estalla a su lado. */
+    public void danar(int cuanto) {
+        if (!enCurso || !(level instanceof ServerLevel server))
+            return;
+        vida -= cuanto;
+        Vec3 c = worldPosition.getCenter();
+        server.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y + 0.3, c.z, 12, 0.5, 0.4, 0.5, 0.2);
+        level.playSound(null, worldPosition, DefensaRegistro.SON_NUCLEO_GOLPE.get(), SoundSource.BLOCKS, 1.5f, 0.9f + level.random.nextFloat() * 0.2f);
+        if (vida <= 0) {
+            vida = 0;
+            derrota(server);
+        }
+        setChanged();
+        sendData();
+    }
+
+    // ------------------------------------------------------------------ mandos
+
+    /** Un pulso de redstone empieza la oleada. */
+    void redstone(boolean ahora) {
+        if (ahora && !conRedstone)
+            empezar(null);
+        conRedstone = ahora;
+    }
+
+    /** Los botones de la pantalla (en el servidor). */
+    public void boton(Player p, int id) {
+        if (id == BOTON_AUTOMATICA) {
+            automatica = !automatica;
+            // si se activa de noche, no empieza de golpe: a la noche siguiente
+            if (automatica && level.getDayTime() % 24000 >= 13000)
+                ultimaNoche = level.getDayTime() / 24000;
+            setChanged();
+            sendData();
+        } else if (id == BOTON_EMPEZAR) {
+            empezar(p);
+        }
+    }
+
+    @Override
+    public void abrirPantalla() {
+        com.voltaje.defensa.client.NucleoScreen.abrir(this);
+    }
+
+    @Override
+    public void setDueno(Player p) {
+        dueno = p.getUUID();
+        nombreDueno = p.getGameProfile().getName();
+        setChanged();
+    }
+
+    @Override
+    public void alRomper() {
+        if (enCurso && level instanceof ServerLevel server) {
+            echar(server);
+            terminar();
+        }
+    }
+
+    @Override
+    public int comparador() {
+        return vida * 15 / VIDA_MAX;
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        barra.removeAllPlayers();
+        Set<BlockPos> s = level == null ? null : ACTIVOS.get(level);
+        if (s != null)
+            s.remove(worldPosition);
+    }
+
+    // ------------------------------------------------------------------ datos
+
+    public boolean enCurso() {
+        return enCurso;
+    }
+
+    public boolean esAutomatica() {
+        return automatica;
+    }
+
+    public int getOleada() {
+        return oleada;
+    }
+
+    public int getSuperadas() {
+        return superadas;
+    }
+
+    public int getVida() {
+        return vida;
+    }
+
+    public int getQuedan() {
+        return quedan;
+    }
+
+    public int getTotal() {
+        return total;
+    }
+
+    public String getNombreDueno() {
+        return nombreDueno;
+    }
+
+    /** Ticks que faltan para la próxima oleada automática, o -1 si no hay ninguna prevista. */
+    public int faltan() {
+        if (!automatica || enCurso || level == null)
+            return -1;
+        long hora = level.getDayTime() % 24000, dia = level.getDayTime() / 24000;
+        if (hora < 13000)
+            return (int) (13000 - hora);
+        return dia == ultimaNoche || hora >= 22000 ? (int) (24000 - hora + 13000) : 0;
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean agachado) {
+        tooltip.add(Component.literal("    Núcleo de la base").withStyle(ChatFormatting.WHITE));
+        if (enCurso)
+            tooltip.add(Component.literal("    Oleada " + oleada + ": quedan " + quedan + " enemigos").withStyle(ChatFormatting.RED));
+        else
+            tooltip.add(Component.literal(automatica ? "    Oleada " + oleada + " al anochecer" : "    Oleadas desactivadas")
+                    .withStyle(automatica ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.literal("    Vida: " + vida + " / " + VIDA_MAX)
+                .withStyle(vida > VIDA_MAX / 2 ? ChatFormatting.GREEN : vida > VIDA_MAX / 4 ? ChatFormatting.GOLD : ChatFormatting.RED));
+        tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + CAPACIDAD + " FE").withStyle(ChatFormatting.GRAY));
+        return true;
+    }
+
+    @Override
+    protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
+        tag.putInt("Energy", energy.getEnergyStored());
+        tag.putInt("Vida", vida);
+        tag.putBoolean("Automatica", automatica);
+        tag.putInt("Oleada", oleada);
+        tag.putInt("Superadas", superadas);
+        tag.putBoolean("EnCurso", enCurso);
+        tag.putInt("Total", total);
+        tag.putInt("Quedan", quedan);
+        tag.putString("NombreDueno", nombreDueno);
+        tag.putLong("UltimaNoche", ultimaNoche);
+        if (clientPacket)
+            return;
+        if (dueno != null)
+            tag.putUUID("Dueno", dueno);
+        tag.putInt("PorSalir", porSalir);
+        tag.putInt("Tiempo", tiempo);
+        tag.putBoolean("FaltaJefe", faltaJefe);
+        tag.putDouble("Rumbo", rumbo);
+        tag.putBoolean("Redstone", conRedstone);
+        ListTag l = new ListTag();
+        for (UUID id : enemigos.keySet())
+            l.add(NbtUtils.createUUID(id));
+        tag.put("Enemigos", l);
+    }
+
+    @Override
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.read(tag, registries, clientPacket);
+        energy.setEnergy(tag.getInt("Energy"));
+        vida = tag.contains("Vida") ? tag.getInt("Vida") : VIDA_MAX;
+        automatica = tag.getBoolean("Automatica");
+        oleada = Math.max(1, tag.getInt("Oleada"));
+        superadas = tag.getInt("Superadas");
+        enCurso = tag.getBoolean("EnCurso");
+        total = tag.getInt("Total");
+        quedan = tag.getInt("Quedan");
+        nombreDueno = tag.getString("NombreDueno");
+        ultimaNoche = tag.contains("UltimaNoche") ? tag.getLong("UltimaNoche") : -1;
+        if (clientPacket)
+            return;
+        dueno = tag.hasUUID("Dueno") ? tag.getUUID("Dueno") : null;
+        porSalir = tag.getInt("PorSalir");
+        tiempo = tag.getInt("Tiempo");
+        faltaJefe = tag.getBoolean("FaltaJefe");
+        rumbo = tag.getDouble("Rumbo");
+        conRedstone = tag.getBoolean("Redstone");
+        enemigos.clear();
+        for (Tag t : tag.getList("Enemigos", Tag.TAG_INT_ARRAY))
+            enemigos.put(NbtUtils.loadUUID(t), 0);
+    }
+}

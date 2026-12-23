@@ -3,6 +3,7 @@ package com.voltaje.defensa;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.voltaje.VoltajeBlocks;
 import com.voltaje.VoltajeItems;
+import com.voltaje.defensa.mando.MandoPayload;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -36,8 +37,18 @@ public class VoltajeDefensa {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("defensa",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.voltaje_defensa"))
-                    .icon(() -> VoltajeBlocks.TORRETA.asStack())
+                    .icon(() -> DefensaBlocks.AMETRALLADORA.asStack())
                     .displayItems((params, output) -> {
+                        for (var b : java.util.List.of(DefensaBlocks.NUCLEO, DefensaBlocks.CENTRO_MANDO, DefensaBlocks.RADAR_BASE,
+                                DefensaBlocks.AMETRALLADORA, DefensaBlocks.LANZALLAMAS, DefensaBlocks.MORTERO,
+                                DefensaBlocks.CRIOGENICA, DefensaBlocks.ANTIAEREA, DefensaBlocks.FABRICA, DefensaBlocks.MURO,
+                                DefensaBlocks.PUERTA, DefensaBlocks.ALAMBRADA, DefensaBlocks.MINA_EXPLOSIVA,
+                                DefensaBlocks.MINA_ELECTRICA, DefensaBlocks.MINA_HUMO))
+                            output.accept(b.get());
+                        for (var i : java.util.List.of(DefensaItems.BALAS, DefensaItems.PROYECTIL_MORTERO, DefensaItems.MISIL,
+                                DefensaItems.MEJORA_DANO, VoltajeItems.MEJORA_VELOCIDAD, VoltajeItems.MEJORA_AREA,
+                                VoltajeItems.MEJORA_EFICIENCIA, DefensaItems.CHATARRA_ASEDIO, DefensaItems.HUEVO_COLOSO))
+                            output.accept(i.get());
                         // De Voltaje
                         for (var b : java.util.List.of(VoltajeBlocks.TORRETA, VoltajeBlocks.VALLA, VoltajeBlocks.TESLA,
                                 VoltajeBlocks.TESLA_GIGANTE, VoltajeBlocks.ESCUDO, VoltajeBlocks.CUPULA,
@@ -54,6 +65,13 @@ public class VoltajeDefensa {
 
     public VoltajeDefensa(IEventBus modEventBus, ModContainer modContainer) {
         REGISTRATE.registerEventListeners(modEventBus);
+        DefensaBlocks.register();
+        DefensaItems.register();
+        DefensaBlockEntities.register();
+        DefensaRegistro.register(modEventBus);
+        modEventBus.addListener(MandoPayload::registrar);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
+            com.voltaje.defensa.client.DefensaPartials.init();
         CREATIVE_TABS.register(modEventBus);
     }
 }

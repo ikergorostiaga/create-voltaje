@@ -1,0 +1,79 @@
+package com.voltaje.defensa;
+
+import java.util.UUID;
+
+import org.jetbrains.annotations.Nullable;
+
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** El daño que hacen las defensas: respeta la armadura, no empuja y apunta la muerte al dueño (para que dé experiencia). */
+public final class Danos {
+
+    /** Está en data/voltaje_defensa/damage_type/torreta.json */
+    public static final ResourceKey<DamageType> TORRETA = ResourceKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "torreta"));
+
+    private Danos() {
+    }
+
+    public static DamageSource torreta(Level level) {
+        return level.damageSources().source(TORRETA);
+    }
+
+    /** Hace daño a un enemigo sin que los golpes seguidos se pierdan por el tiempo de invulnerabilidad. */
+    public static void golpear(ServerLevel level, LivingEntity e, float dano, @Nullable UUID dueno) {
+        if (dueno != null && level.getPlayerByUUID(dueno) instanceof Player p && p != e)
+            e.setLastHurtByPlayer(p);
+        e.invulnerableTime = 0;
+        e.hurt(torreta(level), dano);
+        e.invulnerableTime = 0;
+    }
+
+    /** Como {@link #golpear}, pero respetando el tiempo de invulnerabilidad (para el fuego, que da a cada instante). */
+    public static void golpearSinReiniciar(ServerLevel level, LivingEntity e, float dano, @Nullable UUID dueno) {
+        if (dueno != null && level.getPlayerByUUID(dueno) instanceof Player p && p != e)
+            e.setLastHurtByPlayer(p);
+        e.hurt(torreta(level), dano);
+    }
+
+    /** Una explosión que solo hiere a los enemigos: ni rompe bloques ni hace daño a jugadores o animales. */
+    public static void explosion(ServerLevel level, Vec3 c, float radio, float dano, @Nullable UUID dueno) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(c, radio * 2, radio * 2, radio * 2),
+                x -> x instanceof Enemy && x.isAlive())) {
+            double d = e.getBoundingBox().getCenter().distanceTo(c);
+            if (d > radio + e.getBbWidth() / 2)
+                continue;
+            float parte = (float) Math.max(0.35, 1 - 0.65 * d / radio);
+            golpear(level, e, dano * parte, dueno);
+        }
+    }
+
+    /** Fogonazo, humo y ruido de una explosión (sin daño), visible también desde lejos. */
+    public static void efectoExplosion(ServerLevel level, Vec3 c, float tono) {
+        particulas(level, ParticleTypes.EXPLOSION_EMITTER, c, 1, 0, 0);
+        particulas(level, ParticleTypes.LARGE_SMOKE, c, 12, 0.6, 0.05);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 2f, tono);
+    }
+
+    /** Partículas que se ven a más de 32 bloques (las normales, no). */
+    public static void particulas(ServerLevel level, ParticleOptions tipo, Vec3 c, int cuantas, double reparto, double velocidad) {
+        for (ServerPlayer p : level.players())
+            level.sendParticles(p, tipo, true, c.x, c.y, c.z, cuantas, reparto, reparto, reparto, velocidad);
+    }
+}

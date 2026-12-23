@@ -1,0 +1,130 @@
+package com.voltaje.defensa.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import com.voltaje.defensa.torreta.AmetralladoraBlockEntity;
+import com.voltaje.defensa.torreta.AntiaereaBlockEntity;
+import com.voltaje.defensa.torreta.CriogenicaBlockEntity;
+import com.voltaje.defensa.torreta.LanzallamasBlockEntity;
+import com.voltaje.defensa.torreta.MorteroBlockEntity;
+import com.voltaje.defensa.torreta.TorretaBase;
+
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** La parte que se mueve de las torretas: la horquilla gira y el arma sube y baja. Y el fogonazo o el rayo al disparar. */
+public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntityRenderer<T> {
+
+    public TorretaDefensaRenderer(BlockEntityRendererProvider.Context context) {
+    }
+
+    private static PartialModel cabeza(TorretaBase be) {
+        if (be instanceof LanzallamasBlockEntity)
+            return DefensaPartials.LANZALLAMAS;
+        if (be instanceof MorteroBlockEntity)
+            return DefensaPartials.MORTERO;
+        if (be instanceof CriogenicaBlockEntity)
+            return DefensaPartials.CRIOGENICA;
+        if (be instanceof AntiaereaBlockEntity)
+            return DefensaPartials.ANTIAEREA;
+        return DefensaPartials.AMETRALLADORA;
+    }
+
+    /** Hasta dónde llega el cañón desde el eje, en bloques. */
+    private static double largo(TorretaBase be) {
+        return be instanceof MorteroBlockEntity ? 0.75 : be instanceof AntiaereaBlockEntity ? 0.5 : 0.8;
+    }
+
+    @Override
+    public void render(T be, float pt, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
+        float giro = Mth.lerp(pt, be.giroAntes, be.giro);
+        float incl = Mth.lerp(pt, be.inclinacionAntes, be.inclinacion);
+        float edad = be.getLevel() == null ? 1000 : be.getLevel().getGameTime() - be.getUltimoDisparo() + pt;
+        if (edad < 0)
+            edad = 1000;
+        float eje = (float) be.alturaPivote();
+
+        ms.pushPose();
+        ms.translate(0.5, 0, 0.5);
+        ms.mulPose(Axis.YP.rotation(giro));
+        ms.translate(-0.5, 0, -0.5);
+        Dibujo.modelo(DefensaPartials.HORQUILLA, ms, buffer, light);
+
+        ms.translate(0.5, eje, 0.5);
+        ms.mulPose(Axis.XP.rotation(incl));
+        // retroceso
+        float golpe = be instanceof MorteroBlockEntity ? 0.22f : be instanceof AntiaereaBlockEntity ? 0.08f
+                : be instanceof AmetralladoraBlockEntity ? 0.05f : 0;
+        float dura = be instanceof MorteroBlockEntity ? 12 : 3;
+        if (edad < dura)
+            ms.translate(0, 0, golpe * (1 - edad / dura));
+        ms.translate(-0.5, -eje, -0.5);
+        Dibujo.modelo(cabeza(be), ms, buffer, light);
+
+        if (be instanceof AmetralladoraBlockEntity) {
+            // los cañones dan vueltas mientras dispara y se van parando
+            float vuelta = be.getLevel() == null ? 0 : edad < 30 ? (be.getLevel().getGameTime() % 3600 + pt) * 40f : 0;
+            ms.pushPose();
+            ms.translate(0.5, eje, 0.5);
+            ms.mulPose(Axis.ZP.rotationDegrees(vuelta));
+            ms.translate(-0.5, -eje, -0.5);
+            Dibujo.modelo(DefensaPartials.AMETRALLADORA_CANONES, ms, buffer, light);
+            ms.popPose();
+        }
+        // fogonazo en la punta del cañón
+        if (edad < 2 && !(be instanceof CriogenicaBlockEntity)) {
+            float a = 1 - edad / 2;
+            Vec3 p = new Vec3(0.5, eje, 0.5 - largo(be));
+            VertexConsumer vc = buffer.getBuffer(RenderType.lightning());
+            Dibujo.rayo(vc, ms.last().pose(), p, p.add(0, 0, -0.3), 0.09f, 1f, 0.55f, 0.1f, 0.7f * a);
+            Dibujo.rayo(vc, ms.last().pose(), p, p.add(0, 0, -0.18), 0.05f, 1f, 0.95f, 0.6f, 0.9f * a);
+        }
+        ms.popPose();
+
+        boolean hielo = be instanceof CriogenicaBlockEntity;
+        if (!hielo && !(be instanceof AmetralladoraBlockEntity))
+            return;
+        Entity obj = be.getObjetivo();
+        float vida = hielo ? 7 : 2;
+        if (obj == null || edad > vida)
+            return;
+        Vec3 origen = Vec3.atLowerCornerOf(be.getBlockPos());
+        Vec3 piv = be.pivote();
+        Vec3 fin = obj.getPosition(pt).add(0, obj.getBbHeight() / 2, 0);
+        Vec3 a = piv.add(fin.subtract(piv).normalize().scale(largo(be))).subtract(origen), b = fin.subtract(origen);
+        float al = 1 - edad / vida;
+        VertexConsumer vc = buffer.getBuffer(RenderType.lightning());
+        if (hielo) {
+            Dibujo.rayo(vc, ms.last().pose(), a, b, 0.09f, 0.35f, 0.75f, 1f, 0.45f * al);
+            Dibujo.rayo(vc, ms.last().pose(), a, b, 0.03f, 0.9f, 1f, 1f, 0.9f * al);
+        } else {
+            // la bala trazadora: un trocito que corre hacia el enemigo
+            Vec3 d = b.subtract(a);
+            Dibujo.rayo(vc, ms.last().pose(), a.add(d.scale(edad / vida * 0.7)), a.add(d.scale(Math.min(1, edad / vida * 0.7 + 0.35))),
+                    0.02f, 1f, 0.85f, 0.35f, 0.9f);
+        }
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen(T be) {
+        return true;
+    }
+
+    @Override
+    public int getViewDistance() {
+        return 96;
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(T be) {
+        return new AABB(be.getBlockPos()).inflate(be.getAlcance() + 2);
+    }
+}

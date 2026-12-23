@@ -1,0 +1,53 @@
+package com.voltaje.defensa.mando;
+
+import com.voltaje.defensa.VoltajeDefensa;
+import com.voltaje.defensa.nucleo.NucleoBlockEntity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+/**
+ * De las pantallas propias al servidor: un botón del núcleo o una orden del centro de mando. {@code torreta} es a cuál
+ * va la orden, o el propio bloque para "todas".
+ */
+public record MandoPayload(BlockPos pos, BlockPos torreta, int accion) implements CustomPacketPayload {
+
+    public static final int ENCENDER = 0, APAGAR = 1, MODO = 2;
+
+    public static final Type<MandoPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "mando"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, MandoPayload> STREAM_CODEC = StreamCodec.composite(
+            BlockPos.STREAM_CODEC, MandoPayload::pos,
+            BlockPos.STREAM_CODEC, MandoPayload::torreta,
+            ByteBufCodecs.VAR_INT, MandoPayload::accion,
+            MandoPayload::new);
+
+    @Override
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
+    public static void registrar(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToServer(TYPE, STREAM_CODEC, MandoPayload::manejar);
+    }
+
+    private static void manejar(MandoPayload msg, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp) || !sp.level().isLoaded(msg.pos())
+                    || sp.distanceToSqr(msg.pos().getCenter()) > 64)
+                return;
+            var be = sp.level().getBlockEntity(msg.pos());
+            if (be instanceof NucleoBlockEntity n)
+                n.boton(sp, msg.accion());
+            else if (be instanceof CentroMandoBlockEntity c)
+                c.orden(msg.torreta().equals(msg.pos()) ? null : msg.torreta(), msg.accion());
+        });
+    }
+}
