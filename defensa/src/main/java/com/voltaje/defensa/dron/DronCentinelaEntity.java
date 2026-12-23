@@ -207,8 +207,14 @@ public class DronCentinelaEntity extends Entity {
         Vec3 v = getDeltaMovement().scale(0.8).add(quiere.scale(0.2));
         if (l < 0.3)
             v = d.scale(0.5);
+        Vec3 sitio = position().add(v);
+        // no se mete donde el mundo está parado: se quedaría allí colgado
+        if (level() instanceof ServerLevel server && !server.isPositionEntityTicking(BlockPos.containing(sitio.add(v.scale(20))))) {
+            setDeltaMovement(Vec3.ZERO);
+            return;
+        }
         setDeltaMovement(v);
-        setPos(position().add(v));
+        setPos(sitio);
         if (v.horizontalDistanceSqr() > 1e-3)
             setYRot((float) Math.toDegrees(Math.atan2(-v.x, v.z)));
     }

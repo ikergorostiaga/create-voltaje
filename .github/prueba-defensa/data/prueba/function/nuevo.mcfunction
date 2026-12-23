@@ -40,9 +40,9 @@ data merge block 0 -61 -50 {Energy:6000}
 fill -1 -60 -51 1 -57 -49 glass
 fill 0 -60 -50 0 -58 -50 air
 # dron
-setblock 100 -60 0 voltaje_defensa:hangar_dron
-data merge block 100 -60 0 {Energy:100000}
-summon zombie 110 -60 0 {NoAI:1b,Tags:["dron"]}
+setblock 80 -60 -40 voltaje_defensa:hangar_dron
+data merge block 80 -60 -40 {Energy:100000}
+summon zombie 90 -60 -40 {NoAI:1b,Tags:["dron"]}
 # señuelo
 setblock 50 -60 0 voltaje_defensa:senuelo
 data merge block 50 -60 0 {Energy:50000}
