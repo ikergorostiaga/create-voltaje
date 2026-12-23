@@ -41,13 +41,25 @@ Create: Voltaje, usa su misma energía y tiene su propia pestaña del creativo.
 - **Barreras**: muro blindado (se agrieta, se repara con un lingote), puerta blindada, portón blindado (hasta 5x5), muro de
   energía entre dos postes, pinchos eléctricos, alambrada eléctrica y tres minas.
 - **Dron centinela** con su hangar, y **Señuelo** que engaña a los enemigos.
-- **Enemigos propios**: Taladrador (agujerea los muros) y Escudero (burbuja que para las balas).
+- **Enemigos propios**: Taladrador (agujerea los muros), Escudero (burbuja que para las balas), Médico (cura a los demás),
+  Saboteador (apaga las torretas) y un tercer jefe, el **Gusano de acero**, que va por debajo del suelo y salta.
+- **Dificultad y noches especiales**: el nivel se elige en el núcleo; desde la oleada 3 puede haber niebla, meteoritos o luna roja
+  (el doble de enemigos).
+- **Tienda del núcleo**: munición, mejoras y tres objetos exclusivos a cambio de chatarra de asedio.
+- **Mecha** y **Tanque** (dos plazas: conductor y artillero): se cargan y se reparan encima de la **Estación blindada**.
+- **Cuartel de robots**: monta soldados que hacen guardia, patrullan la ruta de un plano o te siguen.
+- **Silo de misiles**: multibloque de 3x3x4 con textura unida; el objetivo se elige en un mapa y la cabeza puede ser explosiva,
+  incendiaria o nuclear.
+- **Torreta para trenes**: dispara montada en los trenes y en cualquier cosa de Create que se mueva.
+- **Cámaras y monitor**: se ve en directo cada punto de la base, y avisa con redstone.
+- **Granadas** (explosiva, congelante, eléctrica y de gravedad) y **Escudo eléctrico de mano**, que devuelve los disparos.
+- **Búnker**: cristal blindado, aspillera, trampilla y rejilla.
 - **Radar de base** y **Centro de mando** para verlo y manejarlo todo.
 
 El código está en `defensa/src/main/java/com/voltaje/defensa/`. Las texturas, sonidos y datos se hacen con
-`herramientas/texturas/arte_defensa.py`, `arte_defensa_v2.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
+`herramientas/texturas/arte_defensa.py`, `arte_defensa_v2.py` a `arte_defensa_v5.py`, `iconos_vehiculos.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
 `herramientas/datos_defensa.py` y `herramientas/ponder/estructuras_defensa.py`; `herramientas/validar_defensa.py` revisa que no
-falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`).
+falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`), y abre el juego para hacer fotos (`.github/escena-defensa`).
 
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").
