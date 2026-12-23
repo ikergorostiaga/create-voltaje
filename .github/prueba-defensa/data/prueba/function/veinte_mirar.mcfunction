@@ -22,6 +22,7 @@ execute if block 200 -60 230 voltaje:estacion_tubo[activa=true] run say OK la es
 execute unless block 200 -60 230 voltaje:estacion_tubo[activa=true] run say FALLO la estación tiene energía
 execute if entity @e[tag=viaja,x=218,y=-61,z=230,dx=5,dy=3,dz=5] run say OK el que viaja sale por la otra estación
 execute unless entity @e[tag=viaja,x=218,y=-61,z=230,dx=5,dy=3,dz=5] run say FALLO el que viaja sale por la otra estación
+execute unless entity @e[tag=viaja,x=218,y=-61,z=230,dx=5,dy=3,dz=5] run data get entity @e[tag=viaja,limit=1] Pos
 execute unless entity @e[type=voltaje:viajero] run say OK no queda ningún viajero suelto
 execute if entity @e[type=voltaje:viajero] run say FALLO no queda ningún viajero suelto
 setblock 202 -60 209 air

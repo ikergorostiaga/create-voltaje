@@ -633,6 +633,15 @@ El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta
 - **Pantalla LED**: texto de colores que se desliza; varias juntas forman una pantalla grande.
 - **Foco**: haz de luz que ilumina hasta 24 bloques lejos; se tiñe con tintes.
 
+## Tubos para viajar, nevera, tele y música (v0.20)
+- **Tubos de viaje**: pon una **Estación de tubos** en cada sitio, dales nombre y energía y únelas con **Tubo de viaje**
+  (rectas, curvas y cruces). Entra en una, elige el destino y sales volando por dentro del cristal. El viaje gasta 15 FE por
+  bloque. Si el tubo está roto, sales disparado por el agujero.
+- **Nevera**: 36 montones de comida y bebida, y se llena con tolvas y tubos. Agachado y clic derecho: comes sin abrirla, y si
+  tiene energía lo que comes así llena más.
+- **Tele**: varias juntas forman una sola pantalla. Seis canales; se enciende con clic o con redstone.
+- **Equipo de sonido** y **Altavoces**: hasta 9 discos en orden o al azar, y la música suena en todos los altavoces cercanos.
+
 ## Tumba
 Al morir, tus cosas se guardan en una **Tumba** donde caíste (el chat te dice las coordenadas). Clic derecho en ella te
 lo devuelve todo y te vuelve a poner la armadura. Nadie más puede romperla. Se puede quitar en la configuración.

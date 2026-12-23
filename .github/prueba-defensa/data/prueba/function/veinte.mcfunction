@@ -21,7 +21,7 @@ fill 200 -59 230 200 -56 230 voltaje:tubo_viaje
 fill 201 -56 230 220 -56 230 voltaje:tubo_viaje
 fill 220 -59 230 220 -57 230 voltaje:tubo_viaje
 data merge block 200 -60 230 {Energy:50000,Nombre:"Casa"}
-summon voltaje:viajero 200 -60 230 {Camino:[L;54975582334916L,54975582334920L,60473140473800L,60473140473796L],Passengers:[{id:"minecraft:villager",Tags:["viaja"]}]}
+summon voltaje:viajero 200 -60 230 {Camino:[L;54975582334916L,54975582334920L,60473140473800L,60473140473796L],Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["viaja"]}]}
 schedule function prueba:veinte_pronto 1s
 schedule function prueba:veinte_mirar 6s
 schedule function prueba:veinte_calla 7s

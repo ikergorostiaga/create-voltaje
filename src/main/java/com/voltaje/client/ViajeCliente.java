@@ -9,6 +9,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -44,6 +45,8 @@ public final class ViajeCliente {
             rumbo = v.giro(p.getYRot());
             porGirar = Mth.wrapDegrees(rumbo - p.getYRot());
             mc.getSoundManager().play(new Viento(v));
+            // dentro del tubo no se puede bajar: fuera el aviso de "pulsa para bajarte"
+            mc.gui.setOverlayMessage(Component.empty(), false);
         }
         float nuevo = v.giro(rumbo);
         porGirar += Mth.wrapDegrees(nuevo - rumbo);
