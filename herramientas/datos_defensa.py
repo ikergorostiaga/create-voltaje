@@ -31,7 +31,8 @@ def propio(*nombres):
 # ------------------------------------------------------------ daño de las torretas
 escribir(f'{MOD}/damage_type/torreta.json', {'message_id': 'torreta', 'scaling': 'never', 'exhaustion': 0.0})
 escribir(f'{MOD}/damage_type/perforante.json', {'message_id': 'perforante', 'scaling': 'never', 'exhaustion': 0.0})
-etiqueta('minecraft/tags/damage_type/no_knockback.json', propio('torreta', 'perforante'))
+escribir(f'{MOD}/damage_type/disparo.json', {'message_id': 'disparo', 'scaling': 'never', 'exhaustion': 0.1})
+etiqueta('minecraft/tags/damage_type/no_knockback.json', propio('torreta', 'perforante', 'disparo'))
 etiqueta('minecraft/tags/damage_type/bypasses_armor.json', propio('perforante'))
 
 # ------------------------------------------------------------ botín
@@ -184,6 +185,23 @@ forma('misil_incendiario', [' A ', 'FTF', 'HXH'], {'A': ACE, 'F': 'minecraft:fir
 forma('misil_nuclear', ['AUA', 'UTU', 'HXH'], {'A': ACE, 'U': 'voltaje:lingote_uranio', 'T': TNT, 'H': HIE, 'X': CIR}, 'equipment')
 forma('torreta_tren', [' T ', 'LXL', ' C '], {'T': f'{MOD}:torreta_ametralladora', 'L': LAT, 'X': CIR, 'C': 'create:railway_casing'})
 
+# 0.4.0
+PREC, BAP = 'create:precision_mechanism', 'voltaje:bateria_portatil'
+CHA = f'{MOD}:chatarra_asedio'
+CUE, LAN = 'minecraft:leather', 'minecraft:green_wool'
+forma('helicoptero', ['PPP', 'GXM', 'ABA'], {'P': 'create:propeller', 'G': f'{MOD}:torreta_ametralladora', 'X': PREC, 'M': f'{MOD}:torreta_antiaerea',
+                                             'A': 'voltaje:bloque_acero', 'B': BAT}, 'equipment')
+forma('submarino', ['LGL', 'TXP', 'ABA'], {'L': LAT, 'G': f'{MOD}:cristal_blindado', 'T': DIS, 'X': PREC, 'P': 'create:propeller', 'A': 'voltaje:bloque_acero', 'B': BAT}, 'equipment')
+forma('torpedo', ['A', 'M', 'P'], {'A': ACE, 'M': f'{MOD}:misil', 'P': 'create:propeller'}, 'equipment', 3)
+forma('pistola', ['AA', ' X'], {'A': ACE, 'X': CIR}, 'equipment')
+forma('fusil', ['LAA', 'CXH', ' C '], {'L': 'minecraft:spyglass', 'A': ACE, 'X': PREC, 'H': HIE, 'C': CUE}, 'equipment')
+forma('escopeta', ['AAA', 'TXH'], {'A': ACE, 'T': '#minecraft:planks', 'X': CIR, 'H': HIE}, 'equipment')
+forma('lanzacohetes', ['HAA', ' XC', 'HAA'], {'H': HIE, 'A': ACE, 'X': PREC, 'C': CUE}, 'equipment')
+forma('camuflaje_capucha', ['TXT', 'TGT'], {'T': LAN, 'X': CIR, 'G': 'minecraft:glass_pane'}, 'equipment')
+forma('camuflaje_chaqueta', ['TBT', 'TXT', 'TET'], {'T': LAN, 'B': BAP, 'X': CIR, 'E': 'minecraft:ender_eye'}, 'equipment')
+forma('camuflaje_pantalones', ['TXT', 'T T', 'T T'], {'T': LAN, 'X': CIR}, 'equipment')
+forma('camuflaje_botas', ['T T', 'C C'], {'T': LAN, 'C': CUE}, 'equipment')
+
 # ------------------------------------------------------------ logros
 TIENE = 'tiene'
 LOGROS = [
@@ -260,6 +278,15 @@ LOGROS = [
      ('Lanza un misil desde un silo', 'Launch a missile from a silo'), None),
     ('misil_nuclear', 'misil_silo', 'misil_nuclear', 'challenge', ('Me he convertido en la muerte', 'Now I Am Become Death'),
      ('Lanza un misil nuclear', 'Launch a nuclear missile'), None),
+    # 0.4.0
+    ('helicoptero', 'tanque', 'helicoptero', 'goal', ('Desde las alturas', 'Get to the Chopper'),
+     ('Fabrica un helicóptero de combate', 'Craft a combat helicopter'), ['helicoptero']),
+    ('submarino', 'tanque', 'submarino', 'goal', ('Inmersión, inmersión', 'Dive, Dive!'),
+     ('Fabrica un submarino', 'Craft a submarine'), ['submarino']),
+    ('armas', 'tripulada', 'fusil', 'task', ('Armado hasta los dientes', 'Armed to the Teeth'),
+     ('Fabrica las cuatro armas de mano', 'Craft all four handheld weapons'), ['pistola', 'fusil', 'escopeta', 'lanzacohetes']),
+    ('camuflaje', 'armas', 'camuflaje_capucha', 'goal', ('Ahora me ves...', 'Now You See Me...'),
+     ('Haz que tres enemigos te pierdan de vista a la vez', 'Make three enemies lose sight of you at once'), None),
 ]
 
 
@@ -418,6 +445,45 @@ NOMBRES = {
     'death.attack.perforante': ('A %1$s le acertaron desde muy lejos', '%1$s was shot from very far away'),
     'death.attack.perforante.player': ('A %1$s le acertaron desde muy lejos mientras huía de %2$s',
                                        '%1$s was shot from very far away while trying to escape %2$s'),
+    # 0.4.0
+    'key.categories.voltaje_defensa': ('Voltaje: Defensa', 'Voltaje: Defense'),
+    'key.voltaje_defensa.bajar': ('Bajar (helicóptero y submarino)', 'Descend (helicopter and submarine)'),
+    'key.voltaje_defensa.recargar': ('Recargar el arma', 'Reload weapon'),
+    'item.helicoptero': ('Helicóptero de combate', 'Combat Helicopter'),
+    'item.submarino': ('Submarino', 'Submarine'),
+    'item.torpedo': ('Torpedo', 'Torpedo'),
+    'item.pistola': ('Pistola', 'Pistol'),
+    'item.fusil': ('Fusil de asalto', 'Assault Rifle'),
+    'item.escopeta': ('Escopeta', 'Shotgun'),
+    'item.lanzacohetes': ('Lanzacohetes', 'Rocket Launcher'),
+    'item.camuflaje_capucha': ('Capucha de camuflaje', 'Camouflage Hood'),
+    'item.camuflaje_chaqueta': ('Chaqueta de camuflaje', 'Camouflage Jacket'),
+    'item.camuflaje_pantalones': ('Pantalones de camuflaje', 'Camouflage Pants'),
+    'item.camuflaje_botas': ('Botas de camuflaje', 'Camouflage Boots'),
+    'entity.helicoptero': ('Helicóptero de combate', 'Combat Helicopter'),
+    'entity.submarino': ('Submarino', 'Submarine'),
+    'entity.torpedo': ('Torpedo', 'Torpedo'),
+    'subtitles.helicoptero': ('Un helicóptero vuela', 'Helicopter flies'),
+    'subtitles.submarino': ('Un submarino navega', 'Submarine hums'),
+    'subtitles.sonar': ('Suena el sonar', 'Sonar pings'),
+    'subtitles.torpedo': ('Sale un torpedo', 'Torpedo launches'),
+    'subtitles.pistola': ('Disparo de pistola', 'Pistol fires'),
+    'subtitles.fusil': ('Disparos de fusil', 'Rifle fires'),
+    'subtitles.escopeta': ('Disparo de escopeta', 'Shotgun fires'),
+    'subtitles.recarga': ('Alguien recarga un arma', 'Weapon reloads'),
+    'subtitles.prensa_trampa': ('Una prensa aplasta', 'Crusher slams'),
+    'subtitles.suelo_falso': ('Un suelo falso se abre', 'False floor opens'),
+    'subtitles.puente': ('Un puente levadizo se mueve', 'Drawbridge moves'),
+    'subtitles.alarma_panico': ('Suena la alarma', 'Alarm blares'),
+    'subtitles.boton_panico': ('Pulsan el botón del pánico', 'Panic button pressed'),
+    'subtitles.capsula': ('Se despliega un búnker', 'Bunker unfolds'),
+    'subtitles.paracaidas': ('Se abre un paracaídas', 'Parachute opens'),
+    'subtitles.titan': ('El Titán ruge', 'Titan roars'),
+    'subtitles.titan_paso': ('El Titán camina', 'Titan stomps'),
+    'subtitles.titan_rayo': ('El Titán dispara su rayo', 'Titan fires its beam'),
+    'subtitles.torreta_enemiga': ('Dispara una torreta enemiga', 'Enemy turret fires'),
+    'death.attack.disparo': ('%1$s recibió un disparo', '%1$s was shot'),
+    'death.attack.disparo.player': ('%1$s recibió un disparo de %2$s', '%1$s was shot by %2$s'),
     'death.attack.torreta': ('%1$s se acercó demasiado a una torreta', '%1$s got too close to a turret'),
     'death.attack.torreta.player': ('%1$s se acercó demasiado a una torreta mientras huía de %2$s',
                                     '%1$s got too close to a turret while trying to escape %2$s'),

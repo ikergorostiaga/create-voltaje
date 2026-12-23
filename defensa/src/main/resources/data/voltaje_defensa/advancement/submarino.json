@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:tanque",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:submarino"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.submarino.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.submarino.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "submarino": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:submarino"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "submarino"
+    ]
+  ]
+}

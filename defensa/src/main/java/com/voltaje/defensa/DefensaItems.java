@@ -1,6 +1,9 @@
 package com.voltaje.defensa;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
+import com.voltaje.defensa.arma.ArmaItem;
+import com.voltaje.defensa.arma.TipoArma;
+import com.voltaje.defensa.camuflaje.CamuflajeItem;
 import com.voltaje.defensa.cuartel.BalizaRefuerzosItem;
 import com.voltaje.defensa.cuartel.PlanoPatrullaItem;
 import com.voltaje.defensa.escudo.EscudoElectricoItem;
@@ -10,6 +13,7 @@ import com.voltaje.defensa.nucleo.MedallaItem;
 import com.voltaje.defensa.orbital.MandoOrbitalItem;
 import com.voltaje.defensa.vehiculo.VehiculoItem;
 
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
@@ -44,6 +48,22 @@ public class DefensaItems {
     public static final ItemEntry<GranadaItem> GRANADA_GRAVEDAD = granada("granada_gravedad", TipoGranada.GRAVEDAD,
             "Clic derecho para lanzarla", "Junta a los enemigos en un punto durante 5 segundos y estalla");
 
+    // ---------------------------------------------------------------- armas de mano y traje de camuflaje
+
+    public static final ItemEntry<ArmaItem> PISTOLA = arma("pistola", TipoArma.PISTOLA, "Ligera y precisa");
+    public static final ItemEntry<ArmaItem> FUSIL = arma("fusil", TipoArma.FUSIL, "Dispara sin parar mientras aprietas");
+    public static final ItemEntry<ArmaItem> ESCOPETA = arma("escopeta", TipoArma.ESCOPETA, "De cerca no hay quien la aguante");
+    public static final ItemEntry<ArmaItem> LANZACOHETES = arma("lanzacohetes", TipoArma.LANZACOHETES, "Estalla sin romper bloques ni herirte");
+
+    public static final ItemEntry<CamuflajeItem> CAMUFLAJE_CAPUCHA = VoltajeDefensa.REGISTRATE
+            .item("camuflaje_capucha", p -> new CamuflajeItem(ArmorItem.Type.HELMET, p)).register();
+    public static final ItemEntry<CamuflajeItem.Chaqueta> CAMUFLAJE_CHAQUETA = VoltajeDefensa.REGISTRATE
+            .item("camuflaje_chaqueta", p -> new CamuflajeItem.Chaqueta(ArmorItem.Type.CHESTPLATE, p)).register();
+    public static final ItemEntry<CamuflajeItem> CAMUFLAJE_PANTALONES = VoltajeDefensa.REGISTRATE
+            .item("camuflaje_pantalones", p -> new CamuflajeItem(ArmorItem.Type.LEGGINGS, p)).register();
+    public static final ItemEntry<CamuflajeItem> CAMUFLAJE_BOTAS = VoltajeDefensa.REGISTRATE
+            .item("camuflaje_botas", p -> new CamuflajeItem(ArmorItem.Type.BOOTS, p)).register();
+
     // ---------------------------------------------------------------- escudo y vehículos
 
     public static final ItemEntry<EscudoElectricoItem> ESCUDO_ELECTRICO = VoltajeDefensa.REGISTRATE
@@ -65,6 +85,25 @@ public class DefensaItems {
                     "Agachado y clic derecho para recogerlo"))
             .properties(p -> p.rarity(Rarity.RARE).fireResistant())
             .register();
+
+    public static final ItemEntry<VehiculoItem> HELICOPTERO = VoltajeDefensa.REGISTRATE
+            .item("helicoptero", p -> new VehiculoItem(p, () -> DefensaRegistro.HELICOPTERO.get(), 800_000,
+                    "Clic derecho en el suelo para ponerlo, y en él para subirte: caben 4",
+                    "Salto para subir y Control para bajar; va hacia donde miras",
+                    "Clic izquierdo, ametralladora (balas); clic derecho, cohetes (misiles)",
+                    "Agachado y clic derecho para recogerlo"))
+            .properties(p -> p.rarity(Rarity.RARE).fireResistant())
+            .register();
+    public static final ItemEntry<VehiculoItem> SUBMARINO = VoltajeDefensa.REGISTRATE
+            .item("submarino", p -> new VehiculoItem(p, () -> DefensaRegistro.SUBMARINO.get(), 600_000,
+                    "Clic derecho en el agua para ponerlo, y en él para subirte: caben 2",
+                    "Salto para subir y Control para bajar. Dentro se respira",
+                    "Clic izquierdo, ametralladora (balas); clic derecho, torpedos",
+                    "Agachado y clic derecho para recogerlo").acuatico())
+            .properties(p -> p.rarity(Rarity.RARE).fireResistant())
+            .register();
+    public static final ItemEntry<ItemConTexto> TORPEDO = texto("torpedo", "Munición del submarino",
+            "Persigue a los monstruos del agua y estalla");
 
     public static final ItemEntry<ItemConTexto> CHATARRA_ASEDIO = texto("chatarra_asedio", "La sueltan las oleadas que superas",
             "Compra con ella en la tienda del núcleo, o fabrica mejoras de daño");
@@ -126,6 +165,10 @@ public class DefensaItems {
 
     private static ItemEntry<ItemConTexto> misil(String nombre, Rarity rareza, String... lineas) {
         return VoltajeDefensa.REGISTRATE.item(nombre, (Item.Properties p) -> new ItemConTexto(p, lineas)).properties(p -> p.stacksTo(16).rarity(rareza)).register();
+    }
+
+    private static ItemEntry<ArmaItem> arma(String nombre, TipoArma tipo, String... lineas) {
+        return VoltajeDefensa.REGISTRATE.item(nombre, (Item.Properties p) -> new ArmaItem(p, tipo, lineas)).properties(p -> p.rarity(Rarity.UNCOMMON)).register();
     }
 
     private static ItemEntry<GranadaItem> granada(String nombre, TipoGranada tipo, String... lineas) {

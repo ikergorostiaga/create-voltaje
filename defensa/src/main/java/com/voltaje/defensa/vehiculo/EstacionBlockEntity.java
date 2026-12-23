@@ -21,13 +21,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
-/** La estación: carga y repara al mecha o al tanque que esté encima o pegado a ella. */
+/** La estación: carga y repara al vehículo que esté encima o pegado a ella (al submarino, también debajo del agua). */
 public class EstacionBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, TieneEnergia {
 
     private static final int CARGA = 2_000, FE_POR_VIDA = 400;
+    private static final String[] NOMBRES = { "", "Mecha", "Tanque", "Helicóptero", "Submarino" };
 
     private final MotorEnergyStorage energy = new MotorEnergyStorage(200_000, 10_000);
-    /** Para las gafas y el dibujo: qué hay (0 nada, 1 mecha, 2 tanque) y cómo está. */
+    /** Para las gafas y el dibujo: qué hay (0 nada; si no, {@link VehiculoBlindado#tipo}) y cómo está. */
     private int hay = 0, bateria = 0, blindaje = 0;
     private int reloj = 0;
 
@@ -71,7 +72,7 @@ public class EstacionBlockEntity extends SmartBlockEntity implements IHaveGoggle
             return;
         ServerLevel server = (ServerLevel) level;
         int antes = hay * 10_000 + bateria * 100 + blindaje;
-        VehiculoBlindado v = level.getEntitiesOfClass(VehiculoBlindado.class, new AABB(worldPosition).inflate(1.5, 1, 1.5)).stream()
+        VehiculoBlindado v = level.getEntitiesOfClass(VehiculoBlindado.class, new AABB(worldPosition).inflate(1.5, 1.5, 1.5)).stream()
                 .min(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(worldPosition.getCenter()))).orElse(null);
         boolean trabaja = false;
         if (v == null)
@@ -85,7 +86,7 @@ public class EstacionBlockEntity extends SmartBlockEntity implements IHaveGoggle
                 energy.consume(cura * FE_POR_VIDA);
             }
             trabaja = pasa > 0 || cura > 0;
-            hay = v instanceof MechaEntity ? 1 : 2;
+            hay = v.tipo();
             bateria = (int) (100L * v.getEnergia() / v.capacidad());
             blindaje = 100 * v.getVida() / v.vidaMaxima();
             if (trabaja && level.getGameTime() % 20 < 10)
@@ -101,9 +102,9 @@ public class EstacionBlockEntity extends SmartBlockEntity implements IHaveGoggle
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean agachado) {
         tooltip.add(Component.literal("    Estación de carga blindada").withStyle(ChatFormatting.WHITE));
         if (hay == 0)
-            tooltip.add(Component.literal("    Pon encima un mecha o un tanque").withStyle(ChatFormatting.GOLD));
+            tooltip.add(Component.literal("    Pon encima (o pegado) un mecha, tanque, helicóptero o submarino").withStyle(ChatFormatting.GOLD));
         else {
-            tooltip.add(Component.literal("    " + (hay == 1 ? "Mecha" : "Tanque") + ": batería " + bateria + "%").withStyle(ChatFormatting.GREEN));
+            tooltip.add(Component.literal("    " + NOMBRES[hay] + ": batería " + bateria + "%").withStyle(ChatFormatting.GREEN));
             tooltip.add(Component.literal("    Blindaje: " + blindaje + "%").withStyle(ChatFormatting.GREEN));
         }
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + energy.getMaxEnergyStored() + " FE").withStyle(ChatFormatting.GRAY));

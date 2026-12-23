@@ -1,0 +1,74 @@
+{
+  "parent": "voltaje_defensa:tripulada",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:fusil"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.armas.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.armas.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "pistola": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:pistola"
+          }
+        ]
+      }
+    },
+    "fusil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:fusil"
+          }
+        ]
+      }
+    },
+    "escopeta": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:escopeta"
+          }
+        ]
+      }
+    },
+    "lanzacohetes": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:lanzacohetes"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pistola"
+    ],
+    [
+      "fusil"
+    ],
+    [
+      "escopeta"
+    ],
+    [
+      "lanzacohetes"
+    ]
+  ]
+}

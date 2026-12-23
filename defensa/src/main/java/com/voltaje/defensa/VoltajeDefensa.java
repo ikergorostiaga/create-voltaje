@@ -57,9 +57,11 @@ public class VoltajeDefensa {
                             output.accept(b.get());
                         for (var i : java.util.List.of(DefensaItems.BALAS, DefensaItems.PROYECTIL_MORTERO, DefensaItems.MISIL,
                                 DefensaItems.BALA_PERFORANTE, DefensaItems.OBUS, DefensaItems.MISIL_EXPLOSIVO, DefensaItems.MISIL_INCENDIARIO,
-                                DefensaItems.MISIL_NUCLEAR, DefensaItems.GRANADA_EXPLOSIVA, DefensaItems.GRANADA_CONGELANTE,
-                                DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD, DefensaItems.ESCUDO_ELECTRICO, DefensaItems.MECHA,
-                                DefensaItems.TANQUE, DefensaItems.MANDO_ORBITAL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS,
+                                DefensaItems.MISIL_NUCLEAR, DefensaItems.TORPEDO, DefensaItems.GRANADA_EXPLOSIVA, DefensaItems.GRANADA_CONGELANTE,
+                                DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD, DefensaItems.PISTOLA, DefensaItems.FUSIL, DefensaItems.ESCOPETA, DefensaItems.LANZACOHETES,
+                                DefensaItems.CAMUFLAJE_CAPUCHA, DefensaItems.CAMUFLAJE_CHAQUETA, DefensaItems.CAMUFLAJE_PANTALONES, DefensaItems.CAMUFLAJE_BOTAS,
+                                DefensaItems.ESCUDO_ELECTRICO, DefensaItems.MECHA,
+                                DefensaItems.TANQUE, DefensaItems.HELICOPTERO, DefensaItems.SUBMARINO, DefensaItems.MANDO_ORBITAL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS,
                                 DefensaItems.PLACA_NUCLEO, DefensaItems.MEJORA_DANO, DefensaItems.CHATARRA_ASEDIO, DefensaItems.MEDALLA_DEFENSOR,
                                 DefensaItems.HUEVO_TALADRADOR, DefensaItems.HUEVO_ESCUDERO, DefensaItems.HUEVO_MEDICO, DefensaItems.HUEVO_SABOTEADOR,
                                 DefensaItems.HUEVO_COLOSO, DefensaItems.HUEVO_DIRIGIBLE, DefensaItems.HUEVO_GUSANO))

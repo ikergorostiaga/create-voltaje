@@ -286,5 +286,176 @@
       }
     ],
     "subtitle": "subtitles.voltaje_defensa.nuclear"
+  },
+  "helicoptero": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:helicoptero",
+        "attenuation_distance": 72
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.helicoptero"
+  },
+  "submarino": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:submarino",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.submarino"
+  },
+  "sonar": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:sonar",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.sonar"
+  },
+  "torpedo": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:torpedo",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.torpedo"
+  },
+  "pistola": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:pistola",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.pistola"
+  },
+  "fusil": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:fusil",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.fusil"
+  },
+  "escopeta": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:escopeta",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.escopeta"
+  },
+  "recarga": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:recarga",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.recarga"
+  },
+  "prensa_trampa": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:prensa_trampa",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.prensa_trampa"
+  },
+  "suelo_falso": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:suelo_falso",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.suelo_falso"
+  },
+  "puente": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:puente",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.puente"
+  },
+  "alarma_panico": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:alarma_panico",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.alarma_panico"
+  },
+  "boton_panico": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:boton_panico",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.boton_panico"
+  },
+  "capsula": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:capsula",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.capsula"
+  },
+  "paracaidas": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:paracaidas",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.paracaidas"
+  },
+  "titan": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:titan",
+        "attenuation_distance": 200
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.titan"
+  },
+  "titan_paso": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:titan_paso",
+        "attenuation_distance": 72
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.titan_paso"
+  },
+  "titan_rayo": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:titan_rayo",
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.titan_rayo"
+  },
+  "torreta_enemiga": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:torreta_enemiga",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.torreta_enemiga"
   }
 }

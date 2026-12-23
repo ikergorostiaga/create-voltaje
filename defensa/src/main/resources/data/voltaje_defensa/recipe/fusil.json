@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LAA",
+    "CXH",
+    " C "
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:spyglass"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:fusil",
+    "count": 1
+  }
+}

@@ -79,6 +79,11 @@ public class TanqueEntity extends VehiculoBlindado {
     }
 
     @Override
+    public int tipo() {
+        return VehiculoBlindado.TANQUE;
+    }
+
+    @Override
     public float maxUpStep() {
         return 1.1f;
     }

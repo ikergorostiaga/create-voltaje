@@ -33,6 +33,10 @@ public final class Danos {
     public static final ResourceKey<DamageType> PERFORANTE = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "perforante"));
 
+    /** El de las armas de mano: lleva el nombre del que dispara. */
+    public static final ResourceKey<DamageType> DISPARO = ResourceKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "disparo"));
+
     private Danos() {
     }
 
@@ -48,6 +52,13 @@ public final class Danos {
     /** Como {@link #golpear}, pero sin que la armadura quite nada. */
     public static void perforar(ServerLevel level, LivingEntity e, float dano, @Nullable UUID dueno) {
         golpear(level, e, dano, dueno, level.damageSources().source(PERFORANTE));
+    }
+
+    /** Un disparo de alguien (con su nombre, para que los enemigos vayan a por él). */
+    public static void disparo(ServerLevel level, LivingEntity e, float dano, LivingEntity quien) {
+        e.invulnerableTime = 0;
+        e.hurt(level.damageSources().source(DISPARO, quien), dano);
+        e.invulnerableTime = 0;
     }
 
     private static void golpear(ServerLevel level, LivingEntity e, float dano, @Nullable UUID dueno, DamageSource tipo) {

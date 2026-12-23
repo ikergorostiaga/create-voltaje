@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HAA",
+    " XC",
+    "HAA"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:lanzacohetes",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TBT",
+    "TXT",
+    "TET"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:green_wool"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:camuflaje_chaqueta",
+    "count": 1
+  }
+}

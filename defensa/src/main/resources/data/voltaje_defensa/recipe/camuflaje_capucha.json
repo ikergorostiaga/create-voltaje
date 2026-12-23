@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TXT",
+    "TGT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:green_wool"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:camuflaje_capucha",
+    "count": 1
+  }
+}

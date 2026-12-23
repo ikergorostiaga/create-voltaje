@@ -15,10 +15,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** El cohete del mecha: sale recto hacia donde se apunta, acelera y estalla. Solo hiere a los enemigos y no rompe bloques. */
+/** El cohete del mecha, del helicóptero y del lanzacohetes: sale recto hacia donde se apunta, acelera y estalla. Solo hiere a los enemigos y no rompe bloques. */
 public class CoheteEntity extends Projectile {
 
     private static final float RADIO = 4, DANO = 28;
+    private float dano = DANO;
 
     public CoheteEntity(EntityType<? extends CoheteEntity> type, Level level) {
         super(type, level);
@@ -26,6 +27,11 @@ public class CoheteEntity extends Projectile {
     }
 
     void lanzar(Vec3 desde, Vec3 hasta, LivingEntity quien) {
+        lanzar(desde, hasta, quien, DANO);
+    }
+
+    public void lanzar(Vec3 desde, Vec3 hasta, LivingEntity quien, float dano) {
+        this.dano = dano;
         setOwner(quien);
         setPos(desde);
         setDeltaMovement(hasta.subtract(desde).normalize().scale(0.8));
@@ -55,7 +61,7 @@ public class CoheteEntity extends Projectile {
         HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
         if (level() instanceof ServerLevel server && (hit.getType() != HitResult.Type.MISS || tickCount > 60)) {
             Vec3 c = hit.getType() != HitResult.Type.MISS ? hit.getLocation() : position();
-            Danos.explosion(server, c, RADIO, DANO, getOwner() == null ? null : getOwner().getUUID());
+            Danos.explosion(server, c, RADIO, dano, getOwner() == null ? null : getOwner().getUUID());
             Danos.efectoExplosion(server, c, 1.1f);
             discard();
             return;

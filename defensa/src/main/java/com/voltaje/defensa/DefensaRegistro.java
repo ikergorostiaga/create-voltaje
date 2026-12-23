@@ -1,7 +1,10 @@
 package com.voltaje.defensa;
 
+import java.util.EnumMap;
+import java.util.List;
 import java.util.function.Supplier;
 
+import com.mojang.serialization.Codec;
 import com.voltaje.TieneEnergia;
 import com.voltaje.VoltajeComponents;
 import com.voltaje.defensa.canon.BaseCanonBlock;
@@ -28,18 +31,27 @@ import com.voltaje.defensa.silo.ExplosionMisilEntity;
 import com.voltaje.defensa.silo.MisilSiloEntity;
 import com.voltaje.defensa.torreta.AsientoTorretaEntity;
 import com.voltaje.defensa.vehiculo.CoheteEntity;
+import com.voltaje.defensa.vehiculo.HelicopteroEntity;
 import com.voltaje.defensa.vehiculo.MechaEntity;
+import com.voltaje.defensa.vehiculo.SubmarinoEntity;
 import com.voltaje.defensa.vehiculo.TanqueEntity;
+import com.voltaje.defensa.vehiculo.TorpedoEntity;
 import com.voltaje.granja.MaquinaGranja;
 import com.voltaje.item.ObjetoConEnergia;
 
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -60,6 +72,26 @@ public class DefensaRegistro {
 
     public static final Supplier<MenuType<DefensaMenu>> MENU = MENUS.register("defensa",
             () -> IMenuTypeExtension.create(DefensaMenu::fromNetwork));
+
+    // ---------------------------------------------------------------- componentes y armaduras
+
+    private static final DeferredRegister.DataComponents COMPONENTES = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, VoltajeDefensa.MOD_ID);
+    private static final DeferredRegister<ArmorMaterial> ARMADURAS = DeferredRegister.create(Registries.ARMOR_MATERIAL, VoltajeDefensa.MOD_ID);
+
+    /** Las balas que le quedan a un arma en el cargador. */
+    public static final Supplier<DataComponentType<Integer>> MUNICION = COMPONENTES.registerComponentType("municion",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> CAMUFLAJE = ARMADURAS.register("camuflaje", () -> {
+        EnumMap<ArmorItem.Type, Integer> defensa = new EnumMap<>(ArmorItem.Type.class);
+        defensa.put(ArmorItem.Type.HELMET, 2);
+        defensa.put(ArmorItem.Type.CHESTPLATE, 4);
+        defensa.put(ArmorItem.Type.LEGGINGS, 3);
+        defensa.put(ArmorItem.Type.BOOTS, 1);
+        defensa.put(ArmorItem.Type.BODY, 4);
+        return new ArmorMaterial(defensa, 12, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.EMPTY,
+                List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "camuflaje"))), 0, 0);
+    });
 
     // ---------------------------------------------------------------- entidades
 
@@ -198,6 +230,31 @@ public class DefensaRegistro {
                     .fireImmune()
                     .build("tanque"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<HelicopteroEntity>> HELICOPTERO = ENTIDADES.register("helicoptero",
+            () -> EntityType.Builder.<HelicopteroEntity>of(HelicopteroEntity::new, MobCategory.MISC)
+                    .sized(2.4f, 2.9f)
+                    .clientTrackingRange(12)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .build("helicoptero"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SubmarinoEntity>> SUBMARINO = ENTIDADES.register("submarino",
+            () -> EntityType.Builder.<SubmarinoEntity>of(SubmarinoEntity::new, MobCategory.MISC)
+                    .sized(2.2f, 2.4f)
+                    .clientTrackingRange(10)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .build("submarino"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TorpedoEntity>> TORPEDO = ENTIDADES.register("torpedo",
+            () -> EntityType.Builder.<TorpedoEntity>of(TorpedoEntity::new, MobCategory.MISC)
+                    .sized(0.35f, 0.35f)
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .noSummon()
+                    .noSave()
+                    .build("torpedo"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<SoldadoEntity>> SOLDADO = ENTIDADES.register("soldado_robot",
             () -> EntityType.Builder.<SoldadoEntity>of(SoldadoEntity::new, MobCategory.MISC)
                     .sized(0.7f, 1.95f)
@@ -290,6 +347,25 @@ public class DefensaRegistro {
     public static final Supplier<SoundEvent> SON_LANZAMIENTO = sonido("lanzamiento");
     public static final Supplier<SoundEvent> SON_ESTALLIDO = sonido("estallido");
     public static final Supplier<SoundEvent> SON_NUCLEAR = sonido("nuclear");
+    public static final Supplier<SoundEvent> SON_HELICOPTERO = sonido("helicoptero");
+    public static final Supplier<SoundEvent> SON_SUBMARINO = sonido("submarino");
+    public static final Supplier<SoundEvent> SON_SONAR = sonido("sonar");
+    public static final Supplier<SoundEvent> SON_TORPEDO = sonido("torpedo");
+    public static final Supplier<SoundEvent> SON_PISTOLA = sonido("pistola");
+    public static final Supplier<SoundEvent> SON_FUSIL = sonido("fusil");
+    public static final Supplier<SoundEvent> SON_ESCOPETA = sonido("escopeta");
+    public static final Supplier<SoundEvent> SON_RECARGA = sonido("recarga");
+    public static final Supplier<SoundEvent> SON_PRENSA = sonido("prensa_trampa");
+    public static final Supplier<SoundEvent> SON_SUELO_FALSO = sonido("suelo_falso");
+    public static final Supplier<SoundEvent> SON_PUENTE = sonido("puente");
+    public static final Supplier<SoundEvent> SON_ALARMA = sonido("alarma_panico");
+    public static final Supplier<SoundEvent> SON_BOTON = sonido("boton_panico");
+    public static final Supplier<SoundEvent> SON_CAPSULA = sonido("capsula");
+    public static final Supplier<SoundEvent> SON_PARACAIDAS = sonido("paracaidas");
+    public static final Supplier<SoundEvent> SON_TITAN = sonido("titan");
+    public static final Supplier<SoundEvent> SON_TITAN_PASO = sonido("titan_paso");
+    public static final Supplier<SoundEvent> SON_TITAN_RAYO = sonido("titan_rayo");
+    public static final Supplier<SoundEvent> SON_TORRETA_ENEMIGA = sonido("torreta_enemiga");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre,
@@ -302,6 +378,8 @@ public class DefensaRegistro {
         ENTIDADES.register(bus);
         SONIDOS.register(bus);
         MENUS.register(bus);
+        COMPONENTES.register(bus);
+        ARMADURAS.register(bus);
         bus.addListener(DefensaRegistro::atributos);
         bus.addListener(DefensaRegistro::capacidades);
     }
@@ -378,5 +456,8 @@ public class DefensaRegistro {
         bateria(event, DefensaItems.ESCUDO_ELECTRICO.get());
         bateria(event, DefensaItems.MECHA.get());
         bateria(event, DefensaItems.TANQUE.get());
+        bateria(event, DefensaItems.HELICOPTERO.get());
+        bateria(event, DefensaItems.SUBMARINO.get());
+        bateria(event, DefensaItems.CAMUFLAJE_CHAQUETA.get());
     }
 }

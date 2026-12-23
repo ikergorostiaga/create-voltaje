@@ -31,7 +31,7 @@ todo = '\n'.join(java.values())
 fuente = next(t for p, t in java.items() if p.endswith('DefensaBlocks.java'))
 bloques = set(re.findall(r'(?:\.block|torreta|aparato|mina)\(\s*"([a-z0-9_]+)"', fuente))
 fuente = next(t for p, t in java.items() if p.endswith('DefensaItems.java'))
-objetos = set(re.findall(r'(?:\.item|= texto|= granada|= misil)\("([a-z0-9_]+)"', fuente))
+objetos = set(re.findall(r'(?:\.item|= texto|= granada|= misil|= arma)\("([a-z0-9_]+)"', fuente))
 registro = next(t for p, t in java.items() if p.endswith('DefensaRegistro.java'))
 sonidos = set(re.findall(r'sonido\("([a-z0-9_]+)"\)', registro))
 entidades = set(re.findall(r'ENTIDADES\.register\("([a-z0-9_]+)"', registro))
@@ -106,7 +106,7 @@ for n in sorted(bloques):
 for n in sorted((bloques - SIN_OBJETO) | objetos):
     modelo(f'{MOD}:item/{n}', 'objeto')
 for clave in ([f'block.{MOD}.{n}' for n in bloques] + [f'item.{MOD}.{n}' for n in objetos] + [f'entity.{MOD}.{n}' for n in entidades]
-              + [f'subtitles.{MOD}.{n}' for n in sonidos] + ['death.attack.torreta', 'death.attack.perforante', f'itemGroup.{MOD}']):
+              + [f'subtitles.{MOD}.{n}' for n in sonidos] + ['death.attack.torreta', 'death.attack.perforante', 'death.attack.disparo', f'itemGroup.{MOD}']):
     for f, d in lang.items():
         if clave not in d:
             err(f'falta {clave} en {f}')
@@ -150,7 +150,7 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
         if usadas != set(d['key']) or len({len(x) for x in d['pattern']}) != 1:
             err(f'{rel}: el patrón no cuadra con la clave')
     for n in re.findall(rf'"{MOD}:([a-z0-9_]+)"', txt):
-        if n not in bloques | objetos | entidades | {'torreta', 'perforante'}:
+        if n not in bloques | objetos | entidades | {'torreta', 'perforante', 'disparo'}:
             err(f'{rel} nombra {MOD}:{n}, que no existe')
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:

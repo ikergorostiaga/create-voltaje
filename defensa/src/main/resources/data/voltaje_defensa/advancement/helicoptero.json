@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:tanque",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:helicoptero"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.helicoptero.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.helicoptero.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "helicoptero": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:helicoptero"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "helicoptero"
+    ]
+  ]
+}

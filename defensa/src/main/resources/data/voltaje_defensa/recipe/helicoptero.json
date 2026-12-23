@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PPP",
+    "GXM",
+    "ABA"
+  ],
+  "key": {
+    "P": {
+      "item": "create:propeller"
+    },
+    "G": {
+      "item": "voltaje_defensa:torreta_ametralladora"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    },
+    "M": {
+      "item": "voltaje_defensa:torreta_antiaerea"
+    },
+    "A": {
+      "item": "voltaje:bloque_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:helicoptero",
+    "count": 1
+  }
+}

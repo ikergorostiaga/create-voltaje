@@ -116,10 +116,20 @@ def render(models, size=320, yaw=225, pitch=30, frame=0, scale=None, bg=(54,57,6
         Ms = m[4] if len(m) > 4 else state_matrix(bx, by)   # m[4]: giro cualquiera (piezas móviles), alrededor de (8, 8, 8)
         for el in elements or []:
             f = np.array(el['from'], float); t = np.array(el['to'], float)
-            # transformar rayo a espacio local: primero deshacer rotación de blockstate (alrededor de 8,8,8)
-            Ol = (O - off - center) @ Ms + center  # inversa de Ms es Ms.T => (Ms.T @ v) = v @ Ms
-            Dl = D @ Ms
             r = el.get('rotation')
+            # solo los rayos que caen en el recuadro de la pieza en la pantalla
+            q = np.array([(a, b, c) for a in (f[0], t[0]) for b in (f[1], t[1]) for c in (f[2], t[2])], float)
+            if r:
+                q = (q - np.array(r['origin'], float)) @ rot_matrix(r['axis'], r['angle']).T + np.array(r['origin'], float)
+            q = (q - center) @ Ms.T + center + off - np.array(centro, float)
+            px_, py_ = q @ right * sc + size / 2, -(q @ up) * sc + size / 2
+            x0, x1 = max(0, int(px_.min()) - 1), min(size, int(px_.max()) + 2)
+            y0, y1 = max(0, int(py_.min()) - 1), min(size, int(py_.max()) + 2)
+            if x0 >= x1 or y0 >= y1: continue
+            sel = (np.arange(y0, y1)[:, None] * size + np.arange(x0, x1)[None]).ravel()
+            # transformar rayo a espacio local: primero deshacer rotación de blockstate (alrededor de 8,8,8)
+            Ol = (O[sel] - off - center) @ Ms + center  # inversa de Ms es Ms.T => (Ms.T @ v) = v @ Ms
+            Dl = D[sel] @ Ms
             if r:
                 R = rot_matrix(r['axis'], r['angle']); org = np.array(r['origin'], float)
                 Ol = (Ol - org) @ R + org
@@ -179,7 +189,7 @@ def render(models, size=320, yaw=225, pitch=30, frame=0, scale=None, bg=(54,57,6
                     wname = {(1,1):'up',(1,-1):'down',(2,-1):'north',(2,1):'south',(0,1):'east',(0,-1):'west'}[(k, int(np.sign(nw[k])))]
                     c[:,:3] *= SHADE[wname]
                 col[m] = c
-            hits.append((idx, tn[idx], col))
+            hits.append((sel[idx], tn[idx], col))
     # componer: el golpe más cercano con alpha >= 0.1
     allidx = np.concatenate([h[0] for h in hits]) if hits else np.array([],int)
     allt = np.concatenate([h[1] for h in hits]) if hits else np.array([])

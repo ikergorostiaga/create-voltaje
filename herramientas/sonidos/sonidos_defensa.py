@@ -398,6 +398,216 @@ def nuclear():
     return fundido(np.tanh((x + golpe + trueno + viento) * 1.3), 0, 2.2)
 
 
+def _bucle(x, mezcla=0.12):
+    """Hace que el final case con el principio, para poder repetirlo sin que se note."""
+    n = int(mezcla * SR)
+    r = np.linspace(0, 1, n)
+    y = x[:-n].copy()
+    y[:n] = y[:n] * r + x[-n:] * (1 - r)
+    return y
+
+
+def helicoptero():
+    """Un segundo de rotor (diez palas) con la turbina de fondo, para repetir."""
+    t = t_(1.12)
+    p = (t * 10) % 1
+    golpe = np.exp(-p * 9) * np.minimum(1, p * 30)
+    x = np.sin(2 * np.pi * (58 * p / 10 + 0.5 * (1 - np.exp(-p * 7)))) * golpe * 1.5
+    x += paso_bajo(ruido(len(t)), 26) * golpe * 2.2 + paso_alto(ruido(len(t)), 5) * golpe * 0.14
+    x += (np.sin(2 * np.pi * 620 * t) * 0.035 + np.sin(2 * np.pi * 1240 * t) * 0.02) + marron(len(t)) * 0.22
+    return _bucle(np.tanh(x * 1.2))
+
+
+def submarino():
+    """Motor eléctrico bajo el agua: zumbido grave y borboteo."""
+    t = t_(2.12)
+    x = sum(np.sin(2 * np.pi * f * t + f) * g for f, g in ((48, 0.5), (96, 0.3), (145, 0.12), (192, 0.08))) * (0.85 + 0.15 * np.sin(2 * np.pi * 3 * t))
+    x += paso_bajo(marron(len(t)), 40) * 0.8
+    for _ in range(16):
+        i = int(s.rng.uniform(0.0, 1.9) * SR)
+        c = t_(0.09)
+        f = s.rng.uniform(260, 620)
+        x[i:i + len(c)] += np.sin(2 * np.pi * (f * c + 1400 * c * c)) * np.exp(-c * 45) * 0.1
+    return _bucle(np.tanh(x * 0.8))
+
+
+def sonar():
+    """El "ping" de los submarinos, con su eco."""
+    t = t_(2.4)
+    x = np.zeros(len(t))
+    for k, g in ((0, 1), (0.42, 0.22), (0.9, 0.1)):
+        i = int(k * SR)
+        c = t[:len(t) - i]
+        x[i:] += (np.sin(2 * np.pi * 1180 * c) + 0.3 * np.sin(2 * np.pi * 1184 * c) + 0.12 * np.sin(2 * np.pi * 2360 * c)) * np.minimum(1, c * 200) * np.exp(-c * 3.4) * g * 0.5
+    return fundido(x, 0.002, 0.5)
+
+
+def torpedo():
+    """El aire comprimido que lo empuja y la hélice que arranca."""
+    t = t_(1.5)
+    x = paso_bajo(ruido(len(t)), 14) * np.minimum(1, t * 60) * np.exp(-t * 6) * 2.2
+    x += np.sin(2 * np.pi * (70 * t + 2 * (1 - np.exp(-t * 18)))) * np.exp(-t * 7) * 0.9
+    f = 120 + 160 * np.clip(t / 0.8, 0, 1)
+    x += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.clip(t * 3, 0, 1) * np.exp(-np.maximum(0, t - 0.4) * 3) * 0.35
+    return fundido(np.tanh(x), 0.002, 0.4)
+
+
+def _tiro(dur, chasquido, cuerpo, grave, cola, f=90):
+    t = t_(dur)
+    x = paso_alto(ruido(len(t)), 5) * np.exp(-t * 85) * chasquido
+    x += paso_bajo(ruido(len(t)), 11) * np.exp(-t * 26) * cuerpo
+    x += np.sin(2 * np.pi * (f * t + 1.9 * (1 - np.exp(-t * 40)))) * np.exp(-t * 20) * grave
+    x += paso_bajo(ruido(len(t)), 20) * np.exp(-t * 5.5) * cola
+    return fundido(np.tanh(x * 1.7), 0, dur * 0.4)
+
+
+def pistola():
+    return _tiro(0.4, 1.3, 1.0, 0.6, 0.12, 130)
+
+
+def fusil():
+    return _tiro(0.42, 1.2, 1.4, 0.9, 0.16, 95)
+
+
+def escopeta():
+    """El tiro y, después, la corredera: chac-chac."""
+    x = _tiro(0.95, 1.1, 2.2, 1.5, 0.35, 68)
+    for k, f in ((0.45, 1500), (0.6, 1150)):
+        i = int(k * SR)
+        c = t_(0.09)
+        x[i:i + len(c)] += (paso_alto(ruido(len(c)), 5) * 0.5 + np.sin(2 * np.pi * f * c) * 0.3) * np.exp(-c * 55) * 0.5
+    return x
+
+
+def recarga():
+    """Cargador fuera, cargador dentro y el cerrojo."""
+    x = np.zeros(int(1.1 * SR))
+    for k, f, g, d in ((0.02, 900, 0.5, 60), (0.42, 520, 0.8, 45), (0.46, 1300, 0.4, 60), (0.78, 1750, 0.45, 55), (0.88, 1200, 0.7, 50)):
+        i = int(k * SR)
+        c = t_(0.14)
+        x[i:i + len(c)] += (paso_alto(ruido(len(c)), 4) * 0.7 + np.sin(2 * np.pi * f * c) * 0.5 + np.sin(2 * np.pi * f * 1.6 * c) * 0.2) * np.exp(-c * d) * g
+    return fundido(np.tanh(x), 0, 0.1)
+
+
+def prensa_trampa():
+    """El golpe de la prensa: gas a presión y dos planchas que chocan."""
+    t = t_(1.0)
+    x = paso_alto(ruido(len(t)), 7) * np.minimum(1, t * 60) * np.exp(-t * 14) * 0.5
+    k = int(0.08 * SR)
+    c = t[:len(t) - k]
+    x[k:] += np.sin(2 * np.pi * (44 * c + 2.2 * (1 - np.exp(-c * 30)))) * np.exp(-c * 9) * 1.5 + paso_bajo(ruido(len(c)), 14) * np.exp(-c * 24) * 1.6
+    x[k:] += sum(np.sin(2 * np.pi * f * c) * np.exp(-c * d) * g for f, d, g in ((270, 9, 0.25), (446, 12, 0.2), (812, 16, 0.14), (1490, 24, 0.1)))
+    return fundido(np.tanh(x * 1.2), 0.002, 0.2)
+
+
+def suelo_falso():
+    """Un pestillo y dos hojas que caen."""
+    t = t_(0.6)
+    x = paso_alto(ruido(len(t)), 4) * np.exp(-t * 120) * 0.9
+    for k, g in ((0.12, 1.0), (0.17, 0.7)):
+        i = int(k * SR)
+        c = t[:len(t) - i]
+        x[i:] += (np.sin(2 * np.pi * 140 * c) * 0.7 + np.sin(2 * np.pi * 390 * c) * 0.25 + paso_bajo(ruido(len(c)), 12)) * np.exp(-c * 22) * g
+    return fundido(np.tanh(x), 0, 0.15)
+
+
+def puente():
+    """Cadenas y un motor lento."""
+    t = t_(1.9)
+    x = (np.sin(2 * np.pi * 46 * t) + 0.5 * np.sin(2 * np.pi * 92 * t)) * 0.3 * np.minimum(1, t * 6) + marron(len(t)) * 0.35
+    for i in range(19):
+        k = int((0.05 + i * 0.092) * SR)
+        c = t_(0.1)
+        f = s.rng.uniform(1500, 2600)
+        x[k:k + len(c)] += (np.sin(2 * np.pi * f * c) + 0.6 * np.sin(2 * np.pi * f * 1.51 * c)) * np.exp(-c * 42) * 0.2
+    return fundido(np.tanh(x), 0.05, 0.3)
+
+
+def alarma_panico():
+    """La sirena de emergencia: sube, aguanta y baja, dos veces por segundo."""
+    t = t_(2.0)
+    f = 520 + 420 * (0.5 - 0.5 * np.cos(2 * np.pi * t))
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(k * fase) / k for k in (1, 3, 5, 7)) * 0.42
+    x = paso_bajo(x, 6)
+    return fundido(np.tanh(x * 1.5), 0.01, 0.03)
+
+
+def boton_panico():
+    t = t_(0.35)
+    x = paso_bajo(ruido(len(t)), 9) * np.exp(-t * 60) * 1.6 + np.sin(2 * np.pi * 180 * t) * np.exp(-t * 30) * 0.7
+    k = int(0.09 * SR)
+    c = t[:len(t) - k]
+    x[k:] += paso_alto(ruido(len(c)), 5) * np.exp(-c * 80) * 0.5
+    return fundido(np.tanh(x), 0, 0.1)
+
+
+def capsula():
+    """El refugio que se despliega: pistones, chapas que encajan y el cierre."""
+    t = t_(3.0)
+    x = paso_alto(ruido(len(t)), 8) * (0.12 + 0.1 * np.sin(2 * np.pi * 2.5 * t) ** 2) + marron(len(t)) * 0.3
+    x += np.sin(2 * np.pi * np.cumsum(60 + 40 * t / 3) / SR) * 0.25
+    for i in range(12):
+        k = int((0.1 + i * 0.2) * SR)
+        c = t_(0.25)
+        f = 300 + 70 * i
+        x[k:k + len(c)] += (np.sin(2 * np.pi * f * c) * 0.35 + np.sin(2 * np.pi * f * 2.3 * c) * 0.2 + paso_bajo(ruido(len(c)), 9) * 0.9) * np.exp(-c * 28)
+    k = int(2.55 * SR)
+    c = t[:len(t) - k]
+    x[k:] += np.sin(2 * np.pi * (60 * c + 1.5 * (1 - np.exp(-c * 30)))) * np.exp(-c * 9) * 1.5
+    return fundido(np.tanh(x), 0.05, 0.25)
+
+
+def paracaidas():
+    """La tela que se abre de golpe."""
+    t = t_(0.8)
+    x = paso_bajo(ruido(len(t)), 7) * (np.minimum(1, t * 9) * np.exp(-np.maximum(0, t - 0.12) * 11)) * 1.8
+    x += np.sin(2 * np.pi * 85 * t) * np.exp(-np.abs(t - 0.13) * 30) * 0.7
+    x += paso_alto(ruido(len(t)), 5) * np.exp(-np.abs(t - 0.12) * 40) * 0.4
+    return fundido(np.tanh(x), 0.01, 0.2)
+
+
+def titan():
+    """El Titán se enfada: una bocina enorme de barco con la turbina que sube."""
+    t = t_(4.2)
+    e = np.minimum(1, t * 3) * np.clip((4.2 - t) * 0.9, 0, 1)
+    f = 41 + 5 * np.sin(np.pi * np.clip(t / 3.6, 0, 1))
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(k * fase + 0.3 * k * k) / k ** 0.75 for k in range(1, 22)) * 0.36
+    x += sum(np.sin(k * fase * 1.498) / k for k in range(1, 12)) * 0.24
+    x *= 0.8 + 0.2 * np.sign(np.sin(2 * np.pi * 11 * t))
+    x += np.sin(2 * np.pi * np.cumsum(300 + 900 * (t / 4.2) ** 2) / SR) * 0.08 + paso_bajo(marron(len(t)), 30) * 0.7
+    return fundido(np.tanh(x * e * 1.5), 0.03, 0.8)
+
+
+def titan_paso():
+    """Una pisada que tiembla."""
+    t = t_(1.3)
+    x = np.sin(2 * np.pi * (31 * t + 2.4 * (1 - np.exp(-t * 22)))) * np.exp(-t * 5.5) * 1.8
+    x += paso_bajo(ruido(len(t)), 24) * np.exp(-t * 11) * 1.8 + paso_bajo(marron(len(t)), 20) * np.exp(-t * 4) * 0.8
+    x += sum(np.sin(2 * np.pi * g * t) * np.exp(-t * d) * h for g, d, h in ((158, 9, 0.25), (263, 12, 0.18), (590, 20, 0.1)))
+    return fundido(np.tanh(x * 1.3), 0, 0.3)
+
+
+def titan_rayo():
+    """El rayo de la cabeza: carga aguda y chorro grueso."""
+    t = t_(3.4)
+    carga = np.clip(t / 1.2, 0, 1)
+    x = np.sin(2 * np.pi * np.cumsum(180 + 1500 * carga ** 2) / SR) * (t < 1.2) * carga * 0.35
+    c = np.maximum(0, t - 1.2)
+    chorro = sum(np.sin(2 * np.pi * f * t + 2 * np.sin(2 * np.pi * 7 * t)) for f in (58, 87, 174, 349)) * 0.28 + paso_bajo(ruido(len(t)), 8) * 0.9 + paso_alto(ruido(len(t)), 6) * 0.14
+    x += chorro * (t >= 1.2) * np.minimum(1, c * 30) * np.clip((3.3 - t) * 4, 0, 1)
+    return fundido(np.tanh(x * 1.3), 0.02, 0.2)
+
+
+def torreta_enemiga():
+    """El láser de las torretas del enemigo: un "piu" ronco."""
+    t = t_(0.45)
+    x = np.sin(2 * np.pi * np.cumsum(260 + 1500 * np.exp(-t * 16)) / SR) * np.exp(-t * 10) * 0.8
+    x += np.sign(np.sin(2 * np.pi * np.cumsum(130 + 700 * np.exp(-t * 14)) / SR)) * np.exp(-t * 14) * 0.25 + paso_bajo(ruido(len(t)), 10) * np.exp(-t * 30) * 0.7
+    return fundido(np.tanh(x), 0, 0.12)
+
+
 LISTA = {'ametralladora': (ametralladora, 40), 'criogenica': (criogenica, 24), 'lanzallamas': (lanzallamas, 24), 'mortero': (mortero, 64),
          'misil': (misil, 64), 'cuerno_oleada': (cuerno_oleada, 96), 'nucleo_golpe': (nucleo_golpe, 48), 'calambre': (calambre, 20),
          'mina_humo': (mina_humo, 24),
@@ -408,7 +618,12 @@ LISTA = {'ametralladora': (ametralladora, 40), 'criogenica': (criogenica, 24), '
          'bomba_cae': (bomba_cae, 48), 'dirigible': (dirigible, 96),
          # 0.3.0
          'gravedad': (gravedad, 40), 'paso_mecha': (paso_mecha, 32), 'orugas': (orugas, 32), 'gusano': (gusano, 128),
-         'alarma_silo': (alarma_silo, 96), 'lanzamiento': (lanzamiento, 160), 'estallido': (estallido, 200), 'nuclear': (nuclear, 400)}
+         'alarma_silo': (alarma_silo, 96), 'lanzamiento': (lanzamiento, 160), 'estallido': (estallido, 200), 'nuclear': (nuclear, 400),
+         # 0.4.0
+         'helicoptero': (helicoptero, 72), 'submarino': (submarino, 24), 'sonar': (sonar, 32), 'torpedo': (torpedo, 48), 'pistola': (pistola, 48), 'fusil': (fusil, 64),
+         'escopeta': (escopeta, 64), 'recarga': (recarga, 12), 'prensa_trampa': (prensa_trampa, 32), 'suelo_falso': (suelo_falso, 20), 'puente': (puente, 32),
+         'alarma_panico': (alarma_panico, 64), 'boton_panico': (boton_panico, 16), 'capsula': (capsula, 40), 'paracaidas': (paracaidas, 40), 'titan': (titan, 200),
+         'titan_paso': (titan_paso, 72), 'titan_rayo': (titan_rayo, 128), 'torreta_enemiga': (torreta_enemiga, 48)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

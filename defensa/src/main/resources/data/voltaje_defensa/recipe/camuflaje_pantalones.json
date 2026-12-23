@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TXT",
+    "T T",
+    "T T"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:green_wool"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:camuflaje_pantalones",
+    "count": 1
+  }
+}

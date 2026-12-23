@@ -61,9 +61,26 @@ def tanque(giro=25, sube=8):
     return m
 
 
+def helicoptero(giro=20, arma=0):
+    m = [colocar(D + 'helicoptero_cabina', (8, -4, 0), (0, 0, 0)), colocar(D + 'helicoptero_techo', (8, 0, 8), (0, 33, 0)),
+         colocar(D + 'helicoptero_cola', (8, 8, 32), (0, 25, -16)), colocar(D + 'helicoptero_rotor', P, (0, 47, 0), rot_matrix('y', giro)),
+         colocar(D + 'helicoptero_rotor_cola', P, (3.6, 36.8, -62.6), rot_matrix('x', giro)),
+         colocar(D + 'helicoptero_ametralladora', (8, 11, 8), (0, 8, 22), rot_matrix('x', -arma))]
+    return m + [colocar(D + 'helicoptero_pala', (8, 8, -16), (0, 47, 0), rot_matrix('y', giro + 90 * i)) for i in range(4)]
+
+
+def submarino(giro=20):
+    return [colocar(D + 'submarino_proa', P, (0, 18, 8)), colocar(D + 'submarino_popa', P, (0, 18, -26)), colocar(D + 'submarino_torre', (8, 0, 8), (0, 32, 0)),
+            colocar(D + 'submarino_helice', P, (0, 18, -46), rot_matrix('z', giro)), colocar(D + 'submarino_aro', P, (0, 18, -46)), colocar(D + 'submarino_patas', (8, 0, 8), (0, 0, 0))]
+
+
 def guardar(cual, ruta, lado=32):
     if cual == 'mecha':
         im = render(mecha(), 512, yaw=30, pitch=18, scale=8.6, centro=(0, 27, 2), bg=(0, 0, 0, 0))
+    elif cual == 'helicoptero':
+        im = render(helicoptero(), 512, yaw=50, pitch=24, scale=4.6, centro=(0, 24, -10), bg=(0, 0, 0, 0))
+    elif cual == 'submarino':
+        im = render(submarino(), 512, yaw=50, pitch=16, scale=6, centro=(0, 22, -8), bg=(0, 0, 0, 0))
     else:
         im = render(tanque(), 512, yaw=40, pitch=24, scale=8.2, centro=(0, 13, 3), bg=(0, 0, 0, 0))
     im = im.convert('RGBA')
@@ -84,5 +101,5 @@ def guardar(cual, ruta, lado=32):
 if __name__ == '__main__':
     destino = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'defensa', 'src', 'main',
                                                                  'resources', 'assets', 'voltaje_defensa', 'textures', 'item')
-    for n in ('mecha', 'tanque'):
+    for n in ('mecha', 'tanque', 'helicoptero', 'submarino'):
         guardar(n, os.path.join(destino, n + '.png'))

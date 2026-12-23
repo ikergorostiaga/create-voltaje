@@ -115,9 +115,23 @@ def humo():
     Image.fromarray(im, 'RGBA').save(os.path.join(SALIDA, 'humo.png'))
 
 
+def disco():
+    """El borrón de las palas de un rotor: gris, con vetas alrededor y el canto amarillo de las puntas. Aquí la transparencia va aparte."""
+    n = 128
+    x, y, r, a = coord(n)
+    vetas = 0.62 + 0.38 * np.sin(a * 4 + r * 2.5) ** 2
+    alfa = np.where((r < 0.985) & (r > 0.05), 0.30 * vetas * np.clip((r - 0.02) * 4, 0, 1), 0)
+    punta = (r > 0.91) & (r < 0.985)
+    im = np.zeros((n, n, 4))
+    im[..., 0:3] = np.array([40, 44, 50])
+    im[punta, 0:3] = np.array([214, 178, 60])
+    im[..., 3] = np.where(punta, alfa * 0.8, alfa) * 255
+    Image.fromarray(np.clip(im, 0, 255).round().astype(np.uint8), 'RGBA').save(os.path.join(SALIDA, 'disco.png'))
+
+
 if __name__ == '__main__':
     os.makedirs(SALIDA, exist_ok=True)
     for f in (haz, plasma, brillo, onda, diana):
         guardar(f.__name__, f())
-    humo()
-    print('luces: 6')
+    humo(); disco()
+    print('luces: 7')

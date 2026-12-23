@@ -1,6 +1,7 @@
 {
   "values": [
     "voltaje_defensa:torreta",
-    "voltaje_defensa:perforante"
+    "voltaje_defensa:perforante",
+    "voltaje_defensa:disparo"
   ]
 }

@@ -69,6 +69,11 @@ public class MechaEntity extends VehiculoBlindado {
     }
 
     @Override
+    public int tipo() {
+        return VehiculoBlindado.MECHA;
+    }
+
+    @Override
     public float maxUpStep() {
         return 1.6f;
     }

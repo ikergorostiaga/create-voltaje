@@ -43,7 +43,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Lo común al mecha y al tanque: batería, blindaje, dos armas con su munición, y que protegen al que va dentro. Si se
+ * Lo común a los vehículos (mecha, tanque, helicóptero y submarino): batería, blindaje, dos armas con su munición, y que protegen al que va dentro. Si se
  * quedan sin blindaje no desaparecen: se averían, y hay que repararlos con acero o en la estación.
  */
 public abstract class VehiculoBlindado extends Entity {
@@ -59,7 +59,12 @@ public abstract class VehiculoBlindado extends Entity {
     /** Balas que da cada caja, y lo que arregla cada lingote de acero. */
     private static final int POR_CAJA = 10, POR_LINGOTE = 30;
 
+    /** Los de la estación de carga, en el orden de sus nombres. */
+    public static final int MECHA = 1, TANQUE = 2, HELICOPTERO = 3, SUBMARINO = 4;
+
     protected float velocidad = 0;
+    /** 1 si el que conduce quiere subir, -1 si quiere bajar (solo en su juego). */
+    public int subir = 0;
     private int gatillo = 0, gatilloPesada = 0;
     protected int espera = 0, esperaPesada = 0;
     @Nullable
@@ -109,6 +114,19 @@ public abstract class VehiculoBlindado extends Entity {
 
     protected abstract Item objeto();
 
+    /** Qué vehículo es ({@link #MECHA}...). */
+    public abstract int tipo();
+
+    /** Lo que se dice al subir. El %s es la tecla de bajar. */
+    protected String consejo() {
+        return "Clic izquierdo y clic derecho para disparar. Agáchate para salir";
+    }
+
+    /** Si gasta aunque no se mueva. */
+    protected boolean gastaQuieto() {
+        return false;
+    }
+
     protected abstract void conducir(LivingEntity piloto);
 
     protected abstract void dispararBalas(ServerLevel server, Player p);
@@ -119,6 +137,11 @@ public abstract class VehiculoBlindado extends Entity {
     protected abstract boolean manejaBalas(Player p);
 
     protected abstract boolean manejaPesada(Player p);
+
+    /** Si a ese jugador los clics le disparan las armas del vehículo (los pasajeros usan las suyas). */
+    public boolean lleva(Player p) {
+        return manejaBalas(p) || manejaPesada(p);
+    }
 
     // ------------------------------------------------------------------ datos
 
@@ -243,9 +266,14 @@ public abstract class VehiculoBlindado extends Entity {
             }
             if (getPassengers().isEmpty())
                 p.setYRot(getYRot());
+            String consejo = consejo();
             p.startRiding(this);
-            avisar(p, getEnergia() <= 0 ? "No tiene batería: llévalo a su estación de carga"
-                    : "Clic izquierdo y clic derecho para disparar. Agáchate para bajar", getEnergia() <= 0 ? ChatFormatting.RED : ChatFormatting.AQUA);
+            if (getEnergia() <= 0)
+                avisar(p, "No tiene batería: llévalo a su estación de carga", ChatFormatting.RED);
+            else
+                p.displayClientMessage(Component.literal(consejo.contains("%s") ? consejo.substring(0, consejo.indexOf("%s")) : consejo).withStyle(ChatFormatting.AQUA)
+                        .append(consejo.contains("%s") ? Component.keybind("key.voltaje_defensa.bajar") : Component.empty())
+                        .append(consejo.contains("%s") ? consejo.substring(consejo.indexOf("%s") + 2) : ""), true);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
@@ -383,6 +411,8 @@ public abstract class VehiculoBlindado extends Entity {
     private void servidor(ServerLevel server, double dx, double dz) {
         double v2 = dx * dx + dz * dz;
         boolean seMueve = isVehicle() && v2 > 0.0004 && v2 < 9;
+        if (!seMueve && isVehicle() && gastaQuieto())
+            setEnergia(getEnergia() - feAlMoverse());
         if (seMueve) {
             setEnergia(getEnergia() - feAlMoverse());
             atropellar(server, Math.sqrt(v2));
