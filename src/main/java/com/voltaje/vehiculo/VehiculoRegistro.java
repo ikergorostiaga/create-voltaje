@@ -52,7 +52,6 @@ public class VehiculoRegistro {
                     .clientTrackingRange(10)
                     .updateInterval(10)
                     .fireImmune()
-                    .noSummon()
                     .build("viajero"));
 
     public static void register(IEventBus bus) {

@@ -16,6 +16,9 @@ case $PARTE in
   armas4) PRIMERA=80; LISTA="$(seq 80 89)" ;;
   base4) PRIMERA=90; LISTA="$(seq 90 104)" ;;
   ponder4) PRIMERA=71; LISTA=71 ;;
+  # lo de Voltaje 0.20: los tubos y los muebles; y sus escenas de Ponder (con otras de Voltaje sin mirar)
+  v20) PRIMERA=110; LISTA="$(seq 110 118)" ;;
+  ponder20) PRIMERA=119; LISTA=119 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/escena-defensa/data/escena/function/tick.mcfunction
@@ -114,6 +117,24 @@ for n in $LISTA; do
       if [ $k -lt 9 ]; then xdotool mousemove $((497 + k * 36)) 502; else xdotool mousemove $((497 + (k - 9) * 36)) 386; fi
       sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
       for t in 1 2 3 4 5 6 7; do sleep 3.6; foto "71_ponder$(printf '%02d' $k)_$t"; done
+    done
+  elif [ $n -eq 110 ]; then
+    foto "$N"; sleep 3; foto "${N}b"
+  elif [ $n -eq 111 ] || [ $n -eq 112 ]; then
+    # la segunda estación de la lista; la vuelta, vista desde fuera
+    [ $n -eq 112 ] && { xdotool key F5; sleep 0.5; }
+    xdotool click 3; sleep 1.5; foto "$N"; xdotool mousemove 640 346; sleep 0.4; foto "${N}b"; xdotool click 1; rafaga 16 0.1
+    [ $n -eq 112 ] && { xdotool key F5; sleep 0.3; xdotool key F5; }
+  elif [ $n -eq 114 ]; then
+    xdotool click 3; sleep 1.5; foto "$N"; cerrar; foto "${N}b"
+  elif [ $n -eq 117 ]; then
+    foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; xdotool click 3; sleep 1.5; foto "${N}c"; xdotool mousemove 1200 675; sleep 0.5; foto "${N}d"; cerrar; foto "${N}e"
+  elif [ $n -eq 118 ]; then
+    inventario; for k in 0 1 2 3 4 5; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done
+  elif [ $n -eq 119 ]; then
+    for k in $(seq 0 8); do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in 1 2 3 4 5 6 7 8; do sleep 3.2; foto "119_ponder${k}_$t"; done
     done
   elif [ $n -eq 81 ]; then
     # despega, dispara, y se ve desde fuera

@@ -76,4 +76,5 @@ summon husk -18 -60 42 {NoAI:1b,Rotation:[0f,0f],attributes:[{id:"minecraft:gene
 function escena:recargar
 function escena:montar_tres
 function escena:montar_cuatro
+function escena:montar_veinte
 say MONTADO
