@@ -399,9 +399,13 @@ public class GusanoEntity extends Monster {
         double y = suelo(server, getX(), getZ());
         Vec3 c = new Vec3(getX(), y, getZ());
         BlockState st = server.getBlockState(BlockPos.containing(c).below());
-        if (!st.isAir())
-            server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), c.x, c.y + 0.3, c.z, 160, radio * 0.45, 0.5, radio * 0.45, 0.4);
-        server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + 0.3, c.z, 14, radio * 0.35, 0.2, radio * 0.35, 0.03);
+        // un surtidor de tierra que se ve de lejos
+        Vec3 tierra = c.add(0, 0.8, 0);
+        if (!st.isAir()) {
+            Danos.particulas(server, new BlockParticleOption(ParticleTypes.BLOCK, st), tierra, 200, radio * 0.4, 0.5);
+            Danos.particulas(server, new BlockParticleOption(ParticleTypes.DUST_PILLAR, st), tierra, 120, radio * 0.3, 0.6);
+        }
+        Danos.particulas(server, ParticleTypes.CAMPFIRE_COSY_SMOKE, tierra, 18, radio * 0.35, 0.04);
         server.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.6f, 0.7f);
         server.playSound(null, c.x, c.y, c.z, DefensaRegistro.SON_GUSANO.get(), SoundSource.HOSTILE, 2.5f, 1.3f);
         for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(c, radio * 2, 5, radio * 2), x -> !(x instanceof Enemy) && x.isAlive())) {
