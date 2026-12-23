@@ -29,6 +29,10 @@ public class AccionBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
 
     private final MotorEnergyStorage energy = new MotorEnergyStorage(20_000, 2_000);
     private int timer = 0;
+    /** El último instante en que gastó (un empujón cuenta una vez por tick) y lo último que se mandó a las gafas. */
+    private long ultimoGasto = -1;
+    private int enviada = -1;
+    private boolean toca = false;
 
     public AccionBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -53,6 +57,9 @@ public class AccionBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
 
     /** Gasta la energía de un salto o de un empujón. */
     public void gastar() {
+        if (level == null || level.getGameTime() == ultimoGasto)
+            return;
+        ultimoGasto = level.getGameTime();
         energy.consume(coste());
         setChanged();
     }
@@ -66,8 +73,11 @@ public class AccionBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         repartir();
         boolean ahora = !level.hasNeighborSignal(worldPosition) && energy.getEnergyStored() >= Math.max(coste(), 1);
         BloqueConBE.activa(level, worldPosition, ahora);
-        if (level.getGameTime() % 20 == 0)
+        // a las gafas, dos veces por segundo y solo si ha cambiado
+        if (energy.getEnergyStored() != enviada && (toca = !toca)) {
+            enviada = energy.getEnergyStored();
             sendData();
+        }
     }
 
     /**

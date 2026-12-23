@@ -18,7 +18,6 @@ execute at @e[tag=ancla] positioned ~7 ~ ~-4 positioned over motion_blocking run
 execute at @e[tag=ancla] positioned ~-7 ~ ~-3 positioned over motion_blocking run summon husk ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
 execute at @e[tag=ancla] positioned ~-5 ~ ~9 positioned over motion_blocking run summon husk ~ ~ ~ {NoAI:1b,PersistenceRequired:1b}
 execute at @e[tag=ancla] positioned ~4 ~ ~7 positioned over motion_blocking run summon villager ~ ~ ~ {NoAI:1b}
-fill -20 220 -20 20 220 20 smooth_stone
 execute at @e[tag=ancla] run say SITIO
 execute as @e[tag=ancla] at @s run tp @s ~ ~ ~
 say MONTADO

@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.VoltajeConfig;
 import com.voltaje.VoltajeItems;
+import com.voltaje.accion.Acelerable;
 import com.voltaje.item.ObjetoConEnergia;
 import com.voltaje.sonido.VoltajeSonidos;
 
@@ -43,7 +44,7 @@ import net.minecraft.world.phys.Vec3;
  * A/D gira. Agachado + clic derecho abre el maletero. Golpéalo para recogerlo (con su energía y lo del maletero).
  * Se carga en el Poste de carga.
  */
-public class CocheEntity extends Entity {
+public class CocheEntity extends Entity implements Acelerable {
 
     private static final EntityDataAccessor<Integer> ENERGIA = SynchedEntityData.defineId(CocheEntity.class, EntityDataSerializers.INT);
     private final SimpleContainer maletero = new SimpleContainer(27);
@@ -218,7 +219,8 @@ public class CocheEntity extends Entity {
         if (getEnergia() <= 0)
             adelante = Math.min(0, adelante);
         if (adelante > 0)
-            velocidad = Math.min(max, velocidad + 0.018f);
+            // si una pista de aceleración lo ha lanzado, va perdiendo el impulso poco a poco
+            velocidad = velocidad > max ? Math.max(max, velocidad * 0.985f) : Math.min(max, velocidad + 0.018f);
         else if (adelante < 0)
             velocidad = Math.max(-max * 0.35f, velocidad - (velocidad > 0 ? 0.05f : 0.015f));
         else
@@ -230,6 +232,11 @@ public class CocheEntity extends Entity {
         giro = -lado * 4.5f * fuerzaGiro;
         setYRot(getYRot() + giro);
         mover(-Mth.sin(getYRot() * Mth.DEG_TO_RAD) * velocidad, Mth.cos(getYRot() * Mth.DEG_TO_RAD) * velocidad);
+    }
+
+    @Override
+    public void acelerar(double x, double z) {
+        velocidad = Acelerable.empujada(velocidad, getYRot() * Mth.DEG_TO_RAD, x, z);
     }
 
     private void mover(double vx, double vz) {

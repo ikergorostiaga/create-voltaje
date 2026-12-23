@@ -135,9 +135,9 @@ INGLES = {
         'Right-click changes the height: about 5, 9 or 15 blocks. The lights on its side show which one',
         'Sneaking you land without bouncing. It uses 100 FE per jump and shares energy with touching trampolines']),
     'pista_aceleracion': ('Going faster with the Speed Track', [
-        'The Speed Track pushes forward everything that goes over it: you, mobs and items',
+        'The Speed Track pushes forward everything that goes over it: you, mobs, items and vehicles',
         'It pushes towards where you were looking when you placed it. Sneaking, it does not push you',
-        'Touching tracks pass energy along: one cable charges the whole track. It uses 20 FE per push']),
+        'Touching tracks pass energy along: one cable charges the whole track. Each tile uses 50 FE per push']),
     'pantalla_led': ('Glowing signs with the LED Screen', [
         'The LED Screen shows any text you want. Right-click to write it and choose the colour',
         'Several screens together facing the same way make a big one, and the text fills all of it',

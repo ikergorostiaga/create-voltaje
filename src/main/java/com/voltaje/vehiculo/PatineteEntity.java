@@ -4,6 +4,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.VoltajeConfig;
 import com.voltaje.VoltajeItems;
+import com.voltaje.accion.Acelerable;
 import com.voltaje.item.ObjetoConEnergia;
 
 import net.minecraft.ChatFormatting;
@@ -32,7 +33,7 @@ import net.minecraft.world.phys.Vec3;
  * Patinete eléctrico: clic derecho para subirse, W/S para acelerar y frenar, A/D o el ratón para girar.
  * Gasta energía mientras anda. Golpéalo (o agachado + clic derecho) para recogerlo con su energía.
  */
-public class PatineteEntity extends Entity {
+public class PatineteEntity extends Entity implements Acelerable {
 
     private static final EntityDataAccessor<Integer> ENERGIA = SynchedEntityData.defineId(PatineteEntity.class, EntityDataSerializers.INT);
     private float velocidad = 0;
@@ -194,7 +195,8 @@ public class PatineteEntity extends Entity {
         if (getEnergia() <= 0)
             adelante = 0;
         if (adelante > 0)
-            velocidad = Math.min(max, velocidad + 0.025f);
+            // si una pista de aceleración lo ha lanzado, va perdiendo el impulso poco a poco
+            velocidad = velocidad > max ? Math.max(max, velocidad * 0.985f) : Math.min(max, velocidad + 0.025f);
         else if (adelante < 0)
             velocidad = Math.max(-max * 0.3f, velocidad - 0.04f);
         else
@@ -205,6 +207,11 @@ public class PatineteEntity extends Entity {
         float giro = Mth.wrapDegrees(piloto.getYRot() - getYRot());
         setYRot(getYRot() + Mth.clamp(giro, -8f, 8f) - lado * 3f);
         mover(-Mth.sin(getYRot() * Mth.DEG_TO_RAD) * velocidad, Mth.cos(getYRot() * Mth.DEG_TO_RAD) * velocidad);
+    }
+
+    @Override
+    public void acelerar(double x, double z) {
+        velocidad = Acelerable.empujada(velocidad, getYRot() * Mth.DEG_TO_RAD, x, z);
     }
 
     private void mover(double vx, double vz) {

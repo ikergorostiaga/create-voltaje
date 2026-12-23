@@ -36,7 +36,7 @@ for i in $(seq 1 24); do
   foto "00_cargando"
   kill -0 $PID 2>/dev/null || break
 done
-for n in $(seq 1 11); do
+for n in $(seq 1 14); do
   esperar "ESCENA $n\$" 60 || break
   N=$(printf '%02d' $n)
   case $n in
@@ -46,7 +46,10 @@ for n in $(seq 1 11); do
       sleep 1; xdotool key F5; sleep 1; foto "$N"; xdotool keydown w; sleep 1.2; foto "${N}b"
       xdotool mousemove_relative -- 120 0; sleep 0.3; foto "${N}c"; xdotool keyup w; sleep 1
       xdotool key F5; sleep 1; foto "${N}d"; xdotool keydown w; sleep 1; foto "${N}e"; xdotool keyup w; xdotool key F5 ;;
-    11) ;;
+    11) sleep 4; foto "$N" ;;
+    12) sleep 0.4; foto "$N"; sleep 0.6; foto "${N}b" ;;
+    13) sleep 1; foto "$N" ;;
+    14) ;;
     *) sleep 6; [ $n -eq 4 ] && sleep 8; foto "$N" ;;
   esac
 done

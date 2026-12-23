@@ -114,7 +114,8 @@ final class Maqueta implements AutoCloseable {
             }
         if (subsuelo) {
             techo = centro.getY() - 1;
-            piso = Math.max(level.getMinBuildHeight(), techo - 2 * radio);
+            // más bajo que ancho, para que quepa en la vista de quien está al lado
+            piso = Math.max(level.getMinBuildHeight(), techo - radio * 6 / 5 - 6);
         } else {
             // si la mesa está en un sótano, se enseña igualmente lo de arriba
             int medio = superficie[radio * n + radio];

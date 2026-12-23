@@ -97,7 +97,7 @@ public class EscudoBlockEntity extends MaquinaGranja {
             level.playSound(null, mob.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 0.3f, 2f);
         }
         // Chispas en el borde del escudo, para que se vea dónde llega
-        if (level.getGameTime() % 20 == 0)
+        if (level.random.nextInt(4) == 0)
             for (int i = 0; i < 12; i++) {
                 double a = level.random.nextDouble() * Math.PI * 2;
                 level.sendParticles(ParticleTypes.END_ROD, centro.x + Math.cos(a) * r, centro.y + level.random.nextDouble() * 3,

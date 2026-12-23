@@ -1666,11 +1666,11 @@ public class VoltajePonderScenes {
         scene.title("pista_aceleracion", "Ir más rápido con la Pista de aceleración");
         introTodo(scene, util);
         BlockPos maq = util.grid().at(2, 1, 2);
-        texto(scene, "La Pista de aceleración empuja hacia delante a todo lo que pasa por encima: a ti, a los bichos y a los objetos", util.vector().topOf(maq), true);
+        texto(scene, "La Pista de aceleración empuja hacia delante a todo lo que pasa por encima: a ti, a los bichos, a los objetos y a los vehículos", util.vector().topOf(maq), true);
         for (int x = 1; x <= 3; x++)
             activar(scene, util.grid().at(x, 1, 2));
         texto(scene, "Empuja hacia donde mirabas al ponerla. Agachado no te empuja", util.vector().topOf(maq), true);
-        texto(scene, "Las pistas pegadas se pasan la energía: con un cable en una se carga toda. Gasta 20 FE por empujón", util.vector().topOf(util.grid().at(0, 1, 2)), false);
+        texto(scene, "Las pistas pegadas se pasan la energía: con un cable en una se carga toda. Cada losa gasta 50 FE por empujón", util.vector().topOf(util.grid().at(0, 1, 2)), false);
     }
 
     public static void pantallaLed(SceneBuilder builder, SceneBuildingUtil util) {

@@ -1004,7 +1004,7 @@ public class VoltajeConfig {
         b.pop();
         b.push("trampolin");
         TRAMPOLIN_FE = b.comment("FE por cada salto").defineInRange("fePorSalto", 100, 0, 1_000_000);
-        PISTA_FE = b.comment("FE de la pista de aceleración por cada empujón").defineInRange("fePorEmpujon", 20, 0, 1_000_000);
+        PISTA_FE = b.comment("FE de la pista de aceleración por cada tick empujando").defineInRange("fePorImpulso", 50, 0, 1_000_000);
         b.pop();
         b.push("foco");
         FOCO_FE = b.comment("FE/t encendido").defineInRange("fePorTick", 5, 0, 1_000_000);
