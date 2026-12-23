@@ -498,8 +498,11 @@ public abstract class VehiculoBlindado extends Entity {
     protected LivingEntity enLaMira(Player p, Vec3 fin) {
         Vec3 ojo = p.getEyePosition();
         EntityHitResult dado = ProjectileUtil.getEntityHitResult(level(), p, ojo, fin, new AABB(ojo, fin).inflate(1),
-                e -> e instanceof LivingEntity && e.isAlive() && e != p && e.isPickable() && !hasPassenger(e) && !(e instanceof Player o && !p.canHarmPlayer(o)), 0.35f);
-        return dado != null && dado.getEntity() instanceof LivingEntity e ? e : null;
+                e -> (e instanceof LivingEntity || e instanceof PartEntity<?>) && e.isAlive() && e != p && e.isPickable() && !hasPassenger(e)
+                        && !(e instanceof Player o && !p.canHarmPlayer(o)), 0.35f);
+        // de los que tienen varias partes (el Gusano, el Titán, el dragón), el entero
+        Entity e = dado == null ? null : dado.getEntity() instanceof PartEntity<?> parte ? parte.getParent() : dado.getEntity();
+        return e instanceof LivingEntity vivo ? vivo : null;
     }
 
     /** Una bala: da a lo primero vivo que haya en la mira. */
@@ -510,8 +513,10 @@ public abstract class VehiculoBlindado extends Entity {
             Danos.golpear(server, e, dano, p.getUUID());
             Vec3 c = e.getBoundingBox().getCenter();
             server.sendParticles(ParticleTypes.CRIT, c.x, c.y, c.z, 4, 0.15, 0.2, 0.15, 0.1);
-        } else
+        } else {
             server.sendParticles(ParticleTypes.SMOKE, fin.x, fin.y, fin.z, 2, 0.05, 0.05, 0.05, 0.01);
+            Danos.enBloque(server, fin, p.getViewVector(1), dano);
+        }
     }
 
     @Nullable

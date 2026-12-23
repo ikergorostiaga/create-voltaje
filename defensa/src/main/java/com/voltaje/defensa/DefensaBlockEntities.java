@@ -197,6 +197,17 @@ public class DefensaBlockEntities {
             .renderer(() -> com.voltaje.defensa.client.BotonPanicoRenderer::new)
             .register();
 
+    public static final BlockEntityEntry<com.voltaje.defensa.basenemiga.NucleoEnemigoBlockEntity> NUCLEO_ENEMIGO = VoltajeDefensa.REGISTRATE
+            .blockEntity("nucleo_enemigo", com.voltaje.defensa.basenemiga.NucleoEnemigoBlockEntity::new)
+            .validBlocks(DefensaBlocks.NUCLEO_ENEMIGO)
+            .renderer(() -> com.voltaje.defensa.client.NucleoEnemigoRenderer::new)
+            .register();
+    public static final BlockEntityEntry<com.voltaje.defensa.basenemiga.TorretaEnemigaBlockEntity> TORRETA_ENEMIGA = VoltajeDefensa.REGISTRATE
+            .blockEntity("torreta_enemiga", com.voltaje.defensa.basenemiga.TorretaEnemigaBlockEntity::new)
+            .validBlocks(DefensaBlocks.TORRETA_ENEMIGA)
+            .renderer(() -> com.voltaje.defensa.client.TorretaEnemigaRenderer::new)
+            .register();
+
     public static final BlockEntityEntry<com.voltaje.defensa.trampa.SueloFalsoBlockEntity> SUELO_FALSO = VoltajeDefensa.REGISTRATE
             .blockEntity("suelo_falso", com.voltaje.defensa.trampa.SueloFalsoBlockEntity::new)
             .validBlocks(DefensaBlocks.SUELO_FALSO)

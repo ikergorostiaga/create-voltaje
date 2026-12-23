@@ -2,6 +2,7 @@ package com.voltaje.defensa.nucleo;
 
 import com.voltaje.defensa.Danos;
 import com.voltaje.defensa.VoltajeDefensa;
+import com.voltaje.defensa.asalto.TitanEntity;
 import com.voltaje.defensa.cuartel.SoldadoEntity;
 import com.voltaje.defensa.senuelo.IrAlSenueloGoal;
 
@@ -31,10 +32,10 @@ public class NucleoEventos {
         if (event.getLevel().isClientSide || !(event.getEntity() instanceof PathfinderMob m))
             return;
         // al Coloso no le engaña un holograma
-        if (m instanceof Enemy && !(m instanceof ColosoEntity))
+        if (m instanceof Enemy && !(m instanceof ColosoEntity || m instanceof TitanEntity))
             m.goalSelector.addGoal(1, new IrAlSenueloGoal(m));
-        // el gusano se mueve a su manera
-        if (m instanceof GusanoEntity)
+        // el gusano y el Titán se mueven a su manera
+        if (m instanceof GusanoEntity || m instanceof TitanEntity)
             return;
         if (m.getPersistentData().contains(Oleadas.ETIQUETA)) {
             // los soldados robot también les llaman la atención

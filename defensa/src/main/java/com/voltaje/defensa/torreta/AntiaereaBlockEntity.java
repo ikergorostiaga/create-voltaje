@@ -1,5 +1,6 @@
 package com.voltaje.defensa.torreta;
 
+import com.voltaje.defensa.asalto.AsaltoEntity;
 import com.voltaje.defensa.DefensaItems;
 import com.voltaje.defensa.DefensaRegistro;
 import com.voltaje.defensa.proyectil.MisilEntity;
@@ -28,7 +29,7 @@ public class AntiaereaBlockEntity extends TorretaBase {
     }
 
     public static boolean vuela(LivingEntity e) {
-        return e.isAlive() && (e instanceof FlyingMob || e instanceof Blaze || e instanceof Vex || e instanceof WitherBoss
+        return e.isAlive() && (e instanceof FlyingMob || e instanceof AsaltoEntity a && a.enParacaidas() || e instanceof Blaze || e instanceof Vex || e instanceof WitherBoss
                 || e instanceof EnderDragon || e instanceof Player p && (p.isFallFlying() || p.getAbilities().flying));
     }
 

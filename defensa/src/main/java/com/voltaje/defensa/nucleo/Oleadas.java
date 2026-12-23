@@ -7,14 +7,14 @@ import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.defensa.DefensaRegistro;
 import com.voltaje.defensa.VoltajeDefensa;
+import com.voltaje.defensa.asalto.AsaltoEntity;
+import com.voltaje.defensa.asalto.TitanEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -41,7 +41,7 @@ public final class Oleadas {
     private static final int MAXIMO = 40;
 
     /** Los jefes. Cada uno es un bit, porque en las oleadas altas vienen varios juntos. */
-    public static final int COLOSO = 1, DIRIGIBLE = 2, GUSANO = 4;
+    public static final int COLOSO = 1, DIRIGIBLE = 2, GUSANO = 4, TITAN = 8;
 
     /** Los tipos de enemigo: desde qué oleada salen y cuánto salen (cuanto más peso, más). */
     public enum Enemigo {
@@ -55,6 +55,7 @@ public final class Oleadas {
         TALADRADOR("Taladradores (abren agujeros en los muros)", 7, 2),
         VINDICADOR("Vindicadores", 8, 3),
         SABOTEADOR("Saboteadores (apagan las torretas)", 8, 1),
+        PARACAIDISTA("Paracaidistas (caen dentro de la base y disparan)", 8, 2),
         ESCUDERO("Escuderos (su burbuja para los disparos)", 9, 1);
 
         public final String nombre;
@@ -79,6 +80,7 @@ public final class Oleadas {
                 case VINDICADOR -> EntityType.VINDICATOR;
                 case MEDICO -> DefensaRegistro.MEDICO.get();
                 case SABOTEADOR -> DefensaRegistro.SABOTEADOR.get();
+                case PARACAIDISTA -> DefensaRegistro.ASALTO.get();
             };
         }
     }
@@ -96,7 +98,7 @@ public final class Oleadas {
 
     /**
      * Qué jefes vienen: el Coloso en la 5, el Dirigible en la 10 y el Gusano en la 15. Después se juntan: los dos primeros en
-     * la 20, el Coloso y el Gusano en la 25, y desde la 30, los tres.
+     * la 20, el Coloso y el Gusano en la 25, y en la 30 llega el Titán. A partir de ahí se turnan los tres a la vez y el Titán.
      */
     public static int jefes(int oleada) {
         if (!hayJefe(oleada))
@@ -107,7 +109,8 @@ public final class Oleadas {
             case 3 -> GUSANO;
             case 4 -> COLOSO | DIRIGIBLE;
             case 5 -> COLOSO | GUSANO;
-            default -> COLOSO | DIRIGIBLE | GUSANO;
+            case 6 -> TITAN;
+            default -> oleada / CADA_JEFE % 2 == 0 ? TITAN | COLOSO : COLOSO | DIRIGIBLE | GUSANO;
         };
     }
 
@@ -118,7 +121,7 @@ public final class Oleadas {
 
     /** Si es uno de los jefes: a esos no se les congela ni se les arrastra. */
     public static boolean esJefe(LivingEntity e) {
-        return e instanceof ColosoEntity || e instanceof DirigibleEntity || e instanceof GusanoEntity;
+        return e instanceof ColosoEntity || e instanceof DirigibleEntity || e instanceof GusanoEntity || e instanceof TitanEntity;
     }
 
     public static String nombreJefes(int jefes) {
@@ -129,6 +132,8 @@ public final class Oleadas {
             l.add("un Dirigible de guerra");
         if ((jefes & GUSANO) != 0)
             l.add("un Gusano de acero");
+        if ((jefes & TITAN) != 0)
+            l.add("el TITÁN");
         return l.size() < 2 ? String.join("", l) : String.join(", ", l.subList(0, l.size() - 1)) + " y " + l.get(l.size() - 1);
     }
 
@@ -163,30 +168,35 @@ public final class Oleadas {
         BlockPos p = sitio;
         if (tipo == Enemigo.PHANTOM) // da vueltas encima del núcleo
             p = nucleo.offset(level.random.nextInt(21) - 10, 16, level.random.nextInt(21) - 10);
-        return soltar(level, m, nucleo, p, oleada, dificultad);
+        if (tipo == Enemigo.PARACAIDISTA) // cae del cielo, por encima de los muros
+            p = nucleo.offset(level.random.nextInt(25) - 12, 34 + level.random.nextInt(12), level.random.nextInt(25) - 12);
+        m = soltar(level, m, nucleo, p, oleada, dificultad);
+        if (m instanceof AsaltoEntity a)
+            a.abrirParacaidas();
+        return m;
     }
 
     @Nullable
     public static Mob crearJefe(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, Dificultad dificultad, int cual) {
-        Mob m = (cual == DIRIGIBLE ? DefensaRegistro.DIRIGIBLE : cual == GUSANO ? DefensaRegistro.GUSANO : DefensaRegistro.COLOSO).get().create(level);
+        Mob m = (cual == DIRIGIBLE ? DefensaRegistro.DIRIGIBLE : cual == GUSANO ? DefensaRegistro.GUSANO : cual == TITAN ? DefensaRegistro.TITAN : DefensaRegistro.COLOSO).get().create(level);
         // el dirigible llega por el aire y el gusano por debajo del suelo
         return m == null ? null : soltar(level, m, nucleo, cual == DIRIGIBLE ? sitio.above(14) : cual == GUSANO ? sitio.below(6) : sitio, oleada, dificultad);
     }
 
-    /** Un zombi que cae del Dirigible, despacio. Si hay un núcleo en marcha cuenta para su oleada. */
+    /** Un paracaidista que salta del Dirigible. Si hay un núcleo en marcha cuenta para su oleada. */
     static void paracaidista(ServerLevel level, @Nullable NucleoBlockEntity nucleo, Vec3 sitio) {
-        Zombie z = EntityType.ZOMBIE.create(level);
+        AsaltoEntity z = DefensaRegistro.ASALTO.get().create(level);
         if (z == null)
             return;
         z.moveTo(sitio.x, sitio.y, sitio.z, level.random.nextFloat() * 360, 0);
-        int oleada = nucleo == null ? 5 : nucleo.getOleada();
-        equipar(z, oleada, level.random);
-        z.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 30));
         z.setPersistenceRequired();
         z.setCanPickUpLoot(false);
         if (nucleo != null)
             z.getPersistentData().putLong(ETIQUETA, nucleo.getBlockPos().asLong());
-        if (level.addFreshEntity(z) && nucleo != null)
+        if (!level.addFreshEntity(z))
+            return;
+        z.abrirParacaidas();
+        if (nucleo != null)
             nucleo.refuerzo(z);
     }
 

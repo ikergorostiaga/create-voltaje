@@ -3,6 +3,7 @@ package com.voltaje.defensa;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.voltaje.defensa.arma.ArmaItem;
 import com.voltaje.defensa.arma.TipoArma;
+import com.voltaje.defensa.asalto.CorazonTitanItem;
 import com.voltaje.defensa.camuflaje.CamuflajeItem;
 import com.voltaje.defensa.capsula.CapsulaItem;
 import com.voltaje.defensa.cuartel.BalizaRefuerzosItem;
@@ -143,6 +144,20 @@ public class DefensaItems {
             .register();
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_GUSANO = VoltajeDefensa.REGISTRATE
             .item("gusano_acero_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.GUSANO, 0x4A5058, 0xFF7A20, p))
+            .register();
+
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_ASALTO = VoltajeDefensa.REGISTRATE
+            .item("soldado_asalto_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.ASALTO, 0x4A2A28, 0xE03A28, p))
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_COMANDANTE = VoltajeDefensa.REGISTRATE
+            .item("comandante_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.COMANDANTE, 0x2A1E1E, 0xF0C040, p))
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_TITAN = VoltajeDefensa.REGISTRATE
+            .item("titan_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.TITAN, 0x2C3036, 0xFF6A18, p))
+            .register();
+    public static final ItemEntry<CorazonTitanItem> CORAZON_TITAN = VoltajeDefensa.REGISTRATE
+            .item("corazon_titan", CorazonTitanItem::new)
+            .properties(p -> p.stacksTo(1).rarity(Rarity.EPIC).fireResistant())
             .register();
 
     // ---------------------------------------------------------------- cuartel, silo y tienda

@@ -1,5 +1,7 @@
 package com.voltaje.defensa;
 
+import com.voltaje.defensa.client.AsaltoRenderer;
+import com.voltaje.defensa.client.TitanRenderer;
 import com.voltaje.defensa.client.CapsulaRenderer;
 import com.voltaje.defensa.client.ColosoModel;
 import com.voltaje.defensa.client.ColosoRenderer;
@@ -83,6 +85,9 @@ public class DefensaClient {
         event.registerEntityRenderer(DefensaRegistro.MEDICO.get(), MedicoRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.SABOTEADOR.get(), SaboteadorRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.GUSANO.get(), GusanoRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.ASALTO.get(), AsaltoRenderer::soldado);
+        event.registerEntityRenderer(DefensaRegistro.COMANDANTE.get(), AsaltoRenderer::comandante);
+        event.registerEntityRenderer(DefensaRegistro.TITAN.get(), TitanRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.METEORITO.get(), MeteoritoRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.MISIL_SILO.get(), MisilSiloRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.EXPLOSION_MISIL.get(), ExplosionMisilRenderer::new);

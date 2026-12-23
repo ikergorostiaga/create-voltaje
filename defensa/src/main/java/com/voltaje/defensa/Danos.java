@@ -4,6 +4,9 @@ import java.util.UUID;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.voltaje.defensa.basenemiga.TorretaEnemigaBlockEntity;
+
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -86,6 +89,14 @@ public final class Danos {
             float parte = (float) Math.max(0.35, 1 - 0.65 * d / radio);
             golpear(level, e, dano * parte, dueno);
         }
+        for (TorretaEnemigaBlockEntity t : TorretaEnemigaBlockEntity.cerca(level, c, radio + 0.7))
+            t.golpe(level, dano);
+    }
+
+    /** Una bala que ha dado en un bloque, viniendo hacia ahí: si es una torreta enemiga, la daña. */
+    public static void enBloque(ServerLevel level, Vec3 c, Vec3 direccion, float dano) {
+        if (level.getBlockEntity(BlockPos.containing(c.add(direccion.normalize().scale(0.05)))) instanceof TorretaEnemigaBlockEntity t)
+            t.golpe(level, dano);
     }
 
     /** Fogonazo, humo y ruido de una explosión (sin daño), visible también desde lejos. */

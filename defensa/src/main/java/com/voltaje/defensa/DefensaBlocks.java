@@ -5,6 +5,8 @@ import java.util.function.Supplier;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.voltaje.defensa.basenemiga.NucleoEnemigoBlock;
+import com.voltaje.defensa.basenemiga.TorretaEnemigaBlock;
 import com.voltaje.defensa.barrera.AlambradaBlock;
 import com.voltaje.defensa.barrera.MinaBlock;
 import com.voltaje.defensa.barrera.MinaElectricaBlock;
@@ -194,6 +196,18 @@ public class DefensaBlocks {
             .block("boton_panico", p -> new BotonPanicoBlock(p, () -> DefensaBlockEntities.BOTON_PANICO.get()))
             .properties(p -> p.mapColor(MapColor.COLOR_RED).strength(2f, 1200f).sound(SoundType.METAL).noOcclusion()
                     .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 10 : 3).pushReaction(PushReaction.DESTROY))
+            .item().build()
+            .register();
+
+    public static final BlockEntry<NucleoEnemigoBlock> NUCLEO_ENEMIGO = VoltajeDefensa.REGISTRATE
+            .block("nucleo_enemigo", p -> new NucleoEnemigoBlock(p, () -> DefensaBlockEntities.NUCLEO_ENEMIGO.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_RED).strength(6f, 3_600_000f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable()
+                    .lightLevel(st -> 11).pushReaction(PushReaction.BLOCK))
+            .item().build()
+            .register();
+    public static final BlockEntry<TorretaEnemigaBlock> TORRETA_ENEMIGA = VoltajeDefensa.REGISTRATE
+            .block("torreta_enemiga", p -> new TorretaEnemigaBlock(p, () -> DefensaBlockEntities.TORRETA_ENEMIGA.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(9f, 30f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().requiresCorrectToolForDrops())
             .item().build()
             .register();
 

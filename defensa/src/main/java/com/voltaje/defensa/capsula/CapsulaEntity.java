@@ -227,7 +227,7 @@ public class CapsulaEntity extends ThrowableProjectile {
         super.readAdditionalSaveData(tag);
         entityData.set(CUENTA, tag.getInt("Cuenta"));
         paso = tag.contains("Paso") ? tag.getInt("Paso") : -1;
-        puerta = Direction.from2DDataValue(tag.getInt("Puerta"));
+        puerta = tag.contains("Puerta") ? Direction.from2DDataValue(tag.getInt("Puerta")) : Direction.NORTH;
         centro = tag.contains("Centro") ? BlockPos.of(tag.getLong("Centro")) : null;
         ConsolaBunkerBlockEntity.cargar(antes, tag.getList("Antes", Tag.TAG_COMPOUND), registryAccess());
     }

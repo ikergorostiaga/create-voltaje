@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/nucleo_enemigo"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/nucleo_enemigo_on"
+    }
+  }
+}

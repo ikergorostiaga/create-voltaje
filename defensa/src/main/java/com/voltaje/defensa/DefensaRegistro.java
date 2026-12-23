@@ -7,6 +7,9 @@ import java.util.function.Supplier;
 import com.mojang.serialization.Codec;
 import com.voltaje.TieneEnergia;
 import com.voltaje.VoltajeComponents;
+import com.voltaje.defensa.asalto.AsaltoEntity;
+import com.voltaje.defensa.asalto.ComandanteEntity;
+import com.voltaje.defensa.asalto.TitanEntity;
 import com.voltaje.defensa.canon.BaseCanonBlock;
 import com.voltaje.defensa.canon.CanonPesadoBlockEntity;
 import com.voltaje.defensa.canon.ObusEntity;
@@ -321,6 +324,30 @@ public class DefensaRegistro {
                     .fireImmune()
                     .build("explosion_misil"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<AsaltoEntity>> ASALTO = ENTIDADES.register("soldado_asalto",
+            () -> EntityType.Builder.<AsaltoEntity>of(AsaltoEntity::new, MobCategory.MONSTER)
+                    .sized(0.7f, 1.95f)
+                    .eyeHeight(1.7f)
+                    .clientTrackingRange(10)
+                    .build("soldado_asalto"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ComandanteEntity>> COMANDANTE = ENTIDADES.register("comandante",
+            () -> EntityType.Builder.<ComandanteEntity>of(ComandanteEntity::new, MobCategory.MONSTER)
+                    .sized(0.85f, 2.3f)
+                    .eyeHeight(2f)
+                    .clientTrackingRange(10)
+                    .fireImmune()
+                    .build("comandante"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TitanEntity>> TITAN = ENTIDADES.register("titan",
+            () -> EntityType.Builder.<TitanEntity>of(TitanEntity::new, MobCategory.MONSTER)
+                    .sized(3.2f, 10.6f)
+                    .eyeHeight(9.9f)
+                    .clientTrackingRange(14)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .build("titan"));
+
     // ---------------------------------------------------------------- sonidos (herramientas/sonidos/sonidos_defensa.py)
 
     public static final Supplier<SoundEvent> SON_BALA = sonido("ametralladora");
@@ -401,6 +428,9 @@ public class DefensaRegistro {
         event.put(MEDICO.get(), MedicoEntity.atributos().build());
         event.put(SABOTEADOR.get(), SaboteadorEntity.atributos().build());
         event.put(GUSANO.get(), GusanoEntity.atributos().build());
+        event.put(ASALTO.get(), AsaltoEntity.atributos().build());
+        event.put(COMANDANTE.get(), ComandanteEntity.atributos().build());
+        event.put(TITAN.get(), TitanEntity.atributos().build());
     }
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {

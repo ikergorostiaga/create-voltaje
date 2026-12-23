@@ -59,6 +59,7 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             case ESCUDERO -> DefensaItems.HUEVO_ESCUDERO.get();
             case MEDICO -> DefensaItems.HUEVO_MEDICO.get();
             case SABOTEADOR -> DefensaItems.HUEVO_SABOTEADOR.get();
+            case PARACAIDISTA -> DefensaItems.HUEVO_ASALTO.get();
         });
     }
 
@@ -150,6 +151,12 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             g.renderItem(DefensaItems.HUEVO_GUSANO.asStack(), x0 + x, y0 + 106);
             if (dentro(mx, my, x - 1, 105, 18, 18))
                 encima = Component.literal("El Gusano de acero (jefe que sale del suelo)");
+            x += salto;
+        }
+        if ((jefes & Oleadas.TITAN) != 0) {
+            g.renderItem(DefensaItems.HUEVO_TITAN.asStack(), x0 + x, y0 + 106);
+            if (dentro(mx, my, x - 1, 105, 18, 18))
+                encima = Component.literal("El Titán (el jefe final: rómpele las rodillas y dale en el pecho)");
         }
         if (noche != Noche.NORMAL && dentro(mx, my, W - 18 - font.width(noche.corto), 68, font.width(noche.corto) + 6, 12))
             encima = Component.literal(noche.nombre + ": " + noche.que.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + noche.que.substring(1));

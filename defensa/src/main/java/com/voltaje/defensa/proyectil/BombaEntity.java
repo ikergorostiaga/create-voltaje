@@ -1,6 +1,7 @@
 package com.voltaje.defensa.proyectil;
 
 import com.voltaje.defensa.Danos;
+import com.voltaje.defensa.DefensaRegistro;
 import com.voltaje.defensa.barrera.MuroBlindadoBlock;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 
@@ -30,6 +31,18 @@ public class BombaEntity extends Projectile {
 
     public BombaEntity(EntityType<? extends BombaEntity> type, Level level) {
         super(type, level);
+    }
+
+    /** La lanza para que caiga ahí dentro de {@code ticks} ticks, haciendo una parábola. */
+    public static void lanzar(ServerLevel server, LivingEntity quien, Vec3 desde, Vec3 hasta, int ticks) {
+        BombaEntity b = new BombaEntity(DefensaRegistro.BOMBA.get(), server);
+        b.setPos(desde);
+        b.setOwner(quien);
+        Vec3 d = hasta.subtract(desde);
+        // lo contrario de lo que hace tick(): frena un 2% por tick y cae 0,045
+        double k = (1 - 0.98) / (1 - Math.pow(0.98, ticks));
+        b.setDeltaMovement(d.x * k, d.y / ticks + 0.045 * (ticks - 1) / 2, d.z * k);
+        server.addFreshEntity(b);
     }
 
     @Override

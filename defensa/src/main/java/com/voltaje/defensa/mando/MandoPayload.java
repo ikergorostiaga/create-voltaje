@@ -3,6 +3,7 @@ package com.voltaje.defensa.mando;
 import com.voltaje.defensa.VoltajeDefensa;
 import com.voltaje.defensa.arma.ArmaPayload;
 import com.voltaje.defensa.arma.ImpactoPayload;
+import com.voltaje.defensa.arma.OndaPayload;
 import com.voltaje.defensa.arma.TiroPayload;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.silo.SiloBlockEntity;
@@ -46,7 +47,8 @@ public record MandoPayload(BlockPos pos, BlockPos torreta, int accion) implement
                 .playToServer(GatilloPayload.TYPE, GatilloPayload.STREAM_CODEC, GatilloPayload::manejar)
                 .playToServer(ArmaPayload.TYPE, ArmaPayload.STREAM_CODEC, ArmaPayload::manejar)
                 .playToClient(TiroPayload.TYPE, TiroPayload.STREAM_CODEC, TiroPayload::manejar)
-                .playToClient(ImpactoPayload.TYPE, ImpactoPayload.STREAM_CODEC, ImpactoPayload::manejar);
+                .playToClient(ImpactoPayload.TYPE, ImpactoPayload.STREAM_CODEC, ImpactoPayload::manejar)
+                .playToClient(OndaPayload.TYPE, OndaPayload.STREAM_CODEC, OndaPayload::manejar);
     }
 
     private static void manejar(MandoPayload msg, IPayloadContext ctx) {
