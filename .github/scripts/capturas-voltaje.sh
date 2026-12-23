@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Como capturas.sh, pero corto y en un mundo normal (con su terreno y sus cuevas): la mesa holográfica y el patinete.
+# Como capturas.sh, pero corto y en un mundo normal (con su terreno y sus cuevas): la mesa holográfica, el patinete,
+# la pista de aceleración y el rayo orbital.
 set -u
 RUN=defensa/run
 mkdir -p $RUN/world/datapacks capturas
@@ -36,7 +37,7 @@ for i in $(seq 1 24); do
   foto "00_cargando"
   kill -0 $PID 2>/dev/null || break
 done
-for n in $(seq 1 14); do
+for n in $(seq 1 17); do
   esperar "ESCENA $n\$" 60 || break
   N=$(printf '%02d' $n)
   case $n in
@@ -49,7 +50,9 @@ for n in $(seq 1 14); do
     11) sleep 4; foto "$N" ;;
     12) sleep 0.4; foto "$N"; sleep 0.6; foto "${N}b" ;;
     13) sleep 1; foto "$N" ;;
-    14) ;;
+    14|16) sleep 4; for k in $(seq -w 1 26); do foto "${N}_$k"; sleep 0.15; done ;;
+    15) sleep 2; foto "$N" ;;
+    17) ;;
     *) sleep 6; [ $n -eq 4 ] && sleep 8; foto "$N" ;;
   esac
 done

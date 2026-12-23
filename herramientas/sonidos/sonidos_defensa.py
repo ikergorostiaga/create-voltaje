@@ -177,16 +177,43 @@ def canon_pesado():
     return fundido(np.tanh(x * 1.6), 0, 0.7)
 
 
+def orbital_carga():
+    """Tres segundos de carga: un zumbido que sube, pitidos cada vez más seguidos y un silencio justo antes del golpe."""
+    n = 3.0
+    t = t_(n)
+    f = t / n
+    sube = f ** 1.5
+    fase = 2 * np.pi * np.cumsum(60 + 900 * f ** 3) / SR
+    x = (np.sin(fase) + 0.5 * np.sin(2.01 * fase) + 0.3 * np.sin(3.02 * fase)) * sube * 0.45
+    x += np.sin(2 * np.pi * 45 * t + 3 * np.sin(2 * np.pi * 7 * t)) * f * 0.5
+    x += paso_alto(ruido(len(t)), 7) * sube * 0.16
+    p, i = 0.05, 0
+    while p < n - 0.25:
+        k = int(p * SR)
+        c = t_(0.07)
+        x[k:k + len(c)] += np.sin(2 * np.pi * (1250 + 60 * i) * c) * np.exp(-c * 40) * 0.5
+        p += max(0.07, 0.42 * (1 - p / n))
+        i += 1
+    x *= np.minimum(1, np.maximum(0, (n - 0.1 - t) * 30))
+    return fundido(np.tanh(x * 1.2), 0.05, 0.02)
+
+
 def rayo_orbital():
-    """Carga que sube y una columna de energía cayendo."""
-    t = t_(4.0)
-    sube = np.minimum(1, t / 1.0)
-    x = barrido(140, 1600, 4.0) * sube * np.exp(-np.maximum(0, t - 1.0) * 5) * 0.35
-    cae = np.maximum(0, t - 1.0)
-    e = (t > 1.0) * np.minimum(1, cae * 30) * np.exp(-cae * 1.1)
-    x += (marron(len(t)) * 1.3 + paso_bajo(ruido(len(t)), 7) * 0.6) * e
-    x += np.sin(2 * np.pi * 52 * t + 2.5 * np.sin(2 * np.pi * 31 * t)) * e * 0.9
-    return fundido(np.tanh(x * 1.3), 0.05, 0.9)
+    """El golpe, muy grave, y cinco segundos de columna de plasma rugiendo que se apaga de repente."""
+    t = t_(6.6)
+    golpe = np.sin(2 * np.pi * (34 * t + 9 * (1 - np.exp(-t * 9)))) * np.exp(-t * 1.6) * 1.7
+    golpe += paso_bajo(ruido(len(t)), 10) * np.exp(-t * 5) * 2.2 + paso_alto(ruido(len(t)), 4) * np.exp(-t * 26) * 0.9
+    e = np.minimum(1, t * 20) * np.where(t < 5.0, 1, np.exp(-(t - 5.0) * 4.5))
+    rugido = marron(len(t)) * 1.5 + paso_bajo(ruido(len(t)), 5) * 0.7
+    rugido *= 0.75 + 0.25 * np.sin(2 * np.pi * 11 * t + 2 * np.sin(2 * np.pi * 1.7 * t))
+    zumba = np.sin(2 * np.pi * 55 * t + 3 * np.sin(2 * np.pi * 27.5 * t)) * 0.55 + np.sin(2 * np.pi * 110.6 * t) * 0.25
+    chispas = paso_alto(ruido(len(t)), 5) * (np.repeat(s.rng.uniform(0, 1, len(t) // 220 + 1), 220)[:len(t)] > 0.8) * 0.4
+    x = golpe + (rugido + zumba + chispas) * e * 0.8
+    # al apagarse, un silbido que cae
+    k = int(5.0 * SR)
+    c = t[k:] - 5.0
+    x[k:] += np.sin(2 * np.pi * np.cumsum(900 * np.exp(-c * 3) + 60) / SR) * np.exp(-c * 3.5) * 0.35
+    return fundido(np.tanh(x * 1.25), 0.001, 0.5)
 
 
 def campo_energia():
@@ -272,7 +299,7 @@ LISTA = {'ametralladora': (ametralladora, 40), 'criogenica': (criogenica, 24), '
          'mina_humo': (mina_humo, 24),
          # 0.2.0
          'francotiradora': (francotiradora, 96), 'sonica': (sonica, 40), 'reparadora': (reparadora, 20), 'tripulada': (tripulada, 56),
-         'canon_pesado': (canon_pesado, 128), 'rayo_orbital': (rayo_orbital, 128), 'campo_energia': (campo_energia, 20), 'porton': (porton, 32),
+         'canon_pesado': (canon_pesado, 128), 'rayo_orbital': (rayo_orbital, 200), 'orbital_carga': (orbital_carga, 160), 'campo_energia': (campo_energia, 20), 'porton': (porton, 32),
          'pinchos': (pinchos, 20), 'dron_laser': (dron_laser, 32), 'taladro': (taladro, 32), 'burbuja': (burbuja, 28),
          'bomba_cae': (bomba_cae, 48), 'dirigible': (dirigible, 96)}
 

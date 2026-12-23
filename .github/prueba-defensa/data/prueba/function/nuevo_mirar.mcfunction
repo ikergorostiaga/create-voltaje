@@ -28,6 +28,12 @@ execute positioned 50 -60 0 unless entity @e[tag=senuelo,distance=..4] run say F
 execute unless entity @e[tag=orbital] if entity @e[tag=orbital_vaca] run say OK el rayo orbital
 execute if entity @e[tag=orbital] run say FALLO el rayo orbital
 execute unless entity @e[tag=orbital_vaca] run say FALLO el rayo orbital no hiere a la vaca
+execute if block 62 -62 60 air run say OK el rayo orbital abre un cráter
+execute unless block 62 -62 60 air run say FALLO el rayo orbital abre un cráter
+execute if block 60 -61 63 voltaje_defensa:muro_blindado run say OK el muro blindado aguanta el rayo orbital
+execute unless block 60 -61 63 voltaje_defensa:muro_blindado run say FALLO el muro blindado aguanta el rayo orbital
+execute if block 30 -61 60 grass_block run say OK el rayo orbital sin romper bloques
+execute unless block 30 -61 60 grass_block run say FALLO el rayo orbital sin romper bloques
 setblock 89 -60 -100 air
 # a romper el centro del cañón: las bases tienen que soltarse
 setblock -100 -59 100 air

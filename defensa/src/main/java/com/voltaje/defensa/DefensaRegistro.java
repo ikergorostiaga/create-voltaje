@@ -159,6 +159,7 @@ public class DefensaRegistro {
     public static final Supplier<SoundEvent> SON_TRIPULADA = sonido("tripulada");
     public static final Supplier<SoundEvent> SON_CANON = sonido("canon_pesado");
     public static final Supplier<SoundEvent> SON_ORBITAL = sonido("rayo_orbital");
+    public static final Supplier<SoundEvent> SON_ORBITAL_CARGA = sonido("orbital_carga");
     public static final Supplier<SoundEvent> SON_CAMPO = sonido("campo_energia");
     public static final Supplier<SoundEvent> SON_PORTON = sonido("porton");
     public static final Supplier<SoundEvent> SON_PINCHOS = sonido("pinchos");

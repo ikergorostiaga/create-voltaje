@@ -280,7 +280,8 @@ NOMBRES = {
     'subtitles.reparadora': ('Una reparadora trabaja', 'Repair beam hums'),
     'subtitles.tripulada': ('Una torreta tripulada dispara', 'Manned turret fires'),
     'subtitles.canon_pesado': ('Un cañón pesado retumba', 'Heavy cannon booms'),
-    'subtitles.rayo_orbital': ('Rayo desde el cielo', 'Orbital beam strikes'),
+    'subtitles.rayo_orbital': ('Cae un rayo orbital', 'Orbital beam strikes'),
+    'subtitles.orbital_carga': ('Un satélite apunta', 'Satellite takes aim'),
     'subtitles.campo_energia': ('Campo de energía', 'Energy field hums'),
     'subtitles.porton': ('Un portón se mueve', 'Armored gate moves'),
     'subtitles.pinchos': ('Saltan los pinchos', 'Spikes pop out'),
@@ -379,8 +380,9 @@ INGLES = {
         'It cannot hit what is closer than 7 blocks: protect it with other turrets']),
     'mando_orbital': ('Shooting from space with the Orbital Remote', [
         'First launch a satellite with the rocket from Voltaje, and charge the remote: each shot uses 250,000 FE',
-        'Right-click while looking at the spot, up to 160 blocks away. You have two seconds to get clear',
-        'The beam lasts three seconds and slowly chases enemies. It breaks no blocks and does not hurt players']),
+        'Right-click while looking at the spot, up to 160 blocks away. You have three seconds to get clear',
+        'The beam lasts five seconds, chases enemies and opens a crater. It does nothing to players, and armored blocks hold',
+        'Sneak and right-click to switch the remote to a beam that breaks no blocks']),
     'poste_energia': ('Closing the way with the Energy Wall', [
         'Place two energy posts facing each other, 10 blocks apart or less',
         'With energy a field appears between them. Stack more posts to make it taller',

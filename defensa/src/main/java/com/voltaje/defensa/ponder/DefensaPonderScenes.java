@@ -497,10 +497,11 @@ public class DefensaPonderScenes {
         var z2 = bicho(scene, EntityType.ZOMBIE, b, 45);
         var z3 = bicho(scene, EntityType.CREEPER, c, 135);
         clic(scene, suelo, DefensaItems.MANDO_ORBITAL.get());
-        texto(scene, "Clic derecho mirando al sitio, hasta a 160 bloques. Tienes dos segundos para apartarte", suelo, true);
+        texto(scene, "Clic derecho mirando al sitio, hasta a 160 bloques. Tienes tres segundos para apartarte", suelo, true);
         var rayo = scene.world().createEntity(w -> {
             RayoOrbitalEntity r = new RayoOrbitalEntity(DefensaRegistro.RAYO_ORBITAL.get(), w);
             r.setPos(suelo);
+            r.setEscala(0.22f);
             return r;
         });
         scene.idle(RayoOrbitalEntity.AVISO + 6);
@@ -510,7 +511,8 @@ public class DefensaPonderScenes {
         caer(scene, z3, c);
         scene.idle(45);
         scene.world().modifyEntity(rayo, Entity::discard);
-        texto(scene, "El rayo dura tres segundos y persigue despacio a los enemigos. No rompe bloques ni hiere a los jugadores", suelo, true);
+        texto(scene, "El rayo dura cinco segundos, persigue a los enemigos y abre un cráter. A los jugadores no les hace nada, y lo blindado aguanta", suelo, true);
+        texto(scene, "Agachado y clic derecho, el mando cambia a un rayo que no rompe bloques", suelo, false);
     }
 
     public static void campo(SceneBuilder builder, SceneBuildingUtil util) {

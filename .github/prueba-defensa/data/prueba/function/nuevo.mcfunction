@@ -59,5 +59,7 @@ summon voltaje_defensa:escudero 9 -60 1 {NoAI:1b,Tags:["escudero"]}
 summon voltaje_defensa:rayo_orbital 60 -60 60
 summon zombie 64 -60 60 {NoAI:1b,Tags:["orbital"]}
 summon cow 60 -60 62 {NoAI:1b,Tags:["orbital_vaca"]}
+setblock 60 -61 63 voltaje_defensa:muro_blindado
+summon voltaje_defensa:rayo_orbital 30 -60 60 {SinRomper:1b}
 schedule function prueba:nuevo_pronto 3s
 schedule function prueba:nuevo_mirar 18s

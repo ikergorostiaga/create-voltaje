@@ -9,6 +9,7 @@ import com.voltaje.item.ObjetoConEnergia;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -52,6 +54,14 @@ public class MandoOrbitalItem extends Item implements ObjetoConEnergia {
         ItemStack stack = player.getItemInHand(hand);
         if (!(level instanceof ServerLevel server))
             return InteractionResultHolder.success(stack);
+        if (player.isSecondaryUseActive()) {
+            boolean rompe = !rompe(stack);
+            CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putBoolean("SinRomper", !rompe));
+            player.displayClientMessage(Component.literal(rompe ? "Rayo orbital: abre un cráter" : "Rayo orbital: no rompe bloques")
+                    .withStyle(rompe ? ChatFormatting.GOLD : ChatFormatting.AQUA), true);
+            level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.PLAYERS, 0.5f, rompe ? 0.8f : 1.3f);
+            return InteractionResultHolder.consume(stack);
+        }
         String fallo = null;
         BlockHitResult hit = null;
         if (!player.isCreative() && ObjetoConEnergia.energia(stack) < FE)
@@ -78,6 +88,7 @@ public class MandoOrbitalItem extends Item implements ObjetoConEnergia {
         RayoOrbitalEntity r = new RayoOrbitalEntity(DefensaRegistro.RAYO_ORBITAL.get(), level);
         r.setPos(p.getX() + 0.5, y, p.getZ() + 0.5);
         r.setDueno(player.getUUID());
+        r.setRompe(rompe(stack));
         level.addFreshEntity(r);
         if (!player.isCreative())
             ObjetoConEnergia.setEnergia(stack, ObjetoConEnergia.energia(stack) - FE);
@@ -87,6 +98,11 @@ public class MandoOrbitalItem extends Item implements ObjetoConEnergia {
         if (player instanceof ServerPlayer sp)
             DefensaLogros.dar(sp, "orbital");
         return InteractionResultHolder.success(stack);
+    }
+
+    /** Si el rayo se lleva los bloques por delante (de fábrica, sí). */
+    private static boolean rompe(ItemStack stack) {
+        return !stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean("SinRomper");
     }
 
     @Override
@@ -113,6 +129,8 @@ public class MandoOrbitalItem extends Item implements ObjetoConEnergia {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.literal("Clic derecho: tu satélite dispara desde el cielo a donde miras").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal(rompe(stack) ? "Abre un cráter (agachado y clic derecho: no romper bloques)"
+                : "No rompe bloques (agachado y clic derecho: abrir un cráter)").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("Necesita un satélite en órbita (se lanza con el cohete)").withStyle(ChatFormatting.DARK_GRAY));
         energyTooltip(stack, tooltip);
     }

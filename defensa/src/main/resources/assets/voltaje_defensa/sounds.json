@@ -129,10 +129,19 @@
     "sounds": [
       {
         "name": "voltaje_defensa:rayo_orbital",
-        "attenuation_distance": 128
+        "attenuation_distance": 200
       }
     ],
     "subtitle": "subtitles.voltaje_defensa.rayo_orbital"
+  },
+  "orbital_carga": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:orbital_carga",
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.orbital_carga"
   },
   "campo_energia": {
     "sounds": [

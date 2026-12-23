@@ -36,7 +36,7 @@ Create: Voltaje, usa su misma energía y tiene su propia pestaña del creativo.
 - **Torretas**: ametralladora, lanzallamas (biocombustible o gasolina), mortero, criogénica, antiaérea, francotiradora, sónica,
   reparadora y tripulada (te sientas y disparas tú). Aceptan mejoras de daño, y las de velocidad, área y eficiencia de Voltaje.
 - **Cañón pesado**: multibloque, una plataforma de 3x3 bases con el cañón en el centro.
-- **Mando orbital**: un satélite de los de Voltaje dispara un rayo desde el cielo.
+- **Mando orbital**: un satélite de los de Voltaje dispara desde el cielo una columna de plasma que persigue a los enemigos y abre un cráter (agachado y clic derecho: sin romper bloques).
 - **Fábrica de munición**: balas, proyectiles, misiles, balas perforantes y obuses.
 - **Barreras**: muro blindado (se agrieta, se repara con un lingote), puerta blindada, portón blindado (hasta 5x5), muro de
   energía entre dos postes, pinchos eléctricos, alambrada eléctrica y tres minas.

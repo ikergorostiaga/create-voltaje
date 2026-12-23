@@ -57,7 +57,7 @@ public class DefensaJeiPlugin implements IModPlugin {
         info(r, DefensaItems.MISIL.get(), "Munición de la torreta antiaérea.");
         info(r, DefensaItems.BALA_PERFORANTE.get(), "Munición de la torreta francotiradora.");
         info(r, DefensaItems.OBUS.get(), "Munición del cañón pesado.");
-        info(r, DefensaItems.MANDO_ORBITAL.get(), "Clic derecho mirando al suelo (hasta 160 bloques): un satélite tuyo dispara un rayo desde el cielo que persigue a los monstruos durante 3 segundos. No te hiere ni rompe bloques. Necesita 250.000 FE y haber lanzado un satélite con el cohete de Voltaje.");
+        info(r, DefensaItems.MANDO_ORBITAL.get(), "Clic derecho mirando al suelo (hasta 160 bloques): un satélite tuyo dispara una columna de plasma que persigue a los monstruos durante 5 segundos y abre un cráter. A ti no te hiere, y aguantan lo blindado, la obsidiana y las máquinas de Voltaje. Agachado y clic derecho: que no rompa bloques. Necesita 250.000 FE y haber lanzado un satélite con el cohete de Voltaje.");
         info(r, DefensaItems.CHATARRA_ASEDIO.get(), "La dejan las oleadas superadas (más cuanto más alta es la oleada) y el Coloso de asedio. Sirve para las mejoras de daño.");
         info(r, DefensaItems.MEJORA_DANO.get(), "Clic derecho en una torreta de Defensa: 25% más de daño cada una.");
     }
