@@ -170,7 +170,7 @@ public class DefensaBlocks {
     /** El campo entre dos postes: lo ponen y lo quitan ellos (no hay objeto). */
     public static final BlockEntry<CampoEnergiaBlock> CAMPO_ENERGIA = VoltajeDefensa.REGISTRATE
             .block("campo_energia", CampoEnergiaBlock::new)
-            .properties(p -> p.mapColor(MapColor.NONE).strength(-1f, 3_600_000f).sound(SoundType.GLASS).noOcclusion().dynamicShape()
+            .properties(p -> p.mapColor(MapColor.NONE).strength(-1f, 3_600_000f).sound(SoundType.GLASS).noOcclusion().dynamicShape().forceSolidOn()
                     .lightLevel(st -> 7).noLootTable().replaceable().forceSolidOn().pushReaction(PushReaction.DESTROY)
                     .isSuffocating((st, l, pos) -> false).isViewBlocking((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false)
                     .isValidSpawn((st, l, pos, e) -> false))
@@ -178,7 +178,7 @@ public class DefensaBlocks {
 
     public static final BlockEntry<PortonBlock> PORTON = VoltajeDefensa.REGISTRATE
             .block("porton_blindado", p -> new PortonBlock(p, () -> DefensaBlockEntities.PORTON.get()))
-            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(12f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().dynamicShape()
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(12f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().dynamicShape().forceSolidOn()
                     .pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops().isValidSpawn((st, l, pos, e) -> false))
             .item().build()
             .register();
@@ -213,7 +213,7 @@ public class DefensaBlocks {
 
     public static final BlockEntry<SueloFalsoBlock> SUELO_FALSO = VoltajeDefensa.REGISTRATE
             .block("suelo_falso", p -> new SueloFalsoBlock(p, () -> DefensaBlockEntities.SUELO_FALSO.get()))
-            .properties(p -> p.mapColor(MapColor.METAL).strength(3f, 8f).sound(SoundType.METAL).noOcclusion().dynamicShape().requiresCorrectToolForDrops()
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3f, 8f).sound(SoundType.METAL).noOcclusion().dynamicShape().forceSolidOn().requiresCorrectToolForDrops()
                     .isSuffocating((st, l, pos) -> false).isViewBlocking((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false)
                     .isValidSpawn((st, l, pos, e) -> false))
             .item().build()
@@ -228,7 +228,7 @@ public class DefensaBlocks {
 
     public static final BlockEntry<PuenteBlock> PUENTE = VoltajeDefensa.REGISTRATE
             .block("puente_levadizo", p -> new PuenteBlock(p, () -> DefensaBlockEntities.PUENTE.get()))
-            .properties(p -> p.mapColor(MapColor.COLOR_BROWN).strength(6f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().dynamicShape()
+            .properties(p -> p.mapColor(MapColor.COLOR_BROWN).strength(6f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().dynamicShape().forceSolidOn()
                     .pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops().isValidSpawn((st, l, pos, e) -> false)
                     .isSuffocating((st, l, pos) -> false).isViewBlocking((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false))
             .item().build()
@@ -236,7 +236,7 @@ public class DefensaBlocks {
     /** La pared que hace el puente levantado: la pone y la quita él (no hay objeto). */
     public static final BlockEntry<HojaPuenteBlock> HOJA_PUENTE = VoltajeDefensa.REGISTRATE
             .block("hoja_puente", HojaPuenteBlock::new)
-            .properties(p -> p.mapColor(MapColor.COLOR_BROWN).strength(-1f, 3_600_000f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable()
+            .properties(p -> p.mapColor(MapColor.COLOR_BROWN).strength(-1f, 3_600_000f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().forceSolidOn().noLootTable()
                     .pushReaction(PushReaction.BLOCK).isSuffocating((st, l, pos) -> false).isViewBlocking((st, l, pos) -> false)
                     .isRedstoneConductor((st, l, pos) -> false).isValidSpawn((st, l, pos, e) -> false))
             .register();

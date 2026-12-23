@@ -16,6 +16,9 @@ data merge block -36 -57 95 {Energy:20000}
 summon cow -36 -60 95 {NoAI:1b,Tags:["prensa_vaca"]}
 # puente de 3x4, con la bisagra en z=95
 fill -30 -60 95 -28 -60 98 voltaje_defensa:puente_levadizo[facing=south]
+# con agua pegada: no se lo tiene que llevar
+fill -30 -60 99 -28 -60 100 stone
+setblock -29 -60 99 water
 summon zombie -29 -59 97 {Tags:["puente"],attributes:[{id:"minecraft:generic.movement_speed",base:0}]}
 # botón del pánico: una puerta y una trampilla abiertas, un portón abierto, una sirena y un foco sin energía
 setblock 0 -60 95 oak_door[facing=north,half=lower,open=true]
