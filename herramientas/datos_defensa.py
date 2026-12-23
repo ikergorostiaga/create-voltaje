@@ -709,13 +709,66 @@ INGLES = {
         'The Saboteur, from wave 8, sneaks up almost invisible and turns off a turret for 15 seconds. Turrets only see it within 8 blocks',
         'The Steel Worm is a boss that moves underground. When the earth shakes and dust comes out, get away: it comes up right there',
         'You can only hurt it while it is out. Shoot it as it comes up and while it bites']),
+    'helicoptero': ('The combat helicopter', [
+        'Right-click the ground to place the helicopter, and right-click it to get in. It seats 4',
+        'Jump to climb and Control to descend. It goes where you look',
+        'Left-click fires the machine gun, with bullets. Right-click fires rockets, with missiles',
+        'If it runs out of power it does not drop: it comes down slowly. Charge and repair it at the Armored station']),
+    'submarino': ('Underwater with the submarine', [
+        'Right-click the water to place the submarine. It seats 2, and you can breathe inside',
+        'Jump to climb and Control to descend. Its lights show the sea floor, and the sonar marks water monsters',
+        'Left-click, the machine gun. Right-click, torpedoes that chase their target']),
+    'armas': ('Hand weapons', [
+        'They use the same ammo as the turrets: bullets and, for the rocket launcher, missiles',
+        'Left-click shoots and right-click aims. Press R to reload',
+        'The pistol is accurate, the rifle keeps firing and the shotgun wrecks things up close',
+        'Rockets explode without breaking blocks or hurting you']),
+    'camuflaje': ('Going unseen', [
+        'With all four pieces on and some charge, monsters do not see you until they are right next to you',
+        'Sneak to become completely invisible',
+        'Shooting or hitting gives you away for a few seconds. The battery is in the jacket: charge it in a charger']),
+    'boton_panico': ('Here they come! The Panic button', [
+        'Under a surprise attack? Hit the Panic button',
+        'It closes doors, trapdoors and gates within 48 blocks, and raises drawbridges',
+        'Sirens sound and spotlights turn red for a minute and a half, even without power',
+        'A redstone pulse presses it too. Hit it again and everything goes back to how it was']),
+    'suelo_falso': ('A pit nobody sees', [
+        'The False floor is a trapdoor in disguise. When placed it copies the floor around it',
+        'You can also click it with a block to disguise it as that block. The block is not used up',
+        'When a monster steps on it, it snaps open, and so do the ones next to it. Put spikes or lava below',
+        'Then it closes on its own. It does not open for you or for animals']),
+    'prensa_trampa': ('The Crusher press', [
+        'It goes on a ceiling, a wall or the floor, and needs power',
+        'When a monster gets in front, it shoots out up to 3 blocks and crushes it',
+        'Each hit uses 600 FE. It does nothing to you, and redstone turns it off']),
+    'puente_levadizo': ('A bridge that lifts', [
+        'Place it like a floor: a rectangle up to 5 wide and 8 long is a single bridge',
+        'Raise it with right-click, redstone or the Panic button. Monsters standing on it are flung away',
+        'Raised, it is a wall. Coming down, it crushes whatever is below']),
+    'capsula_bunker': ('A bunker in your pocket', [
+        'Throw the Capsule where there is room: it needs 7x7 blocks and 4 of height',
+        'In a moment it builds an armored bunker with a bed, a barrel and a crafting table',
+        'You heal inside. You can shoot through the slits, and nobody gets in',
+        'Sneak and right-click its console to fold it: you get the capsule back and the ground is as it was']),
+    'base_enemiga': ('Raiding an enemy base', [
+        'There are enemy bases in the world. Find them with the Exploration scanner from Voltaje, in Enemy base mode',
+        'They are defended by soldiers, turrets and a Commander who calls for reinforcements by parachute',
+        'Enemy turrets can be destroyed with gunfire and explosions',
+        'When nobody is left, shut down their core with right-click: it gives great loot',
+        'Any turrets still standing become yours. They use no power, and you can take them with you']),
+    'titan': ('Paratroopers and the Titan', [
+        'From wave 8, paratroopers drop inside your base, over the walls',
+        'In wave 30 comes the Titan, the final boss. Its armor stops almost everything: shoot its knees',
+        'It stomps, throws bombs and fires a beam from its eyes. Jump right as it stomps and it hurts much less',
+        'Each broken knee brings it down and opens its chest. Now, hit the reactor!',
+        'It drops the Titan heart: right-click to stomp like it does']),
 }
 java = open(os.path.join(JAVA, 'ponder', 'DefensaPonderScenes.java'), encoding='utf-8').read()
 escenas = re.findall(r'scene\.title\("([a-z0-9_]+)", "([^"]*)"\);(.*?)\n    }\n', java, re.S)
 assert {e[0] for e in escenas} == set(INGLES), {e[0] for e in escenas} ^ set(INGLES)
 for sid, titulo_es, cuerpo in escenas:
     titulo_en, textos_en = INGLES[sid]
-    textos_es = re.findall(r'texto\(scene, "((?:[^"\\]|\\.)*)"', cuerpo)
+    textos_es = re.findall(r'texto(?:Moviendo)?\(scene, "((?:[^"\\]|\\.)*)"', cuerpo)
     assert len(textos_es) == len(textos_en), (sid, len(textos_es), len(textos_en))
     NOMBRES[f'{MOD}.ponder.{sid}.header'] = (titulo_es, titulo_en)
     for i, par in enumerate(zip(textos_es, textos_en)):

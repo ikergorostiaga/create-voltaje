@@ -4,24 +4,35 @@ import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.voltaje.defensa.DefensaBlocks;
 import com.voltaje.defensa.DefensaItems;
 import com.voltaje.defensa.DefensaRegistro;
+import com.voltaje.defensa.asalto.AsaltoEntity;
+import com.voltaje.defensa.asalto.TitanEntity;
 import com.voltaje.defensa.barrera.MuroBlindadoBlock;
 import com.voltaje.defensa.barrera.PinchosBlockEntity;
 import com.voltaje.defensa.campo.CampoEnergiaBlock;
 import com.voltaje.defensa.canon.BaseCanonBlock;
+import com.voltaje.defensa.capsula.CapsulaEntity;
+import com.voltaje.defensa.capsula.PlanoBunker;
 import com.voltaje.defensa.granada.GranadaEntity;
 import com.voltaje.defensa.granada.PozoGravedadEntity;
 import com.voltaje.defensa.granada.TipoGranada;
 import com.voltaje.defensa.nucleo.GusanoEntity;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.orbital.RayoOrbitalEntity;
+import com.voltaje.defensa.panico.BotonPanicoBlockEntity;
 import com.voltaje.defensa.porton.PortonBlock;
 import com.voltaje.defensa.porton.PortonBlockEntity;
+import com.voltaje.defensa.puente.PuenteBlock;
+import com.voltaje.defensa.puente.PuenteBlockEntity;
 import com.voltaje.defensa.senuelo.SenueloBlockEntity;
 import com.voltaje.defensa.silo.CompuertaSiloBlock;
 import com.voltaje.defensa.silo.MisilSiloEntity;
 import com.voltaje.defensa.silo.SiloBlock;
 import com.voltaje.defensa.silo.SiloBlockEntity;
 import com.voltaje.defensa.torreta.TorretaBase;
+import com.voltaje.defensa.trampa.PrensaBlockEntity;
+import com.voltaje.defensa.trampa.SueloFalsoBlock;
+import com.voltaje.defensa.trampa.SueloFalsoBlockEntity;
+import com.voltaje.defensa.vehiculo.HelicopteroEntity;
 import com.voltaje.generador.BloqueConBE;
 import com.voltaje.granja.MaquinaGranjaBlock;
 import com.voltaje.multibloque.Parte;
@@ -33,11 +44,14 @@ import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Rotations;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -991,5 +1005,410 @@ public class DefensaPonderScenes {
         texto(scene, "El Gusano de acero es un jefe que va por debajo del suelo. Cuando la tierra tiembla y sale polvo, apártate: sale justo ahí", c, true);
         gusano(scene, sale, entra);
         texto(scene, "Solo se le puede herir mientras está fuera. Dispárale al salir y mientras muerde", c, false);
+    }
+
+    // ---------------------------------------------------------------- 0.4.0
+
+    /** Un texto mientras algo se sigue moviendo por detrás. */
+    private static void textoMoviendo(CreateSceneBuilder scene, String text, Vec3 donde, java.util.function.IntConsumer cadaTick) {
+        scene.overlay().showText(70).text(text).placeNearTarget().pointAt(donde).attachKeyFrame();
+        for (int i = 0; i < 80; i++) {
+            cadaTick.accept(i);
+            scene.idle(1);
+        }
+    }
+
+    /** El helicóptero en el aire en ese sitio, con el rotor a tope. */
+    private static void volar(CreateSceneBuilder scene, ElementLink<EntityElement> h, Vec3 donde) {
+        scene.world().modifyEntity(h, e -> {
+            e.setPos(donde);
+            if (e instanceof HelicopteroEntity x)
+                x.potencia = 1;
+        });
+    }
+
+    public static void helicoptero(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("helicoptero", "El helicóptero de combate");
+        scene.scaleSceneView(0.6f);
+        mostrar(scene, util);
+        Vec3 suelo = util.vector().of(2.5, 1, 2.8), aire = util.vector().of(2.5, 3.6, 2.8);
+        var h = bicho(scene, DefensaRegistro.HELICOPTERO.get(), suelo, 180);
+        texto(scene, "Clic derecho en el suelo para poner el helicóptero, y otro en él para subirte. Caben 4", suelo.add(0, 2, 0), true);
+        for (int i = 1; i <= 50; i++) {
+            float f = i / 50f;
+            Vec3 q = suelo.lerp(aire, f * f * (3 - 2 * f));
+            scene.world().modifyEntity(h, e -> {
+                e.setPos(q);
+                if (e instanceof HelicopteroEntity x)
+                    x.potencia = Math.min(1, 0.3f + f);
+            });
+            scene.idle(1);
+        }
+        textoMoviendo(scene, "Salto para subir y Control para bajar. Va hacia donde miras", aire.add(0, 1.4, 0), i -> volar(scene, h, aire.add(0, Math.sin(i * 0.12) * 0.08, 0)));
+        Vec3 a = util.vector().topOf(util.grid().at(1, 0, 0)), b = util.vector().topOf(util.grid().at(4, 0, 0));
+        var z1 = bicho(scene, EntityType.ZOMBIE, a, 0);
+        var z2 = bicho(scene, EntityType.ZOMBIE, b, 0);
+        Vec3 boca = aire.add(0, 0.4, -1.8);
+        textoMoviendo(scene, "Clic izquierdo dispara la ametralladora, con balas. Clic derecho, los cohetes, con misiles", aire.add(0, 1, 0), i -> {
+            volar(scene, h, aire.add(0, Math.sin(i * 0.12) * 0.08, 0));
+            if (i > 14 && i < 40 && i % 3 == 0)
+                particulas(scene, boca, ParticleTypes.CRIT, a.add(0, 1, 0).subtract(boca).scale(0.35), 2, 1);
+            if (i == 40)
+                caer(scene, z1, a);
+            if (i > 46 && i < 58)
+                particulas(scene, boca.lerp(b.add(0, 0.6, 0), (i - 46) / 12.0), ParticleTypes.CAMPFIRE_COSY_SMOKE, Vec3.ZERO, 2, 1);
+            if (i == 58) {
+                particulas(scene, b.add(0, 0.6, 0), ParticleTypes.EXPLOSION, Vec3.ZERO, 3, 2);
+                caer(scene, z2, b);
+            }
+        });
+        textoMoviendo(scene, "Si se queda sin energía no cae a plomo: baja despacio. Se carga y se arregla en la Estación blindada", aire.add(0, 1, 0),
+                i -> volar(scene, h, aire.lerp(suelo, Mth.clamp((i - 10) / 60.0, 0, 1))));
+        scene.world().modifyEntity(h, Entity::discard);
+    }
+
+    public static void submarino(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.configureBasePlate(0, 0, 7);
+        scene.title("submarino", "Bajo el agua con el submarino");
+        scene.scaleSceneView(0.7f);
+        mostrar(scene, util);
+        Vec3 arriba = util.vector().of(3.5, 3.4, 3.2), abajo = util.vector().of(3.5, 1.7, 3.2);
+        var s = bicho(scene, DefensaRegistro.SUBMARINO.get(), arriba, 180);
+        texto(scene, "Clic derecho en el agua para poner el submarino. Caben 2, y dentro se respira", arriba.add(0, 1.8, 0), true);
+        mover(scene, s, arriba, abajo, 40);
+        scene.world().modifyEntity(s, e -> e.setYRot(180));
+        Vec3 bicho = util.vector().of(1.2, 1.2, 0.5);
+        var d = bicho(scene, EntityType.DROWNED, bicho, 0);
+        texto(scene, "Salto para subir y Control para bajar. Los faros alumbran el fondo, y el sónar marca a los monstruos del agua", abajo.add(0, 1.8, 0), true);
+        Vec3 sale = abajo.add(-0.8, 0.7, -1.2);
+        var t = scene.world().createEntity(w -> {
+            Entity e = DefensaRegistro.TORPEDO.get().create(w);
+            e.setNoGravity(true);
+            e.setPos(sale);
+            return e;
+        });
+        for (int i = 1; i <= 24; i++) {
+            Vec3 q = sale.lerp(bicho.add(0, 1, 0), i / 24.0), v = bicho.add(0, 1, 0).subtract(sale).scale(1 / 24.0);
+            scene.world().modifyEntity(t, e -> {
+                e.setPos(q);
+                e.setDeltaMovement(v);
+            });
+            particulas(scene, q, ParticleTypes.BUBBLE, Vec3.ZERO, 3, 1);
+            scene.idle(1);
+        }
+        scene.world().modifyEntity(t, Entity::discard);
+        particulas(scene, bicho.add(0, 1, 0), ParticleTypes.EXPLOSION, Vec3.ZERO, 3, 2);
+        caer(scene, d, bicho);
+        texto(scene, "Clic izquierdo, la ametralladora. Clic derecho, torpedos que persiguen a su objetivo", abajo.add(0, 1.8, 0), true);
+        scene.world().modifyEntity(s, Entity::discard);
+    }
+
+    /** Un maniquí que sujeta algo o lleva algo puesto. */
+    private static ElementLink<EntityElement> maniqui(CreateSceneBuilder scene, Vec3 donde, float giro, java.util.function.Consumer<ArmorStand> como) {
+        return scene.world().createEntity(w -> {
+            ArmorStand e = new ArmorStand(w, donde.x, donde.y, donde.z);
+            e.setNoGravity(true);
+            e.setYRot(giro);
+            e.yRotO = giro;
+            e.setYHeadRot(giro);
+            e.setYBodyRot(giro);
+            e.setOldPosAndRot();
+            e.setNoBasePlate(true);
+            como.accept(e);
+            return e;
+        });
+    }
+
+    private static void enMano(CreateSceneBuilder scene, ElementLink<EntityElement> quien, Item que) {
+        scene.world().modifyEntity(quien, e -> {
+            if (e instanceof ArmorStand a)
+                a.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(que));
+        });
+    }
+
+    public static void armas(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("armas", "Las armas de mano");
+        mostrar(scene, util);
+        Vec3 donde = util.vector().topOf(util.grid().at(3, 0, 3)), malo = util.vector().topOf(util.grid().at(3, 0, 0));
+        var m = maniqui(scene, donde, 180, a -> {
+            // un maniquí solo enseña los brazos si se le pide (y no hay otra forma de pedírselo)
+            var tag = new net.minecraft.nbt.CompoundTag();
+            a.addAdditionalSaveData(tag);
+            tag.putBoolean("ShowArms", true);
+            tag.putBoolean("NoBasePlate", true);
+            a.readAdditionalSaveData(tag);
+            a.setRightArmPose(new Rotations(-90, 0, 0));
+            a.setLeftArmPose(new Rotations(-80, 35, 0));
+            a.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(DefensaItems.FUSIL.get()));
+        });
+        Vec3 boca = donde.add(-0.3, 1.35, -1.1);
+        texto(scene, "Usan la misma munición que las torretas: balas y, el lanzacohetes, misiles", donde.add(0, 1.8, 0), true);
+        var z = bicho(scene, EntityType.ZOMBIE, malo, 0);
+        scene.overlay().showControls(donde.add(0, 2.2, 0), Pointing.DOWN, 60).leftClick();
+        for (int i = 0; i < 10; i++) {
+            particulas(scene, boca, ParticleTypes.CRIT, malo.add(0, 1, 0).subtract(boca).scale(0.5), 3, 1);
+            scene.idle(2);
+        }
+        caer(scene, z, malo);
+        texto(scene, "Clic izquierdo dispara y clic derecho apunta de cerca. Con la R se recarga", donde.add(0, 1.8, 0), true);
+        enMano(scene, m, DefensaItems.PISTOLA.get());
+        scene.idle(25);
+        enMano(scene, m, DefensaItems.ESCOPETA.get());
+        texto(scene, "La pistola es precisa, el fusil dispara sin parar y la escopeta destroza de cerca", donde.add(0, 1.8, 0), true);
+        enMano(scene, m, DefensaItems.LANZACOHETES.get());
+        z = bicho(scene, EntityType.ZOMBIE, malo, 0);
+        scene.idle(15);
+        for (int i = 0; i < 10; i++) {
+            particulas(scene, boca.lerp(malo.add(0, 1, 0), i / 10.0), ParticleTypes.CAMPFIRE_COSY_SMOKE, Vec3.ZERO, 2, 1);
+            scene.idle(1);
+        }
+        particulas(scene, malo.add(0, 1, 0), ParticleTypes.EXPLOSION, Vec3.ZERO, 3, 2);
+        caer(scene, z, malo);
+        texto(scene, "Los cohetes estallan sin romper bloques ni herirte", malo.add(0, 1, 0), true);
+    }
+
+    public static void camuflaje(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("camuflaje", "Pasar sin que te vean");
+        mostrar(scene, util);
+        Vec3 donde = util.vector().topOf(util.grid().at(2, 0, 3));
+        var m = maniqui(scene, donde, 180, a -> {
+            a.setItemSlot(EquipmentSlot.HEAD, new ItemStack(DefensaItems.CAMUFLAJE_CAPUCHA.get()));
+            a.setItemSlot(EquipmentSlot.CHEST, new ItemStack(DefensaItems.CAMUFLAJE_CHAQUETA.get()));
+            a.setItemSlot(EquipmentSlot.LEGS, new ItemStack(DefensaItems.CAMUFLAJE_PANTALONES.get()));
+            a.setItemSlot(EquipmentSlot.FEET, new ItemStack(DefensaItems.CAMUFLAJE_BOTAS.get()));
+        });
+        texto(scene, "Con las cuatro piezas puestas y batería, los monstruos no te ven hasta que te tienen encima", donde.add(0, 1.8, 0), true);
+        Vec3 de = util.vector().topOf(util.grid().at(0, 0, 1)), a = util.vector().topOf(util.grid().at(4, 0, 1));
+        var z = bicho(scene, EntityType.ZOMBIE, de, -90);
+        mover(scene, z, de, a, 60);
+        caer(scene, z, a);
+        particulas(scene, donde.add(0, 1, 0), ParticleTypes.ENCHANT, new Vec3(0, 0.1, 0), 12, 10);
+        scene.world().modifyEntity(m, Entity::discard);
+        texto(scene, "Agachado te vuelves invisible del todo", donde.add(0, 1, 0), true);
+        texto(scene, "Si disparas o pegas te descubren unos segundos. La batería va en la chaqueta: cárgala en un cargador", donde.add(0, 1, 0), false);
+    }
+
+    public static void panico(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("boton_panico", "¡Que vienen! El Botón del pánico");
+        scene.scaleSceneView(0.85f);
+        mostrar(scene, util);
+        BlockPos b = util.grid().at(2, 1, 1), foco = util.grid().at(0, 4, 3), sirena = util.grid().at(3, 4, 3), tr = util.grid().at(4, 0, 1);
+        scene.overlay().showControls(util.vector().topOf(b), Pointing.DOWN, 50).rightClick();
+        texto(scene, "¿Te atacan por sorpresa? Dale al Botón del pánico", util.vector().topOf(b), true);
+        scene.world().modifyBlockEntityNBT(util.select().position(b), BotonPanicoBlockEntity.class, t -> t.putBoolean("Pulsado", true));
+        encender(scene, b);
+        for (int y = 1; y <= 2; y++)
+            scene.world().modifyBlock(util.grid().at(1, y, 3), st -> st.setValue(DoorBlock.OPEN, false), false);
+        scene.world().modifyBlock(tr, st -> st.setValue(TrapDoorBlock.OPEN, false), false);
+        encender(scene, sirena);
+        encender(scene, foco);
+        scene.world().modifyBlockEntityNBT(util.select().position(foco), com.voltaje.foco.FocoBlockEntity.class, t -> {
+            t.putInt("Alarma", 400);
+            t.putBoolean("Encendido", true);
+        });
+        texto(scene, "Cierra las puertas, las trampillas y los portones a menos de 48 bloques, y levanta los puentes levadizos", util.vector().centerOf(util.grid().at(1, 2, 3)), true);
+        texto(scene, "Las sirenas suenan y los focos se ponen en rojo durante un minuto y medio, aunque no tengan energía", util.vector().topOf(sirena), true);
+        texto(scene, "Un pulso de redstone también lo aprieta. Al darle otra vez, todo vuelve a como estaba", util.vector().topOf(b), true);
+    }
+
+    public static void sueloFalso(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("suelo_falso", "Un foso que no se ve");
+        scene.scaleSceneView(0.85f);
+        mostrar(scene, util);
+        var tapas = util.select().fromTo(1, 3, 1, 3, 3, 3);
+        BlockPos c = util.grid().at(2, 3, 2);
+        texto(scene, "El Suelo falso es una trampilla que se disfraza. Al ponerlo copia el suelo de alrededor", util.vector().topOf(c), true);
+        clic(scene, util.vector().topOf(c), Items.STONE_BRICKS);
+        scene.idle(10);
+        scene.world().modifyBlocks(tapas, st -> st.setValue(SueloFalsoBlock.DISFRAZ, true), false);
+        scene.world().modifyBlockEntityNBT(tapas, SueloFalsoBlockEntity.class, t -> t.put("Disfraz", net.minecraft.nbt.NbtUtils.writeBlockState(Blocks.STONE_BRICKS.defaultBlockState())));
+        texto(scene, "También puedes darle con un bloque en la mano para que se disfrace de él. No lo gasta", util.vector().topOf(c), true);
+        Vec3 de = util.vector().topOf(util.grid().at(0, 3, 2)), medio = util.vector().topOf(c), fondo = util.vector().topOf(util.grid().at(2, 0, 2)).add(0, 0.2, 0);
+        var z = bicho(scene, EntityType.ZOMBIE, de, -90);
+        mover(scene, z, de, medio, 26);
+        scene.world().modifyBlocks(tapas, st -> st.setValue(SueloFalsoBlock.ABIERTO, true), false);
+        scene.idle(3);
+        for (int i = 1; i <= 9; i++) {
+            Vec3 q = medio.lerp(fondo, i * i / 81.0);
+            scene.world().modifyEntity(z, e -> e.setPos(q));
+            scene.idle(1);
+        }
+        texto(scene, "Cuando lo pisa un monstruo se abre de golpe, y se abren también los de al lado. Debajo, pon pinchos o lava", fondo.add(0, 1.5, 0), true);
+        caer(scene, z, fondo);
+        scene.world().modifyBlocks(tapas, st -> st.setValue(SueloFalsoBlock.ABIERTO, false), false);
+        texto(scene, "Luego se cierra solo. Contigo y con los animales no se abre", util.vector().topOf(c), false);
+    }
+
+    public static void prensa(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("prensa_trampa", "La Prensa aplastadora");
+        mostrar(scene, util);
+        BlockPos p = util.grid().at(2, 4, 2);
+        encender(scene, p);
+        texto(scene, "Va en el techo, en una pared o en el suelo, y necesita energía", util.vector().blockSurface(p, Direction.NORTH), true);
+        Vec3 de = util.vector().topOf(util.grid().at(2, 0, 0)), debajo = util.vector().topOf(util.grid().at(2, 0, 2));
+        var z = bicho(scene, EntityType.ZOMBIE, de, 0);
+        mover(scene, z, de, debajo, 24);
+        scene.world().modifyBlockEntity(p, PrensaBlockEntity.class, x -> x.triggerEvent(1, 3));
+        scene.idle(3);
+        particulas(scene, debajo.add(0, 0.2, 0), ParticleTypes.CLOUD, new Vec3(0.1, 0, 0), 10, 2);
+        caer(scene, z, debajo);
+        texto(scene, "Cuando un monstruo se pone delante sale de golpe, hasta 3 bloques, y lo aplasta", debajo.add(0, 1, 0), true);
+        scene.world().modifyBlockEntity(p, PrensaBlockEntity.class, x -> x.triggerEvent(1, 3));
+        texto(scene, "Cada golpe gasta 600 FE. A ti no te hace nada, y con redstone se apaga", util.vector().blockSurface(p, Direction.NORTH), false);
+    }
+
+    public static void puente(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("puente_levadizo", "Un puente que se levanta");
+        mostrar(scene, util);
+        BlockPos manda = util.grid().at(1, 1, 3), medio = util.grid().at(2, 1, 2);
+        var piezas = util.select().fromTo(1, 1, 1, 3, 1, 3);
+        texto(scene, "Se pone como un suelo: un rectángulo de hasta 5 de ancho y 8 de largo es un solo puente", util.vector().topOf(medio), true);
+        Vec3 z0 = util.vector().topOf(util.grid().at(2, 1, 1)), lejos = z0.add(0, -0.8, -3.4);
+        var z = bicho(scene, EntityType.ZOMBIE, z0, 0);
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().topOf(manda), Pointing.DOWN, 40).rightClick();
+        scene.idle(10);
+        scene.world().modifyBlocks(piezas, st -> st.setValue(PuenteBlock.ALZADO, true), false);
+        scene.world().modifyBlockEntityNBT(util.select().position(manda), PuenteBlockEntity.class, t -> {
+            t.putInt("Ancho", 3);
+            t.putInt("Largo", 3);
+            t.putBoolean("Subiendo", true);
+        });
+        for (int i = 1; i <= 24; i++) {
+            double f = i / 24.0;
+            Vec3 q = z0.lerp(lejos, f).add(0, Math.sin(f * Math.PI) * 2.2, 0);
+            scene.world().modifyEntity(z, e -> e.setPos(q));
+            scene.idle(1);
+        }
+        caer(scene, z, lejos);
+        texto(scene, "Se levanta con clic derecho, con redstone o con el Botón del pánico. Los monstruos que estén encima salen volando", util.vector().of(2.5, 3, 3.5), true);
+        texto(scene, "Levantado es un muro. Al bajar aplasta a los que pille debajo", util.vector().of(2.5, 3, 3.5), false);
+        scene.world().modifyBlockEntityNBT(util.select().position(manda), PuenteBlockEntity.class, t -> t.putBoolean("Subiendo", false));
+        scene.idle(36);
+        scene.world().modifyBlocks(piezas, st -> st.setValue(PuenteBlock.ALZADO, false), false);
+        scene.idle(10);
+    }
+
+    public static void capsula(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.configureBasePlate(0, 0, 9);
+        scene.title("capsula_bunker", "Un búnker en el bolsillo");
+        scene.scaleSceneView(0.62f);
+        scene.world().showSection(util.select().everywhere(), Direction.UP);
+        scene.idle(20);
+        BlockPos centro = util.grid().at(4, 0, 4);
+        Vec3 cae = util.vector().topOf(centro), de = cae.add(-3, 5, -4);
+        clic(scene, cae.add(0, 1, 0), DefensaItems.CAPSULA_BUNKER.get());
+        texto(scene, "Lanza la Cápsula donde haya sitio: necesita 7x7 bloques y 4 de alto", cae, true);
+        var c = scene.world().createEntity(w -> {
+            CapsulaEntity e = new CapsulaEntity(DefensaRegistro.CAPSULA.get(), w);
+            e.setNoGravity(true);
+            e.setPos(de);
+            return e;
+        });
+        for (int i = 1; i <= 20; i++) {
+            double f = i / 20.0;
+            Vec3 q = de.lerp(cae, f).add(0, Math.sin(f * Math.PI) * 1.2, 0);
+            scene.world().modifyEntity(c, e -> e.setPos(q));
+            scene.idle(1);
+        }
+        scene.idle(20);
+        scene.world().modifyEntity(c, Entity::discard);
+        // sin el techo, para que se vea lo de dentro
+        int altura = 0;
+        for (PlanoBunker.Casilla k : PlanoBunker.casillas(centro, Direction.NORTH)) {
+            if (k.pos().getY() == PlanoBunker.ALTO - 1 || k.estado().isAir())
+                continue;
+            if (k.pos().getY() != altura) {
+                altura = k.pos().getY();
+                scene.idle(8);
+            }
+            scene.world().setBlock(k.pos(), k.estado(), false);
+        }
+        scene.idle(10);
+        texto(scene, "En un momento se monta un búnker blindado con cama, barril y mesa de trabajo", cae.add(0, 1, 0), true);
+        for (PlanoBunker.Casilla k : PlanoBunker.casillas(centro, Direction.NORTH))
+            if (k.pos().getY() == PlanoBunker.ALTO - 1)
+                scene.world().setBlock(k.pos(), k.estado(), false);
+        texto(scene, "Dentro te curas. Por las troneras puedes disparar, y no entra nadie", util.vector().of(2.5, 2.5, 1), true);
+        texto(scene, "Agachado y clic derecho en su consola lo pliega: recuperas la cápsula y el suelo queda como estaba", cae.add(0, 4, 0), true);
+    }
+
+    public static void baseEnemiga(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("base_enemiga", "Asaltar una base enemiga");
+        scene.scaleSceneView(0.85f);
+        mostrar(scene, util);
+        BlockPos n = util.grid().at(2, 1, 3), t1 = util.grid().at(0, 3, 4), t2 = util.grid().at(4, 3, 4);
+        Vec3 a = util.vector().topOf(util.grid().at(0, 0, 1)), b = util.vector().topOf(util.grid().at(4, 0, 1)), c = util.vector().topOf(util.grid().at(2, 0, 1));
+        var s1 = bicho(scene, DefensaRegistro.ASALTO.get(), a, 180);
+        var s2 = bicho(scene, DefensaRegistro.ASALTO.get(), b, 180);
+        var jefe = bicho(scene, DefensaRegistro.COMANDANTE.get(), c, 180);
+        texto(scene, "Por el mundo hay bases enemigas. Búscalas con el Escáner de exploración de Voltaje, en el modo Base enemiga", util.vector().topOf(n), true);
+        for (int i = 0; i < 6; i++) {
+            scene.world().modifyEntity(i % 2 == 0 ? s1 : s2, e -> ((AsaltoEntity) e).demoTiro());
+            scene.idle(4);
+        }
+        texto(scene, "Las defienden soldados, torretas y un Comandante que pide refuerzos en paracaídas", c.add(0, 2, 0), true);
+        texto(scene, "Las torretas enemigas se rompen a tiros y con explosiones", util.vector().topOf(t1), false);
+        caer(scene, s1, a);
+        caer(scene, s2, b);
+        caer(scene, jefe, c);
+        scene.idle(15);
+        scene.overlay().showControls(util.vector().topOf(n), Pointing.DOWN, 50).rightClick();
+        texto(scene, "Cuando no quede nadie, apaga su núcleo con clic derecho: te da un buen botín", util.vector().topOf(n), true);
+        encender(scene, n);
+        encender(scene, t1);
+        encender(scene, t2);
+        particulas(scene, util.vector().topOf(n), ParticleTypes.TOTEM_OF_UNDYING, new Vec3(0, 0.3, 0), 10, 6);
+        texto(scene, "Las torretas que queden en pie pasan a ser tuyas. No gastan energía, y te las puedes llevar", util.vector().topOf(t2), true);
+    }
+
+    private static void posar(CreateSceneBuilder scene, ElementLink<EntityElement> titan, int estado, int rotas) {
+        scene.world().modifyEntity(titan, e -> ((TitanEntity) e).posar(0.42f, estado, rotas));
+    }
+
+    public static void titan(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("titan", "Paracaidistas y el Titán");
+        scene.scaleSceneView(0.7f);
+        mostrar(scene, util);
+        Vec3 suelo = util.vector().topOf(util.grid().at(2, 0, 2)), cielo = suelo.add(0, 6, 0);
+        var p = bicho(scene, DefensaRegistro.ASALTO.get(), cielo, 180);
+        scene.world().modifyEntity(p, e -> ((AsaltoEntity) e).demoParacaidas(true));
+        textoMoviendo(scene, "Desde la oleada 8 caen paracaidistas dentro de la base, por encima de los muros", suelo.add(0, 3, 0), i -> {
+            Vec3 q = cielo.lerp(suelo, Math.min(1, i / 70.0));
+            scene.world().modifyEntity(p, e -> {
+                e.setPos(q);
+                if (i == 70)
+                    ((AsaltoEntity) e).demoParacaidas(false);
+            });
+        });
+        caer(scene, p, suelo);
+        scene.idle(20);
+        var t = bicho(scene, DefensaRegistro.TITAN.get(), suelo, 180);
+        posar(scene, t, TitanEntity.ANDA, 0);
+        texto(scene, "En la oleada 30 llega el Titán, el jefe final. Su blindaje lo aguanta casi todo: dispárale a las rodillas", suelo.add(-0.5, 1, -0.4), true);
+        posar(scene, t, TitanEntity.PISOTON, 0);
+        scene.idle(TitanEntity.PISA);
+        particulas(scene, suelo.add(0.5, 0.1, -0.9), ParticleTypes.CAMPFIRE_COSY_SMOKE, Vec3.ZERO, 12, 3);
+        texto(scene, "Da pisotones, lanza bombas y dispara un rayo por los ojos. Si saltas justo cuando pisa, te hace mucho menos", suelo.add(0, 3, 0), true);
+        posar(scene, t, TitanEntity.CAIDO, 1);
+        particulas(scene, suelo.add(-0.5, 1, -0.4), ParticleTypes.EXPLOSION, Vec3.ZERO, 2, 2);
+        scene.idle(20);
+        texto(scene, "Con cada rodilla rota cae al suelo y se le abre el pecho. ¡Ahora, al reactor!", suelo.add(0, 2, -0.8), true);
+        scene.world().modifyEntity(t, Entity::discard);
+        particulas(scene, suelo.add(0, 1.5, 0), ParticleTypes.EXPLOSION, Vec3.ZERO, 4, 5);
+        scene.idle(10);
+        clic(scene, suelo.add(0, 0.5, 0), DefensaItems.CORAZON_TITAN.get());
+        texto(scene, "Deja el Corazón del Titán: con clic derecho das un pisotón como el suyo", suelo, true);
     }
 }

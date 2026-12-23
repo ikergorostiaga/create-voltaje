@@ -87,6 +87,23 @@ public class DefensaJeiPlugin implements IModPlugin {
         info(r, DefensaItems.PLACA_NUCLEO.get(), "Solo sale en la tienda del núcleo. Clic derecho en el núcleo: 50 puntos más de vida. Caben 4.");
         info(r, DefensaItems.MEDALLA_DEFENSOR.get(), "Solo sale en la tienda del núcleo. Con ella encima, cerca de un núcleo atacado, tienes Resistencia y Velocidad.");
         info(r, DefensaItems.MEJORA_DANO.get(), "Clic derecho en una torreta de Defensa: 25% más de daño cada una.");
+        // 0.4.0
+        info(r, DefensaItems.HELICOPTERO.get(), "Caben 4. Salto para subir, Control para bajar, y va hacia donde miras. Clic izquierdo: ametralladora (balas). Clic derecho: cohetes (misiles). 200 de blindaje y 800.000 FE. Los que van detrás pueden usar sus propias armas. Agachado y clic derecho lo recoge.");
+        info(r, DefensaItems.SUBMARINO.get(), "Caben 2 y dentro se respira. Salto para subir y Control para bajar. Clic izquierdo: ametralladora (balas). Clic derecho: torpedos. El sónar marca a los monstruos del agua a menos de 40 bloques. Se carga en la estación blindada.");
+        info(r, DefensaItems.TORPEDO.get(), "Munición del submarino. Persigue a los monstruos del agua y hace 45 de daño. No rompe bloques.");
+        info(r, DefensaItems.PISTOLA.get(), "6 de daño, 20 disparos por cargador y mucha precisión. Clic izquierdo dispara, clic derecho apunta y la R recarga. Usa balas.");
+        info(r, DefensaItems.FUSIL.get(), "5 de daño, 30 disparos por cargador y 10 tiros por segundo si dejas apretado. Apuntando con clic derecho llega más fino. Usa balas.");
+        info(r, DefensaItems.ESCOPETA.get(), "8 perdigones de 4 de daño: de cerca no hay quien la aguante, de lejos apenas hace nada. Usa balas.");
+        info(r, DefensaItems.LANZACOHETES.get(), "Un cohete de 36 de daño que estalla sin romper bloques ni herirte. Usa misiles.");
+        for (ItemLike l : List.of(DefensaItems.CAMUFLAJE_CAPUCHA.get(), DefensaItems.CAMUFLAJE_CHAQUETA.get(), DefensaItems.CAMUFLAJE_PANTALONES.get(), DefensaItems.CAMUFLAJE_BOTAS.get()))
+            info(r, l, "Con las cuatro piezas puestas y la chaqueta cargada, los monstruos y las torretas enemigas no te ven hasta que te tienen encima. Agachado eres invisible del todo. Si disparas o pegas te descubren unos segundos. Gasta 10 FE/t.");
+        info(r, DefensaBlocks.BOTON_PANICO.get(), "Cierra las puertas, las trampillas y los portones a menos de 48 bloques, levanta los puentes, hace sonar las sirenas y pone los focos en rojo. Al pulsarlo otra vez todo vuelve a como estaba. También funciona con un pulso de redstone. No gasta nada.");
+        info(r, DefensaBlocks.SUELO_FALSO.get(), "Se disfraza del suelo de alrededor (o del bloque con el que le des clic derecho) y se abre cuando lo pisa un monstruo, junto con los de al lado. Contigo y con los animales no se abre. Con redstone se queda abierto.");
+        info(r, DefensaBlocks.PRENSA.get(), "Cuando un monstruo se pone delante, a menos de 3 bloques, sale de golpe: 22 de daño y lo frena. 600 FE cada vez. Vale en el techo, en la pared y en el suelo. Con redstone se apaga.");
+        info(r, DefensaBlocks.PUENTE.get(), "Un rectángulo de hasta 5 de ancho y 8 de largo es un solo puente. Se levanta con clic derecho, con redstone o con el botón del pánico, y entonces hace de muro. Encima de la primera fila tiene que haber sitio libre.");
+        info(r, DefensaItems.CAPSULA_BUNKER.get(), "Lánzala con clic derecho: monta sola un búnker de 7x7 con cama, barril, mesa de trabajo y troneras para disparar. Dentro te curas. Agachado y clic derecho en su consola lo pliega, te devuelve la cápsula y deja el terreno como estaba.");
+        info(r, DefensaItems.CORAZON_TITAN.get(), "Solo lo deja el Titán, el jefe de la oleada 30. Clic derecho: un pisotón que hiere y lanza por los aires a los enemigos de alrededor. Se puede usar cada 12 segundos.");
+        info(r, DefensaBlocks.TORRETA_ENEMIGA.get(), "Defiende las bases enemigas, que se buscan con el escáner de exploración de Voltaje en el modo Base enemiga. Si acabas con todos y apagas su núcleo, las que queden en pie son tuyas: disparan a los monstruos a 24 bloques sin gastar energía, y las puedes recoger.");
     }
 
     private static void info(IRecipeRegistration r, ItemLike item, String texto) {

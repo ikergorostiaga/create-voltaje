@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nbt
 out = sys.argv[1]
 def I(v): return ('int', v)
-def build(name, height, blocks):
+def build(name, height, blocks, lado=5):
     palette, idx, entries = [], {}, []
     def sid(b):
         key = (b[0], tuple(sorted(b[1].items())) if len(b) > 1 else ())
@@ -15,14 +15,14 @@ def build(name, height, blocks):
             if len(b) > 1 and b[1]: e['Properties'] = dict(b[1])
             palette.append(e)
         return idx[key]
-    for x in range(5):
-        for z in range(5):
+    for x in range(lado):
+        for z in range(lado):
             if (x, 0, z) in blocks: continue
             blk = ('minecraft:white_concrete',) if (x + z) % 2 == 0 else ('minecraft:snow_block',)
             entries.append({'pos': ('list', 3, [I(x), I(0), I(z)]), 'state': I(sid(blk))})
     for (x, y, z), b in blocks.items():
         entries.append({'pos': ('list', 3, [I(x), I(y), I(z)]), 'state': I(sid(b))})
-    d = {'size': ('list', 3, [I(5), I(height), I(5)]), 'entities': ('list', 10, []),
+    d = {'size': ('list', 3, [I(lado), I(height), I(lado)]), 'entities': ('list', 10, []),
          'blocks': ('list', 10, entries), 'palette': ('list', 10, palette), 'DataVersion': I(3955)}
     nbt.save(f'{out}/{name}.nbt', d)
 D6 = ['north', 'south', 'east', 'west', 'up', 'down']

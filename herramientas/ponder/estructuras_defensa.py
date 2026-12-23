@@ -94,4 +94,47 @@ for y in (1, 2):
 b[(2, 0, 0)] = ('voltaje_defensa:trampilla_blindada', {'facing': 'south', 'half': 'top', 'open': 'false', 'powered': 'false', 'waterlogged': 'false'})
 e10.build('bunker', 4, b)
 e10.build('nucleo_tienda', 5, {(2, 1, 3): bat('north'), (2, 1, 2): d('nucleo_base')})
+
+# ------------------------------------------------------------ 0.4.0
+ladrillo, vidrio = ('minecraft:stone_bricks',), ('minecraft:glass',)
+e10.build('helicoptero', 8, {})
+agua = ('minecraft:water', {'level': '0'})
+b = {(x, y, z): agua for x in range(7) for y in (1, 2, 3, 4) for z in range(7)}
+for x, z, c in ((1, 5, 'brain'), (5, 4, 'tube'), (3, 6, 'fire'), (0, 2, 'horn')):
+    b[(x, 1, z)] = (f'minecraft:{c}_coral_block',)
+    b[(x, 2, z)] = (f'minecraft:{c}_coral', {'waterlogged': 'true'})
+for x, z in ((6, 6), (0, 6), (6, 1)):
+    b[(x, 1, z)] = ('minecraft:seagrass',)
+e10.build('submarino', 6, b, 7)
+e10.build('armas', 4, {})
+e10.build('camuflaje', 4, {})
+b = {(x, y, 3): muro for x in range(4) for y in (1, 2, 3) if x != 1 or y == 3}
+for y, mitad in ((1, 'lower'), (2, 'upper')):
+    b[(1, y, 3)] = ('voltaje_defensa:puerta_blindada', {'facing': 'south', 'half': mitad, 'hinge': 'left', 'open': 'true', 'powered': 'false'})
+b.update({(3, 4, 3): ('voltaje:sirena', {'activa': 'false'}), (0, 4, 3): ('voltaje:foco', {'activa': 'false', 'facing': 'up'}), (2, 1, 1): d('boton_panico', facing='up'),
+          (4, 0, 1): ('voltaje_defensa:trampilla_blindada', {'facing': 'south', 'half': 'top', 'open': 'true', 'powered': 'false', 'waterlogged': 'false'})})
+e10.build('boton_panico', 9, b)
+b = {(x, y, z): (ladrillo if y == 3 or z == 4 or x == 4 else vidrio) for x in range(5) for y in (1, 2, 3) for z in range(5) if y == 3 or x in (0, 4) or z in (0, 4)}
+for x in (1, 2, 3):
+    for z in (1, 2, 3):
+        b[(x, 3, z)] = ('voltaje_defensa:suelo_falso', {'facing': 'north', 'abierto': 'false', 'disfraz': 'false'})
+        b[(x, 1, z)] = d('pinchos_electricos')
+e10.build('suelo_falso', 6, b)
+b = {(x, y, 3): muro for x in range(5) for y in (1, 2, 3, 4)}
+b.update({(x, 4, 2): muro for x in (0, 1, 3, 4)})
+b[(2, 4, 2)] = d('prensa_trampa', facing='down'); b[(2, 5, 2)] = bat('north')
+e10.build('prensa_trampa', 6, b)
+b = {(x, 0, z): agua for x in range(5) for z in (1, 2)}
+b.update({(x, 1, z): ladrillo for x in range(5) for z in (0, 4)})
+b.update({(x, 1, 3): ladrillo for x in (0, 4)})
+for x in (1, 2, 3):
+    for z in (1, 2, 3):
+        p = (1 if z < 3 else 0) | (2 if z > 1 else 0) | (4 if x > 1 else 0) | (8 if x < 3 else 0)
+        b[(x, 1, z)] = ('voltaje_defensa:puente_levadizo', {'facing': 'north', 'alzado': 'false', 'pieza': str(p)})
+e10.build('puente_levadizo', 5, b)
+e10.build('capsula_bunker', 7, {}, 9)
+b = {(x, 1, z): muro for x, z in ((0, 4), (1, 4), (3, 4), (4, 4), (4, 3), (0, 3))}
+b.update({(0, 2, 4): muro, (4, 2, 4): muro, (4, 3, 4): d('torreta_enemiga'), (0, 3, 4): d('torreta_enemiga'), (2, 1, 3): d('nucleo_enemigo')})
+e10.build('base_enemiga', 6, b)
+e10.build('titan', 9, {})
 print('ok', len(os.listdir(SALIDA)))

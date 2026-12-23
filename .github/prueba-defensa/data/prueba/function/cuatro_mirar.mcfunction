@@ -22,11 +22,11 @@ execute unless block 6 -60 95 oak_fence_gate[open=false] run say FALLO el botón
 execute if block 9 -60 95 voltaje:sirena[activa=true] if block 12 -60 95 voltaje:foco[activa=true] run say OK el botón enciende la sirena y el foco
 execute unless block 9 -60 95 voltaje:sirena[activa=true] run say FALLO el botón enciende la sirena
 execute unless block 12 -60 95 voltaje:foco[activa=true] run say FALLO el botón enciende el foco
-execute if block 30 -60 97 voltaje_defensa:consola_bunker if block 30 -60 92 voltaje_defensa:puerta_bunker if block 27 -58 92 voltaje_defensa:casco_bunker[parte=esquina] if block 28 -60 97 gray_bed run say OK la cápsula monta el búnker
+execute if block 30 -60 97 voltaje_defensa:consola_bunker if block 30 -60 92 voltaje_defensa:puerta_bunker if block 27 -58 92 voltaje_defensa:casco_bunker[parte=esquina] if block 32 -60 97 gray_bed run say OK la cápsula monta el búnker
 execute unless block 30 -60 97 voltaje_defensa:consola_bunker run say FALLO la cápsula monta el búnker (consola)
 execute unless block 30 -60 92 voltaje_defensa:puerta_bunker run say FALLO la cápsula monta el búnker (puerta)
 execute unless block 27 -58 92 voltaje_defensa:casco_bunker[parte=esquina] run say FALLO la cápsula monta el búnker (paredes)
-execute unless block 28 -60 97 gray_bed run say FALLO la cápsula monta el búnker (cama)
+execute unless block 32 -60 97 gray_bed run say FALLO la cápsula monta el búnker (cama)
 execute if entity @e[tag=heli,x=52,y=-61,z=92,dx=6,dy=3,dz=6] run say OK el helicóptero espera en el suelo
 execute unless entity @e[tag=heli,x=52,y=-61,z=92,dx=6,dy=3,dz=6] run say FALLO el helicóptero espera en el suelo
 execute if entity @e[tag=sub] run say OK el submarino flota

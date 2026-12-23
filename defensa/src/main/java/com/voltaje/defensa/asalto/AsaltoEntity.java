@@ -110,6 +110,17 @@ public class AsaltoEntity extends Monster {
         playSound(DefensaRegistro.SON_PARACAIDAS.get(), 2f, 0.95f + random.nextFloat() * 0.1f);
     }
 
+    /** Un disparo de mentira, para Ponder. */
+    public void demoTiro() {
+        entityData.set(APUNTA, true);
+        tiroEn = tickCount;
+    }
+
+    /** Colgado del paracaídas, para Ponder. */
+    public void demoParacaidas(boolean abierto) {
+        entityData.set(PARACAIDAS, abierto);
+    }
+
     /** Monta guardia alrededor de ese sitio y no se va lejos de él. */
     public void guardar(BlockPos p) {
         casa = p.immutable();

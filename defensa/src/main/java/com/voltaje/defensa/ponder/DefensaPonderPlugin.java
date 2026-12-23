@@ -89,5 +89,28 @@ public class DefensaPonderPlugin implements PonderPlugin {
                 .addStoryBoard("nucleo_tienda", DefensaPonderScenes::tienda);
         h.forComponents(DefensaBlocks.NUCLEO, DefensaItems.HUEVO_MEDICO, DefensaItems.HUEVO_SABOTEADOR, DefensaItems.HUEVO_GUSANO)
                 .addStoryBoard("enemigos_nuevos", DefensaPonderScenes::enemigosNuevos);
+        // 0.4.0
+        h.forComponents(DefensaItems.HELICOPTERO, DefensaBlocks.ESTACION)
+                .addStoryBoard("helicoptero", DefensaPonderScenes::helicoptero);
+        h.forComponents(DefensaItems.SUBMARINO, DefensaItems.TORPEDO)
+                .addStoryBoard("submarino", DefensaPonderScenes::submarino);
+        h.forComponents(DefensaItems.PISTOLA, DefensaItems.FUSIL, DefensaItems.ESCOPETA, DefensaItems.LANZACOHETES)
+                .addStoryBoard("armas", DefensaPonderScenes::armas);
+        h.forComponents(DefensaItems.CAMUFLAJE_CAPUCHA, DefensaItems.CAMUFLAJE_CHAQUETA, DefensaItems.CAMUFLAJE_PANTALONES, DefensaItems.CAMUFLAJE_BOTAS)
+                .addStoryBoard("camuflaje", DefensaPonderScenes::camuflaje);
+        h.forComponents(DefensaBlocks.BOTON_PANICO)
+                .addStoryBoard("boton_panico", DefensaPonderScenes::panico);
+        h.forComponents(DefensaBlocks.SUELO_FALSO)
+                .addStoryBoard("suelo_falso", DefensaPonderScenes::sueloFalso);
+        h.forComponents(DefensaBlocks.PRENSA)
+                .addStoryBoard("prensa_trampa", DefensaPonderScenes::prensa);
+        h.forComponents(DefensaBlocks.PUENTE)
+                .addStoryBoard("puente_levadizo", DefensaPonderScenes::puente);
+        h.forComponents(DefensaItems.CAPSULA_BUNKER)
+                .addStoryBoard("capsula_bunker", DefensaPonderScenes::capsula);
+        h.forComponents(DefensaBlocks.TORRETA_ENEMIGA, DefensaItems.HUEVO_ASALTO, DefensaItems.HUEVO_COMANDANTE)
+                .addStoryBoard("base_enemiga", DefensaPonderScenes::baseEnemiga);
+        h.forComponents(DefensaBlocks.NUCLEO, DefensaItems.CORAZON_TITAN, DefensaItems.HUEVO_TITAN)
+                .addStoryBoard("titan", DefensaPonderScenes::titan);
     }
 }
