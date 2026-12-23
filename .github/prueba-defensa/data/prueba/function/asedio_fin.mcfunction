@@ -6,5 +6,12 @@ execute if data block 0 -60 0 {Oleada:4,EnCurso:0b} run say OK el núcleo cae si
 execute unless data block 0 -60 0 {Oleada:4,EnCurso:0b} run say FALLO el núcleo cae sin defensas (baja a la oleada 4)
 execute if block 0 -60 0 voltaje_defensa:nucleo_base run say OK el núcleo no se rompe
 execute unless block 0 -60 0 voltaje_defensa:nucleo_base run say FALLO el núcleo no se rompe
-execute as @e[type=!item,type=!experience_orb] run say sigue aquí
-say PRUEBA TERMINADA
+# --- el taladrador contra los muros
+kill @e[type=!player]
+setblock 0 -60 1 air
+fill -3 -60 -3 3 -58 -3 voltaje_defensa:muro_blindado
+fill -3 -60 3 3 -58 3 voltaje_defensa:muro_blindado
+fill -3 -60 -3 -3 -58 3 voltaje_defensa:muro_blindado
+fill 3 -60 -3 3 -58 3 voltaje_defensa:muro_blindado
+data merge block 0 -60 0 {Oleada:1,Vida:200,Energy:0}
+schedule function prueba:taladro 2s

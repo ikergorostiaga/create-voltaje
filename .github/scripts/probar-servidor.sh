@@ -23,7 +23,7 @@ if [ $ARRANCO = 0 ]; then
 fi
 echo "El servidor arrancó bien."
 grep -c 'voltaje_defensa' server.log | xargs echo "Líneas que nombran voltaje_defensa:"
-for i in $(seq 1 60); do
+for i in $(seq 1 90); do
   if grep -q 'PRUEBA TERMINADA' server.log; then break; fi
   if ! kill -0 $PID 2>/dev/null; then break; fi
   sleep 5

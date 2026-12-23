@@ -48,11 +48,19 @@ for i in $(seq 1 24); do
   foto "00_cargando"
   kill -0 $PID 2>/dev/null || break
 done
-for n in $(seq 1 20); do
+# las pantallas y Ponder van al final
+for n in $(seq 1 9) $(seq 21 32) $(seq 10 18) $(seq 36 40) 19 20; do
   esperar "ESCENA $n\$" 60 || break
   N=$(printf '%02d' $n)
   sleep 3
-  if [ $n -ge 10 ] && [ $n -le 18 ]; then
+  if [ $n -eq 31 ]; then
+    # sentado en la torreta tripulada, disparando
+    foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
+  elif [ $n -eq 28 ] || [ $n -eq 29 ] || [ $n -eq 30 ]; then
+    for q in a b c d e f; do foto "${N}$q"; sleep 0.4; done
+  elif [ $n -eq 39 ]; then
+    xdotool keydown shift; sleep 0.5; xdotool click 3; sleep 0.5; xdotool keyup shift; sleep 1.5; foto "$N"; xdotool key Escape
+  elif [ $n -ge 36 ] || { [ $n -ge 10 ] && [ $n -le 18 ]; }; then
     xdotool click 3; sleep 2; foto "$N"; xdotool key Escape
   elif [ $n -eq 19 ]; then
     if [ "${PONDER:-false}" = "true" ]; then

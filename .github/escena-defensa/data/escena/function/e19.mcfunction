@@ -1,16 +1,16 @@
 gamemode survival @a
-item replace entity @a hotbar.0 with voltaje_defensa:nucleo_base
-item replace entity @a hotbar.1 with voltaje_defensa:torreta_ametralladora
-item replace entity @a hotbar.2 with voltaje_defensa:torreta_lanzallamas
-item replace entity @a hotbar.3 with voltaje_defensa:torreta_mortero
-item replace entity @a hotbar.4 with voltaje_defensa:torreta_criogenica
-item replace entity @a hotbar.5 with voltaje_defensa:torreta_antiaerea
-item replace entity @a hotbar.6 with voltaje_defensa:muro_blindado
-item replace entity @a hotbar.7 with voltaje_defensa:alambrada_electrica
-item replace entity @a hotbar.8 with voltaje_defensa:mina_explosiva
-item replace entity @a inventory.0 with voltaje_defensa:radar_base
-item replace entity @a inventory.1 with voltaje_defensa:centro_mando
-item replace entity @a inventory.2 with voltaje_defensa:fabrica_municion
+item replace entity @a hotbar.0 with voltaje_defensa:torreta_francotiradora
+item replace entity @a hotbar.1 with voltaje_defensa:torreta_sonica
+item replace entity @a hotbar.2 with voltaje_defensa:torreta_reparadora
+item replace entity @a hotbar.3 with voltaje_defensa:torreta_tripulada
+item replace entity @a hotbar.4 with voltaje_defensa:canon_pesado
+item replace entity @a hotbar.5 with voltaje_defensa:mando_orbital
+item replace entity @a hotbar.6 with voltaje_defensa:poste_energia
+item replace entity @a hotbar.7 with voltaje_defensa:porton_blindado
+item replace entity @a hotbar.8 with voltaje_defensa:pinchos_electricos
+item replace entity @a inventory.0 with voltaje_defensa:hangar_dron
+item replace entity @a inventory.1 with voltaje_defensa:senuelo
+item replace entity @a inventory.2 with voltaje_defensa:escudero_spawn_egg
 tp @a 4 -60 5.5 180 20
 # que la oleada empiece sola al hacerse de noche
 data merge block 15 -60 0 {Automatica:1b}
