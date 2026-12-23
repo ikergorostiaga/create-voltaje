@@ -115,7 +115,7 @@ public class GranadaEntity extends ThrowableProjectile {
         switch (getTipo()) {
             case EXPLOSIVA -> {
                 Danos.efectoExplosion(server, c, 1.2f);
-                Danos.explosion(server, c, 4.5f, 18, dueno);
+                Danos.explosion(server, c, 4.5f, 24, dueno);
             }
             case CONGELANTE -> {
                 Danos.particulas(server, ParticleTypes.SNOWFLAKE, c, 160, 1.8, 0.15);

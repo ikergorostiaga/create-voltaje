@@ -18,6 +18,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -27,6 +28,8 @@ public class VehiculoCliente {
 
     /** Hay que soltar el botón con el que se ha subido antes de poder disparar. */
     private static boolean listo = false;
+    /** Un clic muy corto puede empezar y acabar entre tick y tick: se apunta aquí para que también cuente. */
+    private static boolean clicIzq = false, clicDer = false;
 
     private static VehiculoBlindado vehiculo() {
         Player p = Minecraft.getInstance().player;
@@ -36,6 +39,8 @@ public class VehiculoCliente {
     @SubscribeEvent
     public static void alHacerClic(InputEvent.InteractionKeyMappingTriggered event) {
         if (vehiculo() != null && (event.isAttack() || event.isUseItem())) {
+            clicIzq |= event.isAttack();
+            clicDer |= event.isUseItem();
             event.setSwingHand(false);
             event.setCanceled(true);
         }
@@ -44,19 +49,26 @@ public class VehiculoCliente {
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
         if (vehiculo() == null) {
-            listo = false;
+            listo = clicIzq = clicDer = false;
             return;
         }
         Minecraft mc = Minecraft.getInstance();
         boolean izq = mc.screen == null && mc.options.keyAttack.isDown(), der = mc.screen == null && mc.options.keyUse.isDown();
-        if (!izq && !der)
-            listo = true;
-        else if (listo) {
-            if (izq)
+        if (listo) {
+            if (izq || clicIzq)
                 PacketDistributor.sendToServer(new GatilloPayload(false));
-            if (der)
+            if (der || clicDer)
                 PacketDistributor.sendToServer(new GatilloPayload(true));
-        }
+        } else if (!izq && !der)
+            listo = true;
+        clicIzq = clicDer = false;
+    }
+
+    /** Dentro no se ve la mano: delante están los mandos. */
+    @SubscribeEvent
+    public static void mano(RenderHandEvent event) {
+        if (vehiculo() != null)
+            event.setCanceled(true);
     }
 
     // ------------------------------------------------------------------ lo que sale en la pantalla

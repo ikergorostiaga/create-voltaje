@@ -326,7 +326,12 @@ public class CamarasScreen extends Screen {
             g.fill(xr - 38, 14, xr - 32, 20, 0xFFFF3020);
         String n = c.getNombre();
         g.drawCenteredString(font, n, cx, 14, 0xFFFFFFFF);
-        g.drawCenteredString(font, zoom > 1.05f ? String.format("x%.1f", zoom) : "Arrastra para girar", cx, height - 23, 0xFFB8C8D8);
+        int cual = 1;
+        for (int i = 0; i < lista.size(); i++)
+            if (lista.get(i).getBlockPos().equals(elegida))
+                cual = i + 1;
+        g.drawCenteredString(font, cual + " de " + Math.max(1, lista.size()), cx, height - 23, 0xFFE8F4FF);
+        g.drawCenteredString(font, zoom > 1.05f ? String.format("Zoom x%.1f", zoom) : "Arrastra para girar, rueda para acercar", cx, height - 40, 0xFFB8C8D8);
         if (c.enAlarma() && parpadea) {
             String s = "¡ENEMIGO A LA VISTA!";
             g.fill(cx - font.width(s) / 2 - 6, 28, cx + font.width(s) / 2 + 6, 41, 0xC0A01808);

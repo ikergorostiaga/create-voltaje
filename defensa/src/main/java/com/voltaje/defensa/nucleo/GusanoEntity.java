@@ -244,7 +244,8 @@ public class GusanoEntity extends Monster {
 
     /** Por dónde pasa, la tierra se levanta. */
     private void surco() {
-        BlockPos p = level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, blockPosition()).below();
+        // el juego del jugador solo conoce esta altura (la de NO_LEAVES no se la manda el servidor)
+        BlockPos p = level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, blockPosition()).below();
         BlockState st = level().getBlockState(p);
         if (st.isAir() || Math.abs(p.getY() - getY()) > 12)
             return;
@@ -420,8 +421,8 @@ public class GusanoEntity extends Monster {
                 continue;
             }
             float dureza = s.getDestroySpeed(server, p);
-            // el suelo se queda: solo rompe lo que haya encima y no sea muy duro
-            if (p.getY() >= c.y && dureza >= 0 && dureza < 10 && !s.is(BlockTags.WITHER_IMMUNE) && !(s.getBlock() instanceof NucleoBlock) && random.nextInt(3) > 0)
+            // el suelo se queda, y los cofres y las máquinas también: solo rompe lo que haya encima y no sea muy duro
+            if (p.getY() >= c.y && !s.hasBlockEntity() && dureza >= 0 && dureza < 10 && !s.is(BlockTags.WITHER_IMMUNE) && random.nextInt(3) > 0)
                 server.destroyBlock(p, true, this);
         }
     }

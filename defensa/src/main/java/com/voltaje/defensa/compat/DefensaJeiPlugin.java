@@ -78,7 +78,7 @@ public class DefensaJeiPlugin implements IModPlugin {
         info(r, DefensaBlocks.ASPILLERA.get(), "Un muro con una ranura a la altura de los ojos: dispara por ella desde dentro. Por ahí no cabe nadie.");
         info(r, DefensaBlocks.REJILLA.get(), "Para a los enemigos, pero deja pasar las balas y las flechas. Las torretas ven y disparan a través.");
         info(r, DefensaBlocks.TRAMPILLA.get(), "Se abre con la mano o con redstone, y aguanta cualquier explosión.");
-        info(r, DefensaItems.GRANADA_EXPLOSIVA.get(), "18 de daño en un radio de 4 bloques y medio. No rompe bloques ni te hiere.");
+        info(r, DefensaItems.GRANADA_EXPLOSIVA.get(), "24 de daño en un radio de 4 bloques y medio. No rompe bloques ni te hiere.");
         info(r, DefensaItems.GRANADA_CONGELANTE.get(), "Deja clavados 8 segundos a los enemigos a menos de 5 bloques. A los jefes solo los frena.");
         info(r, DefensaItems.GRANADA_ELECTRICA.get(), "Un chispazo a cada enemigo a menos de 6 bloques: los paraliza y los debilita.");
         info(r, DefensaItems.GRANADA_GRAVEDAD.get(), "Un pozo de gravedad que junta en un punto a los enemigos a menos de 9 bloques durante 5 segundos, y al final estalla.");

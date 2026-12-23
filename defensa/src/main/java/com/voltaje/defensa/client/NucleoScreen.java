@@ -99,7 +99,7 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
         int color;
         if (n.enCurso()) {
             a = "¡Oleada " + ol + " en marcha!";
-            b = "Quedan " + n.getQuedan() + " de " + n.getTotal() + " enemigos";
+            b = "Quedan " + n.getQuedan() + " de " + n.getTotal();
             color = 0xFFFF6A4A;
         } else if (n.esAutomatica()) {
             a = "Oleada " + ol + " al anochecer";
@@ -107,7 +107,7 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             color = 0xFFFFC040;
         } else {
             a = "Todo tranquilo";
-            b = "La próxima será la oleada " + ol;
+            b = "Próxima: la oleada " + ol;
             color = 0xFF6CFF8C;
         }
         g.drawString(font, a, x0 + 16, y0 + 58, color, false);
@@ -119,7 +119,7 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
 
         Noche noche = n.getNoche();
         if (noche != Noche.NORMAL)
-            g.drawString(font, noche.nombre, x0 + W - 16 - font.width(noche.nombre), y0 + 70, noche.color, false);
+            g.drawString(font, noche.corto, x0 + W - 16 - font.width(noche.corto), y0 + 70, noche.color, false);
 
         // qué viene
         int total = Oleadas.total(ol, n.getDificultad(), noche), jefes = Oleadas.jefes(ol);
@@ -151,8 +151,8 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             if (dentro(mx, my, x - 1, 105, 18, 18))
                 encima = Component.literal("El Gusano de acero (jefe que sale del suelo)");
         }
-        if (noche != Noche.NORMAL && dentro(mx, my, W - 18 - font.width(noche.nombre), 68, font.width(noche.nombre) + 6, 12))
-            encima = Component.literal(noche.que);
+        if (noche != Noche.NORMAL && dentro(mx, my, W - 18 - font.width(noche.corto), 68, font.width(noche.corto) + 6, 12))
+            encima = Component.literal(noche.nombre + ": " + noche.que.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + noche.que.substring(1));
         if (jefes == 0) {
             int jefe = (ol / Oleadas.CADA_JEFE + 1) * Oleadas.CADA_JEFE;
             String s = "Jefe en la " + jefe;

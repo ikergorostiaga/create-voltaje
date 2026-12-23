@@ -32,5 +32,4 @@ item replace entity @a inventory.16 with voltaje_defensa:medalla_defensor
 item replace entity @a inventory.17 with voltaje_defensa:medico_asedio_spawn_egg
 item replace entity @a inventory.18 with voltaje_defensa:saboteador_spawn_egg
 item replace entity @a inventory.19 with voltaje_defensa:gusano_acero_spawn_egg
-item replace entity @a inventory.20 with voltaje_defensa:soldado_robot_spawn_egg
 say ESCENA 62

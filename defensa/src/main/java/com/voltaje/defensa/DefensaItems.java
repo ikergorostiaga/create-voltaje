@@ -67,7 +67,7 @@ public class DefensaItems {
             .register();
 
     public static final ItemEntry<ItemConTexto> CHATARRA_ASEDIO = texto("chatarra_asedio", "La sueltan las oleadas que superas",
-            "Sirve para fabricar mejoras de daño");
+            "Compra con ella en la tienda del núcleo, o fabrica mejoras de daño");
 
     public static final ItemEntry<ItemConTexto> MEJORA_DANO = VoltajeDefensa.REGISTRATE
             .item("mejora_dano", p -> new ItemConTexto(p, "Las torretas hacen un 25% más de daño",

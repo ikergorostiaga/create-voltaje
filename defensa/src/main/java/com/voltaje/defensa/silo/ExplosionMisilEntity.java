@@ -279,7 +279,7 @@ public class ExplosionMisilEntity extends Entity {
             for (int i = 0; i < 34; i++) {
                 double a = random.nextDouble() * Math.PI * 2, d = Math.sqrt(random.nextDouble()) * Math.min(r, tickCount * 0.8);
                 double x = getX() + Math.cos(a) * d, z = getZ() + Math.sin(a) * d;
-                double y = level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z)) - getY();
+                double y = level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z)) - getY();
                 lejana(i % 9 == 0 ? ParticleTypes.LAVA : i % 9 == 1 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : i % 9 < 4 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.FLAME,
                         x - getX(), y + 0.1, z - getZ(), 0, 0.06 + random.nextDouble() * 0.16, 0);
             }
