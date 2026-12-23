@@ -98,7 +98,9 @@ for n in $LISTA; do
       # los 9 de la barra (la ventana sale con la interfaz a escala 2)
       xdotool mousemove $((497 + k * 36)) 502; sleep 1
       xdotool keydown w; sleep 4; xdotool keyup w
-      for t in 1 2 3 4 5 6 7 8; do sleep 5; foto "70_ponder${k}_$t"; done
+      # la última, la que más se mueve, foto a foto
+      if [ $k -lt 8 ]; then for t in 1 2 3 4; do sleep 5; foto "70_ponder${k}_$t"; done
+      else for t in $(seq -w 1 26); do sleep 0.7; foto "70_ponder${k}_$t"; done; fi
     done
   elif [ $n -eq 46 ]; then
     rafaga 22 0.2

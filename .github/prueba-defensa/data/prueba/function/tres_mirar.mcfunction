@@ -8,6 +8,8 @@ execute unless block -10 -56 -30 voltaje_defensa:torreta_tren run say OK la torr
 execute if block -10 -56 -30 voltaje_defensa:torreta_tren run say FALLO la torreta para trenes se monta en lo que se mueve
 execute unless entity @e[tag=tren_andando] run say OK la torreta para trenes dispara en marcha
 execute if entity @e[tag=tren_andando] run say FALLO la torreta para trenes dispara en marcha
+execute unless block 100 -57 -10 voltaje_defensa:torreta_tren unless entity @e[tag=tren_dentro] run say OK la torreta para trenes gasta las balas que lleva dentro
+execute if entity @e[tag=tren_dentro] run say FALLO la torreta para trenes gasta las balas que lleva dentro
 scoreboard players set mecha prueba 0
 execute store result score mecha prueba run data get entity @e[tag=mecha,limit=1] Energia
 execute if score mecha prueba matches 1000.. run say OK la estación carga el mecha
@@ -49,5 +51,6 @@ setblock 80 -60 40 air
 setblock 0 -60 30 air
 setblock -50 -60 -30 air
 setblock -10 -60 -30 air
+setblock 100 -60 -10 air
 kill @e[type=!player]
 schedule function prueba:gusano 3s

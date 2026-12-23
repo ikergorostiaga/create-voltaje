@@ -18,6 +18,8 @@ import com.voltaje.defensa.torreta.AmetralladoraBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -131,6 +133,17 @@ public class TorretaTrenMovimiento implements MovementBehaviour {
             // las que quedaban sueltas en la torreta
             c.data.putInt("Balas", datos.getInt("Cargador"));
             datos.putInt("Cargador", 0);
+            return true;
+        }
+        // y las cajas que llevara dentro al montarla
+        ListTag dentro = datos == null ? new ListTag() : datos.getCompound("Items").getList("Items", Tag.TAG_COMPOUND);
+        for (int i = 0; i < dentro.size(); i++) {
+            CompoundTag caja = dentro.getCompound(i);
+            if (!caja.getString("id").equals(DefensaItems.BALAS.getId().toString()) || caja.getInt("count") <= 0)
+                continue;
+            caja.putInt("count", caja.getInt("count") - 1);
+            if (caja.getInt("count") <= 0)
+                dentro.remove(i);
             return true;
         }
         return false;

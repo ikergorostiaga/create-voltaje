@@ -27,6 +27,13 @@ setblock -10 -57 -30 barrel{Items:[{Slot:0b,id:"voltaje_defensa:balas",count:16}
 setblock -10 -56 -30 voltaje_defensa:torreta_tren
 setblock -10 -59 -30 create:mechanical_bearing[facing=up]
 summon zombie 0 -60 -30 {NoAI:1b,Tags:["tren_andando"]}
+# otra igual, pero con las balas dentro de la torreta
+setblock 100 -60 -10 create:creative_motor[facing=up]
+setblock 100 -58 -10 create:linear_chassis[axis=y,sticky_top=true]
+setblock 100 -57 -10 voltaje_defensa:torreta_tren
+data merge block 100 -57 -10 {Items:{Size:1,Items:[{Slot:0,id:"voltaje_defensa:balas",count:16}]}}
+setblock 100 -59 -10 create:mechanical_bearing[facing=up]
+summon zombie 100 -60 0 {NoAI:1b,Tags:["tren_dentro"]}
 # estación: carga al mecha y arregla el tanque
 setblock 30 -60 -30 voltaje_defensa:estacion_blindada
 data merge block 30 -60 -30 {Energy:200000}
