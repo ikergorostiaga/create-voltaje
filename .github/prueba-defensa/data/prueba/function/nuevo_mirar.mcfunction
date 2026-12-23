@@ -32,3 +32,5 @@ setblock 89 -60 -100 air
 # a romper el centro del cañón: las bases tienen que soltarse
 setblock -100 -59 100 air
 schedule function prueba:nuevo_fin 4s
+execute if block 99 -60 -100 voltaje_defensa:porton_blindado[fase=abierto] run say OK el portón terminado con la señal puesta se abre
+execute unless block 99 -60 -100 voltaje_defensa:porton_blindado[fase=abierto] run say FALLO el portón terminado con la señal puesta se abre

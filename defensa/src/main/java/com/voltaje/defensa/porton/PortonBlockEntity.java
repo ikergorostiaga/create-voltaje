@@ -141,11 +141,15 @@ public class PortonBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         for (int x = 0; x < w && !ahora; x++)
             for (int y = 0; y < MAXIMO && !ahora && esMio(celda(x, y)); y++)
                 ahora = level.hasNeighborSignal(celda(x, y));
-        if (ahora == conRedstone)
+        // si todavía no está completo, lo vuelve a intentar cuando lo esté
+        if (ahora == conRedstone || mover(ahora) != null)
             return;
         conRedstone = ahora;
         setChanged();
-        mover(ahora);
+    }
+
+    private boolean manda() {
+        return !esMio(celda(-1, 0)) && !esMio(worldPosition.below());
     }
 
     void reiniciar() {
@@ -160,11 +164,20 @@ public class PortonBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
     public void tick() {
         super.tick();
         avanceAntes = avance;
-        if (level == null || alto < 2)
+        if (level == null)
+            return;
+        // de vez en cuando repasa la señal, por si el portón se ha terminado con ella ya puesta
+        boolean repaso = !level.isClientSide && (level.getGameTime() + worldPosition.asLong()) % 20 == 0 && manda();
+        if (repaso)
+            mirarRedstone();
+        if (alto < 2)
             return;
         int meta = abriendo ? total() : 0;
-        if (avance == meta)
+        if (avance == meta) {
+            if (repaso)
+                poner();
             return;
+        }
         avance += abriendo ? 1 : -1;
         if (level.isClientSide)
             return;

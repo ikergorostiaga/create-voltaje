@@ -17,4 +17,7 @@ data merge block 15 -60 0 {Automatica:1b}
 gamerule doDaylightCycle true
 time set 12960
 say ESCENA 19
-schedule function escena:e20 9s
+effect give @a resistance infinite 5 true
+schedule function escena:e19b 9s
+# Ponder necesita el inventario de supervivencia un buen rato
+schedule function escena:e20 150s

@@ -33,12 +33,21 @@ sleep 2; openbox > /dev/null 2>&1 &
 PID=$!
 foto() { import -window root "capturas/$1.png"; }
 # ¿está abierto el inventario? (el gris claro de su borde)
-abierto() { convert "$(import -window root png:/tmp/i.png; echo /tmp/i.png)" -crop 1x1+475+212 -depth 8 txt:- | grep -qi '#C6C6C6'; }
+pixel() { convert "$(import -window root png:/tmp/i.png; echo /tmp/i.png)" -crop 1x1+$1 -depth 8 txt:- | grep -qi '#C6C6C6'; }
+abierto() { pixel 475+212; }
 inventario() {
   for i in 1 2 3 4 5; do
     abierto && return 0
     xdotool key Escape; sleep 1.5
     abierto && return 0
+    xdotool key e; sleep 1.5
+  done; }
+# lo mismo con el del creativo, que es más ancho
+creativo() {
+  for i in 1 2 3 4 5; do
+    pixel 827+300 && return 0
+    xdotool key Escape; sleep 1.5
+    pixel 827+300 && return 0
     xdotool key e; sleep 1.5
   done; }
 esperar() { # texto, segundos
@@ -50,12 +59,17 @@ for i in $(seq 1 24); do
 done
 # las pantallas y Ponder van al final
 for n in $(seq 1 9) $(seq 21 32) $(seq 10 18) $(seq 36 40) 19 20; do
-  esperar "ESCENA $n\$" 60 || break
+  T=60; [ $n -eq 20 ] && T=240
+  esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
   sleep 3
   if [ $n -eq 31 ]; then
-    # sentado en la torreta tripulada, disparando
-    foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
+    # se sienta en la torreta tripulada y dispara
+    foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
+  elif [ $n -eq 32 ]; then
+    # desde fuera, y se baja agachándose
+    xdotool key F5; sleep 0.7; foto "$N"; xdotool key F5; sleep 0.4; xdotool key F5; sleep 0.4
+    xdotool keydown shift; sleep 0.6; xdotool keyup shift; sleep 0.6; foto "${N}b"
   elif [ $n -eq 28 ] || [ $n -eq 29 ] || [ $n -eq 30 ]; then
     for q in a b c d e f; do foto "${N}$q"; sleep 0.4; done
   elif [ $n -eq 39 ]; then
@@ -77,7 +91,7 @@ for n in $(seq 1 9) $(seq 21 32) $(seq 10 18) $(seq 36 40) 19 20; do
     fi
   elif [ $n -eq 20 ]; then
     # las pestañas del creativo: botón de página y luego cada pestaña de la fila de arriba
-    xdotool key Escape; sleep 1; xdotool key Escape; sleep 1; xdotool key e; sleep 2; foto "21_creativo"
+    creativo; foto "21_creativo"
     xdotool mousemove 816 152 click 1; sleep 1
     for t in 0 1 2 3 4; do
       xdotool mousemove $((472 + t * 54)) 205 click 1; sleep 1; foto "21_pestana${t}_0"

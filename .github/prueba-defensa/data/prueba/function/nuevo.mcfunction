@@ -34,6 +34,9 @@ summon villager 60 -60 -98 {NoAI:1b,Tags:["aldeano"]}
 summon zombie 60 -60 -102 {Tags:["campo"],attributes:[{id:"minecraft:generic.max_health",base:200}],Health:200f}
 # portón de 3x3
 fill 90 -60 -100 92 -58 -100 voltaje_defensa:porton_blindado
+# otro a medio hacer, con la señal ya puesta
+setblock 98 -60 -100 voltaje_defensa:porton_blindado
+setblock 97 -60 -100 redstone_block
 # pinchos
 setblock 0 -61 -50 voltaje_defensa:pinchos_electricos
 data merge block 0 -61 -50 {Energy:6000}

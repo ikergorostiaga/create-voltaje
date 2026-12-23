@@ -65,7 +65,7 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
         String[] m = menu.tipo.modos();
         if (modo != null)
             modo.setMessage(Component.literal(m[Math.floorMod(menu.getExtra(0), m.length)]));
-        encender.setMessage(Component.literal(menu.getExtra(1) == 1 ? "Apagar" : "Encender"));
+        encender.setMessage(Component.literal(menu.getExtra(1) == 1 ? "Apagar" : "Activar"));
     }
 
     private FabricaBlockEntity.Receta receta() {
