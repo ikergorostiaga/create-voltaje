@@ -39,7 +39,7 @@ setblock -80 -59 31 voltaje_defensa:camara_vigilancia[facing=north]
 setblock -76 -60 34 voltaje_defensa:monitor_camaras[facing=north]
 data merge block -76 -60 34 {Energy:20000}
 setblock -75 -60 34 redstone_lamp
-summon zombie -80 -60 26 {NoAI:1b,Tags:["camara"]}
+summon zombie -80 -60 26 {NoAI:1b,Tags:["camara"],attributes:[{id:"minecraft:generic.max_health",base:1000}],Health:1000f}
 # el saboteador apaga una torreta
 setblock 0 -60 30 voltaje_defensa:torreta_antiaerea
 data merge block 0 -60 30 {Energy:40000,Items:{Size:1,Items:[{Slot:0,id:"voltaje_defensa:misil",count:4}]}}

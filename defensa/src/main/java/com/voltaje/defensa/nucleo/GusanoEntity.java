@@ -34,6 +34,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
@@ -175,6 +177,16 @@ public class GusanoEntity extends Monster {
     /** Si está debajo del suelo y no se le puede hacer nada. */
     public boolean enterrado() {
         return getEstado() == BAJO || getEstado() == AVISO;
+    }
+
+    /** Lo que suelta sale siempre encima del suelo, aunque muera con la cabeza metida dentro. */
+    @Nullable
+    @Override
+    public ItemEntity spawnAtLocation(ItemStack stack, float alto) {
+        ItemEntity e = super.spawnAtLocation(stack, alto);
+        if (e != null && level() instanceof ServerLevel server)
+            e.setPos(e.getX(), Math.max(e.getY(), suelo(server, e.getX(), e.getZ()) + 0.3), e.getZ());
+        return e;
     }
 
     /** Sus objetivos no andan: todo lo lleva {@link #mover}. */

@@ -161,7 +161,6 @@ public class DefensaRegistro {
                     .sized(0.3f, 0.3f)
                     .clientTrackingRange(6)
                     .updateInterval(5)
-                    .noSummon()
                     .noSave()
                     .build("granada"));
 

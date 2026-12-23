@@ -4,10 +4,9 @@ name: Capturas del juego
 on:
   workflow_dispatch:
     inputs:
-      ponder:
-        description: Sacar también las escenas de Ponder (tarda 10 minutos más)
-        type: boolean
-        default: false
+      partes:
+        description: Qué partes sacar, a la vez (base, nuevas, ponder)
+        default: '["nuevas"]'
   push:
     paths:
       - '.github/workflows/cliente.yml'
@@ -20,7 +19,12 @@ permissions:
 jobs:
   capturas:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
+    # en el mensaje del commit: [todo] saca las tres partes, [ponder] las nuevas y Ponder; si no, solo las nuevas
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJSON(inputs.partes || (contains(github.event.head_commit.message, '[todo]') && '["base","nuevas","ponder"]') || (contains(github.event.head_commit.message, '[ponder]') && '["nuevas","ponder"]') || '["nuevas"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -32,13 +36,14 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq xvfb openbox xdotool imagemagick libgl1-mesa-dri libglx-mesa0 libgl1 libopenal1
       - name: Sacar las capturas
         env:
-          PONDER: ${{ inputs.ponder || contains(github.event.head_commit.message, '[ponder]') }}
+          PARTE: ${{ matrix.parte }}
         run: .github/scripts/capturas.sh
       - name: Publicarlas
         env:
           GH_TOKEN: ${{ github.token }}
+          PARTE: ${{ matrix.parte }}
         run: |
-          gzip -kf cliente.log || true
-          (cd capturas && zip -q ../capturas.zip *.png)
+          gzip -kf cliente.log && mv cliente.log.gz cliente-$PARTE.log.gz
+          (cd capturas && zip -q ../capturas-$PARTE.zip *.png)
           gh release view capturas >/dev/null 2>&1 || gh release create capturas --prerelease --title "Capturas de prueba" --notes "Las saca GitHub al probar el mod."
-          gh release upload capturas capturas.zip cliente.log.gz --clobber
+          gh release upload capturas capturas-$PARTE.zip cliente-$PARTE.log.gz --clobber

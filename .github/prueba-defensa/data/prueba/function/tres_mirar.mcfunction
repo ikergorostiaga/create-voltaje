@@ -38,7 +38,10 @@ execute if block -79 -57 61 voltaje_defensa:compuerta_silo[abierta=false] run sa
 execute unless block -79 -57 61 voltaje_defensa:compuerta_silo[abierta=false] run say FALLO la compuerta del silo se cierra
 execute if data block -79 -59 60 {Energia:300000} run say OK el silo gasta 100.000 FE
 execute unless data block -79 -59 60 {Energia:300000} run say FALLO el silo gasta 100.000 FE
-data get block -79 -59 60
+execute if block -80 -59 31 voltaje_defensa:camara_vigilancia[activa=true] run say OK la cámara ve al zombi
+execute unless block -80 -59 31 voltaje_defensa:camara_vigilancia[activa=true] run say FALLO la cámara ve al zombi
+execute if block -76 -60 34 voltaje_defensa:monitor_camaras[activa=true] run say OK el monitor tiene corriente
+data get block -76 -60 34
 # a romper una pared del silo: se tiene que soltar
 setblock -80 -58 62 air
 setblock -80 -60 0 air
