@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Nullable;
 import com.voltaje.defensa.Danos;
 import com.voltaje.defensa.DefensaLogros;
 import com.voltaje.defensa.DefensaRegistro;
+import com.voltaje.defensa.proyectil.BombaEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
