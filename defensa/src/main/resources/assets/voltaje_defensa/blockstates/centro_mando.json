@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/centro_mando"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/centro_mando_on"
+    }
+  }
+}

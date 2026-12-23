@@ -1,0 +1,156 @@
+"""Fondos de pantalla de Voltaje: Defensa. python3 gui_defensa.py
+Las de las torretas y la fábrica llevan ya la flecha naranja del progreso en x=180 (como hace gui_progreso.py en Voltaje)."""
+import math
+import os
+from PIL import Image
+from px import STEEL, HAZ, R, h2
+from gui_v10 import base, slot, flecha
+from gui_v13 import hundido
+
+SAL = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'defensa', 'src', 'main', 'resources',
+                                   'assets', 'voltaje_defensa', 'textures', 'gui')) + '/'
+PANT = (24, 32, 40, 255)
+
+
+def pantalla(im, x0, y0, x1, y1, fondo=PANT):
+    """Una pantallita oscura con el borde hundido."""
+    hundido(im, x0, y0, x1, y1, fondo)
+    for y in range(y0 + 1, y1):
+        for x in range(x0 + 1, x1):
+            if y % 2 == 0:
+                im.putpixel((x, y), tuple(int(c * 1.12) for c in fondo[:3]) + (255,))
+
+
+def limpia():
+    """La base sin la flecha naranja que trae la de la trituradora."""
+    im = base()
+    im.paste((0, 0, 0, 0), (177, 0, 256, 256))
+    return im
+
+
+def torreta(nombre, municion=None, tanque=False):
+    im = limpia()
+    pantalla(im, 62, 16, 168, 53)
+    if municion:
+        slot(im, 36, 35, municion)
+    if tanque:
+        hundido(im, 35, 17, 52, 68, (55, 55, 60, 255))
+        for y in (30, 43, 56):                               # rayitas del nivel
+            for x in range(48, 52):
+                im.putpixel((x, y), (120, 120, 126, 255))
+    im.save(SAL + nombre + '.png')
+
+
+def fabrica():
+    im = limpia()
+    hundido(im, 42, 15, 59, 32, (150, 160, 180, 255))        # lo que se fabrica
+    pantalla(im, 82, 15, 168, 32, (150, 150, 150, 255))      # lo que necesita
+    for x, y in ((44, 35), (62, 35), (44, 53), (62, 53)):
+        slot(im, x, y)
+    flecha(im, 88, 44)
+    for x in (122, 140):
+        slot(im, x, 44, (190, 170, 120, 255))
+    # copia naranja de la flecha
+    color = im.getpixel((89, 51))
+    dentro = {(x, y) for x in range(26) for y in range(17) if im.getpixel((88 + x, 44 + y)) == color}
+    for x, y in dentro:
+        im.putpixel((180 + x, y), (255, 214, 130, 255) if (x, y - 1) not in dentro else (214, 118, 22, 255) if (x, y + 1) not in dentro
+                    else (255, 165, 48, 255))
+    im.save(SAL + 'fabrica_municion.png')
+
+
+# ---------------------------------------------------------------- pantallas propias (acero oscuro)
+def panel(w, h, seed=0):
+    im = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
+    for y in range(h):
+        fila = h2(y, 3, seed)
+        for x in range(w):
+            k = 3 + (-1 if fila < 0.12 else 1 if fila > 0.92 else 0)
+            c = R(STEEL, k)
+            d = min(x, y, w - 1 - x, h - 1 - y)
+            if d < 3:
+                clara = x == d or y == d
+                c = R(STEEL, [1, 9 if clara else 5, 7 if clara else 3][d])
+            elif d == 3:
+                c = R(STEEL, 1)
+            im.putpixel((x, y), c)
+    # esquinas redondeadas y tornillos
+    for x, y in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+        im.putpixel((x, y), (0, 0, 0, 0))
+    for x, y in ((5, 5), (w - 7, 5), (5, h - 7), (w - 7, h - 7)):
+        for dx, dy, k in ((0, 0, 11), (1, 0, 8), (0, 1, 8), (1, 1, 4)):
+            im.putpixel((x + dx, y + dy), R(STEEL, k))
+    return im
+
+
+def hueco(im, x0, y0, x1, y1, c=(13, 17, 22, 255), rayas=False):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            k = c
+            if x == x0 or y == y0:
+                k = R(STEEL, 0)
+            elif x == x1 or y == y1:
+                k = R(STEEL, 7)
+            elif rayas and y % 2 == 0:
+                k = tuple(min(255, int(v * 1.25)) for v in c[:3]) + (255,)
+            im.putpixel((x, y), k)
+
+
+def nucleo():
+    im = panel(208, 166, 1)
+    hueco(im, 57, 22, 196, 32); hueco(im, 57, 36, 196, 46)
+    hueco(im, 9, 52, 198, 84, (14, 28, 34, 255), rayas=True)
+    hueco(im, 9, 102, 198, 126, (22, 26, 32, 255))
+    # franja de aviso debajo del título
+    for x in range(10, 198):
+        im.putpixel((x, 17), R(HAZ, 4) if (x // 4) % 2 else R(STEEL, 1))
+    im.save(SAL + 'nucleo_base.png')
+
+
+def radar():
+    w, h, cx, cy, r = 176, 220, 88, 98, 74
+    im = panel(w, h, 2)
+    for y in range(h):
+        for x in range(w):
+            d = math.hypot(x + 0.5 - cx - 0.5, y + 0.5 - cy - 0.5)
+            if d <= r + 4:
+                if d > r + 3:
+                    c = R(STEEL, 1)
+                elif d > r:
+                    c = R(STEEL, 9 if x + y < cx + cy else 4)
+                else:
+                    k = 1 - d / r
+                    c = (6, int(22 + 16 * k), int(12 + 6 * k), 255)
+                    if any(abs(d - r * q) < 0.5 for q in (0.333, 0.667)):
+                        c = (18, 78, 40, 255)
+                    if x == cx or y == cy:
+                        c = (14, 60, 32, 255)
+                im.putpixel((x, y), c)
+    # rayitas de los grados
+    for i in range(36):
+        a = i * math.pi / 18
+        for q in range(4 if i % 9 == 0 else 2):
+            im.putpixel((int(round(cx + math.sin(a) * (r - 1 - q))), int(round(cy - math.cos(a) * (r - 1 - q)))), (60, 190, 100, 255))
+    # letras de los puntos cardinales
+    L = {'N': ['#.#', '###', '###', '###', '#.#'], 'S': ['###', '#..', '###', '..#', '###'], 'E': ['###', '#..', '##.', '#..', '###'],
+         'O': ['###', '#.#', '#.#', '#.#', '###']}
+    for k, x, y in (('N', cx - 1, cy - r + 6), ('S', cx - 1, cy + r - 10), ('E', cx + r - 9, cy - 2), ('O', cx - r + 7, cy - 2)):
+        for j, f in enumerate(L[k]):
+            for i, ch in enumerate(f):
+                if ch == '#':
+                    im.putpixel((x + i, y + j), (110, 240, 150, 255))
+    hueco(im, 8, 179, 167, 193, (22, 26, 32, 255)); hueco(im, 8, 197, 167, 212, (14, 28, 34, 255), rayas=True)
+    im.save(SAL + 'radar_base.png')
+
+
+def mando():
+    im = panel(248, 200, 3)
+    hueco(im, 9, 37, 239, 192, (18, 23, 29, 255))
+    im.save(SAL + 'centro_mando.png')
+
+
+if __name__ == '__main__':
+    torreta('torreta_ametralladora', (170, 160, 120, 255)); torreta('torreta_mortero', (140, 155, 110, 255))
+    torreta('torreta_antiaerea', (175, 130, 130, 255)); torreta('torreta_lanzallamas', tanque=True); torreta('torreta_criogenica')
+    fabrica(); nucleo(); radar(); mando()
+    print('ok')

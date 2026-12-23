@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "voltaje_defensa:block/muro_blindado_3"
+  }
+}

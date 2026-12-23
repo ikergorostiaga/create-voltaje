@@ -5,6 +5,7 @@ from PIL import Image
 
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'main', 'resources', 'assets')
 CREATE = '/tmp/ref/create/src/main/resources/assets'
+DEFENSA = ASSETS.replace(os.path.join('src', 'main'), os.path.join('defensa', 'src', 'main'))   # el segundo mod
 
 VANILLA = {
  'minecraft:block/block': {},
@@ -26,7 +27,7 @@ def load_model(name, overrides=None):
         d = VANILLA[name]
     else:
         ns, p = name.split(':') if ':' in name else ('minecraft', name)
-        d = json.load(open(f'{ASSETS}/{ns}/models/{p}.json'))
+        d = json.load(open(f'{DEFENSA if ns == "voltaje_defensa" else ASSETS}/{ns}/models/{p}.json'))
     textures = {}
     elements = None
     if 'parent' in d:
@@ -42,7 +43,7 @@ def load_tex(ref, frame=0):
     ns, p = ref.split(':') if ':' in ref else ('minecraft', ref)
     key = (ns, p, frame)
     if key in _texcache: return _texcache[key]
-    for base in (ASSETS, CREATE):
+    for base in (ASSETS, DEFENSA, CREATE):
         f = f'{base}/{ns}/textures/{p}.png'
         if os.path.exists(f):
             im = Image.open(f).convert('RGBA')

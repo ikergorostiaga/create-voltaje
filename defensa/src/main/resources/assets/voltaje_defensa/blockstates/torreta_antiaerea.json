@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/torreta_antiaerea"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/torreta_antiaerea_on"
+    }
+  }
+}

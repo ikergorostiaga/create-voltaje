@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 /** Cosas que solo existen en el juego (no en servidores): pantallas y cómo se dibujan las entidades. */
-@EventBusSubscriber(modid = VoltajeDefensa.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = VoltajeDefensa.MOD_ID, value = Dist.CLIENT)
 public class DefensaClient {
 
     @SubscribeEvent

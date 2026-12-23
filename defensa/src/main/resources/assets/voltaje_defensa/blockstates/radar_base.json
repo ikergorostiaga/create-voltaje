@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/radar_base"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/radar_base_on"
+    }
+  }
+}

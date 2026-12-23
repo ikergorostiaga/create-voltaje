@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/fabrica_municion"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/fabrica_municion_on"
+    }
+  }
+}

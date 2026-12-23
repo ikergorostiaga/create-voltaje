@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/torreta_ametralladora"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/torreta_ametralladora_on"
+    }
+  }
+}

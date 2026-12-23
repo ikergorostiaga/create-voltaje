@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/alambrada_electrica"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/alambrada_electrica_on"
+    }
+  }
+}
