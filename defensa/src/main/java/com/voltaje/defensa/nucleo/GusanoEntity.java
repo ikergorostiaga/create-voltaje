@@ -58,6 +58,8 @@ public class GusanoEntity extends Monster {
     /** Cuántos anillos lleva detrás de la cabeza, y a qué distancia van uno de otro. */
     public static final int ANILLOS = 14;
     public static final double PASO = 1.35;
+    /** Los ticks que tarda en meterse entero. */
+    private static final int METERSE = 34;
     /** Cuántas partes del cuerpo se pueden golpear. */
     private static final int PARTES = 7;
 
@@ -118,6 +120,10 @@ public class GusanoEntity extends Monster {
     private final Deque<Vec3> rastro = new ArrayDeque<>();
     private int tiempo = 0, saltos = 0, mordisco = 0;
     private Vec3 meta = Vec3.ZERO;
+    /** Hacia dónde se aleja al meterse, para que entre el cuerpo entero (ZERO al aparecer). */
+    private Vec3 huida = Vec3.ZERO;
+    /** Para dibujarlo en pequeño en Ponder. */
+    private float escala = 1;
 
     public GusanoEntity(EntityType<? extends GusanoEntity> type, Level level) {
         super(type, level);
@@ -172,6 +178,16 @@ public class GusanoEntity extends Monster {
 
     public int getEstado() {
         return entityData.get(ESTADO);
+    }
+
+    /** En pequeño y fuera del suelo, como sale en Ponder. */
+    public void setEscala(float escala) {
+        this.escala = escala;
+        entityData.set(ESTADO, SALTO);
+    }
+
+    public float getEscala() {
+        return escala;
     }
 
     /** Si está debajo del suelo y no se le puede hacer nada. */
@@ -300,6 +316,11 @@ public class GusanoEntity extends Monster {
                     meta = elegir(server);
                 Vec3 d = meta.subtract(position()).multiply(1, 0, 1);
                 double lejos = d.length(), hondo = suelo(server, getX(), getZ()) - 5;
+                // recién metido sigue de largo: si se parase, medio cuerpo se quedaría fuera, tieso
+                if (tiempo <= METERSE && huida != Vec3.ZERO) {
+                    v = new Vec3(Mth.lerp(0.25, v.x, huida.x * 0.65), Mth.clamp((hondo - getY()) * 0.25, -0.7, 0.5), Mth.lerp(0.25, v.z, huida.z * 0.65));
+                    break;
+                }
                 // se para a unos bloques: el salto lo lleva hasta allí
                 if (tiempo > 50 && lejos < 7 || tiempo > 400) {
                     cambiar(AVISO);
@@ -319,8 +340,12 @@ public class GusanoEntity extends Monster {
                 if (tiempo >= 30) {
                     meta = elegir(server);
                     Vec3 d = meta.subtract(position()).multiply(1, 0, 1);
-                    double l = Math.min(12, d.length());
-                    Vec3 h = d.lengthSqr() < 0.01 ? new Vec3(0.1, 0, 0) : d.normalize().scale(l / 30);
+                    if (d.length() < 5) {
+                        // lo tiene justo encima: sale debajo de él y cae más allá
+                        double a = random.nextDouble() * Math.PI * 2;
+                        d = new Vec3(Math.cos(a) * 9, 0, Math.sin(a) * 9);
+                    }
+                    Vec3 h = d.normalize().scale(Math.min(12, d.length()) / 30);
                     v = new Vec3(h.x, 1.12, h.z);
                     cambiar(SALTO);
                     reventar(server, 3.5, 10);
@@ -338,6 +363,7 @@ public class GusanoEntity extends Monster {
                     else {
                         saltos++;
                         cambiar(BAJO);
+                        huida = v.multiply(1, 0, 1).normalize();
                         v = new Vec3(v.x, -0.5, v.z);
                     }
                 }
@@ -348,6 +374,8 @@ public class GusanoEntity extends Monster {
                 if (n == null || tiempo > 130) {
                     saltos++;
                     cambiar(BAJO);
+                    double a = random.nextDouble() * Math.PI * 2;
+                    huida = new Vec3(Math.cos(a), 0, Math.sin(a));
                     v = new Vec3(0, -0.6, 0);
                     break;
                 }

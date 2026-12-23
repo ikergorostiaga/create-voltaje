@@ -26,12 +26,12 @@ public class GusanoRenderer extends EntityRenderer<GusanoEntity> {
 
     @Override
     public void render(GusanoEntity e, float yaw, float pt, PoseStack ms, MultiBufferSource buffer, int luz) {
-        float t = e.tickCount + pt;
+        float t = e.tickCount + pt, esc = e.getEscala();
         int golpe = LivingEntityRenderer.getOverlayCoords(e, 0);
         Vec3 aqui = e.getPosition(pt), antes = aqui;
-        List<Vec3> l = e.cuerpo(GusanoEntity.ANILLOS, GusanoEntity.PASO);
+        List<Vec3> l = e.cuerpo(GusanoEntity.ANILLOS, GusanoEntity.PASO * esc);
         // entre tick y tick, el cuerpo se mueve lo mismo que la cabeza le lleva de ventaja
-        double avanza = e.position().distanceTo(aqui) / GusanoEntity.PASO;
+        double avanza = e.position().distanceTo(aqui) / (GusanoEntity.PASO * esc);
         int n = l.size();
         for (int i = 0; i < n; i++) {
             // reventando: los anillos van desapareciendo desde la cabeza
@@ -40,20 +40,26 @@ public class GusanoRenderer extends EntityRenderer<GusanoEntity> {
             Vec3 p = l.get(i), sig = i + 1 < n ? l.get(i + 1) : p.add(p.subtract(antes));
             p = p.lerp(sig, Math.min(1, avanza));
             Vec3 d = antes.subtract(p);
+            // en Ponder, lo que queda por debajo de la base no se ve
+            if (esc != 1 && p.y < 0) {
+                antes = p;
+                continue;
+            }
             float k = i == n - 1 ? 0.7f : 1 - 0.35f * Math.max(0, i - n * 0.5f) / (n * 0.5f);
             ms.pushPose();
             Vec3 r = p.subtract(aqui);
-            ms.translate(r.x, r.y + 1, r.z);
+            ms.translate(r.x, r.y + esc, r.z);
             girar(ms, d);
             ms.mulPose(Axis.ZP.rotationDegrees(i * 22.5f));
-            ms.scale(k, k, k);
+            ms.scale(k * esc, k * esc, k * esc);
             PiezasRenderer.pieza(i == n - 1 ? DefensaPartials.GUSANO_COLA : DefensaPartials.GUSANO_ANILLO, ms, buffer, luzEn(e, p, luz), golpe);
             ms.popPose();
             antes = p;
         }
         if (e.deathTime < 3) {
             ms.pushPose();
-            ms.translate(0, 1, 0);
+            ms.translate(0, esc, 0);
+            ms.scale(esc, esc, esc);
             ms.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(pt, e.yRotO, e.getYRot())));
             ms.mulPose(Axis.XP.rotationDegrees(Mth.lerp(pt, e.xRotO, e.getXRot())));
             int luzCabeza = luzEn(e, aqui, luz);

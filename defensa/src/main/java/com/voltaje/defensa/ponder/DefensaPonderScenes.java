@@ -11,6 +11,7 @@ import com.voltaje.defensa.canon.BaseCanonBlock;
 import com.voltaje.defensa.granada.GranadaEntity;
 import com.voltaje.defensa.granada.PozoGravedadEntity;
 import com.voltaje.defensa.granada.TipoGranada;
+import com.voltaje.defensa.nucleo.GusanoEntity;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.orbital.RayoOrbitalEntity;
 import com.voltaje.defensa.porton.PortonBlock;
@@ -34,6 +35,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -689,6 +691,42 @@ public class DefensaPonderScenes {
         }
     }
 
+    /** El Gusano, en pequeño: sale por un lado de la base, cae por el otro y se mete entero. */
+    private static void gusano(CreateSceneBuilder scene, Vec3 sale, Vec3 entra) {
+        var g = scene.world().createEntity(w -> {
+            GusanoEntity e = new GusanoEntity(DefensaRegistro.GUSANO.get(), w);
+            e.setEscala(0.38f);
+            e.setPos(sale.x, 0.05, sale.z);
+            e.setOldPosAndRot();
+            return e;
+        });
+        int salto = 34, dentro = 26;
+        particulas(scene, sale, ParticleTypes.CLOUD, new Vec3(0, 0.1, 0), 8, 4);
+        for (int i = 1; i <= salto + dentro; i++) {
+            Vec3 q;
+            float baja;
+            if (i <= salto) {
+                double f = i / (double) salto;
+                q = new Vec3(Mth.lerp(f, sale.x, entra.x), 0.05 + 4 * 3.4 * f * (1 - f), sale.z);
+                baja = (float) -Math.toDegrees(Math.atan2(4 * 3.4 * (1 - 2 * f), entra.x - sale.x));
+            } else {
+                // ya dentro de la base, va y viene hasta que entra la cola
+                double x = (i - salto) * 0.31, ancho = entra.x - sale.x, y = x % (2 * ancho);
+                q = new Vec3(entra.x - (y < ancho ? y : 2 * ancho - y), 0.05, sale.z);
+                baja = 0;
+            }
+            if (i == salto)
+                particulas(scene, entra, ParticleTypes.CLOUD, new Vec3(0, 0.1, 0), 8, 4);
+            scene.world().modifyEntity(g, e -> {
+                e.setPos(q);
+                e.setYRot(-90);
+                e.setXRot(baja);
+            });
+            scene.idle(1);
+        }
+        scene.world().modifyEntity(g, Entity::discard);
+    }
+
     private static void granada(CreateSceneBuilder scene, TipoGranada cual, Vec3 de, Vec3 a) {
         var g = scene.world().createEntity(w -> {
             GranadaEntity e = new GranadaEntity(DefensaRegistro.GRANADA.get(), w);
@@ -946,8 +984,10 @@ public class DefensaPonderScenes {
         texto(scene, "El Saboteador, desde la 8, se acerca casi invisible y apaga una torreta 15 segundos. Las torretas solo lo ven a 8 bloques", b.add(0, 1.8, 0), true);
         caer(scene, s, b);
         Vec3 c = util.vector().topOf(util.grid().at(2, 0, 2));
-        particulas(scene, c, ParticleTypes.CAMPFIRE_COSY_SMOKE, new Vec3(0, 0.08, 0), 4, 50);
+        Vec3 sale = new Vec3(0.9, 1, 2.5), entra = new Vec3(4.1, 1, 2.5);
+        particulas(scene, sale, ParticleTypes.POOF, Vec3.ZERO, 3, 60);
         texto(scene, "El Gusano de acero es un jefe que va por debajo del suelo. Cuando la tierra tiembla y sale polvo, apártate: sale justo ahí", c, true);
+        gusano(scene, sale, entra);
         texto(scene, "Solo se le puede herir mientras está fuera. Dispárale al salir y mientras muerde", c, false);
     }
 }
