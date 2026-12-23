@@ -15,14 +15,15 @@ os.makedirs(SALIDA, exist_ok=True)
 e10.out = SALIDA
 
 
+# la batería va detrás: así no tapa la máquina desde la cámara de Ponder
 def d(n, **p):
     return ('voltaje_defensa:' + n, {'activa': 'false', **p})
 
 
-e10.build('nucleo_base', 3, {(1, 1, 2): bat('east'), (2, 1, 2): d('nucleo_base')})
+e10.build('nucleo_base', 3, {(2, 1, 3): bat('north'), (2, 1, 2): d('nucleo_base')})
 for t in ('ametralladora', 'lanzallamas', 'mortero', 'criogenica'):
-    e10.build('torreta_' + t, 4, {(1, 1, 2): bat('east'), (2, 1, 2): d('torreta_' + t)})
-e10.build('torreta_antiaerea', 6, {(1, 1, 2): bat('east'), (2, 1, 2): d('torreta_antiaerea')})
+    e10.build('torreta_' + t, 4, {(2, 1, 3): bat('north'), (2, 1, 2): d('torreta_' + t)})
+e10.build('torreta_antiaerea', 6, {(2, 1, 3): bat('north'), (2, 1, 2): d('torreta_antiaerea')})
 
 # muro de lado a lado con la puerta en el centro
 muro = ('voltaje_defensa:muro_blindado', {'grietas': '0'})
@@ -37,8 +38,8 @@ for x in range(1, 5):
 e10.build('alambrada_electrica', 3, b)
 
 e10.build('minas', 3, {(1, 1, 1): ('voltaje_defensa:mina_explosiva',), (3, 1, 1): d('mina_electrica'), (2, 1, 3): ('voltaje_defensa:mina_humo',)})
-e10.build('radar_base', 3, {(1, 1, 2): bat('east'), (2, 1, 2): d('radar_base'), (3, 1, 2): ('minecraft:redstone_lamp', {'lit': 'false'})})
-e10.build('centro_mando', 3, {(1, 1, 3): bat('east'), (2, 1, 3): d('centro_mando'), (1, 1, 1): d('torreta_ametralladora'),
+e10.build('radar_base', 3, {(2, 1, 3): bat('north'), (2, 1, 2): d('radar_base'), (3, 1, 2): ('minecraft:redstone_lamp', {'lit': 'false'})})
+e10.build('centro_mando', 3, {(2, 1, 4): bat('north'), (2, 1, 3): d('centro_mando'), (1, 1, 1): d('torreta_ametralladora'),
                               (3, 1, 1): d('torreta_mortero')})
-e10.build('fabrica_municion', 3, {(1, 1, 2): bat('east'), (2, 1, 2): d('fabrica_municion'), (3, 1, 2): cofre('west')})
+e10.build('fabrica_municion', 3, {(2, 1, 3): bat('north'), (2, 1, 2): d('fabrica_municion'), (3, 1, 2): cofre('west')})
 print('ok', len(os.listdir(SALIDA)))

@@ -817,7 +817,7 @@ def build_alambrada():
         # la estaca del centro
         els.append(cubo((7.25, 0, 7.25), (8.75, 14, 8.75), '#acero'))
         modelo('alambrada_electrica' + s, tx, els)
-    objeto('alambrada_electrica', 'alambrada_electrica')
+    objeto('alambrada_electrica', 'alambrada_electrica', {'rotation': [20, 195, 0], 'translation': [0, 1, 0], 'scale': [0.75, 0.75, 0.75]})
     blockstate('alambrada_electrica', {'variants': {'activa=false': {'model': B('alambrada_electrica')},
                                                     'activa=true': {'model': B('alambrada_electrica_on')}}})
 

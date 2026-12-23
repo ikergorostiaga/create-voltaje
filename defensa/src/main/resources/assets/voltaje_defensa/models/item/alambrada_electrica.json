@@ -1,3 +1,22 @@
 {
-  "parent": "voltaje_defensa:block/alambrada_electrica"
+  "parent": "voltaje_defensa:block/alambrada_electrica",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        195,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    }
+  }
 }
