@@ -136,7 +136,7 @@ for x in (1, 2, 3):
         p = (1 if z < 3 else 0) | (2 if z > 1 else 0) | (4 if x > 1 else 0) | (8 if x < 3 else 0)
         b[(x, 1, z)] = ('voltaje_defensa:puente_levadizo', {'facing': 'north', 'alzado': 'false', 'pieza': str(p)})
 e10.build('puente_levadizo', 5, b)
-e10.build('capsula_bunker', 7, {}, 9)
+e10.build('capsula_bunker', 7, {(8, 5, 8): ('minecraft:air',)}, 9)   # Ponder no deja poner bloques fuera de lo que ocupa la estructura
 b = {(x, 1, z): muro for x, z in ((0, 4), (1, 4), (3, 4), (4, 4), (4, 3), (0, 3))}
 b.update({(0, 2, 4): muro, (4, 2, 4): muro, (4, 3, 4): d('torreta_enemiga'), (0, 3, 4): d('torreta_enemiga'), (2, 1, 3): d('nucleo_enemigo')})
 e10.build('base_enemiga', 6, b)

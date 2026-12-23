@@ -1,6 +1,13 @@
-execute store result score soldados prueba run execute if entity @e[type=voltaje_defensa:soldado_asalto,x=58,y=-64,z=-102,dx=30,dy=30,dz=30]
+# si uno sale a dar una vuelta fuera de los muros, sigue contando
+execute store result score soldados prueba run execute if entity @e[type=voltaje_defensa:soldado_asalto,x=44,y=-64,z=-116,dx=58,dy=30,dz=58]
 execute if score soldados prueba matches 10 run say OK la guarnición de la base sigue entera
 execute unless score soldados prueba matches 10 run say FALLO la guarnición de la base sigue entera
+execute if score soldados prueba matches 6 run say (quedan 6 soldados)
+execute if score soldados prueba matches 7 run say (quedan 7 soldados)
+execute if score soldados prueba matches 8 run say (quedan 8 soldados)
+execute if score soldados prueba matches 9 run say (quedan 9 soldados)
+execute if score soldados prueba matches 11 run say (quedan 11 soldados)
+execute if score soldados prueba matches 12 run say (quedan 12 soldados)
 scoreboard players get soldados prueba
 execute if entity @e[type=voltaje_defensa:tanque,x=58,y=-64,z=-102,dx=30,dy=30,dz=30] run say OK la base tiene un tanque averiado
 execute unless entity @e[type=voltaje_defensa:tanque,x=58,y=-64,z=-102,dx=30,dy=30,dz=30] run say FALLO la base tiene un tanque averiado

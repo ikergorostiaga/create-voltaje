@@ -1065,7 +1065,6 @@ public class DefensaPonderScenes {
         });
         textoMoviendo(scene, "Si se queda sin energía no cae a plomo: baja despacio. Se carga y se arregla en la Estación blindada", aire.add(0, 1, 0),
                 i -> volar(scene, h, aire.lerp(suelo, Mth.clamp((i - 10) / 60.0, 0, 1))));
-        scene.world().modifyEntity(h, Entity::discard);
     }
 
     public static void submarino(SceneBuilder builder, SceneBuildingUtil util) {
@@ -1102,7 +1101,6 @@ public class DefensaPonderScenes {
         particulas(scene, bicho.add(0, 1, 0), ParticleTypes.EXPLOSION, Vec3.ZERO, 3, 2);
         caer(scene, d, bicho);
         texto(scene, "Clic izquierdo, la ametralladora. Clic derecho, torpedos que persiguen a su objetivo", abajo.add(0, 1.8, 0), true);
-        scene.world().modifyEntity(s, Entity::discard);
     }
 
     /** Un maniquí que sujeta algo o lleva algo puesto. */
