@@ -7,4 +7,4 @@ summon voltaje_defensa:gusano_acero -4 -64 -106
 setblock 11 -57 -88 barrier
 tp @a 11.5 -56 -87.5 180 6
 say ESCENA 46
-schedule function escena:e47 16s
+schedule function escena:e47 26s

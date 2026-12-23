@@ -103,7 +103,7 @@ for n in $LISTA; do
       else for t in $(seq -w 1 26); do sleep 0.7; foto "70_ponder${k}_$t"; done; fi
     done
   elif [ $n -eq 46 ]; then
-    rafaga 22 0.2
+    rafaga 36 0.2
   elif [ $n -eq 47 ] || [ $n -eq 48 ]; then
     xdotool click 3; sleep 2; foto "$N"; cerrar
   elif [ $n -eq 49 ]; then
