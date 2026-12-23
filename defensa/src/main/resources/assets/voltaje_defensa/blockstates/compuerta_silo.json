@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "formada=false,abierta=false": {
+      "model": "voltaje_defensa:block/compuerta_silo"
+    },
+    "formada=true,abierta=false": {
+      "model": "voltaje_defensa:block/compuerta_silo_cerrada"
+    },
+    "formada=false,abierta=true": {
+      "model": "voltaje_defensa:block/compuerta_silo_abierta"
+    },
+    "formada=true,abierta=true": {
+      "model": "voltaje_defensa:block/compuerta_silo_abierta"
+    }
+  }
+}

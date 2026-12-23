@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "activa=false,facing=north,formado=false": {
+      "model": "voltaje_defensa:block/silo_misiles"
+    },
+    "activa=false,facing=north,formado=true": {
+      "model": "voltaje_defensa:block/silo_misiles_formado"
+    },
+    "activa=false,facing=east,formado=false": {
+      "model": "voltaje_defensa:block/silo_misiles",
+      "y": 90
+    },
+    "activa=false,facing=east,formado=true": {
+      "model": "voltaje_defensa:block/silo_misiles_formado",
+      "y": 90
+    },
+    "activa=false,facing=south,formado=false": {
+      "model": "voltaje_defensa:block/silo_misiles",
+      "y": 180
+    },
+    "activa=false,facing=south,formado=true": {
+      "model": "voltaje_defensa:block/silo_misiles_formado",
+      "y": 180
+    },
+    "activa=false,facing=west,formado=false": {
+      "model": "voltaje_defensa:block/silo_misiles",
+      "y": 270
+    },
+    "activa=false,facing=west,formado=true": {
+      "model": "voltaje_defensa:block/silo_misiles_formado",
+      "y": 270
+    },
+    "activa=true,facing=north,formado=false": {
+      "model": "voltaje_defensa:block/silo_misiles_on"
+    },
+    "activa=true,facing=north,formado=true": {
+      "model": "voltaje_defensa:block/silo_misiles_formado_on"
+    },
+    "activa=true,facing=east,formado=false": {
+      "model": "voltaje_defensa:block/silo_misiles_on",
+      "y": 90
+    },
+    "activa=true,facing=east,formado=true": {
+      "model": "voltaje_defensa:block/silo_misiles_formado_on",
+      "y": 90
+    },
+    "activa=true,facing=south,formado=false": {
+      "model": "voltaje_defensa:block/silo_misiles_on",
+      "y": 180
+    },
+    "activa=true,facing=south,formado=true": {
+      "model": "voltaje_defensa:block/silo_misiles_formado_on",
+      "y": 180
+    },
+    "activa=true,facing=west,formado=false": {
+      "model": "voltaje_defensa:block/silo_misiles_on",
+      "y": 270
+    },
+    "activa=true,facing=west,formado=true": {
+      "model": "voltaje_defensa:block/silo_misiles_formado_on",
+      "y": 270
+    }
+  }
+}

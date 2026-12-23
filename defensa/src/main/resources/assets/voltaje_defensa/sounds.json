@@ -214,5 +214,77 @@
       }
     ],
     "subtitle": "subtitles.voltaje_defensa.dirigible"
+  },
+  "gravedad": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:gravedad",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.gravedad"
+  },
+  "paso_mecha": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:paso_mecha",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.paso_mecha"
+  },
+  "orugas": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:orugas",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.orugas"
+  },
+  "gusano": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:gusano",
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.gusano"
+  },
+  "alarma_silo": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:alarma_silo",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.alarma_silo"
+  },
+  "lanzamiento": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:lanzamiento",
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.lanzamiento"
+  },
+  "estallido": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:estallido",
+        "attenuation_distance": 200
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.estallido"
+  },
+  "nuclear": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:nuclear",
+        "attenuation_distance": 400
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.nuclear"
   }
 }

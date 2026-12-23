@@ -97,7 +97,7 @@ def hueco(im, x0, y0, x1, y1, c=(13, 17, 22, 255), rayas=False):
 
 
 def nucleo():
-    im = panel(208, 166, 1)
+    im = panel(208, 186, 1)
     hueco(im, 57, 22, 196, 32); hueco(im, 57, 36, 196, 46)
     hueco(im, 9, 52, 198, 84, (14, 28, 34, 255), rayas=True)
     hueco(im, 9, 102, 198, 126, (22, 26, 32, 255))
@@ -149,10 +149,50 @@ def mando():
     im.save(SAL + 'centro_mando.png')
 
 
+def aviso(im, x0, x1, y):
+    for x in range(x0, x1):
+        im.putpixel((x, y), R(HAZ, 4) if (x // 4) % 2 else R(STEEL, 1))
+
+
+def cuartel():
+    im = limpia()
+    pantalla(im, 62, 16, 168, 65)
+    slot(im, 36, 22, (170, 160, 120, 255)); slot(im, 36, 46, (120, 140, 190, 255))
+    # las siluetas: una placa de hierro arriba y un plano abajo
+    for x in range(40, 49):
+        for y in range(28, 33):
+            if x - 40 >= 32 - y and 48 - x >= y - 28:
+                im.putpixel((x, y), (120, 114, 88, 255))
+    for x in range(40, 49):
+        for y in range(50, 59):
+            if x in (40, 48) or y in (50, 58) or (x == 44 and y == 54):
+                im.putpixel((x, y), (84, 98, 138, 255))
+    im.save(SAL + 'cuartel_robots.png')
+
+
+def tienda():
+    im = panel(208, 186, 4)
+    hueco(im, 8, 34, 199, 165, (13, 17, 22, 255))
+    aviso(im, 10, 198, 17)
+    im.save(SAL + 'tienda_nucleo.png')
+
+
+def silo():
+    im = panel(252, 184, 5)
+    aviso(im, 10, 242, 18)
+    hueco(im, 8, 22, 149, 163, (8, 20, 12, 255))
+    # esquinas del mapa
+    for x, y, dx, dy in ((6, 20, 1, 1), (151, 20, -1, 1), (6, 165, 1, -1), (151, 165, -1, -1)):
+        for i in range(8):
+            im.putpixel((x + dx * i, y), R(HAZ, 5)); im.putpixel((x, y + dy * i), R(HAZ, 5))
+    hueco(im, 155, 86, 243, 110, (14, 28, 34, 255), rayas=True); hueco(im, 155, 155, 243, 176, (22, 26, 32, 255))
+    im.save(SAL + 'silo_misiles.png')
+
+
 if __name__ == '__main__':
     torreta('torreta_ametralladora', (170, 160, 120, 255)); torreta('torreta_mortero', (140, 155, 110, 255))
     torreta('torreta_antiaerea', (175, 130, 130, 255)); torreta('torreta_lanzallamas', tanque=True); torreta('torreta_criogenica')
     torreta('torreta_francotiradora', (200, 175, 120, 255)); torreta('torreta_sonica'); torreta('torreta_reparadora')
     torreta('torreta_tripulada', (170, 160, 120, 255)); torreta('canon_pesado', (190, 130, 110, 255))
-    fabrica(); nucleo(); radar(); mando()
+    fabrica(); nucleo(); radar(); mando(); cuartel(); tienda(); silo()
     print('ok')

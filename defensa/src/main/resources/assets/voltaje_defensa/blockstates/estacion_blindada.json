@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/estacion_blindada"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/estacion_blindada_on"
+    }
+  }
+}

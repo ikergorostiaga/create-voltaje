@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_side",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "bars": "voltaje_defensa:block/rejilla_blindada",
+    "edge": "voltaje_defensa:block/rejilla_blindada_canto",
+    "particle": "voltaje_defensa:block/rejilla_blindada"
+  }
+}

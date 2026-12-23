@@ -95,8 +95,29 @@ def diana():
     return np.clip(a, 0, 1) * 0.95 + halo * (r < 1)
 
 
+def humo():
+    """Una bocanada de nube en gris, con transparencia de verdad (no se suma al fondo)."""
+    x, y, r, ang = coord(128)
+    a = np.zeros((128, 128))
+    luz = np.zeros((128, 128))
+    for _ in range(26):                                                # muchas bolas pequeñas, las de fuera más chicas
+        d, g = rng.uniform(0, 0.55), rng.uniform(0, 6.283)
+        cx, cy, k = d * np.cos(g), d * np.sin(g), 0.40 - 0.28 * d
+        q = np.clip(1 - np.hypot(x - cx, y - cy) / k, 0, 1)
+        a = np.maximum(a, np.clip(q * 3.2, 0, 1))
+        # cada bola, iluminada desde arriba a la izquierda
+        s = np.clip(0.62 - ((x - cx) * 0.4 + (y - cy) * 0.75) / k * 0.5, 0, 1)
+        luz = np.where(q > 0, np.maximum(luz, s * np.clip(q * 2.5, 0, 1)), luz)
+    n = ruido(128, 128, 9, 9)
+    a = a * np.clip((0.98 - r) * 6, 0, 1) * (0.86 + 0.14 * n)
+    gris = np.clip(0.45 + 0.5 * luz + 0.1 * (n - 0.5), 0, 1)
+    im = np.dstack([gris * 255] * 3 + [np.clip(a, 0, 1) * 255]).round().astype(np.uint8)
+    Image.fromarray(im, 'RGBA').save(os.path.join(SALIDA, 'humo.png'))
+
+
 if __name__ == '__main__':
     os.makedirs(SALIDA, exist_ok=True)
     for f in (haz, plasma, brillo, onda, diana):
         guardar(f.__name__, f())
-    print('luces: 5')
+    humo()
+    print('luces: 6')

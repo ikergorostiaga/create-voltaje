@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje_defensa:block/aspillera"
+    },
+    "facing=east": {
+      "model": "voltaje_defensa:block/aspillera",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje_defensa:block/aspillera",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje_defensa:block/aspillera",
+      "y": 270
+    }
+  }
+}

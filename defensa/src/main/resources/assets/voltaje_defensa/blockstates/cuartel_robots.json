@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/cuartel_robots"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/cuartel_robots_on"
+    }
+  }
+}

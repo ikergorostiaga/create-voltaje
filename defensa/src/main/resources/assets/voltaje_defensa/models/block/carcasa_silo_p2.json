@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "voltaje_defensa:block/carcasa_silo_lado01",
+    "lado02": "voltaje_defensa:block/carcasa_silo_lado02",
+    "dentro": "voltaje_defensa:block/silo_dentro",
+    "lado22": "voltaje_defensa:block/carcasa_silo_lado22",
+    "bottom22": "voltaje_defensa:block/carcasa_silo_bottom22"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado02",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#dentro",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#lado22",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#dentro",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#dentro",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bottom22",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}
