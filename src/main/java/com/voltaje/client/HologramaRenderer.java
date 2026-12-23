@@ -194,7 +194,11 @@ public class HologramaRenderer implements BlockEntityRenderer<HologramaBlockEnti
         ms.translate(x, y, z);
         ms.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
         ms.scale(tam, -tam, tam);
-        mc.font.drawInBatch(s, -mc.font.width(s) / 2f, -4, color, false, ms.last().pose(), buffer, Font.DisplayMode.NORMAL, 0x90081018, 0xF000F0);
+        float x0 = -mc.font.width(s) / 2f;
+        // el fondo se dibuja un pelo por delante de sus letras: primero él solo, y las letras después y más cerca
+        mc.font.drawInBatch(s, x0, -4, 0x04FFFFFF, false, ms.last().pose(), buffer, Font.DisplayMode.NORMAL, 0xB0081018, 0xF000F0);
+        ms.translate(0, 0, 0.5);
+        mc.font.drawInBatch(s, x0, -4, color, false, ms.last().pose(), buffer, Font.DisplayMode.NORMAL, 0, 0xF000F0);
         ms.popPose();
     }
 
