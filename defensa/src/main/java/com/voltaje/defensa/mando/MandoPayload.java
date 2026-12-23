@@ -2,6 +2,7 @@ package com.voltaje.defensa.mando;
 
 import com.voltaje.defensa.VoltajeDefensa;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
+import com.voltaje.defensa.silo.SiloBlockEntity;
 import com.voltaje.defensa.torreta.DisparoPayload;
 import com.voltaje.defensa.vehiculo.GatilloPayload;
 
@@ -52,6 +53,8 @@ public record MandoPayload(BlockPos pos, BlockPos torreta, int accion) implement
                 n.boton(sp, msg.accion());
             else if (be instanceof CentroMandoBlockEntity c)
                 c.orden(msg.torreta().equals(msg.pos()) ? null : msg.torreta(), msg.accion());
+            else if (be instanceof SiloBlockEntity s)
+                s.orden(sp, msg.torreta(), msg.accion());
         });
     }
 }

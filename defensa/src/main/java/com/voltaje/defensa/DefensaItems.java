@@ -1,9 +1,12 @@
 package com.voltaje.defensa;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
+import com.voltaje.defensa.cuartel.BalizaRefuerzosItem;
+import com.voltaje.defensa.cuartel.PlanoPatrullaItem;
 import com.voltaje.defensa.escudo.EscudoElectricoItem;
 import com.voltaje.defensa.granada.GranadaItem;
 import com.voltaje.defensa.granada.TipoGranada;
+import com.voltaje.defensa.nucleo.MedallaItem;
 import com.voltaje.defensa.orbital.MandoOrbitalItem;
 import com.voltaje.defensa.vehiculo.VehiculoItem;
 
@@ -85,6 +88,45 @@ public class DefensaItems {
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_DIRIGIBLE = VoltajeDefensa.REGISTRATE
             .item("dirigible_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.DIRIGIBLE, 0x7A2420, 0x3A4048, p))
             .register();
+
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_MEDICO = VoltajeDefensa.REGISTRATE
+            .item("medico_asedio_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.MEDICO, 0xD8DEE2, 0x30D060, p))
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_SABOTEADOR = VoltajeDefensa.REGISTRATE
+            .item("saboteador_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.SABOTEADOR, 0x23202E, 0xE060D0, p))
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_GUSANO = VoltajeDefensa.REGISTRATE
+            .item("gusano_acero_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.GUSANO, 0x4A5058, 0xFF7A20, p))
+            .register();
+
+    // ---------------------------------------------------------------- cuartel, silo y tienda
+
+    public static final ItemEntry<PlanoPatrullaItem> PLANO_PATRULLA = VoltajeDefensa.REGISTRATE
+            .item("plano_patrulla", PlanoPatrullaItem::new)
+            .properties(p -> p.stacksTo(1))
+            .register();
+    public static final ItemEntry<ItemConTexto> MISIL_EXPLOSIVO = misil("misil_explosivo", Rarity.UNCOMMON, "Misil del silo, de cabeza explosiva",
+            "Destroza a los enemigos a 10 bloques");
+    public static final ItemEntry<ItemConTexto> MISIL_INCENDIARIO = misil("misil_incendiario", Rarity.UNCOMMON, "Misil del silo, de cabeza incendiaria",
+            "Deja ardiendo a los enemigos a 11 bloques durante 11 segundos");
+    public static final ItemEntry<ItemConTexto> MISIL_NUCLEAR = misil("misil_nuclear", Rarity.EPIC, "Misil del silo, de cabeza nuclear",
+            "Alcanza a TODOS a 46 bloques, también a ti, y deja radiación", "Un muro o un búnker protegen mucho");
+    public static final ItemEntry<BalizaRefuerzosItem> BALIZA_REFUERZOS = VoltajeDefensa.REGISTRATE
+            .item("baliza_refuerzos", BalizaRefuerzosItem::new)
+            .properties(p -> p.stacksTo(16).rarity(Rarity.RARE))
+            .register();
+    public static final ItemEntry<ItemConTexto> PLACA_NUCLEO = VoltajeDefensa.REGISTRATE
+            .item("placa_nucleo", p -> new ItemConTexto(p, "Clic derecho en el núcleo de la base para ponérsela", "El núcleo aguanta más vida"))
+            .properties(p -> p.stacksTo(16).rarity(Rarity.RARE))
+            .register();
+    public static final ItemEntry<MedallaItem> MEDALLA_DEFENSOR = VoltajeDefensa.REGISTRATE
+            .item("medalla_defensor", MedallaItem::new)
+            .properties(p -> p.stacksTo(1).rarity(Rarity.EPIC))
+            .register();
+
+    private static ItemEntry<ItemConTexto> misil(String nombre, Rarity rareza, String... lineas) {
+        return VoltajeDefensa.REGISTRATE.item(nombre, (Item.Properties p) -> new ItemConTexto(p, lineas)).properties(p -> p.stacksTo(16).rarity(rareza)).register();
+    }
 
     private static ItemEntry<GranadaItem> granada(String nombre, TipoGranada tipo, String... lineas) {
         return VoltajeDefensa.REGISTRATE.item(nombre, (Item.Properties p) -> new GranadaItem(p, tipo, lineas)).register();

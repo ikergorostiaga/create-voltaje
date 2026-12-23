@@ -1,6 +1,5 @@
 package com.voltaje.defensa.orbital;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -12,13 +11,12 @@ import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.defensa.Danos;
 import com.voltaje.defensa.DefensaRegistro;
-import com.voltaje.inhibidor.InhibidorBlockEntity;
+import com.voltaje.defensa.Destrozos;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +34,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
 
 /**
  * El rayo del satélite: tres segundos de aviso, el impacto y cinco segundos de columna de plasma, que persigue a los
@@ -188,7 +185,7 @@ public class RayoOrbitalEntity extends Entity {
     private void excavar(ServerLevel server) {
         double hondo = 3 + (HONDO - 3) * Mth.clamp((tickCount - AVISO) / 60.0, 0, 1);
         int r = Mth.ceil(CRATER), cx = blockPosition().getX(), cz = blockPosition().getZ();
-        List<BlockPos> quietos = inhibidores(server);
+        List<BlockPos> quietos = Destrozos.inhibidores(server, position(), CRATER + 2);
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int x = cx - r; x <= cx + r; x++)
             for (int z = cz - r; z <= cz + r; z++) {
@@ -203,7 +200,7 @@ public class RayoOrbitalEntity extends Entity {
                     BlockState st = server.getBlockState(p.set(x, y, z));
                     if (st.isAir())
                         continue;
-                    if (aguanta(server, p, st, quietos))
+                    if (Destrozos.aguanta(server, p, st, quietos))
                         break;
                     server.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
                     quitados++;
@@ -213,33 +210,10 @@ public class RayoOrbitalEntity extends Entity {
             }
     }
 
-    /** El blindaje, la obsidiana, las máquinas de Voltaje y lo que protege un inhibidor de explosiones aguantan. */
-    private static boolean aguanta(ServerLevel server, BlockPos p, BlockState st, List<BlockPos> quietos) {
-        if (st.getDestroySpeed(server, p) < 0 || st.getBlock().getExplosionResistance() >= 1200)
-            return true;
-        if (BuiltInRegistries.BLOCK.getKey(st.getBlock()).getNamespace().startsWith("voltaje") && !st.is(Tags.Blocks.ORES))
-            return true;
-        int r = InhibidorBlockEntity.radio();
-        for (BlockPos q : quietos)
-            if (q.distSqr(p) <= (double) r * r)
-                return true;
-        return false;
-    }
-
-    private List<BlockPos> inhibidores(ServerLevel server) {
-        List<BlockPos> l = new ArrayList<>();
-        double r = InhibidorBlockEntity.radio() + CRATER + 2;
-        for (BlockPos q : InhibidorBlockEntity.activos(server))
-            if (q.getCenter().subtract(position()).horizontalDistance() <= r && server.isLoaded(q)
-                    && server.getBlockEntity(q) instanceof InhibidorBlockEntity be && be.activo())
-                l.add(q);
-        return l;
-    }
-
     /** Lo que queda debajo: roca al rojo o negra, cristal si era arena, y fuego por el borde. */
     private void quemar(ServerLevel server, BlockPos p, List<BlockPos> quietos, boolean borde) {
         BlockState st = server.getBlockState(p);
-        if (st.isAir() || !st.getFluidState().isEmpty() || st.hasBlockEntity() || aguanta(server, p, st, quietos))
+        if (st.isAir() || !st.getFluidState().isEmpty() || st.hasBlockEntity() || Destrozos.aguanta(server, p, st, quietos))
             return;
         float x = random.nextFloat();
         BlockState nuevo = st.is(BlockTags.SAND) ? Blocks.GLASS.defaultBlockState()

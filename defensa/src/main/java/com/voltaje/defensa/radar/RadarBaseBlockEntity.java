@@ -115,7 +115,7 @@ public class RadarBaseBlockEntity extends SmartBlockEntity
             nucleoOleada = n.getOleada();
             nucleoQuedan = n.getQuedan();
             nucleoFaltan = n.faltan();
-            nucleoVida = n.getVida() * 100 / NucleoBlockEntity.VIDA_MAX;
+            nucleoVida = n.getVida() * 100 / n.vidaMax();
             nucleoX = n.getBlockPos().getX() - worldPosition.getX();
             nucleoZ = n.getBlockPos().getZ() - worldPosition.getZ();
         }

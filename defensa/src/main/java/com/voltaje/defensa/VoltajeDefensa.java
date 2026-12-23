@@ -47,16 +47,22 @@ public class VoltajeDefensa {
                         for (var b : java.util.List.of(DefensaBlocks.NUCLEO, DefensaBlocks.CENTRO_MANDO, DefensaBlocks.RADAR_BASE,
                                 DefensaBlocks.AMETRALLADORA, DefensaBlocks.LANZALLAMAS, DefensaBlocks.MORTERO,
                                 DefensaBlocks.CRIOGENICA, DefensaBlocks.ANTIAEREA, DefensaBlocks.FRANCOTIRADORA, DefensaBlocks.SONICA,
-                                DefensaBlocks.REPARADORA, DefensaBlocks.TRIPULADA, DefensaBlocks.CANON_PESADO, DefensaBlocks.BASE_CANON,
-                                DefensaBlocks.HANGAR_DRON, DefensaBlocks.SENUELO, DefensaBlocks.FABRICA, DefensaBlocks.MURO,
-                                DefensaBlocks.PUERTA, DefensaBlocks.PORTON, DefensaBlocks.POSTE_ENERGIA, DefensaBlocks.ALAMBRADA,
+                                DefensaBlocks.REPARADORA, DefensaBlocks.TRIPULADA, DefensaBlocks.TORRETA_TREN, DefensaBlocks.CANON_PESADO, DefensaBlocks.BASE_CANON,
+                                DefensaBlocks.SILO, DefensaBlocks.CARCASA_SILO, DefensaBlocks.COMPUERTA_SILO, DefensaBlocks.CUARTEL,
+                                DefensaBlocks.HANGAR_DRON, DefensaBlocks.SENUELO, DefensaBlocks.CAMARA, DefensaBlocks.MONITOR, DefensaBlocks.ESTACION,
+                                DefensaBlocks.FABRICA, DefensaBlocks.MURO, DefensaBlocks.CRISTAL, DefensaBlocks.ASPILLERA, DefensaBlocks.REJILLA,
+                                DefensaBlocks.TRAMPILLA, DefensaBlocks.PUERTA, DefensaBlocks.PORTON, DefensaBlocks.POSTE_ENERGIA, DefensaBlocks.ALAMBRADA,
                                 DefensaBlocks.PINCHOS, DefensaBlocks.MINA_EXPLOSIVA,
                                 DefensaBlocks.MINA_ELECTRICA, DefensaBlocks.MINA_HUMO))
                             output.accept(b.get());
                         for (var i : java.util.List.of(DefensaItems.BALAS, DefensaItems.PROYECTIL_MORTERO, DefensaItems.MISIL,
-                                DefensaItems.BALA_PERFORANTE, DefensaItems.OBUS, DefensaItems.MEJORA_DANO, DefensaItems.MANDO_ORBITAL,
-                                DefensaItems.CHATARRA_ASEDIO, DefensaItems.HUEVO_TALADRADOR, DefensaItems.HUEVO_ESCUDERO,
-                                DefensaItems.HUEVO_COLOSO, DefensaItems.HUEVO_DIRIGIBLE))
+                                DefensaItems.BALA_PERFORANTE, DefensaItems.OBUS, DefensaItems.MISIL_EXPLOSIVO, DefensaItems.MISIL_INCENDIARIO,
+                                DefensaItems.MISIL_NUCLEAR, DefensaItems.GRANADA_EXPLOSIVA, DefensaItems.GRANADA_CONGELANTE,
+                                DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD, DefensaItems.ESCUDO_ELECTRICO, DefensaItems.MECHA,
+                                DefensaItems.TANQUE, DefensaItems.MANDO_ORBITAL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS,
+                                DefensaItems.PLACA_NUCLEO, DefensaItems.MEJORA_DANO, DefensaItems.CHATARRA_ASEDIO, DefensaItems.MEDALLA_DEFENSOR,
+                                DefensaItems.HUEVO_TALADRADOR, DefensaItems.HUEVO_ESCUDERO, DefensaItems.HUEVO_MEDICO, DefensaItems.HUEVO_SABOTEADOR,
+                                DefensaItems.HUEVO_COLOSO, DefensaItems.HUEVO_DIRIGIBLE, DefensaItems.HUEVO_GUSANO))
                             output.accept(i.get());
                         deVoltaje().forEach(output::accept);
                     })

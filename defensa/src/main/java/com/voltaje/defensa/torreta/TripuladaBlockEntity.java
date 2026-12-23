@@ -174,7 +174,7 @@ public class TripuladaBlockEntity extends TorretaBase {
     protected void trabajar(ServerLevel server) {
         if (espera > 0)
             espera--;
-        trabajando = tirador != null && estaEncendida() && tieneEnergia(fePorDisparo());
+        trabajando = tirador != null && estaEncendida() && !saboteada() && tieneEnergia(fePorDisparo());
         if (!trabajando || gatillo < server.getGameTime() || espera > 0)
             return;
         if (disparos() == 0)

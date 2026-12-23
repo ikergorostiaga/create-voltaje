@@ -8,6 +8,7 @@ import com.voltaje.defensa.camara.CamaraBlockEntity;
 import com.voltaje.defensa.camara.MonitorBlockEntity;
 import com.voltaje.defensa.campo.PosteEnergiaBlockEntity;
 import com.voltaje.defensa.canon.CanonPesadoBlockEntity;
+import com.voltaje.defensa.cuartel.CuartelBlockEntity;
 import com.voltaje.defensa.dron.HangarDronBlockEntity;
 import com.voltaje.defensa.fabrica.FabricaBlockEntity;
 import com.voltaje.defensa.mando.CentroMandoBlockEntity;
@@ -15,6 +16,7 @@ import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.porton.PortonBlockEntity;
 import com.voltaje.defensa.radar.RadarBaseBlockEntity;
 import com.voltaje.defensa.senuelo.SenueloBlockEntity;
+import com.voltaje.defensa.silo.SiloBlockEntity;
 import com.voltaje.defensa.torreta.AmetralladoraBlockEntity;
 import com.voltaje.defensa.torreta.AntiaereaBlockEntity;
 import com.voltaje.defensa.torreta.CriogenicaBlockEntity;
@@ -24,7 +26,9 @@ import com.voltaje.defensa.torreta.MorteroBlockEntity;
 import com.voltaje.defensa.torreta.ReparadoraBlockEntity;
 import com.voltaje.defensa.torreta.SonicaBlockEntity;
 import com.voltaje.defensa.torreta.TripuladaBlockEntity;
+import com.voltaje.defensa.tren.TorretaTrenBlockEntity;
 import com.voltaje.defensa.vehiculo.EstacionBlockEntity;
+import com.voltaje.multibloque.PiezaBlockEntity;
 
 public class DefensaBlockEntities {
 
@@ -162,6 +166,29 @@ public class DefensaBlockEntities {
     public static final BlockEntityEntry<MonitorBlockEntity> MONITOR = VoltajeDefensa.REGISTRATE
             .blockEntity("monitor_camaras", MonitorBlockEntity::new)
             .validBlocks(DefensaBlocks.MONITOR)
+            .register();
+
+    public static final BlockEntityEntry<CuartelBlockEntity> CUARTEL = VoltajeDefensa.REGISTRATE
+            .blockEntity("cuartel_robots", CuartelBlockEntity::new)
+            .validBlocks(DefensaBlocks.CUARTEL)
+            .register();
+
+    public static final BlockEntityEntry<SiloBlockEntity> SILO = VoltajeDefensa.REGISTRATE
+            .blockEntity("silo_misiles", SiloBlockEntity::new)
+            .validBlocks(DefensaBlocks.SILO)
+            .renderer(() -> com.voltaje.defensa.client.SiloRenderer::new)
+            .register();
+
+    /** Las paredes del silo, por las que entran la energía y los misiles. */
+    public static final BlockEntityEntry<PiezaBlockEntity> PIEZA = VoltajeDefensa.REGISTRATE
+            .blockEntity("pieza_multibloque", PiezaBlockEntity::new)
+            .validBlocks(DefensaBlocks.CARCASA_SILO)
+            .register();
+
+    public static final BlockEntityEntry<TorretaTrenBlockEntity> TORRETA_TREN = VoltajeDefensa.REGISTRATE
+            .blockEntity("torreta_tren", TorretaTrenBlockEntity::new)
+            .validBlocks(DefensaBlocks.TORRETA_TREN)
+            .renderer(() -> com.voltaje.defensa.client.TorretaDefensaRenderer::new)
             .register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

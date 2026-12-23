@@ -3,6 +3,7 @@ package com.voltaje.defensa.client;
 import java.util.List;
 
 import com.voltaje.defensa.DefensaItems;
+import com.voltaje.defensa.nucleo.Noche;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.nucleo.Oleadas;
 
@@ -16,10 +17,10 @@ import net.minecraft.world.item.Items;
 /** La pantalla del núcleo: su vida, qué viene en la próxima oleada y los botones para activarlas o empezar ya. */
 public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
 
-    private static final int W = 208, H = 166;
+    private static final int W = 208, H = 186;
     private static final int BARRA_X = 58, BARRA_W = 138;
 
-    private Button automatica, empezar;
+    private Button automatica, empezar, dificultad;
 
     private NucleoScreen(NucleoBlockEntity be) {
         super(be, NucleoBlockEntity.class, "nucleo_base", W, H);
@@ -33,9 +34,16 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
     protected void init() {
         super.init();
         automatica = addRenderableWidget(Button.builder(Component.empty(), b -> orden(pos, NucleoBlockEntity.BOTON_AUTOMATICA))
-                .bounds(x0 + 10, y0 + 138, 108, 18).build());
+                .bounds(x0 + 10, y0 + 138, 92, 18).build());
+        dificultad = addRenderableWidget(Button.builder(Component.empty(), b -> orden(pos, NucleoBlockEntity.BOTON_DIFICULTAD))
+                .bounds(x0 + 106, y0 + 138, 92, 18).build());
+        addRenderableWidget(Button.builder(Component.literal("Tienda"), b -> {
+            NucleoBlockEntity n = be();
+            if (n != null)
+                TiendaScreen.abrir(n);
+        }).bounds(x0 + 10, y0 + 160, 92, 18).build());
         empezar = addRenderableWidget(Button.builder(Component.literal("Empezar ya"), b -> orden(pos, NucleoBlockEntity.BOTON_EMPEZAR))
-                .bounds(x0 + 122, y0 + 138, 76, 18).build());
+                .bounds(x0 + 106, y0 + 160, 92, 18).build());
     }
 
     private static ItemStack icono(Oleadas.Enemigo e) {
@@ -49,6 +57,8 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             case VINDICADOR -> Items.IRON_AXE;
             case TALADRADOR -> DefensaItems.HUEVO_TALADRADOR.get();
             case ESCUDERO -> DefensaItems.HUEVO_ESCUDERO.get();
+            case MEDICO -> DefensaItems.HUEVO_MEDICO.get();
+            case SABOTEADOR -> DefensaItems.HUEVO_SABOTEADOR.get();
         });
     }
 
@@ -69,6 +79,8 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
         }
         automatica.setMessage(Component.literal(n.esAutomatica() ? "De noche: SÍ" : "De noche: NO"));
         empezar.active = !n.enCurso();
+        dificultad.active = !n.enCurso();
+        dificultad.setMessage(Component.literal("Nivel: " + n.getDificultad().nombre));
         super.render(g, mx, my, pt);
 
         g.drawString(font, title, x0 + 10, y0 + 7, 0xFFE0E8F0, false);
@@ -77,8 +89,8 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
 
         g.drawString(font, "Vida", x0 + 12, y0 + 24, 0xFFB8C8D8, false);
         g.drawString(font, "Energía", x0 + 12, y0 + 38, 0xFFB8C8D8, false);
-        boolean mal = n.getVida() < NucleoBlockEntity.VIDA_MAX / 4;
-        barra(g, 23, n.getVida(), NucleoBlockEntity.VIDA_MAX, mal ? 0xFFB02818 : 0xFF1F9FB8, mal ? 0xFFFF6040 : 0xFF60E0F0);
+        boolean mal = n.getVida() < n.vidaMax() / 4;
+        barra(g, 23, n.getVida(), n.vidaMax(), mal ? 0xFFB02818 : 0xFF1F9FB8, mal ? 0xFFFF6040 : 0xFF60E0F0);
         barra(g, 37, n.getEnergyStorage().getEnergyStored(), NucleoBlockEntity.CAPACIDAD, 0xFFD43A1E, 0xFFFF7B4A);
 
         // estado
@@ -105,8 +117,12 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             g.drawString(font, s, x0 + W - 16 - font.width(s), y0 + 58, 0xFF8FA8C0, false);
         }
 
+        Noche noche = n.getNoche();
+        if (noche != Noche.NORMAL)
+            g.drawString(font, noche.nombre, x0 + W - 16 - font.width(noche.nombre), y0 + 70, noche.color, false);
+
         // qué viene
-        int total = Oleadas.total(ol), jefes = Oleadas.jefes(ol);
+        int total = Oleadas.total(ol, n.getDificultad(), noche), jefes = Oleadas.jefes(ol);
         g.drawString(font, "Vienen " + total + ":", x0 + 12, y0 + 92, 0xFFB8C8D8, false);
         List<Oleadas.Enemigo> tipos = Oleadas.tipos(ol);
         Component encima = null;
@@ -128,7 +144,15 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             g.renderItem(DefensaItems.HUEVO_DIRIGIBLE.asStack(), x0 + x, y0 + 106);
             if (dentro(mx, my, x - 1, 105, 18, 18))
                 encima = Component.literal("El Dirigible de guerra (jefe volador)");
+            x += salto;
         }
+        if ((jefes & Oleadas.GUSANO) != 0) {
+            g.renderItem(DefensaItems.HUEVO_GUSANO.asStack(), x0 + x, y0 + 106);
+            if (dentro(mx, my, x - 1, 105, 18, 18))
+                encima = Component.literal("El Gusano de acero (jefe que sale del suelo)");
+        }
+        if (noche != Noche.NORMAL && dentro(mx, my, W - 18 - font.width(noche.nombre), 68, font.width(noche.nombre) + 6, 12))
+            encima = Component.literal(noche.que);
         if (jefes == 0) {
             int jefe = (ol / Oleadas.CADA_JEFE + 1) * Oleadas.CADA_JEFE;
             String s = "Jefe en la " + jefe;
@@ -136,6 +160,8 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
         }
         if (automatica.isHovered())
             encima = Component.literal("Con SÍ, cada noche vendrá una oleada (si hay alguien cerca)");
+        if (dificultad.isHovered())
+            encima = Component.literal("Más nivel: más enemigos, con más vida, y más botín");
         if (encima != null)
             g.renderTooltip(font, encima, mx, my);
     }

@@ -8,6 +8,7 @@ import com.voltaje.defensa.fabrica.FabricaBlockEntity;
 import com.voltaje.defensa.gui.DefensaMenu;
 import com.voltaje.defensa.gui.TipoDefensa;
 import com.voltaje.defensa.torreta.TorretaBase;
+import com.voltaje.defensa.cuartel.CuartelBlockEntity;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -27,7 +28,7 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
     private static final int PANEL_X = 62;
 
     private final ResourceLocation textura;
-    private Button modo, encender;
+    private Button modo, encender, orden, borrar;
 
     public DefensaScreen(DefensaMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -44,6 +45,9 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
             if (menu.tipo.modos().length > 0)
                 modo = boton("", PANEL_X, 57, 62, TorretaBase.BOTON_MODO);
             encender = boton("", PANEL_X + 64, 57, 42, TorretaBase.BOTON_ENCENDER);
+        } else if (menu.tipo == TipoDefensa.CUARTEL) {
+            orden = boton("", PANEL_X, 57, 72, 0);
+            borrar = boton("Sin plano", PANEL_X + 74, 57, 32, 1);
         } else {
             boton("<", 28, 17, 12, 0);
             boton(">", 62, 17, 12, 1);
@@ -60,6 +64,11 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
     @Override
     protected void containerTick() {
         super.containerTick();
+        if (orden != null) {
+            orden.setMessage(Component.literal(CuartelBlockEntity.ORDENES[Math.floorMod(menu.getExtra(0), CuartelBlockEntity.ORDENES.length)]));
+            borrar.active = menu.getExtra(2) > 0;
+            borrar.setMessage(Component.literal(borrar.active ? "Borrar" : "-"));
+        }
         if (encender == null)
             return;
         String[] m = menu.tipo.modos();
@@ -89,6 +98,14 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
                 g.renderItemDecorations(font, i, x, 16, String.valueOf(m.cuantos()));
                 x += 19;
             }
+            return;
+        }
+        if (menu.tipo == TipoDefensa.CUARTEL) {
+            int e = Math.floorMod(menu.getExtra(3), CuartelBlockEntity.ESTADOS.length);
+            linea(g, "Soldados: " + menu.getExtra(1) + " de " + CuartelBlockEntity.MAXIMO, 20, 0xFFE8F4FF);
+            linea(g, CuartelBlockEntity.ESTADOS[e] + (e == CuartelBlockEntity.MONTANDO ? ": " + menu.getProgreso() * 100 / Math.max(1, menu.getProgresoMax()) + "%" : ""),
+                    31, e <= CuartelBlockEntity.MONTANDO ? 0xFF6CFF8C : 0xFFFFC040);
+            linea(g, menu.getExtra(2) == 0 ? "Sin plano de patrulla" : "Patrulla de " + menu.getExtra(2) + " puntos", 42, 0xFFB8C8D8);
             return;
         }
         int estado = Math.floorMod(menu.getExtra(5), TorretaBase.ESTADOS.length);
@@ -156,6 +173,14 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
             for (int i = 0; i < r.materiales.size(); i++)
                 if (dentro(x, y, 83 + i * 19, 15, 18, 18))
                     g.renderTooltip(font, new ItemStack(r.materiales.get(i).item().get()), mx, my);
+            return;
+        }
+        if (menu.tipo == TipoDefensa.CUARTEL) {
+            if (orden.isHovered())
+                g.renderTooltip(font, List.of(Component.literal("Lo que hacen los soldados si no hay enemigos"), Component.literal("Clic para cambiar")),
+                        java.util.Optional.empty(), mx, my);
+            else if (borrar.isHovered())
+                g.renderTooltip(font, Component.literal(borrar.active ? "Borra la ruta: patrullarán alrededor del cuartel" : "Dales un plano de patrulla con clic derecho en el cuartel"), mx, my);
             return;
         }
         if (modo != null && modo.isHovered())

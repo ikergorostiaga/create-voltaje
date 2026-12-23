@@ -138,7 +138,7 @@ public class ReparadoraBlockEntity extends TorretaBase {
     protected void trabajar(ServerLevel server) {
         if (espera > 0)
             espera--;
-        if (!estaEncendida() || !tieneEnergia(fePorDisparo())) {
+        if (!estaEncendida() || saboteada() || !tieneEnergia(fePorDisparo())) {
             trabajando = false;
             return;
         }

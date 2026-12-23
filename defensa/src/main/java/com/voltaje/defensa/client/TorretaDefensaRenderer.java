@@ -14,6 +14,7 @@ import com.voltaje.defensa.torreta.MorteroBlockEntity;
 import com.voltaje.defensa.torreta.ReparadoraBlockEntity;
 import com.voltaje.defensa.torreta.SonicaBlockEntity;
 import com.voltaje.defensa.torreta.TorretaBase;
+import com.voltaje.defensa.tren.TorretaTrenBlockEntity;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -45,6 +46,8 @@ public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntit
             return DefensaPartials.SONICA;
         if (be instanceof ReparadoraBlockEntity)
             return DefensaPartials.REPARADORA;
+        if (be instanceof TorretaTrenBlockEntity)
+            return DefensaPartials.TREN_CABEZA;
         return DefensaPartials.AMETRALLADORA;
     }
 

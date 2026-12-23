@@ -21,6 +21,17 @@ final class Luz extends RenderStateShard {
     /** La diana vista a través del suelo y de las paredes. */
     static final RenderType DIANA_TRAS = crear("voltaje_defensa_luz_tras", textura("diana"), true, false);
 
+    /** Humo y fuego de las explosiones grandes: tapa lo de detrás según lo espeso que sea, y se ordena de lejos a cerca. */
+    static final RenderType HUMO = RenderType.create("voltaje_defensa_humo", DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 65536, false, true,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new ShaderStateShard(GameRenderer::getPositionTexColorShader))
+                    .setTextureState(new TextureStateShard(textura("humo"), true, false))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false));
+
     private Luz() {
         super("voltaje_defensa_luz", () -> {
         }, () -> {

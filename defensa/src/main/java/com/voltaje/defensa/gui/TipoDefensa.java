@@ -19,7 +19,9 @@ public enum TipoDefensa {
     CANON_PESADO("canon_pesado", List.of(new Hueco(36, 35, false)), -1, -1),
     /** 0-3: materiales. 4-5: la munición hecha. Arriba se elige qué fabrica. */
     FABRICA("fabrica_municion", List.of(new Hueco(44, 35, false), new Hueco(62, 35, false), new Hueco(44, 53, false),
-            new Hueco(62, 53, false), new Hueco(122, 44, true), new Hueco(140, 44, true)), 88, 44);
+            new Hueco(62, 53, false), new Hueco(122, 44, true), new Hueco(140, 44, true)), 88, 44),
+    /** 0: acero. 1: circuitos. */
+    CUARTEL("cuartel_robots", List.of(new Hueco(36, 22, false), new Hueco(36, 46, false)), -1, -1);
 
     /** Un hueco para objetos. Los de salida no aceptan que el jugador meta cosas. */
     public record Hueco(int x, int y, boolean salida) {
@@ -39,13 +41,13 @@ public enum TipoDefensa {
 
     /** Si es la pantalla de una torreta (con sus botones de objetivo y encendido). */
     public boolean esTorreta() {
-        return this != FABRICA;
+        return this != FABRICA && this != CUARTEL;
     }
 
     /** Lo que pone en el botón de objetivo en cada modo; vacío si no se puede elegir. */
     public String[] modos() {
         return switch (this) {
-            case TRIPULADA, FABRICA -> new String[0];
+            case TRIPULADA, FABRICA, CUARTEL -> new String[0];
             case REPARADORA -> new String[] { "Todo", "Solo muros", "Solo curar" };
             default -> new String[] { "Monstruos", "+ Extraños" };
         };

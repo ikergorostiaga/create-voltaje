@@ -73,7 +73,11 @@ public class NucleoBlockEntity extends SmartBlockEntity
     /** Segundos sin encontrar a un enemigo para darlo por desaparecido. */
     private static final int DESAPARECIDO = 10;
 
-    public static final int BOTON_AUTOMATICA = 0, BOTON_EMPEZAR = 1;
+    public static final int BOTON_AUTOMATICA = 0, BOTON_EMPEZAR = 1, BOTON_DIFICULTAD = 2;
+    /** Desde este número, los botones de la tienda (uno por oferta). */
+    public static final int BOTON_COMPRAR = 100;
+    /** Cuánta vida da cada placa de refuerzo, y cuántas caben. */
+    public static final int VIDA_POR_PLACA = 50, PLACAS_MAX = 4;
 
     /** Los núcleos cargados de cada mundo (para las explosiones y el radar). */
     private static final Map<Level, Set<BlockPos>> ACTIVOS = new WeakHashMap<>();
@@ -92,6 +96,10 @@ public class NucleoBlockEntity extends SmartBlockEntity
     private int reloj = 0;
     private double rumbo = 0;
     private long ultimaNoche = -1;
+    private Dificultad dificultad = Dificultad.NORMAL;
+    /** Lo que trae la oleada que toca además de enemigos. */
+    private Noche noche = Noche.NORMAL;
+    private int placas = 0;
     private boolean conRedstone = false;
     private final Map<UUID, Integer> enemigos = new HashMap<>();
     private String nombreDueno = "";
@@ -109,6 +117,12 @@ public class NucleoBlockEntity extends SmartBlockEntity
     public static Set<BlockPos> activos(Level level) {
         Set<BlockPos> s = ACTIVOS.get(level);
         return s == null ? Collections.emptySet() : s;
+    }
+
+    /** Qué noche especial hay ahora mismo en ese sitio (solo con una oleada en marcha cerca). */
+    public static Noche nocheEn(Level level, BlockPos pos) {
+        NucleoBlockEntity n = cercano(level, pos, RADIO_JUGADORES);
+        return n != null && n.enCurso ? n.noche : Noche.NORMAL;
     }
 
     /** El núcleo cargado más cercano a ese sitio, o null. */
@@ -139,11 +153,16 @@ public class NucleoBlockEntity extends SmartBlockEntity
     public void tick() {
         super.tick();
         if (!(level instanceof ServerLevel server)) {
-            reloj++;
+            // los juegos de los jugadores también los apuntan: la niebla y la luna roja se dibujan allí
+            if (level != null && reloj++ % 20 == 0)
+                ACTIVOS.computeIfAbsent(level, l -> new HashSet<>()).add(worldPosition);
             return;
         }
-        if (enCurso)
+        if (enCurso) {
             tiempo++;
+            if (noche == Noche.METEORITOS && tiempo % 60 == 30 && (porSalir > 0 || quedan > 0))
+                meteorito(server);
+        }
         if (Math.floorMod(level.getGameTime() + worldPosition.hashCode(), 20) == 0)
             segundo(server);
     }
@@ -152,7 +171,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         ACTIVOS.computeIfAbsent(level, l -> new HashSet<>()).add(worldPosition);
 
         // se cura con energía (más despacio durante el ataque)
-        int cura = Math.min(VIDA_MAX - vida, enCurso ? 1 : 4);
+        int cura = Math.min(vidaMax() - vida, enCurso ? 1 : 4);
         cura = Math.min(cura, energy.getEnergyStored() / FE_POR_VIDA);
         if (cura > 0) {
             vida += cura;
@@ -206,7 +225,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         tiempo = 0;
         sinSitio = 0;
         enemigos.clear();
-        porSalir = total = Oleadas.cuantos(oleada);
+        porSalir = total = Oleadas.cuantos(oleada, dificultad, noche);
         faltanJefes = Oleadas.jefes(oleada);
         total += Integer.bitCount(faltanJefes);
         quedan = total;
@@ -214,8 +233,19 @@ public class NucleoBlockEntity extends SmartBlockEntity
         decir(server, Component.literal("¡Oleada " + oleada + "! Llegan " + total + " enemigos por el " + punto(rumbo)
                 + (oleada >= 6 ? " y el " + punto(rumbo + Math.PI) : "") + (faltanJefes != 0 ? ", y con ellos " + Oleadas.nombreJefes(faltanJefes) : "") + ".")
                 .withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
+        if (noche != Noche.NORMAL)
+            decir(server, Component.literal(noche.nombre + ": " + noche.que.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + noche.que.substring(1) + ".")
+                    .withStyle(s -> s.withColor(noche.color & 0xFFFFFF)));
         setChanged();
         sendData();
+    }
+
+    /** Uno cerca de los jugadores o del núcleo, pero no justo encima. */
+    private void meteorito(ServerLevel server) {
+        double a = level.random.nextDouble() * Math.PI * 2, d = 5 + level.random.nextDouble() * 24;
+        double x = worldPosition.getX() + 0.5 + Math.cos(a) * d, z = worldPosition.getZ() + 0.5 + Math.sin(a) * d;
+        if (server.isLoaded(BlockPos.containing(x, worldPosition.getY(), z)))
+            MeteoritoEntity.lanzar(server, new Vec3(x, server.getHeight(Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(x), (int) Math.floor(z)), z));
     }
 
     private static void avisar(@Nullable Player quien, String texto) {
@@ -252,8 +282,8 @@ public class NucleoBlockEntity extends SmartBlockEntity
         for (int i = 0; i < 2 && (porSalir > 0 || faltanJefes != 0); i++) {
             BlockPos p = sitio(server);
             int jefe = Integer.lowestOneBit(faltanJefes);
-            Mob m = p == null ? null : jefe != 0 ? Oleadas.crearJefe(server, worldPosition, p, oleada, jefe)
-                    : Oleadas.crear(server, worldPosition, p, oleada);
+            Mob m = p == null ? null : jefe != 0 ? Oleadas.crearJefe(server, worldPosition, p, oleada, dificultad, jefe)
+                    : Oleadas.crear(server, worldPosition, p, oleada, dificultad);
             if (m == null) {
                 // algo les impide aparecer (un escudo, terreno raro...): a los 30 segundos se da por perdido
                 if (++sinSitio > 30) {
@@ -283,7 +313,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         });
         quedan = enemigos.size() + porSalir + Integer.bitCount(faltanJefes);
 
-        barra.setName(Component.literal("Oleada " + oleada + ": quedan " + quedan + "  ·  Núcleo " + vida * 100 / VIDA_MAX + "%"));
+        barra.setName(Component.literal("Oleada " + oleada + ": quedan " + quedan + "  ·  Núcleo " + vida * 100 / vidaMax() + "%"));
         barra.setProgress(Math.max(0, Math.min(1, quedan / (float) Math.max(1, total))));
         List<ServerPlayer> cerca = jugadores(server);
         for (ServerPlayer p : List.copyOf(barra.getPlayers()))
@@ -314,8 +344,9 @@ public class NucleoBlockEntity extends SmartBlockEntity
         boolean jefe = Oleadas.hayJefe(oleada);
         decir(server, Component.literal("¡Oleada " + oleada + " superada! El botín está encima del núcleo.")
                 .withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
-        soltar(DefensaItems.CHATARRA_ASEDIO.get(), 2 + oleada);
-        soltar(Items.IRON_INGOT, 2 + level.random.nextInt(3 + oleada));
+        float k = dificultad.botin * noche.botin;
+        soltar(DefensaItems.CHATARRA_ASEDIO.get(), Math.round((2 + oleada) * k));
+        soltar(Items.IRON_INGOT, Math.round((2 + level.random.nextInt(3 + oleada)) * k));
         soltar(VoltajeItems.CHATARRA.get(), 3 + level.random.nextInt(4));
         if (oleada >= 3)
             soltar(VoltajeItems.LINGOTE_ACERO.get(), 1 + level.random.nextInt(oleada));
@@ -332,6 +363,10 @@ public class NucleoBlockEntity extends SmartBlockEntity
             DefensaLogros.dar(p, "primera_oleada");
             if (oleada >= 10)
                 DefensaLogros.dar(p, "oleada_10");
+            if (noche != Noche.NORMAL)
+                DefensaLogros.dar(p, "noche_especial");
+            if (dificultad == Dificultad.PESADILLA)
+                DefensaLogros.dar(p, "pesadilla");
         }
         oleada++;
         terminar();
@@ -354,7 +389,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         level.playSound(null, worldPosition, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 2f, 0.7f);
         echar(server);
         oleada = Math.max(1, oleada - 1);
-        vida = VIDA_MAX / 4;
+        vida = vidaMax() / 4;
         terminar();
     }
 
@@ -373,6 +408,8 @@ public class NucleoBlockEntity extends SmartBlockEntity
         porSalir = total = quedan = 0;
         faltanJefes = 0;
         enemigos.clear();
+        // ya se sabe qué noche tocará la próxima vez
+        noche = level == null ? Noche.NORMAL : Noche.sortear(oleada, level.random);
         barra.removeAllPlayers();
         setChanged();
         sendData();
@@ -427,7 +464,50 @@ public class NucleoBlockEntity extends SmartBlockEntity
             sendData();
         } else if (id == BOTON_EMPEZAR) {
             empezar(p);
+        } else if (id == BOTON_DIFICULTAD) {
+            if (enCurso) {
+                avisar(p, "La dificultad no se puede cambiar en mitad de una oleada");
+                return;
+            }
+            dificultad = Dificultad.de(dificultad.ordinal() + 1);
+            setChanged();
+            sendData();
+        } else if (id >= BOTON_COMPRAR && id < BOTON_COMPRAR + Oferta.values().length)
+            comprar(p, Oferta.values()[id - BOTON_COMPRAR]);
+    }
+
+    /** La tienda: quita la chatarra del inventario y da lo comprado. */
+    private void comprar(Player p, Oferta o) {
+        Item moneda = DefensaItems.CHATARRA_ASEDIO.get();
+        if (!p.isCreative()) {
+            if (p.getInventory().countItem(moneda) < o.precio) {
+                avisar(p, "Te falta chatarra de asedio: cuesta " + o.precio);
+                return;
+            }
+            p.getInventory().clearOrCountMatchingItems(s -> s.is(moneda), o.precio, p.inventoryMenu.getCraftSlots());
         }
+        ItemStack s = new ItemStack(o.objeto(), o.cuantos);
+        if (!p.getInventory().add(s))
+            p.drop(s, false);
+        level.playSound(null, worldPosition, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.6f, 0.8f);
+        if (o.exclusivo && p instanceof ServerPlayer sp)
+            DefensaLogros.dar(sp, "tienda");
+    }
+
+    /** Pone una placa de refuerzo. Devuelve si la ha puesto. */
+    boolean ponerPlaca(Player p) {
+        if (placas >= PLACAS_MAX) {
+            avisar(p, "El núcleo ya tiene las " + PLACAS_MAX + " placas de refuerzo que le caben");
+            return false;
+        }
+        placas++;
+        vida += VIDA_POR_PLACA;
+        p.displayClientMessage(Component.literal("Placa puesta: el núcleo aguanta " + vidaMax() + " de vida (" + placas + "/" + PLACAS_MAX + ")")
+                .withStyle(ChatFormatting.GREEN), true);
+        level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.7f, 1.2f);
+        setChanged();
+        sendData();
+        return true;
     }
 
     @Override
@@ -444,6 +524,9 @@ public class NucleoBlockEntity extends SmartBlockEntity
 
     @Override
     public void alRomper() {
+        if (level != null && placas > 0)
+            Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
+                    new ItemStack(DefensaItems.PLACA_NUCLEO.get(), placas));
         if (enCurso && level instanceof ServerLevel server) {
             echar(server);
             terminar();
@@ -452,7 +535,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
 
     @Override
     public int comparador() {
-        return vida * 15 / VIDA_MAX;
+        return vida * 15 / vidaMax();
     }
 
     @Override
@@ -491,6 +574,18 @@ public class NucleoBlockEntity extends SmartBlockEntity
         return vida;
     }
 
+    public int vidaMax() {
+        return VIDA_MAX + VIDA_POR_PLACA * placas;
+    }
+
+    public Dificultad getDificultad() {
+        return dificultad;
+    }
+
+    public Noche getNoche() {
+        return noche;
+    }
+
     public int getQuedan() {
         return quedan;
     }
@@ -521,8 +616,10 @@ public class NucleoBlockEntity extends SmartBlockEntity
         else
             tooltip.add(Component.literal(automatica ? "    Oleada " + oleada + " al anochecer" : "    Oleadas desactivadas")
                     .withStyle(automatica ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.literal("    Vida: " + vida + " / " + VIDA_MAX)
-                .withStyle(vida > VIDA_MAX / 2 ? ChatFormatting.GREEN : vida > VIDA_MAX / 4 ? ChatFormatting.GOLD : ChatFormatting.RED));
+        tooltip.add(Component.literal("    Dificultad: " + dificultad.nombre.toLowerCase(java.util.Locale.ROOT)
+                + (noche == Noche.NORMAL ? "" : "  ·  " + noche.nombre)).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("    Vida: " + vida + " / " + vidaMax())
+                .withStyle(vida > vidaMax() / 2 ? ChatFormatting.GREEN : vida > vidaMax() / 4 ? ChatFormatting.GOLD : ChatFormatting.RED));
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + CAPACIDAD + " FE").withStyle(ChatFormatting.GRAY));
         return true;
     }
@@ -532,6 +629,9 @@ public class NucleoBlockEntity extends SmartBlockEntity
         super.write(tag, registries, clientPacket);
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putInt("Vida", vida);
+        tag.putInt("Placas", placas);
+        tag.putInt("Dificultad", dificultad.ordinal());
+        tag.putInt("Noche", noche.ordinal());
         tag.putBoolean("Automatica", automatica);
         tag.putInt("Oleada", oleada);
         tag.putInt("Superadas", superadas);
@@ -559,6 +659,9 @@ public class NucleoBlockEntity extends SmartBlockEntity
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
         energy.setEnergy(tag.getInt("Energy"));
+        placas = tag.getInt("Placas");
+        dificultad = tag.contains("Dificultad") ? Dificultad.de(tag.getInt("Dificultad")) : Dificultad.NORMAL;
+        noche = Noche.de(tag.getInt("Noche"));
         vida = tag.contains("Vida") ? tag.getInt("Vida") : VIDA_MAX;
         automatica = tag.getBoolean("Automatica");
         oleada = Math.max(1, tag.getInt("Oleada"));

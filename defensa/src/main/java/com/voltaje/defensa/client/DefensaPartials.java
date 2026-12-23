@@ -52,6 +52,29 @@ public class DefensaPartials {
     public static final PartialModel GRANADA_CONGELANTE = parte("granada_congelante_volando");
     public static final PartialModel GRANADA_ELECTRICA = parte("granada_electrica_volando");
     public static final PartialModel GRANADA_GRAVEDAD = parte("granada_gravedad_volando");
+    public static final PartialModel SOLDADO_CUERPO = parte("soldado_cuerpo");
+    public static final PartialModel SOLDADO_CABEZA = parte("soldado_cabeza");
+    public static final PartialModel SOLDADO_PIERNA = parte("soldado_pierna");
+    public static final PartialModel SOLDADO_BRAZOS = parte("soldado_brazos");
+    public static final PartialModel MEDICO_CUERPO = parte("medico_cuerpo");
+    public static final PartialModel MEDICO_CABEZA = parte("medico_cabeza");
+    public static final PartialModel MEDICO_PIERNA = parte("medico_pierna");
+    public static final PartialModel MEDICO_BRAZOS = parte("medico_brazos");
+    public static final PartialModel SABOTEADOR_CUERPO = parte("saboteador_cuerpo");
+    public static final PartialModel SABOTEADOR_CABEZA = parte("saboteador_cabeza");
+    public static final PartialModel SABOTEADOR_PIERNA = parte("saboteador_pierna");
+    public static final PartialModel SABOTEADOR_BRAZOS = parte("saboteador_brazos");
+    public static final PartialModel GUSANO_CABEZA = parte("gusano_cabeza");
+    public static final PartialModel GUSANO_MANDIBULA = parte("gusano_mandibula");
+    public static final PartialModel GUSANO_BROCA = parte("gusano_broca");
+    public static final PartialModel GUSANO_ANILLO = parte("gusano_anillo");
+    public static final PartialModel GUSANO_COLA = parte("gusano_cola");
+    public static final PartialModel METEORITO = parte("meteorito");
+    public static final PartialModel SILO_HOJA = parte("silo_hoja");
+    public static final PartialModel MISIL_EXPLOSIVO = parte("misil_explosivo_silo");
+    public static final PartialModel MISIL_INCENDIARIO = parte("misil_incendiario_silo");
+    public static final PartialModel MISIL_NUCLEAR = parte("misil_nuclear_silo");
+    public static final PartialModel TREN_CABEZA = parte("torreta_tren_cabeza");
 
     private static PartialModel parte(String nombre) {
         return PartialModel.of(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "block/" + nombre));

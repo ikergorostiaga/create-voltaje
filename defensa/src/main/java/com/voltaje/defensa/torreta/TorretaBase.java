@@ -9,11 +9,16 @@ import org.jetbrains.annotations.Nullable;
 import com.voltaje.VoltajeConfig;
 import com.voltaje.defensa.Danos;
 import com.voltaje.defensa.DefensaItems;
+import com.voltaje.defensa.nucleo.GusanoEntity;
+import com.voltaje.defensa.nucleo.Noche;
+import com.voltaje.defensa.nucleo.NucleoBlockEntity;
+import com.voltaje.defensa.nucleo.SaboteadorEntity;
 import com.voltaje.granja.MaquinaGranja;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -42,12 +47,12 @@ public abstract class TorretaBase extends MaquinaGranja {
     public static final int MONSTRUOS = 0, EXTRANOS = 1;
     /** Estados que se enseñan en la pantalla, las gafas y el centro de mando. */
     public static final int REDSTONE = 0, APAGADA = 1, SIN_ENERGIA = 2, SIN_MUNICION = 3, DISPARANDO = 4, VIGILANDO = 5,
-            SIN_BASE = 6, SIN_NADIE = 7, CON_ALGUIEN = 8, REPARANDO = 9, TODO_BIEN = 10;
+            SIN_BASE = 6, SIN_NADIE = 7, CON_ALGUIEN = 8, REPARANDO = 9, TODO_BIEN = 10, SABOTEADA = 11;
     public static final String[] ESTADOS = { "Apagada por redstone", "Apagada", "Sin energía", "Sin munición", "Disparando", "Vigilando",
-            "Le falta la base de 3x3", "Nadie la maneja", "Alguien la maneja", "Reparando", "Todo en orden" };
+            "Le falta la base de 3x3", "Nadie la maneja", "Alguien la maneja", "Reparando", "Todo en orden", "¡Saboteada!" };
     private static final ChatFormatting[] COLORES = { ChatFormatting.RED, ChatFormatting.RED, ChatFormatting.GOLD, ChatFormatting.GOLD,
             ChatFormatting.RED, ChatFormatting.GREEN, ChatFormatting.GOLD, ChatFormatting.GRAY, ChatFormatting.AQUA, ChatFormatting.AQUA,
-            ChatFormatting.GREEN };
+            ChatFormatting.GREEN, ChatFormatting.RED };
 
     /** Botones de la pantalla. */
     public static final int BOTON_MODO = 0, BOTON_ENCENDER = 1;
@@ -58,6 +63,10 @@ public abstract class TorretaBase extends MaquinaGranja {
     /** Ticks que faltan para poder volver a disparar. */
     protected int espera = 0;
     private int estado = VIGILANDO;
+    /** Ticks que le quedan apagada por un Saboteador. */
+    private int sabotaje = 0;
+    /** Si hay niebla de noche especial: alcanza menos. */
+    private boolean niebla = false;
     private int modo = MONSTRUOS;
     private boolean encendida = true;
     private int mejDano = 0;
@@ -183,7 +192,10 @@ public abstract class TorretaBase extends MaquinaGranja {
     }
 
     private boolean valido(LivingEntity e) {
-        if (!e.isAlive() || e.isInvulnerable() || e.isSpectator())
+        if (!e.isAlive() || e.isInvulnerable() || e.isSpectator() || e instanceof GusanoEntity g && g.enterrado())
+            return false;
+        // a los saboteadores no los detecta hasta que los tiene cerca
+        if (e instanceof SaboteadorEntity && e.distanceToSqr(pivote()) > SaboteadorEntity.SIGILO * SaboteadorEntity.SIGILO)
             return false;
         if (e instanceof Player p) {
             if (modo != EXTRANOS || p.isCreative() || p.getUUID().equals(dueno))
@@ -209,8 +221,15 @@ public abstract class TorretaBase extends MaquinaGranja {
 
     @Override
     public void tick() {
-        if (level != null && !level.isClientSide)
+        if (level != null && !level.isClientSide) {
+            if (sabotaje > 0 && --sabotaje % 6 == 0 && level instanceof ServerLevel server)
+                server.sendParticles(ParticleTypes.ELECTRIC_SPARK, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, 2, 0.25, 0.2, 0.25, 0.05);
+            if (Math.floorMod(level.getGameTime() + worldPosition.hashCode(), 40) == 0 && niebla != (NucleoBlockEntity.nocheEn(level, worldPosition) == Noche.NIEBLA)) {
+                niebla = !niebla;
+                sendData();
+            }
             buscar();
+        }
         super.tick();
         if (level == null)
             return;
@@ -225,7 +244,7 @@ public abstract class TorretaBase extends MaquinaGranja {
     protected void buscar() {
         if (Math.floorMod(level.getGameTime() + worldPosition.hashCode(), 5) != 0)
             return;
-        if (!encendida || !montada() || level.hasNeighborSignal(worldPosition)) {
+        if (!encendida || sabotaje > 0 || !montada() || level.hasNeighborSignal(worldPosition)) {
             cambiarObjetivo(-1);
             return;
         }
@@ -249,7 +268,7 @@ public abstract class TorretaBase extends MaquinaGranja {
     protected void trabajar(ServerLevel server) {
         if (espera > 0)
             espera--;
-        if (!encendida || !montada() || !(getObjetivo() instanceof LivingEntity e)) {
+        if (!encendida || sabotaje > 0 || !montada() || !(getObjetivo() instanceof LivingEntity e)) {
             trabajando = false;
             return;
         }
@@ -319,6 +338,7 @@ public abstract class TorretaBase extends MaquinaGranja {
         int e = !montada() ? SIN_BASE
                 : level.hasNeighborSignal(worldPosition) ? REDSTONE
                 : !encendida ? APAGADA
+                : sabotaje > 0 ? SABOTEADA
                 : !tieneEnergia(fePorDisparo()) ? SIN_ENERGIA
                 : disparos() == 0 ? SIN_MUNICION
                 : estadoListo();
@@ -326,6 +346,23 @@ public abstract class TorretaBase extends MaquinaGranja {
             estado = e;
             sendData();
         }
+    }
+
+    /** La deja apagada un rato (lo hacen los Saboteadores). */
+    public void sabotear(int ticks) {
+        sabotaje = Math.max(sabotaje, ticks);
+        cambiarObjetivo(-1);
+        setChanged();
+    }
+
+    public boolean saboteada() {
+        return sabotaje > 0;
+    }
+
+    /** Con niebla se ve menos. */
+    @Override
+    protected int radio() {
+        return niebla ? Math.max(4, Math.round(super.radio() * Noche.ALCANCE_NIEBLA)) : super.radio();
     }
 
     public int getEstado() {
@@ -363,7 +400,7 @@ public abstract class TorretaBase extends MaquinaGranja {
         inclinacionAntes = inclinacion;
         Vec3 punto = puntoObjetivo(1);
         float quiereGiro = giro, quiereIncl;
-        if (estado <= SIN_MUNICION || estado == SIN_BASE) {
+        if (estado <= SIN_MUNICION || estado == SIN_BASE || estado == SABOTEADA) {
             // sin funcionar, el cañón cae
             quiereIncl = -0.35f;
         } else if (punto != null) {
@@ -483,6 +520,8 @@ public abstract class TorretaBase extends MaquinaGranja {
         tag.putInt("Modo", modo);
         tag.putBoolean("Encendida", encendida);
         tag.putInt("MejDano", mejDano);
+        tag.putInt("Sabotaje", sabotaje);
+        tag.putBoolean("Niebla", niebla);
         tag.putString("NombreDueno", nombreDueno);
         if (dueno != null)
             tag.putUUID("Dueno", dueno);
@@ -499,6 +538,8 @@ public abstract class TorretaBase extends MaquinaGranja {
         modo = tag.getInt("Modo");
         encendida = !tag.contains("Encendida") || tag.getBoolean("Encendida");
         mejDano = tag.getInt("MejDano");
+        sabotaje = tag.getInt("Sabotaje");
+        niebla = tag.getBoolean("Niebla");
         nombreDueno = tag.getString("NombreDueno");
         dueno = tag.hasUUID("Dueno") ? tag.getUUID("Dueno") : null;
         if (clientPacket) {

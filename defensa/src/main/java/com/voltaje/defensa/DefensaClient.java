@@ -9,11 +9,18 @@ import com.voltaje.defensa.client.DirigibleRenderer;
 import com.voltaje.defensa.client.DronCentinelaRenderer;
 import com.voltaje.defensa.client.EscuderoModel;
 import com.voltaje.defensa.client.EscuderoRenderer;
+import com.voltaje.defensa.client.ExplosionMisilRenderer;
 import com.voltaje.defensa.client.GranadaRenderer;
+import com.voltaje.defensa.client.GusanoRenderer;
 import com.voltaje.defensa.client.MechaRenderer;
+import com.voltaje.defensa.client.MedicoRenderer;
+import com.voltaje.defensa.client.MeteoritoRenderer;
+import com.voltaje.defensa.client.MisilSiloRenderer;
 import com.voltaje.defensa.client.PozoGravedadRenderer;
 import com.voltaje.defensa.client.ProyectilRenderer;
 import com.voltaje.defensa.client.RayoOrbitalRenderer;
+import com.voltaje.defensa.client.SaboteadorRenderer;
+import com.voltaje.defensa.client.SoldadoRenderer;
 import com.voltaje.defensa.client.TaladradorModel;
 import com.voltaje.defensa.client.TaladradorRenderer;
 import com.voltaje.defensa.client.TanqueRenderer;
@@ -65,6 +72,13 @@ public class DefensaClient {
         event.registerEntityRenderer(DefensaRegistro.COHETE.get(), c -> new ProyectilRenderer<>(c, DefensaPartials.MISIL));
         event.registerEntityRenderer(DefensaRegistro.MECHA.get(), MechaRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.TANQUE.get(), TanqueRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.SOLDADO.get(), SoldadoRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.MEDICO.get(), MedicoRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.SABOTEADOR.get(), SaboteadorRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.GUSANO.get(), GusanoRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.METEORITO.get(), MeteoritoRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.MISIL_SILO.get(), MisilSiloRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.EXPLOSION_MISIL.get(), ExplosionMisilRenderer::new);
     }
 
     @SubscribeEvent

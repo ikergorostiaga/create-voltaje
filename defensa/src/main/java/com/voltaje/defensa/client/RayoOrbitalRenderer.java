@@ -167,7 +167,7 @@ public class RayoOrbitalRenderer extends EntityRenderer<RayoOrbitalEntity> {
 
     // ------------------------------------------------------------------ formas
 
-    private static void punto(VertexConsumer vc, Matrix4f m, double x, double y, double z, float u, float v, float r, float g, float b, float a) {
+    static void punto(VertexConsumer vc, Matrix4f m, double x, double y, double z, float u, float v, float r, float g, float b, float a) {
         // la fuerza va en el color (ver arte_luz.py)
         a = Mth.clamp(a, 0, 1);
         vc.addVertex(m, (float) x, (float) y, (float) z).setUv(u, v).setColor(r * a, g * a, b * a, 1f);
@@ -224,7 +224,7 @@ public class RayoOrbitalRenderer extends EntityRenderer<RayoOrbitalEntity> {
     }
 
     /** Un cuadrado tumbado, girado: la diana, las ondas y el resplandor del suelo. */
-    private static void suelo(VertexConsumer vc, Matrix4f m, float y, float medio, float giro, float r, float g, float b, float a) {
+    static void suelo(VertexConsumer vc, Matrix4f m, float y, float medio, float giro, float r, float g, float b, float a) {
         double c = Math.cos(giro) * medio, s = Math.sin(giro) * medio;
         punto(vc, m, -c + s, y, -s - c, 0, 0, r, g, b, a);
         punto(vc, m, -c - s, y, -s + c, 0, 1, r, g, b, a);
@@ -233,7 +233,7 @@ public class RayoOrbitalRenderer extends EntityRenderer<RayoOrbitalEntity> {
     }
 
     /** Un muro redondo y bajito que se abre: el frente de la onda. Fuerte abajo y nada arriba. */
-    private static void muro(VertexConsumer vc, Matrix4f m, float radio, float alto, float r, float g, float b, float a) {
+    static void muro(VertexConsumer vc, Matrix4f m, float radio, float alto, float r, float g, float b, float a) {
         int n = 40;
         for (int i = 0; i < n; i++) {
             double a0 = Math.PI * 2 * i / n, a1 = Math.PI * 2 * (i + 1) / n;

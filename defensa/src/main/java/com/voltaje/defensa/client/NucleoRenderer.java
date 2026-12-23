@@ -24,7 +24,7 @@ public class NucleoRenderer implements BlockEntityRenderer<NucleoBlockEntity> {
     public void render(NucleoBlockEntity be, float pt, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
         float t = be.tiempo(pt);
         boolean guerra = be.enCurso();
-        boolean rojo = guerra || be.getVida() < NucleoBlockEntity.VIDA_MAX / 4;
+        boolean rojo = guerra || be.getVida() < be.vidaMax() / 4;
         float vel = guerra ? 6 : 1.5f;
         float sube = Mth.sin(t * 0.08f) * 0.05f;
 

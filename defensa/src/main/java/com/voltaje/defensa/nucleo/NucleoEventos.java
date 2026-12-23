@@ -2,6 +2,7 @@ package com.voltaje.defensa.nucleo;
 
 import com.voltaje.defensa.Danos;
 import com.voltaje.defensa.VoltajeDefensa;
+import com.voltaje.defensa.cuartel.SoldadoEntity;
 import com.voltaje.defensa.senuelo.IrAlSenueloGoal;
 
 import net.minecraft.core.BlockPos;
@@ -10,6 +11,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,8 +33,15 @@ public class NucleoEventos {
         // al Coloso no le engaña un holograma
         if (m instanceof Enemy && !(m instanceof ColosoEntity))
             m.goalSelector.addGoal(1, new IrAlSenueloGoal(m));
-        if (m.getPersistentData().contains(Oleadas.ETIQUETA))
+        // el gusano se mueve a su manera
+        if (m instanceof GusanoEntity)
+            return;
+        if (m.getPersistentData().contains(Oleadas.ETIQUETA)) {
+            // los soldados robot también les llaman la atención
+            if (m instanceof net.minecraft.world.entity.monster.Monster && !(m instanceof MedicoEntity || m instanceof SaboteadorEntity || m instanceof net.minecraft.world.entity.monster.Creeper))
+                m.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(m, SoldadoEntity.class, 10, true, false, s -> s.distanceToSqr(m) < 12 * 12));
             m.goalSelector.addGoal(3, new IrAlNucleoGoal(m, BlockPos.of(m.getPersistentData().getLong(Oleadas.ETIQUETA))));
+        }
     }
 
     /** La burbuja de los Escuderos para las balas de las torretas y las flechas que vienen de fuera. */

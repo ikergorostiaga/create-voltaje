@@ -2,14 +2,15 @@ package com.voltaje.defensa;
 
 import java.util.function.Supplier;
 
+import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.voltaje.defensa.barrera.AlambradaBlock;
 import com.voltaje.defensa.barrera.MinaBlock;
 import com.voltaje.defensa.barrera.MinaElectricaBlock;
 import com.voltaje.defensa.barrera.MuroBlindadoBlock;
-import com.voltaje.defensa.barrera.PuertaBlindadaBlock;
 import com.voltaje.defensa.barrera.PinchosBlock;
+import com.voltaje.defensa.barrera.PuertaBlindadaBlock;
 import com.voltaje.defensa.bunker.AspilleraBlock;
 import com.voltaje.defensa.bunker.CristalBlindadoBlock;
 import com.voltaje.defensa.bunker.RejillaBlock;
@@ -20,6 +21,7 @@ import com.voltaje.defensa.campo.CampoEnergiaBlock;
 import com.voltaje.defensa.campo.PosteEnergiaBlock;
 import com.voltaje.defensa.canon.BaseCanonBlock;
 import com.voltaje.defensa.canon.CanonPesadoBlockEntity;
+import com.voltaje.defensa.cuartel.CuartelBlock;
 import com.voltaje.defensa.dron.HangarDronBlockEntity;
 import com.voltaje.defensa.fabrica.FabricaBlock;
 import com.voltaje.defensa.gui.TipoDefensa;
@@ -28,6 +30,8 @@ import com.voltaje.defensa.nucleo.NucleoBlock;
 import com.voltaje.defensa.porton.PortonBlock;
 import com.voltaje.defensa.radar.RadarBaseBlockEntity;
 import com.voltaje.defensa.senuelo.SenueloBlock;
+import com.voltaje.defensa.silo.CompuertaSiloBlock;
+import com.voltaje.defensa.silo.SiloBlock;
 import com.voltaje.defensa.torreta.AmetralladoraBlockEntity;
 import com.voltaje.defensa.torreta.AntiaereaBlockEntity;
 import com.voltaje.defensa.torreta.CriogenicaBlockEntity;
@@ -39,9 +43,12 @@ import com.voltaje.defensa.torreta.SonicaBlockEntity;
 import com.voltaje.defensa.torreta.TorretaBase;
 import com.voltaje.defensa.torreta.TorretaDefensaBlock;
 import com.voltaje.defensa.torreta.TripuladaBlock;
+import com.voltaje.defensa.tren.TorretaTrenBlockEntity;
+import com.voltaje.defensa.tren.TorretaTrenMovimiento;
 import com.voltaje.defensa.vehiculo.EstacionBlockEntity;
 import com.voltaje.generador.BloqueConBE;
 import com.voltaje.granja.MaquinaGranjaBlock;
+import com.voltaje.multibloque.CarcasaConBEBlock;
 
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.level.block.Block;
@@ -236,7 +243,44 @@ public class DefensaBlocks {
             .item().build()
             .register();
 
+    // ---------------------------------------------------------------- cuartel, silo y trenes
+
+    public static final BlockEntry<CuartelBlock> CUARTEL = VoltajeDefensa.REGISTRATE
+            .block("cuartel_robots", p -> new CuartelBlock(p, () -> DefensaBlockEntities.CUARTEL.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(4f, 12f).sound(SoundType.NETHERITE_BLOCK).noOcclusion()
+                    .lightLevel(MaquinaGranjaBlock::luz).requiresCorrectToolForDrops())
+            .item().build()
+            .register();
+
+    public static final BlockEntry<SiloBlock> SILO = VoltajeDefensa.REGISTRATE
+            .block("silo_misiles", p -> new SiloBlock(p, () -> DefensaBlockEntities.SILO.get()))
+            .properties(p -> deSilo(p).lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 12 : st.getValue(SiloBlock.FORMADO) ? 6 : 0))
+            .item().build()
+            .register();
+    public static final BlockEntry<CarcasaConBEBlock> CARCASA_SILO = VoltajeDefensa.REGISTRATE
+            .block("carcasa_silo", p -> new CarcasaConBEBlock(p, () -> DefensaBlockEntities.PIEZA.get()))
+            .properties(DefensaBlocks::deSilo)
+            .item().build()
+            .register();
+    public static final BlockEntry<CompuertaSiloBlock> COMPUERTA_SILO = VoltajeDefensa.REGISTRATE
+            .block("compuerta_silo", CompuertaSiloBlock::new)
+            .properties(p -> deSilo(p).noOcclusion())
+            .item().build()
+            .register();
+
+    /** Vale en el suelo y también montada en un tren o en cualquier estructura que se mueva. */
+    public static final BlockEntry<TorretaDefensaBlock<TorretaTrenBlockEntity>> TORRETA_TREN = VoltajeDefensa.REGISTRATE
+            .block("torreta_tren", p -> new TorretaDefensaBlock<TorretaTrenBlockEntity>(p, TorretaTrenBlockEntity.class, () -> DefensaBlockEntities.TORRETA_TREN.get(), TipoDefensa.AMETRALLADORA))
+            .properties(DefensaBlocks::deTorreta)
+            .onRegister(MovementBehaviour.movementBehaviour(new TorretaTrenMovimiento()))
+            .item().build()
+            .register();
+
     // ---------------------------------------------------------------- ayudas
+
+    private static BlockBehaviour.Properties deSilo(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.COLOR_GRAY).strength(5f, 1200f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops();
+    }
 
     private static BlockBehaviour.Properties deBunker(BlockBehaviour.Properties p) {
         return p.mapColor(MapColor.COLOR_GRAY).strength(8f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().requiresCorrectToolForDrops();

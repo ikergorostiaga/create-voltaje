@@ -40,8 +40,8 @@ public final class Oleadas {
     public static final int CADA_JEFE = 5;
     private static final int MAXIMO = 40;
 
-    /** Los jefes. Cada uno es un bit, porque en las oleadas altas vienen los dos juntos. */
-    public static final int COLOSO = 1, DIRIGIBLE = 2;
+    /** Los jefes. Cada uno es un bit, porque en las oleadas altas vienen varios juntos. */
+    public static final int COLOSO = 1, DIRIGIBLE = 2, GUSANO = 4;
 
     /** Los tipos de enemigo: desde qué oleada salen y cuánto salen (cuanto más peso, más). */
     public enum Enemigo {
@@ -51,8 +51,10 @@ public final class Oleadas {
         ZAPADOR("Zapadores (creepers que vuelan los muros)", 4, 3),
         PHANTOM("Phantoms (por el aire)", 5, 2),
         BRUJA("Brujas", 6, 2),
+        MEDICO("Médicos (curan a los demás)", 6, 1),
         TALADRADOR("Taladradores (abren agujeros en los muros)", 7, 2),
         VINDICADOR("Vindicadores", 8, 3),
+        SABOTEADOR("Saboteadores (apagan las torretas)", 8, 1),
         ESCUDERO("Escuderos (su burbuja para los disparos)", 9, 1);
 
         public final String nombre;
@@ -75,6 +77,8 @@ public final class Oleadas {
                 case TALADRADOR -> DefensaRegistro.TALADRADOR.get();
                 case ESCUDERO -> DefensaRegistro.ESCUDERO.get();
                 case VINDICADOR -> EntityType.VINDICATOR;
+                case MEDICO -> DefensaRegistro.MEDICO.get();
+                case SABOTEADOR -> DefensaRegistro.SABOTEADOR.get();
             };
         }
     }
@@ -82,38 +86,50 @@ public final class Oleadas {
     private Oleadas() {
     }
 
-    public static int cuantos(int oleada) {
-        return Math.min(MAXIMO, 4 + 2 * oleada);
+    public static int cuantos(int oleada, Dificultad dificultad, Noche noche) {
+        return Math.max(2, Math.round(Math.min(MAXIMO, 4 + 2 * oleada) * dificultad.enemigos * noche.enemigos));
     }
 
     public static boolean hayJefe(int oleada) {
         return oleada % CADA_JEFE == 0;
     }
 
-    /** Qué jefes vienen: el Coloso cada 5 oleadas, el Dirigible cada 10 (y desde la 20, los dos a la vez). */
+    /**
+     * Qué jefes vienen: el Coloso en la 5, el Dirigible en la 10 y el Gusano en la 15. Después se juntan: los dos primeros en
+     * la 20, el Coloso y el Gusano en la 25, y desde la 30, los tres.
+     */
     public static int jefes(int oleada) {
         if (!hayJefe(oleada))
             return 0;
-        return oleada % 10 != 0 ? COLOSO : oleada < 20 ? DIRIGIBLE : COLOSO | DIRIGIBLE;
+        return switch (oleada / CADA_JEFE) {
+            case 1 -> COLOSO;
+            case 2 -> DIRIGIBLE;
+            case 3 -> GUSANO;
+            case 4 -> COLOSO | DIRIGIBLE;
+            case 5 -> COLOSO | GUSANO;
+            default -> COLOSO | DIRIGIBLE | GUSANO;
+        };
     }
 
     /** Todos los que vienen en esa oleada, con los jefes. */
-    public static int total(int oleada) {
-        return cuantos(oleada) + Integer.bitCount(jefes(oleada));
+    public static int total(int oleada, Dificultad dificultad, Noche noche) {
+        return cuantos(oleada, dificultad, noche) + Integer.bitCount(jefes(oleada));
     }
 
     /** Si es uno de los jefes: a esos no se les congela ni se les arrastra. */
     public static boolean esJefe(LivingEntity e) {
-        return e instanceof ColosoEntity || e instanceof DirigibleEntity;
+        return e instanceof ColosoEntity || e instanceof DirigibleEntity || e instanceof GusanoEntity;
     }
 
     public static String nombreJefes(int jefes) {
-        return switch (jefes) {
-            case COLOSO -> "un Coloso de asedio";
-            case DIRIGIBLE -> "un Dirigible de guerra";
-            case COLOSO | DIRIGIBLE -> "un Coloso de asedio y un Dirigible de guerra";
-            default -> "";
-        };
+        List<String> l = new ArrayList<>();
+        if ((jefes & COLOSO) != 0)
+            l.add("un Coloso de asedio");
+        if ((jefes & DIRIGIBLE) != 0)
+            l.add("un Dirigible de guerra");
+        if ((jefes & GUSANO) != 0)
+            l.add("un Gusano de acero");
+        return l.size() < 2 ? String.join("", l) : String.join(", ", l.subList(0, l.size() - 1)) + " y " + l.get(l.size() - 1);
     }
 
     /** Los tipos que pueden salir en esa oleada. */
@@ -139,7 +155,7 @@ public final class Oleadas {
 
     /** Crea un enemigo de esa oleada en ese sitio y lo manda contra el núcleo. */
     @Nullable
-    public static Mob crear(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada) {
+    public static Mob crear(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, Dificultad dificultad) {
         Enemigo tipo = elegir(oleada, level.random);
         Mob m = tipo.tipo().create(level);
         if (m == null)
@@ -147,13 +163,14 @@ public final class Oleadas {
         BlockPos p = sitio;
         if (tipo == Enemigo.PHANTOM) // da vueltas encima del núcleo
             p = nucleo.offset(level.random.nextInt(21) - 10, 16, level.random.nextInt(21) - 10);
-        return soltar(level, m, nucleo, p, oleada);
+        return soltar(level, m, nucleo, p, oleada, dificultad);
     }
 
     @Nullable
-    public static Mob crearJefe(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, int cual) {
-        Mob m = cual == DIRIGIBLE ? DefensaRegistro.DIRIGIBLE.get().create(level) : DefensaRegistro.COLOSO.get().create(level);
-        return m == null ? null : soltar(level, m, nucleo, cual == DIRIGIBLE ? sitio.above(14) : sitio, oleada);
+    public static Mob crearJefe(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, Dificultad dificultad, int cual) {
+        Mob m = (cual == DIRIGIBLE ? DefensaRegistro.DIRIGIBLE : cual == GUSANO ? DefensaRegistro.GUSANO : DefensaRegistro.COLOSO).get().create(level);
+        // el dirigible llega por el aire y el gusano por debajo del suelo
+        return m == null ? null : soltar(level, m, nucleo, cual == DIRIGIBLE ? sitio.above(14) : cual == GUSANO ? sitio.below(6) : sitio, oleada, dificultad);
     }
 
     /** Un zombi que cae del Dirigible, despacio. Si hay un núcleo en marcha cuenta para su oleada. */
@@ -174,7 +191,7 @@ public final class Oleadas {
     }
 
     @Nullable
-    private static Mob soltar(ServerLevel level, Mob m, BlockPos nucleo, BlockPos p, int oleada) {
+    private static Mob soltar(ServerLevel level, Mob m, BlockPos nucleo, BlockPos p, int oleada, Dificultad dificultad) {
         m.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, level.random.nextFloat() * 360, 0);
         EventHooks.finalizeMobSpawn(m, level, level.getCurrentDifficultyAt(p), MobSpawnType.EVENT, null);
         if (m instanceof Zombie z)
@@ -182,7 +199,7 @@ public final class Oleadas {
         if (m instanceof Creeper)
             m.setCustomName(Component.literal("Zapador"));
         equipar(m, oleada, level.random);
-        fortalecer(m, oleada);
+        fortalecer(m, oleada, dificultad.vida);
         m.setPersistenceRequired();
         m.setCanPickUpLoot(false);
         m.getPersistentData().putLong(ETIQUETA, nucleo.asLong());
@@ -190,13 +207,13 @@ public final class Oleadas {
     }
 
     /** Más vida con cada oleada, y ven más lejos para encontrar el camino. */
-    private static void fortalecer(Mob m, int oleada) {
+    private static void fortalecer(Mob m, int oleada, float porDificultad) {
         AttributeInstance lejos = m.getAttribute(Attributes.FOLLOW_RANGE);
         if (lejos != null)
             lejos.setBaseValue(Math.max(lejos.getBaseValue(), 48));
         AttributeInstance vida = m.getAttribute(Attributes.MAX_HEALTH);
-        if (vida != null && oleada > 1) {
-            double extra = Math.min(1.5, 0.06 * (oleada - 1));
+        double extra = (1 + Math.min(1.5, 0.06 * (oleada - 1))) * porDificultad - 1;
+        if (vida != null && Math.abs(extra) > 0.001) {
             vida.addPermanentModifier(new AttributeModifier(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "oleada"),
                     extra, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
             m.setHealth(m.getMaxHealth());
