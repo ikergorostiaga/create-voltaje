@@ -50,6 +50,9 @@ creativo() {
     pixel 827+300 && return 0
     xdotool key e; sleep 1.5
   done; }
+# cierra la pantalla; si no había ninguna abierta sale el menú de pausa, y entonces lo quita para que el juego siga
+pausas() { grep -c 'pausing game' cliente.log; }
+cerrar() { local a=$(pausas); xdotool key Escape; sleep 1; [ "$(pausas)" -gt "$a" ] && { echo "pantalla $N sin abrir"; xdotool key Escape; }; }
 esperar() { # texto, segundos
   for i in $(seq 1 "$2"); do grep -q "$1" cliente.log && return 0; kill -0 $PID 2>/dev/null || return 1; sleep 1; done; return 1; }
 for i in $(seq 1 24); do
@@ -73,9 +76,9 @@ for n in $(seq 1 9) $(seq 21 32) $(seq 10 18) $(seq 36 40) 19 20; do
   elif [ $n -eq 28 ] || [ $n -eq 29 ] || [ $n -eq 30 ]; then
     for q in a b c d e f; do foto "${N}$q"; sleep 0.4; done
   elif [ $n -eq 39 ]; then
-    xdotool keydown shift; sleep 0.5; xdotool click 3; sleep 0.5; xdotool keyup shift; sleep 1.5; foto "$N"; xdotool key Escape
+    xdotool keydown shift; sleep 0.5; xdotool click 3; sleep 0.5; xdotool keyup shift; sleep 1.5; foto "$N"; cerrar
   elif [ $n -ge 36 ] || { [ $n -ge 10 ] && [ $n -le 18 ]; }; then
-    xdotool click 3; sleep 2; foto "$N"; xdotool key Escape
+    xdotool click 3; sleep 2; foto "$N"; cerrar
   elif [ $n -eq 19 ]; then
     if [ "${PONDER:-false}" = "true" ]; then
     for k in $(seq 0 11); do
