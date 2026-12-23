@@ -1,3 +1,5 @@
+execute store result storage prueba:v dano int 1 run scoreboard players get dano prueba
+function prueba:decir with storage prueba:v
 execute if entity @e[type=voltaje_defensa:dirigible] run say OK el Dirigible viene en la oleada 10
 execute unless entity @e[type=voltaje_defensa:dirigible] run say FALLO el Dirigible viene en la oleada 10
 execute unless entity @e[type=voltaje_defensa:coloso_asedio] run say OK en la 10 no viene el Coloso
