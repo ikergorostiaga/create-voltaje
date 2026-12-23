@@ -91,11 +91,21 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
         int estado = Math.floorMod(menu.getExtra(5), TorretaBase.ESTADOS.length);
         int color = estado == TorretaBase.VIGILANDO ? 0xFF6CFF8C : estado == TorretaBase.DISPARANDO ? 0xFFFF6A4A
                 : estado == TorretaBase.SIN_ENERGIA || estado == TorretaBase.SIN_MUNICION ? 0xFFFFC040 : 0xFFFF5050;
-        g.drawString(font, TorretaBase.ESTADOS[estado], PANEL_X + 4, 20, color, false);
-        g.drawString(font, "Alcance " + menu.getExtra(2) + "  Daño " + texto(menu.getExtra(3)), PANEL_X + 4, 31, 0xFFB8C8D8, false);
+        linea(g, TorretaBase.ESTADOS[estado], 20, color);
+        linea(g, "Alcance " + menu.getExtra(2) + "  Daño " + texto(menu.getExtra(3)), 31, 0xFFB8C8D8);
         String municion = menu.getExtra(4) < 0 ? "Solo energía"
                 : menu.tipo == TipoDefensa.LANZALLAMAS ? "Combustible " + menu.getTanque() / 10 + "%" : "Disparos " + menu.getExtra(4);
-        g.drawString(font, municion, PANEL_X + 4, 42, 0xFFB8C8D8, false);
+        linea(g, municion, 42, 0xFFB8C8D8);
+    }
+
+    /** Una línea del panel de datos; si no cabe, con la letra un poco más pequeña. */
+    private void linea(GuiGraphics g, String texto, int y, int color) {
+        float k = Math.min(1, 100f / font.width(texto));
+        g.pose().pushPose();
+        g.pose().translate(PANEL_X + 4, y + 4 * (1 - k), 0);
+        g.pose().scale(k, k, 1);
+        g.drawString(font, texto, 0, 0, color, false);
+        g.pose().popPose();
     }
 
     /** 35 -> "3.5"; 40 -> "4" */

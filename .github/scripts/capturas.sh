@@ -32,6 +32,15 @@ sleep 2; openbox > /dev/null 2>&1 &
 ./gradlew :defensa:runClient -Pmundo=prueba --no-daemon > cliente.log 2>&1 &
 PID=$!
 foto() { import -window root "capturas/$1.png"; }
+# ¿está abierto el inventario? (el gris claro de su borde)
+abierto() { convert "$(import -window root png:/tmp/i.png; echo /tmp/i.png)" -crop 1x1+475+212 -depth 8 txt:- | grep -qi '#C6C6C6'; }
+inventario() {
+  for i in 1 2 3 4 5; do
+    abierto && return 0
+    xdotool key Escape; sleep 1.5
+    abierto && return 0
+    xdotool key e; sleep 1.5
+  done; }
 esperar() { # texto, segundos
   for i in $(seq 1 "$2"); do grep -q "$1" cliente.log && return 0; kill -0 $PID 2>/dev/null || return 1; sleep 1; done; return 1; }
 for i in $(seq 1 24); do
@@ -46,12 +55,15 @@ for n in $(seq 1 19); do
   if [ $n -ge 10 ] && [ $n -le 18 ]; then
     xdotool click 3; sleep 2; foto "$N"; xdotool key Escape
   elif [ $n -eq 19 ]; then
-    xdotool key e; sleep 2
-    for k in 0 1 2 3; do
-      xdotool mousemove $((423 + k * 54)) 561; sleep 1; foto "${N}_objeto$k"
+    for k in $(seq 0 11); do
+      inventario
+      # 9 en la barra y 3 en la primera fila del inventario (la ventana sale con la interfaz a escala 2)
+      if [ $k -lt 9 ]; then X=$((497 + k * 36)); Y=502; else X=$((497 + (k - 9) * 36)); Y=386; fi
+      xdotool mousemove $X $Y; sleep 1
+      [ $k -eq 0 ] && foto "19_inventario"
+      K=$(printf '%02d' $k)
       xdotool keydown w; sleep 4; xdotool keyup w
-      for t in 1 2 3 4 5 6; do sleep 3; foto "${N}_ponder${k}_$t"; done
-      xdotool key Escape; sleep 2; foto "${N}_vuelta$k"
+      for t in 1 2 3 4 5 6 7; do sleep 5; foto "20_ponder${K}_$t"; done
     done
   else
     foto "$N"; sleep 1; foto "${N}b"

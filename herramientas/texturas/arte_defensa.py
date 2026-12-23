@@ -41,9 +41,9 @@ def B(n):
     return f'voltaje_defensa:block/{n}'
 
 
-def objeto(nombre, padre=None):
+def objeto(nombre, padre=None, gui=None):
     if padre:
-        item_model(nombre, {'parent': B(padre)})
+        item_model(nombre, {'parent': B(padre), **({'display': {'gui': gui}} if gui else {})})
     else:
         item_model(nombre, {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'voltaje_defensa:item/{nombre}'}})
 
@@ -823,6 +823,10 @@ def build_alambrada():
 
 
 # ====================================================================== minas
+# en el inventario, más grandes y vistas desde arriba (son planas)
+MINA_GUI = {'rotation': [50, 225, 0], 'translation': [0, 4.5, 0], 'scale': [0.95, 0.95, 0.95]}
+
+
 def mina_tex(r, base, luz, simbolo, seed):
     t = Tex()
     for y in range(16):
@@ -866,9 +870,9 @@ def build_minas():
                 els.append(cubo((x, 2, z), (x + 1, 3.6, z + 1), '#cobre'))
         modelo(n, {'t': n, 'l': l, 'cobre': 'laton', 'particle': n}, els)
     for n in ('mina_explosiva', 'mina_humo'):
-        blockstate(n, {'variants': {'': {'model': B(n)}}}); objeto(n, n)
+        blockstate(n, {'variants': {'': {'model': B(n)}}}); objeto(n, n, MINA_GUI)
     blockstate('mina_electrica', {'variants': {'activa=false': {'model': B('mina_electrica')}, 'activa=true': {'model': B('mina_electrica_on')}}})
-    objeto('mina_electrica', 'mina_electrica_on')
+    objeto('mina_electrica', 'mina_electrica_on', MINA_GUI)
 
 
 # ====================================================================== proyectiles y objetos
