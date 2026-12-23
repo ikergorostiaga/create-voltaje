@@ -34,14 +34,14 @@ b = {(0, 1, 2): bat('east')}
 for x in (1, 2, 3):
     b[(x, 1, 2)] = ('voltaje:pista_aceleracion', {'activa': 'false', 'facing': 'east'})
 build('pista_aceleracion', 2, b)
-# Pantalla LED de 3x2 en una pared de piedra al norte, mirando al sur
+# Pantalla LED de 3x2 en una pared de piedra al fondo, mirando al norte (hacia la cámara)
 b = {}
 for x in range(0, 5):
     for y in (1, 2, 3):
-        b[(x, y, 0)] = ('minecraft:polished_andesite',)
+        b[(x, y, 4)] = ('minecraft:polished_andesite',)
 for x in (1, 2, 3):
     for y in (1, 2):
-        b[(x, y, 1)] = ('voltaje:pantalla_led', {'activa': 'false', 'facing': 'south'})
-build('pantalla_led', 4, b)
+        b[(x, y, 3)] = ('voltaje:pantalla_led', {'activa': 'false', 'facing': 'north'})
+build('pantalla_led', 5, b)
 # Foco mirando hacia arriba
 build('foco', 2, {(1, 1, 2): bat('east'), (2, 1, 2): ('voltaje:foco', {'activa': 'false', 'facing': 'up'})})

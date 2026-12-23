@@ -1677,11 +1677,11 @@ public class VoltajePonderScenes {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("pantalla_led", "Carteles luminosos con la Pantalla LED");
         introTodo(scene, util);
-        BlockPos centro = util.grid().at(2, 2, 1);
-        texto(scene, "La Pantalla LED muestra el texto que quieras. Clic derecho para escribirlo y elegir el color", util.vector().blockSurface(centro, Direction.SOUTH), true);
+        BlockPos centro = util.grid().at(2, 2, 3);
+        texto(scene, "La Pantalla LED muestra el texto que quieras. Clic derecho para escribirlo y elegir el color", util.vector().blockSurface(centro, Direction.NORTH), true);
         for (int x = 1; x <= 3; x++)
             for (int y = 1; y <= 2; y++) {
-                BlockPos p = util.grid().at(x, y, 1);
+                BlockPos p = util.grid().at(x, y, 3);
                 activar(scene, p);
                 scene.world().modifyBlockEntityNBT(util.select().position(p), com.voltaje.pantalla.PantallaLedBlockEntity.class,
                         nbt -> {
@@ -1690,8 +1690,8 @@ public class VoltajePonderScenes {
                             nbt.putInt("Velocidad", 2);
                         });
             }
-        texto(scene, "Varias pantallas juntas mirando al mismo lado forman una grande, y el texto ocupa todo", util.vector().blockSurface(centro, Direction.SOUTH), true);
-        texto(scene, "Si el texto no cabe se desliza. En la pantalla de editar eliges si se mueve y a qué velocidad. Con un tinte cambias el color", util.vector().blockSurface(centro, Direction.SOUTH), false);
+        texto(scene, "Varias pantallas juntas mirando al mismo lado forman una grande, y el texto ocupa todo", util.vector().blockSurface(centro, Direction.NORTH), true);
+        texto(scene, "Si el texto no cabe se desliza. En la pantalla de editar eliges si se mueve y a qué velocidad. Con un tinte cambias el color", util.vector().blockSurface(centro, Direction.NORTH), false);
     }
 
     public static void foco(SceneBuilder builder, SceneBuildingUtil util) {
