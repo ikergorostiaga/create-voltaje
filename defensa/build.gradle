@@ -33,6 +33,9 @@ neoForge {
     runs {
         client {
             client()
+            // para sacar capturas en GitHub: ./gradlew :defensa:runClient -Pmundo=nombre
+            if (project.hasProperty('mundo'))
+                programArguments.addAll('--quickPlaySingleplayer', project.property('mundo').toString(), '--width', '1280', '--height', '720')
         }
         server {
             server()

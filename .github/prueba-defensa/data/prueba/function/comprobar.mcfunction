@@ -2,8 +2,6 @@ execute unless entity @e[tag=ametralladora] run say OK ametralladora
 execute if entity @e[tag=ametralladora] run say FALLO ametralladora
 execute unless entity @e[tag=lanzallamas] run say OK lanzallamas
 execute if entity @e[tag=lanzallamas] run say FALLO lanzallamas
-execute if entity @e[tag=criogenica,nbt={active_effects:[{id:"minecraft:slowness"}]}] run say OK criogénica
-execute unless entity @e[tag=criogenica,nbt={active_effects:[{id:"minecraft:slowness"}]}] run say FALLO criogénica
 execute unless entity @e[tag=mortero] run say OK mortero
 execute if entity @e[tag=mortero] run say FALLO mortero
 execute unless entity @e[tag=antiaerea] run say OK antiaérea

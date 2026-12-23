@@ -27,6 +27,23 @@ Cada cambio se compila solo con GitHub Actions. El último .jar está en la rele
 - Con un dínamo y un motor juntos se pierde la mitad de la energía, así que no hay energía infinita.
 - Receta: 4 casings de andesita en las esquinas, 3 lingotes de cobre, 1 redstone y un eje en el centro.
 
+## Voltaje: Defensa (el segundo mod)
+En la carpeta `defensa/` hay otro mod aparte, **Voltaje: Defensa** (`voltaje_defensa-*.jar`), para defender la base. Necesita
+Create: Voltaje, usa su misma energía y tiene su propia pestaña del creativo.
+
+- **Núcleo de la base**: atrae oleadas de enemigos (cada noche, con el botón de su pantalla o con redstone). Cada oleada es
+  más dura, y cada 5 llega el **Coloso de asedio**. Si las superas deja el botín encima.
+- **Torretas**: ametralladora, lanzallamas (biocombustible o gasolina), mortero, criogénica y antiaérea. Aceptan mejoras de
+  daño, y las de velocidad, área y eficiencia de Voltaje.
+- **Fábrica de munición**: balas, proyectiles y misiles.
+- **Barreras**: muro blindado (se agrieta, se repara con un lingote), puerta blindada, alambrada eléctrica y tres minas.
+- **Radar de base** y **Centro de mando** para verlo y manejarlo todo.
+
+El código está en `defensa/src/main/java/com/voltaje/defensa/`. Las texturas, sonidos y datos se hacen con
+`herramientas/texturas/arte_defensa.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
+`herramientas/datos_defensa.py` y `herramientas/ponder/estructuras_defensa.py`; `herramientas/validar_defensa.py` revisa que no
+falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`).
+
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").
 2. **IntelliJ IDEA Community**: https://www.jetbrains.com/idea/download

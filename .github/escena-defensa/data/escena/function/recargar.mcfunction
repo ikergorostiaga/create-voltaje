@@ -1,0 +1,21 @@
+data merge block 0 -60 0 {Energy:40000,Items:{Size:1,Items:[{Slot:0,id:"voltaje_defensa:balas",count:64}]}}
+data merge block 3 -60 0 {Energy:40000,Combustible:{Fluid:{id:"voltaje:gasolina",amount:6000}}}
+data merge block 6 -60 0 {Energy:80000,Items:{Size:1,Items:[{Slot:0,id:"voltaje_defensa:proyectil_mortero",count:64}]}}
+data merge block 9 -60 0 {Energy:60000}
+data merge block 12 -60 0 {Energy:100000,Items:{Size:1,Items:[{Slot:0,id:"voltaje_defensa:misil",count:64}]}}
+data merge block 15 -60 0 {Energy:60000,Vida:150}
+data merge block 18 -60 0 {Energy:20000}
+data merge block 21 -60 0 {Energy:20000}
+data merge block 24 -60 0 {Energy:100000,Items:{Size:6,Items:[{Slot:0,id:"minecraft:iron_ingot",count:64},{Slot:1,id:"minecraft:gunpowder",count:64}]}}
+data merge block 13 -60 20 {Energy:4000}
+data merge block 14 -60 20 {Energy:4000}
+data merge block 15 -60 20 {Energy:4000}
+data merge block 16 -60 20 {Energy:4000}
+data merge block 17 -60 20 {Energy:4000}
+data merge block 21 -60 20 {Energy:10000}
+data merge block 60 -60 0 {Energy:40000,Items:{Size:1,Items:[{Slot:0,id:"voltaje_defensa:balas",count:64}]}}
+data merge block 64 -60 0 {Energy:40000,Combustible:{Fluid:{id:"voltaje:gasolina",amount:6000}}}
+data merge block 68 -60 0 {Energy:60000}
+data merge block 72 -60 0 {Energy:100000,Items:{Size:1,Items:[{Slot:0,id:"voltaje_defensa:misil",count:64}]}}
+data merge block 76 -60 0 {Energy:80000,Items:{Size:1,Items:[{Slot:0,id:"voltaje_defensa:proyectil_mortero",count:64}]}}
+schedule function escena:recargar 10s
