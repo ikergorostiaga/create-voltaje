@@ -30,8 +30,8 @@ public class SenueloRenderer implements BlockEntityRenderer<SenueloBlockEntity> 
     public void render(SenueloBlockEntity be, float pt, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
         if (be.getLevel() == null || !be.getBlockState().hasProperty(BloqueConBE.ACTIVA) || !be.getBlockState().getValue(BloqueConBE.ACTIVA))
             return;
-        float t = be.getLevel().getGameTime() % 72000 + pt;
-        float desde = be.getLevel().getGameTime() - be.getGolpe() + pt;
+        float t = be.tiempo(pt);
+        float desde = be.edadGolpe(pt);
         boolean golpeado = desde >= 0 && desde < 6;
         // un parpadeo de vez en cuando, y muy fuerte cuando le pegan
         float al = 0.3f + 0.04f * Mth.sin(t * 0.4f);

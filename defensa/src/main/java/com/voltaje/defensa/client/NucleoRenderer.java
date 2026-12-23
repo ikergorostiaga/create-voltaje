@@ -22,7 +22,7 @@ public class NucleoRenderer implements BlockEntityRenderer<NucleoBlockEntity> {
 
     @Override
     public void render(NucleoBlockEntity be, float pt, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
-        float t = be.getLevel() == null ? 0 : be.getLevel().getGameTime() % 72000 + pt;
+        float t = be.tiempo(pt);
         boolean guerra = be.enCurso();
         boolean rojo = guerra || be.getVida() < NucleoBlockEntity.VIDA_MAX / 4;
         float vel = guerra ? 6 : 1.5f;

@@ -89,8 +89,10 @@ for n in $(seq 1 9) $(seq 21 32) $(seq 10 18) $(seq 36 40) 19 20; do
       [ $k -eq 0 ] && foto "19_inventario"
       K=$(printf '%02d' $k)
       xdotool keydown w; sleep 4; xdotool keyup w
-      for t in 1 2 3 4 5 6 7; do sleep 5; foto "20_ponder${K}_$t"; done
+      for t in 1 2 3 4 5; do sleep 5; foto "20_ponder${K}_$t"; done
     done
+    # con Ponder abierto el juego está en pausa: se deja en el inventario para que siga
+    inventario
     fi
   elif [ $n -eq 20 ]; then
     # las pestañas del creativo: botón de página y luego cada pestaña de la fila de arriba

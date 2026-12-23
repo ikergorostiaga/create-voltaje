@@ -25,7 +25,7 @@ public class CanonPesadoRenderer implements BlockEntityRenderer<CanonPesadoBlock
     @Override
     public void render(CanonPesadoBlockEntity be, float pt, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
         float giro = Mth.lerp(pt, be.giroAntes, be.giro), incl = Mth.lerp(pt, be.inclinacionAntes, be.inclinacion);
-        float edad = be.getLevel() == null ? 1000 : be.getLevel().getGameTime() - be.getUltimoDisparo() + pt;
+        float edad = be.edadDisparo(pt);
         if (edad < 0)
             edad = 1000;
         // la luz de arriba: el bloque de dentro está tapado por el propio cañón

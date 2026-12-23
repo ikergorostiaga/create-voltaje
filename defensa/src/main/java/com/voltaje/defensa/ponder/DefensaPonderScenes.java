@@ -409,7 +409,7 @@ public class DefensaPonderScenes {
         CreateSceneBuilder scene = empezar(builder, util);
         scene.title("torreta_reparadora", "Muros siempre enteros con la Torreta reparadora");
         mostrar(scene, util);
-        BlockPos t = util.grid().at(3, 1, 3), roto = util.grid().at(1, 1, 1);
+        BlockPos t = util.grid().at(3, 1, 1), roto = util.grid().at(1, 1, 3);
         encender(scene, t);
         texto(scene, "La Torreta reparadora no ataca: busca muros blindados agrietados a menos de 12 bloques y los arregla", util.vector().topOf(t), true);
         apuntar(scene, t, util.vector().centerOf(roto));

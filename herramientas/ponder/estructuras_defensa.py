@@ -46,10 +46,10 @@ e10.build('fabrica_municion', 3, {(2, 1, 3): bat('north'), (2, 1, 2): d('fabrica
 # ------------------------------------------------------------ 0.2.0
 for t in ('torreta_francotiradora', 'torreta_sonica', 'torreta_tripulada', 'hangar_dron', 'senuelo'):
     e10.build(t, 4 if t != 'torreta_tripulada' else 5, {(2, 1, 3): bat('north'), (2, 1, 2): d(t)})
-b = {(3, 1, 4): bat('north'), (3, 1, 3): d('torreta_reparadora')}
+b = {(4, 1, 1): bat('west'), (3, 1, 1): d('torreta_reparadora')}
 for x in range(3):
     for y in (1, 2):
-        b[(x, y, 1)] = ('voltaje_defensa:muro_blindado', {'grietas': '3' if (x, y) == (1, 1) else '0'})
+        b[(x, y, 3)] = ('voltaje_defensa:muro_blindado', {'grietas': '3' if (x, y) == (1, 1) else '0'})
 e10.build('torreta_reparadora', 4, b)
 b = {(1 + i % 3, 1, 1 + i // 3): ('voltaje_defensa:base_canon', {'pieza': '9'}) for i in range(9)}
 b[(2, 2, 2)] = d('canon_pesado'); b[(2, 1, 4)] = bat('north')

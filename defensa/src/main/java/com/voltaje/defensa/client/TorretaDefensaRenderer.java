@@ -58,7 +58,7 @@ public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntit
     public void render(T be, float pt, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
         float giro = Mth.lerp(pt, be.giroAntes, be.giro);
         float incl = Mth.lerp(pt, be.inclinacionAntes, be.inclinacion);
-        float edad = be.getLevel() == null ? 1000 : be.getLevel().getGameTime() - be.getUltimoDisparo() + pt;
+        float edad = be.edadDisparo(pt);
         if (edad < 0)
             edad = 1000;
         float eje = (float) be.alturaPivote();
@@ -83,7 +83,7 @@ public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntit
 
         if (be instanceof AmetralladoraBlockEntity) {
             // los cañones dan vueltas mientras dispara y se van parando
-            float vuelta = be.getLevel() == null ? 0 : edad < 30 ? (be.getLevel().getGameTime() % 3600 + pt) * 40f : 0;
+            float vuelta = edad < 30 ? be.tiempo(pt) % 3600 * 40f : 0;
             ms.pushPose();
             ms.translate(0.5, eje, 0.5);
             ms.mulPose(Axis.ZP.rotationDegrees(vuelta));

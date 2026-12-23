@@ -66,7 +66,9 @@ public abstract class TorretaBase extends MaquinaGranja {
     private String nombreDueno = "";
 
     /** Solo en el cliente: cuándo disparó por última vez y hacia dónde mira la cabeza (en radianes). */
-    private long ultimoDisparo = -1000;
+    private int ultimoDisparo = -1000;
+    /** Ticks de este bloque en el juego del jugador. La hora del mundo no vale: en Ponder está parada. */
+    private int reloj = 0;
     private int municionCliente = 0;
     public float giro, giroAntes, inclinacion, inclinacionAntes;
     /** Solo en las escenas de Ponder: a dónde apunta (allí no hay enemigos de verdad). */
@@ -212,9 +214,10 @@ public abstract class TorretaBase extends MaquinaGranja {
         super.tick();
         if (level == null)
             return;
-        if (level.isClientSide)
+        if (level.isClientSide) {
+            reloj++;
             apuntarCliente();
-        else
+        } else
             calcularEstado();
     }
 
@@ -280,7 +283,7 @@ public abstract class TorretaBase extends MaquinaGranja {
         if (id != 1)
             return super.triggerEvent(id, param);
         if (level != null && level.isClientSide)
-            ultimoDisparo = level.getGameTime();
+            ultimoDisparo = reloj;
         return true;
     }
 
@@ -293,7 +296,7 @@ public abstract class TorretaBase extends MaquinaGranja {
     /** Para las escenas de Ponder: dibuja un disparo. */
     public void demoDisparar() {
         if (level != null)
-            ultimoDisparo = level.getGameTime();
+            ultimoDisparo = reloj;
     }
 
     /** El sitio al que apunta, o null (para dibujar los rayos y las balas). */
@@ -303,8 +306,13 @@ public abstract class TorretaBase extends MaquinaGranja {
         return e != null ? e.getPosition(pt).add(0, e.getBbHeight() / 2, 0) : demo;
     }
 
-    public long getUltimoDisparo() {
-        return ultimoDisparo;
+    public float tiempo(float pt) {
+        return reloj + pt;
+    }
+
+    /** Cuántos ticks hace del último disparo. */
+    public float edadDisparo(float pt) {
+        return reloj - ultimoDisparo + pt;
     }
 
     private void calcularEstado() {

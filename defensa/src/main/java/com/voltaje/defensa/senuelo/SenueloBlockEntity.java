@@ -42,7 +42,9 @@ public class SenueloBlockEntity extends SmartBlockEntity implements IHaveGoggleI
     private final MotorEnergyStorage energy = new MotorEnergyStorage(50_000, 5_000);
     private boolean encendido = true;
     /** Solo en el cliente: cuándo le dieron el último golpe (el holograma parpadea). */
-    private long golpe = -100;
+    private int golpe = -100;
+    /** Ticks de este bloque en el juego del jugador (la hora del mundo está parada en Ponder). */
+    private int reloj = 0;
 
     public SenueloBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -89,8 +91,10 @@ public class SenueloBlockEntity extends SmartBlockEntity implements IHaveGoggleI
     @Override
     public void tick() {
         super.tick();
-        if (level == null || level.isClientSide)
+        if (level == null || level.isClientSide) {
+            reloj++;
             return;
+        }
         boolean on = encendido && !level.hasNeighborSignal(worldPosition) && energy.getEnergyStored() >= FE_POR_TICK;
         if (on)
             energy.consume(FE_POR_TICK);
@@ -118,12 +122,17 @@ public class SenueloBlockEntity extends SmartBlockEntity implements IHaveGoggleI
         if (id != 1)
             return super.triggerEvent(id, param);
         if (level != null)
-            golpe = level.getGameTime();
+            golpe = reloj;
         return true;
     }
 
-    public long getGolpe() {
-        return golpe;
+    public float tiempo(float pt) {
+        return reloj + pt;
+    }
+
+    /** Cuántos ticks hace del último golpe. */
+    public float edadGolpe(float pt) {
+        return reloj - golpe + pt;
     }
 
     @Override

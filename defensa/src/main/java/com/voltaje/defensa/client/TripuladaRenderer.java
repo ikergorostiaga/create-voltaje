@@ -33,7 +33,7 @@ public class TripuladaRenderer implements BlockEntityRenderer<TripuladaBlockEnti
             giro = (180 - p.getViewYRot(pt)) * Mth.DEG_TO_RAD;
             incl = -p.getViewXRot(pt) * Mth.DEG_TO_RAD;
         }
-        float edad = be.getLevel() == null ? 1000 : be.getLevel().getGameTime() - be.getUltimoDisparo() + pt;
+        float edad = be.edadDisparo(pt);
         if (edad < 0)
             edad = 1000;
         float eje = (float) be.alturaPivote();

@@ -88,6 +88,8 @@ public class NucleoBlockEntity extends SmartBlockEntity
     private int porSalir = 0, total = 0, tiempo = 0, sinSitio = 0;
     /** Los jefes que aún no han salido (los bits de {@link Oleadas#COLOSO} y {@link Oleadas#DIRIGIBLE}). */
     private int faltanJefes = 0;
+    /** Ticks de este bloque en el juego del jugador. */
+    private int reloj = 0;
     private double rumbo = 0;
     private long ultimaNoche = -1;
     private boolean conRedstone = false;
@@ -136,8 +138,10 @@ public class NucleoBlockEntity extends SmartBlockEntity
     @Override
     public void tick() {
         super.tick();
-        if (!(level instanceof ServerLevel server))
+        if (!(level instanceof ServerLevel server)) {
+            reloj++;
             return;
+        }
         if (enCurso)
             tiempo++;
         if (Math.floorMod(level.getGameTime() + worldPosition.hashCode(), 20) == 0)
@@ -476,6 +480,11 @@ public class NucleoBlockEntity extends SmartBlockEntity
 
     public int getSuperadas() {
         return superadas;
+    }
+
+    /** Para las animaciones: la hora del mundo está parada en Ponder. */
+    public float tiempo(float pt) {
+        return reloj + pt;
     }
 
     public int getVida() {
