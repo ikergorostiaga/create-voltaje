@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ANA",
+    "XTX",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "N": {
+      "item": "voltaje:antena"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "T": {
+      "item": "voltaje:tableta"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:silo_misiles",
+    "count": 1
+  }
+}

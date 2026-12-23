@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FFF",
+    "AAA",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:iron_bars"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:rejilla_blindada",
+    "count": 8
+  }
+}

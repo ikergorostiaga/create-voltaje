@@ -31,7 +31,7 @@ todo = '\n'.join(java.values())
 fuente = next(t for p, t in java.items() if p.endswith('DefensaBlocks.java'))
 bloques = set(re.findall(r'(?:\.block|torreta|aparato|mina)\(\s*"([a-z0-9_]+)"', fuente))
 fuente = next(t for p, t in java.items() if p.endswith('DefensaItems.java'))
-objetos = set(re.findall(r'(?:\.item|= texto)\("([a-z0-9_]+)"', fuente))
+objetos = set(re.findall(r'(?:\.item|= texto|= granada|= misil)\("([a-z0-9_]+)"', fuente))
 registro = next(t for p, t in java.items() if p.endswith('DefensaRegistro.java'))
 sonidos = set(re.findall(r'sonido\("([a-z0-9_]+)"\)', registro))
 entidades = set(re.findall(r'ENTIDADES\.register\("([a-z0-9_]+)"', registro))
@@ -90,14 +90,16 @@ def modelo(ref, de):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {'muro_blindado': 4, 'puerta_blindada': 32, 'mina_explosiva': 1, 'mina_humo': 1, 'base_canon': 10, 'campo_energia': 8, 'porton_blindado': 96}
+ESTADOS = {'muro_blindado': 4, 'puerta_blindada': 32, 'mina_explosiva': 1, 'mina_humo': 1, 'base_canon': 10, 'campo_energia': 8, 'porton_blindado': 96, 'aspillera': 4,
+           'camara_vigilancia': 12, 'monitor_camaras': 8, 'carcasa_silo': 65, 'compuerta_silo': 4, 'silo_misiles': 16, 'cristal_blindado': 1,
+           'trampilla_blindada': 16, 'rejilla_blindada': 0}
 SIN_OBJETO = {'campo_energia'}
 for n in sorted(bloques):
     d = cargar(os.path.join(A, 'blockstates', n + '.json'))
     v = d.get('variants', {})
     if len(v) != ESTADOS.get(n, 2):
         err(f'{n}: {len(v)} variantes, tendrían que ser {ESTADOS.get(n, 2)}')
-    for m in v.values():
+    for m in list(v.values()) + [p['apply'] for p in d.get('multipart', [])]:
         modelo(m['model'], n)
     if n not in SIN_OBJETO and not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'blocks', n + '.json')):
         err(f'falta botín de {n}')
@@ -116,7 +118,7 @@ for n in re.findall(r'"([a-z0-9_]+)"', partials):
 for p in set(re.findall(r'"(textures/[a-z0-9_/]+\.png)"', todo)):
     if not os.path.exists(os.path.join(A, p)):
         err(f'falta {p} (la nombra el código)')
-for n in re.findall(r'\("((?:torreta|fabrica|canon)_[a-z_]+)"', next(t for p, t in java.items() if p.endswith('TipoDefensa.java'))):
+for n in re.findall(r'\("((?:torreta|fabrica|canon|cuartel)_[a-z_]+)"', next(t for p, t in java.items() if p.endswith('TipoDefensa.java'))):
     if not os.path.exists(os.path.join(A, 'textures', 'gui', n + '.png')):
         err(f'falta la pantalla {n}.png')
 
@@ -153,7 +155,7 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio'} - SIN_OBJETO):
+for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio', 'baliza_refuerzos', 'placa_nucleo', 'medalla_defensor'} - SIN_OBJETO):
     if not n.endswith('_spawn_egg'):
         err(f'{n} no tiene receta')
 for n in re.findall(r'DefensaLogros\.dar\(\w+, "([a-z0-9_]+)"', todo):

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AUA",
+    "UTU",
+    "HXH"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "U": {
+      "item": "voltaje:lingote_uranio"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:misil_nuclear",
+    "count": 1
+  }
+}

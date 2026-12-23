@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:oleada_10",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:medalla_defensor"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.pesadilla.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.pesadilla.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

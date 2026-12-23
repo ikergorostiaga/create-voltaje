@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "XCX",
+    "HHH",
+    "ABA"
+  ],
+  "key": {
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "voltaje:cargador"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:estacion_blindada",
+    "count": 1
+  }
+}

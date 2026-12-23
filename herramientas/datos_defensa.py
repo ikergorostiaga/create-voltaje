@@ -38,8 +38,11 @@ etiqueta('minecraft/tags/damage_type/bypasses_armor.json', propio('perforante'))
 TORRETAS = ['torreta_ametralladora', 'torreta_lanzallamas', 'torreta_mortero', 'torreta_criogenica', 'torreta_antiaerea']
 NUEVAS = ['torreta_francotiradora', 'torreta_sonica', 'torreta_reparadora', 'torreta_tripulada', 'canon_pesado']
 MINAS = ['mina_explosiva', 'mina_electrica', 'mina_humo']
+NUEVAS3 = ['torreta_tren', 'cuartel_robots', 'silo_misiles', 'carcasa_silo', 'compuerta_silo', 'estacion_blindada', 'camara_vigilancia', 'monitor_camaras']
+BUNKER = ['cristal_blindado', 'aspillera', 'rejilla_blindada', 'trampilla_blindada']
+GRANADAS = ['granada_explosiva', 'granada_congelante', 'granada_electrica', 'granada_gravedad']
 MAQUINAS = ['nucleo_base', 'radar_base', 'centro_mando', 'fabrica_municion', 'hangar_dron', 'senuelo', 'poste_energia', 'pinchos_electricos', 'base_canon'] + TORRETAS + NUEVAS
-NORMALES = MAQUINAS + ['muro_blindado', 'alambrada_electrica', 'porton_blindado'] + MINAS
+NORMALES = MAQUINAS + ['muro_blindado', 'alambrada_electrica', 'porton_blindado'] + MINAS + NUEVAS3 + BUNKER
 SOBREVIVE = [{'condition': 'minecraft:survives_explosion'}]
 
 
@@ -75,13 +78,28 @@ escribir(f'{MOD}/loot_table/entities/escudero.json', {'type': 'minecraft:entity'
     {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'voltaje:lingote_acero', 'functions': cantidad(0, 2)}]},
     {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'voltaje:circuito', 'functions': cantidad(0, 1)}]}]})
 
+
+
+def suelta(entidad, *cosas):
+    """cosas: (objeto, mínimo, máximo)"""
+    escribir(f'{MOD}/loot_table/entities/{entidad}.json', {'type': 'minecraft:entity', 'pools': [
+        {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': o if ':' in o else f'{MOD}:{o}', 'functions': cantidad(a, b)}]} for o, a, b in cosas]})
+
+
+suelta('medico_asedio', ('minecraft:golden_apple', 0, 1), ('voltaje:circuito', 0, 1), ('chatarra_asedio', 0, 1))
+suelta('saboteador', ('minecraft:ender_pearl', 0, 2), ('voltaje:circuito', 0, 2))
+suelta('gusano_acero', ('chatarra_asedio', 16, 26), ('mejora_dano', 1, 2), ('voltaje:bloque_acero', 2, 4), ('minecraft:diamond', 1, 3))
+suelta('soldado_robot', ('voltaje:lingote_acero', 1, 3))
+
 # ------------------------------------------------------------ etiquetas
 etiqueta('minecraft/tags/block/mineable/pickaxe.json', propio(*NORMALES, 'puerta_blindada'))
-etiqueta('minecraft/tags/block/needs_iron_tool.json', propio('muro_blindado', 'puerta_blindada', 'nucleo_base', 'porton_blindado', *TORRETAS, *NUEVAS))
+etiqueta('minecraft/tags/block/needs_iron_tool.json', propio('muro_blindado', 'puerta_blindada', 'nucleo_base', 'porton_blindado', *TORRETAS, *NUEVAS, *BUNKER, 'silo_misiles', 'carcasa_silo', 'compuerta_silo', 'torreta_tren'))
 etiqueta('minecraft/tags/block/doors.json', propio('puerta_blindada'))
 etiqueta('minecraft/tags/item/doors.json', propio('puerta_blindada'))
+etiqueta('minecraft/tags/block/trapdoors.json', propio('trampilla_blindada'))
+etiqueta('minecraft/tags/item/trapdoors.json', propio('trampilla_blindada'))
 # así el matadero de Voltaje y otros mods lo tratan como un jefe
-etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio', 'dirigible'))
+etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio', 'dirigible', 'gusano_acero'))
 
 
 # ------------------------------------------------------------ recetas
@@ -138,6 +156,34 @@ forma('senuelo', [' G ', 'LXL', 'ABA'], {'G': 'minecraft:armor_stand', 'L': 'min
 forma('bala_perforante', ['A', 'G', 'L'], {'A': ACE, 'G': POL, 'L': LAT}, 'equipment', 2)
 forma('obus', [' A ', 'GGG', ' L '], {'A': ACE, 'G': POL, 'L': LAT}, 'equipment')
 
+# 0.3.0
+FER, OBS, TNT = 'minecraft:iron_bars', 'minecraft:obsidian', 'minecraft:tnt'
+forma('granada_explosiva', [' L ', 'HTH', ' H '], {'L': 'minecraft:lever', 'H': HIE, 'T': TNT}, 'equipment', 4)
+forma('granada_congelante', [' L ', 'HTH', ' H '], {'L': 'minecraft:lever', 'H': HIE, 'T': 'minecraft:packed_ice'}, 'equipment', 4)
+forma('granada_electrica', [' L ', 'HTH', ' R '], {'L': 'minecraft:lever', 'H': HIE, 'T': BOB, 'R': 'minecraft:redstone_block'}, 'equipment', 4)
+forma('granada_gravedad', [' L ', 'HTH', ' X '], {'L': 'minecraft:lever', 'H': HIE, 'T': 'minecraft:ender_pearl', 'X': CIR}, 'equipment', 2)
+forma('escudo_electrico', ['AXA', 'AEA', ' B '], {'A': ACE, 'X': CIR, 'E': 'minecraft:shield', 'B': 'voltaje:bateria_portatil'}, 'equipment')
+forma('cristal_blindado', ['GAG', 'GOG', 'GAG'], {'G': 'minecraft:glass', 'A': ACE, 'O': OBS}, 'building', 8)
+forma('aspillera', ['MFM'], {'M': f'{MOD}:muro_blindado', 'F': FER}, 'building', 2)
+forma('rejilla_blindada', ['FFF', 'AAA', 'FFF'], {'F': FER, 'A': ACE}, 'building', 8)
+forma('trampilla_blindada', ['HAH', 'HAH'], {'H': HIE, 'A': ACE}, n=2)
+forma('estacion_blindada', ['XCX', 'HHH', 'ABA'], {'X': CIR, 'C': 'voltaje:cargador', 'H': HIE, 'A': ACE, 'B': BAT})
+forma('mecha', ['GXM', 'PRP', 'ABA'], {'G': f'{MOD}:torreta_ametralladora', 'X': CIR, 'M': f'{MOD}:torreta_antiaerea', 'P': 'create:precision_mechanism',
+                                       'R': 'voltaje:robot_ayudante', 'A': 'voltaje:bloque_acero', 'B': BAT}, 'equipment')
+forma('tanque', ['ATA', 'BCB', 'OOO'], {'A': 'voltaje:bloque_acero', 'T': f'{MOD}:torreta_tripulada', 'B': BAT, 'C': 'voltaje:coche_electrico',
+                                        'O': 'create:belt_connector'}, 'equipment')
+forma('camara_vigilancia', [' H ', 'GXC'], {'H': HIE, 'G': 'minecraft:amethyst_shard', 'X': CIR, 'C': CAB}, n=2)
+forma('monitor_camaras', ['GGG', 'XPX', 'ACA'], {'G': 'minecraft:glass_pane', 'X': CIR, 'P': 'voltaje:pantalla_led', 'A': ACE, 'C': CAB})
+forma('cuartel_robots', ['HXH', 'PRP', 'ABA'], {'H': HIE, 'X': CIR, 'P': 'create:mechanical_arm', 'R': 'voltaje:robot_ayudante', 'A': ACE, 'B': BAT})
+forma('plano_patrulla', ['T', 'P', 'X'], {'T': 'minecraft:blue_dye', 'P': 'minecraft:paper', 'X': CIR}, 'equipment')
+forma('carcasa_silo', ['CAC', 'AIA', 'CAC'], {'C': 'minecraft:gray_concrete', 'A': ACE, 'I': 'minecraft:iron_block'}, 'building', 8)
+forma('compuerta_silo', ['PAP', 'HEH', 'PAP'], {'P': 'minecraft:piston', 'A': ACE, 'H': HIE, 'E': 'create:cogwheel'})
+forma('silo_misiles', ['ANA', 'XTX', 'ABA'], {'A': ACE, 'N': 'voltaje:antena', 'X': CIR, 'T': 'voltaje:tableta', 'B': BAT})
+forma('misil_explosivo', [' A ', 'TTT', 'HXH'], {'A': ACE, 'T': TNT, 'H': HIE, 'X': CIR}, 'equipment')
+forma('misil_incendiario', [' A ', 'FTF', 'HXH'], {'A': ACE, 'F': 'minecraft:fire_charge', 'T': TNT, 'H': HIE, 'X': CIR}, 'equipment')
+forma('misil_nuclear', ['AUA', 'UTU', 'HXH'], {'A': ACE, 'U': 'voltaje:lingote_uranio', 'T': TNT, 'H': HIE, 'X': CIR}, 'equipment')
+forma('torreta_tren', [' T ', 'LXL', ' C '], {'T': f'{MOD}:torreta_ametralladora', 'L': LAT, 'X': CIR, 'C': 'create:railway_casing'})
+
 # ------------------------------------------------------------ logros
 TIENE = 'tiene'
 LOGROS = [
@@ -185,6 +231,35 @@ LOGROS = [
      ('Fabrica el hangar del dron centinela', 'Craft the sentry drone hangar'), ['hangar_dron']),
     ('senuelo', 'minas', 'senuelo', 'task', ('Por aquí, tontos', 'Over Here, Fools'),
      ('Fabrica un señuelo', 'Craft a decoy'), ['senuelo']),
+    # 0.3.0
+    ('granadas', 'minas', 'granada_explosiva', 'task', ('¡Granada va!', 'Fire in the Hole!'),
+     ('Fabrica las cuatro granadas', 'Craft all four grenades'), GRANADAS),
+    ('escudo', 'tripulada', 'escudo_electrico', 'task', ('Devuélvelo a su dueño', 'Return to Sender'),
+     ('Devuelve un disparo con el escudo eléctrico', 'Reflect a shot with the electric shield'), None),
+    ('mecha', 'tripulada', 'mecha', 'goal', ('Más grande que tú', 'Bigger Than You'),
+     ('Fabrica un mecha', 'Craft a mech'), ['mecha']),
+    ('tanque', 'mecha', 'tanque', 'goal', ('Aparca donde quieras', 'Park Anywhere'),
+     ('Fabrica un tanque', 'Craft a tank'), ['tanque']),
+    ('camaras', 'radar', 'camara_vigilancia', 'task', ('Sonríe a la cámara', 'Smile for the Camera'),
+     ('Fabrica una cámara y su monitor', 'Craft a camera and its monitor'), ['camara_vigilancia', 'monitor_camaras']),
+    ('bunker', 'muralla', 'aspillera', 'task', ('A cubierto', 'Take Cover'),
+     ('Fabrica las cuatro piezas de búnker', 'Craft all four bunker pieces'), BUNKER),
+    ('peloton', 'mando', 'cuartel_robots', 'goal', ('¡Firmes!', 'Attention!'),
+     ('Ten cuatro soldados robot en un cuartel', 'Have four robot soldiers in one barracks'), None),
+    ('torreta_tren', 'fabrica', 'torreta_tren', 'task', ('Tren blindado', 'Armored Train'),
+     ('Fabrica una torreta para trenes', 'Craft a train turret'), ['torreta_tren']),
+    ('noche_especial', 'primera_oleada', 'medico_asedio_spawn_egg', 'task', ('Mala noche', 'Rough Night'),
+     ('Supera una noche especial', 'Survive a special night'), None),
+    ('tienda', 'primera_oleada', 'baliza_refuerzos', 'task', ('Chatarrero', 'Scrap Dealer'),
+     ('Compra algo en la tienda del núcleo', 'Buy something from the core shop'), None),
+    ('gusano', 'coloso', 'gusano_acero_spawn_egg', 'challenge', ('Pesca mayor', 'Big Game Fishing'),
+     ('Derrota al Gusano de acero', 'Defeat the Steel Worm'), 'gusano_acero'),
+    ('pesadilla', 'oleada_10', 'medalla_defensor', 'challenge', ('Dulces sueños', 'Sweet Dreams'),
+     ('Supera una oleada en Pesadilla', 'Survive a wave on Nightmare'), None),
+    ('misil_silo', 'canon_pesado', 'silo_misiles', 'goal', ('Diez, nueve, ocho...', 'Ten, Nine, Eight...'),
+     ('Lanza un misil desde un silo', 'Launch a missile from a silo'), None),
+    ('misil_nuclear', 'misil_silo', 'misil_nuclear', 'challenge', ('Me he convertido en la muerte', 'Now I Am Become Death'),
+     ('Lanza un misil nuclear', 'Launch a nuclear missile'), None),
 ]
 
 
@@ -266,6 +341,56 @@ NOMBRES = {
     'entity.coloso_asedio': ('Coloso de asedio', 'Siege Colossus'),
     'entity.proyectil_mortero': ('Proyectil de mortero', 'Mortar Shell'),
     'entity.misil': ('Misil', 'Missile'),
+    # 0.3.0
+    'block.torreta_tren': ('Torreta para trenes', 'Train Turret'),
+    'block.cuartel_robots': ('Cuartel de robots', 'Robot Barracks'),
+    'block.silo_misiles': ('Silo de misiles', 'Missile Silo'),
+    'block.carcasa_silo': ('Carcasa del silo', 'Silo Casing'),
+    'block.compuerta_silo': ('Compuerta del silo', 'Silo Hatch'),
+    'block.estacion_blindada': ('Estación blindada', 'Armored Station'),
+    'block.camara_vigilancia': ('Cámara de vigilancia', 'Security Camera'),
+    'block.monitor_camaras': ('Monitor de cámaras', 'Camera Monitor'),
+    'block.cristal_blindado': ('Cristal blindado', 'Armored Glass'),
+    'block.aspillera': ('Aspillera', 'Embrasure'),
+    'block.rejilla_blindada': ('Rejilla blindada', 'Armored Grate'),
+    'block.trampilla_blindada': ('Trampilla blindada', 'Armored Trapdoor'),
+    'item.granada_explosiva': ('Granada explosiva', 'Frag Grenade'),
+    'item.granada_congelante': ('Granada congelante', 'Freeze Grenade'),
+    'item.granada_electrica': ('Granada eléctrica', 'Shock Grenade'),
+    'item.granada_gravedad': ('Granada de gravedad', 'Gravity Grenade'),
+    'item.escudo_electrico': ('Escudo eléctrico', 'Electric Shield'),
+    'item.mecha': ('Mecha', 'Mech'),
+    'item.tanque': ('Tanque', 'Tank'),
+    'item.plano_patrulla': ('Plano de patrulla', 'Patrol Plan'),
+    'item.misil_explosivo': ('Misil explosivo', 'Explosive Missile'),
+    'item.misil_incendiario': ('Misil incendiario', 'Incendiary Missile'),
+    'item.misil_nuclear': ('Misil nuclear', 'Nuclear Missile'),
+    'item.baliza_refuerzos': ('Baliza de refuerzos', 'Reinforcement Beacon'),
+    'item.placa_nucleo': ('Placa de refuerzo', 'Core Plating'),
+    'item.medalla_defensor': ('Medalla del defensor', "Defender's Medal"),
+    'item.medico_asedio_spawn_egg': ('Generar Médico de asedio', 'Siege Medic Spawn Egg'),
+    'item.saboteador_spawn_egg': ('Generar Saboteador', 'Saboteur Spawn Egg'),
+    'item.gusano_acero_spawn_egg': ('Generar Gusano de acero', 'Steel Worm Spawn Egg'),
+    'entity.granada': ('Granada', 'Grenade'),
+    'entity.pozo_gravedad': ('Pozo de gravedad', 'Gravity Well'),
+    'entity.mecha': ('Mecha', 'Mech'),
+    'entity.tanque': ('Tanque', 'Tank'),
+    'entity.cohete': ('Cohete', 'Rocket'),
+    'entity.soldado_robot': ('Soldado robot', 'Robot Soldier'),
+    'entity.medico_asedio': ('Médico de asedio', 'Siege Medic'),
+    'entity.saboteador': ('Saboteador', 'Saboteur'),
+    'entity.gusano_acero': ('Gusano de acero', 'Steel Worm'),
+    'entity.meteorito': ('Meteorito', 'Meteorite'),
+    'entity.misil_silo': ('Misil', 'Missile'),
+    'entity.explosion_misil': ('Explosión', 'Explosion'),
+    'subtitles.gravedad': ('Un pozo de gravedad traga aire', 'Gravity well pulls'),
+    'subtitles.paso_mecha': ('Un mecha camina', 'Mech stomps'),
+    'subtitles.orugas': ('Un tanque avanza', 'Tank rolls'),
+    'subtitles.gusano': ('El Gusano de acero ruge', 'Steel Worm roars'),
+    'subtitles.alarma_silo': ('Suena la alarma del silo', 'Silo alarm wails'),
+    'subtitles.lanzamiento': ('Un misil despega del silo', 'Silo missile lifts off'),
+    'subtitles.estallido': ('Una explosión enorme', 'Huge explosion'),
+    'subtitles.nuclear': ('Una explosión nuclear', 'Nuclear explosion'),
     'subtitles.ametralladora': ('Una ametralladora dispara', 'Machine gun fires'),
     'subtitles.criogenica': ('Rayo helado', 'Cryo beam'),
     'subtitles.lanzallamas': ('Un lanzallamas ruge', 'Flamethrower roars'),
@@ -408,6 +533,54 @@ INGLES = {
         'The Driller comes from wave 7. It goes in a straight line and drills through everything, walls included',
         'The Shieldbearer, from wave 9, stops shots with its bubble. The Sniper goes through it',
         'Every 5 waves a boss comes: first a Colossus, then the War Airship, which bombs from the air']),
+    'silo_misiles': ('Building and using the Missile Silo', [
+        'The Silo is hollow: a 3x3 base, 4 to 6 blocks tall, with casing walls. The Missile Silo block goes in the middle of one side',
+        'And the hatch, in the middle of the top, under open sky',
+        'Load missiles with right-click or tubes: explosive, incendiary or nuclear. Each launch uses 100,000 FE',
+        'Its screen has a map: click the target, up to 512 blocks away, choose the warhead and press Launch',
+        'The explosive and incendiary ones only hurt enemies. The nuclear one hurts everyone and leaves radiation: stay over 50 blocks away',
+        'With "Break: yes" the missile opens a real crater. A redstone pulse launches it too']),
+    'vehiculos': ('The Mech, the Tank and their station', [
+        'Right-click the ground to place the Mech, and again on it to climb in. Sneak and right-click picks it up',
+        'Load it with bullets and missiles. Left click fires the machine gun and right click the rockets',
+        'On top of the Armored Station, or next to it, its battery charges and its armor gets repaired',
+        'The Tank is for two: the first one drives and the second one aims the cannon, which uses heavy shells. You can also do it all alone',
+        'The armor takes the hits, not you. If it runs out the vehicle breaks down but is not lost: repair it with steel']),
+    'cuartel_robots': ('Robot soldiers from the Barracks', [
+        'The Barracks builds robot soldiers: each uses 6 steel, 1 circuit and energy. It can have up to 4',
+        'With a Patrol Plan you mark the points by right-clicking the ground, up to 8. Then give it to the Barracks',
+        'They patrol that route and shoot the enemies they see. On the screen you can also put them on guard, or have them follow you',
+        'When they are low on health they go back for repairs. You can also do it yourself with steel in your hand']),
+    'camaras': ('Watching the base with cameras', [
+        'The camera goes on a wall, the ceiling or the floor. Name it in an anvil to tell it apart',
+        'Right-click the monitor to see live what every camera within 64 blocks sees',
+        'Switch cameras with the arrows and move them with the mouse. While you watch, your body stays where it was',
+        'If a camera sees an enemy its red light turns on, and the monitor gives a redstone signal']),
+    'granadas': ('The four grenades', [
+        'Throw them with right-click. They bounce, and go off after a second and a half or when they hit an enemy. They do not hurt you',
+        'The explosive one does a lot of damage within 4 blocks, without breaking anything',
+        'The freezing one leaves them stuck for 8 seconds',
+        'The shock one sends a spark to each enemy: it stuns them for a moment and weakens them',
+        'The gravity one pulls them to one point for 5 seconds and then goes off. Perfect before a mortar or a missile']),
+    'torreta_tren': ('An armed train', [
+        'The Train Turret works on the ground like the others, but also riding a train or anything that moves',
+        'On the move it uses no energy. It takes bullets from the chests and barrels the train carries',
+        'It fires at monsters within 24 blocks without the train having to stop']),
+    'bunker': ('Pieces for your bunker', [
+        'The Embrasure has a slit at eye level: you shoot from inside and nobody can get in',
+        'You can see through Armored Glass, and neither explosions nor Drillers break it',
+        'The Grate stops enemies but lets bullets and arrows through. Turrets see and shoot through it',
+        'The Trapdoor opens by hand or with redstone. Monsters cannot open it']),
+    'nucleo_tienda': ('Difficulty, special nights and shop', [
+        'On the Core screen you choose the level, from Easy to Nightmare. The harder, the more enemies and the better loot',
+        'From wave 3 a special night may come: fog, a meteor shower or a red moon. The Core warns you before',
+        'In the Shop you trade Siege Scrap for ammo, grenades and upgrades',
+        "The Reinforcement Beacon, the Core Plating and the Defender's Medal can only be found there"]),
+    'enemigos_nuevos': ('Medics, Saboteurs and the Steel Worm', [
+        'The Medic, from wave 6, heals the others from behind. Go for it first',
+        'The Saboteur, from wave 8, sneaks up almost invisible and turns off a turret for 15 seconds. Turrets only see it within 8 blocks',
+        'The Steel Worm is a boss that moves underground. When the earth shakes and dust comes out, get away: it comes up right there',
+        'You can only hurt it while it is out. Shoot it as it comes up and while it bites']),
 }
 java = open(os.path.join(JAVA, 'ponder', 'DefensaPonderScenes.java'), encoding='utf-8').read()
 escenas = re.findall(r'scene\.title\("([a-z0-9_]+)", "([^"]*)"\);(.*?)\n    }\n', java, re.S)

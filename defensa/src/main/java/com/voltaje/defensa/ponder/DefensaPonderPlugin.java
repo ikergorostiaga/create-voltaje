@@ -70,5 +70,24 @@ public class DefensaPonderPlugin implements PonderPlugin {
                 .addStoryBoard("hangar_dron", DefensaPonderScenes::dron);
         h.forComponents(DefensaBlocks.SENUELO)
                 .addStoryBoard("senuelo", DefensaPonderScenes::senuelo);
+        // 0.3.0
+        h.forComponents(DefensaBlocks.SILO, DefensaBlocks.CARCASA_SILO, DefensaBlocks.COMPUERTA_SILO, DefensaItems.MISIL_EXPLOSIVO, DefensaItems.MISIL_INCENDIARIO,
+                DefensaItems.MISIL_NUCLEAR).addStoryBoard("silo_misiles", DefensaPonderScenes::silo);
+        h.forComponents(DefensaBlocks.ESTACION, DefensaItems.MECHA, DefensaItems.TANQUE)
+                .addStoryBoard("vehiculos", DefensaPonderScenes::vehiculos);
+        h.forComponents(DefensaBlocks.CUARTEL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS)
+                .addStoryBoard("cuartel_robots", DefensaPonderScenes::cuartel);
+        h.forComponents(DefensaBlocks.CAMARA, DefensaBlocks.MONITOR)
+                .addStoryBoard("camaras", DefensaPonderScenes::camaras);
+        h.forComponents(DefensaItems.GRANADA_EXPLOSIVA, DefensaItems.GRANADA_CONGELANTE, DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD)
+                .addStoryBoard("granadas", DefensaPonderScenes::granadas);
+        h.forComponents(DefensaBlocks.TORRETA_TREN)
+                .addStoryBoard("torreta_tren", DefensaPonderScenes::tren);
+        h.forComponents(DefensaBlocks.ASPILLERA, DefensaBlocks.CRISTAL, DefensaBlocks.REJILLA, DefensaBlocks.TRAMPILLA)
+                .addStoryBoard("bunker", DefensaPonderScenes::bunker);
+        h.forComponents(DefensaBlocks.NUCLEO, DefensaItems.CHATARRA_ASEDIO, DefensaItems.PLACA_NUCLEO, DefensaItems.MEDALLA_DEFENSOR)
+                .addStoryBoard("nucleo_tienda", DefensaPonderScenes::tienda);
+        h.forComponents(DefensaBlocks.NUCLEO, DefensaItems.HUEVO_MEDICO, DefensaItems.HUEVO_SABOTEADOR, DefensaItems.HUEVO_GUSANO)
+                .addStoryBoard("enemigos_nuevos", DefensaPonderScenes::enemigosNuevos);
     }
 }

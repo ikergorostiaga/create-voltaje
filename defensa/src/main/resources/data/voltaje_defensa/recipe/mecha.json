@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GXM",
+    "PRP",
+    "ABA"
+  ],
+  "key": {
+    "G": {
+      "item": "voltaje_defensa:torreta_ametralladora"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "M": {
+      "item": "voltaje_defensa:torreta_antiaerea"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "R": {
+      "item": "voltaje:robot_ayudante"
+    },
+    "A": {
+      "item": "voltaje:bloque_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:mecha",
+    "count": 1
+  }
+}

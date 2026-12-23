@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PAP",
+    "HEH",
+    "PAP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "E": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:compuerta_silo",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "MFM"
+  ],
+  "key": {
+    "M": {
+      "item": "voltaje_defensa:muro_blindado"
+    },
+    "F": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:aspillera",
+    "count": 2
+  }
+}

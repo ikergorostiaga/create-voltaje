@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ATA",
+    "BCB",
+    "OOO"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:bloque_acero"
+    },
+    "T": {
+      "item": "voltaje_defensa:torreta_tripulada"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    },
+    "C": {
+      "item": "voltaje:coche_electrico"
+    },
+    "O": {
+      "item": "create:belt_connector"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:tanque",
+    "count": 1
+  }
+}

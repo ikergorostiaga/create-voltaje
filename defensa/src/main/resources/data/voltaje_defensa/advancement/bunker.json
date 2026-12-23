@@ -1,0 +1,74 @@
+{
+  "parent": "voltaje_defensa:muralla",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:aspillera"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.bunker.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.bunker.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cristal_blindado": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:cristal_blindado"
+          }
+        ]
+      }
+    },
+    "aspillera": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:aspillera"
+          }
+        ]
+      }
+    },
+    "rejilla_blindada": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:rejilla_blindada"
+          }
+        ]
+      }
+    },
+    "trampilla_blindada": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:trampilla_blindada"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cristal_blindado"
+    ],
+    [
+      "aspillera"
+    ],
+    [
+      "rejilla_blindada"
+    ],
+    [
+      "trampilla_blindada"
+    ]
+  ]
+}

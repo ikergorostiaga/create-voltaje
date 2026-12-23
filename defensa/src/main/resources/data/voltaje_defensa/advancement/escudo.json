@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:tripulada",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:escudo_electrico"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.escudo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.escudo.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

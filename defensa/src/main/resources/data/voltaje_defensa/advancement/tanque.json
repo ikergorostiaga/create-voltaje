@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:mecha",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:tanque"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.tanque.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.tanque.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tanque": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:tanque"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tanque"
+    ]
+  ]
+}

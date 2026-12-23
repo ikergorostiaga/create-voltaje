@@ -67,4 +67,31 @@ for x in range(5):
             b[(x, y, 2)] = ('voltaje_defensa:porton_blindado', {'axis': 'x', 'fase': 'cerrado', 'pieza': str(p)})
 e10.build('porton_blindado', 5, b)
 e10.build('pinchos_electricos', 4, {(2, 1, 3): bat('north'), **{(x, 1, 2): d('pinchos_electricos') for x in (1, 2, 3)}})
+
+# ------------------------------------------------------------ 0.3.0
+b = {(x, y, z): ('voltaje_defensa:carcasa_silo', {'parte': '64'}) for x in (1, 2, 3) for y in (1, 2, 3, 4) for z in (1, 2, 3)
+     if (x, z) != (2, 2) or y in (1, 4)}
+b[(2, 4, 2)] = ('voltaje_defensa:compuerta_silo', {'formada': 'false', 'abierta': 'false'})
+b[(2, 2, 1)] = d('silo_misiles', facing='north', formado='false'); b[(2, 1, 4)] = bat('north')
+e10.build('silo_misiles', 6, b)
+e10.build('vehiculos', 6, {(2, 1, 3): d('estacion_blindada'), (2, 1, 4): bat('north')})
+e10.build('cuartel_robots', 4, {(2, 1, 3): d('cuartel_robots'), (2, 1, 4): bat('north')})
+b = {(x, y, 3): muro for x in (0, 1, 2) for y in (1, 2, 3)}
+b.update({(1, 3, 2): d('camara_vigilancia', facing='north'), (3, 1, 2): d('monitor_camaras', facing='north'), (3, 1, 3): bat('north'),
+          (4, 1, 2): ('minecraft:redstone_lamp', {'lit': 'false'})})
+e10.build('camaras', 5, b)
+e10.build('granadas', 5, {})
+e10.build('enemigos_nuevos', 4, {})
+cofre_tren = ('minecraft:barrel', {'facing': 'up', 'open': 'false'})
+e10.build('torreta_tren', 5, {**{(x, 1, 2): ('create:railway_casing',) for x in (1, 2, 3)}, (2, 2, 2): d('torreta_tren'), (3, 2, 2): cofre_tren})
+b = {(x, y, 2): muro for x in range(5) for y in (1, 2, 3)}
+b[(1, 2, 2)] = ('voltaje_defensa:aspillera', {'facing': 'north'})
+for x in (3, 4):
+    for y in (2, 3):
+        b[(x, y, 2)] = ('voltaje_defensa:cristal_blindado',)
+for y in (1, 2):
+    b[(0, y, 2)] = ('voltaje_defensa:rejilla_blindada', {'north': 'false', 'south': 'false', 'east': 'true', 'west': 'false', 'waterlogged': 'false'})
+b[(2, 0, 0)] = ('voltaje_defensa:trampilla_blindada', {'facing': 'south', 'half': 'top', 'open': 'false', 'powered': 'false', 'waterlogged': 'false'})
+e10.build('bunker', 4, b)
+e10.build('nucleo_tienda', 5, {(2, 1, 3): bat('north'), (2, 1, 2): d('nucleo_base')})
 print('ok', len(os.listdir(SALIDA)))

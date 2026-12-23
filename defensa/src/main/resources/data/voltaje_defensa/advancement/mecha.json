@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:tripulada",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:mecha"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.mecha.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.mecha.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mecha": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:mecha"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mecha"
+    ]
+  ]
+}

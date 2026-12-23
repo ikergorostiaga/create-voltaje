@@ -47,6 +47,18 @@
               "voltaje_defensa:mina_explosiva",
               "voltaje_defensa:mina_electrica",
               "voltaje_defensa:mina_humo",
+              "voltaje_defensa:torreta_tren",
+              "voltaje_defensa:cuartel_robots",
+              "voltaje_defensa:silo_misiles",
+              "voltaje_defensa:carcasa_silo",
+              "voltaje_defensa:compuerta_silo",
+              "voltaje_defensa:estacion_blindada",
+              "voltaje_defensa:camara_vigilancia",
+              "voltaje_defensa:monitor_camaras",
+              "voltaje_defensa:cristal_blindado",
+              "voltaje_defensa:aspillera",
+              "voltaje_defensa:rejilla_blindada",
+              "voltaje_defensa:trampilla_blindada",
               "voltaje_defensa:puerta_blindada"
             ]
           }

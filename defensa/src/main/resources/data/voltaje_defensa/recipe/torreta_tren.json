@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " T ",
+    "LXL",
+    " C "
+  ],
+  "key": {
+    "T": {
+      "item": "voltaje_defensa:torreta_ametralladora"
+    },
+    "L": {
+      "item": "create:brass_sheet"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "create:railway_casing"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:torreta_tren",
+    "count": 1
+  }
+}

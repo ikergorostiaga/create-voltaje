@@ -1,0 +1,48 @@
+{
+  "parent": "voltaje_defensa:radar",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:camara_vigilancia"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.camaras.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.camaras.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "camara_vigilancia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:camara_vigilancia"
+          }
+        ]
+      }
+    },
+    "monitor_camaras": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:monitor_camaras"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "camara_vigilancia"
+    ],
+    [
+      "monitor_camaras"
+    ]
+  ]
+}

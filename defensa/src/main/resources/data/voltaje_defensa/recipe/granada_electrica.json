@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " L ",
+    "HTH",
+    " R "
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "T": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:granada_electrica",
+    "count": 4
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " H ",
+    "GXC"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "voltaje:cable"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:camara_vigilancia",
+    "count": 2
+  }
+}

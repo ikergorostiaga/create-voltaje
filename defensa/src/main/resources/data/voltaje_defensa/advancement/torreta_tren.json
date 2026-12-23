@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:fabrica",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:torreta_tren"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.torreta_tren.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.torreta_tren.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "torreta_tren": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:torreta_tren"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "torreta_tren"
+    ]
+  ]
+}

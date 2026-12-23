@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:canon_pesado",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:silo_misiles"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.misil_silo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.misil_silo.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

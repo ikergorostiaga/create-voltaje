@@ -1,0 +1,74 @@
+{
+  "parent": "voltaje_defensa:minas",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:granada_explosiva"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.granadas.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.granadas.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "granada_explosiva": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:granada_explosiva"
+          }
+        ]
+      }
+    },
+    "granada_congelante": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:granada_congelante"
+          }
+        ]
+      }
+    },
+    "granada_electrica": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:granada_electrica"
+          }
+        ]
+      }
+    },
+    "granada_gravedad": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:granada_gravedad"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "granada_explosiva"
+    ],
+    [
+      "granada_congelante"
+    ],
+    [
+      "granada_electrica"
+    ],
+    [
+      "granada_gravedad"
+    ]
+  ]
+}

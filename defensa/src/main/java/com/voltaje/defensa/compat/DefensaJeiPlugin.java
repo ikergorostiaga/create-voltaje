@@ -58,7 +58,34 @@ public class DefensaJeiPlugin implements IModPlugin {
         info(r, DefensaItems.BALA_PERFORANTE.get(), "Munición de la torreta francotiradora.");
         info(r, DefensaItems.OBUS.get(), "Munición del cañón pesado.");
         info(r, DefensaItems.MANDO_ORBITAL.get(), "Clic derecho mirando al suelo (hasta 160 bloques): un satélite tuyo dispara una columna de plasma que persigue a los monstruos durante 5 segundos y abre un cráter. A ti no te hiere, y aguantan lo blindado, la obsidiana y las máquinas de Voltaje. Agachado y clic derecho: que no rompa bloques. Necesita 250.000 FE y haber lanzado un satélite con el cohete de Voltaje.");
-        info(r, DefensaItems.CHATARRA_ASEDIO.get(), "La dejan las oleadas superadas (más cuanto más alta es la oleada) y el Coloso de asedio. Sirve para las mejoras de daño.");
+        info(r, DefensaItems.CHATARRA_ASEDIO.get(), "La dejan las oleadas superadas (más cuanto más alta es la oleada), los jefes y los meteoritos. Sirve para las mejoras de daño y es la moneda de la tienda del núcleo.");
+        // 0.3.0
+        info(r, DefensaBlocks.TORRETA_TREN.get(), "Una ametralladora que también dispara montada en los trenes de Create, o en cualquier estructura que se mueva. En marcha no gasta energía y coge las balas de los cofres del tren. Alcance 24 bloques, 4 de daño.");
+        info(r, DefensaBlocks.CUARTEL.get(), "Con 6 de acero, 1 circuito y 40.000 FE monta un soldado robot (40 de vida, dispara a 18 bloques). Puede tener 4. En su pantalla eliges si patrullan, hacen guardia o te siguen. Clic derecho con un plano de patrulla les da la ruta.");
+        info(r, DefensaItems.PLANO_PATRULLA.get(), "Clic derecho en el suelo marca un punto (hasta 8, a menos de 48 bloques). Luego, clic derecho en un cuartel de robots para que sus soldados sigan esa ruta. Agachado y clic derecho lo borra.");
+        info(r, DefensaBlocks.SILO.get(), "Multibloque hueco: 3x3 de base y de 4 a 6 bloques de alto, con carcasa del silo, este bloque en el centro de un lado y la compuerta en el centro de arriba. En su mapa eliges el objetivo (hasta 512 bloques) y la cabeza. 100.000 FE por lanzamiento. Un pulso de redstone también lanza.");
+        info(r, DefensaBlocks.CARCASA_SILO.get(), "Las paredes, el suelo y el techo del silo de misiles. La energía y los misiles pueden entrar por cualquiera de ellas.");
+        info(r, DefensaBlocks.COMPUERTA_SILO.get(), "Va en el centro del techo del silo de misiles. Se abre sola al lanzar: necesita el cielo libre.");
+        info(r, DefensaItems.MISIL_EXPLOSIVO.get(), "Para el silo de misiles. Una explosión enorme de 10 bloques de radio que solo hiere a los enemigos.");
+        info(r, DefensaItems.MISIL_INCENDIARIO.get(), "Para el silo de misiles. Deja ardiendo un círculo de 11 bloques de radio durante unos segundos. Solo hiere a los enemigos.");
+        info(r, DefensaItems.MISIL_NUCLEAR.get(), "Para el silo de misiles. Arrasa 46 bloques a la redonda y deja radiación un minuto y medio. Hiere a TODOS, también a ti: aléjate, o ponte el traje antirradiación de Voltaje para entrar después.");
+        info(r, DefensaBlocks.ESTACION.get(), "Carga la batería y arregla el blindaje del mecha o el tanque que esté encima o pegado a ella.");
+        info(r, DefensaItems.MECHA.get(), "Robot de combate. Clic derecho en el suelo para ponerlo y en él para subirte. Clic izquierdo: ametralladora (balas). Clic derecho: cohetes (misiles). 250 de blindaje, que se lleva los golpes por ti, y 400.000 FE. Pisa a los enemigos. Agachado y clic derecho lo recoge.");
+        info(r, DefensaItems.TANQUE.get(), "Dos plazas: el primero conduce y el segundo maneja la torre. Clic izquierdo: cañón (obuses). Clic derecho: ametralladora (balas). 400 de blindaje y 600.000 FE. Si vas solo haces las dos cosas.");
+        info(r, DefensaBlocks.CAMARA.get(), "Se pone en una pared, el techo o el suelo. No gasta nada. Su nombre (de un yunque) sale en el monitor. Detecta enemigos a 20 bloques.");
+        info(r, DefensaBlocks.MONITOR.get(), "Clic derecho para ver en directo lo que ven las cámaras a menos de 64 bloques: las flechas cambian de cámara, el ratón la mueve y la N pone visión nocturna. Da redstone si alguna ve a un enemigo. Gasta 10 FE/t.");
+        info(r, DefensaBlocks.CRISTAL.get(), "Se ve a través y aguanta cualquier explosión. Los que se tocan se ven como una sola ventana.");
+        info(r, DefensaBlocks.ASPILLERA.get(), "Un muro con una ranura a la altura de los ojos: dispara por ella desde dentro. Por ahí no cabe nadie.");
+        info(r, DefensaBlocks.REJILLA.get(), "Para a los enemigos, pero deja pasar las balas y las flechas. Las torretas ven y disparan a través.");
+        info(r, DefensaBlocks.TRAMPILLA.get(), "Se abre con la mano o con redstone, y aguanta cualquier explosión.");
+        info(r, DefensaItems.GRANADA_EXPLOSIVA.get(), "18 de daño en un radio de 4 bloques y medio. No rompe bloques ni te hiere.");
+        info(r, DefensaItems.GRANADA_CONGELANTE.get(), "Deja clavados 8 segundos a los enemigos a menos de 5 bloques. A los jefes solo los frena.");
+        info(r, DefensaItems.GRANADA_ELECTRICA.get(), "Un chispazo a cada enemigo a menos de 6 bloques: los paraliza y los debilita.");
+        info(r, DefensaItems.GRANADA_GRAVEDAD.get(), "Un pozo de gravedad que junta en un punto a los enemigos a menos de 9 bloques durante 5 segundos, y al final estalla.");
+        info(r, DefensaItems.ESCUDO_ELECTRICO.get(), "Mantén clic derecho para protegerte. Devuelve las flechas y los disparos a quien los lanza (800 FE) y da calambre a quien te pega (500 FE). Se carga en un cargador. Vale en la mano izquierda.");
+        info(r, DefensaItems.BALIZA_REFUERZOS.get(), "Solo sale en la tienda del núcleo. Al usarla caen del cielo 3 soldados robot que luchan a tu lado 2 minutos.");
+        info(r, DefensaItems.PLACA_NUCLEO.get(), "Solo sale en la tienda del núcleo. Clic derecho en el núcleo: 50 puntos más de vida. Caben 4.");
+        info(r, DefensaItems.MEDALLA_DEFENSOR.get(), "Solo sale en la tienda del núcleo. Con ella encima, cerca de un núcleo atacado, tienes Resistencia y Velocidad.");
         info(r, DefensaItems.MEJORA_DANO.get(), "Clic derecho en una torreta de Defensa: 25% más de daño cada una.");
     }
 

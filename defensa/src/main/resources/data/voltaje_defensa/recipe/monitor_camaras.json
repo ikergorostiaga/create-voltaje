@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GGG",
+    "XPX",
+    "ACA"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "P": {
+      "item": "voltaje:pantalla_led"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "C": {
+      "item": "voltaje:cable"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:monitor_camaras",
+    "count": 1
+  }
+}

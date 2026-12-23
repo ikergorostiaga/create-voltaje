@@ -53,6 +53,10 @@ public class GranadaEntity extends ThrowableProjectile {
         return TipoGranada.values()[Math.floorMod(entityData.get(TIPO), TipoGranada.values().length)];
     }
 
+    public void setTipo(TipoGranada tipo) {
+        entityData.set(TIPO, tipo.ordinal());
+    }
+
     @Override
     protected double getDefaultGravity() {
         return 0.045;

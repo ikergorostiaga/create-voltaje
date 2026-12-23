@@ -13,6 +13,14 @@
     "voltaje_defensa:torreta_sonica",
     "voltaje_defensa:torreta_reparadora",
     "voltaje_defensa:torreta_tripulada",
-    "voltaje_defensa:canon_pesado"
+    "voltaje_defensa:canon_pesado",
+    "voltaje_defensa:cristal_blindado",
+    "voltaje_defensa:aspillera",
+    "voltaje_defensa:rejilla_blindada",
+    "voltaje_defensa:trampilla_blindada",
+    "voltaje_defensa:silo_misiles",
+    "voltaje_defensa:carcasa_silo",
+    "voltaje_defensa:compuerta_silo",
+    "voltaje_defensa:torreta_tren"
   ]
 }
