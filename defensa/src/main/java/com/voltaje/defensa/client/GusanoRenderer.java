@@ -28,7 +28,8 @@ public class GusanoRenderer extends EntityRenderer<GusanoEntity> {
     public void render(GusanoEntity e, float yaw, float pt, PoseStack ms, MultiBufferSource buffer, int luz) {
         float t = e.tickCount + pt, esc = e.getEscala();
         int golpe = LivingEntityRenderer.getOverlayCoords(e, 0);
-        Vec3 aqui = e.getPosition(pt), antes = aqui;
+        // con xOld, y no getPosition(pt): en Ponder solo se guarda esa posición anterior
+        Vec3 aqui = new Vec3(Mth.lerp(pt, e.xOld, e.getX()), Mth.lerp(pt, e.yOld, e.getY()), Mth.lerp(pt, e.zOld, e.getZ())), antes = aqui;
         List<Vec3> l = e.cuerpo(GusanoEntity.ANILLOS, GusanoEntity.PASO * esc);
         // entre tick y tick, el cuerpo se mueve lo mismo que la cabeza le lleva de ventaja
         double avanza = e.position().distanceTo(aqui) / (GusanoEntity.PASO * esc);

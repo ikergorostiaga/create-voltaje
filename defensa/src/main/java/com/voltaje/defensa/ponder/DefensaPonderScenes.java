@@ -720,6 +720,8 @@ public class DefensaPonderScenes {
             scene.world().modifyEntity(g, e -> {
                 e.setPos(q);
                 e.setYRot(-90);
+                e.yRotO = -90;
+                e.xRotO = e.getXRot();
                 e.setXRot(baja);
             });
             scene.idle(1);
