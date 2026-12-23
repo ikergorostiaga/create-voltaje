@@ -19,6 +19,10 @@
     "voltaje_defensa:torreta_reparadora",
     "voltaje_defensa:torreta_tripulada",
     "voltaje_defensa:canon_pesado",
+    "voltaje_defensa:boton_panico",
+    "voltaje_defensa:suelo_falso",
+    "voltaje_defensa:prensa_trampa",
+    "voltaje_defensa:puente_levadizo",
     "voltaje_defensa:muro_blindado",
     "voltaje_defensa:alambrada_electrica",
     "voltaje_defensa:porton_blindado",
@@ -37,6 +41,8 @@
     "voltaje_defensa:aspillera",
     "voltaje_defensa:rejilla_blindada",
     "voltaje_defensa:trampilla_blindada",
-    "voltaje_defensa:puerta_blindada"
+    "voltaje_defensa:puerta_blindada",
+    "voltaje_defensa:casco_bunker",
+    "voltaje_defensa:puerta_bunker"
   ]
 }

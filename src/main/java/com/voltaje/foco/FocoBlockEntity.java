@@ -31,7 +31,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
  */
 public class FocoBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, TieneEnergia {
 
-    public static final int BLANCO = 0xFFF4DC;
+    public static final int BLANCO = 0xFFF4DC, ROJO = 0xFF3A24;
 
     private final MotorEnergyStorage energy = new MotorEnergyStorage(50_000, 2_000);
     private final List<BlockPos> luces = new ArrayList<>();
@@ -39,6 +39,8 @@ public class FocoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
     private int color = BLANCO;
     private boolean encendido = false;
     private int timer = 0;
+    /** Ticks que le quedan de alarma general (botón del pánico de Voltaje: Defensa). */
+    private int alarma = 0;
 
     public FocoBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -58,7 +60,16 @@ public class FocoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
     }
 
     public int getColor() {
-        return color;
+        return alarma > 0 ? ROJO : color;
+    }
+
+    /** Lo enciende en rojo durante un rato, aunque esté apagado por redstone o sin energía. Con 0 vuelve a lo suyo. */
+    public void alarma(int ticks) {
+        boolean cambia = ticks > 0 != alarma > 0;
+        alarma = ticks;
+        setChanged();
+        if (cambia)
+            sendData();
     }
 
     public void setColor(int c) {
@@ -78,7 +89,10 @@ public class FocoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         if (!(level instanceof ServerLevel))
             return;
         int fe = VoltajeConfig.get(VoltajeConfig.FOCO_FE);
-        boolean ahora = !level.hasNeighborSignal(worldPosition) && energy.getEnergyStored() >= Math.max(fe, 1);
+        boolean general = alarma > 0;
+        if (general && --alarma == 0)
+            sendData();
+        boolean ahora = general || !level.hasNeighborSignal(worldPosition) && energy.getEnergyStored() >= Math.max(fe, 1);
         if (ahora && fe > 0) {
             energy.consume(fe);
             setChanged();
@@ -162,6 +176,7 @@ public class FocoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         tag.putInt("Energy", energy.getEnergyStored());
         tag.putInt("Largo", largo);
         tag.putInt("Color", color);
+        tag.putInt("Alarma", alarma);
         tag.putBoolean("Encendido", encendido);
         if (!clientPacket)
             tag.putLongArray("Luces", luces.stream().mapToLong(BlockPos::asLong).toArray());
@@ -173,6 +188,7 @@ public class FocoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
         energy.setEnergy(tag.getInt("Energy"));
         largo = tag.getInt("Largo");
         color = tag.contains("Color") ? tag.getInt("Color") : BLANCO;
+        alarma = tag.getInt("Alarma");
         encendido = tag.getBoolean("Encendido");
         if (!clientPacket && tag.contains("Luces")) {
             luces.clear();

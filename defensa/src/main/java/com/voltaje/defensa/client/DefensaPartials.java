@@ -61,6 +61,11 @@ public class DefensaPartials {
     public static final PartialModel SUBMARINO_ARO = parte("submarino_aro");
     public static final PartialModel SUBMARINO_PATAS = parte("submarino_patas");
     public static final PartialModel TORPEDO = parte("torpedo_volando");
+    public static final PartialModel BOTON_PANICO = parte("boton_panico_seta");
+    public static final PartialModel SUELO_FALSO = parte("suelo_falso_hoja");
+    public static final PartialModel PRENSA_PLACA = parte("prensa_placa");
+    public static final PartialModel PRENSA_VASTAGO = parte("prensa_vastago");
+    public static final PartialModel CAPSULA = parte("capsula_rodando");
     public static final PartialModel CAMARA = parte("camara_cabeza");
     public static final PartialModel GRANADA_EXPLOSIVA = parte("granada_explosiva_volando");
     public static final PartialModel GRANADA_CONGELANTE = parte("granada_congelante_volando");

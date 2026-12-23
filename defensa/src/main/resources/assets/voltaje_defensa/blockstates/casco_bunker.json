@@ -1,0 +1,29 @@
+{
+  "variants": {
+    "parte=zocalo": {
+      "model": "voltaje_defensa:block/casco_bunker_zocalo"
+    },
+    "parte=pared": {
+      "model": "voltaje_defensa:block/casco_bunker_pared"
+    },
+    "parte=esquina": {
+      "model": "voltaje_defensa:block/casco_bunker_esquina"
+    },
+    "parte=suelo": {
+      "model": "voltaje_defensa:block/casco_bunker_suelo"
+    },
+    "parte=techo": {
+      "model": "voltaje_defensa:block/casco_bunker_techo"
+    },
+    "parte=luz": {
+      "model": "voltaje_defensa:block/casco_bunker_luz"
+    },
+    "parte=rendija_x": {
+      "model": "voltaje_defensa:block/casco_bunker_rendija"
+    },
+    "parte=rendija_z": {
+      "model": "voltaje_defensa:block/casco_bunker_rendija",
+      "y": 90
+    }
+  }
+}

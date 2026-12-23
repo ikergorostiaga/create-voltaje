@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=north,pieza=0": {
+      "model": "voltaje_defensa:block/puente_levadizo_0"
+    },
+    "facing=east,pieza=0": {
+      "model": "voltaje_defensa:block/puente_levadizo_0",
+      "y": 90
+    },
+    "facing=south,pieza=0": {
+      "model": "voltaje_defensa:block/puente_levadizo_0",
+      "y": 180
+    },
+    "facing=west,pieza=0": {
+      "model": "voltaje_defensa:block/puente_levadizo_0",
+      "y": 270
+    },
+    "facing=north,pieza=1": {
+      "model": "voltaje_defensa:block/puente_levadizo_1"
+    },
+    "facing=east,pieza=1": {
+      "model": "voltaje_defensa:block/puente_levadizo_1",
+      "y": 90
+    },
+    "facing=south,pieza=1": {
+      "model": "voltaje_defensa:block/puente_levadizo_1",
+      "y": 180
+    },
+    "facing=west,pieza=1": {
+      "model": "voltaje_defensa:block/puente_levadizo_1",
+      "y": 270
+    },
+    "facing=north,pieza=2": {
+      "model": "voltaje_defensa:block/puente_levadizo_2"
+    },
+    "facing=east,pieza=2": {
+      "model": "voltaje_defensa:block/puente_levadizo_2",
+      "y": 90
+    },
+    "facing=south,pieza=2": {
+      "model": "voltaje_defensa:block/puente_levadizo_2",
+      "y": 180
+    },
+    "facing=west,pieza=2": {
+      "model": "voltaje_defensa:block/puente_levadizo_2",
+      "y": 270
+    },
+    "facing=north,pieza=3": {
+      "model": "voltaje_defensa:block/puente_levadizo_3"
+    },
+    "facing=east,pieza=3": {
+      "model": "voltaje_defensa:block/puente_levadizo_3",
+      "y": 90
+    },
+    "facing=south,pieza=3": {
+      "model": "voltaje_defensa:block/puente_levadizo_3",
+      "y": 180
+    },
+    "facing=west,pieza=3": {
+      "model": "voltaje_defensa:block/puente_levadizo_3",
+      "y": 270
+    },
+    "facing=north,pieza=4": {
+      "model": "voltaje_defensa:block/puente_levadizo_4"
+    },
+    "facing=east,pieza=4": {
+      "model": "voltaje_defensa:block/puente_levadizo_4",
+      "y": 90
+    },
+    "facing=south,pieza=4": {
+      "model": "voltaje_defensa:block/puente_levadizo_4",
+      "y": 180
+    },
+    "facing=west,pieza=4": {
+      "model": "voltaje_defensa:block/puente_levadizo_4",
+      "y": 270
+    },
+    "facing=north,pieza=5": {
+      "model": "voltaje_defensa:block/puente_levadizo_5"
+    },
+    "facing=east,pieza=5": {
+      "model": "voltaje_defensa:block/puente_levadizo_5",
+      "y": 90
+    },
+    "facing=south,pieza=5": {
+      "model": "voltaje_defensa:block/puente_levadizo_5",
+      "y": 180
+    },
+    "facing=west,pieza=5": {
+      "model": "voltaje_defensa:block/puente_levadizo_5",
+      "y": 270
+    },
+    "facing=north,pieza=6": {
+      "model": "voltaje_defensa:block/puente_levadizo_6"
+    },
+    "facing=east,pieza=6": {
+      "model": "voltaje_defensa:block/puente_levadizo_6",
+      "y": 90
+    },
+    "facing=south,pieza=6": {
+      "model": "voltaje_defensa:block/puente_levadizo_6",
+      "y": 180
+    },
+    "facing=west,pieza=6": {
+      "model": "voltaje_defensa:block/puente_levadizo_6",
+      "y": 270
+    },
+    "facing=north,pieza=7": {
+      "model": "voltaje_defensa:block/puente_levadizo_7"
+    },
+    "facing=east,pieza=7": {
+      "model": "voltaje_defensa:block/puente_levadizo_7",
+      "y": 90
+    },
+    "facing=south,pieza=7": {
+      "model": "voltaje_defensa:block/puente_levadizo_7",
+      "y": 180
+    },
+    "facing=west,pieza=7": {
+      "model": "voltaje_defensa:block/puente_levadizo_7",
+      "y": 270
+    },
+    "facing=north,pieza=8": {
+      "model": "voltaje_defensa:block/puente_levadizo_8"
+    },
+    "facing=east,pieza=8": {
+      "model": "voltaje_defensa:block/puente_levadizo_8",
+      "y": 90
+    },
+    "facing=south,pieza=8": {
+      "model": "voltaje_defensa:block/puente_levadizo_8",
+      "y": 180
+    },
+    "facing=west,pieza=8": {
+      "model": "voltaje_defensa:block/puente_levadizo_8",
+      "y": 270
+    },
+    "facing=north,pieza=9": {
+      "model": "voltaje_defensa:block/puente_levadizo_9"
+    },
+    "facing=east,pieza=9": {
+      "model": "voltaje_defensa:block/puente_levadizo_9",
+      "y": 90
+    },
+    "facing=south,pieza=9": {
+      "model": "voltaje_defensa:block/puente_levadizo_9",
+      "y": 180
+    },
+    "facing=west,pieza=9": {
+      "model": "voltaje_defensa:block/puente_levadizo_9",
+      "y": 270
+    },
+    "facing=north,pieza=10": {
+      "model": "voltaje_defensa:block/puente_levadizo_10"
+    },
+    "facing=east,pieza=10": {
+      "model": "voltaje_defensa:block/puente_levadizo_10",
+      "y": 90
+    },
+    "facing=south,pieza=10": {
+      "model": "voltaje_defensa:block/puente_levadizo_10",
+      "y": 180
+    },
+    "facing=west,pieza=10": {
+      "model": "voltaje_defensa:block/puente_levadizo_10",
+      "y": 270
+    },
+    "facing=north,pieza=11": {
+      "model": "voltaje_defensa:block/puente_levadizo_11"
+    },
+    "facing=east,pieza=11": {
+      "model": "voltaje_defensa:block/puente_levadizo_11",
+      "y": 90
+    },
+    "facing=south,pieza=11": {
+      "model": "voltaje_defensa:block/puente_levadizo_11",
+      "y": 180
+    },
+    "facing=west,pieza=11": {
+      "model": "voltaje_defensa:block/puente_levadizo_11",
+      "y": 270
+    },
+    "facing=north,pieza=12": {
+      "model": "voltaje_defensa:block/puente_levadizo_12"
+    },
+    "facing=east,pieza=12": {
+      "model": "voltaje_defensa:block/puente_levadizo_12",
+      "y": 90
+    },
+    "facing=south,pieza=12": {
+      "model": "voltaje_defensa:block/puente_levadizo_12",
+      "y": 180
+    },
+    "facing=west,pieza=12": {
+      "model": "voltaje_defensa:block/puente_levadizo_12",
+      "y": 270
+    },
+    "facing=north,pieza=13": {
+      "model": "voltaje_defensa:block/puente_levadizo_13"
+    },
+    "facing=east,pieza=13": {
+      "model": "voltaje_defensa:block/puente_levadizo_13",
+      "y": 90
+    },
+    "facing=south,pieza=13": {
+      "model": "voltaje_defensa:block/puente_levadizo_13",
+      "y": 180
+    },
+    "facing=west,pieza=13": {
+      "model": "voltaje_defensa:block/puente_levadizo_13",
+      "y": 270
+    },
+    "facing=north,pieza=14": {
+      "model": "voltaje_defensa:block/puente_levadizo_14"
+    },
+    "facing=east,pieza=14": {
+      "model": "voltaje_defensa:block/puente_levadizo_14",
+      "y": 90
+    },
+    "facing=south,pieza=14": {
+      "model": "voltaje_defensa:block/puente_levadizo_14",
+      "y": 180
+    },
+    "facing=west,pieza=14": {
+      "model": "voltaje_defensa:block/puente_levadizo_14",
+      "y": 270
+    },
+    "facing=north,pieza=15": {
+      "model": "voltaje_defensa:block/puente_levadizo_15"
+    },
+    "facing=east,pieza=15": {
+      "model": "voltaje_defensa:block/puente_levadizo_15",
+      "y": 90
+    },
+    "facing=south,pieza=15": {
+      "model": "voltaje_defensa:block/puente_levadizo_15",
+      "y": 180
+    },
+    "facing=west,pieza=15": {
+      "model": "voltaje_defensa:block/puente_levadizo_15",
+      "y": 270
+    }
+  }
+}

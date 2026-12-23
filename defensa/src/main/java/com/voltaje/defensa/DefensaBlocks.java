@@ -21,13 +21,18 @@ import com.voltaje.defensa.campo.CampoEnergiaBlock;
 import com.voltaje.defensa.campo.PosteEnergiaBlock;
 import com.voltaje.defensa.canon.BaseCanonBlock;
 import com.voltaje.defensa.canon.CanonPesadoBlockEntity;
+import com.voltaje.defensa.capsula.CascoBunkerBlock;
+import com.voltaje.defensa.capsula.ConsolaBunkerBlock;
 import com.voltaje.defensa.cuartel.CuartelBlock;
 import com.voltaje.defensa.dron.HangarDronBlockEntity;
 import com.voltaje.defensa.fabrica.FabricaBlock;
 import com.voltaje.defensa.gui.TipoDefensa;
 import com.voltaje.defensa.mando.CentroMandoBlockEntity;
 import com.voltaje.defensa.nucleo.NucleoBlock;
+import com.voltaje.defensa.panico.BotonPanicoBlock;
 import com.voltaje.defensa.porton.PortonBlock;
+import com.voltaje.defensa.puente.HojaPuenteBlock;
+import com.voltaje.defensa.puente.PuenteBlock;
 import com.voltaje.defensa.radar.RadarBaseBlockEntity;
 import com.voltaje.defensa.senuelo.SenueloBlock;
 import com.voltaje.defensa.silo.CompuertaSiloBlock;
@@ -43,6 +48,8 @@ import com.voltaje.defensa.torreta.SonicaBlockEntity;
 import com.voltaje.defensa.torreta.TorretaBase;
 import com.voltaje.defensa.torreta.TorretaDefensaBlock;
 import com.voltaje.defensa.torreta.TripuladaBlock;
+import com.voltaje.defensa.trampa.PrensaBlock;
+import com.voltaje.defensa.trampa.SueloFalsoBlock;
 import com.voltaje.defensa.tren.TorretaTrenBlockEntity;
 import com.voltaje.defensa.tren.TorretaTrenMovimiento;
 import com.voltaje.defensa.vehiculo.EstacionBlockEntity;
@@ -179,6 +186,64 @@ public class DefensaBlocks {
             .properties(p -> p.mapColor(MapColor.METAL).strength(3f, 8f).sound(SoundType.METAL)
                     .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 4 : 0).requiresCorrectToolForDrops())
             .item().build()
+            .register();
+
+    // ---------------------------------------------------------------- botón del pánico, trampas y puente levadizo
+
+    public static final BlockEntry<BotonPanicoBlock> BOTON_PANICO = VoltajeDefensa.REGISTRATE
+            .block("boton_panico", p -> new BotonPanicoBlock(p, () -> DefensaBlockEntities.BOTON_PANICO.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_RED).strength(2f, 1200f).sound(SoundType.METAL).noOcclusion()
+                    .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 10 : 3).pushReaction(PushReaction.DESTROY))
+            .item().build()
+            .register();
+
+    public static final BlockEntry<SueloFalsoBlock> SUELO_FALSO = VoltajeDefensa.REGISTRATE
+            .block("suelo_falso", p -> new SueloFalsoBlock(p, () -> DefensaBlockEntities.SUELO_FALSO.get()))
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3f, 8f).sound(SoundType.METAL).noOcclusion().dynamicShape().requiresCorrectToolForDrops()
+                    .isSuffocating((st, l, pos) -> false).isViewBlocking((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false)
+                    .isValidSpawn((st, l, pos, e) -> false))
+            .item().build()
+            .register();
+
+    public static final BlockEntry<PrensaBlock> PRENSA = VoltajeDefensa.REGISTRATE
+            .block("prensa_trampa", p -> new PrensaBlock(p, () -> DefensaBlockEntities.PRENSA.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(4f, 12f).sound(SoundType.NETHERITE_BLOCK).noOcclusion()
+                    .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 4 : 0).requiresCorrectToolForDrops())
+            .item().build()
+            .register();
+
+    public static final BlockEntry<PuenteBlock> PUENTE = VoltajeDefensa.REGISTRATE
+            .block("puente_levadizo", p -> new PuenteBlock(p, () -> DefensaBlockEntities.PUENTE.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_BROWN).strength(6f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().dynamicShape()
+                    .pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops().isValidSpawn((st, l, pos, e) -> false)
+                    .isSuffocating((st, l, pos) -> false).isViewBlocking((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false))
+            .item().build()
+            .register();
+    /** La pared que hace el puente levantado: la pone y la quita él (no hay objeto). */
+    public static final BlockEntry<HojaPuenteBlock> HOJA_PUENTE = VoltajeDefensa.REGISTRATE
+            .block("hoja_puente", HojaPuenteBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_BROWN).strength(-1f, 3_600_000f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable()
+                    .pushReaction(PushReaction.BLOCK).isSuffocating((st, l, pos) -> false).isViewBlocking((st, l, pos) -> false)
+                    .isRedstoneConductor((st, l, pos) -> false).isValidSpawn((st, l, pos, e) -> false))
+            .register();
+
+    // ---------------------------------------------------------------- cápsula búnker (sus bloques van y vienen con ella: no hay objetos)
+
+    public static final BlockEntry<CascoBunkerBlock> CASCO_BUNKER = VoltajeDefensa.REGISTRATE
+            .block("casco_bunker", CascoBunkerBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(14f, 1200f).sound(SoundType.NETHERITE_BLOCK).noLootTable().noOcclusion()
+                    .lightLevel(st -> st.getValue(CascoBunkerBlock.PARTE) == CascoBunkerBlock.Parte.LUZ ? 14 : 0).pushReaction(PushReaction.BLOCK)
+                    .isValidSpawn((st, l, pos, e) -> false))
+            .register();
+    public static final BlockEntry<PuertaBlindadaBlock> PUERTA_BUNKER = VoltajeDefensa.REGISTRATE
+            .block("puerta_bunker", PuertaBlindadaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(14f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable()
+                    .pushReaction(PushReaction.BLOCK))
+            .register();
+    public static final BlockEntry<ConsolaBunkerBlock> CONSOLA_BUNKER = VoltajeDefensa.REGISTRATE
+            .block("consola_bunker", p -> new ConsolaBunkerBlock(p, () -> DefensaBlockEntities.CONSOLA_BUNKER.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN).strength(-1f, 3_600_000f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable()
+                    .lightLevel(st -> 9).pushReaction(PushReaction.BLOCK))
             .register();
 
     // ---------------------------------------------------------------- piezas de búnker

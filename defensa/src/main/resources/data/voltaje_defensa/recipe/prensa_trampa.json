@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HXH",
+    "PSP",
+    "AAA"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "item": "create:mechanical_press"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:prensa_trampa",
+    "count": 1
+  }
+}

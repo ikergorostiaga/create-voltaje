@@ -191,6 +191,35 @@ public class DefensaBlockEntities {
             .renderer(() -> com.voltaje.defensa.client.TorretaDefensaRenderer::new)
             .register();
 
+    public static final BlockEntityEntry<com.voltaje.defensa.panico.BotonPanicoBlockEntity> BOTON_PANICO = VoltajeDefensa.REGISTRATE
+            .blockEntity("boton_panico", com.voltaje.defensa.panico.BotonPanicoBlockEntity::new)
+            .validBlocks(DefensaBlocks.BOTON_PANICO)
+            .renderer(() -> com.voltaje.defensa.client.BotonPanicoRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.defensa.trampa.SueloFalsoBlockEntity> SUELO_FALSO = VoltajeDefensa.REGISTRATE
+            .blockEntity("suelo_falso", com.voltaje.defensa.trampa.SueloFalsoBlockEntity::new)
+            .validBlocks(DefensaBlocks.SUELO_FALSO)
+            .renderer(() -> com.voltaje.defensa.client.SueloFalsoRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.defensa.trampa.PrensaBlockEntity> PRENSA = VoltajeDefensa.REGISTRATE
+            .blockEntity("prensa_trampa", com.voltaje.defensa.trampa.PrensaBlockEntity::new)
+            .validBlocks(DefensaBlocks.PRENSA)
+            .renderer(() -> com.voltaje.defensa.client.PrensaRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.defensa.puente.PuenteBlockEntity> PUENTE = VoltajeDefensa.REGISTRATE
+            .blockEntity("puente_levadizo", com.voltaje.defensa.puente.PuenteBlockEntity::new)
+            .validBlocks(DefensaBlocks.PUENTE)
+            .renderer(() -> com.voltaje.defensa.client.PuenteRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.defensa.capsula.ConsolaBunkerBlockEntity> CONSOLA_BUNKER = VoltajeDefensa.REGISTRATE
+            .blockEntity("consola_bunker", com.voltaje.defensa.capsula.ConsolaBunkerBlockEntity::new)
+            .validBlocks(DefensaBlocks.CONSOLA_BUNKER)
+            .register();
+
     /** Se llama desde la clase principal para que Java cargue esta clase. */
     public static void register() {
     }

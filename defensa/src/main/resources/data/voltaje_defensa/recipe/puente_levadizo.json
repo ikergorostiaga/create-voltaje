@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CSC",
+    "PPP",
+    "AEA"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "P": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "E": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:puente_levadizo",
+    "count": 6
+  }
+}

@@ -255,6 +255,15 @@ public class DefensaRegistro {
                     .noSave()
                     .build("torpedo"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.voltaje.defensa.capsula.CapsulaEntity>> CAPSULA = ENTIDADES.register("capsula_bunker",
+            () -> EntityType.Builder.<com.voltaje.defensa.capsula.CapsulaEntity>of(com.voltaje.defensa.capsula.CapsulaEntity::new, MobCategory.MISC)
+                    .sized(0.45f, 0.5f)
+                    .clientTrackingRange(8)
+                    .updateInterval(4)
+                    .fireImmune()
+                    .noSummon()
+                    .build("capsula_bunker"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<SoldadoEntity>> SOLDADO = ENTIDADES.register("soldado_robot",
             () -> EntityType.Builder.<SoldadoEntity>of(SoldadoEntity::new, MobCategory.MISC)
                     .sized(0.7f, 1.95f)
@@ -423,6 +432,7 @@ public class DefensaRegistro {
         energia(event, DefensaBlockEntities.REPARADORA.get());
         energia(event, DefensaBlockEntities.POSTE_ENERGIA.get());
         energia(event, DefensaBlockEntities.PINCHOS.get());
+        energia(event, DefensaBlockEntities.PRENSA.get());
         energia(event, DefensaBlockEntities.HANGAR_DRON.get());
         energia(event, DefensaBlockEntities.SENUELO.get());
         energia(event, DefensaBlockEntities.ESTACION.get());

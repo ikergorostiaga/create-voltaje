@@ -27,6 +27,8 @@ public class SirenaBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
     private final MotorEnergyStorage energy = new MotorEnergyStorage(10_000, 1_000);
     private boolean sonando = false;
     private int t = 0;
+    /** Ticks que le quedan de alarma general (botón del pánico de Voltaje: Defensa). */
+    private int alarma = 0;
 
     public SirenaBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -41,13 +43,21 @@ public class SirenaBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         return energy;
     }
 
+    /** Hace que suene durante un rato, aunque no tenga redstone ni energía. Con 0 se calla. */
+    public void alarma(int ticks) {
+        alarma = ticks;
+    }
+
     @Override
     public void tick() {
         super.tick();
         if (level == null || level.isClientSide)
             return;
         int fe = VoltajeConfig.get(VoltajeConfig.SIRENA_FE_PER_TICK);
-        sonando = level.hasNeighborSignal(worldPosition) && energy.getEnergyStored() >= fe;
+        boolean general = alarma > 0;
+        if (general)
+            alarma--;
+        sonando = general || level.hasNeighborSignal(worldPosition) && energy.getEnergyStored() >= fe;
         BloqueConBE.activa(level, worldPosition, sonando);
         if (!sonando) {
             t = 0;

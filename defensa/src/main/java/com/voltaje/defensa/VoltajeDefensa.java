@@ -52,7 +52,7 @@ public class VoltajeDefensa {
                                 DefensaBlocks.HANGAR_DRON, DefensaBlocks.SENUELO, DefensaBlocks.CAMARA, DefensaBlocks.MONITOR, DefensaBlocks.ESTACION,
                                 DefensaBlocks.FABRICA, DefensaBlocks.MURO, DefensaBlocks.CRISTAL, DefensaBlocks.ASPILLERA, DefensaBlocks.REJILLA,
                                 DefensaBlocks.TRAMPILLA, DefensaBlocks.PUERTA, DefensaBlocks.PORTON, DefensaBlocks.POSTE_ENERGIA, DefensaBlocks.ALAMBRADA,
-                                DefensaBlocks.PINCHOS, DefensaBlocks.MINA_EXPLOSIVA,
+                                DefensaBlocks.PINCHOS, DefensaBlocks.SUELO_FALSO, DefensaBlocks.PRENSA, DefensaBlocks.PUENTE, DefensaBlocks.BOTON_PANICO, DefensaBlocks.MINA_EXPLOSIVA,
                                 DefensaBlocks.MINA_ELECTRICA, DefensaBlocks.MINA_HUMO))
                             output.accept(b.get());
                         for (var i : java.util.List.of(DefensaItems.BALAS, DefensaItems.PROYECTIL_MORTERO, DefensaItems.MISIL,
@@ -60,7 +60,7 @@ public class VoltajeDefensa {
                                 DefensaItems.MISIL_NUCLEAR, DefensaItems.TORPEDO, DefensaItems.GRANADA_EXPLOSIVA, DefensaItems.GRANADA_CONGELANTE,
                                 DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD, DefensaItems.PISTOLA, DefensaItems.FUSIL, DefensaItems.ESCOPETA, DefensaItems.LANZACOHETES,
                                 DefensaItems.CAMUFLAJE_CAPUCHA, DefensaItems.CAMUFLAJE_CHAQUETA, DefensaItems.CAMUFLAJE_PANTALONES, DefensaItems.CAMUFLAJE_BOTAS,
-                                DefensaItems.ESCUDO_ELECTRICO, DefensaItems.MECHA,
+                                DefensaItems.ESCUDO_ELECTRICO, DefensaItems.CAPSULA_BUNKER, DefensaItems.MECHA,
                                 DefensaItems.TANQUE, DefensaItems.HELICOPTERO, DefensaItems.SUBMARINO, DefensaItems.MANDO_ORBITAL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS,
                                 DefensaItems.PLACA_NUCLEO, DefensaItems.MEJORA_DANO, DefensaItems.CHATARRA_ASEDIO, DefensaItems.MEDALLA_DEFENSOR,
                                 DefensaItems.HUEVO_TALADRADOR, DefensaItems.HUEVO_ESCUDERO, DefensaItems.HUEVO_MEDICO, DefensaItems.HUEVO_SABOTEADOR,

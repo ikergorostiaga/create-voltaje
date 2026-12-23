@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:mando",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:boton_panico"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.panico.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.panico.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

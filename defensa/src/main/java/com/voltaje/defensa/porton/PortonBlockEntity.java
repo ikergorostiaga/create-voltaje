@@ -116,6 +116,16 @@ public class PortonBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
             DefensaLogros.dar(sp, "porton");
     }
 
+    /** Si es el que manda en un portón que está abierto o abriéndose. */
+    public boolean abierto() {
+        return abriendo && alto > 1;
+    }
+
+    /** Lo abre o lo cierra desde fuera (botón del pánico). Devuelve si se ha podido. */
+    public boolean abrir(boolean abrir) {
+        return level != null && !level.isClientSide && mover(abrir) == null;
+    }
+
     @Nullable
     private String mover(boolean abrir) {
         if (abrir == abriendo)

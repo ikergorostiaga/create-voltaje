@@ -43,7 +43,8 @@ NUEVAS3 = ['torreta_tren', 'cuartel_robots', 'silo_misiles', 'carcasa_silo', 'co
 BUNKER = ['cristal_blindado', 'aspillera', 'rejilla_blindada', 'trampilla_blindada']
 GRANADAS = ['granada_explosiva', 'granada_congelante', 'granada_electrica', 'granada_gravedad']
 MAQUINAS = ['nucleo_base', 'radar_base', 'centro_mando', 'fabrica_municion', 'hangar_dron', 'senuelo', 'poste_energia', 'pinchos_electricos', 'base_canon'] + TORRETAS + NUEVAS
-NORMALES = MAQUINAS + ['muro_blindado', 'alambrada_electrica', 'porton_blindado'] + MINAS + NUEVAS3 + BUNKER
+NUEVAS4 = ['boton_panico', 'suelo_falso', 'prensa_trampa', 'puente_levadizo']
+NORMALES = MAQUINAS + NUEVAS4 + ['muro_blindado', 'alambrada_electrica', 'porton_blindado'] + MINAS + NUEVAS3 + BUNKER
 SOBREVIVE = [{'condition': 'minecraft:survives_explosion'}]
 
 
@@ -93,9 +94,9 @@ suelta('gusano_acero', ('chatarra_asedio', 16, 26), ('mejora_dano', 1, 2), ('vol
 suelta('soldado_robot', ('voltaje:lingote_acero', 1, 3))
 
 # ------------------------------------------------------------ etiquetas
-etiqueta('minecraft/tags/block/mineable/pickaxe.json', propio(*NORMALES, 'puerta_blindada'))
+etiqueta('minecraft/tags/block/mineable/pickaxe.json', propio(*NORMALES, 'puerta_blindada', 'casco_bunker', 'puerta_bunker'))
 etiqueta('minecraft/tags/block/needs_iron_tool.json', propio('muro_blindado', 'puerta_blindada', 'nucleo_base', 'porton_blindado', *TORRETAS, *NUEVAS, *BUNKER, 'silo_misiles', 'carcasa_silo', 'compuerta_silo', 'torreta_tren'))
-etiqueta('minecraft/tags/block/doors.json', propio('puerta_blindada'))
+etiqueta('minecraft/tags/block/doors.json', propio('puerta_blindada', 'puerta_bunker'))
 etiqueta('minecraft/tags/item/doors.json', propio('puerta_blindada'))
 etiqueta('minecraft/tags/block/trapdoors.json', propio('trampilla_blindada'))
 etiqueta('minecraft/tags/item/trapdoors.json', propio('trampilla_blindada'))
@@ -201,6 +202,11 @@ forma('camuflaje_capucha', ['TXT', 'TGT'], {'T': LAN, 'X': CIR, 'G': 'minecraft:
 forma('camuflaje_chaqueta', ['TBT', 'TXT', 'TET'], {'T': LAN, 'B': BAP, 'X': CIR, 'E': 'minecraft:ender_eye'}, 'equipment')
 forma('camuflaje_pantalones', ['TXT', 'T T', 'T T'], {'T': LAN, 'X': CIR}, 'equipment')
 forma('camuflaje_botas', ['T T', 'C C'], {'T': LAN, 'C': CUE}, 'equipment')
+forma('boton_panico', [' R ', 'AXA', 'HNH'], {'R': 'minecraft:red_concrete', 'A': ACE, 'X': CIR, 'H': HIE, 'N': 'voltaje:sirena'})
+forma('suelo_falso', ['HHH', 'PRP', 'HAH'], {'H': HIE, 'P': 'minecraft:piston', 'R': 'minecraft:iron_trapdoor', 'A': ACE}, n=6)
+forma('prensa_trampa', ['HXH', 'PSP', 'AAA'], {'H': HIE, 'X': CIR, 'P': 'minecraft:piston', 'S': 'create:mechanical_press', 'A': ACE})
+forma('puente_levadizo', ['CSC', 'PPP', 'AEA'], {'C': 'minecraft:chain', 'S': 'create:shaft', 'P': 'minecraft:dark_oak_planks', 'A': ACE, 'E': 'create:cogwheel'}, n=6)
+forma('capsula_bunker', ['MCM', 'PXP', 'MBM'], {'M': f'{MOD}:muro_blindado', 'C': f'{MOD}:cristal_blindado', 'P': f'{MOD}:puerta_blindada', 'X': PREC, 'B': BAT}, 'equipment')
 
 # ------------------------------------------------------------ logros
 TIENE = 'tiene'
@@ -287,6 +293,14 @@ LOGROS = [
      ('Fabrica las cuatro armas de mano', 'Craft all four handheld weapons'), ['pistola', 'fusil', 'escopeta', 'lanzacohetes']),
     ('camuflaje', 'armas', 'camuflaje_capucha', 'goal', ('Ahora me ves...', 'Now You See Me...'),
      ('Haz que tres enemigos te pierdan de vista a la vez', 'Make three enemies lose sight of you at once'), None),
+    ('panico', 'mando', 'boton_panico', 'task', ('¡Que no cunda el pánico!', "Don't Panic!"),
+     ('Pulsa el botón del pánico', 'Press the panic button'), None),
+    ('trampas', 'minas', 'prensa_trampa', 'task', ('Solo en casa', 'Home Alone'),
+     ('Fabrica un suelo falso y una prensa aplastadora', 'Craft a false floor and a crusher'), ['suelo_falso', 'prensa_trampa']),
+    ('puente', 'porton', 'puente_levadizo', 'task', ('Señor del castillo', 'Lord of the Castle'),
+     ('Levanta un puente levadizo de al menos 4 bloques', 'Raise a drawbridge at least 4 blocks long'), None),
+    ('capsula', 'bunker', 'capsula_bunker', 'goal', ('Búnker de bolsillo', 'Pocket Bunker'),
+     ('Despliega una cápsula búnker', 'Deploy a bunker capsule'), None),
 ]
 
 
@@ -460,6 +474,16 @@ NOMBRES = {
     'item.camuflaje_chaqueta': ('Chaqueta de camuflaje', 'Camouflage Jacket'),
     'item.camuflaje_pantalones': ('Pantalones de camuflaje', 'Camouflage Pants'),
     'item.camuflaje_botas': ('Botas de camuflaje', 'Camouflage Boots'),
+    'block.boton_panico': ('Botón del pánico', 'Panic Button'),
+    'block.suelo_falso': ('Suelo falso', 'False Floor'),
+    'block.prensa_trampa': ('Prensa aplastadora', 'Crusher'),
+    'block.puente_levadizo': ('Puente levadizo', 'Drawbridge'),
+    'block.hoja_puente': ('Puente levadizo', 'Drawbridge'),
+    'block.casco_bunker': ('Búnker de la cápsula', 'Capsule Bunker'),
+    'block.puerta_bunker': ('Puerta del búnker', 'Bunker Door'),
+    'block.consola_bunker': ('Consola del búnker', 'Bunker Console'),
+    'item.capsula_bunker': ('Cápsula búnker', 'Bunker Capsule'),
+    'entity.capsula_bunker': ('Cápsula búnker', 'Bunker Capsule'),
     'entity.helicoptero': ('Helicóptero de combate', 'Combat Helicopter'),
     'entity.submarino': ('Submarino', 'Submarine'),
     'entity.torpedo': ('Torpedo', 'Torpedo'),

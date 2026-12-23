@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje_defensa:block/consola_bunker"
+    },
+    "facing=east": {
+      "model": "voltaje_defensa:block/consola_bunker",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje_defensa:block/consola_bunker",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje_defensa:block/consola_bunker",
+      "y": 270
+    }
+  }
+}

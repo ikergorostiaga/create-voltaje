@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje_defensa:block/hoja_puente"
+    },
+    "facing=east": {
+      "model": "voltaje_defensa:block/hoja_puente"
+    },
+    "facing=south": {
+      "model": "voltaje_defensa:block/hoja_puente"
+    },
+    "facing=west": {
+      "model": "voltaje_defensa:block/hoja_puente"
+    }
+  }
+}

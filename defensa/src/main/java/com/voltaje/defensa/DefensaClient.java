@@ -1,5 +1,6 @@
 package com.voltaje.defensa;
 
+import com.voltaje.defensa.client.CapsulaRenderer;
 import com.voltaje.defensa.client.ColosoModel;
 import com.voltaje.defensa.client.ColosoRenderer;
 import com.voltaje.defensa.client.DefensaPartials;
@@ -77,6 +78,7 @@ public class DefensaClient {
         event.registerEntityRenderer(DefensaRegistro.HELICOPTERO.get(), HelicopteroRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.SUBMARINO.get(), SubmarinoRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.TORPEDO.get(), c -> new ProyectilRenderer<>(c, DefensaPartials.TORPEDO));
+        event.registerEntityRenderer(DefensaRegistro.CAPSULA.get(), CapsulaRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.SOLDADO.get(), SoldadoRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.MEDICO.get(), MedicoRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.SABOTEADOR.get(), SaboteadorRenderer::new);

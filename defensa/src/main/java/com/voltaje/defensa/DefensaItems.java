@@ -4,6 +4,7 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 import com.voltaje.defensa.arma.ArmaItem;
 import com.voltaje.defensa.arma.TipoArma;
 import com.voltaje.defensa.camuflaje.CamuflajeItem;
+import com.voltaje.defensa.capsula.CapsulaItem;
 import com.voltaje.defensa.cuartel.BalizaRefuerzosItem;
 import com.voltaje.defensa.cuartel.PlanoPatrullaItem;
 import com.voltaje.defensa.escudo.EscudoElectricoItem;
@@ -63,6 +64,12 @@ public class DefensaItems {
             .item("camuflaje_pantalones", p -> new CamuflajeItem(ArmorItem.Type.LEGGINGS, p)).register();
     public static final ItemEntry<CamuflajeItem> CAMUFLAJE_BOTAS = VoltajeDefensa.REGISTRATE
             .item("camuflaje_botas", p -> new CamuflajeItem(ArmorItem.Type.BOOTS, p)).register();
+
+    public static final ItemEntry<CapsulaItem> CAPSULA_BUNKER = VoltajeDefensa.REGISTRATE
+            .item("capsula_bunker", p -> new CapsulaItem(p, "Clic derecho para lanzarla: se despliega un búnker ya montado",
+                    "Dentro tienes cama, barril, mesa de trabajo y te curas", "Agachado y clic derecho en su consola lo pliega otra vez"))
+            .properties(p -> p.rarity(Rarity.RARE).fireResistant())
+            .register();
 
     // ---------------------------------------------------------------- escudo y vehículos
 

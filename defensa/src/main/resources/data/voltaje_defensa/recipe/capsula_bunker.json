@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MCM",
+    "PXP",
+    "MBM"
+  ],
+  "key": {
+    "M": {
+      "item": "voltaje_defensa:muro_blindado"
+    },
+    "C": {
+      "item": "voltaje_defensa:cristal_blindado"
+    },
+    "P": {
+      "item": "voltaje_defensa:puerta_blindada"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:capsula_bunker",
+    "count": 1
+  }
+}

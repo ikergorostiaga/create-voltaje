@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje_defensa:block/suelo_falso"
+    },
+    "facing=east": {
+      "model": "voltaje_defensa:block/suelo_falso",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje_defensa:block/suelo_falso",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje_defensa:block/suelo_falso",
+      "y": 270
+    }
+  }
+}

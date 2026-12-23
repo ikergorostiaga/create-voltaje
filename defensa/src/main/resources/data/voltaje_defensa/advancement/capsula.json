@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:bunker",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:capsula_bunker"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.capsula.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.capsula.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}
