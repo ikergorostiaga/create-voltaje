@@ -1302,7 +1302,8 @@ public class DefensaPonderScenes {
         scene.configureBasePlate(0, 0, 9);
         scene.title("capsula_bunker", "Un búnker en el bolsillo");
         scene.scaleSceneView(0.62f);
-        scene.world().showSection(util.select().everywhere(), Direction.UP);
+        // con sitio por encima, que ahí se montan las paredes
+        scene.world().showSection(util.select().fromTo(0, 0, 0, 8, 5, 8), Direction.UP);
         scene.idle(20);
         BlockPos centro = util.grid().at(4, 0, 4);
         Vec3 cae = util.vector().topOf(centro), de = cae.add(-3, 5, -4);

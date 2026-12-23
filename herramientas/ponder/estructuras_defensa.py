@@ -99,12 +99,16 @@ e10.build('nucleo_tienda', 5, {(2, 1, 3): bat('north'), (2, 1, 2): d('nucleo_bas
 ladrillo, vidrio = ('minecraft:stone_bricks',), ('minecraft:glass',)
 e10.build('helicoptero', 8, {})
 agua = ('minecraft:water', {'level': '0'})
-b = {(x, y, z): agua for x in range(7) for y in (1, 2, 3, 4) for z in range(7)}
-for x, z, c in ((1, 5, 'brain'), (5, 4, 'tube'), (3, 6, 'fire'), (0, 2, 'horn')):
+# el agua tapa lo que va dentro (en Ponder, los bichos se dibujan después): solo hay agua por detrás, como en un acuario abierto
+b = {(x, 0, z): ('minecraft:sand',) for x in range(7) for z in range(7)}
+b.update({(x, y, z): agua for x in range(7) for z in range(7) for y in (1, 2, 3, 4) if x == 6 or z == 6})
+seco = {'waterlogged': 'false'}
+for x, z, c in ((5, 5, 'tube'), (5, 1, 'horn'), (0, 5, 'brain'), (1, 5, 'fire')):
     b[(x, 1, z)] = (f'minecraft:{c}_coral_block',)
-    b[(x, 2, z)] = (f'minecraft:{c}_coral', {'waterlogged': 'true'})
-for x, z in ((6, 6), (0, 6), (6, 1)):
-    b[(x, 1, z)] = ('minecraft:seagrass',)
+    if c != 'fire':
+        b[(x, 2, z)] = (f'minecraft:{c}_coral', seco)
+b[(5, 1, 3)] = ('minecraft:prismarine',); b[(5, 1, 4)] = ('minecraft:bubble_coral_block',); b[(5, 2, 4)] = ('minecraft:bubble_coral_fan', seco)
+b[(0, 1, 2)] = ('minecraft:fire_coral_fan', seco); b[(5, 2, 3)] = ('minecraft:sea_lantern',)
 e10.build('submarino', 6, b, 7)
 e10.build('armas', 4, {})
 e10.build('camuflaje', 4, {})
