@@ -14,6 +14,8 @@ import com.voltaje.defensa.bunker.AspilleraBlock;
 import com.voltaje.defensa.bunker.CristalBlindadoBlock;
 import com.voltaje.defensa.bunker.RejillaBlock;
 import com.voltaje.defensa.bunker.TrampillaBlindadaBlock;
+import com.voltaje.defensa.camara.CamaraBlock;
+import com.voltaje.defensa.camara.MonitorBlock;
 import com.voltaje.defensa.campo.CampoEnergiaBlock;
 import com.voltaje.defensa.campo.PosteEnergiaBlock;
 import com.voltaje.defensa.canon.BaseCanonBlock;
@@ -206,6 +208,20 @@ public class DefensaBlocks {
 
     public static final BlockEntry<BloqueDefensa<EstacionBlockEntity>> ESTACION = aparato("estacion_blindada", EstacionBlockEntity.class,
             () -> DefensaBlockEntities.ESTACION.get(), Block.box(0, 0, 0, 16, 5, 16), 9);
+
+    // ---------------------------------------------------------------- cámaras
+
+    public static final BlockEntry<CamaraBlock> CAMARA = VoltajeDefensa.REGISTRATE
+            .block("camara_vigilancia", p -> new CamaraBlock(p, () -> DefensaBlockEntities.CAMARA.get()))
+            .properties(p -> p.mapColor(MapColor.METAL).strength(2f, 8f).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.DESTROY))
+            .item().build()
+            .register();
+    public static final BlockEntry<MonitorBlock> MONITOR = VoltajeDefensa.REGISTRATE
+            .block("monitor_camaras", p -> new MonitorBlock(p, () -> DefensaBlockEntities.MONITOR.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(3f, 8f).sound(SoundType.METAL)
+                    .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 8 : 0).requiresCorrectToolForDrops())
+            .item().build()
+            .register();
 
     // ---------------------------------------------------------------- dron y señuelo
 

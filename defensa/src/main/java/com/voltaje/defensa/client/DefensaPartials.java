@@ -47,6 +47,7 @@ public class DefensaPartials {
     public static final PartialModel TANQUE_RUEDA = parte("tanque_rueda");
     public static final PartialModel TANQUE_RUEDA_CHICA = parte("tanque_rueda_chica");
     public static final PartialModel TANQUE_ESLABON = parte("tanque_eslabon");
+    public static final PartialModel CAMARA = parte("camara_cabeza");
     public static final PartialModel GRANADA_EXPLOSIVA = parte("granada_explosiva_volando");
     public static final PartialModel GRANADA_CONGELANTE = parte("granada_congelante_volando");
     public static final PartialModel GRANADA_ELECTRICA = parte("granada_electrica_volando");

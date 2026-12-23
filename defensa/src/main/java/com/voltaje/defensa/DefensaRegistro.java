@@ -24,7 +24,7 @@ import com.voltaje.defensa.vehiculo.CoheteEntity;
 import com.voltaje.defensa.vehiculo.MechaEntity;
 import com.voltaje.defensa.vehiculo.TanqueEntity;
 import com.voltaje.granja.MaquinaGranja;
-import com.voltaje.ObjetoConEnergia;
+import com.voltaje.item.ObjetoConEnergia;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -275,6 +275,7 @@ public class DefensaRegistro {
         energia(event, DefensaBlockEntities.HANGAR_DRON.get());
         energia(event, DefensaBlockEntities.SENUELO.get());
         energia(event, DefensaBlockEntities.ESTACION.get());
+        energia(event, DefensaBlockEntities.MONITOR.get());
         maquina(event, DefensaBlockEntities.FRANCOTIRADORA.get());
         maquina(event, DefensaBlockEntities.TRIPULADA.get());
         maquina(event, DefensaBlockEntities.CANON_PESADO.get());

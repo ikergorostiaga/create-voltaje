@@ -4,6 +4,8 @@ import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.voltaje.defensa.barrera.AlambradaBlockEntity;
 import com.voltaje.defensa.barrera.MinaElectricaBlockEntity;
 import com.voltaje.defensa.barrera.PinchosBlockEntity;
+import com.voltaje.defensa.camara.CamaraBlockEntity;
+import com.voltaje.defensa.camara.MonitorBlockEntity;
 import com.voltaje.defensa.campo.PosteEnergiaBlockEntity;
 import com.voltaje.defensa.canon.CanonPesadoBlockEntity;
 import com.voltaje.defensa.dron.HangarDronBlockEntity;
@@ -149,6 +151,17 @@ public class DefensaBlockEntities {
     public static final BlockEntityEntry<EstacionBlockEntity> ESTACION = VoltajeDefensa.REGISTRATE
             .blockEntity("estacion_blindada", EstacionBlockEntity::new)
             .validBlocks(DefensaBlocks.ESTACION)
+            .register();
+
+    public static final BlockEntityEntry<CamaraBlockEntity> CAMARA = VoltajeDefensa.REGISTRATE
+            .blockEntity("camara_vigilancia", CamaraBlockEntity::new)
+            .validBlocks(DefensaBlocks.CAMARA)
+            .renderer(() -> com.voltaje.defensa.client.CamaraRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<MonitorBlockEntity> MONITOR = VoltajeDefensa.REGISTRATE
+            .blockEntity("monitor_camaras", MonitorBlockEntity::new)
+            .validBlocks(DefensaBlocks.MONITOR)
             .register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */
