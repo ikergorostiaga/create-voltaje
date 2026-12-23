@@ -643,6 +643,37 @@ public class VoltajeBlockEntityTypes {
             .renderer(() -> com.voltaje.client.FocoRenderer::new)
             .register();
 
+    // v0.20
+    public static final BlockEntityEntry<com.voltaje.viaje.EstacionTuboBlockEntity> ESTACION_TUBO = Voltaje.REGISTRATE
+            .blockEntity("estacion_tubo", com.voltaje.viaje.EstacionTuboBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ESTACION_TUBO)
+            .renderer(() -> com.voltaje.client.EstacionRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.mueble.NeveraBlockEntity> NEVERA = Voltaje.REGISTRATE
+            .blockEntity("nevera", com.voltaje.mueble.NeveraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.NEVERA)
+            .renderer(() -> com.voltaje.client.NeveraRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.mueble.TeleBlockEntity> TELE = Voltaje.REGISTRATE
+            .blockEntity("tele", com.voltaje.mueble.TeleBlockEntity::new)
+            .validBlocks(VoltajeBlocks.TELE)
+            .renderer(() -> com.voltaje.client.TeleRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.mueble.EquipoSonidoBlockEntity> EQUIPO_SONIDO = Voltaje.REGISTRATE
+            .blockEntity("equipo_sonido", com.voltaje.mueble.EquipoSonidoBlockEntity::new)
+            .validBlocks(VoltajeBlocks.EQUIPO_SONIDO)
+            .renderer(() -> com.voltaje.client.EquipoSonidoRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<com.voltaje.mueble.AltavozBlockEntity> ALTAVOZ = Voltaje.REGISTRATE
+            .blockEntity("altavoz", com.voltaje.mueble.AltavozBlockEntity::new)
+            .validBlocks(VoltajeBlocks.ALTAVOZ)
+            .renderer(() -> com.voltaje.client.AltavozRenderer::new)
+            .register();
+
     public static void register() {
     }
 }

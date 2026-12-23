@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:root",
+  "display": {
+    "icon": {
+      "id": "voltaje:nevera"
+    },
+    "title": {
+      "translate": "advancements.voltaje.nevera.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.nevera.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

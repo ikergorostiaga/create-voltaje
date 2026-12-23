@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WHW",
+    "NBN",
+    "WHW"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje:altavoz",
+    "count": 2
+  }
+}

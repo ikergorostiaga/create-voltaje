@@ -52,6 +52,7 @@ public class VoltajeClient {
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.PATINETE.get(), com.voltaje.client.PatineteRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.COCHE.get(), com.voltaje.client.CocheRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.LANCHA.get(), com.voltaje.client.LanchaRenderer::new);
+        event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.VIAJERO.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.ROBOT.get(), com.voltaje.client.RobotRenderer::new);
     }
 

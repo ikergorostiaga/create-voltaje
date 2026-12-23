@@ -32,6 +32,16 @@ public class VoltajePartials {
     public static final PartialModel LANCHA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/lancha"));
     public static final PartialModel LANCHA_HELICE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/lancha_helice"));
 
+    // v0.20
+    public static final PartialModel ESTACION_HOJA_I = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/estacion_tubo_hoja_i"));
+    public static final PartialModel ESTACION_HOJA_D = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/estacion_tubo_hoja_d"));
+    public static final PartialModel NEVERA_PUERTA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/nevera_puerta"));
+    public static final PartialModel NEVERA_PUERTA_ARRIBA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/nevera_puerta_arriba"));
+    public static final PartialModel EQUIPO_DISCO = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/equipo_sonido_disco"));
+    public static final PartialModel EQUIPO_AGUJA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/equipo_sonido_aguja"));
+    public static final PartialModel ALTAVOZ_GRAVE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/altavoz_grave"));
+    public static final PartialModel ALTAVOZ_AGUDO = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/altavoz_agudo"));
+
     /** Se llama al arrancar el juego para que los modelos se carguen a tiempo. */
     public static void init() {
     }

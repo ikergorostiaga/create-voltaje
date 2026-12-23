@@ -251,6 +251,13 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeItems.MODULO_DOBLE_SALTO.get(), "Con los pantalones eléctricos puestos, clic derecho con el módulo para instalarlo. Desde entonces puedes saltar otra vez en el aire. 200 FE de los pantalones por salto.");
         info(registration, VoltajeItems.ESCANER.get(), "Agachado + clic derecho: elegir qué buscar (aldea, fortaleza, monumento, mansión, ciudad antigua, templo, cámara de pruebas, fortaleza del Nether, bastión o chunks de slime). Clic derecho: busca el más cercano y te marca la distancia y la dirección. 500 FE por búsqueda.");
         info(registration, VoltajeItems.LANCHA_ELECTRICA.get(), "Una barca con motor: con energía va casi el doble de rápido. Clic derecho en el agua para ponerla. Agachado + clic derecho con una batería portátil: cargarla. Al romperla guarda la energía. 10 FE/t mientras avanza.");
+        // v0.20
+        info(registration, VoltajeBlocks.TUBO_VIAJE.get(), "Une dos o más estaciones con estos tubos y viaja por dentro a unos 30 bloques por segundo. Giran, suben, bajan y se cruzan. Si alguien rompe el tubo por el que vas, sales disparado por ahí.");
+        info(registration, VoltajeBlocks.ESTACION_TUBO.get(), "Por su compuerta se entra y se sale de los tubos de viaje, que se unen por cualquier otro lado. Clic derecho: ver a qué estaciones se llega, ir a una y cambiar el nombre a esta. Gasta 15 FE por bloque de viaje, y solo la de salida.");
+        info(registration, VoltajeBlocks.NEVERA.get(), "Guarda 36 montones de comida, bebida e ingredientes. Agachado + clic derecho: te comes lo que mejor te viene sin abrirla. Con energía (2 FE/t) está fría, y lo que comes así llena más.");
+        info(registration, VoltajeBlocks.TELE.get(), "Se cuelga en la pared, y las que están juntas son una sola pantalla (hasta 16x16). Clic derecho: encender y cambiar de canal (dibujos, el tiempo de verdad, acuario, chimenea, paisajes y espacio). Agachado + clic derecho: apagar. También va con redstone. No gasta energía.");
+        info(registration, VoltajeBlocks.EQUIPO_SONIDO.get(), "Guarda 9 discos y los pone solo: en orden, repitiendo uno o al azar. La música sale de todos los altavoces que haya a 48 bloques, o de él si no hay. 10 FE/t y 2 más por altavoz, solo mientras suena. Con redstone empieza y se para.");
+        info(registration, VoltajeBlocks.ALTAVOZ.get(), "Se une solo al equipo de sonido más cercano (48 bloques como mucho), sin cables. Pon varios y oirás la música por toda la base.");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

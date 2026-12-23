@@ -45,6 +45,16 @@ public class VehiculoRegistro {
                     .noSummon()
                     .build("lancha"));
 
+    /** Lo que lleva por dentro de los tubos al que viaja: no se ve, y se guarda con él por si sale del juego a medio camino. */
+    public static final Supplier<EntityType<com.voltaje.viaje.ViajeroEntity>> VIAJERO = ENTIDADES.register("viajero",
+            () -> EntityType.Builder.<com.voltaje.viaje.ViajeroEntity>of(com.voltaje.viaje.ViajeroEntity::new, MobCategory.MISC)
+                    .sized(0.4f, 0.4f)
+                    .clientTrackingRange(10)
+                    .updateInterval(10)
+                    .fireImmune()
+                    .noSummon()
+                    .build("viajero"));
+
     public static void register(IEventBus bus) {
         ENTIDADES.register(bus);
         bus.addListener(VehiculoRegistro::atributos);

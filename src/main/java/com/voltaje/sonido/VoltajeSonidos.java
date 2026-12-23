@@ -37,6 +37,11 @@ public class VoltajeSonidos {
     public static final DeferredHolder<SoundEvent, SoundEvent> IMPRESORA = reg("impresora");
     public static final DeferredHolder<SoundEvent, SoundEvent> VARITA = reg("varita");
 
+    // v0.20
+    public static final DeferredHolder<SoundEvent, SoundEvent> TUBO_SALIDA = reg("tubo_salida");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TUBO_LLEGADA = reg("tubo_llegada");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TUBO_VIENTO = reg("tubo_viento");
+
     private static DeferredHolder<SoundEvent, SoundEvent> reg(String nombre) {
         return SONIDOS.register(nombre,
                 () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, nombre)));

@@ -1709,6 +1709,122 @@ public class VoltajePonderScenes {
         texto(scene, "Con un tinte cambias el color de la luz. Gasta 5 FE/t y con redstone se apaga", util.vector().topOf(maq), false);
     }
 
+    // ------------------------------------------------------------ v0.20: tubos para viajar y muebles
+
+    /** Abre un momento la compuerta de una estación, con su soplido. */
+    private static void soplar(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos estacion) {
+        scene.world().modifyBlockEntity(estacion, com.voltaje.viaje.EstacionTuboBlockEntity.class, e -> e.triggerEvent(1, 0));
+        Vec3 boca = util.vector().blockSurface(estacion, Direction.NORTH);
+        scene.effects().emitParticles(boca, scene.effects().simpleParticleEmitter(net.minecraft.core.particles.ParticleTypes.CLOUD, new Vec3(0, 0, -0.06)), 4, 3);
+    }
+
+    /** Lleva a un bicho de la escena por ese camino, a tantos bloques por tick. */
+    private static void llevar(CreateSceneBuilder scene, ElementLink<net.createmod.ponder.api.element.EntityElement> quien, double paso, Vec3... camino) {
+        for (int i = 1; i < camino.length; i++) {
+            Vec3 a = camino[i - 1], b = camino[i];
+            int n = Math.max(1, (int) Math.round(a.distanceTo(b) / paso));
+            for (int k = 1; k <= n; k++) {
+                Vec3 q = a.lerp(b, k / (double) n);
+                scene.world().modifyEntity(quien, e -> e.setPos(q));
+                scene.idle(1);
+            }
+        }
+    }
+
+    public static void tuboViaje(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tubo_viaje", "Viajar a toda velocidad por los Tubos");
+        introTodo(scene, util);
+        BlockPos a = util.grid().at(1, 1, 3), b = util.grid().at(3, 1, 3);
+        texto(scene, "Pon una Estación en cada sitio y únelas con Tubos de viaje. Los tubos giran, suben y se cruzan como quieras", util.vector().topOf(util.grid().at(2, 3, 3)), true);
+        scene.world().modifyBlock(a, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        scene.world().modifyBlock(b, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
+        texto(scene, "La estación de la que sales necesita energía: 15 FE por cada bloque del viaje. La de llegada, no", util.vector().topOf(util.grid().at(0, 1, 3)), true);
+        Vec3 fuera = util.vector().of(1.5, 1, 1.2), dentro = util.vector().of(1.5, 1, 2.5);
+        var quien = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.VILLAGER, fuera, 0));
+        scene.idle(10);
+        scene.overlay().showControls(util.vector().blockSurface(a, Direction.NORTH), Pointing.RIGHT, 60).rightClick();
+        texto(scene, "Clic derecho en una estación: eliges a cuál ir, y ahí mismo le cambias el nombre", util.vector().blockSurface(a, Direction.NORTH), true);
+        soplar(scene, util, a);
+        llevar(scene, quien, 0.16, fuera, dentro);
+        scene.world().modifyEntity(quien, net.minecraft.world.entity.Entity::discard);
+        // por dentro va encogido
+        var va = scene.world().createEntity(w -> {
+            var e = animal(w, net.minecraft.world.entity.EntityType.VILLAGER, util.vector().of(1.5, 1.6, 3.5), 0);
+            if (e instanceof net.minecraft.world.entity.LivingEntity v && v.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE) != null)
+                v.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE).setBaseValue(0.4);
+            return e;
+        });
+        llevar(scene, va, 0.12, util.vector().of(1.5, 1.6, 3.5), util.vector().of(1.5, 3.15, 3.5), util.vector().of(3.5, 3.15, 3.5), util.vector().of(3.5, 1.6, 3.5));
+        scene.world().modifyEntity(va, net.minecraft.world.entity.Entity::discard);
+        soplar(scene, util, b);
+        Vec3 sale = util.vector().of(3.5, 1, 2.5), acaba = util.vector().of(3.5, 1, 1.2);
+        var ya = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.VILLAGER, sale, 180));
+        llevar(scene, ya, 0.16, sale, acaba);
+        scene.idle(10);
+        texto(scene, "Vas a unos 30 bloques por segundo, viéndolo todo por el cristal, y sales por la compuerta de la otra estación", util.vector().blockSurface(b, Direction.NORTH), true);
+        texto(scene, "Cuidado: si alguien rompe el tubo en mitad del viaje, sales disparado por el agujero", util.vector().blockSurface(a, Direction.NORTH), false);
+    }
+
+    public static void nevera(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("nevera", "La comida, siempre fresca en la Nevera");
+        introTodo(scene, util);
+        BlockPos abajo = util.grid().at(2, 1, 2);
+        texto(scene, "La Nevera guarda 36 montones de comida y bebida. Los tubos y las tolvas también la llenan", util.vector().topOf(abajo.above()), true);
+        for (int y = 1; y <= 2; y++)
+            activar(scene, util.grid().at(2, y, 2));
+        scene.world().modifyBlockEntityNBT(util.select().position(abajo), com.voltaje.mueble.NeveraBlockEntity.class, nbt -> nbt.putInt("Abierta", 1));
+        scene.overlay().showControls(util.vector().blockSurface(abajo.above(), Direction.NORTH), Pointing.RIGHT, 60).rightClick();
+        texto(scene, "Al abrirla se ve lo que tienes dentro, en sus estantes", util.vector().blockSurface(abajo.above(), Direction.NORTH), true);
+        scene.world().modifyBlockEntityNBT(util.select().position(abajo), com.voltaje.mueble.NeveraBlockEntity.class, nbt -> nbt.putInt("Abierta", 0));
+        scene.overlay().showControls(util.vector().blockSurface(abajo.above(), Direction.NORTH), Pointing.RIGHT, 60).rightClick().whileSneaking();
+        texto(scene, "Agachado y clic derecho: te comes lo que mejor te viene sin abrirla. Con energía está fría, y lo que comes así llena más", util.vector().blockSurface(abajo.above(), Direction.NORTH), true);
+        texto(scene, "Gasta solo 2 FE/t", util.vector().topOf(util.grid().at(3, 1, 2)), false);
+    }
+
+    private static void canal(CreateSceneBuilder scene, SceneBuildingUtil util, int cual) {
+        for (int x = 1; x <= 3; x++)
+            for (int y = 1; y <= 2; y++) {
+                BlockPos p = util.grid().at(x, y, 3);
+                activar(scene, p);
+                scene.world().modifyBlockEntityNBT(util.select().position(p), com.voltaje.mueble.TeleBlockEntity.class, nbt -> nbt.putInt("Canal", cual));
+            }
+    }
+
+    public static void tele(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("tele", "Una Tele tan grande como quieras");
+        introTodo(scene, util);
+        Vec3 centro = util.vector().blockSurface(util.grid().at(2, 2, 3), Direction.NORTH);
+        texto(scene, "La Tele se cuelga en la pared. Las que están juntas forman una sola pantalla, de hasta 16x16 bloques", centro, true);
+        canal(scene, util, 0);
+        scene.overlay().showControls(centro, Pointing.DOWN, 40).rightClick();
+        scene.idle(50);
+        canal(scene, util, 2);
+        texto(scene, "Clic derecho la enciende y va pasando los 6 canales: dibujos, el tiempo, acuario, chimenea, paisajes y espacio", centro, true);
+        canal(scene, util, 3);
+        texto(scene, "El canal del tiempo dice la hora y el tiempo que hace de verdad en tu mundo. La chimenea hasta suena", centro, true);
+        canal(scene, util, 5);
+        texto(scene, "Agachado y clic derecho la apaga. También se enciende con redstone, y no gasta energía", centro, false);
+    }
+
+    public static void equipoSonido(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("equipo_sonido", "Música por toda la base con el Equipo de sonido");
+        introTodo(scene, util);
+        BlockPos equipo = util.grid().at(2, 1, 2), uno = util.grid().at(0, 1, 3), dos = util.grid().at(4, 1, 3);
+        scene.overlay().showControls(util.vector().topOf(equipo), Pointing.DOWN, 60).rightClick().withItem(pila(net.minecraft.world.item.Items.MUSIC_DISC_CAT));
+        texto(scene, "El Equipo de sonido guarda 9 discos y los va poniendo solo: en orden, repitiendo uno o al azar", util.vector().topOf(equipo), true);
+        activar(scene, equipo);
+        scene.world().modifyBlockEntityNBT(util.select().position(equipo), com.voltaje.mueble.EquipoSonidoBlockEntity.class, nbt -> nbt.putBoolean("Sonando", true));
+        texto(scene, "En su pantalla lo paras, pasas de canción y cambias el volumen", util.vector().blockSurface(equipo, Direction.NORTH), true);
+        activar(scene, uno);
+        activar(scene, dos);
+        texto(scene, "Los Altavoces que haya a 48 bloques se unen solos, sin cables: la música sale de todos a la vez", util.vector().topOf(dos), true);
+        texto(scene, "Gasta 10 FE/t y 2 más por altavoz, solo mientras suena. Con redstone empieza y se para", util.vector().topOf(equipo), false);
+    }
+
     private static void opaco(CreateSceneBuilder scene, SceneBuildingUtil util, boolean valor) {
         for (int x = 1; x <= 3; x++)
             for (int y = 1; y <= 3; y++)

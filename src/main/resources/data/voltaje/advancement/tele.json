@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:root",
+  "display": {
+    "icon": {
+      "id": "voltaje:tele"
+    },
+    "title": {
+      "translate": "advancements.voltaje.tele.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.tele.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

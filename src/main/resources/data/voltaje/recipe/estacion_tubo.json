@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HPH",
+    "BXB",
+    "HTH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "T": {
+      "item": "voltaje:tubo_viaje"
+    }
+  },
+  "result": {
+    "id": "voltaje:estacion_tubo",
+    "count": 1
+  }
+}

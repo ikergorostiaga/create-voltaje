@@ -1,0 +1,195 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "voltaje:block/tele"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "arriba": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_arriba"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "abajo": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_abajo"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "izquierda": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_izquierda"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "derecha": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_derecha"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "voltaje:block/tele",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "arriba": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_arriba",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "abajo": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_abajo",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "izquierda": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_izquierda",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "derecha": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_derecha",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "voltaje:block/tele",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "arriba": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_arriba",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "abajo": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_abajo",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "izquierda": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_izquierda",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "derecha": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_derecha",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "voltaje:block/tele",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "arriba": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_arriba",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "abajo": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_abajo",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "izquierda": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_izquierda",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "derecha": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tele_derecha",
+        "y": 270
+      }
+    }
+  ]
+}

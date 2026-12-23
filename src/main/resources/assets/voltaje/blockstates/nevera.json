@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "activa=false,facing=north,half=lower": {
+      "model": "voltaje:block/nevera_abajo"
+    },
+    "activa=true,facing=north,half=lower": {
+      "model": "voltaje:block/nevera_abajo_on"
+    },
+    "activa=false,facing=north,half=upper": {
+      "model": "voltaje:block/nevera_arriba"
+    },
+    "activa=true,facing=north,half=upper": {
+      "model": "voltaje:block/nevera_arriba_on"
+    },
+    "activa=false,facing=east,half=lower": {
+      "model": "voltaje:block/nevera_abajo",
+      "y": 90
+    },
+    "activa=true,facing=east,half=lower": {
+      "model": "voltaje:block/nevera_abajo_on",
+      "y": 90
+    },
+    "activa=false,facing=east,half=upper": {
+      "model": "voltaje:block/nevera_arriba",
+      "y": 90
+    },
+    "activa=true,facing=east,half=upper": {
+      "model": "voltaje:block/nevera_arriba_on",
+      "y": 90
+    },
+    "activa=false,facing=south,half=lower": {
+      "model": "voltaje:block/nevera_abajo",
+      "y": 180
+    },
+    "activa=true,facing=south,half=lower": {
+      "model": "voltaje:block/nevera_abajo_on",
+      "y": 180
+    },
+    "activa=false,facing=south,half=upper": {
+      "model": "voltaje:block/nevera_arriba",
+      "y": 180
+    },
+    "activa=true,facing=south,half=upper": {
+      "model": "voltaje:block/nevera_arriba_on",
+      "y": 180
+    },
+    "activa=false,facing=west,half=lower": {
+      "model": "voltaje:block/nevera_abajo",
+      "y": 270
+    },
+    "activa=true,facing=west,half=lower": {
+      "model": "voltaje:block/nevera_abajo_on",
+      "y": 270
+    },
+    "activa=false,facing=west,half=upper": {
+      "model": "voltaje:block/nevera_arriba",
+      "y": 270
+    },
+    "activa=true,facing=west,half=upper": {
+      "model": "voltaje:block/nevera_arriba_on",
+      "y": 270
+    }
+  }
+}

@@ -1129,6 +1129,81 @@ public class VoltajeBlocks {
             .build()
             .register();
 
+    // ------------------------------------------------------------------ v0.20
+    public static final BlockEntry<com.voltaje.viaje.TuboViajeBlock> TUBO_VIAJE = Voltaje.REGISTRATE
+            .block("tubo_viaje", com.voltaje.viaje.TuboViajeBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(1.5f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .isSuffocating((st, l, pos) -> false)
+                    .isViewBlocking((st, l, pos) -> false)
+                    .lightLevel(st -> 4)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.viaje.EstacionTuboBlock> ESTACION_TUBO = Voltaje.REGISTRATE
+            .block("estacion_tubo", p -> new com.voltaje.viaje.EstacionTuboBlock(p, () -> VoltajeBlockEntityTypes.ESTACION_TUBO.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? 8 : 0)
+                    .isSuffocating((st, l, pos) -> false)
+                    .isViewBlocking((st, l, pos) -> false)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.mueble.NeveraBlock> NEVERA = Voltaje.REGISTRATE
+            .block("nevera", p -> new com.voltaje.mueble.NeveraBlock(p, () -> VoltajeBlockEntityTypes.NEVERA.get()))
+            .properties(p -> p.mapColor(MapColor.METAL)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.mueble.TeleBlock> TELE = Voltaje.REGISTRATE
+            .block("tele", p -> new com.voltaje.mueble.TeleBlock(p, () -> VoltajeBlockEntityTypes.TELE.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK)
+                    .strength(1.5f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? 9 : 0)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.mueble.EquipoSonidoBlock> EQUIPO_SONIDO = Voltaje.REGISTRATE
+            .block("equipo_sonido", p -> new com.voltaje.mueble.EquipoSonidoBlock(p, () -> VoltajeBlockEntityTypes.EQUIPO_SONIDO.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? 4 : 0)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.mueble.AltavozBlock> ALTAVOZ = Voltaje.REGISTRATE
+            .block("altavoz", p -> new com.voltaje.mueble.AltavozBlock(p, () -> VoltajeBlockEntityTypes.ALTAVOZ.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
     public static void register() {
     }
 }

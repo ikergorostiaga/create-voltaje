@@ -93,7 +93,10 @@ public enum TipoGui {
     /** 9 huecos con los bloques que coloca. */
     COLOCADOR("colocador_bloques", rejilla(62, false), -1, -1),
     /** 0: el filtro (vacío = lo destruye todo). */
-    PAPELERA("papelera_electrica", List.of(new Hueco(80, 35, false)), -1, -1);
+    PAPELERA("papelera_electrica", List.of(new Hueco(80, 35, false)), -1, -1),
+    // v0.20
+    /** Los 9 discos. A la derecha, qué suena y los botones. */
+    EQUIPO_SONIDO("equipo_sonido", rejilla(30, false), -1, -1);
 
     /** Dónde se dibuja el depósito de líquido (x, y, ancho, alto), o null si no tiene. */
     public int[] tanque() {

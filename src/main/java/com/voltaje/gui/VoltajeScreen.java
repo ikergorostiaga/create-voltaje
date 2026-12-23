@@ -56,6 +56,15 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             boton("-", 100, 44, 20, 0);
             boton("+", 124, 44, 20, 1);
         }
+        // El equipo de sonido: atrás, poner o parar, siguiente, qué hace al acabar y el volumen
+        if (menu.tipo == TipoGui.EQUIPO_SONIDO) {
+            boton("«", 90, 44, 18, 0);
+            boton("", 110, 44, 20, 1);
+            boton("»", 132, 44, 18, 2);
+            boton("", 90, 59, 60, 3);
+            boton("+", 153, 44, 14, 5);
+            boton("-", 153, 59, 14, 4);
+        }
         // El banco de experiencia: guardar y sacar
         if (menu.tipo == TipoGui.BANCO_XP) {
             boton("Guardar 1", 30, 40, 46, 0);
@@ -117,6 +126,10 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
             g.drawString(font, n, 102 - font.width(n) / 2, 35, 0xFF606060, false);
             return;
         }
+        if (menu.tipo == TipoGui.EQUIPO_SONIDO) {
+            musica(g);
+            return;
+        }
         if (menu.tipo == TipoGui.VENTILADOR_ELECTRICO) {
             String[] modos = { "Sin bloque", "Lavar", "Ahumar", "Fundir", "Embrujar", "Otro" };
             int i = Math.max(0, Math.min(5, menu.getExtra(0)));
@@ -166,6 +179,54 @@ public class VoltajeScreen extends AbstractContainerScreen<VoltajeMenu> {
         int fe = com.voltaje.encantadora.EncantadoraBlockEntity.coste(nivel);
         g.drawCenteredString(font, Component.literal(String.format("%,d FE · %d lapis", fe, nivel).replace(',', '.')), centro + 6, 68,
                 menu.getEnergia() >= fe ? 0xFF55FF55 : 0xFFFF5555);
+    }
+
+    /** La pantallita del equipo de sonido: la canción (si no cabe, va pasando), por dónde va, el volumen y cuántos altavoces tiene. */
+    private void musica(GuiGraphics g) {
+        int puesto = menu.getExtra(0), extra = menu.getExtra(1), vol = extra % 10, modo = extra / 10 % 10, altavoces = extra / 100;
+        boolean suena = puesto >= 0 && puesto < 9;
+        if (suena) {
+            // el que suena, con el hueco marcado
+            int x = 30 + puesto % 3 * 18, y = 17 + puesto / 3 * 18;
+            g.renderOutline(x - 1, y - 1, 18, 18, 0xFF35D0E0);
+        }
+        Component nombre = Component.literal("Pon un disco");
+        if (suena && minecraft != null && minecraft.level != null) {
+            var c = net.minecraft.world.item.JukeboxSong.fromStack(minecraft.level.registryAccess(), menu.getSlot(puesto).getItem());
+            nombre = c.isPresent() ? c.get().value().description() : Component.literal("...");
+        } else
+            for (int i = 0; i < 9; i++)
+                if (menu.getSlot(i).hasItem())
+                    nombre = Component.literal("Parado");
+        int ancho = font.width(nombre), cabe = 73, corre = 0;
+        if (ancho > cabe) {
+            // espera un momento en cada punta
+            int de = ancho - cabe, t = (int) (net.minecraft.Util.getMillis() / 40 % (de * 2 + 80));
+            corre = t < 40 ? 0 : t < 40 + de ? t - 40 : t < 80 + de ? de : de * 2 + 80 - t;
+        }
+        g.enableScissor(leftPos + 92, topPos + 17, leftPos + 92 + cabe, topPos + 28);
+        g.drawString(font, nombre, 92 - corre, 19, suena ? 0xFF7DF0F8 : 0xFF6A8890, false);
+        g.disableScissor();
+        if (suena && menu.getProgresoMax() > 0) {
+            int t = Math.min(menu.getProgreso(), menu.getProgresoMax()), m = menu.getProgresoMax();
+            g.fill(92, 29, 165, 31, 0xFF1A3A44);
+            g.fill(92, 29, 92 + 73 * t / m, 31, 0xFF35D0E0);
+            g.drawString(font, String.format("%d:%02d", t / 60, t % 60), 92, 33, 0xFF6FB4C0, false);
+        } else
+            g.drawString(font, altavoces + (altavoces == 1 ? " altavoz" : " altavoces"), 92, 32, 0xFF6A8890, false);
+        for (int i = 0; i < com.voltaje.mueble.EquipoSonidoBlockEntity.MAX_VOLUMEN; i++)
+            g.fill(147 + i * 3, 39 - i, 149 + i * 3, 40, i < vol ? 0xFF35D0E0 : 0xFF1F444E);
+        String m = com.voltaje.mueble.EquipoSonidoBlockEntity.MODOS[Math.min(2, modo)];
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 50);
+        g.drawCenteredString(font, m, 120, 62, 0xFFFFFFFF);
+        // sonando, el botón de poner es el de parar
+        if (suena)
+            g.fill(117, 47, 124, 54, 0xFFFFFFFF);
+        else
+            for (int i = 0; i < 4; i++)
+                g.fill(117 + i * 2, 47 + i, 119 + i * 2, 54 - i, 0xFFFFFFFF);
+        g.pose().popPose();
     }
 
     /** El trato que tiene elegido el comerciante (lo lee del bloque, que manda sus tratos al jugador). */

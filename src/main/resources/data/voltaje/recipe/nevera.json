@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HIH",
+    "HCH",
+    "BXB"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "I": {
+      "item": "minecraft:packed_ice"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:nevera",
+    "count": 1
+  }
+}

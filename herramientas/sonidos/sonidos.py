@@ -1,13 +1,14 @@
-"""Sonidos propios de Create: Voltaje (v0.15). Se hacen con matemáticas (ondas y ruido), sin grabaciones,
+"""Sonidos propios de Create: Voltaje. Se hacen con matemáticas (ondas y ruido), sin grabaciones,
 y se guardan como .ogg (mono, que es lo que Minecraft necesita para que suenen desde un sitio).
 
-    python3 herramientas/sonidos/sonidos.py      (necesita numpy y ffmpeg)
+    python3 herramientas/sonidos/sonidos.py [nombre...]      (necesita numpy y ffmpeg; con nombres, solo se rehacen esos)
 
 Escribe assets/voltaje/sounds/*.ogg y assets/voltaje/sounds.json (con los subtítulos).
 """
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import wave
 
@@ -204,6 +205,41 @@ def varita():
     return x
 
 
+def tubo_salida():
+    """El tapón que se abre, y el aire que se te lleva."""
+    t = t_(1.1)
+    aire = paso_bajo(ruido(len(t)), 10) * np.interp(t, [0, 0.1, 0.45, 1.1], [0, 1, 0.55, 0])
+    x = aire * (0.6 + 0.4 * np.sin(2 * np.pi * np.cumsum(np.linspace(30, 90, len(t))) / SR)) * 2.2
+    x += barrido(140, 900, 1.1) * 0.22 * np.exp(-((t - 0.35) / 0.2) ** 2)
+    x += np.sin(2 * np.pi * 190 * t * (1 - 0.5 * t)) * np.exp(-t * 26) * 1.1      # el «pop»
+    return fundido(x, 0.004, 0.2)
+
+
+def tubo_llegada():
+    """Frena, y te suelta de golpe."""
+    t = t_(1.0)
+    aire = paso_bajo(ruido(len(t)), 14) * np.interp(t, [0, 0.35, 0.5, 1.0], [0.15, 1, 0.4, 0])
+    x = aire * 2.0 + barrido(760, 120, 1.0) * 0.2 * np.exp(-((t - 0.25) / 0.2) ** 2)
+    k = int(0.42 * SR)
+    g = t[:len(t) - k]
+    x[k:] += np.sin(2 * np.pi * (95 + 60 * np.exp(-g * 30)) * g) * np.exp(-g * 14) * 1.2
+    x[k:] += paso_alto(ruido(len(g)), 8) * np.exp(-g * 9) * 0.35      # el aire que sobra
+    return fundido(x, 0.02, 0.2)
+
+
+def tubo_viento():
+    """El aire por dentro del tubo, en bucle: acaba como empieza."""
+    n = SR * 3
+    t = np.arange(n) / SR
+    r = paso_bajo(ruido(n * 2), 26)
+    f = np.linspace(0, 1, n)
+    x = r[:n] * np.sqrt(f) + r[n:] * np.sqrt(1 - f)
+    x *= 1 + 0.35 * np.sin(2 * np.pi * t * 2 / 3) + 0.15 * np.sin(2 * np.pi * t * 7 / 3)
+    silbido = paso_bajo(ruido(n * 2), 5)
+    silbido = silbido[:n] * np.sqrt(f) + silbido[n:] * np.sqrt(1 - f)
+    return x * 3 + silbido * 0.25 + 0.06 * np.sin(2 * np.pi * 220 * t + 3 * np.sin(2 * np.pi * t / 3))
+
+
 LISTA = {
     # nombre: (función, subtítulo es, subtítulo en, distancia a la que se deja de oír)
     'motor_zumbido': (motor_zumbido, 'Motor eléctrico zumba', 'Electric motor hums', 16),
@@ -221,6 +257,9 @@ LISTA = {
     'superordenador': (superordenador, 'Superordenador calcula', 'Supercomputer computes', 16),
     'impresora': (impresora, 'Impresora 3D trabaja', 'Printer whirs', 12),
     'varita': (varita, 'Varita de construcción', 'Building wand', 16),
+    'tubo_salida': (tubo_salida, 'Un tubo se lleva a alguien', 'Travel tube launches', 24),
+    'tubo_llegada': (tubo_llegada, 'Alguien sale de un tubo', 'Travel tube arrives', 24),
+    'tubo_viento': (tubo_viento, 'Viento en el tubo', 'Wind in the tube', 16),
 }
 
 
@@ -238,11 +277,12 @@ def guardar_ogg(nombre, x):
                         os.path.join(SONIDOS, nombre + '.ogg')], check=True)
 
 
-def main():
+def main(solo=()):
     os.makedirs(SONIDOS, exist_ok=True)
     js = {}
     for nombre, (f, _, _, dist) in LISTA.items():
-        guardar_ogg(nombre, f())
+        if not solo or nombre in solo:
+            guardar_ogg(nombre, f())
         js[nombre] = {'sounds': [{'name': f'voltaje:{nombre}', 'attenuation_distance': dist}],
                       'subtitle': f'subtitles.voltaje.{nombre}'}
     json.dump(js, open(os.path.join(RAIZ, 'sounds.json'), 'w'), indent=2)
@@ -258,4 +298,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(sys.argv[1:])

@@ -1,0 +1,17 @@
+{
+  "parent": "voltaje:block/tubo_viaje_recto",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        125,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    }
+  }
+}

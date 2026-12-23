@@ -133,5 +133,32 @@
       }
     ],
     "subtitle": "subtitles.voltaje.varita"
+  },
+  "tubo_salida": {
+    "sounds": [
+      {
+        "name": "voltaje:tubo_salida",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje.tubo_salida"
+  },
+  "tubo_llegada": {
+    "sounds": [
+      {
+        "name": "voltaje:tubo_llegada",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje.tubo_llegada"
+  },
+  "tubo_viento": {
+    "sounds": [
+      {
+        "name": "voltaje:tubo_viento",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje.tubo_viento"
   }
 }

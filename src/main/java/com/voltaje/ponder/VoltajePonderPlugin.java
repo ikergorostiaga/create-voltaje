@@ -259,5 +259,14 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("pantalla_led", VoltajePonderScenes::pantallaLed);
         h.forComponents(VoltajeBlocks.FOCO)
                 .addStoryBoard("foco", VoltajePonderScenes::foco);
+        // v0.20
+        h.forComponents(VoltajeBlocks.TUBO_VIAJE, VoltajeBlocks.ESTACION_TUBO)
+                .addStoryBoard("tubo_viaje", VoltajePonderScenes::tuboViaje);
+        h.forComponents(VoltajeBlocks.NEVERA)
+                .addStoryBoard("nevera", VoltajePonderScenes::nevera);
+        h.forComponents(VoltajeBlocks.TELE)
+                .addStoryBoard("tele", VoltajePonderScenes::tele);
+        h.forComponents(VoltajeBlocks.EQUIPO_SONIDO, VoltajeBlocks.ALTAVOZ)
+                .addStoryBoard("equipo_sonido", VoltajePonderScenes::equipoSonido);
     }
 }

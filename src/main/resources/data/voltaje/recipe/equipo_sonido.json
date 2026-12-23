@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LNL",
+    "WJW",
+    "BXB"
+  ],
+  "key": {
+    "L": {
+      "item": "create:brass_sheet"
+    },
+    "N": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "J": {
+      "item": "minecraft:jukebox"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:equipo_sonido",
+    "count": 1
+  }
+}

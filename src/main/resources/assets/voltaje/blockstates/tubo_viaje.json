@@ -1,0 +1,156 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "forma": "z"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_recto"
+      }
+    },
+    {
+      "when": {
+        "forma": "x"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_recto",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "forma": "y"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_recto",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo"
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "north": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_cristal"
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "north": "true"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_boca"
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "east": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_cristal",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "east": "true"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_boca",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "south": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_cristal",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "south": "true"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_boca",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "west": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_cristal",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "west": "true"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_boca",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "up": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_cristal",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "up": "true"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_boca",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "down": "false"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_cristal",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "forma": "nudo",
+        "down": "true"
+      },
+      "apply": {
+        "model": "voltaje:block/tubo_viaje_nudo_boca",
+        "x": 90
+      }
+    }
+  ]
+}

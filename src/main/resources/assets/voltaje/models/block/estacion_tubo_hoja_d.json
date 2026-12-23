@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "voltaje:block/estacion_tubo_lado",
+    "h": "voltaje:block/estacion_tubo_hoja_d"
+  },
+  "elements": [
+    {
+      "from": [
+        8,
+        3,
+        1.4
+      ],
+      "to": [
+        13,
+        13,
+        2.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#h",
+          "uv": [
+            0,
+            0,
+            5,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#h",
+          "uv": [
+            0,
+            0,
+            5,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#h",
+          "uv": [
+            1,
+            0,
+            2,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#h",
+          "uv": [
+            1,
+            0,
+            2,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#h",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#h",
+          "uv": [
+            0,
+            0,
+            5,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

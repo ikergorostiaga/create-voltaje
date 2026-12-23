@@ -207,6 +207,10 @@ public class Voltaje {
                                 VoltajeItems.MODULO_VISOR, VoltajeItems.MODULO_DOBLE_SALTO, VoltajeItems.ESCANER,
                                 VoltajeItems.LANCHA_ELECTRICA))
                             output.accept(i.get());
+                        // v0.20
+                        for (var b : java.util.List.of(VoltajeBlocks.TUBO_VIAJE, VoltajeBlocks.ESTACION_TUBO, VoltajeBlocks.TELE,
+                                VoltajeBlocks.NEVERA, VoltajeBlocks.EQUIPO_SONIDO, VoltajeBlocks.ALTAVOZ))
+                            output.accept(b.get());
                     })
                     .build());
 
@@ -237,6 +241,7 @@ public class Voltaje {
         modEventBus.addListener(com.voltaje.seguridad.CodigoPayload::registrar);
         modEventBus.addListener(com.voltaje.modulos.DobleSaltoPayload::registrar);
         modEventBus.addListener(com.voltaje.pantalla.PantallaLedPayload::registrar);
+        modEventBus.addListener(com.voltaje.viaje.EstacionPayload::registrar);
         com.voltaje.sonido.VoltajeSonidos.SONIDOS.register(modEventBus);
         com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
         com.voltaje.ascensor.AscensorRegistro.register(modEventBus);
@@ -289,6 +294,15 @@ public class Voltaje {
                 VoltajeBlockEntityTypes.TESLA.get(),
                 (be, side) -> be.getEnergyStorage());
         registerEnergy(event, VoltajeBlockEntityTypes.PANEL_SOLAR.get());
+        // v0.20
+        registerEnergy(event, VoltajeBlockEntityTypes.ESTACION_TUBO.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.EQUIPO_SONIDO.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.EQUIPO_SONIDO.get(), (be, side) -> be.items());
+        // la nevera funciona igual por la mitad de arriba, que no tiene block entity
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (l, pos, st, be, side) -> com.voltaje.mueble.NeveraBlock.nevera(l, pos, st) instanceof com.voltaje.mueble.NeveraBlockEntity n
+                ? n.getEnergyStorage() : null, VoltajeBlocks.NEVERA.get());
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (l, pos, st, be, side) -> com.voltaje.mueble.NeveraBlock.nevera(l, pos, st) instanceof com.voltaje.mueble.NeveraBlockEntity n
+                ? n.items() : null, VoltajeBlocks.NEVERA.get());
         registerEnergy(event, VoltajeBlockEntityTypes.LAMPARA.get());
         registerEnergy(event, VoltajeBlockEntityTypes.ELECTROIMAN.get());
         registerEnergy(event, VoltajeBlockEntityTypes.GENERADOR.get());

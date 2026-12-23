@@ -155,6 +155,12 @@
     "voltaje:trampolin",
     "voltaje:pista_aceleracion",
     "voltaje:pantalla_led",
-    "voltaje:foco"
+    "voltaje:foco",
+    "voltaje:tubo_viaje",
+    "voltaje:estacion_tubo",
+    "voltaje:tele",
+    "voltaje:equipo_sonido",
+    "voltaje:altavoz",
+    "voltaje:nevera"
   ]
 }
