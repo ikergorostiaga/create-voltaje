@@ -796,7 +796,7 @@ public class DefensaPonderScenes {
         var s2 = bicho(scene, DefensaRegistro.SOLDADO.get(), a, 180);
         particulas(scene, a, ParticleTypes.CLOUD, Vec3.ZERO, 8, 3);
         mover(scene, s2, a, d, 15);
-        clic(scene, util.vector().topOf(b), DefensaItems.PLANO_PATRULLA.get());
+        clic(scene, b, DefensaItems.PLANO_PATRULLA.get());
         texto(scene, "Con un Plano de patrulla marcas los puntos con clic derecho en el suelo, hasta 8. Luego dáselo al Cuartel", b, true);
         mover(scene, s1, b, d.add(-1, 0, 0), 12);
         mover(scene, s2, d, util.vector().topOf(util.grid().at(4, 0, 1)), 12);
