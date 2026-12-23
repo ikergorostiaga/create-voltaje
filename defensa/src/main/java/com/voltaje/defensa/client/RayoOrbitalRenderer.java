@@ -102,7 +102,6 @@ public class RayoOrbitalRenderer extends EntityRenderer<RayoOrbitalEntity> {
 
         // plasma que cae a toda velocidad, en dos capas que giran al revés
         vc = buffer.getBuffer(Luz.PLASMA);
-        tubo(vc, m, 3.5f * a, 4.1f * a, CIELO, t * 0.04f, t * 0.16f, 28, 0.25f, 0.6f, 1f, 0.75f);
         tubo(vc, m, 2.4f * a, 2.6f * a, CIELO, -t * 0.07f, t * 0.24f, 20, 0.6f, 0.9f, 1f, 0.9f);
         // espirales
         for (int i = 0; i < 3; i++)
@@ -143,6 +142,8 @@ public class RayoOrbitalRenderer extends EntityRenderer<RayoOrbitalEntity> {
         }
 
         relampagos(buffer.getBuffer(RenderType.lightning()), m, (long) (t / 2), a, cierra);
+        // el tubo de fuera va el último, porque tapa lo que tiene detrás
+        tubo(buffer.getBuffer(Luz.PLASMA_TAPA), m, 3.3f * a, 3.9f * a, CIELO, t * 0.04f, t * 0.16f, 28, 0.25f, 0.6f, 1f, 0.75f);
     }
 
     /** Chispazos que saltan de la columna al suelo: otros distintos cada dos ticks. */

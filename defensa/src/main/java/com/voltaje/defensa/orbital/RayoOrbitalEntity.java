@@ -144,7 +144,7 @@ public class RayoOrbitalEntity extends Entity {
 
     /** Todos los de la columna, también los que vuelan. */
     private List<LivingEntity> enemigos(ServerLevel server, double radio) {
-        AABB columna = new AABB(getX() - radio, getY() - 12, getZ() - radio, getX() + radio, getY() + 110, getZ() + radio);
+        AABB columna = new AABB(getX() - radio, getY() - 12, getZ() - radio, getX() + radio, getY() + 120, getZ() + radio);
         return server.getEntitiesOfClass(LivingEntity.class, columna, x -> x instanceof Enemy && x.isAlive() && lejos(x) <= radio);
     }
 
@@ -163,7 +163,8 @@ public class RayoOrbitalEntity extends Entity {
             }
         }
         nivel += Mth.clamp(alrededor(server) - nivel, -0.25, 0.25);
-        setPos(x, altura(server, x, z), z);
+        // si abajo hay una cueva, se queda en el fondo del cráter
+        setPos(x, Math.max(altura(server, x, z), nivel - HONDO), z);
     }
 
     private static int altura(ServerLevel server, double x, double z) {

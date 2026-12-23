@@ -13,8 +13,10 @@ import net.minecraft.resources.ResourceLocation;
 final class Luz extends RenderStateShard {
 
     static final RenderType HAZ = de("haz"), PLASMA = de("plasma"), BRILLO = de("brillo"), ONDA = de("onda"), DIANA = de("diana");
+    /** El plasma, pero tapando lo que hay detrás (las nubes, el agua...): se dibuja el último. */
+    static final RenderType PLASMA_TAPA = crear("voltaje_defensa_luz_tapa", textura("plasma"), false, true);
     /** La diana vista a través del suelo y de las paredes. */
-    static final RenderType DIANA_TRAS = crear("voltaje_defensa_luz_tras", textura("diana"), true);
+    static final RenderType DIANA_TRAS = crear("voltaje_defensa_luz_tras", textura("diana"), true, false);
 
     private Luz() {
         super("voltaje_defensa_luz", () -> {
@@ -27,10 +29,10 @@ final class Luz extends RenderStateShard {
     }
 
     private static RenderType de(String nombre) {
-        return crear("voltaje_defensa_luz_" + nombre, textura(nombre), false);
+        return crear("voltaje_defensa_luz_" + nombre, textura(nombre), false, false);
     }
 
-    private static RenderType crear(String nombre, ResourceLocation t, boolean tras) {
+    private static RenderType crear(String nombre, ResourceLocation t, boolean tras, boolean tapa) {
         return RenderType.create(nombre, DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 4096, false, false,
                 RenderType.CompositeState.builder()
                         .setShaderState(new ShaderStateShard(GameRenderer::getPositionTexColorShader))
@@ -38,7 +40,7 @@ final class Luz extends RenderStateShard {
                         .setTransparencyState(LIGHTNING_TRANSPARENCY)
                         .setCullState(NO_CULL)
                         .setDepthTestState(tras ? NO_DEPTH_TEST : LEQUAL_DEPTH_TEST)
-                        .setWriteMaskState(COLOR_WRITE)
+                        .setWriteMaskState(tapa ? COLOR_DEPTH_WRITE : COLOR_WRITE)
                         .createCompositeState(false));
     }
 }
