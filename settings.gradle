@@ -11,3 +11,6 @@ plugins {
 }
 
 rootProject.name = 'voltaje'
+
+// El segundo mod: Voltaje: Defensa (necesita Voltaje)
+include 'defensa'
