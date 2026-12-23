@@ -24,6 +24,12 @@ final class Dibujo {
                 null, modelo.get(), 1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
     }
 
+    /** Lo mismo para los cristales: se ve lo que hay detrás. */
+    static void cristal(PartialModel modelo, PoseStack ms, MultiBufferSource buffer, int light) {
+        Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ms.last(), buffer.getBuffer(Luz.CRISTAL),
+                null, modelo.get(), 1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
+    }
+
     /** Un prisma de sección cuadrada de a a b, visible por los dos lados (usa RenderType.lightning()). */
     static void rayo(VertexConsumer vc, Matrix4f m, Vec3 a, Vec3 b, float ancho, float r, float g, float bl, float al) {
         Vec3 d = b.subtract(a);

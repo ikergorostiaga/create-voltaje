@@ -62,7 +62,7 @@ def tanque(giro=25, sube=8):
 
 
 def helicoptero(giro=20, arma=0):
-    m = [colocar(D + 'helicoptero_cabina', (8, -4, 0), (0, 0, 0)), colocar(D + 'helicoptero_techo', (8, 0, 8), (0, 33, 0)),
+    m = [colocar(D + 'helicoptero_cabina', (8, -4, 0), (0, 0, 0)), colocar(D + 'helicoptero_cristal', (8, -4, 0), (0, 0, 0)), colocar(D + 'helicoptero_techo', (8, 0, 8), (0, 33, 0)),
          colocar(D + 'helicoptero_cola', (8, 8, 32), (0, 25, -16)), colocar(D + 'helicoptero_rotor', P, (0, 47, 0), rot_matrix('y', giro)),
          colocar(D + 'helicoptero_rotor_cola', P, (3.6, 36.8, -62.6), rot_matrix('x', giro)),
          colocar(D + 'helicoptero_ametralladora', (8, 11, 8), (0, 8, 22), rot_matrix('x', -arma))]
@@ -70,7 +70,7 @@ def helicoptero(giro=20, arma=0):
 
 
 def submarino(giro=20):
-    return [colocar(D + 'submarino_proa', P, (0, 18, 8)), colocar(D + 'submarino_popa', P, (0, 18, -26)), colocar(D + 'submarino_torre', (8, 0, 8), (0, 32, 0)),
+    return [colocar(D + 'submarino_proa', P, (0, 18, 8)), colocar(D + 'submarino_cristal', P, (0, 18, 8)), colocar(D + 'submarino_popa', P, (0, 18, -26)), colocar(D + 'submarino_torre', (8, 0, 8), (0, 32, 0)),
             colocar(D + 'submarino_helice', P, (0, 18, -46), rot_matrix('z', giro)), colocar(D + 'submarino_aro', P, (0, 18, -46)), colocar(D + 'submarino_patas', (8, 0, 8), (0, 0, 0))]
 
 

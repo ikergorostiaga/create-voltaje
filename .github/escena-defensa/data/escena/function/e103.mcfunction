@@ -4,6 +4,6 @@ kill @e[type=voltaje_defensa:soldado_asalto]
 kill @e[type=voltaje_defensa:comandante]
 kill @e[type=item]
 gamemode creative @a
-tp @a -18 -60 -179.5 0 25
+tp @a -17.5 -60 -179.5 0 25
 say ESCENA 103
 schedule function escena:e104 14s

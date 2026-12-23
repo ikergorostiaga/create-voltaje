@@ -82,6 +82,7 @@ public class HelicopteroRenderer extends VehiculoRenderer<HelicopteroEntity> {
             ms.popPose();
         }
         ms.popPose();
+        cristal(DefensaPartials.HELICOPTERO_CRISTAL, ms, buffer, luz, 8, -4, 0);
         ms.popPose();
         super.render(e, yaw, pt, ms, buffer, luz);
     }

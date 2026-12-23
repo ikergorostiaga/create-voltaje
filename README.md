@@ -54,10 +54,22 @@ Create: Voltaje, usa su misma energía y tiene su propia pestaña del creativo.
 - **Cámaras y monitor**: se ve en directo cada punto de la base, y avisa con redstone.
 - **Granadas** (explosiva, congelante, eléctrica y de gravedad) y **Escudo eléctrico de mano**, que devuelve los disparos.
 - **Búnker**: cristal blindado, aspillera, trampilla y rejilla.
+- **Helicóptero de combate** (cuatro plazas, ametralladora y cohetes) y **Submarino** (dos plazas, sónar y torpedos; dentro se respira).
+- **Armas de mano**: pistola, fusil, escopeta y lanzacohetes, con la munición de las torretas. Clic izquierdo dispara, clic
+  derecho apunta y la R recarga.
+- **Traje de camuflaje**: con las cuatro piezas y batería, los enemigos no te ven hasta tenerte encima; agachado eres invisible.
+  Disparar te descubre un momento.
+- **Trampas**: el suelo falso se abre cuando lo pisa un enemigo y la prensa aplasta lo que tenga hasta a 3 bloques.
+- **Puente levadizo**: hasta 5 de ancho y 8 de largo; se levanta con clic, con redstone o con el botón del pánico.
+- **Botón del pánico**: cierra puertas, portones y puentes a 48 bloques a la redonda y enciende la sirena y los focos.
+- **Cápsula búnker**: se lanza y se despliega un búnker entero con cama, cofres y mesa de trabajo; desde su consola se recoge.
+- **Bases enemigas** repartidas por el mundo, con torretas, soldados de asalto y su Comandante. Acaba con todos y apaga el núcleo
+  enemigo (clic derecho, aunque lleves un arma en la mano): la base y el botín son tuyos. El escáner de exploración tiene un modo para buscarlas.
+- **Paracaidistas** en las oleadas y un jefe final en la 30, el **Titán**: rómpele las rodillas y se le abre el pecho.
 - **Radar de base** y **Centro de mando** para verlo y manejarlo todo.
 
 El código está en `defensa/src/main/java/com/voltaje/defensa/`. Las texturas, sonidos y datos se hacen con
-`herramientas/texturas/arte_defensa.py`, `arte_defensa_v2.py` a `arte_defensa_v5.py`, `iconos_vehiculos.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
+`herramientas/texturas/arte_defensa.py`, `arte_defensa_v2.py` a `arte_defensa_v8.py`, `iconos_vehiculos.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
 `herramientas/datos_defensa.py` y `herramientas/ponder/estructuras_defensa.py`; `herramientas/validar_defensa.py` revisa que no
 falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`), y abre el juego para hacer fotos (`.github/escena-defensa`).
 

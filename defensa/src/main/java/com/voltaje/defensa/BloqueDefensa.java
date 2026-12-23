@@ -65,11 +65,12 @@ public class BloqueDefensa<T extends BlockEntity> extends BloqueConBE<T> {
             d.setDueno(p);
     }
 
-    /** Los que tienen pantalla se abren aunque se lleve algo en la mano (menos la llave de Create, que los gira y los quita). */
+    /** Los que tienen pantalla o botón se usan aunque se lleve algo en la mano, un arma por ejemplo (menos la llave de Create, que los gira y los quita). */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
-        if (level.getBlockEntity(pos) instanceof ConPantalla && !AllItems.WRENCH.isIn(stack))
+        BlockEntity be = level.getBlockEntity(pos);
+        if ((be instanceof ConPantalla || be instanceof Usable) && !AllItems.WRENCH.isIn(stack))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
@@ -82,6 +83,13 @@ public class BloqueDefensa<T extends BlockEntity> extends BloqueConBE<T> {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return super.useWithoutItem(state, level, pos, player, hit);
+    }
+
+    /** Lleva al block entity los avisos del servidor: un disparo, un golpe... */
+    @Override
+    protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
+        BlockEntity be = level.getBlockEntity(pos);
+        return be != null && be.triggerEvent(id, param);
     }
 
     @Override

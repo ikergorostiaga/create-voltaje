@@ -63,6 +63,10 @@ public class SubmarinoRenderer extends VehiculoRenderer<SubmarinoEntity> {
                 ms.popPose();
             }
         }
+        ms.pushPose();
+        ir(ms, 0, 0, 8);
+        cristal(DefensaPartials.SUBMARINO_CRISTAL, ms, buffer, luz, 8, 8, 8);
+        ms.popPose();
         ms.popPose();
         super.render(e, yaw, pt, ms, buffer, luz);
     }

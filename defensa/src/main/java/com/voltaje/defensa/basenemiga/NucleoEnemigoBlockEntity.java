@@ -86,6 +86,9 @@ public class NucleoEnemigoBlockEntity extends SmartBlockEntity implements Bloque
         List<ServerPlayer> cerca = server.getPlayers(p -> !p.isSpectator() && p.distanceToSqr(worldPosition.getCenter()) < 60 * 60);
         boolean ataca = cerca.stream().anyMatch(p -> !p.isCreative() && p.distanceToSqr(worldPosition.getCenter()) < DESPIERTA * DESPIERTA);
         if (estado == DORMIDO) {
+            // que no se vayan de paseo mientras no viene nadie
+            if (reloj % 100 == 20)
+                adoptar(server);
             if (ataca && server.getDifficulty() != Difficulty.PEACEFUL)
                 alarma(server, cerca);
             return;
@@ -102,10 +105,14 @@ public class NucleoEnemigoBlockEntity extends SmartBlockEntity implements Bloque
                 a -> a.isAlive() && worldPosition.equals(a.casa()));
     }
 
-    private void alarma(ServerLevel server, List<ServerPlayer> cerca) {
-        // los que venían con la base son suyos
+    /** Los que venían con la base son suyos. */
+    private void adoptar(ServerLevel server) {
         for (AsaltoEntity a : server.getEntitiesOfClass(AsaltoEntity.class, new AABB(worldPosition).inflate(BASE, 24, BASE), a -> a.isAlive() && a.casa() == null))
             a.guardar(worldPosition);
+    }
+
+    private void alarma(ServerLevel server, List<ServerPlayer> cerca) {
+        adoptar(server);
         estado = EN_GUERRA;
         segundos = 0;
         total = quedan = Math.max(1, guarnicion(server).size());

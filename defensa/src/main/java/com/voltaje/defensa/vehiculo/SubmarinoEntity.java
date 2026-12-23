@@ -134,7 +134,7 @@ public class SubmarinoEntity extends VehiculoBlindado {
 
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity e, EntityDimensions dimensions, float scale) {
-        return new Vec3(0, 0.98, getPassengers().indexOf(e) > 0 ? -0.35 : 0.72).yRot(-getYRot() * Mth.DEG_TO_RAD);
+        return new Vec3(0, 0.62, getPassengers().indexOf(e) > 0 ? -0.35 : 0.72).yRot(-getYRot() * Mth.DEG_TO_RAD);
     }
 
     @Override

@@ -48,6 +48,7 @@ public class DefensaPartials {
     public static final PartialModel TANQUE_RUEDA_CHICA = parte("tanque_rueda_chica");
     public static final PartialModel TANQUE_ESLABON = parte("tanque_eslabon");
     public static final PartialModel HELICOPTERO_CABINA = parte("helicoptero_cabina");
+    public static final PartialModel HELICOPTERO_CRISTAL = parte("helicoptero_cristal");
     public static final PartialModel HELICOPTERO_TECHO = parte("helicoptero_techo");
     public static final PartialModel HELICOPTERO_COLA = parte("helicoptero_cola");
     public static final PartialModel HELICOPTERO_ROTOR = parte("helicoptero_rotor");
@@ -55,6 +56,7 @@ public class DefensaPartials {
     public static final PartialModel HELICOPTERO_ROTOR_COLA = parte("helicoptero_rotor_cola");
     public static final PartialModel HELICOPTERO_AMETRALLADORA = parte("helicoptero_ametralladora");
     public static final PartialModel SUBMARINO_PROA = parte("submarino_proa");
+    public static final PartialModel SUBMARINO_CRISTAL = parte("submarino_cristal");
     public static final PartialModel SUBMARINO_POPA = parte("submarino_popa");
     public static final PartialModel SUBMARINO_TORRE = parte("submarino_torre");
     public static final PartialModel SUBMARINO_HELICE = parte("submarino_helice");

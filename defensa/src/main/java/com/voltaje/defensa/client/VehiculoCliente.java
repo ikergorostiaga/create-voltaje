@@ -20,6 +20,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
@@ -89,6 +90,14 @@ public class VehiculoCliente {
     public static void mano(RenderHandEvent event) {
         if (mio() != null || vehiculo() instanceof SubmarinoEntity)
             event.setCanceled(true);
+    }
+
+    /** Desde fuera, la cámara se aleja lo que ocupa cada vehículo: si no, se queda metida en la cola. */
+    @SubscribeEvent
+    public static void lejos(CalculateDetachedCameraDistanceEvent event) {
+        VehiculoBlindado v = vehiculo();
+        if (v != null)
+            event.setDistance(Math.max(event.getDistance(), v instanceof HelicopteroEntity ? 10 : v instanceof SubmarinoEntity ? 8 : 6.5f));
     }
 
     /** El artillero del tanque va dentro y no se le ve; al que asoma por la escotilla no se le ven las piernas, ni aunque se gire. */

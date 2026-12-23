@@ -49,28 +49,41 @@ def pala_tex():
     return t
 
 
-HEL = dict(VEH, rejilla='helicoptero_rejilla', palas='helicoptero_pala', verde='luz_verde', blanca='luz_blanca')
+HEL = dict(VEH, ventana='vehiculo_ventana', rejilla='helicoptero_rejilla', palas='helicoptero_pala', verde='luz_verde', blanca='luz_blanca')
+
+
+def ventana():
+    """Cristal casi transparente, con un par de reflejos: desde dentro hay que ver lo de fuera."""
+    t = Tex()
+    for y in range(16):
+        for x in range(16):
+            d = (x + y) % 16
+            t.px(x, y, (190, 240, 250, 92) if d in (5, 6) else (190, 240, 250, 70) if d == 8 else (120, 205, 225, 36))
+    return t
 
 
 def build_helicoptero():
     """El suelo es y = 0 y mira a +z. La cabina va de z = -16 a 32; la cola, detrás; el rotor, a 47 píxeles de alto."""
-    save(rejilla_motor(), 'helicoptero_rejilla'); save(pala_tex(), 'helicoptero_pala')
+    save(ventana(), 'vehiculo_ventana'); save(rejilla_motor(), 'helicoptero_rejilla'); save(pala_tex(), 'helicoptero_pala')
     p = en(8, -4, 0)
     c = [p((-13, 8, -16), (13, 10, 22), '#osc'), p((-11, 6, -14), (11, 8, 20), '#camu'),
          # el morro, con la bola de cámaras y el salpicadero
          p((-12, 8, 22), (12, 17, 27), '#camu'), p((-9.4, 8.6, 27), (9.4, 15.4, 30.4), '#camu'), p((-6, 9.4, 30.4), (6, 14, 31.8), '#blin'),
          p((-11, 15, 19.6), (11, 21, 22.4), '#osc', north=fc('#mandos', uv=[0, 0, 16, 9], glow=True)),
          p((-3.2, 10, 31), (3.2, 13.4, 32), '#graf', south=fc('#cian', uv=[4, 6, 12, 10], glow=True)),
-         # el parabrisas, inclinado, con sus tres montantes
-         p((-12.2, 17, 25), (12.2, 31.6, 25.4), '#cristal', rot=giro('x', -22.5, (0, 17, 25)))]
+         ]
+    # el parabrisas, inclinado, con sus tres montantes. Los cristales van en su propio modelo, que se dibuja transparente
+    v = [p((-12, 17, 25), (-0.6, 31.6, 25.4), '#ventana', rot=giro('x', -22.5, (0, 17, 25))), p((0.6, 17, 25), (12, 31.6, 25.4), '#ventana', rot=giro('x', -22.5, (0, 17, 25)))]
+    v += dos(p, (12.3, 18, 8.6), (12.7, 31, 19.4), '#ventana') + dos(p, (13.9, 19, -14), (14.1, 27, -7), '#ventana')
+    modelo('helicoptero_cristal', HEL, v, rt='minecraft:translucent')
     for x in (-13, -0.6, 12):
         c.append(p((x, 16.6, 24.6), (x + (1.2 if x == -0.6 else 1), 32.4, 25.9), '#osc', rot=giro('x', -22.5, (0, 17, 25))))
     c += [p((-13, 31, -16), (13, 33, 20.4), '#camu'), p((-13, 10, -16), (13, 31, -14.4), '#camu'),
           p((-10, 33, 14), (10, 33.6, 19.6), '#osc')]
     # las puertas de delante, con su ventanilla, y el hueco abierto de los pasajeros con la puerta corrida hacia atrás
-    c += dos(p, (12, 10, 8), (13, 18, 23), '#camu') + dos(p, (12.3, 18, 8.6), (12.7, 31, 19.4), '#cristal') + dos(p, (11.9, 10, 6.6), (13.1, 31, 8.6), '#osc')
+    c += dos(p, (12, 10, 8), (13, 18, 23), '#camu') + dos(p, (11.9, 10, 6.6), (13.1, 31, 8.6), '#osc')
     c += dos(p, (12.1, 16.4, 10), (13.4, 17.2, 13), '#acero') + dos(p, (12, 10, -16), (13, 31, -8), '#camu')
-    c += dos(p, (13, 9.6, -16), (13.9, 30, -5), '#blin') + dos(p, (13.9, 19, -14), (14.1, 27, -7), '#cristal') + dos(p, (13, 30, -16), (14.4, 31, 7), '#acero')
+    c += dos(p, (13, 9.6, -16), (13.9, 30, -5), '#blin') + dos(p, (13, 30, -16), (14.4, 31, 7), '#acero')
     c += dos(p, (12.4, 9.6, -5), (15.4, 10.4, 7), '#aviso')
     # asientos: dos delante y el banco de atrás
     c += dos(p, (2.4, 10, 5.6), (10, 11.8, 13.6), '#cuero') + dos(p, (2.4, 11.8, 4), (10, 25, 5.8), '#cuero') + dos(p, (3.6, 25, 4.2), (8.8, 29, 5.6), '#cuero')
@@ -150,7 +163,7 @@ def amarillo_sub():
     return t
 
 
-SUB = dict(VEH, casco='submarino_casco', amar='submarino_amarillo', rejilla='helicoptero_rejilla', verde='luz_verde')
+SUB = dict(VEH, ventana='vehiculo_ventana', casco='submarino_casco', amar='submarino_amarillo', rejilla='helicoptero_rejilla', verde='luz_verde')
 
 
 def octo(r, z0, z1, tex, cy=8, **otras):
@@ -179,14 +192,19 @@ def build_submarino():
     save(casco_sub(), 'submarino_casco'); save(amarillo_sub(), 'submarino_amarillo')
     # --- la mitad de delante: (8, 8, 8) va a (0, 18, 8). Es hueca, con la cúpula de cristal
     a = tubo_octo(15, -16, 13, '#casco') + tubo_octo(15.5, 12, 15.4, '#amar', 1.6) + tubo_octo(15.4, -6, -3.4, '#amar', 1)
-    a += tubo_octo(14.2, 15.4, 22, '#cristal', 0.3) + tubo_octo(11.4, 22, 26.4, '#cristal', 0.3)
+    # el morro va en trozos que no se pisan: dos cristales uno encima de otro se verían más oscuros
+    v = tubo_octo(14.2, 15.4, 21.6, '#ventana', 0.3) + tubo_octo(11.4, 22.6, 26, '#ventana', 0.3)
+    v += [pieza((-3, 3.4, 26), (19, 12.6, 26.3), '#ventana')]
+    for y0, y1, y2 in ((12.6, 15.8, 19), (3.4, 0.2, -3)):
+        v += [pieza((0.2, min(y0, y1), 26), (15.8, max(y0, y1), 26.3), '#ventana'), pieza((3.4, min(y1, y2), 26), (12.6, max(y1, y2), 26.3), '#ventana')]
+    modelo('submarino_cristal', SUB, v, rt='minecraft:translucent')
     for g in (0, 45, 22.5, -22.5):
         rot = giro('z', g, (8, 8, 8)) if g else None
         a += [pieza((7.6, 21.4, 15), (8.4, 22.6, 22.2), '#osc', rot=rot), pieza((7.6, -6.6, 15), (8.4, -5.4, 22.2), '#osc', rot=rot)]
         if g in (0, 45):
             a += [pieza((21.4, 7.6, 15), (22.6, 8.4, 22.2), '#osc', rot=rot), pieza((-6.6, 7.6, 15), (-5.4, 8.4, 22.2), '#osc', rot=rot)]
     s = 14.2 * math.tan(math.pi / 8)
-    a += tubo_octo(14.6, 21.6, 22.6, '#osc', 3.4) + octo(11.2, 26, 26.4, '#cristal') + tubo_octo(11.7, 26, 26.9, '#osc', 1.4)
+    a += tubo_octo(14.6, 21.6, 22.6, '#osc', 3.4) + tubo_octo(11.7, 26, 26.9, '#osc', 1.4)
     # por dentro: suelo, asientos y mandos
     a += [pieza((-3, -3.6, -16), (19, -2.6, 15), '#osc'), pieza((2, -2.6, 0), (14, -0.6, 9), '#cuero'), pieza((2, -0.6, -1.6), (14, 13, 0.4), '#cuero'), pieza((4, 13, -1.4), (12, 17, 0.2), '#cuero'),
           pieza((0.6, -2.6, 13.6), (15.4, 3, 16.4), '#osc', up=fc('#mandos', uv=[0, 0, 16, 9], glow=True), north=fc('#mandos', uv=[0, 0, 16, 9], glow=True)),

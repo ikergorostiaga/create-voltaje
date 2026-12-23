@@ -23,6 +23,7 @@
     "faro": "voltaje_defensa:block/vehiculo_faro",
     "laton": "create:block/brass_block",
     "particle": "voltaje_defensa:block/vehiculo_blindaje",
+    "ventana": "voltaje_defensa:block/vehiculo_ventana",
     "casco": "voltaje_defensa:block/submarino_casco",
     "amar": "voltaje_defensa:block/submarino_amarillo",
     "rejilla": "voltaje_defensa:block/helicoptero_rejilla",

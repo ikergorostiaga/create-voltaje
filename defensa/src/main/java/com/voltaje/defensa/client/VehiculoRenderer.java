@@ -40,6 +40,14 @@ abstract class VehiculoRenderer<T extends VehiculoBlindado> extends EntityRender
         poner(modelo, ms, buffer, luz, 8, 8, 8);
     }
 
+    /** Un cristal, con su punto (px, py, pz) en el origen: se dibuja después de todo lo demás del vehículo. */
+    static void cristal(PartialModel modelo, PoseStack ms, MultiBufferSource buffer, int luz, double px, double py, double pz) {
+        ms.pushPose();
+        ms.translate(-px / 16, -py / 16, -pz / 16);
+        Dibujo.cristal(modelo, ms, buffer, luz);
+        ms.popPose();
+    }
+
     /** El fogonazo en la boca de un arma que apunta a +z. edad: ticks desde el disparo. */
     static void fogonazo(PoseStack ms, MultiBufferSource buffer, float edad, float dura, float tam, float largo) {
         if (edad < 0 || edad >= dura)
