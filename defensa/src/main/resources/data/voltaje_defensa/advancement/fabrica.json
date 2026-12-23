@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:fabrica_municion"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.fabrica.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.fabrica.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fabrica_municion": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:fabrica_municion"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fabrica_municion"
+    ]
+  ]
+}

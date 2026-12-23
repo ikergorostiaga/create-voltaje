@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HA",
+    "HA",
+    "HA"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:puerta_blindada",
+    "count": 2
+  }
+}

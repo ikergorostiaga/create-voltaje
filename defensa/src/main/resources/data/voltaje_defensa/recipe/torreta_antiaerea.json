@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "DND",
+    "EXE",
+    "ABA"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:dispenser"
+    },
+    "N": {
+      "item": "voltaje:antena"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:torreta_antiaerea",
+    "count": 1
+  }
+}

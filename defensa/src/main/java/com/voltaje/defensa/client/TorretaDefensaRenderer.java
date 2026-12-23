@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -92,13 +91,12 @@ public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntit
         boolean hielo = be instanceof CriogenicaBlockEntity;
         if (!hielo && !(be instanceof AmetralladoraBlockEntity))
             return;
-        Entity obj = be.getObjetivo();
+        Vec3 fin = be.puntoObjetivo(pt);
         float vida = hielo ? 7 : 2;
-        if (obj == null || edad > vida)
+        if (fin == null || edad > vida)
             return;
         Vec3 origen = Vec3.atLowerCornerOf(be.getBlockPos());
         Vec3 piv = be.pivote();
-        Vec3 fin = obj.getPosition(pt).add(0, obj.getBbHeight() / 2, 0);
         Vec3 a = piv.add(fin.subtract(piv).normalize().scale(largo(be))).subtract(origen), b = fin.subtract(origen);
         float al = 1 - edad / vida;
         VertexConsumer vc = buffer.getBuffer(RenderType.lightning());

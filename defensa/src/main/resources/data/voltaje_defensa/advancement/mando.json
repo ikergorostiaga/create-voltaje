@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:radar",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:centro_mando"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.mando.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.mando.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "centro_mando": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:centro_mando"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "centro_mando"
+    ]
+  ]
+}

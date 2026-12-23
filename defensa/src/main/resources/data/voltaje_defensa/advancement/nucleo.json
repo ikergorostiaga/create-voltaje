@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:nucleo_base"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.nucleo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.nucleo.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "nucleo_base": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:nucleo_base"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "nucleo_base"
+    ]
+  ]
+}

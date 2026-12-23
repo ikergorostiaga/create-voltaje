@@ -1,0 +1,61 @@
+{
+  "parent": "voltaje_defensa:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:mina_explosiva"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.minas.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.minas.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mina_explosiva": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:mina_explosiva"
+          }
+        ]
+      }
+    },
+    "mina_electrica": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:mina_electrica"
+          }
+        ]
+      }
+    },
+    "mina_humo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:mina_humo"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mina_explosiva"
+    ],
+    [
+      "mina_electrica"
+    ],
+    [
+      "mina_humo"
+    ]
+  ]
+}

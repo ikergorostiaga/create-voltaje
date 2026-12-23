@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:muro_blindado"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.muralla.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.muralla.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "muro_blindado": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:muro_blindado"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "muro_blindado"
+    ]
+  ]
+}

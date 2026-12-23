@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:torreta_ametralladora"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "voltaje_defensa:textures/block/muro_blindado.png"
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_defensa:nucleo_base",
+              "voltaje_defensa:radar_base",
+              "voltaje_defensa:centro_mando",
+              "voltaje_defensa:fabrica_municion",
+              "voltaje_defensa:torreta_ametralladora",
+              "voltaje_defensa:torreta_lanzallamas",
+              "voltaje_defensa:torreta_mortero",
+              "voltaje_defensa:torreta_criogenica",
+              "voltaje_defensa:torreta_antiaerea",
+              "voltaje_defensa:muro_blindado",
+              "voltaje_defensa:alambrada_electrica",
+              "voltaje_defensa:mina_explosiva",
+              "voltaje_defensa:mina_electrica",
+              "voltaje_defensa:mina_humo",
+              "voltaje_defensa:puerta_blindada"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "tiene"
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " N ",
+    "XCX",
+    "HHH"
+  ],
+  "key": {
+    "N": {
+      "item": "voltaje:antena"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:radar_base",
+    "count": 1
+  }
+}

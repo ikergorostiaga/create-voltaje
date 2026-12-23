@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " MD",
+    "TXT",
+    "ABA"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:flint_and_steel"
+    },
+    "D": {
+      "item": "minecraft:dispenser"
+    },
+    "T": {
+      "item": "create:fluid_pipe"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:torreta_lanzallamas",
+    "count": 1
+  }
+}

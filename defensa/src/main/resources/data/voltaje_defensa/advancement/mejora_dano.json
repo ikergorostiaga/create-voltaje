@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:primera_oleada",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:mejora_dano"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.mejora_dano.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.mejora_dano.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mejora_dano": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:mejora_dano"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mejora_dano"
+    ]
+  ]
+}

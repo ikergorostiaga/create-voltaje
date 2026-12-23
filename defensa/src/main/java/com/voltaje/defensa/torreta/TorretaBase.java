@@ -64,6 +64,9 @@ public abstract class TorretaBase extends MaquinaGranja {
     private long ultimoDisparo = -1000;
     private int municionCliente = 0;
     public float giro, giroAntes, inclinacion, inclinacionAntes;
+    /** Solo en las escenas de Ponder: a dónde apunta (allí no hay enemigos de verdad). */
+    @Nullable
+    private Vec3 demo;
 
     protected TorretaBase(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacidad, int huecosMunicion) {
         super(type, pos, state, capacidad, huecosMunicion, 0);
@@ -250,6 +253,25 @@ public abstract class TorretaBase extends MaquinaGranja {
         return true;
     }
 
+    /** Para las escenas de Ponder: apunta a ese sitio (o vuelve a vigilar, con null). */
+    public void demoApuntar(@Nullable Vec3 donde) {
+        demo = donde;
+        estado = donde == null ? VIGILANDO : DISPARANDO;
+    }
+
+    /** Para las escenas de Ponder: dibuja un disparo. */
+    public void demoDisparar() {
+        if (level != null)
+            ultimoDisparo = level.getGameTime();
+    }
+
+    /** El sitio al que apunta, o null (para dibujar los rayos y las balas). */
+    @Nullable
+    public Vec3 puntoObjetivo(float pt) {
+        Entity e = getObjetivo();
+        return e != null ? e.getPosition(pt).add(0, e.getBbHeight() / 2, 0) : demo;
+    }
+
     public long getUltimoDisparo() {
         return ultimoDisparo;
     }
@@ -287,13 +309,13 @@ public abstract class TorretaBase extends MaquinaGranja {
     private void apuntarCliente() {
         giroAntes = giro;
         inclinacionAntes = inclinacion;
-        Entity e = getObjetivo();
+        Vec3 punto = puntoObjetivo(1);
         float quiereGiro = giro, quiereIncl;
         if (estado <= SIN_MUNICION) {
             // sin funcionar, el cañón cae
             quiereIncl = -0.35f;
-        } else if (e != null) {
-            Vec3 d = e.getBoundingBox().getCenter().subtract(pivote());
+        } else if (punto != null) {
+            Vec3 d = punto.subtract(pivote());
             quiereGiro = (float) Math.atan2(-d.x, -d.z);
             quiereIncl = inclinacionPara(d);
         } else {

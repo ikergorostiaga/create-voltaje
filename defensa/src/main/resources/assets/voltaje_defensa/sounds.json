@@ -1,0 +1,83 @@
+{
+  "ametralladora": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:ametralladora",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.ametralladora"
+  },
+  "criogenica": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:criogenica",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.criogenica"
+  },
+  "lanzallamas": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:lanzallamas",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.lanzallamas"
+  },
+  "mortero": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:mortero",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.mortero"
+  },
+  "misil": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:misil",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.misil"
+  },
+  "cuerno_oleada": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:cuerno_oleada",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.cuerno_oleada"
+  },
+  "nucleo_golpe": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:nucleo_golpe",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.nucleo_golpe"
+  },
+  "calambre": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:calambre",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.calambre"
+  },
+  "mina_humo": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:mina_humo",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.mina_humo"
+  }
+}

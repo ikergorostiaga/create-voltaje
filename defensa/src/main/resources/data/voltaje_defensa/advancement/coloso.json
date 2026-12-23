@@ -1,0 +1,39 @@
+{
+  "parent": "voltaje_defensa:primera_oleada",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:coloso_asedio_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.coloso.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.coloso.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "muerto": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "voltaje_defensa:coloso_asedio"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "muerto"
+    ]
+  ]
+}

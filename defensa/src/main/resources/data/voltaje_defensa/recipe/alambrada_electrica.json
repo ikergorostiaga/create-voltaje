@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "R R",
+    " C ",
+    "R R"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:iron_bars"
+    },
+    "C": {
+      "item": "voltaje:cable"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:alambrada_electrica",
+    "count": 4
+  }
+}

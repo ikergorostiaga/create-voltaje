@@ -1,0 +1,87 @@
+{
+  "parent": "voltaje_defensa:fabrica",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:torreta_antiaerea"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.arsenal.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.arsenal.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "torreta_ametralladora": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:torreta_ametralladora"
+          }
+        ]
+      }
+    },
+    "torreta_lanzallamas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:torreta_lanzallamas"
+          }
+        ]
+      }
+    },
+    "torreta_mortero": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:torreta_mortero"
+          }
+        ]
+      }
+    },
+    "torreta_criogenica": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:torreta_criogenica"
+          }
+        ]
+      }
+    },
+    "torreta_antiaerea": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:torreta_antiaerea"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "torreta_ametralladora"
+    ],
+    [
+      "torreta_lanzallamas"
+    ],
+    [
+      "torreta_mortero"
+    ],
+    [
+      "torreta_criogenica"
+    ],
+    [
+      "torreta_antiaerea"
+    ]
+  ]
+}

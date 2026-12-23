@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:coloso",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:muro_blindado"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.oleada_10.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.oleada_10.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

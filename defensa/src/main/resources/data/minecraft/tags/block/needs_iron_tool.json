@@ -1,0 +1,12 @@
+{
+  "values": [
+    "voltaje_defensa:muro_blindado",
+    "voltaje_defensa:puerta_blindada",
+    "voltaje_defensa:nucleo_base",
+    "voltaje_defensa:torreta_ametralladora",
+    "voltaje_defensa:torreta_lanzallamas",
+    "voltaje_defensa:torreta_mortero",
+    "voltaje_defensa:torreta_criogenica",
+    "voltaje_defensa:torreta_antiaerea"
+  ]
+}
