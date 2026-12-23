@@ -341,9 +341,9 @@ public class GusanoEntity extends Monster {
                     meta = elegir(server);
                     Vec3 d = meta.subtract(position()).multiply(1, 0, 1);
                     if (d.length() < 5) {
-                        // lo tiene justo encima: sale debajo de él y cae más allá
+                        // lo tiene justo encima: sale debajo de él y cae al otro lado, haciendo un arco (y no un poste)
                         double a = random.nextDouble() * Math.PI * 2;
-                        d = new Vec3(Math.cos(a) * 9, 0, Math.sin(a) * 9);
+                        d = (d.length() < 0.5 ? new Vec3(Math.cos(a), 0, Math.sin(a)) : d.normalize()).scale(5.5);
                     }
                     Vec3 h = d.normalize().scale(Math.min(12, d.length()) / 30);
                     v = new Vec3(h.x, 1.12, h.z);
