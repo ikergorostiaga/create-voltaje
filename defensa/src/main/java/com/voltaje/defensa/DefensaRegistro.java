@@ -261,7 +261,6 @@ public class DefensaRegistro {
                     .clientTrackingRange(8)
                     .updateInterval(4)
                     .fireImmune()
-                    .noSummon()
                     .build("capsula_bunker"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<SoldadoEntity>> SOLDADO = ENTIDADES.register("soldado_robot",
