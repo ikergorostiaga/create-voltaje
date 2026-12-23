@@ -463,12 +463,20 @@ public abstract class VehiculoBlindado extends Entity {
         return b.getType() == HitResult.Type.MISS ? fin : b.getLocation();
     }
 
+    /** Lo primero vivo que hay entre el ojo y ese punto. */
+    @Nullable
+    protected LivingEntity enLaMira(Player p, Vec3 fin) {
+        Vec3 ojo = p.getEyePosition();
+        EntityHitResult dado = ProjectileUtil.getEntityHitResult(level(), p, ojo, fin, new AABB(ojo, fin).inflate(1),
+                e -> e instanceof LivingEntity && e.isAlive() && e != p && e.isPickable() && !hasPassenger(e) && !(e instanceof Player o && !p.canHarmPlayer(o)), 0.35f);
+        return dado != null && dado.getEntity() instanceof LivingEntity e ? e : null;
+    }
+
     /** Una bala: da a lo primero vivo que haya en la mira. */
     protected void bala(ServerLevel server, Player p, double alcance, float dano) {
-        Vec3 ojo = p.getEyePosition(), fin = mira(p, alcance);
-        EntityHitResult dado = ProjectileUtil.getEntityHitResult(server, p, ojo, fin, new AABB(ojo, fin).inflate(1),
-                e -> e instanceof LivingEntity && e.isAlive() && e != p && e.isPickable() && !hasPassenger(e) && !(e instanceof Player o && !p.canHarmPlayer(o)), 0.35f);
-        if (dado != null && dado.getEntity() instanceof LivingEntity e) {
+        Vec3 fin = mira(p, alcance);
+        LivingEntity e = enLaMira(p, fin);
+        if (e != null) {
             Danos.golpear(server, e, dano, p.getUUID());
             Vec3 c = e.getBoundingBox().getCenter();
             server.sendParticles(ParticleTypes.CRIT, c.x, c.y, c.z, 4, 0.15, 0.2, 0.15, 0.1);

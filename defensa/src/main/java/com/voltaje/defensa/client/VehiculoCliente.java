@@ -19,6 +19,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -69,6 +70,19 @@ public class VehiculoCliente {
     public static void mano(RenderHandEvent event) {
         if (vehiculo() != null)
             event.setCanceled(true);
+    }
+
+    /** El artillero del tanque va dentro y no se le ve; al que asoma por la escotilla no se le ven las piernas, ni aunque se gire. */
+    @SubscribeEvent
+    public static void jugador(RenderPlayerEvent.Pre event) {
+        if (!(event.getEntity().getVehicle() instanceof TanqueEntity t))
+            return;
+        if (t.vaDentro(event.getEntity())) {
+            event.setCanceled(true);
+            return;
+        }
+        var m = event.getRenderer().getModel();
+        m.leftLeg.visible = m.rightLeg.visible = m.leftPants.visible = m.rightPants.visible = false;
     }
 
     // ------------------------------------------------------------------ lo que sale en la pantalla

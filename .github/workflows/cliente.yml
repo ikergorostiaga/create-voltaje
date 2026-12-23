@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       partes:
-        description: Qué partes sacar, a la vez (base, nuevas, ponder)
+        description: Qué partes sacar, a la vez (base, nuevas, ponder, tanque)
         default: '["nuevas"]'
   push:
     paths:
@@ -20,11 +20,11 @@ jobs:
   capturas:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    # en el mensaje del commit: [todo] saca las tres partes, [ponder] las nuevas y Ponder; si no, solo las nuevas
+    # en el mensaje del commit: [todo] saca las tres partes, [ponder] las nuevas y Ponder, [tanque] solo el tanque; si no, solo las nuevas
     strategy:
       fail-fast: false
       matrix:
-        parte: ${{ fromJSON(inputs.partes || (contains(github.event.head_commit.message, '[todo]') && '["base","nuevas","ponder"]') || (contains(github.event.head_commit.message, '[ponder]') && '["nuevas","ponder"]') || '["nuevas"]') }}
+        parte: ${{ fromJSON(inputs.partes || (contains(github.event.head_commit.message, '[tanque]') && '["tanque"]') || (contains(github.event.head_commit.message, '[todo]') && '["base","nuevas","ponder"]') || (contains(github.event.head_commit.message, '[ponder]') && '["nuevas","ponder"]') || '["nuevas"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

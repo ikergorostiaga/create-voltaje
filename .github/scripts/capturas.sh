@@ -2,7 +2,7 @@
 # Abre el juego de verdad (sin monitor, con Xvfb) en un mundo preparado y saca capturas de los bloques, las pantallas y Ponder.
 set -u
 RUN=defensa/run
-# base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder. Cada una en su propio juego, a la vez
+# base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -11,6 +11,7 @@ cp -r .github/escena-defensa $RUN/world/datapacks/
 case $PARTE in
   base) PRIMERA=1; LISTA="$(seq 1 9) $(seq 21 32) $(seq 10 18) $(seq 36 40) 19 20" ;;
   ponder) PRIMERA=70; LISTA=70 ;;
+  tanque) PRIMERA=63; LISTA="$(seq 63 67)" ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/escena-defensa/data/escena/function/tick.mcfunction
@@ -122,6 +123,13 @@ for n in $LISTA; do
     rafaga 24 0.3
   elif [ $n -eq 58 ]; then
     foto "$N"; xdotool mousedown 3; sleep 0.8; foto "${N}b"; xdotool key F5; sleep 0.6; foto "${N}c"; xdotool key F5; sleep 0.6; foto "${N}d"; xdotool mouseup 3; xdotool key F5; sleep 0.4
+  elif [ $n -eq 63 ]; then
+    foto "$N"; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool key F5; sleep 0.4; xdotool key F5; sleep 0.4
+  elif [ $n -eq 64 ]; then
+    xdotool key F5; sleep 0.4; xdotool key F5; sleep 0.7; foto "$N"; xdotool key F5; sleep 0.4
+  elif [ $n -eq 65 ] || [ $n -eq 66 ]; then
+    foto "$N"; xdotool mousedown 1; sleep 0.4; foto "${N}b"; xdotool mouseup 1; sleep 1.5; foto "${N}c"
+    xdotool key F5; sleep 0.7; foto "${N}d"; xdotool key F5; sleep 0.7; foto "${N}e"; xdotool key F5; sleep 0.4
   elif [ $n -eq 61 ]; then
     rafaga 12 0.4
   elif [ $n -eq 62 ]; then

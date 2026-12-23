@@ -103,19 +103,23 @@ public class TanqueEntity extends VehiculoBlindado {
         return Mth.lerp(pt, canonAntes, canon);
     }
 
-    /** El conductor asoma la cabeza por delante a la izquierda; el artillero, medio cuerpo por la torre. */
+    /** Si va dentro de la torre, con el ojo en la mira del cañón: el segundo que sube. No se le ve por fuera. */
+    public boolean vaDentro(Entity e) {
+        return getPassengers().indexOf(e) > 0;
+    }
+
+    /** El que conduce asoma medio cuerpo por la escotilla, en el centro de la torre; el artillero mira justo encima del cañón. */
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity e, EntityDimensions dimensions, float scale) {
-        if (getPassengers().indexOf(e) <= 0)
-            return new Vec3(0.42, 0.55, 0.9).yRot(-getYRot() * Mth.DEG_TO_RAD);
-        return new Vec3(0, 1.2, -0.19).yRot(-torre * Mth.DEG_TO_RAD);
+        return (vaDentro(e) ? new Vec3(0, 0.76, 0.55) : new Vec3(0, 1.2, -0.25)).yRot(-torre * Mth.DEG_TO_RAD);
     }
 
     @Override
     protected void positionRider(Entity e, MoveFunction mover) {
         super.positionRider(e, mover);
+        // mira con la torre, pero si la lleva otro puede darse la vuelta
         if (e instanceof LivingEntity l)
-            l.setYBodyRot(getPassengers().indexOf(e) <= 0 ? getYRot() : torre);
+            l.setYBodyRot(l.getYHeadRot() - Mth.clamp(Mth.wrapDegrees(l.getYHeadRot() - torre), -60, 60));
     }
 
     @Override
@@ -224,9 +228,14 @@ public class TanqueEntity extends VehiculoBlindado {
             return;
         esperaPesada = 40;
         setPesada(getPesada() - 1);
-        Vec3 b = boca();
+        // el ojo va más alto que el cañón: el obús sale hacia lo que hay en la mira, si el cañón ya apunta más o menos ahí
+        Vec3 b = boca(), fin = mira(p, 96);
+        LivingEntity e = enLaMira(p, fin);
+        Vec3 d = (e == null ? fin : e.getBoundingBox().getCenter()).subtract(b).normalize();
+        if (d.dot(direccion()) < 0.97)
+            d = direccion();
         ObusEntity o = new ObusEntity(DefensaRegistro.OBUS.get(), server);
-        o.lanzar(b, b.add(direccion()), 45, p.getUUID());
+        o.lanzar(b, b.add(d), 45, p.getUUID());
         server.addFreshEntity(o);
         server.sendParticles(ParticleTypes.LARGE_SMOKE, b.x, b.y, b.z, 14, 0.2, 0.2, 0.2, 0.04);
         server.sendParticles(ParticleTypes.FLAME, b.x, b.y, b.z, 8, 0.1, 0.1, 0.1, 0.05);

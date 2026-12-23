@@ -197,11 +197,10 @@ def build_tanque():
               pieza((x0 + 1, 14.2, -9), (x1 - 1, 17, -2), '#camu'), pieza((x0 + 1, 14.2, 0), (x1 - 1, 16.2, 6), '#blin')]
     # faldones
     c += [pieza((-9.8, 9, -11), (-9.2, 13, 23), '#blin'), pieza((25.2, 9, -11), (25.8, 13, 23), '#blin')]
-    # faros, escotilla del conductor y rejilla del motor
+    # faros, visor del centro y rejilla del motor
     c += [pieza((-1.6, 11, 25), (2, 13.6, 27.4), '#osc', south=fc('#faro', uv=[0, 0, 16, 16], glow=True)), pieza((14, 11, 25), (17.6, 13.6, 27.4), '#osc', south=fc('#faro', uv=[0, 0, 16, 16], glow=True)),
-          # el puesto del conductor, abierto por arriba
-          pieza((9.8, 14, 18.4), (11, 18, 26), '#blin'), pieza((18.4, 14, 18.4), (19.6, 18, 26), '#blin'), pieza((11, 14, 18.4), (18.4, 17.2, 19.4), '#blin'),
-          pieza((11, 12, 25), (18.4, 18, 26.2), '#blin'), pieza((12, 16.2, 26.2), (17.4, 17.2, 26.4), '#cian', brillo='todo')]
+          # el visor, en el centro y por debajo del cañón
+          pieza((3.4, 11, 21), (12.6, 16, 26), '#blin'), pieza((2.8, 16, 20), (13.2, 17, 26.8), '#osc'), pieza((4.4, 13.6, 26), (11.6, 14.8, 26.2), '#cian', brillo='todo')]
     for z in (-11, -9, -7, -5):
         c.append(pieza((-1, 16, z), (17, 16.8, z + 1), '#graf'))
     c += [pieza((-2.6, 13, -15), (0.4, 16, -12), '#tubo_a', north=fc('#boca', uv=[2, 2, 14, 14])), pieza((15.6, 13, -15), (18.6, 16, -12), '#tubo_a', north=fc('#boca', uv=[2, 2, 14, 14])),
@@ -212,11 +211,12 @@ def build_tanque():
     # la torre: eje en (8, 0, 8); el cañón gira en (8, 4.5, 14)
     t = [pieza((-1.4, 0, -3), (17.4, 8, 15), '#camu'), pieza((1, 0, 15), (15, 7.4, 18), '#blin'), pieza((-3.4, 1, -1), (-1.4, 7, 12), '#blin'),
          pieza((17.4, 1, -1), (19.4, 7, 12), '#blin'), pieza((0, 1, -8), (16, 6.6, -3), '#osc'), pieza((1, 2, -9), (15, 5.6, -8), '#graf'),
-         # escotilla del artillero (abierta) y mirilla
-         pieza((3, 8, -0.4), (13, 9.4, 0.8), '#osc'), pieza((3, 8, 9.2), (13, 9.4, 10.4), '#osc'), pieza((3, 8, 0.8), (4.2, 9.4, 9.2), '#osc'), pieza((11.8, 8, 0.8), (13, 9.4, 9.2), '#osc'),
-         pieza((3.4, 9, -3), (12.6, 18, -2), '#camu', rot=giro('x', -22.5, (8, 9, -1))),
-         pieza((13.4, 8, 11), (15.8, 10.4, 13.4), '#graf', south=fc('#cian', uv=[4, 4, 12, 12], glow=True)),
-         pieza((-0.6, 8, -2), (0, 26, -1.4), '#acero'), pieza((-0.8, 25, -2.2), (0.2, 26, -1.2), '#roja', brillo='todo')]
+         # escotilla (abierta, tan ancha como los hombros del que se asoma), mirilla y antena
+         pieza((-1, 8, -1.8), (17, 9.6, -0.6), '#osc'), pieza((-1, 8, 10.4), (17, 9.6, 11.6), '#osc'), pieza((-1, 8, -0.6), (0.2, 9.6, 10.4), '#osc'), pieza((15.8, 8, -0.6), (17, 9.6, 10.4), '#osc'),
+         pieza((0.2, 8, -0.6), (15.8, 8.1, 10.4), '#graf'),
+         pieza((0.6, 9, -3.4), (15.4, 18, -2.2), '#camu', rot=giro('x', -22.5, (8, 9, -2))), pieza((5, 11, -2.3), (11, 16, -1.9), '#graf', rot=giro('x', -22.5, (8, 9, -2))),
+         pieza((13.4, 8, 12), (15.8, 10.4, 14.4), '#graf', south=fc('#cian', uv=[4, 4, 12, 12], glow=True)),
+         pieza((0.6, 6.6, -7.4), (1.2, 26, -6.8), '#acero'), pieza((0.4, 25, -7.6), (1.4, 26, -6.6), '#roja', brillo='todo')]
     # botes de humo a los lados
     for i in range(3):
         t += [pieza((-4.6, 3 + i * 1.6, 9.4 - i), (-3.4, 4.2 + i * 1.6, 13 - i), '#tubo_a'), pieza((19.4, 3 + i * 1.6, 9.4 - i), (20.6, 4.2 + i * 1.6, 13 - i), '#tubo_a')]
