@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
@@ -99,6 +100,11 @@ public final class Oleadas {
     /** Todos los que vienen en esa oleada, con los jefes. */
     public static int total(int oleada) {
         return cuantos(oleada) + Integer.bitCount(jefes(oleada));
+    }
+
+    /** Si es uno de los jefes: a esos no se les congela ni se les arrastra. */
+    public static boolean esJefe(LivingEntity e) {
+        return e instanceof ColosoEntity || e instanceof DirigibleEntity;
     }
 
     public static String nombreJefes(int jefes) {

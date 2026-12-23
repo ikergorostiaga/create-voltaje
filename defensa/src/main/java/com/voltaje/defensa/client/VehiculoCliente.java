@@ -1,0 +1,110 @@
+package com.voltaje.defensa.client;
+
+import com.voltaje.defensa.DefensaItems;
+import com.voltaje.defensa.VoltajeDefensa;
+import com.voltaje.defensa.vehiculo.GatilloPayload;
+import com.voltaje.defensa.vehiculo.TanqueEntity;
+import com.voltaje.defensa.vehiculo.VehiculoBlindado;
+
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** Dentro de un mecha o un tanque: los clics disparan, y en la pantalla sale el blindaje, la batería y la munición. */
+@EventBusSubscriber(modid = VoltajeDefensa.MOD_ID, value = Dist.CLIENT)
+public class VehiculoCliente {
+
+    /** Hay que soltar el botón con el que se ha subido antes de poder disparar. */
+    private static boolean listo = false;
+
+    private static VehiculoBlindado vehiculo() {
+        Player p = Minecraft.getInstance().player;
+        return p != null && p.getVehicle() instanceof VehiculoBlindado v ? v : null;
+    }
+
+    @SubscribeEvent
+    public static void alHacerClic(InputEvent.InteractionKeyMappingTriggered event) {
+        if (vehiculo() != null && (event.isAttack() || event.isUseItem())) {
+            event.setSwingHand(false);
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void tick(ClientTickEvent.Post event) {
+        if (vehiculo() == null) {
+            listo = false;
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        boolean izq = mc.screen == null && mc.options.keyAttack.isDown(), der = mc.screen == null && mc.options.keyUse.isDown();
+        if (!izq && !der)
+            listo = true;
+        else if (listo) {
+            if (izq)
+                PacketDistributor.sendToServer(new GatilloPayload(false));
+            if (der)
+                PacketDistributor.sendToServer(new GatilloPayload(true));
+        }
+    }
+
+    // ------------------------------------------------------------------ lo que sale en la pantalla
+
+    @EventBusSubscriber(modid = VoltajeDefensa.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    public static class Capas {
+
+        @SubscribeEvent
+        public static void registrar(RegisterGuiLayersEvent event) {
+            event.registerAbove(VanillaGuiLayers.HOTBAR, ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "vehiculo"), VehiculoCliente::dibujar);
+        }
+    }
+
+    private static void dibujar(GuiGraphics g, DeltaTracker delta) {
+        Minecraft mc = Minecraft.getInstance();
+        VehiculoBlindado v = vehiculo();
+        if (v == null || mc.options.hideGui)
+            return;
+        int w = 132, x = g.guiWidth() - w - 8, y = g.guiHeight() - 82;
+        g.fill(x - 1, y - 1, x + w + 1, y + 75, 0xFF3FD8E8);
+        g.fill(x, y, x + w, y + 74, 0xE00C141C);
+        g.fill(x, y, x + w, y + 12, 0xFF1A2832);
+        g.drawString(mc.font, v.getDisplayName(), x + 5, y + 2, 0xFFE8F4FF, false);
+        if (v instanceof TanqueEntity t && mc.player != null) {
+            String s = t.artillero() != mc.player ? "Conductor" : v.getPassengers().size() > 1 ? "Artillero" : "";
+            g.drawString(mc.font, s, x + w - 5 - mc.font.width(s), y + 2, 0xFF9FE8FF, false);
+        }
+        int vida = 100 * v.getVida() / v.vidaMaxima(), bat = (int) (100L * v.getEnergia() / v.capacidad());
+        barra(g, x + 5, y + 16, w - 10, "Blindaje", vida, vida > 50 ? 0xFF4FC060 : vida > 25 ? 0xFFE0B030 : 0xFFE04838);
+        barra(g, x + 5, y + 34, w - 10, "Batería", bat, bat > 15 ? 0xFF2FB8D0 : 0xFFE04838);
+        boolean tanque = v instanceof TanqueEntity;
+        arma(g, x + 5, y + 53, new ItemStack(DefensaItems.BALAS.get()), v.getBalas(), tanque ? "Der." : "Izq.");
+        arma(g, x + 68, y + 53, new ItemStack(v.municionPesada()), v.getPesada(), tanque ? "Izq." : "Der.");
+    }
+
+    private static void barra(GuiGraphics g, int x, int y, int w, String nombre, int tanto, int color) {
+        var font = Minecraft.getInstance().font;
+        g.drawString(font, nombre, x, y, 0xFFB8C8D0, false);
+        String s = tanto + "%";
+        g.drawString(font, s, x + w - font.width(s), y, 0xFFFFFFFF, false);
+        g.fill(x, y + 10, x + w, y + 14, 0xFF26343E);
+        g.fill(x, y + 10, x + w * tanto / 100, y + 14, color);
+    }
+
+    private static void arma(GuiGraphics g, int x, int y, ItemStack s, int n, String boton) {
+        var font = Minecraft.getInstance().font;
+        g.renderItem(s, x, y);
+        g.drawString(font, String.valueOf(n), x + 19, y, n == 0 ? 0xFFFF6A5A : 0xFFFFFFFF, false);
+        g.drawString(font, boton, x + 19, y + 9, 0xFF7F98A4, false);
+    }
+}

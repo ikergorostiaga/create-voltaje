@@ -22,6 +22,7 @@ import com.voltaje.defensa.torreta.MorteroBlockEntity;
 import com.voltaje.defensa.torreta.ReparadoraBlockEntity;
 import com.voltaje.defensa.torreta.SonicaBlockEntity;
 import com.voltaje.defensa.torreta.TripuladaBlockEntity;
+import com.voltaje.defensa.vehiculo.EstacionBlockEntity;
 
 public class DefensaBlockEntities {
 
@@ -143,6 +144,11 @@ public class DefensaBlockEntities {
             .blockEntity("senuelo", SenueloBlockEntity::new)
             .validBlocks(DefensaBlocks.SENUELO)
             .renderer(() -> com.voltaje.defensa.client.SenueloRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<EstacionBlockEntity> ESTACION = VoltajeDefensa.REGISTRATE
+            .blockEntity("estacion_blindada", EstacionBlockEntity::new)
+            .validBlocks(DefensaBlocks.ESTACION)
             .register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

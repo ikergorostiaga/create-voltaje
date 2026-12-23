@@ -1,0 +1,166 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "blin": "voltaje_defensa:block/vehiculo_blindaje",
+    "osc": "voltaje_defensa:block/vehiculo_oscuro",
+    "aviso": "voltaje_defensa:block/aviso",
+    "graf": "voltaje_defensa:block/grafito",
+    "acero": "voltaje_defensa:block/acero",
+    "aosc": "voltaje_defensa:block/acero_oscuro",
+    "tubo": "voltaje_defensa:block/tubo",
+    "tubo_a": "voltaje_defensa:block/tubo_acero",
+    "boca": "voltaje_defensa:block/boca",
+    "mandos": "voltaje_defensa:block/vehiculo_mandos",
+    "cristal": "voltaje_defensa:block/vehiculo_cristal",
+    "cian": "voltaje_defensa:block/luz_cian",
+    "roja": "voltaje_defensa:block/luz_roja",
+    "cohetes": "voltaje_defensa:block/vehiculo_cohetes",
+    "cuero": "voltaje_defensa:block/cuero",
+    "camu": "voltaje_defensa:block/vehiculo_camuflaje",
+    "rueda": "voltaje_defensa:block/vehiculo_rueda",
+    "banda": "voltaje_defensa:block/vehiculo_banda",
+    "faro": "voltaje_defensa:block/vehiculo_faro",
+    "laton": "create:block/brass_block",
+    "particle": "voltaje_defensa:block/vehiculo_blindaje",
+    "oruga": "voltaje_defensa:block/vehiculo_oruga"
+  },
+  "elements": [
+    {
+      "from": [
+        4.6,
+        7.2,
+        6.3
+      ],
+      "to": [
+        11.4,
+        8.4,
+        9.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#oruga",
+          "uv": [
+            4,
+            0,
+            11,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#oruga",
+          "uv": [
+            4,
+            0,
+            11,
+            4
+          ]
+        },
+        "north": {
+          "texture": "#oruga",
+          "uv": [
+            4,
+            0,
+            11,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#oruga",
+          "uv": [
+            4,
+            0,
+            11,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#oruga",
+          "uv": [
+            0,
+            0,
+            4,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#oruga",
+          "uv": [
+            0,
+            0,
+            4,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.2,
+        8.4,
+        7.4
+      ],
+      "to": [
+        8.8,
+        9.2,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#aosc",
+          "uv": [
+            0,
+            0,
+            1.6,
+            0.8
+          ]
+        },
+        "south": {
+          "texture": "#aosc",
+          "uv": [
+            0,
+            0,
+            1.6,
+            0.8
+          ]
+        },
+        "east": {
+          "texture": "#aosc",
+          "uv": [
+            0,
+            0,
+            1.2,
+            0.8
+          ]
+        },
+        "west": {
+          "texture": "#aosc",
+          "uv": [
+            0,
+            0,
+            1.2,
+            0.8
+          ]
+        },
+        "up": {
+          "texture": "#aosc",
+          "uv": [
+            0,
+            0,
+            1.6,
+            1.2
+          ]
+        },
+        "down": {
+          "texture": "#aosc",
+          "uv": [
+            0,
+            0,
+            1.6,
+            1.2
+          ]
+        }
+      }
+    }
+  ]
+}

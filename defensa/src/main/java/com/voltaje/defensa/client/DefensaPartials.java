@@ -34,6 +34,23 @@ public class DefensaPartials {
     public static final PartialModel ANTENA = parte("radar_antena");
     public static final PartialModel PROYECTIL = parte("proyectil_mortero_volando");
     public static final PartialModel MISIL = parte("misil_volando");
+    public static final PartialModel MECHA_CUERPO = parte("mecha_cuerpo");
+    public static final PartialModel MECHA_MUSLO = parte("mecha_muslo");
+    public static final PartialModel MECHA_PIERNA = parte("mecha_pierna");
+    public static final PartialModel MECHA_AMETRALLADORA = parte("mecha_ametralladora");
+    public static final PartialModel MECHA_CANONES = parte("mecha_canones");
+    public static final PartialModel MECHA_COHETES = parte("mecha_cohetes");
+    public static final PartialModel TANQUE_CASCO = parte("tanque_casco");
+    public static final PartialModel TANQUE_TORRE = parte("tanque_torre");
+    public static final PartialModel TANQUE_CANON = parte("tanque_canon");
+    public static final PartialModel TANQUE_BOCA = parte("tanque_boca");
+    public static final PartialModel TANQUE_RUEDA = parte("tanque_rueda");
+    public static final PartialModel TANQUE_RUEDA_CHICA = parte("tanque_rueda_chica");
+    public static final PartialModel TANQUE_ESLABON = parte("tanque_eslabon");
+    public static final PartialModel GRANADA_EXPLOSIVA = parte("granada_explosiva_volando");
+    public static final PartialModel GRANADA_CONGELANTE = parte("granada_congelante_volando");
+    public static final PartialModel GRANADA_ELECTRICA = parte("granada_electrica_volando");
+    public static final PartialModel GRANADA_GRAVEDAD = parte("granada_gravedad_volando");
 
     private static PartialModel parte(String nombre) {
         return PartialModel.of(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "block/" + nombre));

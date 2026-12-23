@@ -2,6 +2,7 @@ package com.voltaje.defensa;
 
 import java.util.function.Supplier;
 
+import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.voltaje.defensa.barrera.AlambradaBlock;
 import com.voltaje.defensa.barrera.MinaBlock;
@@ -9,6 +10,10 @@ import com.voltaje.defensa.barrera.MinaElectricaBlock;
 import com.voltaje.defensa.barrera.MuroBlindadoBlock;
 import com.voltaje.defensa.barrera.PuertaBlindadaBlock;
 import com.voltaje.defensa.barrera.PinchosBlock;
+import com.voltaje.defensa.bunker.AspilleraBlock;
+import com.voltaje.defensa.bunker.CristalBlindadoBlock;
+import com.voltaje.defensa.bunker.RejillaBlock;
+import com.voltaje.defensa.bunker.TrampillaBlindadaBlock;
 import com.voltaje.defensa.campo.CampoEnergiaBlock;
 import com.voltaje.defensa.campo.PosteEnergiaBlock;
 import com.voltaje.defensa.canon.BaseCanonBlock;
@@ -32,6 +37,7 @@ import com.voltaje.defensa.torreta.SonicaBlockEntity;
 import com.voltaje.defensa.torreta.TorretaBase;
 import com.voltaje.defensa.torreta.TorretaDefensaBlock;
 import com.voltaje.defensa.torreta.TripuladaBlock;
+import com.voltaje.defensa.vehiculo.EstacionBlockEntity;
 import com.voltaje.generador.BloqueConBE;
 import com.voltaje.granja.MaquinaGranjaBlock;
 
@@ -166,6 +172,41 @@ public class DefensaBlocks {
             .item().build()
             .register();
 
+    // ---------------------------------------------------------------- piezas de búnker
+
+    /** Los cristales blindados pegados se unen en una sola ventana. */
+    public static final BlockEntry<CristalBlindadoBlock> CRISTAL = VoltajeDefensa.REGISTRATE
+            .block("cristal_blindado", CristalBlindadoBlock::new)
+            .properties(p -> p.mapColor(MapColor.NONE).strength(6f, 1200f).sound(SoundType.GLASS).noOcclusion().requiresCorrectToolForDrops()
+                    .isSuffocating((st, l, pos) -> false).isViewBlocking((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false)
+                    .isValidSpawn((st, l, pos, e) -> false))
+            .onRegister(CreateRegistrate.connectedTextures(() -> com.voltaje.defensa.client.CristalUnido.crear()))
+            .item().build()
+            .register();
+
+    public static final BlockEntry<AspilleraBlock> ASPILLERA = VoltajeDefensa.REGISTRATE
+            .block("aspillera", AspilleraBlock::new)
+            .properties(DefensaBlocks::deBunker)
+            .item().build()
+            .register();
+
+    public static final BlockEntry<TrampillaBlindadaBlock> TRAMPILLA = VoltajeDefensa.REGISTRATE
+            .block("trampilla_blindada", TrampillaBlindadaBlock::new)
+            .properties(p -> deBunker(p).isValidSpawn((st, l, pos, e) -> false))
+            .item().build()
+            .register();
+
+    public static final BlockEntry<RejillaBlock> REJILLA = VoltajeDefensa.REGISTRATE
+            .block("rejilla_blindada", RejillaBlock::new)
+            .properties(DefensaBlocks::deBunker)
+            .item().build()
+            .register();
+
+    // ---------------------------------------------------------------- vehículos
+
+    public static final BlockEntry<BloqueDefensa<EstacionBlockEntity>> ESTACION = aparato("estacion_blindada", EstacionBlockEntity.class,
+            () -> DefensaBlockEntities.ESTACION.get(), Block.box(0, 0, 0, 16, 5, 16), 9);
+
     // ---------------------------------------------------------------- dron y señuelo
 
     public static final BlockEntry<BloqueDefensa<HangarDronBlockEntity>> HANGAR_DRON = aparato("hangar_dron", HangarDronBlockEntity.class,
@@ -180,6 +221,10 @@ public class DefensaBlocks {
             .register();
 
     // ---------------------------------------------------------------- ayudas
+
+    private static BlockBehaviour.Properties deBunker(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.COLOR_GRAY).strength(8f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().requiresCorrectToolForDrops();
+    }
 
     private static BlockBehaviour.Properties deTorreta(BlockBehaviour.Properties p) {
         return p.mapColor(MapColor.COLOR_GRAY).strength(4f, 12f).sound(SoundType.NETHERITE_BLOCK).noOcclusion()

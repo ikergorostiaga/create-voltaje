@@ -8,6 +8,8 @@ import com.voltaje.defensa.canon.BaseCanonBlock;
 import com.voltaje.defensa.canon.CanonPesadoBlockEntity;
 import com.voltaje.defensa.canon.ObusEntity;
 import com.voltaje.defensa.dron.DronCentinelaEntity;
+import com.voltaje.defensa.granada.GranadaEntity;
+import com.voltaje.defensa.granada.PozoGravedadEntity;
 import com.voltaje.defensa.gui.DefensaMenu;
 import com.voltaje.defensa.nucleo.ColosoEntity;
 import com.voltaje.defensa.nucleo.DirigibleEntity;
@@ -18,7 +20,11 @@ import com.voltaje.defensa.proyectil.BombaEntity;
 import com.voltaje.defensa.proyectil.MisilEntity;
 import com.voltaje.defensa.proyectil.ProyectilMorteroEntity;
 import com.voltaje.defensa.torreta.AsientoTorretaEntity;
+import com.voltaje.defensa.vehiculo.CoheteEntity;
+import com.voltaje.defensa.vehiculo.MechaEntity;
+import com.voltaje.defensa.vehiculo.TanqueEntity;
 import com.voltaje.granja.MaquinaGranja;
+import com.voltaje.ObjetoConEnergia;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -26,6 +32,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -142,6 +149,49 @@ public class DefensaRegistro {
                     .noSave()
                     .build("bomba_dirigible"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<GranadaEntity>> GRANADA = ENTIDADES.register("granada",
+            () -> EntityType.Builder.<GranadaEntity>of(GranadaEntity::new, MobCategory.MISC)
+                    .sized(0.3f, 0.3f)
+                    .clientTrackingRange(6)
+                    .updateInterval(5)
+                    .noSummon()
+                    .noSave()
+                    .build("granada"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PozoGravedadEntity>> POZO_GRAVEDAD = ENTIDADES.register("pozo_gravedad",
+            () -> EntityType.Builder.<PozoGravedadEntity>of(PozoGravedadEntity::new, MobCategory.MISC)
+                    .sized(1.0f, 1.0f)
+                    .clientTrackingRange(8)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .noSave()
+                    .build("pozo_gravedad"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CoheteEntity>> COHETE = ENTIDADES.register("cohete",
+            () -> EntityType.Builder.<CoheteEntity>of(CoheteEntity::new, MobCategory.MISC)
+                    .sized(0.35f, 0.35f)
+                    .clientTrackingRange(10)
+                    .updateInterval(3)
+                    .noSummon()
+                    .noSave()
+                    .build("cohete"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MechaEntity>> MECHA = ENTIDADES.register("mecha",
+            () -> EntityType.Builder.<MechaEntity>of(MechaEntity::new, MobCategory.MISC)
+                    .sized(1.8f, 3.3f)
+                    .clientTrackingRange(10)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .build("mecha"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TanqueEntity>> TANQUE = ENTIDADES.register("tanque",
+            () -> EntityType.Builder.<TanqueEntity>of(TanqueEntity::new, MobCategory.MISC)
+                    .sized(2.8f, 1.9f)
+                    .clientTrackingRange(10)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .build("tanque"));
+
     // ---------------------------------------------------------------- sonidos (herramientas/sonidos/sonidos_defensa.py)
 
     public static final Supplier<SoundEvent> SON_BALA = sonido("ametralladora");
@@ -168,6 +218,9 @@ public class DefensaRegistro {
     public static final Supplier<SoundEvent> SON_BURBUJA = sonido("burbuja");
     public static final Supplier<SoundEvent> SON_BOMBA = sonido("bomba_cae");
     public static final Supplier<SoundEvent> SON_DIRIGIBLE = sonido("dirigible");
+    public static final Supplier<SoundEvent> SON_GRAVEDAD = sonido("gravedad");
+    public static final Supplier<SoundEvent> SON_PASO_MECHA = sonido("paso_mecha");
+    public static final Supplier<SoundEvent> SON_ORUGAS = sonido("orugas");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre,
@@ -200,6 +253,12 @@ public class DefensaRegistro {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, tipo, (be, cara) -> be.getItemHandler());
     }
 
+    /** Un objeto que se carga en el cargador y no devuelve la energía. */
+    private static <T extends Item & ObjetoConEnergia> void bateria(RegisterCapabilitiesEvent event, T item) {
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(), item.getCapacidad(), item.getMaxTransferencia(), 0), item);
+    }
+
     /** Los cables, tolvas y tuberías ven estos bloques por aquí. */
     private static void capacidades(RegisterCapabilitiesEvent event) {
         energia(event, DefensaBlockEntities.NUCLEO.get());
@@ -215,6 +274,7 @@ public class DefensaRegistro {
         energia(event, DefensaBlockEntities.PINCHOS.get());
         energia(event, DefensaBlockEntities.HANGAR_DRON.get());
         energia(event, DefensaBlockEntities.SENUELO.get());
+        energia(event, DefensaBlockEntities.ESTACION.get());
         maquina(event, DefensaBlockEntities.FRANCOTIRADORA.get());
         maquina(event, DefensaBlockEntities.TRIPULADA.get());
         maquina(event, DefensaBlockEntities.CANON_PESADO.get());
@@ -234,9 +294,9 @@ public class DefensaRegistro {
             return c == null ? null : c.getItemHandler();
         }, DefensaBlocks.BASE_CANON.get());
 
-        event.registerItem(Capabilities.EnergyStorage.ITEM,
-                (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
-                        DefensaItems.MANDO_ORBITAL.get().getCapacidad(), DefensaItems.MANDO_ORBITAL.get().getMaxTransferencia(), 0),
-                DefensaItems.MANDO_ORBITAL.get());
+        bateria(event, DefensaItems.MANDO_ORBITAL.get());
+        bateria(event, DefensaItems.ESCUDO_ELECTRICO.get());
+        bateria(event, DefensaItems.MECHA.get());
+        bateria(event, DefensaItems.TANQUE.get());
     }
 }

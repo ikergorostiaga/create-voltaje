@@ -9,14 +9,20 @@ import com.voltaje.defensa.client.DirigibleRenderer;
 import com.voltaje.defensa.client.DronCentinelaRenderer;
 import com.voltaje.defensa.client.EscuderoModel;
 import com.voltaje.defensa.client.EscuderoRenderer;
+import com.voltaje.defensa.client.GranadaRenderer;
+import com.voltaje.defensa.client.MechaRenderer;
+import com.voltaje.defensa.client.PozoGravedadRenderer;
 import com.voltaje.defensa.client.ProyectilRenderer;
 import com.voltaje.defensa.client.RayoOrbitalRenderer;
 import com.voltaje.defensa.client.TaladradorModel;
 import com.voltaje.defensa.client.TaladradorRenderer;
+import com.voltaje.defensa.client.TanqueRenderer;
 import com.voltaje.defensa.ponder.DefensaPonderPlugin;
 
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -31,6 +37,9 @@ public class DefensaClient {
     @SubscribeEvent
     public static void alEmpezar(FMLClientSetupEvent event) {
         PonderIndex.addPlugin(new DefensaPonderPlugin());
+        // el escudo se levanta al usarlo, como el normal
+        event.enqueueWork(() -> ItemProperties.register(DefensaItems.ESCUDO_ELECTRICO.get(), ResourceLocation.withDefaultNamespace("blocking"),
+                (s, level, quien, n) -> quien != null && quien.isUsingItem() && quien.getUseItem() == s ? 1 : 0));
     }
 
     @SubscribeEvent
@@ -51,6 +60,11 @@ public class DefensaClient {
         event.registerEntityRenderer(DefensaRegistro.DRON.get(), DronCentinelaRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.RAYO_ORBITAL.get(), RayoOrbitalRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.ASIENTO.get(), NoopRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.GRANADA.get(), GranadaRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.POZO_GRAVEDAD.get(), PozoGravedadRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.COHETE.get(), c -> new ProyectilRenderer<>(c, DefensaPartials.MISIL));
+        event.registerEntityRenderer(DefensaRegistro.MECHA.get(), MechaRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.TANQUE.get(), TanqueRenderer::new);
     }
 
     @SubscribeEvent
