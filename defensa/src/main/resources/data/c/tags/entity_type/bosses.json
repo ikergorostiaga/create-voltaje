@@ -2,6 +2,8 @@
   "values": [
     "voltaje_defensa:coloso_asedio",
     "voltaje_defensa:dirigible",
-    "voltaje_defensa:gusano_acero"
+    "voltaje_defensa:gusano_acero",
+    "voltaje_defensa:titan",
+    "voltaje_defensa:comandante"
   ]
 }

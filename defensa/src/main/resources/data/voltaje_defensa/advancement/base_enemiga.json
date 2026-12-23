@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:armas",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:torreta_enemiga"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.base_enemiga.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.base_enemiga.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

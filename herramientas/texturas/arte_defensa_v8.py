@@ -364,6 +364,8 @@ def build_base_enemiga():
 
 def build_v8():
     build_asalto(); build_titan(); build_base_enemiga()
+    for n in ('soldado_asalto', 'comandante', 'titan'):
+        item_model(f'{n}_spawn_egg', {'parent': 'minecraft:item/template_spawn_egg'})
 
 
 if __name__ == '__main__':

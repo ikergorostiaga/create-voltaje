@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "voltaje_defensa:torreta_enemiga",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "voltaje_defensa:torreta_enemiga",
+                  "properties": {
+                    "activa": "true"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "voltaje_defensa:chatarra_asedio"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -94,7 +94,7 @@ ESTADOS = {'muro_blindado': 4, 'puerta_blindada': 32, 'mina_explosiva': 1, 'mina
            'camara_vigilancia': 12, 'monitor_camaras': 8, 'carcasa_silo': 65, 'compuerta_silo': 4, 'silo_misiles': 16, 'cristal_blindado': 1,
            'boton_panico': 12, 'suelo_falso': 4, 'prensa_trampa': 12, 'puente_levadizo': 64, 'hoja_puente': 4, 'casco_bunker': 8, 'puerta_bunker': 32, 'consola_bunker': 4,
            'trampilla_blindada': 16, 'rejilla_blindada': 0}
-SIN_OBJETO = {'campo_energia', 'hoja_puente', 'casco_bunker', 'puerta_bunker', 'consola_bunker'}
+SIN_OBJETO = {'nucleo_enemigo', 'campo_energia', 'hoja_puente', 'casco_bunker', 'puerta_bunker', 'consola_bunker'}
 for n in sorted(bloques):
     d = cargar(os.path.join(A, 'blockstates', n + '.json'))
     v = d.get('variants', {})
@@ -134,6 +134,8 @@ for n in sj:
 # datos: que todo lo que nombran exista
 voltaje = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ASSETS['voltaje'], 'models', 'item', '*.json'))}
 con_receta = set()
+# las estructuras (los .nbt y lo que las coloca en el mundo) también son nombres válidos
+estructuras = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(DATA, MOD, 'structure', '*.nbt'))}
 for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     rel = os.path.relpath(f, DATA)
     d = cargar(f)
@@ -151,12 +153,12 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
         if usadas != set(d['key']) or len({len(x) for x in d['pattern']}) != 1:
             err(f'{rel}: el patrón no cuadra con la clave')
     for n in re.findall(rf'"{MOD}:([a-z0-9_]+)"', txt):
-        if n not in bloques | objetos | entidades | {'torreta', 'perforante', 'disparo'}:
+        if n not in bloques | objetos | entidades | estructuras | {'torreta', 'perforante', 'disparo'}:
             err(f'{rel} nombra {MOD}:{n}, que no existe')
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio', 'baliza_refuerzos', 'placa_nucleo', 'medalla_defensor'} - SIN_OBJETO):
+for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio', 'baliza_refuerzos', 'placa_nucleo', 'medalla_defensor', 'corazon_titan', 'torreta_enemiga'} - SIN_OBJETO):
     if not n.endswith('_spawn_egg'):
         err(f'{n} no tiene receta')
 for n in re.findall(r'DefensaLogros\.dar\(\w+, "([a-z0-9_]+)"', todo):
@@ -164,7 +166,7 @@ for n in re.findall(r'DefensaLogros\.dar\(\w+, "([a-z0-9_]+)"', todo):
         err(f'el logro {n} lo da el código pero no tiene el criterio "hecho"')
 if not os.path.exists(os.path.join(DATA, MOD, 'damage_type', 'torreta.json')):
     err('falta el tipo de daño torreta')
-for n in ('taladrador', 'escudero', 'dirigible', 'coloso_asedio'):
+for n in ('taladrador', 'escudero', 'dirigible', 'coloso_asedio', 'soldado_asalto', 'comandante', 'titan'):
     if not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'entities', n + '.json')):
         err(f'falta el botín de {n}')
 

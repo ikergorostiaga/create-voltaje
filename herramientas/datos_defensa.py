@@ -43,7 +43,7 @@ NUEVAS3 = ['torreta_tren', 'cuartel_robots', 'silo_misiles', 'carcasa_silo', 'co
 BUNKER = ['cristal_blindado', 'aspillera', 'rejilla_blindada', 'trampilla_blindada']
 GRANADAS = ['granada_explosiva', 'granada_congelante', 'granada_electrica', 'granada_gravedad']
 MAQUINAS = ['nucleo_base', 'radar_base', 'centro_mando', 'fabrica_municion', 'hangar_dron', 'senuelo', 'poste_energia', 'pinchos_electricos', 'base_canon'] + TORRETAS + NUEVAS
-NUEVAS4 = ['boton_panico', 'suelo_falso', 'prensa_trampa', 'puente_levadizo']
+NUEVAS4 = ['boton_panico', 'suelo_falso', 'prensa_trampa', 'puente_levadizo', 'torreta_enemiga']
 NORMALES = MAQUINAS + NUEVAS4 + ['muro_blindado', 'alambrada_electrica', 'porton_blindado'] + MINAS + NUEVAS3 + BUNKER
 SOBREVIVE = [{'condition': 'minecraft:survives_explosion'}]
 
@@ -57,6 +57,10 @@ for n in NORMALES:
     escribir(f'{MOD}/loot_table/blocks/{n}.json', botin(n))
 escribir(f'{MOD}/loot_table/blocks/puerta_blindada.json', botin('puerta_blindada', conditions=[
     {'condition': 'minecraft:block_state_property', 'block': f'{MOD}:puerta_blindada', 'properties': {'half': 'lower'}}]))
+# la torreta enemiga solo se puede coger entera cuando ya es tuya
+escribir(f'{MOD}/loot_table/blocks/torreta_enemiga.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'conditions': SOBREVIVE, 'entries': [{'type': 'minecraft:alternatives', 'children': [
+    {'type': 'minecraft:item', 'name': f'{MOD}:torreta_enemiga', 'conditions': [{'condition': 'minecraft:block_state_property', 'block': f'{MOD}:torreta_enemiga', 'properties': {'activa': 'true'}}]},
+    {'type': 'minecraft:item', 'name': f'{MOD}:chatarra_asedio'}]}]}]})
 
 
 def cantidad(a, b):
@@ -92,16 +96,36 @@ suelta('medico_asedio', ('minecraft:golden_apple', 0, 1), ('voltaje:circuito', 0
 suelta('saboteador', ('minecraft:ender_pearl', 0, 2), ('voltaje:circuito', 0, 2))
 suelta('gusano_acero', ('chatarra_asedio', 16, 26), ('mejora_dano', 1, 2), ('voltaje:bloque_acero', 2, 4), ('minecraft:diamond', 1, 3))
 suelta('soldado_robot', ('voltaje:lingote_acero', 1, 3))
+suelta('soldado_asalto', ('balas', 0, 6), ('chatarra_asedio', 0, 1), ('minecraft:iron_ingot', 0, 1))
+suelta('comandante', ('chatarra_asedio', 10, 16), ('mejora_dano', 1, 1), ('granada_explosiva', 2, 5), ('voltaje:lingote_acero', 4, 9), ('minecraft:diamond', 1, 3))
+suelta('titan', ('corazon_titan', 1, 1), ('chatarra_asedio', 40, 60), ('mejora_dano', 3, 4), ('voltaje:bloque_acero', 6, 10), ('minecraft:netherite_scrap', 2, 4), ('minecraft:diamond', 4, 8))
+
+
+def cofre(ruta, *partes):
+    """partes: (tiradas mínimas, máximas, [(objeto, peso, mínimo, máximo)...])"""
+    escribir(f'{MOD}/loot_table/base_enemiga/{ruta}.json', {'type': 'minecraft:chest', 'pools': [
+        {'rolls': {'type': 'minecraft:uniform', 'min': a, 'max': b}, 'entries': [
+            {'type': 'minecraft:item', 'name': o if ':' in o else f'{MOD}:{o}', 'weight': p, 'functions': cantidad(c, d)} for o, p, c, d in l]} for a, b, l in partes]})
+
+
+cofre('cofre', (2, 4, [('balas', 10, 8, 24), ('misil', 4, 2, 5), ('proyectil_mortero', 5, 3, 8), ('bala_perforante', 4, 4, 10), ('obus', 2, 1, 3), ('granada_explosiva', 5, 1, 3), ('granada_electrica', 3, 1, 2)]),
+      (2, 4, [('voltaje:lingote_acero', 10, 3, 9), ('minecraft:iron_ingot', 8, 3, 8), ('voltaje:circuito', 6, 1, 4), ('minecraft:redstone', 6, 4, 12), ('minecraft:gunpowder', 6, 2, 8), ('minecraft:gold_ingot', 4, 2, 6),
+              ('minecraft:diamond', 2, 1, 2)]),
+      (1, 3, [('minecraft:bread', 8, 2, 5), ('minecraft:cooked_beef', 6, 2, 4), ('minecraft:golden_carrot', 3, 1, 3), ('chatarra_asedio', 6, 1, 4), ('minecraft:golden_apple', 2, 1, 1)]))
+cofre('nucleo', (1, 1, [('chatarra_asedio', 1, 14, 24)]), (1, 1, [('mejora_dano', 3, 1, 2), ('placa_nucleo', 2, 1, 1), ('baliza_refuerzos', 3, 1, 2)]),
+      (2, 2, [('pistola', 3, 1, 1), ('fusil', 3, 1, 1), ('escopeta', 3, 1, 1), ('lanzacohetes', 1, 1, 1), ('capsula_bunker', 3, 1, 1), ('escudo_electrico', 2, 1, 1)]),
+      (3, 5, [('voltaje:bloque_acero', 6, 1, 3), ('minecraft:diamond', 5, 2, 5), ('minecraft:emerald', 5, 3, 8), ('minecraft:netherite_scrap', 1, 1, 1), ('voltaje:circuito', 5, 3, 6)]))
 
 # ------------------------------------------------------------ etiquetas
-etiqueta('minecraft/tags/block/mineable/pickaxe.json', propio(*NORMALES, 'puerta_blindada', 'casco_bunker', 'puerta_bunker'))
+etiqueta('minecraft/tags/block/mineable/pickaxe.json', propio(*NORMALES, 'puerta_blindada', 'casco_bunker', 'puerta_bunker', 'nucleo_enemigo'))
 etiqueta('minecraft/tags/block/needs_iron_tool.json', propio('muro_blindado', 'puerta_blindada', 'nucleo_base', 'porton_blindado', *TORRETAS, *NUEVAS, *BUNKER, 'silo_misiles', 'carcasa_silo', 'compuerta_silo', 'torreta_tren'))
 etiqueta('minecraft/tags/block/doors.json', propio('puerta_blindada', 'puerta_bunker'))
 etiqueta('minecraft/tags/item/doors.json', propio('puerta_blindada'))
 etiqueta('minecraft/tags/block/trapdoors.json', propio('trampilla_blindada'))
 etiqueta('minecraft/tags/item/trapdoors.json', propio('trampilla_blindada'))
 # así el matadero de Voltaje y otros mods lo tratan como un jefe
-etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio', 'dirigible', 'gusano_acero'))
+etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio', 'dirigible', 'gusano_acero', 'titan', 'comandante'))
+etiqueta('voltaje/tags/worldgen/structure/escaner/base_enemiga.json', propio('base_enemiga'))
 
 
 # ------------------------------------------------------------ recetas
@@ -301,6 +325,10 @@ LOGROS = [
      ('Levanta un puente levadizo de al menos 4 bloques', 'Raise a drawbridge at least 4 blocks long'), None),
     ('capsula', 'bunker', 'capsula_bunker', 'goal', ('Búnker de bolsillo', 'Pocket Bunker'),
      ('Despliega una cápsula búnker', 'Deploy a bunker capsule'), None),
+    ('titan', 'gusano', 'titan_spawn_egg', 'challenge', ('Cuanto más grande es...', 'The Bigger They Are...'),
+     ('Derrota al Titán', 'Defeat the Titan'), 'titan'),
+    ('base_enemiga', 'armas', 'torreta_enemiga', 'goal', ('Ahora es mía', "It's Mine Now"),
+     ('Captura una base enemiga', 'Capture an enemy base'), None),
 ]
 
 
@@ -412,6 +440,16 @@ NOMBRES = {
     'item.medico_asedio_spawn_egg': ('Generar Médico de asedio', 'Siege Medic Spawn Egg'),
     'item.saboteador_spawn_egg': ('Generar Saboteador', 'Saboteur Spawn Egg'),
     'item.gusano_acero_spawn_egg': ('Generar Gusano de acero', 'Steel Worm Spawn Egg'),
+    'item.soldado_asalto_spawn_egg': ('Generar Soldado de asalto', 'Assault Trooper Spawn Egg'),
+    'item.comandante_spawn_egg': ('Generar Comandante', 'Commander Spawn Egg'),
+    'item.titan_spawn_egg': ('Generar Titán', 'Titan Spawn Egg'),
+    'item.corazon_titan': ('Corazón del Titán', 'Titan Heart'),
+    'entity.soldado_asalto': ('Soldado de asalto', 'Assault Trooper'),
+    'entity.comandante': ('El Comandante', 'The Commander'),
+    'entity.titan': ('El Titán', 'The Titan'),
+    'block.nucleo_enemigo': ('Núcleo enemigo', 'Enemy Core'),
+    'block.torreta_enemiga': ('Torreta capturada', 'Captured Turret'),
+    'structure.base_enemiga': ('Base enemiga', 'Enemy Base'),
     'entity.granada': ('Granada', 'Grenade'),
     'entity.pozo_gravedad': ('Pozo de gravedad', 'Gravity Well'),
     'entity.mecha': ('Mecha', 'Mech'),

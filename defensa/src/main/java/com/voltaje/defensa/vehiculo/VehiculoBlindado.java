@@ -42,6 +42,8 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import net.neoforged.neoforge.entity.PartEntity;
+
 /**
  * Lo común a los vehículos (mecha, tanque, helicóptero y submarino): batería, blindaje, dos armas con su munición, y que protegen al que va dentro. Si se
  * quedan sin blindaje no desaparecen: se averían, y hay que repararlos con acero o en la estación.

@@ -39,7 +39,7 @@ public class EscanerItem extends Item implements ObjetoConEnergia {
 
     public record Modo(String nombre, String tag) {}
 
-    public static final Modo[] MODOS = {
+    private static final Modo[] DE_SIEMPRE = {
             new Modo("Aldea", "aldea"),
             new Modo("Fortaleza (portal del End)", "fortaleza"),
             new Modo("Monumento oceánico", "monumento"),
@@ -51,6 +51,10 @@ public class EscanerItem extends Item implements ObjetoConEnergia {
             new Modo("Bastión", "bastion"),
             new Modo("Chunks de slime", null),
     };
+
+    /** Con Voltaje: Defensa, además encuentra las bases enemigas (la etiqueta la pone ese mod). */
+    public static final Modo[] MODOS = net.neoforged.fml.ModList.get().isLoaded("voltaje_defensa")
+            ? org.apache.commons.lang3.ArrayUtils.add(DE_SIEMPRE, new Modo("Base enemiga", "base_enemiga")) : DE_SIEMPRE;
 
     public EscanerItem(Properties properties) {
         super(properties.stacksTo(1));
