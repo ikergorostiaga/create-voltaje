@@ -297,6 +297,19 @@ public class PlataformaBlockEntity extends SmartBlockEntity implements IHaveGogg
         sendData();
     }
 
+    // ------------------------------------------------------------ para los cohetes de otros mods (Voltaje: Espacio)
+
+    /** Si está montada y no tiene ya un cohete encima. */
+    public boolean libre() {
+        comprobar();
+        return formado && !cohete && !ocupada();
+    }
+
+    /** Saca de su depósito hasta esa gasolina (en mB) y dice cuánta ha sacado. */
+    public int sacarGasolina(int mb) {
+        return cohete || ocupada() ? 0 : gasolina.drain(mb, IFluidHandler.FluidAction.EXECUTE).getAmount();
+    }
+
     // ------------------------------------------------------------ para el dibujo
     public boolean tieneCohete() {
         return cohete;
