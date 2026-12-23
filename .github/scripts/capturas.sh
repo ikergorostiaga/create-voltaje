@@ -87,7 +87,7 @@ for n in $LISTA; do
     for q in a b c d e f; do foto "${N}$q"; sleep 0.4; done
   elif [ $n -eq 39 ]; then
     xdotool keydown shift; sleep 0.5; xdotool click 3; sleep 0.5; xdotool keyup shift; sleep 1.5; foto "$N"; cerrar
-  elif [ $n -ge 36 ] || { [ $n -ge 10 ] && [ $n -le 18 ]; }; then
+  elif { [ $n -ge 36 ] && [ $n -le 40 ]; } || { [ $n -ge 10 ] && [ $n -le 18 ]; }; then
     xdotool click 3; sleep 2; foto "$N"; cerrar
   elif [ $n -eq 19 ]; then
     creativo
