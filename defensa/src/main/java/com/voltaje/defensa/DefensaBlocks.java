@@ -8,18 +8,30 @@ import com.voltaje.defensa.barrera.MinaBlock;
 import com.voltaje.defensa.barrera.MinaElectricaBlock;
 import com.voltaje.defensa.barrera.MuroBlindadoBlock;
 import com.voltaje.defensa.barrera.PuertaBlindadaBlock;
+import com.voltaje.defensa.barrera.PinchosBlock;
+import com.voltaje.defensa.campo.CampoEnergiaBlock;
+import com.voltaje.defensa.campo.PosteEnergiaBlock;
+import com.voltaje.defensa.canon.BaseCanonBlock;
+import com.voltaje.defensa.canon.CanonPesadoBlockEntity;
+import com.voltaje.defensa.dron.HangarDronBlockEntity;
 import com.voltaje.defensa.fabrica.FabricaBlock;
 import com.voltaje.defensa.gui.TipoDefensa;
 import com.voltaje.defensa.mando.CentroMandoBlockEntity;
 import com.voltaje.defensa.nucleo.NucleoBlock;
+import com.voltaje.defensa.porton.PortonBlock;
 import com.voltaje.defensa.radar.RadarBaseBlockEntity;
+import com.voltaje.defensa.senuelo.SenueloBlock;
 import com.voltaje.defensa.torreta.AmetralladoraBlockEntity;
 import com.voltaje.defensa.torreta.AntiaereaBlockEntity;
 import com.voltaje.defensa.torreta.CriogenicaBlockEntity;
+import com.voltaje.defensa.torreta.FrancotiradoraBlockEntity;
 import com.voltaje.defensa.torreta.LanzallamasBlockEntity;
 import com.voltaje.defensa.torreta.MorteroBlockEntity;
+import com.voltaje.defensa.torreta.ReparadoraBlockEntity;
+import com.voltaje.defensa.torreta.SonicaBlockEntity;
 import com.voltaje.defensa.torreta.TorretaBase;
 import com.voltaje.defensa.torreta.TorretaDefensaBlock;
+import com.voltaje.defensa.torreta.TripuladaBlock;
 import com.voltaje.generador.BloqueConBE;
 import com.voltaje.granja.MaquinaGranjaBlock;
 
@@ -28,6 +40,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -62,6 +75,27 @@ public class DefensaBlocks {
             CriogenicaBlockEntity.class, () -> DefensaBlockEntities.CRIOGENICA.get(), TipoDefensa.CRIOGENICA);
     public static final BlockEntry<TorretaDefensaBlock<AntiaereaBlockEntity>> ANTIAEREA = torreta("torreta_antiaerea",
             AntiaereaBlockEntity.class, () -> DefensaBlockEntities.ANTIAEREA.get(), TipoDefensa.ANTIAEREA);
+
+    public static final BlockEntry<TorretaDefensaBlock<FrancotiradoraBlockEntity>> FRANCOTIRADORA = torreta("torreta_francotiradora",
+            FrancotiradoraBlockEntity.class, () -> DefensaBlockEntities.FRANCOTIRADORA.get(), TipoDefensa.FRANCOTIRADORA);
+    public static final BlockEntry<TorretaDefensaBlock<SonicaBlockEntity>> SONICA = torreta("torreta_sonica",
+            SonicaBlockEntity.class, () -> DefensaBlockEntities.SONICA.get(), TipoDefensa.SONICA);
+    public static final BlockEntry<TorretaDefensaBlock<ReparadoraBlockEntity>> REPARADORA = torreta("torreta_reparadora",
+            ReparadoraBlockEntity.class, () -> DefensaBlockEntities.REPARADORA.get(), TipoDefensa.REPARADORA);
+
+    public static final BlockEntry<TripuladaBlock> TRIPULADA = VoltajeDefensa.REGISTRATE
+            .block("torreta_tripulada", p -> new TripuladaBlock(p, () -> DefensaBlockEntities.TRIPULADA.get()))
+            .properties(DefensaBlocks::deTorreta)
+            .item().build()
+            .register();
+
+    public static final BlockEntry<TorretaDefensaBlock<CanonPesadoBlockEntity>> CANON_PESADO = torreta("canon_pesado",
+            CanonPesadoBlockEntity.class, () -> DefensaBlockEntities.CANON_PESADO.get(), TipoDefensa.CANON_PESADO);
+    public static final BlockEntry<BaseCanonBlock> BASE_CANON = VoltajeDefensa.REGISTRATE
+            .block("base_canon", BaseCanonBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(4f, 12f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops())
+            .item().build()
+            .register();
 
     public static final BlockEntry<FabricaBlock> FABRICA = VoltajeDefensa.REGISTRATE
             .block("fabrica_municion", p -> new FabricaBlock(p, () -> DefensaBlockEntities.FABRICA.get()))
@@ -103,14 +137,60 @@ public class DefensaBlocks {
             .item().build()
             .register();
 
+    public static final BlockEntry<PosteEnergiaBlock> POSTE_ENERGIA = VoltajeDefensa.REGISTRATE
+            .block("poste_energia", p -> new PosteEnergiaBlock(p, () -> DefensaBlockEntities.POSTE_ENERGIA.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN).strength(5f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion()
+                    .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 9 : 0).pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops())
+            .item().build()
+            .register();
+    /** El campo entre dos postes: lo ponen y lo quitan ellos (no hay objeto). */
+    public static final BlockEntry<CampoEnergiaBlock> CAMPO_ENERGIA = VoltajeDefensa.REGISTRATE
+            .block("campo_energia", CampoEnergiaBlock::new)
+            .properties(p -> p.mapColor(MapColor.NONE).strength(-1f, 3_600_000f).sound(SoundType.GLASS).noOcclusion().dynamicShape()
+                    .lightLevel(st -> 7).noLootTable().replaceable().forceSolidOn().pushReaction(PushReaction.DESTROY)
+                    .isSuffocating((st, l, pos) -> false).isViewBlocking((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false)
+                    .isValidSpawn((st, l, pos, e) -> false))
+            .register();
+
+    public static final BlockEntry<PortonBlock> PORTON = VoltajeDefensa.REGISTRATE
+            .block("porton_blindado", p -> new PortonBlock(p, () -> DefensaBlockEntities.PORTON.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(12f, 1200f).sound(SoundType.NETHERITE_BLOCK).noOcclusion().dynamicShape()
+                    .pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops().isValidSpawn((st, l, pos, e) -> false))
+            .item().build()
+            .register();
+
+    public static final BlockEntry<PinchosBlock> PINCHOS = VoltajeDefensa.REGISTRATE
+            .block("pinchos_electricos", p -> new PinchosBlock(p, () -> DefensaBlockEntities.PINCHOS.get()))
+            .properties(p -> p.mapColor(MapColor.METAL).strength(3f, 8f).sound(SoundType.METAL)
+                    .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 4 : 0).requiresCorrectToolForDrops())
+            .item().build()
+            .register();
+
+    // ---------------------------------------------------------------- dron y señuelo
+
+    public static final BlockEntry<BloqueDefensa<HangarDronBlockEntity>> HANGAR_DRON = aparato("hangar_dron", HangarDronBlockEntity.class,
+            () -> DefensaBlockEntities.HANGAR_DRON.get(), Block.box(0, 0, 0, 16, 7, 16), 7);
+
+    public static final BlockEntry<SenueloBlock> SENUELO = VoltajeDefensa.REGISTRATE
+            .block("senuelo", p -> new SenueloBlock(p, () -> DefensaBlockEntities.SENUELO.get()))
+            // aguanta las explosiones: los zapadores vienen a estallar justo aquí
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN).strength(4f, 1200f).sound(SoundType.METAL).noOcclusion()
+                    .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 10 : 0).requiresCorrectToolForDrops())
+            .item().build()
+            .register();
+
     // ---------------------------------------------------------------- ayudas
+
+    private static BlockBehaviour.Properties deTorreta(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.COLOR_GRAY).strength(4f, 12f).sound(SoundType.NETHERITE_BLOCK).noOcclusion()
+                .lightLevel(st -> st.getValue(MaquinaGranjaBlock.ACTIVA) ? 5 : 0).requiresCorrectToolForDrops();
+    }
 
     private static <T extends TorretaBase> BlockEntry<TorretaDefensaBlock<T>> torreta(String nombre, Class<T> clase,
             Supplier<BlockEntityType<? extends T>> tipo, TipoDefensa gui) {
         return VoltajeDefensa.REGISTRATE
                 .block(nombre, p -> new TorretaDefensaBlock<T>(p, clase, tipo, gui))
-                .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(4f, 12f).sound(SoundType.NETHERITE_BLOCK).noOcclusion()
-                        .lightLevel(st -> st.getValue(MaquinaGranjaBlock.ACTIVA) ? 5 : 0).requiresCorrectToolForDrops())
+                .properties(DefensaBlocks::deTorreta)
                 .item().build()
                 .register();
     }

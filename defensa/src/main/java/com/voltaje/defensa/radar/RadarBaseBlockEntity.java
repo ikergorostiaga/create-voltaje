@@ -9,6 +9,7 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.voltaje.TieneEnergia;
 import com.voltaje.defensa.BloqueDefensa;
 import com.voltaje.defensa.nucleo.ColosoEntity;
+import com.voltaje.defensa.nucleo.DirigibleEntity;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.nucleo.Oleadas;
 import com.voltaje.defensa.torreta.AntiaereaBlockEntity;
@@ -103,7 +104,7 @@ public class RadarBaseBlockEntity extends SmartBlockEntity
                 if (dx * dx + dz * dz > RADIO * RADIO || !deOleada && !level.canSeeSky(e.blockPosition()))
                     continue;
                 if (nuevos.size() < MAX_PUNTOS)
-                    nuevos.add(new Punto(dx, dz, e instanceof ColosoEntity ? JEFE : AntiaereaBlockEntity.vuela(e) ? VOLADOR
+                    nuevos.add(new Punto(dx, dz, e instanceof ColosoEntity || e instanceof DirigibleEntity ? JEFE : AntiaereaBlockEntity.vuela(e) ? VOLADOR
                             : deOleada ? OLEADA : NORMAL));
             }
         puntos = nuevos;

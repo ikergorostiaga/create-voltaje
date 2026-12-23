@@ -6,6 +6,7 @@ import com.voltaje.defensa.mando.CentroMandoBlockEntity;
 import com.voltaje.defensa.mando.CentroMandoBlockEntity.Ficha;
 import com.voltaje.defensa.mando.MandoPayload;
 import com.voltaje.defensa.torreta.TorretaBase;
+import com.voltaje.defensa.torreta.TorretaDefensaBlock;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -74,6 +75,17 @@ public class CentroMandoScreen extends PantallaBloque<CentroMandoBlockEntity> {
         return super.mouseClicked(mx, my, boton);
     }
 
+    /** El nombre del modo, más corto para que quepa en el botón. */
+    private static String corto(String modo) {
+        return switch (modo) {
+            case "Monstruos" -> "Monstr.";
+            case "+ Extraños" -> "+Extraños";
+            case "Solo muros" -> "Muros";
+            case "Solo curar" -> "Curar";
+            default -> modo;
+        };
+    }
+
     private boolean pulsar(BlockPos torreta, int accion) {
         orden(torreta, accion);
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
@@ -118,20 +130,17 @@ public class CentroMandoScreen extends PantallaBloque<CentroMandoBlockEntity> {
             g.fill(x0 + LISTA_X + 1, y0 + y + 1, x0 + LISTA_X + LISTA_W - 1, y0 + y + FILA - 1, i % 2 == 0 ? 0x18FFFFFF : 0x08FFFFFF);
             BlockState st = minecraft.level.getBlockState(f.pos());
             g.renderItem(new ItemStack(st.getBlock()), x0 + LISTA_X + 3, y0 + y + 3);
-            int color = switch (f.estado()) {
-                case TorretaBase.VIGILANDO -> 0xFF6CFF8C;
-                case TorretaBase.DISPARANDO -> 0xFFFF6A4A;
-                case TorretaBase.SIN_ENERGIA, TorretaBase.SIN_MUNICION -> 0xFFFFC040;
-                default -> 0xFFA0A8B0;
-            };
-            g.drawString(font, TorretaBase.ESTADOS[f.estado()], x0 + LISTA_X + 23, y0 + y + 3, color, false);
+            g.drawString(font, TorretaBase.ESTADOS[f.estado()], x0 + LISTA_X + 23, y0 + y + 3, TorretaBase.color(f.estado()), false);
             String datos = donde(f.pos()) + "  " + f.energia() + "%" + (f.municion() >= 0 ? "  x" + f.municion() : "");
             g.drawString(font, datos, x0 + LISTA_X + 23, y0 + y + 12, 0xFF8FA8C0, false);
             boolean bm = dentro(mx, my, MODO_X, y + 4, MODO_W, 13), bo = dentro(mx, my, ON_X, y + 4, ON_W, 13);
-            boton(g, f.modo() == TorretaBase.EXTRANOS ? "+Extraños" : "Monstr.", MODO_X, y + 4, MODO_W, 0xFFD8E0E8, bm);
+            String[] modos = st.getBlock() instanceof TorretaDefensaBlock<?> t ? t.getGui().modos() : new String[0];
+            bm &= modos.length > 0;
+            if (modos.length > 0)
+                boton(g, corto(modos[Math.floorMod(f.modo(), modos.length)]), MODO_X, y + 4, MODO_W, 0xFFD8E0E8, bm);
             boton(g, f.encendida() ? "Sí" : "No", ON_X, y + 4, ON_W, f.encendida() ? 0xFF6CFF8C : 0xFFFF6A6A, bo);
             if (bm)
-                encima = Component.literal("A quién dispara. Clic para cambiar");
+                encima = Component.literal("Qué busca. Clic para cambiar");
             else if (bo)
                 encima = Component.literal(f.encendida() ? "Encendida. Clic para apagarla" : "Apagada. Clic para encenderla");
             else if (dentro(mx, my, LISTA_X, y, MODO_X - LISTA_X, FILA))

@@ -39,6 +39,10 @@ public class TorretaDefensaBlock<T extends TorretaBase> extends MaquinaGranjaBlo
         this.gui = gui;
     }
 
+    public TipoDefensa getGui() {
+        return gui;
+    }
+
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return FORMA;

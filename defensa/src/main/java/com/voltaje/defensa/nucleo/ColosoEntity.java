@@ -1,6 +1,8 @@
 package com.voltaje.defensa.nucleo;
 
+import com.voltaje.defensa.DefensaBlocks;
 import com.voltaje.defensa.barrera.MuroBlindadoBlock;
+import com.voltaje.defensa.campo.PosteEnergiaBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -100,10 +102,17 @@ public class ColosoEntity extends Monster {
         if (d.lengthSqr() < 0.01)
             return;
         AABB zona = getBoundingBox().inflate(0.3, 0, 0.3).move(d.normalize().scale(1.1)).setMinY(getY() + 0.1);
-        boolean algo = false;
+        boolean algo = false, campo = false;
         for (BlockPos p : BlockPos.betweenClosed(BlockPos.containing(zona.minX, zona.minY, zona.minZ),
                 BlockPos.containing(zona.maxX, zona.maxY, zona.maxZ))) {
             BlockState st = server.getBlockState(p);
+            // el campo de fuerza aguanta, pero cada golpe le quita energía
+            if (st.is(DefensaBlocks.CAMPO_ENERGIA.get())) {
+                if (!campo)
+                    PosteEnergiaBlockEntity.golpeado(server, p.immutable(), st);
+                campo = algo = true;
+                continue;
+            }
             if (st.isAir() || st.getCollisionShape(server, p).isEmpty())
                 continue;
             if (st.getBlock() instanceof MuroBlindadoBlock) {

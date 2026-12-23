@@ -74,9 +74,16 @@ public class IrAlNucleoGoal extends Goal {
                     coloso.animarGolpe();
                     n.danar(15);
                 } else {
-                    n.danar(2);
+                    n.danar(mob instanceof TaladradorEntity ? 5 : 2);
                 }
             }
+            return;
+        }
+        // el taladrador va siempre en línea recta: si hay algo delante, lo taladra
+        if (mob instanceof TaladradorEntity t && mob.position().subtract(c).horizontalDistance() < 40) {
+            mob.getNavigation().stop();
+            boolean trabaja = (mob.horizontalCollision || t.taladrando()) && t.taladrar(c);
+            mob.getMoveControl().setWantedPosition(c.x, trabaja ? mob.getY() : c.y, c.z, trabaja ? 0.4 : 1.0);
             return;
         }
         if (--camino <= 0) {

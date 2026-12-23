@@ -30,6 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
  * Lo común a todas las torretas: buscar enemigos, apuntar, gastar energía y munición, las mejoras y los botones.
@@ -40,10 +41,13 @@ public abstract class TorretaBase extends MaquinaGranja {
     /** A quién dispara. */
     public static final int MONSTRUOS = 0, EXTRANOS = 1;
     /** Estados que se enseñan en la pantalla, las gafas y el centro de mando. */
-    public static final int REDSTONE = 0, APAGADA = 1, SIN_ENERGIA = 2, SIN_MUNICION = 3, DISPARANDO = 4, VIGILANDO = 5;
-    public static final String[] ESTADOS = { "Apagada por redstone", "Apagada", "Sin energía", "Sin munición", "Disparando", "Vigilando" };
+    public static final int REDSTONE = 0, APAGADA = 1, SIN_ENERGIA = 2, SIN_MUNICION = 3, DISPARANDO = 4, VIGILANDO = 5,
+            SIN_BASE = 6, SIN_NADIE = 7, CON_ALGUIEN = 8, REPARANDO = 9, TODO_BIEN = 10;
+    public static final String[] ESTADOS = { "Apagada por redstone", "Apagada", "Sin energía", "Sin munición", "Disparando", "Vigilando",
+            "Le falta la base de 3x3", "Nadie la maneja", "Alguien la maneja", "Reparando", "Todo en orden" };
     private static final ChatFormatting[] COLORES = { ChatFormatting.RED, ChatFormatting.RED, ChatFormatting.GOLD, ChatFormatting.GOLD,
-            ChatFormatting.RED, ChatFormatting.GREEN };
+            ChatFormatting.RED, ChatFormatting.GREEN, ChatFormatting.GOLD, ChatFormatting.GRAY, ChatFormatting.AQUA, ChatFormatting.AQUA,
+            ChatFormatting.GREEN };
 
     /** Botones de la pantalla. */
     public static final int BOTON_MODO = 0, BOTON_ENCENDER = 1;
@@ -51,7 +55,8 @@ public abstract class TorretaBase extends MaquinaGranja {
     private static final float DANO_POR_MEJORA = 0.25f;
 
     private int objetivo = -1;
-    private int espera = 0;
+    /** Ticks que faltan para poder volver a disparar. */
+    protected int espera = 0;
     private int estado = VIGILANDO;
     private int modo = MONSTRUOS;
     private boolean encendida = true;
@@ -107,6 +112,26 @@ public abstract class TorretaBase extends MaquinaGranja {
     /** Si busca otro objetivo aunque el que tiene siga siendo bueno. */
     protected boolean cambiaDeObjetivo() {
         return false;
+    }
+
+    /** Si tiene todo lo que necesita alrededor (el cañón pesado, su base). */
+    protected boolean montada() {
+        return true;
+    }
+
+    /** En qué está cuando no le falta nada. */
+    protected int estadoListo() {
+        return objetivo >= 0 ? DISPARANDO : VIGILANDO;
+    }
+
+    /** Entre cuántas cosas elige el botón de objetivo (sus nombres están en TipoDefensa). */
+    protected int cuantosModos() {
+        return 2;
+    }
+
+    /** Lo que dicen las gafas del botón de objetivo. */
+    protected String textoModo() {
+        return "Dispara a: " + (modo == EXTRANOS ? "monstruos y extraños" : "monstruos");
     }
 
     /** Altura a la que gira la cabeza, en bloques. */
@@ -175,7 +200,8 @@ public abstract class TorretaBase extends MaquinaGranja {
         if (level == null)
             return false;
         Vec3 hasta = e.getBoundingBox().getCenter();
-        HitResult hit = level.clip(new ClipContext(boca(e), hasta, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, e));
+        // sin decir quién mira: así el muro de energía (que solo frena a los enemigos) no tapa a las torretas
+        HitResult hit = level.clip(new ClipContext(boca(e), hasta, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, CollisionContext.empty()));
         return hit.getType() == HitResult.Type.MISS;
     }
 
@@ -192,10 +218,11 @@ public abstract class TorretaBase extends MaquinaGranja {
             calcularEstado();
     }
 
-    private void buscar() {
+    /** Cada poco elige a qué enemigo apuntar. */
+    protected void buscar() {
         if (Math.floorMod(level.getGameTime() + worldPosition.hashCode(), 5) != 0)
             return;
-        if (!encendida || level.hasNeighborSignal(worldPosition)) {
+        if (!encendida || !montada() || level.hasNeighborSignal(worldPosition)) {
             cambiarObjetivo(-1);
             return;
         }
@@ -207,7 +234,7 @@ public abstract class TorretaBase extends MaquinaGranja {
         cambiarObjetivo(mejor == null ? -1 : mejor.getId());
     }
 
-    private void cambiarObjetivo(int id) {
+    protected void cambiarObjetivo(int id) {
         if (id != objetivo) {
             objetivo = id;
             sendData();
@@ -219,7 +246,7 @@ public abstract class TorretaBase extends MaquinaGranja {
     protected void trabajar(ServerLevel server) {
         if (espera > 0)
             espera--;
-        if (!encendida || !(getObjetivo() instanceof LivingEntity e)) {
+        if (!encendida || !montada() || !(getObjetivo() instanceof LivingEntity e)) {
             trabajando = false;
             return;
         }
@@ -239,9 +266,13 @@ public abstract class TorretaBase extends MaquinaGranja {
         gastarMunicion();
         espera = cadencia();
         disparar(server, e);
-        // avisa a los jugadores cercanos para dibujar el fogonazo, sin mandar todos los datos del bloque
-        server.blockEvent(worldPosition, getBlockState().getBlock(), 1, 0);
+        avisarDisparo(server);
         setChanged();
+    }
+
+    /** Avisa a los jugadores cercanos para dibujar el fogonazo, sin mandar todos los datos del bloque. */
+    protected void avisarDisparo(ServerLevel server) {
+        server.blockEvent(worldPosition, getBlockState().getBlock(), 1, 0);
     }
 
     @Override
@@ -277,11 +308,12 @@ public abstract class TorretaBase extends MaquinaGranja {
     }
 
     private void calcularEstado() {
-        int e = level.hasNeighborSignal(worldPosition) ? REDSTONE
+        int e = !montada() ? SIN_BASE
+                : level.hasNeighborSignal(worldPosition) ? REDSTONE
                 : !encendida ? APAGADA
                 : !tieneEnergia(fePorDisparo()) ? SIN_ENERGIA
                 : disparos() == 0 ? SIN_MUNICION
-                : objetivo >= 0 ? DISPARANDO : VIGILANDO;
+                : estadoListo();
         if (e != estado) {
             estado = e;
             sendData();
@@ -290,6 +322,18 @@ public abstract class TorretaBase extends MaquinaGranja {
 
     public int getEstado() {
         return estado;
+    }
+
+    /** De qué color se escribe cada estado en las pantallas. */
+    public static int color(int estado) {
+        return switch (estado) {
+            case VIGILANDO, TODO_BIEN -> 0xFF6CFF8C;
+            case DISPARANDO -> 0xFFFF6A4A;
+            case SIN_ENERGIA, SIN_MUNICION, SIN_BASE -> 0xFFFFC040;
+            case CON_ALGUIEN, REPARANDO -> 0xFF60E0F0;
+            case SIN_NADIE -> 0xFFA0A8B0;
+            default -> 0xFFFF5050;
+        };
     }
 
     /** Disparos que quedan, según lo último que mandó el servidor (para el centro de mando). */
@@ -306,12 +350,12 @@ public abstract class TorretaBase extends MaquinaGranja {
     }
 
     /** La cabeza gira poco a poco hacia el objetivo; sin objetivo da vueltas despacio, vigilando. */
-    private void apuntarCliente() {
+    protected void apuntarCliente() {
         giroAntes = giro;
         inclinacionAntes = inclinacion;
         Vec3 punto = puntoObjetivo(1);
         float quiereGiro = giro, quiereIncl;
-        if (estado <= SIN_MUNICION) {
+        if (estado <= SIN_MUNICION || estado == SIN_BASE) {
             // sin funcionar, el cañón cae
             quiereIncl = -0.35f;
         } else if (punto != null) {
@@ -377,7 +421,7 @@ public abstract class TorretaBase extends MaquinaGranja {
     }
 
     public void siguienteModo() {
-        modo = (modo + 1) % 2;
+        modo = (modo + 1) % cuantosModos();
         objetivo = -1;
         setChanged();
         sendData();
@@ -413,8 +457,7 @@ public abstract class TorretaBase extends MaquinaGranja {
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean agachado) {
         tooltip.add(Component.literal("    " + nombre()).withStyle(ChatFormatting.WHITE));
         tooltip.add(Component.literal("    " + ESTADOS[estado]).withStyle(COLORES[estado]));
-        tooltip.add(Component.literal("    Dispara a: " + (modo == EXTRANOS ? "monstruos y extraños" : "monstruos"))
-                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("    " + textoModo()).withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Alcance: " + radio() + " bloques").withStyle(ChatFormatting.GRAY));
         info(tooltip);
         if (municionCliente >= 0 && getItemsGui().getSlots() > 0)

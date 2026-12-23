@@ -47,6 +47,8 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             case PHANTOM -> Items.PHANTOM_MEMBRANE;
             case BRUJA -> Items.SPLASH_POTION;
             case VINDICADOR -> Items.IRON_AXE;
+            case TALADRADOR -> DefensaItems.HUEVO_TALADRADOR.get();
+            case ESCUDERO -> DefensaItems.HUEVO_ESCUDERO.get();
         });
     }
 
@@ -104,22 +106,30 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
         }
 
         // qué viene
-        int total = Oleadas.cuantos(ol) + (Oleadas.hayJefe(ol) ? 1 : 0);
+        int total = Oleadas.total(ol), jefes = Oleadas.jefes(ol);
         g.drawString(font, "Vienen " + total + ":", x0 + 12, y0 + 92, 0xFFB8C8D8, false);
         List<Oleadas.Enemigo> tipos = Oleadas.tipos(ol);
         Component encima = null;
-        int x = 12;
+        // cuantos más tipos hay, más juntos van
+        int x = 12, salto = Math.min(22, 184 / Math.max(1, tipos.size() + Integer.bitCount(jefes)));
         for (Oleadas.Enemigo e : tipos) {
             g.renderItem(icono(e), x0 + x, y0 + 106);
             if (dentro(mx, my, x - 1, 105, 18, 18))
                 encima = Component.literal(e.nombre);
-            x += 22;
+            x += salto;
         }
-        if (Oleadas.hayJefe(ol)) {
+        if ((jefes & Oleadas.COLOSO) != 0) {
             g.renderItem(DefensaItems.HUEVO_COLOSO.asStack(), x0 + x, y0 + 106);
             if (dentro(mx, my, x - 1, 105, 18, 18))
                 encima = Component.literal("El Coloso de asedio (jefe)");
-        } else {
+            x += salto;
+        }
+        if ((jefes & Oleadas.DIRIGIBLE) != 0) {
+            g.renderItem(DefensaItems.HUEVO_DIRIGIBLE.asStack(), x0 + x, y0 + 106);
+            if (dentro(mx, my, x - 1, 105, 18, 18))
+                encima = Component.literal("El Dirigible de guerra (jefe volador)");
+        }
+        if (jefes == 0) {
             int jefe = (ol / Oleadas.CADA_JEFE + 1) * Oleadas.CADA_JEFE;
             String s = "Jefe en la " + jefe;
             g.drawString(font, s, x0 + W - 12 - font.width(s), y0 + 92, 0xFFC890FF, false);

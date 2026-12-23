@@ -4,10 +4,19 @@ import com.voltaje.defensa.client.ColosoModel;
 import com.voltaje.defensa.client.ColosoRenderer;
 import com.voltaje.defensa.client.DefensaPartials;
 import com.voltaje.defensa.client.DefensaScreen;
+import com.voltaje.defensa.client.DirigibleModel;
+import com.voltaje.defensa.client.DirigibleRenderer;
+import com.voltaje.defensa.client.DronCentinelaRenderer;
+import com.voltaje.defensa.client.EscuderoModel;
+import com.voltaje.defensa.client.EscuderoRenderer;
 import com.voltaje.defensa.client.ProyectilRenderer;
+import com.voltaje.defensa.client.RayoOrbitalRenderer;
+import com.voltaje.defensa.client.TaladradorModel;
+import com.voltaje.defensa.client.TaladradorRenderer;
 import com.voltaje.defensa.ponder.DefensaPonderPlugin;
 
 import net.createmod.ponder.foundation.PonderIndex;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -34,10 +43,21 @@ public class DefensaClient {
         event.registerEntityRenderer(DefensaRegistro.COLOSO.get(), ColosoRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.PROYECTIL_MORTERO.get(), c -> new ProyectilRenderer<>(c, DefensaPartials.PROYECTIL));
         event.registerEntityRenderer(DefensaRegistro.MISIL.get(), c -> new ProyectilRenderer<>(c, DefensaPartials.MISIL));
+        event.registerEntityRenderer(DefensaRegistro.OBUS.get(), c -> new ProyectilRenderer<>(c, DefensaPartials.OBUS));
+        event.registerEntityRenderer(DefensaRegistro.BOMBA.get(), c -> new ProyectilRenderer<>(c, DefensaPartials.BOMBA));
+        event.registerEntityRenderer(DefensaRegistro.TALADRADOR.get(), TaladradorRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.ESCUDERO.get(), EscuderoRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.DIRIGIBLE.get(), DirigibleRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.DRON.get(), DronCentinelaRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.RAYO_ORBITAL.get(), RayoOrbitalRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.ASIENTO.get(), NoopRenderer::new);
     }
 
     @SubscribeEvent
     public static void capas(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ColosoModel.CAPA, ColosoModel::crear);
+        event.registerLayerDefinition(TaladradorModel.CAPA, TaladradorModel::crear);
+        event.registerLayerDefinition(EscuderoModel.CAPA, EscuderoModel::crear);
+        event.registerLayerDefinition(DirigibleModel.CAPA, DirigibleModel::crear);
     }
 }

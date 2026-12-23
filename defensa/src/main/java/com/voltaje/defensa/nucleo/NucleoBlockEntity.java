@@ -86,7 +86,8 @@ public class NucleoBlockEntity extends SmartBlockEntity
     private int superadas = 0;
     private boolean enCurso = false;
     private int porSalir = 0, total = 0, tiempo = 0, sinSitio = 0;
-    private boolean faltaJefe = false;
+    /** Los jefes que aún no han salido (los bits de {@link Oleadas#COLOSO} y {@link Oleadas#DIRIGIBLE}). */
+    private int faltanJefes = 0;
     private double rumbo = 0;
     private long ultimaNoche = -1;
     private boolean conRedstone = false;
@@ -202,13 +203,12 @@ public class NucleoBlockEntity extends SmartBlockEntity
         sinSitio = 0;
         enemigos.clear();
         porSalir = total = Oleadas.cuantos(oleada);
-        faltaJefe = Oleadas.hayJefe(oleada);
-        if (faltaJefe)
-            total++;
+        faltanJefes = Oleadas.jefes(oleada);
+        total += Integer.bitCount(faltanJefes);
         quedan = total;
         level.playSound(null, worldPosition, DefensaRegistro.SON_CUERNO.get(), SoundSource.HOSTILE, 4f, 1f);
         decir(server, Component.literal("¡Oleada " + oleada + "! Llegan " + total + " enemigos por el " + punto(rumbo)
-                + (oleada >= 6 ? " y el " + punto(rumbo + Math.PI) : "") + (faltaJefe ? ", y con ellos un Coloso de asedio" : "") + ".")
+                + (oleada >= 6 ? " y el " + punto(rumbo + Math.PI) : "") + (faltanJefes != 0 ? ", y con ellos " + Oleadas.nombreJefes(faltanJefes) : "") + ".")
                 .withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
         setChanged();
         sendData();
@@ -245,23 +245,24 @@ public class NucleoBlockEntity extends SmartBlockEntity
 
     private void llevarOleada(ServerLevel server) {
         // van saliendo poco a poco
-        for (int i = 0; i < 2 && (porSalir > 0 || faltaJefe); i++) {
+        for (int i = 0; i < 2 && (porSalir > 0 || faltanJefes != 0); i++) {
             BlockPos p = sitio(server);
-            Mob m = p == null ? null : faltaJefe ? Oleadas.crearJefe(server, worldPosition, p, oleada)
+            int jefe = Integer.lowestOneBit(faltanJefes);
+            Mob m = p == null ? null : jefe != 0 ? Oleadas.crearJefe(server, worldPosition, p, oleada, jefe)
                     : Oleadas.crear(server, worldPosition, p, oleada);
             if (m == null) {
                 // algo les impide aparecer (un escudo, terreno raro...): a los 30 segundos se da por perdido
                 if (++sinSitio > 30) {
-                    total -= porSalir + (faltaJefe ? 1 : 0);
+                    total -= porSalir + Integer.bitCount(faltanJefes);
                     porSalir = 0;
-                    faltaJefe = false;
+                    faltanJefes = 0;
                 }
                 break;
             }
             sinSitio = 0;
             enemigos.put(m.getUUID(), 0);
-            if (faltaJefe)
-                faltaJefe = false;
+            if (jefe != 0)
+                faltanJefes &= ~jefe;
             else
                 porSalir--;
             server.sendParticles(ParticleTypes.LARGE_SMOKE, m.getX(), m.getY() + 1, m.getZ(), 10, 0.3, 0.6, 0.3, 0.02);
@@ -276,7 +277,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
             en.setValue(en.getValue() + 1);
             return en.getValue() > DESAPARECIDO;
         });
-        quedan = enemigos.size() + porSalir + (faltaJefe ? 1 : 0);
+        quedan = enemigos.size() + porSalir + Integer.bitCount(faltanJefes);
 
         barra.setName(Component.literal("Oleada " + oleada + ": quedan " + quedan + "  ·  Núcleo " + vida * 100 / VIDA_MAX + "%"));
         barra.setProgress(Math.max(0, Math.min(1, quedan / (float) Math.max(1, total))));
@@ -297,6 +298,14 @@ public class NucleoBlockEntity extends SmartBlockEntity
         enemigos.remove(m.getUUID());
     }
 
+    /** Uno que llega a mitad de la oleada (los paracaidistas del Dirigible): también hay que acabar con él. */
+    void refuerzo(Mob m) {
+        if (enCurso) {
+            enemigos.put(m.getUUID(), 0);
+            total++;
+        }
+    }
+
     private void victoria(ServerLevel server) {
         boolean jefe = Oleadas.hayJefe(oleada);
         decir(server, Component.literal("¡Oleada " + oleada + " superada! El botín está encima del núcleo.")
@@ -308,7 +317,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
             soltar(VoltajeItems.LINGOTE_ACERO.get(), 1 + level.random.nextInt(oleada));
         if (jefe) {
             soltar(DefensaItems.MEJORA_DANO.get(), 1);
-            soltar(Items.DIAMOND, 1 + level.random.nextInt(3));
+            soltar(Items.DIAMOND, (oleada % 10 == 0 ? 3 : 1) + level.random.nextInt(3));
         }
         ExperienceOrb.award(server, arriba(), 20 + 15 * oleada);
         Vec3 c = arriba();
@@ -358,7 +367,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
     private void terminar() {
         enCurso = false;
         porSalir = total = quedan = 0;
-        faltaJefe = false;
+        faltanJefes = 0;
         enemigos.clear();
         barra.removeAllPlayers();
         setChanged();
@@ -528,7 +537,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
             tag.putUUID("Dueno", dueno);
         tag.putInt("PorSalir", porSalir);
         tag.putInt("Tiempo", tiempo);
-        tag.putBoolean("FaltaJefe", faltaJefe);
+        tag.putInt("FaltanJefes", faltanJefes);
         tag.putDouble("Rumbo", rumbo);
         tag.putBoolean("Redstone", conRedstone);
         ListTag l = new ListTag();
@@ -555,7 +564,8 @@ public class NucleoBlockEntity extends SmartBlockEntity
         dueno = tag.hasUUID("Dueno") ? tag.getUUID("Dueno") : null;
         porSalir = tag.getInt("PorSalir");
         tiempo = tag.getInt("Tiempo");
-        faltaJefe = tag.getBoolean("FaltaJefe");
+        // los mundos de la 0.1 lo guardaban como sí o no: entonces solo había Coloso
+        faltanJefes = tag.contains("FaltanJefes") ? tag.getInt("FaltanJefes") : tag.getBoolean("FaltaJefe") ? Oleadas.COLOSO : 0;
         rumbo = tag.getDouble("Rumbo");
         conRedstone = tag.getBoolean("Redstone");
         enemigos.clear();

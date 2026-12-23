@@ -13,6 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
@@ -25,6 +27,7 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
 /** Qué enemigos trae cada oleada y con qué equipo. */
@@ -36,6 +39,9 @@ public final class Oleadas {
     public static final int CADA_JEFE = 5;
     private static final int MAXIMO = 40;
 
+    /** Los jefes. Cada uno es un bit, porque en las oleadas altas vienen los dos juntos. */
+    public static final int COLOSO = 1, DIRIGIBLE = 2;
+
     /** Los tipos de enemigo: desde qué oleada salen y cuánto salen (cuanto más peso, más). */
     public enum Enemigo {
         ZOMBI("Zombis", 1, 10),
@@ -44,7 +50,9 @@ public final class Oleadas {
         ZAPADOR("Zapadores (creepers que vuelan los muros)", 4, 3),
         PHANTOM("Phantoms (por el aire)", 5, 2),
         BRUJA("Brujas", 6, 2),
-        VINDICADOR("Vindicadores", 8, 3);
+        TALADRADOR("Taladradores (abren agujeros en los muros)", 7, 2),
+        VINDICADOR("Vindicadores", 8, 3),
+        ESCUDERO("Escuderos (su burbuja para los disparos)", 9, 1);
 
         public final String nombre;
         public final int desde, peso;
@@ -63,6 +71,8 @@ public final class Oleadas {
                 case ZAPADOR -> EntityType.CREEPER;
                 case PHANTOM -> EntityType.PHANTOM;
                 case BRUJA -> EntityType.WITCH;
+                case TALADRADOR -> DefensaRegistro.TALADRADOR.get();
+                case ESCUDERO -> DefensaRegistro.ESCUDERO.get();
                 case VINDICADOR -> EntityType.VINDICATOR;
             };
         }
@@ -77,6 +87,27 @@ public final class Oleadas {
 
     public static boolean hayJefe(int oleada) {
         return oleada % CADA_JEFE == 0;
+    }
+
+    /** Qué jefes vienen: el Coloso cada 5 oleadas, el Dirigible cada 10 (y desde la 20, los dos a la vez). */
+    public static int jefes(int oleada) {
+        if (!hayJefe(oleada))
+            return 0;
+        return oleada % 10 != 0 ? COLOSO : oleada < 20 ? DIRIGIBLE : COLOSO | DIRIGIBLE;
+    }
+
+    /** Todos los que vienen en esa oleada, con los jefes. */
+    public static int total(int oleada) {
+        return cuantos(oleada) + Integer.bitCount(jefes(oleada));
+    }
+
+    public static String nombreJefes(int jefes) {
+        return switch (jefes) {
+            case COLOSO -> "un Coloso de asedio";
+            case DIRIGIBLE -> "un Dirigible de guerra";
+            case COLOSO | DIRIGIBLE -> "un Coloso de asedio y un Dirigible de guerra";
+            default -> "";
+        };
     }
 
     /** Los tipos que pueden salir en esa oleada. */
@@ -114,9 +145,26 @@ public final class Oleadas {
     }
 
     @Nullable
-    public static Mob crearJefe(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada) {
-        ColosoEntity c = DefensaRegistro.COLOSO.get().create(level);
-        return c == null ? null : soltar(level, c, nucleo, sitio, oleada);
+    public static Mob crearJefe(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, int cual) {
+        Mob m = cual == DIRIGIBLE ? DefensaRegistro.DIRIGIBLE.get().create(level) : DefensaRegistro.COLOSO.get().create(level);
+        return m == null ? null : soltar(level, m, nucleo, cual == DIRIGIBLE ? sitio.above(14) : sitio, oleada);
+    }
+
+    /** Un zombi que cae del Dirigible, despacio. Si hay un núcleo en marcha cuenta para su oleada. */
+    static void paracaidista(ServerLevel level, @Nullable NucleoBlockEntity nucleo, Vec3 sitio) {
+        Zombie z = EntityType.ZOMBIE.create(level);
+        if (z == null)
+            return;
+        z.moveTo(sitio.x, sitio.y, sitio.z, level.random.nextFloat() * 360, 0);
+        int oleada = nucleo == null ? 5 : nucleo.getOleada();
+        equipar(z, oleada, level.random);
+        z.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 30));
+        z.setPersistenceRequired();
+        z.setCanPickUpLoot(false);
+        if (nucleo != null)
+            z.getPersistentData().putLong(ETIQUETA, nucleo.getBlockPos().asLong());
+        if (level.addFreshEntity(z) && nucleo != null)
+            nucleo.refuerzo(z);
     }
 
     @Nullable

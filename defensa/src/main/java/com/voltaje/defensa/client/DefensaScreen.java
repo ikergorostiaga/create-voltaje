@@ -41,7 +41,8 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
     protected void init() {
         super.init();
         if (menu.tipo.esTorreta()) {
-            modo = boton("", PANEL_X, 57, 62, TorretaBase.BOTON_MODO);
+            if (menu.tipo.modos().length > 0)
+                modo = boton("", PANEL_X, 57, 62, TorretaBase.BOTON_MODO);
             encender = boton("", PANEL_X + 64, 57, 42, TorretaBase.BOTON_ENCENDER);
         } else {
             boton("<", 28, 17, 12, 0);
@@ -59,9 +60,11 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
     @Override
     protected void containerTick() {
         super.containerTick();
-        if (modo == null)
+        if (encender == null)
             return;
-        modo.setMessage(Component.literal(menu.getExtra(0) == TorretaBase.EXTRANOS ? "+ Extraños" : "Monstruos"));
+        String[] m = menu.tipo.modos();
+        if (modo != null)
+            modo.setMessage(Component.literal(m[Math.floorMod(menu.getExtra(0), m.length)]));
         encender.setMessage(Component.literal(menu.getExtra(1) == 1 ? "Apagar" : "Encender"));
     }
 
@@ -89,10 +92,9 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
             return;
         }
         int estado = Math.floorMod(menu.getExtra(5), TorretaBase.ESTADOS.length);
-        int color = estado == TorretaBase.VIGILANDO ? 0xFF6CFF8C : estado == TorretaBase.DISPARANDO ? 0xFFFF6A4A
-                : estado == TorretaBase.SIN_ENERGIA || estado == TorretaBase.SIN_MUNICION ? 0xFFFFC040 : 0xFFFF5050;
-        linea(g, TorretaBase.ESTADOS[estado], 20, color);
-        linea(g, "Alcance " + menu.getExtra(2) + "  Daño " + texto(menu.getExtra(3)), 31, 0xFFB8C8D8);
+        linea(g, TorretaBase.ESTADOS[estado], 20, TorretaBase.color(estado));
+        linea(g, "Alcance " + menu.getExtra(2) + (menu.tipo == TipoDefensa.REPARADORA ? "  Cura " : "  Daño ") + texto(menu.getExtra(3)),
+                31, 0xFFB8C8D8);
         String municion = menu.getExtra(4) < 0 ? "Solo energía"
                 : menu.tipo == TipoDefensa.LANZALLAMAS ? "Combustible " + menu.getTanque() / 10 + "%" : "Disparos " + menu.getExtra(4);
         linea(g, municion, 42, 0xFFB8C8D8);
@@ -157,8 +159,7 @@ public class DefensaScreen extends AbstractContainerScreen<DefensaMenu> {
             return;
         }
         if (modo != null && modo.isHovered())
-            g.renderTooltip(font, List.of(Component.literal(menu.getExtra(0) == TorretaBase.EXTRANOS
-                    ? "Dispara a los monstruos y a los jugadores que no son de tu equipo" : "Dispara solo a los monstruos"),
+            g.renderTooltip(font, List.of(Component.literal(menu.tipo.explicaModo(menu.getExtra(0))),
                     Component.literal("Clic para cambiar")), java.util.Optional.empty(), mx, my);
         else if (dentro(x, y, PANEL_X, 17, 106, 36))
             g.renderTooltip(font, mejoras(), java.util.Optional.empty(), mx, my);

@@ -3,10 +3,21 @@ package com.voltaje.defensa;
 import java.util.function.Supplier;
 
 import com.voltaje.TieneEnergia;
+import com.voltaje.VoltajeComponents;
+import com.voltaje.defensa.canon.BaseCanonBlock;
+import com.voltaje.defensa.canon.CanonPesadoBlockEntity;
+import com.voltaje.defensa.canon.ObusEntity;
+import com.voltaje.defensa.dron.DronCentinelaEntity;
 import com.voltaje.defensa.gui.DefensaMenu;
 import com.voltaje.defensa.nucleo.ColosoEntity;
+import com.voltaje.defensa.nucleo.DirigibleEntity;
+import com.voltaje.defensa.nucleo.EscuderoEntity;
+import com.voltaje.defensa.nucleo.TaladradorEntity;
+import com.voltaje.defensa.orbital.RayoOrbitalEntity;
+import com.voltaje.defensa.proyectil.BombaEntity;
 import com.voltaje.defensa.proyectil.MisilEntity;
 import com.voltaje.defensa.proyectil.ProyectilMorteroEntity;
+import com.voltaje.defensa.torreta.AsientoTorretaEntity;
 import com.voltaje.granja.MaquinaGranja;
 
 import net.minecraft.core.registries.Registries;
@@ -21,6 +32,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.energy.ComponentEnergyStorage;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -63,6 +75,73 @@ public class DefensaRegistro {
                     .noSave()
                     .build("misil"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<TaladradorEntity>> TALADRADOR = ENTIDADES.register("taladrador",
+            () -> EntityType.Builder.<TaladradorEntity>of(TaladradorEntity::new, MobCategory.MONSTER)
+                    .sized(0.8f, 1.95f)
+                    .eyeHeight(1.6f)
+                    .clientTrackingRange(8)
+                    .build("taladrador"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<EscuderoEntity>> ESCUDERO = ENTIDADES.register("escudero",
+            () -> EntityType.Builder.<EscuderoEntity>of(EscuderoEntity::new, MobCategory.MONSTER)
+                    .sized(0.75f, 2.0f)
+                    .eyeHeight(1.7f)
+                    .clientTrackingRange(8)
+                    .build("escudero"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<DirigibleEntity>> DIRIGIBLE = ENTIDADES.register("dirigible",
+            () -> EntityType.Builder.<DirigibleEntity>of(DirigibleEntity::new, MobCategory.MONSTER)
+                    .sized(3.4f, 3.4f)
+                    .eyeHeight(1f)
+                    .clientTrackingRange(12)
+                    .fireImmune()
+                    .build("dirigible"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<DronCentinelaEntity>> DRON = ENTIDADES.register("dron_centinela",
+            () -> EntityType.Builder.<DronCentinelaEntity>of(DronCentinelaEntity::new, MobCategory.MISC)
+                    .sized(0.8f, 0.45f)
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .noSummon()
+                    .build("dron_centinela"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<AsientoTorretaEntity>> ASIENTO = ENTIDADES.register("asiento_torreta",
+            () -> EntityType.Builder.<AsientoTorretaEntity>of(AsientoTorretaEntity::new, MobCategory.MISC)
+                    .sized(0.1f, 0.1f)
+                    .clientTrackingRange(8)
+                    .updateInterval(20)
+                    .noSummon()
+                    .noSave()
+                    .build("asiento_torreta"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<RayoOrbitalEntity>> RAYO_ORBITAL = ENTIDADES.register("rayo_orbital",
+            () -> EntityType.Builder.<RayoOrbitalEntity>of(RayoOrbitalEntity::new, MobCategory.MISC)
+                    .sized(0.5f, 0.5f)
+                    .clientTrackingRange(16)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .noSave()
+                    .build("rayo_orbital"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ObusEntity>> OBUS = ENTIDADES.register("obus",
+            () -> EntityType.Builder.<ObusEntity>of(ObusEntity::new, MobCategory.MISC)
+                    .sized(0.4f, 0.4f)
+                    .clientTrackingRange(10)
+                    .updateInterval(5)
+                    .noSummon()
+                    .noSave()
+                    .build("obus"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BombaEntity>> BOMBA = ENTIDADES.register("bomba_dirigible",
+            () -> EntityType.Builder.<BombaEntity>of(BombaEntity::new, MobCategory.MISC)
+                    .sized(0.5f, 0.5f)
+                    .clientTrackingRange(10)
+                    .updateInterval(5)
+                    .noSummon()
+                    .noSave()
+                    .build("bomba_dirigible"));
+
     // ---------------------------------------------------------------- sonidos (herramientas/sonidos/sonidos_defensa.py)
 
     public static final Supplier<SoundEvent> SON_BALA = sonido("ametralladora");
@@ -74,6 +153,20 @@ public class DefensaRegistro {
     public static final Supplier<SoundEvent> SON_NUCLEO_GOLPE = sonido("nucleo_golpe");
     public static final Supplier<SoundEvent> SON_CALAMBRE = sonido("calambre");
     public static final Supplier<SoundEvent> SON_HUMO = sonido("mina_humo");
+    public static final Supplier<SoundEvent> SON_FRANCO = sonido("francotiradora");
+    public static final Supplier<SoundEvent> SON_SONICA = sonido("sonica");
+    public static final Supplier<SoundEvent> SON_REPARA = sonido("reparadora");
+    public static final Supplier<SoundEvent> SON_TRIPULADA = sonido("tripulada");
+    public static final Supplier<SoundEvent> SON_CANON = sonido("canon_pesado");
+    public static final Supplier<SoundEvent> SON_ORBITAL = sonido("rayo_orbital");
+    public static final Supplier<SoundEvent> SON_CAMPO = sonido("campo_energia");
+    public static final Supplier<SoundEvent> SON_PORTON = sonido("porton");
+    public static final Supplier<SoundEvent> SON_PINCHOS = sonido("pinchos");
+    public static final Supplier<SoundEvent> SON_DRON = sonido("dron_laser");
+    public static final Supplier<SoundEvent> SON_TALADRO = sonido("taladro");
+    public static final Supplier<SoundEvent> SON_BURBUJA = sonido("burbuja");
+    public static final Supplier<SoundEvent> SON_BOMBA = sonido("bomba_cae");
+    public static final Supplier<SoundEvent> SON_DIRIGIBLE = sonido("dirigible");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre,
@@ -92,6 +185,9 @@ public class DefensaRegistro {
 
     private static void atributos(EntityAttributeCreationEvent event) {
         event.put(COLOSO.get(), ColosoEntity.atributos().build());
+        event.put(TALADRADOR.get(), TaladradorEntity.atributos().build());
+        event.put(ESCUDERO.get(), EscuderoEntity.atributos().build());
+        event.put(DIRIGIBLE.get(), DirigibleEntity.atributos().build());
     }
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {
@@ -112,10 +208,34 @@ public class DefensaRegistro {
         energia(event, DefensaBlockEntities.MINA_ELECTRICA.get());
         energia(event, DefensaBlockEntities.LANZALLAMAS.get());
         energia(event, DefensaBlockEntities.CRIOGENICA.get());
+        energia(event, DefensaBlockEntities.SONICA.get());
+        energia(event, DefensaBlockEntities.REPARADORA.get());
+        energia(event, DefensaBlockEntities.POSTE_ENERGIA.get());
+        energia(event, DefensaBlockEntities.PINCHOS.get());
+        energia(event, DefensaBlockEntities.HANGAR_DRON.get());
+        energia(event, DefensaBlockEntities.SENUELO.get());
+        maquina(event, DefensaBlockEntities.FRANCOTIRADORA.get());
+        maquina(event, DefensaBlockEntities.TRIPULADA.get());
+        maquina(event, DefensaBlockEntities.CANON_PESADO.get());
         maquina(event, DefensaBlockEntities.AMETRALLADORA.get());
         maquina(event, DefensaBlockEntities.MORTERO.get());
         maquina(event, DefensaBlockEntities.ANTIAEREA.get());
         maquina(event, DefensaBlockEntities.FABRICA.get());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, DefensaBlockEntities.LANZALLAMAS.get(), (be, cara) -> be.getFluidHandler());
+
+        // la plataforma del cañón pesado: cables y tolvas pegados a cualquiera de sus nueve bloques
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, be, cara) -> {
+            CanonPesadoBlockEntity c = BaseCanonBlock.canon(level, pos, state);
+            return c == null ? null : c.getEnergyStorage();
+        }, DefensaBlocks.BASE_CANON.get());
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, cara) -> {
+            CanonPesadoBlockEntity c = BaseCanonBlock.canon(level, pos, state);
+            return c == null ? null : c.getItemHandler();
+        }, DefensaBlocks.BASE_CANON.get());
+
+        event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
+                        DefensaItems.MANDO_ORBITAL.get().getCapacidad(), DefensaItems.MANDO_ORBITAL.get().getMaxTransferencia(), 0),
+                DefensaItems.MANDO_ORBITAL.get());
     }
 }

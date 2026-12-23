@@ -46,12 +46,17 @@ public class VoltajeDefensa {
                     .displayItems((params, output) -> {
                         for (var b : java.util.List.of(DefensaBlocks.NUCLEO, DefensaBlocks.CENTRO_MANDO, DefensaBlocks.RADAR_BASE,
                                 DefensaBlocks.AMETRALLADORA, DefensaBlocks.LANZALLAMAS, DefensaBlocks.MORTERO,
-                                DefensaBlocks.CRIOGENICA, DefensaBlocks.ANTIAEREA, DefensaBlocks.FABRICA, DefensaBlocks.MURO,
-                                DefensaBlocks.PUERTA, DefensaBlocks.ALAMBRADA, DefensaBlocks.MINA_EXPLOSIVA,
+                                DefensaBlocks.CRIOGENICA, DefensaBlocks.ANTIAEREA, DefensaBlocks.FRANCOTIRADORA, DefensaBlocks.SONICA,
+                                DefensaBlocks.REPARADORA, DefensaBlocks.TRIPULADA, DefensaBlocks.CANON_PESADO, DefensaBlocks.BASE_CANON,
+                                DefensaBlocks.HANGAR_DRON, DefensaBlocks.SENUELO, DefensaBlocks.FABRICA, DefensaBlocks.MURO,
+                                DefensaBlocks.PUERTA, DefensaBlocks.PORTON, DefensaBlocks.POSTE_ENERGIA, DefensaBlocks.ALAMBRADA,
+                                DefensaBlocks.PINCHOS, DefensaBlocks.MINA_EXPLOSIVA,
                                 DefensaBlocks.MINA_ELECTRICA, DefensaBlocks.MINA_HUMO))
                             output.accept(b.get());
                         for (var i : java.util.List.of(DefensaItems.BALAS, DefensaItems.PROYECTIL_MORTERO, DefensaItems.MISIL,
-                                DefensaItems.MEJORA_DANO, DefensaItems.CHATARRA_ASEDIO, DefensaItems.HUEVO_COLOSO))
+                                DefensaItems.BALA_PERFORANTE, DefensaItems.OBUS, DefensaItems.MEJORA_DANO, DefensaItems.MANDO_ORBITAL,
+                                DefensaItems.CHATARRA_ASEDIO, DefensaItems.HUEVO_TALADRADOR, DefensaItems.HUEVO_ESCUDERO,
+                                DefensaItems.HUEVO_COLOSO, DefensaItems.HUEVO_DIRIGIBLE))
                             output.accept(i.get());
                         deVoltaje().forEach(output::accept);
                     })

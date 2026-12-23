@@ -2,6 +2,7 @@ package com.voltaje.defensa.mando;
 
 import com.voltaje.defensa.VoltajeDefensa;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
+import com.voltaje.defensa.torreta.DisparoPayload;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -35,7 +36,8 @@ public record MandoPayload(BlockPos pos, BlockPos torreta, int accion) implement
     }
 
     public static void registrar(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(TYPE, STREAM_CODEC, MandoPayload::manejar);
+        event.registrar("1").playToServer(TYPE, STREAM_CODEC, MandoPayload::manejar)
+                .playToServer(DisparoPayload.TYPE, DisparoPayload.STREAM_CODEC, DisparoPayload::manejar);
     }
 
     private static void manejar(MandoPayload msg, IPayloadContext ctx) {

@@ -1,15 +1,22 @@
 package com.voltaje.defensa.nucleo;
 
+import com.voltaje.defensa.Danos;
 import com.voltaje.defensa.VoltajeDefensa;
+import com.voltaje.defensa.senuelo.IrAlSenueloGoal;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.monster.Enemy;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 
 /** Enseña a los enemigos de las oleadas a ir al núcleo, y avisa al núcleo cuando mueren. */
@@ -21,8 +28,35 @@ public class NucleoEventos {
     public static void alAparecer(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide || !(event.getEntity() instanceof PathfinderMob m))
             return;
+        // al Coloso no le engaña un holograma
+        if (m instanceof Enemy && !(m instanceof ColosoEntity))
+            m.goalSelector.addGoal(1, new IrAlSenueloGoal(m));
         if (m.getPersistentData().contains(Oleadas.ETIQUETA))
             m.goalSelector.addGoal(3, new IrAlNucleoGoal(m, BlockPos.of(m.getPersistentData().getLong(Oleadas.ETIQUETA))));
+    }
+
+    /** La burbuja de los Escuderos para las balas de las torretas y las flechas que vienen de fuera. */
+    @SubscribeEvent
+    public static void alRecibirDano(LivingIncomingDamageEvent event) {
+        LivingEntity e = event.getEntity();
+        if (e.level().isClientSide || !(e instanceof Enemy))
+            return;
+        DamageSource s = event.getSource();
+        boolean flecha = s.is(DamageTypeTags.IS_PROJECTILE);
+        if (!flecha && !s.is(Danos.TORRETA))
+            return;
+        for (EscuderoEntity x : e.level().getEntitiesOfClass(EscuderoEntity.class, e.getBoundingBox().inflate(EscuderoEntity.RADIO),
+                y -> y.isAlive() && y.getEscudo() > 0 && y.distanceToSqr(e) < EscuderoEntity.RADIO * EscuderoEntity.RADIO)) {
+            // el que dispara desde dentro de la burbuja, acierta
+            if (flecha && s.getEntity() != null && s.getEntity().distanceToSqr(x) < EscuderoEntity.RADIO * EscuderoEntity.RADIO)
+                continue;
+            float pasa = x.absorber(event.getAmount());
+            if (pasa <= 0) {
+                event.setCanceled(true);
+                return;
+            }
+            event.setAmount(pasa);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

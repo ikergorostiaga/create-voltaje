@@ -12,6 +12,11 @@ public enum TipoDefensa {
     MORTERO("torreta_mortero", List.of(new Hueco(36, 35, false)), -1, -1),
     CRIOGENICA("torreta_criogenica", List.of(), -1, -1),
     ANTIAEREA("torreta_antiaerea", List.of(new Hueco(36, 35, false)), -1, -1),
+    FRANCOTIRADORA("torreta_francotiradora", List.of(new Hueco(36, 35, false)), -1, -1),
+    SONICA("torreta_sonica", List.of(), -1, -1),
+    REPARADORA("torreta_reparadora", List.of(), -1, -1),
+    TRIPULADA("torreta_tripulada", List.of(new Hueco(36, 35, false)), -1, -1),
+    CANON_PESADO("canon_pesado", List.of(new Hueco(36, 35, false)), -1, -1),
     /** 0-3: materiales. 4-5: la munición hecha. Arriba se elige qué fabrica. */
     FABRICA("fabrica_municion", List.of(new Hueco(44, 35, false), new Hueco(62, 35, false), new Hueco(44, 53, false),
             new Hueco(62, 53, false), new Hueco(122, 44, true), new Hueco(140, 44, true)), 88, 44);
@@ -35,6 +40,22 @@ public enum TipoDefensa {
     /** Si es la pantalla de una torreta (con sus botones de objetivo y encendido). */
     public boolean esTorreta() {
         return this != FABRICA;
+    }
+
+    /** Lo que pone en el botón de objetivo en cada modo; vacío si no se puede elegir. */
+    public String[] modos() {
+        return switch (this) {
+            case TRIPULADA, FABRICA -> new String[0];
+            case REPARADORA -> new String[] { "Todo", "Solo muros", "Solo curar" };
+            default -> new String[] { "Monstruos", "+ Extraños" };
+        };
+    }
+
+    /** Lo que explica el botón de objetivo en cada modo. */
+    public String explicaModo(int modo) {
+        if (this == REPARADORA)
+            return modo == 0 ? "Repara los muros y cura a los tuyos" : modo == 1 ? "Solo repara los muros agrietados" : "Solo cura a los tuyos";
+        return modo == 1 ? "Dispara a los monstruos y a los jugadores que no son de tu equipo" : "Dispara solo a los monstruos";
     }
 
     /** Dónde se dibuja el depósito de líquido (x, y, ancho, alto), o null si no tiene. */

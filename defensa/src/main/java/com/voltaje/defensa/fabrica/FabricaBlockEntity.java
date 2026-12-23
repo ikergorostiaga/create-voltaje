@@ -39,7 +39,11 @@ public class FabricaBlockEntity extends MaquinaGranja {
                 new Material(() -> Items.IRON_INGOT, 2), new Material(() -> Items.GUNPOWDER, 2))),
         MISIL("Misiles", () -> DefensaItems.MISIL.get(), 2, 160, 80, List.of(
                 new Material(() -> VoltajeItems.LINGOTE_ACERO.get(), 1), new Material(() -> Items.GUNPOWDER, 2),
-                new Material(() -> VoltajeItems.CIRCUITO.get(), 1)));
+                new Material(() -> VoltajeItems.CIRCUITO.get(), 1))),
+        PERFORANTES("Balas perforantes", () -> DefensaItems.BALA_PERFORANTE.get(), 4, 120, 60, List.of(
+                new Material(() -> VoltajeItems.LINGOTE_ACERO.get(), 1), new Material(() -> Items.GUNPOWDER, 2))),
+        OBUSES("Obuses", () -> DefensaItems.OBUS.get(), 2, 200, 100, List.of(
+                new Material(() -> VoltajeItems.LINGOTE_ACERO.get(), 2), new Material(() -> Items.GUNPOWDER, 3)));
 
         public final String nombre;
         public final Supplier<Item> sale;

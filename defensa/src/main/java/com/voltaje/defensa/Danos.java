@@ -29,6 +29,10 @@ public final class Danos {
     public static final ResourceKey<DamageType> TORRETA = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "torreta"));
 
+    /** El de la francotiradora: atraviesa la armadura y el escudo de los Escuderos. */
+    public static final ResourceKey<DamageType> PERFORANTE = ResourceKey.create(Registries.DAMAGE_TYPE,
+            ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "perforante"));
+
     private Danos() {
     }
 
@@ -38,10 +42,19 @@ public final class Danos {
 
     /** Hace daño a un enemigo sin que los golpes seguidos se pierdan por el tiempo de invulnerabilidad. */
     public static void golpear(ServerLevel level, LivingEntity e, float dano, @Nullable UUID dueno) {
+        golpear(level, e, dano, dueno, torreta(level));
+    }
+
+    /** Como {@link #golpear}, pero sin que la armadura quite nada. */
+    public static void perforar(ServerLevel level, LivingEntity e, float dano, @Nullable UUID dueno) {
+        golpear(level, e, dano, dueno, level.damageSources().source(PERFORANTE));
+    }
+
+    private static void golpear(ServerLevel level, LivingEntity e, float dano, @Nullable UUID dueno, DamageSource tipo) {
         if (dueno != null && level.getPlayerByUUID(dueno) instanceof Player p && p != e)
             e.setLastHurtByPlayer(p);
         e.invulnerableTime = 0;
-        e.hurt(torreta(level), dano);
+        e.hurt(tipo, dano);
         e.invulnerableTime = 0;
     }
 

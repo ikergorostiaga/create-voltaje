@@ -1,13 +1,18 @@
 package com.voltaje.defensa.client;
 
+import org.joml.Matrix4f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.voltaje.defensa.torreta.AmetralladoraBlockEntity;
 import com.voltaje.defensa.torreta.AntiaereaBlockEntity;
 import com.voltaje.defensa.torreta.CriogenicaBlockEntity;
+import com.voltaje.defensa.torreta.FrancotiradoraBlockEntity;
 import com.voltaje.defensa.torreta.LanzallamasBlockEntity;
 import com.voltaje.defensa.torreta.MorteroBlockEntity;
+import com.voltaje.defensa.torreta.ReparadoraBlockEntity;
+import com.voltaje.defensa.torreta.SonicaBlockEntity;
 import com.voltaje.defensa.torreta.TorretaBase;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
@@ -34,12 +39,19 @@ public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntit
             return DefensaPartials.CRIOGENICA;
         if (be instanceof AntiaereaBlockEntity)
             return DefensaPartials.ANTIAEREA;
+        if (be instanceof FrancotiradoraBlockEntity)
+            return DefensaPartials.FRANCOTIRADORA;
+        if (be instanceof SonicaBlockEntity)
+            return DefensaPartials.SONICA;
+        if (be instanceof ReparadoraBlockEntity)
+            return DefensaPartials.REPARADORA;
         return DefensaPartials.AMETRALLADORA;
     }
 
     /** Hasta dónde llega el cañón desde el eje, en bloques. */
     private static double largo(TorretaBase be) {
-        return be instanceof MorteroBlockEntity ? 0.75 : be instanceof AntiaereaBlockEntity ? 0.5 : 0.8;
+        return be instanceof MorteroBlockEntity ? 0.75 : be instanceof AntiaereaBlockEntity ? 0.5 : be instanceof FrancotiradoraBlockEntity ? 1.35
+                : be instanceof SonicaBlockEntity || be instanceof ReparadoraBlockEntity ? 0.6 : 0.8;
     }
 
     @Override
@@ -60,9 +72,10 @@ public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntit
         ms.translate(0.5, eje, 0.5);
         ms.mulPose(Axis.XP.rotation(incl));
         // retroceso
-        float golpe = be instanceof MorteroBlockEntity ? 0.22f : be instanceof AntiaereaBlockEntity ? 0.08f
+        float golpe = be instanceof MorteroBlockEntity ? 0.22f : be instanceof FrancotiradoraBlockEntity ? 0.28f
+                : be instanceof SonicaBlockEntity ? 0.12f : be instanceof AntiaereaBlockEntity ? 0.08f
                 : be instanceof AmetralladoraBlockEntity ? 0.05f : 0;
-        float dura = be instanceof MorteroBlockEntity ? 12 : 3;
+        float dura = be instanceof MorteroBlockEntity || be instanceof FrancotiradoraBlockEntity ? 12 : be instanceof SonicaBlockEntity ? 6 : 3;
         if (edad < dura)
             ms.translate(0, 0, golpe * (1 - edad / dura));
         ms.translate(-0.5, -eje, -0.5);
@@ -79,7 +92,7 @@ public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntit
             ms.popPose();
         }
         // fogonazo en la punta del cañón
-        if (edad < 2 && !(be instanceof CriogenicaBlockEntity)) {
+        if (edad < 2 && !(be instanceof CriogenicaBlockEntity || be instanceof SonicaBlockEntity || be instanceof ReparadoraBlockEntity)) {
             float a = 1 - edad / 2;
             Vec3 p = new Vec3(0.5, eje, 0.5 - largo(be));
             VertexConsumer vc = buffer.getBuffer(RenderType.lightning());
@@ -88,25 +101,61 @@ public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntit
         }
         ms.popPose();
 
-        boolean hielo = be instanceof CriogenicaBlockEntity;
-        if (!hielo && !(be instanceof AmetralladoraBlockEntity))
-            return;
+        dibujarTiro(be, edad, pt, ms.last().pose(), buffer);
+    }
+
+    /** Lo que se ve entre el cañón y el enemigo: balas, rayos, ondas... */
+    private void dibujarTiro(T be, float edad, float pt, Matrix4f m, MultiBufferSource buffer) {
         Vec3 fin = be.puntoObjetivo(pt);
-        float vida = hielo ? 7 : 2;
-        if (fin == null || edad > vida)
+        if (be instanceof LanzallamasBlockEntity || be instanceof MorteroBlockEntity || be instanceof AntiaereaBlockEntity)
             return;
         Vec3 origen = Vec3.atLowerCornerOf(be.getBlockPos());
         Vec3 piv = be.pivote();
-        Vec3 a = piv.add(fin.subtract(piv).normalize().scale(largo(be))).subtract(origen), b = fin.subtract(origen);
+        // sin objetivo (el que tenía acaba de morir) la onda sale igual, hacia donde mira
+        Vec3 dir = fin != null ? fin.subtract(piv).normalize()
+                : new Vec3(-Math.sin(be.giro) * Math.cos(be.inclinacion), Math.sin(be.inclinacion), -Math.cos(be.giro) * Math.cos(be.inclinacion));
+        Vec3 a = piv.add(dir.scale(largo(be))).subtract(origen);
+
+        if (be instanceof SonicaBlockEntity) {
+            // anillos que salen y se van abriendo
+            for (int i = 0; i < 4; i++) {
+                float t = (edad - i * 1.5f) / 9;
+                if (t <= 0 || t >= 1)
+                    continue;
+                double lejos = t * be.getAlcance();
+                Dibujo.anillo(buffer.getBuffer(RenderType.lightning()), m, a.add(dir.scale(lejos)), dir, 0.25 + lejos * 0.55, 0.045f,
+                        0.7f, 0.5f, 1f, 0.7f * (1 - t));
+            }
+            return;
+        }
+        if (fin == null)
+            return;
+        Vec3 b = fin.subtract(origen);
+        if (be instanceof FrancotiradoraBlockEntity) {
+            // la mira láser, y el rastro de la bala
+            VertexConsumer vc = buffer.getBuffer(RenderType.lightning());
+            if (be.getEstado() == TorretaBase.DISPARANDO)
+                Dibujo.rayo(vc, m, a, b, 0.008f, 1f, 0.1f, 0.08f, 0.55f);
+            if (edad < 9) {
+                float al = 1 - edad / 9;
+                Dibujo.rayo(vc, m, a, b, 0.05f, 1f, 0.8f, 0.5f, 0.35f * al);
+                Dibujo.rayo(vc, m, a, b, 0.018f, 1f, 1f, 0.9f, 0.9f * al);
+            }
+            return;
+        }
+        boolean hielo = be instanceof CriogenicaBlockEntity, cura = be instanceof ReparadoraBlockEntity;
+        float vida = hielo ? 7 : cura ? 14 : 2;
+        if (edad > vida)
+            return;
         float al = 1 - edad / vida;
         VertexConsumer vc = buffer.getBuffer(RenderType.lightning());
-        if (hielo) {
-            Dibujo.rayo(vc, ms.last().pose(), a, b, 0.09f, 0.35f, 0.75f, 1f, 0.45f * al);
-            Dibujo.rayo(vc, ms.last().pose(), a, b, 0.03f, 0.9f, 1f, 1f, 0.9f * al);
+        if (hielo || cura) {
+            Dibujo.rayo(vc, m, a, b, 0.09f, cura ? 0.25f : 0.35f, cura ? 1f : 0.75f, cura ? 0.45f : 1f, 0.45f * al);
+            Dibujo.rayo(vc, m, a, b, 0.03f, 0.9f, 1f, cura ? 0.9f : 1f, 0.9f * al);
         } else {
             // la bala trazadora: un trocito que corre hacia el enemigo
             Vec3 d = b.subtract(a);
-            Dibujo.rayo(vc, ms.last().pose(), a.add(d.scale(edad / vida * 0.7)), a.add(d.scale(Math.min(1, edad / vida * 0.7 + 0.35))),
+            Dibujo.rayo(vc, m, a.add(d.scale(edad / vida * 0.7)), a.add(d.scale(Math.min(1, edad / vida * 0.7 + 0.35))),
                     0.02f, 1f, 0.85f, 0.35f, 0.9f);
         }
     }
@@ -118,7 +167,7 @@ public class TorretaDefensaRenderer<T extends TorretaBase> implements BlockEntit
 
     @Override
     public int getViewDistance() {
-        return 96;
+        return 128;
     }
 
     @Override
