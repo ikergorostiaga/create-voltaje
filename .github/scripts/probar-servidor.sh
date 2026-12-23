@@ -29,7 +29,7 @@ for i in $(seq 1 90); do
   sleep 5
 done
 echo "--- prueba dentro del juego:"
-grep -E 'OK |FALLO |sigue aquí|has the following|PRUEBA TERMINADA' server.log
+grep -E 'OK |FALLO |sigue aquí|PRUEBA TERMINADA' server.log
 echo "--- errores que nombran voltaje:"
 grep -iE 'voltaje|prueba:' server.log | grep -iE 'error|exception|missing|failed' | head -20
 grep -iE "couldn't (parse|load)|Parsing error|Exception ticking|crash" server.log | head -20

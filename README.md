@@ -32,15 +32,20 @@ En la carpeta `defensa/` hay otro mod aparte, **Voltaje: Defensa** (`voltaje_def
 Create: Voltaje, usa su misma energía y tiene su propia pestaña del creativo.
 
 - **Núcleo de la base**: atrae oleadas de enemigos (cada noche, con el botón de su pantalla o con redstone). Cada oleada es
-  más dura, y cada 5 llega el **Coloso de asedio**. Si las superas deja el botín encima.
-- **Torretas**: ametralladora, lanzallamas (biocombustible o gasolina), mortero, criogénica y antiaérea. Aceptan mejoras de
-  daño, y las de velocidad, área y eficiencia de Voltaje.
-- **Fábrica de munición**: balas, proyectiles y misiles.
-- **Barreras**: muro blindado (se agrieta, se repara con un lingote), puerta blindada, alambrada eléctrica y tres minas.
+  más dura, y cada 5 llega un jefe: el **Coloso de asedio** o el **Dirigible de guerra**. Si las superas deja el botín encima.
+- **Torretas**: ametralladora, lanzallamas (biocombustible o gasolina), mortero, criogénica, antiaérea, francotiradora, sónica,
+  reparadora y tripulada (te sientas y disparas tú). Aceptan mejoras de daño, y las de velocidad, área y eficiencia de Voltaje.
+- **Cañón pesado**: multibloque, una plataforma de 3x3 bases con el cañón en el centro.
+- **Mando orbital**: un satélite de los de Voltaje dispara un rayo desde el cielo.
+- **Fábrica de munición**: balas, proyectiles, misiles, balas perforantes y obuses.
+- **Barreras**: muro blindado (se agrieta, se repara con un lingote), puerta blindada, portón blindado (hasta 5x5), muro de
+  energía entre dos postes, pinchos eléctricos, alambrada eléctrica y tres minas.
+- **Dron centinela** con su hangar, y **Señuelo** que engaña a los enemigos.
+- **Enemigos propios**: Taladrador (agujerea los muros) y Escudero (burbuja que para las balas).
 - **Radar de base** y **Centro de mando** para verlo y manejarlo todo.
 
 El código está en `defensa/src/main/java/com/voltaje/defensa/`. Las texturas, sonidos y datos se hacen con
-`herramientas/texturas/arte_defensa.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
+`herramientas/texturas/arte_defensa.py`, `arte_defensa_v2.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
 `herramientas/datos_defensa.py` y `herramientas/ponder/estructuras_defensa.py`; `herramientas/validar_defensa.py` revisa que no
 falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`).
 

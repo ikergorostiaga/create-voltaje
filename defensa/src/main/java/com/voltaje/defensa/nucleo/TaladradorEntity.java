@@ -93,11 +93,6 @@ public class TaladradorEntity extends Monster {
             broca += taladrando() ? 45 : getDeltaMovement().horizontalDistanceSqr() > 1e-4 ? 8 : 1.5f;
             return;
         }
-        // DEPURAR
-        if (tickCount % 40 == 0)
-            com.mojang.logging.LogUtils.getLogger().info("sigue aquí {} en {} objetivo={} choca={} taladra={} rompe={} progreso={} haciendo={}", getId(), position(),
-                    getTarget(), horizontalCollision, taladrando(), rompe, progreso,
-                    goalSelector.getAvailableGoals().stream().filter(g -> g.isRunning()).map(g -> g.getGoal().getClass().getSimpleName()).toList());
         // si deja de taladrar un momento, se borran las grietas
         if (taladrando() && ++quieto > 10)
             dejar();

@@ -9,6 +9,8 @@ execute unless block 0 -60 0 voltaje_defensa:nucleo_base run say FALLO el núcle
 # --- el taladrador contra los muros
 kill @e[type=!player]
 setblock 0 -60 1 air
+# tapa los cráteres que han dejado los zapadores
+fill -12 -63 -12 12 -61 12 dirt replace air
 fill -3 -60 -3 3 -58 -3 voltaje_defensa:muro_blindado
 fill -3 -60 3 3 -58 3 voltaje_defensa:muro_blindado
 fill -3 -60 -3 -3 -58 3 voltaje_defensa:muro_blindado
