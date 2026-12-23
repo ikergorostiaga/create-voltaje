@@ -168,7 +168,9 @@ public class RayoOrbitalRenderer extends EntityRenderer<RayoOrbitalEntity> {
     // ------------------------------------------------------------------ formas
 
     private static void punto(VertexConsumer vc, Matrix4f m, double x, double y, double z, float u, float v, float r, float g, float b, float a) {
-        vc.addVertex(m, (float) x, (float) y, (float) z).setUv(u, v).setColor(r, g, b, Mth.clamp(a, 0, 1));
+        // la fuerza va en el color (ver arte_luz.py)
+        a = Mth.clamp(a, 0, 1);
+        vc.addVertex(m, (float) x, (float) y, (float) z).setUv(u, v).setColor(r * a, g * a, b * a, 1f);
     }
 
     /** Una lámina vertical de luz, difuminada por los lados y mirando siempre a quien la ve. Arriba se apaga. */

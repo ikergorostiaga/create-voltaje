@@ -16,7 +16,8 @@ rng = np.random.default_rng(77)
 
 def guardar(nombre, a):
     a = np.clip(a, 0, 1)
-    im = np.dstack([np.full(a.shape, 255.0)] * 3 + [a * 255]).round().astype(np.uint8)
+    # la intensidad va en el color, no en la transparencia: el juego no dibuja lo que es casi transparente
+    im = np.dstack([a * 255] * 3 + [np.full(a.shape, 255.0)]).round().astype(np.uint8)
     Image.fromarray(im, 'RGBA').save(os.path.join(SALIDA, nombre + '.png'))
 
 
