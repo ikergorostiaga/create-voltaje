@@ -38,6 +38,8 @@ public class PatineteEntity extends Entity {
     private float velocidad = 0;
     private double xAntes, zAntes;
     private int sonidoTimer = 0;
+    /** Para dibujarlo: cuánto han girado las ruedas (en radianes) y hacia dónde está torcido el manillar (en grados). */
+    private float ruedas = 0, ruedasAntes = 0, direccion = 0, direccionAntes = 0, yawAntes = 0;
 
     public PatineteEntity(EntityType<? extends PatineteEntity> type, Level level) {
         super(type, level);
@@ -58,6 +60,14 @@ public class PatineteEntity extends Entity {
 
     public float getVelocidad() {
         return velocidad;
+    }
+
+    public float getGiroRuedas(float pt) {
+        return Mth.lerp(pt, ruedasAntes, ruedas);
+    }
+
+    public float getDireccion(float pt) {
+        return Mth.lerp(pt, direccionAntes, direccion);
     }
 
     @Override
@@ -88,7 +98,19 @@ public class PatineteEntity extends Entity {
 
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity entity, EntityDimensions dimensions, float scale) {
-        return new Vec3(0, 0.2, 0);
+        // de pie encima de la tabla y un poco atrás. El juego baja a los que van montados hasta la cadera, como si fueran
+        // sentados: aquí se vuelve a subir lo mismo para que no metan las piernas en el suelo
+        return new Vec3(0, 0.29, -0.14).yRot(-getYRot() * Mth.DEG_TO_RAD).add(entity.getVehicleAttachmentPoint(this));
+    }
+
+    @Override
+    protected void positionRider(Entity pasajero, MoveFunction mover) {
+        super.positionRider(pasajero, mover);
+        if (pasajero instanceof LivingEntity e) {
+            // el cuerpo mira hacia el manillar y no mueve las piernas como si andara
+            e.setYBodyRot(getYRot());
+            e.walkAnimation.setSpeed(0);
+        }
     }
 
     @Override
@@ -140,11 +162,19 @@ public class PatineteEntity extends Entity {
             velocidad *= 0.8f;
             mover(0, 0);
         }
-        if (!level().isClientSide) {
+        double dx = getX() - xAntes, dz = getZ() - zAntes;
+        xAntes = getX();
+        zAntes = getZ();
+        if (level().isClientSide) {
+            float yaw = getYRot() * Mth.DEG_TO_RAD, giro = Mth.wrapDegrees(getYRot() - yawAntes);
+            yawAntes = getYRot();
+            ruedasAntes = ruedas;
+            direccionAntes = direccion;
+            if (tickCount > 2 && dx * dx + dz * dz < 16)
+                ruedas += (float) (-Mth.sin(yaw) * dx + Mth.cos(yaw) * dz) / (3 / 16f);
+            direccion += (Mth.clamp(giro * 5, -35, 35) - direccion) * 0.35f;
+        } else {
             // La energía se gasta en el servidor según lo que se ha movido de verdad
-            double dx = getX() - xAntes, dz = getZ() - zAntes;
-            xAntes = getX();
-            zAntes = getZ();
             if (isVehicle() && dx * dx + dz * dz > 0.0004) {
                 setEnergia(getEnergia() - VoltajeConfig.get(VoltajeConfig.PATINETE_FE_POR_TICK));
                 if (++sonidoTimer >= 20) {

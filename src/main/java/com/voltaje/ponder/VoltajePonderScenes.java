@@ -1468,9 +1468,10 @@ public class VoltajePonderScenes {
         introTodo(scene, util);
         BlockPos mesa = util.grid().at(2, 1, 2);
         scene.world().modifyBlock(mesa, st -> st.setValue(com.voltaje.generador.BloqueConBE.ACTIVA, true), false);
-        texto(scene, "La Mesa holográfica proyecta encima un mapa en 3D del terreno de alrededor", util.vector().topOf(mesa), true);
+        texto(scene, "La Mesa holográfica proyecta encima una maqueta de los alrededores, hecha con los mismos bloques, y todos los que andan por allí", util.vector().topOf(mesa), true);
         scene.overlay().showControls(util.vector().topOf(mesa), Pointing.DOWN, 60).rightClick();
-        texto(scene, "Con clic derecho cambias de modo: Terreno, o Subsuelo, que enseña las cuevas, la lava, el agua y los minerales", util.vector().topOf(mesa), true);
+        texto(scene, "Con clic derecho cambias de modo: Terreno, o Subsuelo, que enseña las cuevas, la lava, el agua y cuántos minerales hay de cada tipo", util.vector().topOf(mesa), true);
+        texto(scene, "Agáchate y haz clic derecho para acercar o alejar: de 17 a 81 bloques de lado", util.vector().topOf(mesa), true);
         texto(scene, "Gasta 8 FE/t. Una señal de redstone la apaga", util.vector().topOf(util.grid().at(1, 1, 2)), false);
     }
 

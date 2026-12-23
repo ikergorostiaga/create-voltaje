@@ -13,6 +13,7 @@ public class VoltajePartials {
     public static final PartialModel DRON_CUERPO = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/dron_cuerpo"));
     public static final PartialModel PATINETE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/patinete"));
     public static final PartialModel PATINETE_RUEDA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/patinete_rueda"));
+    public static final PartialModel PATINETE_MANILLAR = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/patinete_manillar"));
     public static final PartialModel DRON_HELICE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/dron_helice"));
 
     public static final PartialModel HELIO_ESPEJO = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/heliostato_espejo"));

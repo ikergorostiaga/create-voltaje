@@ -568,8 +568,9 @@ El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta
   energía y si trabajan desde cualquier sitio, y abres las terminales a distancia.
 - **Caja fuerte** (un cofre doble) y **Puerta con código**: solo las abre su dueño o quien sepa el código (agachado +
   clic derecho para ponerlo). Nadie más las puede romper.
-- **Mesa holográfica**: proyecta un mapa en 3D del terreno de alrededor; clic derecho cambia a *Subsuelo* (cuevas,
-  lava, agua y minerales).
+- **Mesa holográfica**: proyecta una maqueta de los alrededores con los bloques de verdad, los puntos cardinales y todos
+  los que andan por allí (jugadores en azul, monstruos en rojo, aldeanos en verde, animales en amarillo). Clic derecho
+  cambia a *Subsuelo* (cuevas, lava, agua y minerales, con la cuenta de cada uno); agachado + clic derecho acerca o aleja.
 - **Iluminador**: pone las antorchas o faroles que le metas en los sitios oscuros donde podrían salir monstruos (16 bloques).
 - **Módulo comedero**: se instala en el casco eléctrico y te da de comer solo, cogiendo la comida de tus mochilas.
 

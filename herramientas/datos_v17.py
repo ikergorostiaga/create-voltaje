@@ -125,8 +125,9 @@ INGLES = {
         'Only its owner can break it, and it withstands any explosion',
         'The Keypad Door works the same way: its owner opens and closes it, and others use the code. It closes by itself after 3 seconds']),
     'mesa_holografica': ('Seeing the terrain with the Holographic Table', [
-        'The Holographic Table projects a 3D map of the surrounding terrain above it',
-        'Right-click to change mode: Terrain, or Underground, which shows caves, lava, water and ores',
+        'The Holographic Table projects a scale model of its surroundings above it, made of the same blocks, with everyone who is moving around there',
+        'Right-click to change mode: Terrain, or Underground, which shows caves, lava, water and how many ores of each kind there are',
+        'Sneak and right-click to zoom in or out: from 17 to 81 blocks across',
         'It uses 8 FE/t. A redstone signal turns it off']),
     'electroiman': ('Gathering animals and monsters with the Electromagnet', [
         'When powered, the Electromagnet pulls the animals and monsters within 6 blocks towards it',

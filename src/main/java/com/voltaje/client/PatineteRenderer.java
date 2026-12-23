@@ -1,9 +1,11 @@
 package com.voltaje.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.voltaje.vehiculo.PatineteEntity;
 
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -13,11 +15,11 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 
-/** Dibuja el patinete (con las ruedas girando según la velocidad). */
+/** Dibuja el patinete: la tabla con la rueda de atrás y, girando con la dirección, el manillar con la de delante. */
 public class PatineteRenderer extends EntityRenderer<PatineteEntity> {
 
-    /** Centro de cada rueda en píxeles (z delante y detrás), a 2 píxeles del suelo. El modelo de la rueda está en z = 8. */
-    private static final float[] RUEDAS_Z = { 2.5f, 13.5f };
+    /** Dónde está el eje de cada rueda (en bloques, desde el centro del modelo) y lo que se inclina el manillar hacia atrás. */
+    private static final float EJE = 3 / 16f, DETRAS = -3 / 16f, DELANTE = 18 / 16f, INCLINACION = -12f;
 
     public PatineteRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -26,23 +28,42 @@ public class PatineteRenderer extends EntityRenderer<PatineteEntity> {
 
     @Override
     public void render(PatineteEntity p, float yaw, float pt, PoseStack ms, MultiBufferSource buffer, int light) {
-        var mr = Minecraft.getInstance().getBlockRenderer().getModelRenderer();
-        var vc = buffer.getBuffer(RenderType.cutout());
+        VertexConsumer vc = buffer.getBuffer(RenderType.cutout());
+        float giro = p.getGiroRuedas(pt);
         ms.pushPose();
         ms.mulPose(Axis.YP.rotationDegrees(-yaw));
         ms.translate(-0.5, 0, -0.5);
-        mr.renderModel(ms.last(), vc, null, VoltajePartials.PATINETE.get(), 1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
-        float giro = (p.tickCount + pt) * p.getVelocidad() * 60f;
-        for (float z : RUEDAS_Z) {
-            ms.pushPose();
-            ms.translate(0.5, 2 / 16f, z / 16f);
-            ms.mulPose(Axis.XP.rotationDegrees(giro));
-            ms.translate(-0.5, -2 / 16f, -0.5);
-            mr.renderModel(ms.last(), vc, null, VoltajePartials.PATINETE_RUEDA.get(), 1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
-            ms.popPose();
-        }
+        pieza(VoltajePartials.PATINETE, ms, vc, light);
+
+        ms.pushPose();
+        ms.translate(0.5, EJE, DETRAS);
+        rueda(giro, ms, vc, light);
+        ms.popPose();
+
+        ms.pushPose();
+        ms.translate(0.5, EJE, DELANTE);
+        ms.mulPose(Axis.XP.rotationDegrees(INCLINACION));
+        ms.mulPose(Axis.YP.rotationDegrees(-p.getDireccion(pt)));
+        ms.pushPose();
+        ms.translate(-0.5, -EJE, -0.5);
+        pieza(VoltajePartials.PATINETE_MANILLAR, ms, vc, light);
+        ms.popPose();
+        rueda(giro, ms, vc, light);
+        ms.popPose();
+
         ms.popPose();
         super.render(p, yaw, pt, ms, buffer, light);
+    }
+
+    private static void rueda(float giro, PoseStack ms, VertexConsumer vc, int light) {
+        ms.mulPose(Axis.XP.rotation(giro));
+        ms.translate(-0.5, -EJE, -0.5);
+        pieza(VoltajePartials.PATINETE_RUEDA, ms, vc, light);
+    }
+
+    private static void pieza(PartialModel m, PoseStack ms, VertexConsumer vc, int light) {
+        Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ms.last(), vc, null, m.get(), 1f, 1f, 1f, light,
+                OverlayTexture.NO_OVERLAY);
     }
 
     @Override

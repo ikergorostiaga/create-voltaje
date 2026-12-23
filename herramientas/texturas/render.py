@@ -87,7 +87,7 @@ def state_matrix(x=0, y=0):
     # rotación de blockstate: primero x, luego y (en sentido horario visto desde arriba)
     return rot_matrix('y', -y) @ rot_matrix('x', -x)
 
-def render(models, size=320, yaw=225, pitch=30, frame=0, scale=None, bg=(54,57,63,255), light=True):
+def render(models, size=320, yaw=225, pitch=30, frame=0, scale=None, bg=(54,57,63,255), light=True, centro=(8, 8, 8)):
     """models: lista de (nombre_modelo, x_rot, y_rot) o nombre."""
     if isinstance(models, (str, dict)): models = [(models, 0, 0)]
     models = [(m, 0, 0) if isinstance(m, (str, dict)) else m for m in models]
@@ -104,7 +104,7 @@ def render(models, size=320, yaw=225, pitch=30, frame=0, scale=None, bg=(54,57,6
     sx = (xs + 0.5 - size/2) / sc
     sy = -(ys + 0.5 - size/2) / sc
     center = np.array([8,8,8.])
-    O = center[None,None,:] + sx[...,None]*right + sy[...,None]*up - d*100
+    O = np.array(centro, float)[None,None,:] + sx[...,None]*right + sy[...,None]*up - d*100
     O = O.reshape(-1,3); D = np.broadcast_to(d, O.shape)
     N = O.shape[0]
     best_t = np.full(N, np.inf); out = np.zeros((N,4))
@@ -113,7 +113,7 @@ def render(models, size=320, yaw=225, pitch=30, frame=0, scale=None, bg=(54,57,6
         mname, bx, by = m[:3]
         off = np.array(m[3], float) if len(m) > 3 else np.zeros(3)  # desplazamiento en píxeles (otro bloque)
         textures, elements = load_model(mname)
-        Ms = state_matrix(bx, by)
+        Ms = m[4] if len(m) > 4 else state_matrix(bx, by)   # m[4]: giro cualquiera (piezas móviles), alrededor de (8, 8, 8)
         for el in elements or []:
             f = np.array(el['from'], float); t = np.array(el['to'], float)
             # transformar rayo a espacio local: primero deshacer rotación de blockstate (alrededor de 8,8,8)
