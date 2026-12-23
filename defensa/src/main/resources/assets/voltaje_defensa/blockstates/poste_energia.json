@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/poste_energia"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/poste_energia_on"
+    }
+  }
+}

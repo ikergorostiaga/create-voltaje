@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/torreta_sonica"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/torreta_sonica_on"
+    }
+  }
+}

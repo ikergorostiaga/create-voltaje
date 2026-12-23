@@ -1,0 +1,146 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "pala": "voltaje_defensa:block/pala",
+    "particle": "voltaje_defensa:block/pala"
+  },
+  "elements": [
+    {
+      "from": [
+        3.6,
+        4.2,
+        7.5
+      ],
+      "to": [
+        12.4,
+        4.5,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            8.8,
+            0.3
+          ]
+        },
+        "south": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            8.8,
+            0.3
+          ]
+        },
+        "east": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.3
+          ]
+        },
+        "west": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.3
+          ]
+        },
+        "up": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            8.8,
+            1.0
+          ]
+        },
+        "down": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            8.8,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        4.25,
+        3.6
+      ],
+      "to": [
+        8.5,
+        4.55,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.3
+          ]
+        },
+        "south": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            1.0,
+            0.3
+          ]
+        },
+        "east": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            8.8,
+            0.3
+          ]
+        },
+        "west": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            8.8,
+            0.3
+          ]
+        },
+        "up": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            1.0,
+            8.8
+          ]
+        },
+        "down": {
+          "texture": "#pala",
+          "uv": [
+            0,
+            0,
+            1.0,
+            8.8
+          ]
+        }
+      }
+    }
+  ]
+}

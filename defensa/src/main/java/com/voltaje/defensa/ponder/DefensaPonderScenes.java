@@ -1,9 +1,18 @@
 package com.voltaje.defensa.ponder;
 
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import com.voltaje.defensa.DefensaBlocks;
 import com.voltaje.defensa.DefensaItems;
+import com.voltaje.defensa.DefensaRegistro;
 import com.voltaje.defensa.barrera.MuroBlindadoBlock;
+import com.voltaje.defensa.barrera.PinchosBlockEntity;
+import com.voltaje.defensa.campo.CampoEnergiaBlock;
+import com.voltaje.defensa.canon.BaseCanonBlock;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
+import com.voltaje.defensa.orbital.RayoOrbitalEntity;
+import com.voltaje.defensa.porton.PortonBlock;
+import com.voltaje.defensa.porton.PortonBlockEntity;
+import com.voltaje.defensa.senuelo.SenueloBlockEntity;
 import com.voltaje.defensa.torreta.TorretaBase;
 import com.voltaje.generador.BloqueConBE;
 import com.voltaje.granja.MaquinaGranjaBlock;
@@ -116,7 +125,7 @@ public class DefensaPonderScenes {
         var z1 = bicho(scene, EntityType.ZOMBIE, a, -45);
         var z2 = bicho(scene, EntityType.ZOMBIE, b, 135);
         var z3 = bicho(scene, EntityType.CREEPER, c, -135);
-        texto(scene, "Los enemigos salen a unos 30 bloques y van a por él. Cada oleada son más y más duros, y cada 5 llega un Coloso", util.vector().topOf(nucleo), true);
+        texto(scene, "Los enemigos salen a unos 30 bloques y van a por él. Cada oleada son más y más duros, y cada 5 llega un jefe", util.vector().topOf(nucleo), true);
         texto(scene, "Si le quitan toda la vida pierdes y la oleada siguiente baja un nivel. El núcleo nunca se rompe", util.vector().topOf(nucleo), false);
         caer(scene, z1, a);
         caer(scene, z2, b);
@@ -345,5 +354,310 @@ public class DefensaPonderScenes {
         clic(scene, util.vector().topOf(fabrica), Items.GUNPOWDER);
         texto(scene, "Con los mismos materiales salen muchas más que a mano. Le puedes meter el hierro y la pólvora con tubos o tolvas", util.vector().topOf(fabrica), false);
         texto(scene, "Lo que fabrica va al cofre o al tubo que tenga pegado: con tubos llegas a todas las torretas", util.vector().topOf(cofre), true);
+    }
+
+    // ---------------------------------------------------------------- 0.2.0
+
+    public static void francotiradora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("torreta_francotiradora", "Acertar desde muy lejos con la Torreta francotiradora");
+        mostrar(scene, util);
+        BlockPos t = util.grid().at(2, 1, 2);
+        Vec3 donde = util.vector().topOf(util.grid().at(4, 0, 0));
+        encender(scene, t);
+        clic(scene, util.vector().topOf(t).add(0, 0.6, 0), DefensaItems.BALA_PERFORANTE.get());
+        texto(scene, "La Francotiradora usa balas perforantes y llega a 80 bloques. Ponla en lo más alto de la base", util.vector().topOf(t), true);
+        var z = bicho(scene, EntityType.ZOMBIE, donde, 45);
+        apuntar(scene, t, donde.add(0, 1.4, 0));
+        scene.idle(25);
+        disparar(scene, t);
+        scene.idle(2);
+        caer(scene, z, donde);
+        scene.idle(10);
+        apuntar(scene, t, null);
+        texto(scene, "Hace muchísimo daño y atraviesa la armadura, pero solo dispara cada 5 segundos", util.vector().topOf(t), true);
+        texto(scene, "Siempre elige al enemigo con más vida: ideal contra los jefes y los Escuderos", util.vector().topOf(t), false);
+    }
+
+    public static void sonica(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("torreta_sonica", "Empujar a los enemigos con la Torreta sónica");
+        mostrar(scene, util);
+        BlockPos t = util.grid().at(2, 1, 2);
+        encender(scene, t);
+        Vec3 a = util.vector().topOf(util.grid().at(3, 0, 1)), b = util.vector().topOf(util.grid().at(4, 0, 0));
+        var z1 = bicho(scene, EntityType.ZOMBIE, a, 45);
+        apuntar(scene, t, b.add(0, 0.9, 0));
+        scene.idle(15);
+        disparar(scene, t);
+        scene.idle(3);
+        // sale despedido hacia la esquina
+        for (int i = 1; i <= 8; i++) {
+            Vec3 q = a.lerp(b, i / 8.0).add(0, Math.sin(i / 8.0 * Math.PI) * 0.6, 0);
+            scene.world().modifyEntity(z1, e -> e.setPos(q));
+            scene.idle(1);
+        }
+        texto(scene, "La Torreta sónica lanza una onda que empuja hacia atrás a todos los enemigos que tenga delante", util.vector().topOf(t), true);
+        disparar(scene, t);
+        texto(scene, "Hace poco daño y no usa munición, solo energía: 400 FE por onda. Llega a 10 bloques", util.vector().topOf(t), false);
+        caer(scene, z1, b);
+        apuntar(scene, t, null);
+        texto(scene, "Úsala para tirarlos por un foso o devolverlos a los pinchos y las minas una y otra vez", util.vector().topOf(t), true);
+    }
+
+    public static void reparadora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("torreta_reparadora", "Muros siempre enteros con la Torreta reparadora");
+        mostrar(scene, util);
+        BlockPos t = util.grid().at(3, 1, 3), roto = util.grid().at(1, 1, 1);
+        encender(scene, t);
+        texto(scene, "La Torreta reparadora no ataca: busca muros blindados agrietados a menos de 12 bloques y los arregla", util.vector().topOf(t), true);
+        apuntar(scene, t, util.vector().centerOf(roto));
+        scene.idle(12);
+        for (int i = 2; i >= 0; i--) {
+            final int g = i;
+            disparar(scene, t);
+            scene.world().modifyBlock(roto, st -> st.setValue(MuroBlindadoBlock.GRIETAS, g), false);
+            particulas(scene, util.vector().blockSurface(roto, Direction.NORTH), ParticleTypes.HAPPY_VILLAGER, Vec3.ZERO, 3, 3);
+            scene.idle(20);
+        }
+        apuntar(scene, t, null);
+        texto(scene, "También te cura a ti, a tu equipo, a tus mascotas y a los gólems de hierro: un corazón por segundo", util.vector().topOf(t), true);
+        texto(scene, "En su pantalla eliges si hace las dos cosas o solo una. Gasta 500 FE cada vez", util.vector().topOf(t), false);
+    }
+
+    public static void tripulada(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("torreta_tripulada", "Disparar tú mismo con la Torreta tripulada");
+        mostrar(scene, util);
+        BlockPos t = util.grid().at(2, 1, 2);
+        encender(scene, t);
+        Vec3 arriba = util.vector().topOf(t).add(0, 0.5, 0), donde = util.vector().topOf(util.grid().at(4, 0, 0));
+        scene.overlay().showControls(arriba.add(0, 0.5, 0), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Clic derecho para sentarte. Apuntas con la mirada y disparas manteniendo pulsado el clic izquierdo", arriba, true);
+        var z = bicho(scene, EntityType.ZOMBIE, donde, 45);
+        apuntar(scene, t, donde.add(0, 1, 0));
+        scene.idle(12);
+        for (int i = 0; i < 12; i++) {
+            scene.world().modifyBlockEntity(t, TorretaBase.class, b -> b.triggerEvent(1, 0));
+            disparar(scene, t);
+            scene.idle(3);
+        }
+        caer(scene, z, donde);
+        texto(scene, "Usa cajas de balas y energía. Si se queda sin ellas, coge las que lleves tú en el inventario", arriba, true);
+        apuntar(scene, t, null);
+        scene.overlay().showControls(arriba.add(0, 0.5, 0), Pointing.DOWN, 60).rightClick().whileSneaking();
+        texto(scene, "Agáchate para bajarte. Agachado y con clic derecho abres su pantalla para cargarla", arriba, false);
+    }
+
+    public static void canon(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("canon_pesado", "Montar el Cañón pesado");
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        BlockPos c = util.grid().at(2, 2, 2);
+        for (int z = 1; z <= 3; z++)
+            for (int x = 1; x <= 3; x++) {
+                scene.world().showSection(util.select().position(x, 1, z), Direction.DOWN);
+                scene.idle(3);
+            }
+        scene.world().showSection(util.select().position(2, 1, 4), Direction.DOWN);
+        scene.idle(10);
+        texto(scene, "El Cañón pesado necesita una plataforma de 3x3 bases del cañón", util.vector().topOf(util.grid().at(2, 1, 2)), true);
+        scene.world().showSection(util.select().position(c), Direction.DOWN);
+        scene.idle(15);
+        for (int i = 0; i < 9; i++) {
+            final int n = i;
+            scene.world().modifyBlock(util.grid().at(1 + i % 3, 1, 1 + i / 3), st -> st.setValue(BaseCanonBlock.PIEZA, n), false);
+        }
+        encender(scene, c);
+        particulas(scene, util.vector().topOf(util.grid().at(2, 1, 2)), ParticleTypes.ELECTRIC_SPARK, Vec3.ZERO, 15, 4);
+        texto(scene, "Pon el cañón encima de la base del centro y se unen todas en una sola máquina", util.vector().topOf(c), true);
+        clic(scene, util.vector().blockSurface(util.grid().at(1, 1, 1), Direction.NORTH), DefensaItems.OBUS.get());
+        texto(scene, "La energía y los obuses pueden entrar por cualquiera de las nueve bases", util.vector().blockSurface(util.grid().at(1, 1, 1), Direction.NORTH), false);
+        apuntar(scene, c, util.vector().of(12, 5, -8));
+        scene.idle(25);
+        for (int i = 0; i < 2; i++) {
+            disparar(scene, c);
+            scene.idle(30);
+        }
+        apuntar(scene, c, null);
+        texto(scene, "Dispara cada 6 segundos a 64 bloques y prefiere a los jefes. La explosión no rompe nada", util.vector().topOf(c), true);
+        texto(scene, "A los que tiene a menos de 7 bloques no les puede dar: protégelo con otras torretas", util.vector().topOf(c), false);
+    }
+
+    public static void orbital(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("mando_orbital", "Disparar desde el espacio con el Mando orbital");
+        mostrar(scene, util);
+        Vec3 suelo = util.vector().topOf(util.grid().at(2, 0, 2));
+        texto(scene, "Lanza antes un satélite con el cohete de Voltaje, y carga el mando en un cargador: cada disparo gasta 250.000 FE", suelo, true);
+        Vec3 a = util.vector().topOf(util.grid().at(1, 0, 2)), b = util.vector().topOf(util.grid().at(3, 0, 1)), c = util.vector().topOf(util.grid().at(3, 0, 3));
+        var z1 = bicho(scene, EntityType.ZOMBIE, a, -90);
+        var z2 = bicho(scene, EntityType.ZOMBIE, b, 45);
+        var z3 = bicho(scene, EntityType.CREEPER, c, 135);
+        clic(scene, suelo, DefensaItems.MANDO_ORBITAL.get());
+        texto(scene, "Clic derecho mirando al sitio, hasta a 160 bloques. Tienes dos segundos para apartarte", suelo, true);
+        var rayo = scene.world().createEntity(w -> {
+            RayoOrbitalEntity r = new RayoOrbitalEntity(DefensaRegistro.RAYO_ORBITAL.get(), w);
+            r.setPos(suelo);
+            return r;
+        });
+        scene.idle(RayoOrbitalEntity.AVISO + 6);
+        caer(scene, z1, a);
+        caer(scene, z2, b);
+        scene.idle(6);
+        caer(scene, z3, c);
+        scene.idle(45);
+        scene.world().modifyEntity(rayo, Entity::discard);
+        texto(scene, "El rayo dura tres segundos y persigue despacio a los enemigos. No rompe bloques ni hiere a los jugadores", suelo, true);
+    }
+
+    public static void campo(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("poste_energia", "Cerrar el paso con el Muro de energía");
+        mostrar(scene, util);
+        BlockPos a = util.grid().at(0, 1, 2), b = util.grid().at(4, 1, 2), medio = util.grid().at(2, 1, 2);
+        texto(scene, "Pon dos postes de energía uno enfrente del otro, a 10 bloques o menos", util.vector().topOf(b), true);
+        for (int y = 1; y <= 2; y++) {
+            encender(scene, a.above(y - 1));
+            encender(scene, b.above(y - 1));
+            for (int x = 1; x <= 3; x++) {
+                int tope = (x == 1 ? 1 : 0) | (x == 3 ? 2 : 0);
+                scene.world().setBlock(util.grid().at(x, y, 2), DefensaBlocks.CAMPO_ENERGIA.getDefaultState()
+                        .setValue(CampoEnergiaBlock.EJE, Direction.Axis.X).setValue(CampoEnergiaBlock.TOPE, tope), false);
+            }
+        }
+        scene.idle(10);
+        texto(scene, "Con energía sale un campo entre los dos. Apila más postes para hacerlo más alto", util.vector().centerOf(medio.above()), true);
+        Vec3 donde = util.vector().topOf(util.grid().at(2, 0, 1));
+        var z = bicho(scene, EntityType.ZOMBIE, donde, 0);
+        particulas(scene, util.vector().of(2.5, 2, 1.9), ParticleTypes.ELECTRIC_SPARK, Vec3.ZERO, 3, 40);
+        texto(scene, "Los enemigos y sus flechas no pasan, y se llevan un calambrazo si lo tocan. Tú y tus torretas sí", util.vector().centerOf(medio), true);
+        caer(scene, z, donde);
+        texto(scene, "Una señal de redstone en un poste lo apaga. El Coloso no lo rompe, pero sus golpes le quitan energía", util.vector().topOf(b.above()), false);
+    }
+
+    public static void porton(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("porton_blindado", "Una entrada grande con el Portón blindado");
+        mostrar(scene, util);
+        BlockPos esquina = util.grid().at(1, 1, 2);
+        texto(scene, "Pon portones blindados formando un rectángulo: de 2 a 5 de alto y hasta 5 de ancho", util.vector().blockSurface(util.grid().at(2, 2, 2), Direction.NORTH), true);
+        scene.overlay().showControls(util.vector().blockSurface(util.grid().at(2, 2, 2), Direction.NORTH), Pointing.RIGHT, 40).rightClick();
+        scene.idle(10);
+        // la fila de arriba se queda; las demás suben
+        scene.world().modifyBlocks(util.select().fromTo(1, 1, 2, 3, 2, 2), st -> st.setValue(PortonBlock.FASE, PortonBlock.Fase.MUEVE), false);
+        scene.world().modifyBlockEntityNBT(util.select().position(esquina), PortonBlockEntity.class, nbt -> {
+            nbt.putInt("Ancho", 3);
+            nbt.putInt("Alto", 3);
+            nbt.putBoolean("Abriendo", true);
+        });
+        scene.idle(30);
+        texto(scene, "Clic derecho o una señal de redstone y sube entero. La fila de arriba no se mueve: ahí se guarda lo demás", util.vector().blockSurface(util.grid().at(2, 3, 2), Direction.NORTH), true);
+        scene.world().modifyBlockEntityNBT(util.select().position(esquina), PortonBlockEntity.class, nbt -> nbt.putBoolean("Abriendo", false));
+        scene.idle(25);
+        scene.world().modifyBlocks(util.select().fromTo(1, 1, 2, 3, 2, 2), st -> st.setValue(PortonBlock.FASE, PortonBlock.Fase.CERRADO), false);
+        texto(scene, "Al bajar aparta a quien pille debajo, y a los monstruos además les hace daño. Las explosiones no lo rompen", util.vector().blockSurface(util.grid().at(2, 1, 2), Direction.NORTH), true);
+    }
+
+    public static void pinchos(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("pinchos_electricos", "Un suelo con sorpresa: los Pinchos eléctricos");
+        mostrar(scene, util);
+        for (int x = 1; x <= 3; x++) {
+            encender(scene, util.grid().at(x, 1, 2));
+            scene.idle(3);
+        }
+        BlockPos medio = util.grid().at(2, 1, 2);
+        texto(scene, "Los Pinchos eléctricos son un bloque de suelo. Con energía, saltan cuando un monstruo los pisa", util.vector().topOf(medio), true);
+        Vec3 donde = util.vector().topOf(medio);
+        var z = bicho(scene, EntityType.ZOMBIE, donde, 180);
+        scene.idle(10);
+        for (int i = 0; i < 2; i++) {
+            scene.world().modifyBlockEntity(medio, PinchosBlockEntity.class, p -> p.triggerEvent(1, 0));
+            particulas(scene, donde.add(0, 0.6, 0), ParticleTypes.ELECTRIC_SPARK, Vec3.ZERO, 10, 3);
+            scene.idle(28);
+        }
+        caer(scene, z, donde);
+        texto(scene, "Hacen bastante daño y lo dejan casi parado. Gastan 150 FE cada vez", util.vector().topOf(medio), true);
+        texto(scene, "Los que están pegados se pasan la energía. Tú y tus animales podéis pisarlos sin peligro", util.vector().topOf(util.grid().at(1, 1, 2)), false);
+    }
+
+    public static void dron(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("hangar_dron", "Vigilancia aérea con el Dron centinela");
+        mostrar(scene, util);
+        BlockPos h = util.grid().at(2, 1, 2);
+        texto(scene, "Dale energía al Hangar y saca solo su Dron centinela", util.vector().topOf(h), true);
+        encender(scene, h);
+        Vec3 casa = util.vector().of(2.5, 1.45, 2.5);
+        var d = scene.world().createEntity(w -> {
+            Entity e = DefensaRegistro.DRON.get().create(w);
+            e.setPos(casa);
+            e.setOldPosAndRot();
+            return e;
+        });
+        scene.idle(15);
+        for (int i = 1; i <= 20; i++) {
+            Vec3 q = casa.add(0, i * 0.1, 0);
+            scene.world().modifyEntity(d, e -> e.setPos(q));
+            scene.idle(1);
+        }
+        for (int i = 0; i <= 40; i++) {
+            double an = i / 40.0 * 2 * Math.PI, r = Math.min(1, i / 8.0) * Math.min(1, (40 - i) / 8.0) * 1.4;
+            Vec3 q = casa.add(Math.sin(an) * r, 2, Math.cos(an) * r);
+            float giro = (float) -Math.toDegrees(an) - 90;
+            scene.world().modifyEntity(d, e -> {
+                e.setPos(q);
+                e.setYRot(giro);
+            });
+            scene.idle(1);
+        }
+        texto(scene, "Da vueltas alrededor y ataca con su láser a los enemigos que ve, también a los que vuelan", util.vector().of(2.5, 3.6, 2.5), true);
+        for (int i = 19; i >= 0; i--) {
+            Vec3 q = casa.add(0, i * 0.1, 0);
+            scene.world().modifyEntity(d, e -> e.setPos(q));
+            scene.idle(1);
+        }
+        texto(scene, "Cuando le queda poca batería vuelve a cargarse. Con clic derecho en el hangar lo llamas a casa", util.vector().topOf(h), true);
+    }
+
+    public static void senuelo(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("senuelo", "Engañar a los enemigos con el Señuelo");
+        mostrar(scene, util);
+        BlockPos s = util.grid().at(2, 1, 2);
+        encender(scene, s);
+        scene.idle(10);
+        texto(scene, "El Señuelo proyecta una persona de luz. Los enemigos a menos de 24 bloques van a por ella en vez de a por ti", util.vector().topOf(s).add(0, 1, 0), true);
+        Vec3 a = util.vector().topOf(util.grid().at(3, 0, 1)), b = util.vector().topOf(util.grid().at(1, 0, 1));
+        var z1 = bicho(scene, EntityType.ZOMBIE, a, 45);
+        var z2 = bicho(scene, EntityType.ZOMBIE, b, -45);
+        for (int i = 0; i < 4; i++) {
+            scene.idle(12);
+            scene.world().modifyBlockEntity(s, SenueloBlockEntity.class, x -> x.triggerEvent(1, 0));
+            particulas(scene, util.vector().topOf(s).add(0, 0.8, 0), ParticleTypes.ELECTRIC_SPARK, Vec3.ZERO, 5, 2);
+        }
+        texto(scene, "No se rompe, pero cada golpe le quita energía. Cuando se queda sin ella, se apaga", util.vector().topOf(s), true);
+        caer(scene, z1, a);
+        caer(scene, z2, b);
+        texto(scene, "Rodéalo de minas, pinchos y torretas. A los jefes no los engaña", util.vector().topOf(s), false);
+    }
+
+    public static void enemigos(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("enemigos", "Los enemigos especiales de las oleadas");
+        mostrar(scene, util);
+        Vec3 a = util.vector().topOf(util.grid().at(1, 0, 2)), b = util.vector().topOf(util.grid().at(3, 0, 2));
+        var t = bicho(scene, DefensaRegistro.TALADRADOR.get(), a, 180);
+        scene.idle(10);
+        texto(scene, "El Taladrador llega desde la oleada 7. Va en línea recta y agujerea todo lo que tenga delante, también los muros", a.add(0, 1.6, 0), true);
+        var e = bicho(scene, DefensaRegistro.ESCUDERO.get(), b, 180);
+        scene.idle(10);
+        texto(scene, "El Escudero, desde la 9, para los disparos con su burbuja. La Francotiradora la atraviesa", b.add(0, 1.6, 0), true);
+        caer(scene, t, a);
+        caer(scene, e, b);
+        texto(scene, "Cada 5 oleadas viene un jefe: primero un Coloso, luego el Dirigible de guerra, que bombardea desde el aire", util.vector().topOf(util.grid().at(2, 0, 2)), true);
     }
 }

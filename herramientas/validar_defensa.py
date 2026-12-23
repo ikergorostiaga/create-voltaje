@@ -34,7 +34,7 @@ fuente = next(t for p, t in java.items() if p.endswith('DefensaItems.java'))
 objetos = set(re.findall(r'(?:\.item|= texto)\("([a-z0-9_]+)"', fuente))
 registro = next(t for p, t in java.items() if p.endswith('DefensaRegistro.java'))
 sonidos = set(re.findall(r'sonido\("([a-z0-9_]+)"\)', registro))
-entidades = {'coloso_asedio', 'proyectil_mortero', 'misil'}
+entidades = set(re.findall(r'ENTIDADES\.register\("([a-z0-9_]+)"', registro))
 lang = {f: cargar(os.path.join(A, 'lang', f)) for f in ('es_es.json', 'en_us.json')}
 vistos = set()
 
@@ -90,7 +90,8 @@ def modelo(ref, de):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {'muro_blindado': 4, 'puerta_blindada': 32, 'mina_explosiva': 1, 'mina_humo': 1}
+ESTADOS = {'muro_blindado': 4, 'puerta_blindada': 32, 'mina_explosiva': 1, 'mina_humo': 1, 'base_canon': 10, 'campo_energia': 8, 'porton_blindado': 96}
+SIN_OBJETO = {'campo_energia'}
 for n in sorted(bloques):
     d = cargar(os.path.join(A, 'blockstates', n + '.json'))
     v = d.get('variants', {})
@@ -98,12 +99,12 @@ for n in sorted(bloques):
         err(f'{n}: {len(v)} variantes, tendrían que ser {ESTADOS.get(n, 2)}')
     for m in v.values():
         modelo(m['model'], n)
-    if not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'blocks', n + '.json')):
+    if n not in SIN_OBJETO and not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'blocks', n + '.json')):
         err(f'falta botín de {n}')
-for n in sorted(bloques | objetos):
+for n in sorted((bloques - SIN_OBJETO) | objetos):
     modelo(f'{MOD}:item/{n}', 'objeto')
 for clave in ([f'block.{MOD}.{n}' for n in bloques] + [f'item.{MOD}.{n}' for n in objetos] + [f'entity.{MOD}.{n}' for n in entidades]
-              + [f'subtitles.{MOD}.{n}' for n in sonidos] + ['death.attack.torreta', f'itemGroup.{MOD}']):
+              + [f'subtitles.{MOD}.{n}' for n in sonidos] + ['death.attack.torreta', 'death.attack.perforante', f'itemGroup.{MOD}']):
     for f, d in lang.items():
         if clave not in d:
             err(f'falta {clave} en {f}')
@@ -115,7 +116,7 @@ for n in re.findall(r'"([a-z0-9_]+)"', partials):
 for p in set(re.findall(r'"(textures/[a-z0-9_/]+\.png)"', todo)):
     if not os.path.exists(os.path.join(A, p)):
         err(f'falta {p} (la nombra el código)')
-for n in re.findall(r'\("((?:torreta|fabrica)_[a-z_]+)"', next(t for p, t in java.items() if p.endswith('TipoDefensa.java'))):
+for n in re.findall(r'\("((?:torreta|fabrica|canon)_[a-z_]+)"', next(t for p, t in java.items() if p.endswith('TipoDefensa.java'))):
     if not os.path.exists(os.path.join(A, 'textures', 'gui', n + '.png')):
         err(f'falta la pantalla {n}.png')
 
@@ -147,18 +148,22 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
         if usadas != set(d['key']) or len({len(x) for x in d['pattern']}) != 1:
             err(f'{rel}: el patrón no cuadra con la clave')
     for n in re.findall(rf'"{MOD}:([a-z0-9_]+)"', txt):
-        if n not in bloques | objetos | entidades | {'torreta'}:
+        if n not in bloques | objetos | entidades | {'torreta', 'perforante'}:
             err(f'{rel} nombra {MOD}:{n}, que no existe')
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio', 'coloso_asedio_spawn_egg'}):
-    err(f'{n} no tiene receta')
+for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio'} - SIN_OBJETO):
+    if not n.endswith('_spawn_egg'):
+        err(f'{n} no tiene receta')
 for n in re.findall(r'DefensaLogros\.dar\(\w+, "([a-z0-9_]+)"', todo):
     if 'hecho' not in cargar(os.path.join(DATA, MOD, 'advancement', n + '.json')).get('criteria', {}):
         err(f'el logro {n} lo da el código pero no tiene el criterio "hecho"')
 if not os.path.exists(os.path.join(DATA, MOD, 'damage_type', 'torreta.json')):
     err('falta el tipo de daño torreta')
+for n in ('taladrador', 'escudero', 'dirigible', 'coloso_asedio'):
+    if not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'entities', n + '.json')):
+        err(f'falta el botín de {n}')
 
 # Ponder
 for sid in set(re.findall(r'addStoryBoard\("([a-z0-9_]+)"', todo)):

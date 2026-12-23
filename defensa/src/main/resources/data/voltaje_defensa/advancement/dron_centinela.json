@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:mando",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:hangar_dron"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.dron_centinela.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.dron_centinela.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hangar_dron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:hangar_dron"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hangar_dron"
+    ]
+  ]
+}

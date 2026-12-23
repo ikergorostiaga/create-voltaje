@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SSA",
+    "EXE",
+    "ABA"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:spyglass"
+    },
+    "E": {
+      "item": "create:precision_mechanism"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:torreta_francotiradora",
+    "count": 1
+  }
+}

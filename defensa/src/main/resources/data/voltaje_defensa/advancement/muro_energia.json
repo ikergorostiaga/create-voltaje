@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:muralla",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:poste_energia"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.muro_energia.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.muro_energia.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "poste_energia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:poste_energia"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "poste_energia"
+    ]
+  ]
+}

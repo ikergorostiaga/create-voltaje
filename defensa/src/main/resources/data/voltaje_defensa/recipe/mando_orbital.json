@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " N ",
+    "XTX",
+    "SBS"
+  ],
+  "key": {
+    "N": {
+      "item": "voltaje:antena"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "T": {
+      "item": "voltaje:tableta"
+    },
+    "S": {
+      "item": "voltaje_defensa:chatarra_asedio"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:mando_orbital",
+    "count": 1
+  }
+}

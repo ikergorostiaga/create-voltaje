@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:muralla",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:porton_blindado"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.porton.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.porton.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

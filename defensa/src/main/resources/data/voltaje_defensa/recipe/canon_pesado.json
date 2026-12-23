@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MMM",
+    "PTP",
+    "SXS"
+  ],
+  "key": {
+    "M": {
+      "item": "voltaje:bloque_acero"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "T": {
+      "item": "voltaje_defensa:torreta_mortero"
+    },
+    "S": {
+      "item": "voltaje_defensa:chatarra_asedio"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:canon_pesado",
+    "count": 1
+  }
+}

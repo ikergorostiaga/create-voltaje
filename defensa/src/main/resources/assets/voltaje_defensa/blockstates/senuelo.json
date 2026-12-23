@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/senuelo"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/senuelo_on"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:canon_pesado",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:mando_orbital"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.orbital.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.orbital.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

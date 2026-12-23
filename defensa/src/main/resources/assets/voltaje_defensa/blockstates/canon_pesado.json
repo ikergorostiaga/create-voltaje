@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/canon_pesado"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/canon_pesado_on"
+    }
+  }
+}

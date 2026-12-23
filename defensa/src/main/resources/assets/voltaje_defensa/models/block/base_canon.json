@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "voltaje_defensa:block/base_canon_top",
+    "side": "voltaje_defensa:block/base_canon_lado",
+    "bottom": "voltaje_defensa:block/acero_oscuro"
+  }
+}

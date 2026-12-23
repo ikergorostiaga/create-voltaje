@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HHH",
+    "ACA",
+    "AAA"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "voltaje:cable"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:base_canon",
+    "count": 3
+  }
+}

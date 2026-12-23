@@ -1,0 +1,340 @@
+{
+  "variants": {
+    "axis=x,fase=cerrado,pieza=0": {
+      "model": "voltaje_defensa:block/porton_blindado_0"
+    },
+    "axis=x,fase=mueve,pieza=0": {
+      "model": "voltaje_defensa:block/porton_blindado_0"
+    },
+    "axis=x,fase=abierto,pieza=0": {
+      "model": "voltaje_defensa:block/porton_blindado_0"
+    },
+    "axis=z,fase=cerrado,pieza=0": {
+      "model": "voltaje_defensa:block/porton_blindado_0",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=0": {
+      "model": "voltaje_defensa:block/porton_blindado_0",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=0": {
+      "model": "voltaje_defensa:block/porton_blindado_0",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=1": {
+      "model": "voltaje_defensa:block/porton_blindado_1"
+    },
+    "axis=x,fase=mueve,pieza=1": {
+      "model": "voltaje_defensa:block/porton_blindado_1"
+    },
+    "axis=x,fase=abierto,pieza=1": {
+      "model": "voltaje_defensa:block/porton_blindado_1"
+    },
+    "axis=z,fase=cerrado,pieza=1": {
+      "model": "voltaje_defensa:block/porton_blindado_1",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=1": {
+      "model": "voltaje_defensa:block/porton_blindado_1",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=1": {
+      "model": "voltaje_defensa:block/porton_blindado_1",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=2": {
+      "model": "voltaje_defensa:block/porton_blindado_2"
+    },
+    "axis=x,fase=mueve,pieza=2": {
+      "model": "voltaje_defensa:block/porton_blindado_2"
+    },
+    "axis=x,fase=abierto,pieza=2": {
+      "model": "voltaje_defensa:block/porton_blindado_2"
+    },
+    "axis=z,fase=cerrado,pieza=2": {
+      "model": "voltaje_defensa:block/porton_blindado_2",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=2": {
+      "model": "voltaje_defensa:block/porton_blindado_2",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=2": {
+      "model": "voltaje_defensa:block/porton_blindado_2",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=3": {
+      "model": "voltaje_defensa:block/porton_blindado_3"
+    },
+    "axis=x,fase=mueve,pieza=3": {
+      "model": "voltaje_defensa:block/porton_blindado_3"
+    },
+    "axis=x,fase=abierto,pieza=3": {
+      "model": "voltaje_defensa:block/porton_blindado_3"
+    },
+    "axis=z,fase=cerrado,pieza=3": {
+      "model": "voltaje_defensa:block/porton_blindado_3",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=3": {
+      "model": "voltaje_defensa:block/porton_blindado_3",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=3": {
+      "model": "voltaje_defensa:block/porton_blindado_3",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=4": {
+      "model": "voltaje_defensa:block/porton_blindado_4"
+    },
+    "axis=x,fase=mueve,pieza=4": {
+      "model": "voltaje_defensa:block/porton_blindado_4"
+    },
+    "axis=x,fase=abierto,pieza=4": {
+      "model": "voltaje_defensa:block/porton_blindado_4"
+    },
+    "axis=z,fase=cerrado,pieza=4": {
+      "model": "voltaje_defensa:block/porton_blindado_4",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=4": {
+      "model": "voltaje_defensa:block/porton_blindado_4",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=4": {
+      "model": "voltaje_defensa:block/porton_blindado_4",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=5": {
+      "model": "voltaje_defensa:block/porton_blindado_5"
+    },
+    "axis=x,fase=mueve,pieza=5": {
+      "model": "voltaje_defensa:block/porton_blindado_5"
+    },
+    "axis=x,fase=abierto,pieza=5": {
+      "model": "voltaje_defensa:block/porton_blindado_5"
+    },
+    "axis=z,fase=cerrado,pieza=5": {
+      "model": "voltaje_defensa:block/porton_blindado_5",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=5": {
+      "model": "voltaje_defensa:block/porton_blindado_5",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=5": {
+      "model": "voltaje_defensa:block/porton_blindado_5",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=6": {
+      "model": "voltaje_defensa:block/porton_blindado_6"
+    },
+    "axis=x,fase=mueve,pieza=6": {
+      "model": "voltaje_defensa:block/porton_blindado_6"
+    },
+    "axis=x,fase=abierto,pieza=6": {
+      "model": "voltaje_defensa:block/porton_blindado_6"
+    },
+    "axis=z,fase=cerrado,pieza=6": {
+      "model": "voltaje_defensa:block/porton_blindado_6",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=6": {
+      "model": "voltaje_defensa:block/porton_blindado_6",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=6": {
+      "model": "voltaje_defensa:block/porton_blindado_6",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=7": {
+      "model": "voltaje_defensa:block/porton_blindado_7"
+    },
+    "axis=x,fase=mueve,pieza=7": {
+      "model": "voltaje_defensa:block/porton_blindado_7"
+    },
+    "axis=x,fase=abierto,pieza=7": {
+      "model": "voltaje_defensa:block/porton_blindado_7"
+    },
+    "axis=z,fase=cerrado,pieza=7": {
+      "model": "voltaje_defensa:block/porton_blindado_7",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=7": {
+      "model": "voltaje_defensa:block/porton_blindado_7",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=7": {
+      "model": "voltaje_defensa:block/porton_blindado_7",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=8": {
+      "model": "voltaje_defensa:block/porton_blindado_8"
+    },
+    "axis=x,fase=mueve,pieza=8": {
+      "model": "voltaje_defensa:block/porton_blindado_8"
+    },
+    "axis=x,fase=abierto,pieza=8": {
+      "model": "voltaje_defensa:block/porton_blindado_8"
+    },
+    "axis=z,fase=cerrado,pieza=8": {
+      "model": "voltaje_defensa:block/porton_blindado_8",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=8": {
+      "model": "voltaje_defensa:block/porton_blindado_8",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=8": {
+      "model": "voltaje_defensa:block/porton_blindado_8",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=9": {
+      "model": "voltaje_defensa:block/porton_blindado_9"
+    },
+    "axis=x,fase=mueve,pieza=9": {
+      "model": "voltaje_defensa:block/porton_blindado_9"
+    },
+    "axis=x,fase=abierto,pieza=9": {
+      "model": "voltaje_defensa:block/porton_blindado_9"
+    },
+    "axis=z,fase=cerrado,pieza=9": {
+      "model": "voltaje_defensa:block/porton_blindado_9",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=9": {
+      "model": "voltaje_defensa:block/porton_blindado_9",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=9": {
+      "model": "voltaje_defensa:block/porton_blindado_9",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=10": {
+      "model": "voltaje_defensa:block/porton_blindado_10"
+    },
+    "axis=x,fase=mueve,pieza=10": {
+      "model": "voltaje_defensa:block/porton_blindado_10"
+    },
+    "axis=x,fase=abierto,pieza=10": {
+      "model": "voltaje_defensa:block/porton_blindado_10"
+    },
+    "axis=z,fase=cerrado,pieza=10": {
+      "model": "voltaje_defensa:block/porton_blindado_10",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=10": {
+      "model": "voltaje_defensa:block/porton_blindado_10",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=10": {
+      "model": "voltaje_defensa:block/porton_blindado_10",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=11": {
+      "model": "voltaje_defensa:block/porton_blindado_11"
+    },
+    "axis=x,fase=mueve,pieza=11": {
+      "model": "voltaje_defensa:block/porton_blindado_11"
+    },
+    "axis=x,fase=abierto,pieza=11": {
+      "model": "voltaje_defensa:block/porton_blindado_11"
+    },
+    "axis=z,fase=cerrado,pieza=11": {
+      "model": "voltaje_defensa:block/porton_blindado_11",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=11": {
+      "model": "voltaje_defensa:block/porton_blindado_11",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=11": {
+      "model": "voltaje_defensa:block/porton_blindado_11",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=12": {
+      "model": "voltaje_defensa:block/porton_blindado_12"
+    },
+    "axis=x,fase=mueve,pieza=12": {
+      "model": "voltaje_defensa:block/porton_blindado_12"
+    },
+    "axis=x,fase=abierto,pieza=12": {
+      "model": "voltaje_defensa:block/porton_blindado_12"
+    },
+    "axis=z,fase=cerrado,pieza=12": {
+      "model": "voltaje_defensa:block/porton_blindado_12",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=12": {
+      "model": "voltaje_defensa:block/porton_blindado_12",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=12": {
+      "model": "voltaje_defensa:block/porton_blindado_12",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=13": {
+      "model": "voltaje_defensa:block/porton_blindado_13"
+    },
+    "axis=x,fase=mueve,pieza=13": {
+      "model": "voltaje_defensa:block/porton_blindado_13"
+    },
+    "axis=x,fase=abierto,pieza=13": {
+      "model": "voltaje_defensa:block/porton_blindado_13"
+    },
+    "axis=z,fase=cerrado,pieza=13": {
+      "model": "voltaje_defensa:block/porton_blindado_13",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=13": {
+      "model": "voltaje_defensa:block/porton_blindado_13",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=13": {
+      "model": "voltaje_defensa:block/porton_blindado_13",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=14": {
+      "model": "voltaje_defensa:block/porton_blindado_14"
+    },
+    "axis=x,fase=mueve,pieza=14": {
+      "model": "voltaje_defensa:block/porton_blindado_14"
+    },
+    "axis=x,fase=abierto,pieza=14": {
+      "model": "voltaje_defensa:block/porton_blindado_14"
+    },
+    "axis=z,fase=cerrado,pieza=14": {
+      "model": "voltaje_defensa:block/porton_blindado_14",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=14": {
+      "model": "voltaje_defensa:block/porton_blindado_14",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=14": {
+      "model": "voltaje_defensa:block/porton_blindado_14",
+      "y": 90
+    },
+    "axis=x,fase=cerrado,pieza=15": {
+      "model": "voltaje_defensa:block/porton_blindado_15"
+    },
+    "axis=x,fase=mueve,pieza=15": {
+      "model": "voltaje_defensa:block/porton_blindado_15"
+    },
+    "axis=x,fase=abierto,pieza=15": {
+      "model": "voltaje_defensa:block/porton_blindado_15"
+    },
+    "axis=z,fase=cerrado,pieza=15": {
+      "model": "voltaje_defensa:block/porton_blindado_15",
+      "y": 90
+    },
+    "axis=z,fase=mueve,pieza=15": {
+      "model": "voltaje_defensa:block/porton_blindado_15",
+      "y": 90
+    },
+    "axis=z,fase=abierto,pieza=15": {
+      "model": "voltaje_defensa:block/porton_blindado_15",
+      "y": 90
+    }
+  }
+}

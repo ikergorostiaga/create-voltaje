@@ -24,6 +24,8 @@ public class DefensaPonderPlugin implements PonderPlugin {
 
         h.forComponents(DefensaBlocks.NUCLEO, DefensaItems.CHATARRA_ASEDIO)
                 .addStoryBoard("nucleo_base", DefensaPonderScenes::nucleo);
+        h.forComponents(DefensaBlocks.NUCLEO, DefensaItems.HUEVO_COLOSO, DefensaItems.HUEVO_TALADRADOR, DefensaItems.HUEVO_ESCUDERO, DefensaItems.HUEVO_DIRIGIBLE)
+                .addStoryBoard("enemigos", DefensaPonderScenes::enemigos);
         h.forComponents(DefensaBlocks.AMETRALLADORA, DefensaItems.BALAS, DefensaItems.MEJORA_DANO)
                 .addStoryBoard("torreta_ametralladora", DefensaPonderScenes::ametralladora);
         h.forComponents(DefensaBlocks.LANZALLAMAS)
@@ -46,5 +48,27 @@ public class DefensaPonderPlugin implements PonderPlugin {
                 .addStoryBoard("centro_mando", DefensaPonderScenes::mando);
         h.forComponents(DefensaBlocks.FABRICA)
                 .addStoryBoard("fabrica_municion", DefensaPonderScenes::fabrica);
+        h.forComponents(DefensaBlocks.FRANCOTIRADORA, DefensaItems.BALA_PERFORANTE)
+                .addStoryBoard("torreta_francotiradora", DefensaPonderScenes::francotiradora);
+        h.forComponents(DefensaBlocks.SONICA)
+                .addStoryBoard("torreta_sonica", DefensaPonderScenes::sonica);
+        h.forComponents(DefensaBlocks.REPARADORA)
+                .addStoryBoard("torreta_reparadora", DefensaPonderScenes::reparadora);
+        h.forComponents(DefensaBlocks.TRIPULADA)
+                .addStoryBoard("torreta_tripulada", DefensaPonderScenes::tripulada);
+        h.forComponents(DefensaBlocks.CANON_PESADO, DefensaBlocks.BASE_CANON, DefensaItems.OBUS)
+                .addStoryBoard("canon_pesado", DefensaPonderScenes::canon);
+        h.forComponents(DefensaItems.MANDO_ORBITAL)
+                .addStoryBoard("mando_orbital", DefensaPonderScenes::orbital);
+        h.forComponents(DefensaBlocks.POSTE_ENERGIA)
+                .addStoryBoard("poste_energia", DefensaPonderScenes::campo);
+        h.forComponents(DefensaBlocks.PORTON)
+                .addStoryBoard("porton_blindado", DefensaPonderScenes::porton);
+        h.forComponents(DefensaBlocks.PINCHOS)
+                .addStoryBoard("pinchos_electricos", DefensaPonderScenes::pinchos);
+        h.forComponents(DefensaBlocks.HANGAR_DRON)
+                .addStoryBoard("hangar_dron", DefensaPonderScenes::dron);
+        h.forComponents(DefensaBlocks.SENUELO)
+                .addStoryBoard("senuelo", DefensaPonderScenes::senuelo);
     }
 }

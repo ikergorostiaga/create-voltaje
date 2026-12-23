@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HDH",
+    "XCX",
+    "ABA"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "D": {
+      "item": "voltaje:dron"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "voltaje:torreta_laser"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:hangar_dron",
+    "count": 1
+  }
+}

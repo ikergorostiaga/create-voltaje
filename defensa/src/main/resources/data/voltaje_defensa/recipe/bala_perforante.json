@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "A",
+    "G",
+    "L"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "L": {
+      "item": "create:brass_sheet"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:bala_perforante",
+    "count": 2
+  }
+}

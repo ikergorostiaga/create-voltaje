@@ -30,13 +30,16 @@ def propio(*nombres):
 
 # ------------------------------------------------------------ daño de las torretas
 escribir(f'{MOD}/damage_type/torreta.json', {'message_id': 'torreta', 'scaling': 'never', 'exhaustion': 0.0})
-etiqueta('minecraft/tags/damage_type/no_knockback.json', propio('torreta'))
+escribir(f'{MOD}/damage_type/perforante.json', {'message_id': 'perforante', 'scaling': 'never', 'exhaustion': 0.0})
+etiqueta('minecraft/tags/damage_type/no_knockback.json', propio('torreta', 'perforante'))
+etiqueta('minecraft/tags/damage_type/bypasses_armor.json', propio('perforante'))
 
 # ------------------------------------------------------------ botín
 TORRETAS = ['torreta_ametralladora', 'torreta_lanzallamas', 'torreta_mortero', 'torreta_criogenica', 'torreta_antiaerea']
+NUEVAS = ['torreta_francotiradora', 'torreta_sonica', 'torreta_reparadora', 'torreta_tripulada', 'canon_pesado']
 MINAS = ['mina_explosiva', 'mina_electrica', 'mina_humo']
-MAQUINAS = ['nucleo_base', 'radar_base', 'centro_mando', 'fabrica_municion'] + TORRETAS
-NORMALES = MAQUINAS + ['muro_blindado', 'alambrada_electrica'] + MINAS
+MAQUINAS = ['nucleo_base', 'radar_base', 'centro_mando', 'fabrica_municion', 'hangar_dron', 'senuelo', 'poste_energia', 'pinchos_electricos', 'base_canon'] + TORRETAS + NUEVAS
+NORMALES = MAQUINAS + ['muro_blindado', 'alambrada_electrica', 'porton_blindado'] + MINAS
 SOBREVIVE = [{'condition': 'minecraft:survives_explosion'}]
 
 
@@ -60,13 +63,25 @@ escribir(f'{MOD}/loot_table/entities/coloso_asedio.json', {'type': 'minecraft:en
     {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:mejora_dano'}]},
     {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'voltaje:lingote_acero', 'functions': cantidad(4, 8)}]}]})
 
+escribir(f'{MOD}/loot_table/entities/dirigible.json', {'type': 'minecraft:entity', 'pools': [
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:chatarra_asedio', 'functions': cantidad(12, 20)}]},
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:mejora_dano', 'functions': cantidad(1, 2)}]},
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:obus', 'functions': cantidad(4, 8)}]},
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'voltaje:lingote_acero', 'functions': cantidad(8, 14)}]}]})
+escribir(f'{MOD}/loot_table/entities/taladrador.json', {'type': 'minecraft:entity', 'pools': [
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:iron_ingot', 'functions': cantidad(0, 2)}]},
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:chatarra_asedio', 'functions': cantidad(0, 1)}]}]})
+escribir(f'{MOD}/loot_table/entities/escudero.json', {'type': 'minecraft:entity', 'pools': [
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'voltaje:lingote_acero', 'functions': cantidad(0, 2)}]},
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'voltaje:circuito', 'functions': cantidad(0, 1)}]}]})
+
 # ------------------------------------------------------------ etiquetas
 etiqueta('minecraft/tags/block/mineable/pickaxe.json', propio(*NORMALES, 'puerta_blindada'))
-etiqueta('minecraft/tags/block/needs_iron_tool.json', propio('muro_blindado', 'puerta_blindada', 'nucleo_base', *TORRETAS))
+etiqueta('minecraft/tags/block/needs_iron_tool.json', propio('muro_blindado', 'puerta_blindada', 'nucleo_base', 'porton_blindado', *TORRETAS, *NUEVAS))
 etiqueta('minecraft/tags/block/doors.json', propio('puerta_blindada'))
 etiqueta('minecraft/tags/item/doors.json', propio('puerta_blindada'))
 # así el matadero de Voltaje y otros mods lo tratan como un jefe
-etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio'))
+etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio', 'dirigible'))
 
 
 # ------------------------------------------------------------ recetas
@@ -105,6 +120,24 @@ forma('proyectil_mortero', ['IG', 'GI'], {'I': HI, 'G': POL}, 'equipment', 2)
 forma('misil', [' A ', 'GXG'], {'A': ACE, 'G': POL, 'X': CIR}, 'equipment')
 forma('mejora_dano', ['SCS', 'CMC', 'SCS'], {'S': LAT, 'C': f'{MOD}:chatarra_asedio', 'M': 'create:precision_mechanism'}, 'misc')
 
+# 0.2.0
+forma('torreta_francotiradora', ['SSA', 'EXE', 'ABA'], {'S': 'minecraft:spyglass', 'E': 'create:precision_mechanism', 'X': CIR, 'A': ACE, 'B': BOB})
+forma('torreta_sonica', ['ANA', 'NXN', 'ABA'], {'N': 'minecraft:note_block', 'X': CIR, 'A': ACE, 'B': BOB})
+forma('torreta_reparadora', [' G ', 'LXL', 'ABA'], {'G': 'minecraft:golden_apple', 'L': 'create:brass_hand', 'X': CIR, 'A': ACE, 'B': BOB})
+forma('torreta_tripulada', ['T T', 'EXE', 'ABA'], {'T': f'{MOD}:torreta_ametralladora', 'E': 'create:cogwheel', 'X': 'minecraft:saddle', 'A': ACE, 'B': BOB})
+forma('base_canon', ['HHH', 'ACA', 'AAA'], {'H': HIE, 'C': CAB, 'A': ACE}, n=3)
+forma('canon_pesado', ['MMM', 'PTP', 'SXS'], {'M': 'voltaje:bloque_acero', 'P': 'create:precision_mechanism', 'T': f'{MOD}:torreta_mortero',
+                                              'S': f'{MOD}:chatarra_asedio', 'X': CIR})
+forma('mando_orbital', [' N ', 'XTX', 'SBS'], {'N': 'voltaje:antena', 'X': CIR, 'T': 'voltaje:tableta', 'S': f'{MOD}:chatarra_asedio',
+                                               'B': 'voltaje:bateria_portatil'}, 'equipment')
+forma('poste_energia', ['AGA', 'AVA', 'AXA'], {'G': 'minecraft:amethyst_shard', 'V': 'voltaje:valla_electrica', 'X': CIR, 'A': ACE}, n=2)
+forma('porton_blindado', ['HAH', 'HEH', 'HAH'], {'H': HIE, 'A': ACE, 'E': 'create:cogwheel'}, n=6)
+forma('pinchos_electricos', ['SSS', 'HCH', 'HPH'], {'S': 'minecraft:pointed_dripstone', 'H': HIE, 'C': CAB, 'P': 'minecraft:piston'}, n=3)
+forma('hangar_dron', ['HDH', 'XCX', 'ABA'], {'H': HIE, 'D': 'voltaje:dron', 'X': CIR, 'C': 'voltaje:torreta_laser', 'A': ACE, 'B': BAT})
+forma('senuelo', [' G ', 'LXL', 'ABA'], {'G': 'minecraft:armor_stand', 'L': 'minecraft:amethyst_shard', 'X': CIR, 'A': ACE, 'B': BOB})
+forma('bala_perforante', ['A', 'G', 'L'], {'A': ACE, 'G': POL, 'L': LAT}, 'equipment', 2)
+forma('obus', [' A ', 'GGG', ' L '], {'A': ACE, 'G': POL, 'L': LAT}, 'equipment')
+
 # ------------------------------------------------------------ logros
 TIENE = 'tiene'
 LOGROS = [
@@ -133,6 +166,25 @@ LOGROS = [
      ('Fabrica un radar de base', 'Craft a base radar'), ['radar_base']),
     ('mando', 'radar', 'centro_mando', 'goal', ('Mi general', 'Yes, General'),
      ('Fabrica un centro de mando', 'Craft a command center'), ['centro_mando']),
+    # 0.2.0
+    ('dirigible', 'coloso', 'dirigible_spawn_egg', 'challenge', ('Se acabó el vuelo', 'Flight Cancelled'),
+     ('Derriba un Dirigible de guerra', 'Shoot down a War Airship'), None),
+    ('francotiradora', 'fabrica', 'torreta_francotiradora', 'task', ('Un disparo, una baja', 'One Shot, One Kill'),
+     ('Fabrica una torreta francotiradora', 'Craft a sniper turret'), ['torreta_francotiradora']),
+    ('tripulada', 'root', 'torreta_tripulada', 'task', ('Ya lo hago yo', "I'll Do It Myself"),
+     ('Fabrica una torreta tripulada', 'Craft a manned turret'), ['torreta_tripulada']),
+    ('canon_pesado', 'mejora_dano', 'canon_pesado', 'goal', ('Pegando fuerte', 'Big Bang'),
+     ('Fabrica el cañón pesado y sus nueve bases', 'Craft the heavy cannon and its base blocks'), ['canon_pesado', 'base_canon']),
+    ('orbital', 'canon_pesado', 'mando_orbital', 'challenge', ('Desde el cielo', 'From Above'),
+     ('Dispara un rayo orbital', 'Fire an orbital strike'), None),
+    ('porton', 'muralla', 'porton_blindado', 'task', ('¡Abrid las puertas!', 'Open the Gates!'),
+     ('Abre un portón blindado de 3x3 o más', 'Open an armored gate of 3x3 or more'), None),
+    ('muro_energia', 'muralla', 'poste_energia', 'task', ('Campo de fuerza', 'Force Field'),
+     ('Fabrica postes de energía', 'Craft energy posts'), ['poste_energia']),
+    ('dron_centinela', 'mando', 'hangar_dron', 'goal', ('El ojo que todo lo ve', 'Eye in the Sky'),
+     ('Fabrica el hangar del dron centinela', 'Craft the sentry drone hangar'), ['hangar_dron']),
+    ('senuelo', 'minas', 'senuelo', 'task', ('Por aquí, tontos', 'Over Here, Fools'),
+     ('Fabrica un señuelo', 'Craft a decoy'), ['senuelo']),
 ]
 
 
@@ -179,6 +231,32 @@ NOMBRES = {
     'block.mina_explosiva': ('Mina explosiva', 'Explosive Mine'),
     'block.mina_humo': ('Mina de humo', 'Smoke Mine'),
     'block.mina_electrica': ('Mina eléctrica', 'Shock Mine'),
+    'block.torreta_francotiradora': ('Torreta francotiradora', 'Sniper Turret'),
+    'block.torreta_sonica': ('Torreta sónica', 'Sonic Turret'),
+    'block.torreta_reparadora': ('Torreta reparadora', 'Repair Turret'),
+    'block.torreta_tripulada': ('Torreta tripulada', 'Manned Turret'),
+    'block.canon_pesado': ('Cañón pesado', 'Heavy Cannon'),
+    'block.base_canon': ('Base del cañón pesado', 'Heavy Cannon Base'),
+    'block.poste_energia': ('Poste de energía', 'Energy Post'),
+    'block.campo_energia': ('Campo de energía', 'Energy Field'),
+    'block.porton_blindado': ('Portón blindado', 'Armored Gate'),
+    'block.pinchos_electricos': ('Pinchos eléctricos', 'Electric Spikes'),
+    'block.hangar_dron': ('Hangar del dron centinela', 'Sentry Drone Hangar'),
+    'block.senuelo': ('Señuelo', 'Decoy'),
+    'item.bala_perforante': ('Balas perforantes', 'Piercing Rounds'),
+    'item.obus': ('Obús', 'Heavy Shell'),
+    'item.mando_orbital': ('Mando orbital', 'Orbital Remote'),
+    'item.taladrador_spawn_egg': ('Generar Taladrador', 'Driller Spawn Egg'),
+    'item.escudero_spawn_egg': ('Generar Escudero', 'Shieldbearer Spawn Egg'),
+    'item.dirigible_spawn_egg': ('Generar Dirigible de guerra', 'War Airship Spawn Egg'),
+    'entity.taladrador': ('Taladrador', 'Driller'),
+    'entity.escudero': ('Escudero', 'Shieldbearer'),
+    'entity.dirigible': ('Dirigible de guerra', 'War Airship'),
+    'entity.dron_centinela': ('Dron centinela', 'Sentry Drone'),
+    'entity.asiento_torreta': ('Torreta tripulada', 'Manned Turret'),
+    'entity.rayo_orbital': ('Rayo orbital', 'Orbital Beam'),
+    'entity.obus': ('Obús', 'Heavy Shell'),
+    'entity.bomba_dirigible': ('Bomba del Dirigible', 'Airship Bomb'),
     'item.balas': ('Caja de balas', 'Bullet Box'),
     'item.proyectil_mortero': ('Proyectil de mortero', 'Mortar Shell'),
     'item.misil': ('Misil', 'Missile'),
@@ -197,6 +275,23 @@ NOMBRES = {
     'subtitles.nucleo_golpe': ('Golpean el núcleo', 'Core is hit'),
     'subtitles.calambre': ('Descarga eléctrica', 'Electric shock'),
     'subtitles.mina_humo': ('Humo a presión', 'Smoke hisses'),
+    'subtitles.francotiradora': ('Una francotiradora dispara', 'Sniper fires'),
+    'subtitles.sonica': ('Onda sónica', 'Sonic wave'),
+    'subtitles.reparadora': ('Una reparadora trabaja', 'Repair beam hums'),
+    'subtitles.tripulada': ('Una torreta tripulada dispara', 'Manned turret fires'),
+    'subtitles.canon_pesado': ('Un cañón pesado retumba', 'Heavy cannon booms'),
+    'subtitles.rayo_orbital': ('Rayo desde el cielo', 'Orbital beam strikes'),
+    'subtitles.campo_energia': ('Campo de energía', 'Energy field hums'),
+    'subtitles.porton': ('Un portón se mueve', 'Armored gate moves'),
+    'subtitles.pinchos': ('Saltan los pinchos', 'Spikes pop out'),
+    'subtitles.dron_laser': ('Un dron dispara', 'Drone zaps'),
+    'subtitles.taladro': ('Un taladro muerde la pared', 'Drill grinds'),
+    'subtitles.burbuja': ('Un golpe rebota en la burbuja', 'Shot bounces off a bubble'),
+    'subtitles.bomba_cae': ('Cae una bomba', 'Bomb falls'),
+    'subtitles.dirigible': ('Suena la sirena de un Dirigible', 'Airship horn'),
+    'death.attack.perforante': ('A %1$s le acertaron desde muy lejos', '%1$s was shot from very far away'),
+    'death.attack.perforante.player': ('A %1$s le acertaron desde muy lejos mientras huía de %2$s',
+                                       '%1$s was shot from very far away while trying to escape %2$s'),
     'death.attack.torreta': ('%1$s se acercó demasiado a una torreta', '%1$s got too close to a turret'),
     'death.attack.torreta.player': ('%1$s se acercó demasiado a una torreta mientras huía de %2$s',
                                     '%1$s got too close to a turret while trying to escape %2$s'),
@@ -211,7 +306,7 @@ INGLES = {
     'nucleo_base': ('Defending your base with the Core', [
         'The Base Core attracts waves of enemies. Place it in the middle of what you want to defend',
         'On its screen you choose whether they come on their own every night, or start one right away. A redstone pulse works too',
-        'Enemies arrive from about 30 blocks away and go for it. Each wave is tougher, and every 5 waves a Colossus comes',
+        'Enemies arrive from about 30 blocks away and go for it. Each wave is tougher, and every 5 waves a boss comes',
         'If they take all its health you lose and the next wave drops one level. The core itself never breaks',
         'With energy it heals itself. Defeat them all and it leaves the loot on top: steel, siege scrap, experience...']),
     'torreta_ametralladora': ('How turrets work', [
@@ -260,6 +355,57 @@ INGLES = {
         'The Ammo Factory makes bullets, shells or missiles. Choose which with the arrows on its screen',
         'The same materials give many more than by hand. You can feed it iron and gunpowder with tubes or hoppers',
         'What it makes goes to the chest or tube next to it: with tubes you can reach every turret']),
+    'torreta_francotiradora': ('Hitting from far away with the Sniper Turret', [
+        'The Sniper uses piercing rounds and reaches 80 blocks. Place it at the highest point of your base',
+        'It does huge damage and goes through armor, but it only fires every 5 seconds',
+        'It always picks the enemy with the most health: perfect against bosses and Shieldbearers']),
+    'torreta_sonica': ('Pushing enemies with the Sonic Turret', [
+        'The Sonic Turret fires a wave that pushes back every enemy in front of it',
+        'It does little damage and uses no ammo, only energy: 400 FE per wave. It reaches 10 blocks',
+        'Use it to throw them into a pit, or back onto the spikes and mines again and again']),
+    'torreta_reparadora': ('Walls always whole with the Repair Turret', [
+        'The Repair Turret does not attack: it looks for cracked armored walls within 12 blocks and fixes them',
+        'It also heals you, your team, your pets and iron golems: one heart per second',
+        'On its screen you choose whether it does both things or just one. It uses 500 FE each time']),
+    'torreta_tripulada': ('Shooting yourself with the Manned Turret', [
+        'Right-click to sit down. You aim by looking and fire by holding left click',
+        'It uses bullet boxes and energy. If it runs out, it takes the ones in your inventory',
+        'Sneak to get off. Sneak and right-click to open its screen and load it']),
+    'canon_pesado': ('Building the Heavy Cannon', [
+        'The Heavy Cannon needs a 3x3 platform of cannon bases',
+        'Place the cannon on the middle base and they all join into a single machine',
+        'Energy and shells can go in through any of the nine bases',
+        'It fires every 6 seconds up to 64 blocks away and prefers bosses. The explosion breaks nothing',
+        'It cannot hit what is closer than 7 blocks: protect it with other turrets']),
+    'mando_orbital': ('Shooting from space with the Orbital Remote', [
+        'First launch a satellite with the rocket from Voltaje, and charge the remote: each shot uses 250,000 FE',
+        'Right-click while looking at the spot, up to 160 blocks away. You have two seconds to get clear',
+        'The beam lasts three seconds and slowly chases enemies. It breaks no blocks and does not hurt players']),
+    'poste_energia': ('Closing the way with the Energy Wall', [
+        'Place two energy posts facing each other, 10 blocks apart or less',
+        'With energy a field appears between them. Stack more posts to make it taller',
+        'Enemies and their arrows cannot pass, and get shocked if they touch it. You and your turrets can',
+        'A redstone signal on a post turns it off. The Colossus cannot break it, but its blows drain energy']),
+    'porton_blindado': ('A big entrance with the Armored Gate', [
+        'Place armored gates in a rectangle: 2 to 5 blocks tall and up to 5 wide',
+        'Right-click or give it a redstone signal and it all goes up. The top row does not move: the rest is stored there',
+        'When it comes down it pushes aside anyone below, and also hurts monsters. Explosions do not break it']),
+    'pinchos_electricos': ('A floor with a surprise: Electric Spikes', [
+        'Electric Spikes are a floor block. With energy, they pop out when a monster steps on them',
+        'They hurt quite a lot and leave it almost stopped. They use 150 FE each time',
+        'Touching ones share energy. You and your animals can walk on them safely']),
+    'hangar_dron': ('Air watch with the Sentry Drone', [
+        'Give the Hangar energy and it brings out its Sentry Drone by itself',
+        'It circles around and attacks the enemies it sees with its laser, flying ones too',
+        'When its battery is low it goes back to recharge. Right-click the hangar to call it home']),
+    'senuelo': ('Fooling enemies with the Decoy', [
+        'The Decoy projects a person made of light. Enemies within 24 blocks go for it instead of you',
+        'It does not break, but each hit drains energy. When it runs out, it turns off',
+        'Surround it with mines, spikes and turrets. Bosses are not fooled']),
+    'enemigos': ('The special enemies in the waves', [
+        'The Driller comes from wave 7. It goes in a straight line and drills through everything, walls included',
+        'The Shieldbearer, from wave 9, stops shots with its bubble. The Sniper goes through it',
+        'Every 5 waves a boss comes: first a Colossus, then the War Airship, which bombs from the air']),
 }
 java = open(os.path.join(JAVA, 'ponder', 'DefensaPonderScenes.java'), encoding='utf-8').read()
 escenas = re.findall(r'scene\.title\("([a-z0-9_]+)", "([^"]*)"\);(.*?)\n    }\n', java, re.S)

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "pieza=0": {
+      "model": "voltaje_defensa:block/base_canon_0"
+    },
+    "pieza=1": {
+      "model": "voltaje_defensa:block/base_canon_1"
+    },
+    "pieza=2": {
+      "model": "voltaje_defensa:block/base_canon_2"
+    },
+    "pieza=3": {
+      "model": "voltaje_defensa:block/base_canon_3"
+    },
+    "pieza=4": {
+      "model": "voltaje_defensa:block/base_canon_4"
+    },
+    "pieza=5": {
+      "model": "voltaje_defensa:block/base_canon_5"
+    },
+    "pieza=6": {
+      "model": "voltaje_defensa:block/base_canon_6"
+    },
+    "pieza=7": {
+      "model": "voltaje_defensa:block/base_canon_7"
+    },
+    "pieza=8": {
+      "model": "voltaje_defensa:block/base_canon_8"
+    },
+    "pieza=9": {
+      "model": "voltaje_defensa:block/base_canon"
+    }
+  }
+}

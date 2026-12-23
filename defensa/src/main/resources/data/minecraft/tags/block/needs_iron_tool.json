@@ -3,10 +3,16 @@
     "voltaje_defensa:muro_blindado",
     "voltaje_defensa:puerta_blindada",
     "voltaje_defensa:nucleo_base",
+    "voltaje_defensa:porton_blindado",
     "voltaje_defensa:torreta_ametralladora",
     "voltaje_defensa:torreta_lanzallamas",
     "voltaje_defensa:torreta_mortero",
     "voltaje_defensa:torreta_criogenica",
-    "voltaje_defensa:torreta_antiaerea"
+    "voltaje_defensa:torreta_antiaerea",
+    "voltaje_defensa:torreta_francotiradora",
+    "voltaje_defensa:torreta_sonica",
+    "voltaje_defensa:torreta_reparadora",
+    "voltaje_defensa:torreta_tripulada",
+    "voltaje_defensa:canon_pesado"
   ]
 }

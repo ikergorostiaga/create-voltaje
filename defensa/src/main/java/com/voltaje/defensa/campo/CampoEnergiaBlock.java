@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
@@ -36,16 +37,19 @@ public class CampoEnergiaBlock extends Block {
     /** Por dónde se extiende (la línea que une los dos postes). */
     public static final EnumProperty<Direction.Axis> EJE = BlockStateProperties.HORIZONTAL_AXIS;
 
+    /** 1: el lado oeste (o norte) toca un poste. 2: el este (o sur). El dibujo se alarga hasta el poste, que es más fino. */
+    public static final IntegerProperty TOPE = IntegerProperty.create("tope", 0, 3);
+
     private static final VoxelShape FORMA_X = Block.box(0, 0, 6, 16, 16, 10), FORMA_Z = Block.box(6, 0, 0, 10, 16, 16);
 
     public CampoEnergiaBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(EJE, Direction.Axis.X));
+        registerDefaultState(defaultBlockState().setValue(EJE, Direction.Axis.X).setValue(TOPE, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(EJE);
+        builder.add(EJE, TOPE);
     }
 
     /** No se puede señalar: los clics pasan a través. */

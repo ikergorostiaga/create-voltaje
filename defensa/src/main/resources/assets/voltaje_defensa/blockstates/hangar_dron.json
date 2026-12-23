@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/hangar_dron"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/hangar_dron_on"
+    }
+  }
+}

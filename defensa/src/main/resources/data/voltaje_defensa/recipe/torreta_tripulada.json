@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "T T",
+    "EXE",
+    "ABA"
+  ],
+  "key": {
+    "T": {
+      "item": "voltaje_defensa:torreta_ametralladora"
+    },
+    "E": {
+      "item": "create:cogwheel"
+    },
+    "X": {
+      "item": "minecraft:saddle"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:torreta_tripulada",
+    "count": 1
+  }
+}

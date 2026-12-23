@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "south": "voltaje_defensa:block/base_canon_lado_1",
+    "north": "voltaje_defensa:block/base_canon_lado_1",
+    "west": "voltaje_defensa:block/base_canon_lado_0",
+    "east": "voltaje_defensa:block/base_canon_lado_2",
+    "up": "voltaje_defensa:block/base_canon_top_1",
+    "down": "voltaje_defensa:block/acero_oscuro",
+    "particle": "voltaje_defensa:block/acero"
+  }
+}

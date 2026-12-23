@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HAH",
+    "HEH",
+    "HAH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "E": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:porton_blindado",
+    "count": 6
+  }
+}

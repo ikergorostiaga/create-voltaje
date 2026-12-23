@@ -42,4 +42,29 @@ e10.build('radar_base', 3, {(2, 1, 3): bat('north'), (2, 1, 2): d('radar_base'),
 e10.build('centro_mando', 3, {(2, 1, 4): bat('north'), (2, 1, 3): d('centro_mando'), (1, 1, 1): d('torreta_ametralladora'),
                               (3, 1, 1): d('torreta_mortero')})
 e10.build('fabrica_municion', 3, {(2, 1, 3): bat('north'), (2, 1, 2): d('fabrica_municion'), (3, 1, 2): cofre('west')})
+
+# ------------------------------------------------------------ 0.2.0
+for t in ('torreta_francotiradora', 'torreta_sonica', 'torreta_tripulada', 'hangar_dron', 'senuelo'):
+    e10.build(t, 4 if t != 'torreta_tripulada' else 5, {(2, 1, 3): bat('north'), (2, 1, 2): d(t)})
+b = {(3, 1, 4): bat('north'), (3, 1, 3): d('torreta_reparadora')}
+for x in range(3):
+    for y in (1, 2):
+        b[(x, y, 1)] = ('voltaje_defensa:muro_blindado', {'grietas': '3' if (x, y) == (1, 1) else '0'})
+e10.build('torreta_reparadora', 4, b)
+b = {(1 + i % 3, 1, 1 + i // 3): ('voltaje_defensa:base_canon', {'pieza': '9'}) for i in range(9)}
+b[(2, 2, 2)] = d('canon_pesado'); b[(2, 1, 4)] = bat('north')
+e10.build('canon_pesado', 6, b)
+e10.build('mando_orbital', 6, {})
+e10.build('enemigos', 4, {})
+e10.build('poste_energia', 4, {**{(x, y, 2): d('poste_energia') for x in (0, 4) for y in (1, 2)}, (4, 1, 3): bat('north')})
+b = {}
+for x in range(5):
+    for y in (1, 2, 3, 4):
+        if x in (0, 4) or y == 4:
+            b[(x, y, 2)] = muro
+        else:
+            p = (1 if x > 1 else 0) | (2 if x < 3 else 0) | (4 if y > 1 else 0) | (8 if y < 3 else 0)
+            b[(x, y, 2)] = ('voltaje_defensa:porton_blindado', {'axis': 'x', 'fase': 'cerrado', 'pieza': str(p)})
+e10.build('porton_blindado', 5, b)
+e10.build('pinchos_electricos', 4, {(2, 1, 3): bat('north'), **{(x, 1, 2): d('pinchos_electricos') for x in (1, 2, 3)}})
 print('ok', len(os.listdir(SALIDA)))

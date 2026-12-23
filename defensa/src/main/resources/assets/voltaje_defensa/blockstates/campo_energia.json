@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "axis=x,tope=0": {
+      "model": "voltaje_defensa:block/campo_energia_0"
+    },
+    "axis=x,tope=1": {
+      "model": "voltaje_defensa:block/campo_energia_1"
+    },
+    "axis=x,tope=2": {
+      "model": "voltaje_defensa:block/campo_energia_2"
+    },
+    "axis=x,tope=3": {
+      "model": "voltaje_defensa:block/campo_energia_3"
+    },
+    "axis=z,tope=0": {
+      "model": "voltaje_defensa:block/campo_energia_0",
+      "y": 90
+    },
+    "axis=z,tope=1": {
+      "model": "voltaje_defensa:block/campo_energia_1",
+      "y": 90
+    },
+    "axis=z,tope=2": {
+      "model": "voltaje_defensa:block/campo_energia_2",
+      "y": 90
+    },
+    "axis=z,tope=3": {
+      "model": "voltaje_defensa:block/campo_energia_3",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "acero": "voltaje_defensa:block/acero",
+    "osc": "voltaje_defensa:block/acero_oscuro",
+    "graf": "voltaje_defensa:block/grafito",
+    "tubo": "voltaje_defensa:block/tubo",
+    "tubo_a": "voltaje_defensa:block/tubo_acero",
+    "aviso": "voltaje_defensa:block/aviso",
+    "boca": "voltaje_defensa:block/boca",
+    "laton": "voltaje_defensa:block/laton",
+    "m": "voltaje:block/marco",
+    "particle": "voltaje_defensa:block/porton_blindado_15",
+    "s": "voltaje_defensa:block/porton_blindado_7",
+    "n": "voltaje_defensa:block/porton_blindado_7"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        4
+      ],
+      "to": [
+        16,
+        16,
+        12
+      ],
+      "faces": {
+        "south": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#n",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#osc",
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#osc",
+          "uv": [
+            4,
+            0,
+            12,
+            16
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#osc",
+          "uv": [
+            0,
+            4,
+            16,
+            12
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#osc",
+          "uv": [
+            0,
+            4,
+            16,
+            12
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

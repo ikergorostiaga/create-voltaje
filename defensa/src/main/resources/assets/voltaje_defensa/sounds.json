@@ -79,5 +79,131 @@
       }
     ],
     "subtitle": "subtitles.voltaje_defensa.mina_humo"
+  },
+  "francotiradora": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:francotiradora",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.francotiradora"
+  },
+  "sonica": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:sonica",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.sonica"
+  },
+  "reparadora": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:reparadora",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.reparadora"
+  },
+  "tripulada": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:tripulada",
+        "attenuation_distance": 56
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.tripulada"
+  },
+  "canon_pesado": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:canon_pesado",
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.canon_pesado"
+  },
+  "rayo_orbital": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:rayo_orbital",
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.rayo_orbital"
+  },
+  "campo_energia": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:campo_energia",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.campo_energia"
+  },
+  "porton": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:porton",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.porton"
+  },
+  "pinchos": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:pinchos",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.pinchos"
+  },
+  "dron_laser": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:dron_laser",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.dron_laser"
+  },
+  "taladro": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:taladro",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.taladro"
+  },
+  "burbuja": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:burbuja",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.burbuja"
+  },
+  "bomba_cae": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:bomba_cae",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.bomba_cae"
+  },
+  "dirigible": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:dirigible",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.dirigible"
   }
 }

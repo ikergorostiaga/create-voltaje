@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/pinchos_electricos"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/pinchos_electricos_on"
+    }
+  }
+}

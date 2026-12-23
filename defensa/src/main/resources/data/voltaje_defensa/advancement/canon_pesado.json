@@ -1,0 +1,48 @@
+{
+  "parent": "voltaje_defensa:mejora_dano",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:canon_pesado"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.canon_pesado.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.canon_pesado.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "canon_pesado": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:canon_pesado"
+          }
+        ]
+      }
+    },
+    "base_canon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:base_canon"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "canon_pesado"
+    ],
+    [
+      "base_canon"
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/torreta_francotiradora"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/torreta_francotiradora_on"
+    }
+  }
+}

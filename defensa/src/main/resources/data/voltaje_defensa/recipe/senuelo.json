@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " G ",
+    "LXL",
+    "ABA"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:armor_stand"
+    },
+    "L": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:senuelo",
+    "count": 1
+  }
+}

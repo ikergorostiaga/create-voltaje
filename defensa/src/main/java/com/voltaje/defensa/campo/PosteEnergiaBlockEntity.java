@@ -120,11 +120,12 @@ public class PosteEnergiaBlockEntity extends SmartBlockEntity implements IHaveGo
         otro.repartir(this);
         boolean on = energy.getEnergyStored() + otro.energy.getEnergyStored() > n * COSTE * CADA * 2
                 && !level.hasNeighborSignal(worldPosition) && !level.hasNeighborSignal(otro.worldPosition);
-        BlockState campoSt = DefensaBlocks.CAMPO_ENERGIA.get().defaultBlockState().setValue(CampoEnergiaBlock.EJE, d.getAxis());
+        BlockState trozo = DefensaBlocks.CAMPO_ENERGIA.get().defaultBlockState().setValue(CampoEnergiaBlock.EJE, d.getAxis());
         boolean habia = level.getBlockState(worldPosition.relative(d)).is(DefensaBlocks.CAMPO_ENERGIA.get());
         for (int i = 1; i <= n; i++) {
             BlockPos p = worldPosition.relative(d, i);
             BlockState st = level.getBlockState(p);
+            BlockState campoSt = trozo.setValue(CampoEnergiaBlock.TOPE, (i == 1 ? 1 : 0) | (i == n ? 2 : 0));
             if (on && !st.isAir() && !st.is(DefensaBlocks.CAMPO_ENERGIA.get()))
                 level.destroyBlock(p, true);
             if (on && st != campoSt)

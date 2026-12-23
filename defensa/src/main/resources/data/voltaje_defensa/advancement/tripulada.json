@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:torreta_tripulada"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.tripulada.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.tripulada.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "torreta_tripulada": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:torreta_tripulada"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "torreta_tripulada"
+    ]
+  ]
+}

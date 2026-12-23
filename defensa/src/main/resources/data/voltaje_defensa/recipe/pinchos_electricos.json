@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SSS",
+    "HCH",
+    "HPH"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:pointed_dripstone"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "C": {
+      "item": "voltaje:cable"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:pinchos_electricos",
+    "count": 3
+  }
+}
