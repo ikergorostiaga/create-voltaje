@@ -75,4 +75,5 @@ setblock -18 -59 60 voltaje_defensa:canon_pesado
 summon husk -18 -60 42 {NoAI:1b,Rotation:[0f,0f],attributes:[{id:"minecraft:generic.max_health",base:1000}],Health:1000f}
 function escena:recargar
 function escena:montar_tres
+function escena:montar_cuatro
 say MONTADO

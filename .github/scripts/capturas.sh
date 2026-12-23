@@ -12,6 +12,10 @@ case $PARTE in
   base) PRIMERA=1; LISTA="$(seq 1 9) $(seq 21 32) $(seq 10 18) $(seq 36 40) 19 20" ;;
   ponder) PRIMERA=70; LISTA=70 ;;
   tanque) PRIMERA=63; LISTA="$(seq 63 67)" ;;
+  # lo de la 0.4.0: vehículos, armas y camuflaje; trampas, enemigos y bases; y sus escenas de Ponder
+  armas4) PRIMERA=80; LISTA="$(seq 80 89)" ;;
+  base4) PRIMERA=90; LISTA="$(seq 90 104)" ;;
+  ponder4) PRIMERA=71; LISTA=71 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/escena-defensa/data/escena/function/tick.mcfunction
@@ -76,7 +80,7 @@ for n in $LISTA; do
   T=60; [ $n -eq 20 ] && T=240
   esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
-  case $n in 46|53|54|55|56|57|61) ;; *) sleep 3 ;; esac
+  case $n in 46|53|54|55|56|57|61|90|91|92|98|102) ;; *) sleep 3 ;; esac
   if [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara
     foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
@@ -103,6 +107,47 @@ for n in $LISTA; do
       if [ $k -lt 8 ]; then for t in 1 2 3 4; do sleep 5; foto "70_ponder${k}_$t"; done
       else for t in $(seq -w 1 26); do sleep 0.7; foto "70_ponder${k}_$t"; done; fi
     done
+  elif [ $n -eq 71 ]; then
+    for k in $(seq 0 10); do
+      inventario
+      # los 9 de la barra y los dos primeros de la fila de arriba
+      if [ $k -lt 9 ]; then xdotool mousemove $((497 + k * 36)) 502; else xdotool mousemove $((497 + (k - 9) * 36)) 386; fi
+      sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in 1 2 3 4 5 6 7; do sleep 3.6; foto "71_ponder$(printf '%02d' $k)_$t"; done
+    done
+  elif [ $n -eq 81 ]; then
+    # despega, dispara, y se ve desde fuera
+    foto "$N"; xdotool keydown space; sleep 5; foto "${N}b"; xdotool keyup space
+    xdotool keydown w; sleep 1.2; foto "${N}c"; xdotool keyup w; sleep 1
+    xdotool mousedown 1; sleep 0.7; foto "${N}d"; xdotool mouseup 1; xdotool click 3; sleep 0.4; foto "${N}e"
+    xdotool key F5; sleep 0.8; xdotool mousedown 1; sleep 0.5; foto "${N}f"; xdotool mouseup 1; xdotool keydown w; sleep 1.2; foto "${N}g"; xdotool keyup w
+    xdotool key F5; sleep 0.8; foto "${N}h"; xdotool key F5; sleep 0.4
+  elif [ $n -eq 83 ]; then
+    foto "$N"; xdotool mousedown 1; sleep 0.7; foto "${N}b"; xdotool mouseup 1; xdotool click 3; sleep 0.5; foto "${N}c"; sleep 1.5
+    xdotool key F5; sleep 0.8; foto "${N}d"; xdotool click 3; sleep 0.4; foto "${N}e"; xdotool keydown Control_L; sleep 1.5; xdotool keyup Control_L; foto "${N}f"
+    xdotool key F5; sleep 0.8; foto "${N}g"; xdotool key F5; sleep 0.4
+  elif [ $n -ge 84 ] && [ $n -le 87 ]; then
+    # recarga, de cerca, disparando y desde fuera
+    foto "$N"; xdotool key r; sleep 0.8; foto "${N}b"; sleep 2; xdotool mousedown 3; sleep 0.8; foto "${N}c"
+    xdotool mousedown 1; sleep 0.25; foto "${N}d"; xdotool mouseup 1; xdotool mouseup 3; sleep 0.3; xdotool key F5; sleep 0.7; foto "${N}e"; xdotool key F5; sleep 0.7; foto "${N}f"; xdotool key F5; sleep 0.3
+  elif [ $n -eq 88 ]; then
+    xdotool key F5; sleep 0.7; foto "$N"; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool keydown shift; sleep 1; foto "${N}c"; xdotool keyup shift; xdotool key F5; sleep 0.4
+  elif [ $n -eq 89 ]; then
+    inventario; foto "$N"; xdotool mousemove 641 502; sleep 1; foto "${N}b"
+  elif [ $n -eq 90 ]; then
+    rafaga 8 0.4
+  elif [ $n -eq 91 ] || [ $n -eq 92 ]; then
+    rafaga 16 0.2
+  elif [ $n -eq 93 ]; then
+    foto "$N"; xdotool click 3; sleep 0.6; foto "${N}b"; sleep 1.5; foto "${N}c"
+  elif [ $n -eq 94 ]; then
+    xdotool click 3; rafaga 24 0.35
+  elif [ $n -eq 98 ]; then
+    rafaga 50 0.4
+  elif [ $n -eq 102 ]; then
+    rafaga 16 0.4
+  elif [ $n -eq 103 ]; then
+    sleep 3; foto "$N"; xdotool click 3; sleep 0.7; foto "${N}b"; sleep 1.5; foto "${N}c"
   elif [ $n -eq 46 ]; then
     rafaga 36 0.2
   elif [ $n -eq 47 ] || [ $n -eq 48 ]; then

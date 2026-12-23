@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       partes:
-        description: Qué partes sacar, a la vez (base, nuevas, ponder, tanque)
+        description: Qué partes sacar, a la vez (base, nuevas, ponder, tanque; lo de la 0.4.0: armas4, base4, ponder4)
         default: '["nuevas"]'
   push:
     paths:
@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: ${{ fromJSON(inputs.partes || (contains(github.event.head_commit.message, '[tanque]') && '["tanque"]') || (contains(github.event.head_commit.message, '[todo]') && '["base","nuevas","ponder"]') || (contains(github.event.head_commit.message, '[ponder]') && '["nuevas","ponder"]') || '["nuevas"]') }}
+        parte: ${{ fromJSON(inputs.partes || (contains(github.event.head_commit.message, '[tanque]') && '["tanque"]') || (contains(github.event.head_commit.message, '[cuatro]') && '["armas4","base4","ponder4"]') || (contains(github.event.head_commit.message, '[todo]') && '["base","nuevas","ponder"]') || (contains(github.event.head_commit.message, '[ponder]') && '["nuevas","ponder"]') || '["nuevas"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
