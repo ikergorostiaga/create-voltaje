@@ -1,6 +1,7 @@
 package com.voltaje.defensa;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.voltaje.Voltaje;
 import com.voltaje.VoltajeBlocks;
 import com.voltaje.VoltajeItems;
 import com.voltaje.defensa.mando.MandoPayload;
@@ -9,9 +10,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -31,8 +35,9 @@ public class VoltajeDefensa {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
 
     /**
-     * La pestaña de Defensa. Además de lo de este mod enseña las defensas que ya tenía Voltaje (siguen siendo de
-     * Voltaje, para no romper los mundos donde ya están puestas).
+     * La pestaña de Defensa. Además de lo de este mod lleva las defensas y armas que ya tenía Voltaje (siguen siendo de
+     * Voltaje, para no romper los mundos donde ya están puestas). Para que nada salga repetido, con Defensa instalado se
+     * quitan de la pestaña de Voltaje: {@link #sinRepetidos}.
      */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("defensa",
             () -> CreativeModeTab.builder()
@@ -46,22 +51,25 @@ public class VoltajeDefensa {
                                 DefensaBlocks.MINA_ELECTRICA, DefensaBlocks.MINA_HUMO))
                             output.accept(b.get());
                         for (var i : java.util.List.of(DefensaItems.BALAS, DefensaItems.PROYECTIL_MORTERO, DefensaItems.MISIL,
-                                DefensaItems.MEJORA_DANO, VoltajeItems.MEJORA_VELOCIDAD, VoltajeItems.MEJORA_AREA,
-                                VoltajeItems.MEJORA_EFICIENCIA, DefensaItems.CHATARRA_ASEDIO, DefensaItems.HUEVO_COLOSO))
+                                DefensaItems.MEJORA_DANO, DefensaItems.CHATARRA_ASEDIO, DefensaItems.HUEVO_COLOSO))
                             output.accept(i.get());
-                        // De Voltaje
-                        for (var b : java.util.List.of(VoltajeBlocks.TORRETA, VoltajeBlocks.VALLA, VoltajeBlocks.TESLA,
-                                VoltajeBlocks.TESLA_GIGANTE, VoltajeBlocks.ESCUDO, VoltajeBlocks.CUPULA,
-                                VoltajeBlocks.AMPLIFICADOR_CUPULA, VoltajeBlocks.INHIBIDOR, VoltajeBlocks.SENSOR,
-                                VoltajeBlocks.SIRENA, VoltajeBlocks.PUERTA, VoltajeBlocks.CAJA_FUERTE,
-                                VoltajeBlocks.PUERTA_CODIGO, VoltajeBlocks.FOCO))
-                            output.accept(b.get());
-                        for (var i : java.util.List.of(VoltajeItems.ESPADA_ELECTRICA, VoltajeItems.LANZARRAYOS,
-                                VoltajeItems.RAILGUN, VoltajeItems.ROBOT, VoltajeItems.PECHERA_ELECTRICA,
-                                VoltajeItems.MODULO_VISOR))
-                            output.accept(i.get());
+                        deVoltaje().forEach(output::accept);
                     })
                     .build());
+
+    /** Lo de Voltaje que es para defenderse: sale en la pestaña de Defensa y no en la de Voltaje. */
+    private static java.util.List<ItemLike> deVoltaje() {
+        return java.util.List.of(VoltajeBlocks.TORRETA.get(), VoltajeBlocks.VALLA.get(), VoltajeBlocks.ESCUDO.get(),
+                VoltajeBlocks.CUPULA.get(), VoltajeBlocks.AMPLIFICADOR_CUPULA.get(), VoltajeBlocks.INHIBIDOR.get(),
+                VoltajeBlocks.SENSOR.get(), VoltajeBlocks.SIRENA.get(), VoltajeBlocks.PUERTA.get(),
+                VoltajeBlocks.PUERTA_CODIGO.get(), VoltajeBlocks.CAJA_FUERTE.get(), VoltajeItems.ESPADA_ELECTRICA.get(),
+                VoltajeItems.LANZARRAYOS.get(), VoltajeItems.RAILGUN.get());
+    }
+
+    private static void sinRepetidos(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey().equals(Voltaje.TAB.getKey()))
+            deVoltaje().forEach(i -> event.remove(new ItemStack(i), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
+    }
 
     public VoltajeDefensa(IEventBus modEventBus, ModContainer modContainer) {
         REGISTRATE.registerEventListeners(modEventBus);
@@ -70,6 +78,7 @@ public class VoltajeDefensa {
         DefensaBlockEntities.register();
         DefensaRegistro.register(modEventBus);
         modEventBus.addListener(MandoPayload::registrar);
+        modEventBus.addListener(VoltajeDefensa::sinRepetidos);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
             com.voltaje.defensa.client.DefensaPartials.init();
         CREATIVE_TABS.register(modEventBus);

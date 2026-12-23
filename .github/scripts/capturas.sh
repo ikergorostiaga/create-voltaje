@@ -48,13 +48,14 @@ for i in $(seq 1 24); do
   foto "00_cargando"
   kill -0 $PID 2>/dev/null || break
 done
-for n in $(seq 1 19); do
+for n in $(seq 1 20); do
   esperar "ESCENA $n\$" 60 || break
   N=$(printf '%02d' $n)
   sleep 3
   if [ $n -ge 10 ] && [ $n -le 18 ]; then
     xdotool click 3; sleep 2; foto "$N"; xdotool key Escape
   elif [ $n -eq 19 ]; then
+    if [ "${PONDER:-false}" = "true" ]; then
     for k in $(seq 0 11); do
       inventario
       # 9 en la barra y 3 en la primera fila del inventario (la ventana sale con la interfaz a escala 2)
@@ -65,12 +66,22 @@ for n in $(seq 1 19); do
       xdotool keydown w; sleep 4; xdotool keyup w
       for t in 1 2 3 4 5 6 7; do sleep 5; foto "20_ponder${K}_$t"; done
     done
+    fi
+  elif [ $n -eq 20 ]; then
+    # las pestañas del creativo: botón de página y luego cada pestaña de la fila de arriba
+    xdotool key Escape; sleep 1; xdotool key Escape; sleep 1; xdotool key e; sleep 2; foto "21_creativo"
+    xdotool mousemove 816 152 click 1; sleep 1
+    for t in 0 1 2 3 4; do
+      xdotool mousemove $((472 + t * 54)) 205 click 1; sleep 1; foto "21_pestana${t}_0"
+      for r in 1 2 3; do xdotool mousemove 620 340; for c in 1 2 3 4 5; do xdotool click 5; sleep 0.1; done; sleep 0.6; foto "21_pestana${t}_$r"; done
+    done
   else
     foto "$N"; sleep 1; foto "${N}b"
   fi
 done
 echo "--- escenas vistas:"; grep -oE 'ESCENA [0-9]+$|FIN$' cliente.log | tr '\n' ' '
-echo; echo "--- errores:"
+echo; grep -oE '(OK|FALLO) .*' cliente.log | sort -u
+echo "--- errores:"
 grep -iE 'voltaje' cliente.log | grep -iE 'error|exception|missing|unable|failed|warn' | head -40
 grep -iE 'Reported exception|crash|---- Minecraft' cliente.log | head
 kill -0 $PID 2>/dev/null || { echo "El juego se cerró. Final del log:"; tail -120 cliente.log; }

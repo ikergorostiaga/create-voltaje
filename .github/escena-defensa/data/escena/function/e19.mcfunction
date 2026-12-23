@@ -12,5 +12,9 @@ item replace entity @a inventory.0 with voltaje_defensa:radar_base
 item replace entity @a inventory.1 with voltaje_defensa:centro_mando
 item replace entity @a inventory.2 with voltaje_defensa:fabrica_municion
 tp @a 4 -60 5.5 180 20
+# que la oleada empiece sola al hacerse de noche
+data merge block 15 -60 0 {Automatica:1b}
+gamerule doDaylightCycle true
+time set 12960
 say ESCENA 19
-say FIN
+schedule function escena:e20 9s

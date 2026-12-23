@@ -3,6 +3,11 @@ name: Capturas del juego
 # Se lanza al tocar esto o a mano: abre el juego y publica las capturas en la release "capturas".
 on:
   workflow_dispatch:
+    inputs:
+      ponder:
+        description: Sacar también las escenas de Ponder (tarda 10 minutos más)
+        type: boolean
+        default: false
   push:
     paths:
       - '.github/workflows/cliente.yml'
@@ -26,6 +31,8 @@ jobs:
       - name: Programas para abrir el juego sin monitor
         run: sudo apt-get update -q && sudo apt-get install -yq xvfb openbox xdotool imagemagick libgl1-mesa-dri libglx-mesa0 libgl1 libopenal1
       - name: Sacar las capturas
+        env:
+          PONDER: ${{ inputs.ponder || contains(github.event.head_commit.message, '[ponder]') }}
         run: .github/scripts/capturas.sh
       - name: Publicarlas
         env:
