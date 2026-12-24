@@ -93,7 +93,9 @@ def modelo(ref, de):
 ESTADOS = {'muro_blindado': 4, 'puerta_blindada': 32, 'mina_explosiva': 1, 'mina_humo': 1, 'base_canon': 10, 'campo_energia': 8, 'porton_blindado': 96, 'aspillera': 4,
            'camara_vigilancia': 12, 'monitor_camaras': 8, 'carcasa_silo': 65, 'compuerta_silo': 4, 'silo_misiles': 16, 'cristal_blindado': 1,
            'boton_panico': 12, 'suelo_falso': 4, 'prensa_trampa': 12, 'puente_levadizo': 64, 'hoja_puente': 4, 'casco_bunker': 8, 'puerta_bunker': 32, 'consola_bunker': 4,
-           'trampilla_blindada': 16, 'rejilla_blindada': 0}
+           'trampilla_blindada': 16, 'rejilla_blindada': 0,
+           # 0.5.0
+           'transmisor': 2}
 SIN_OBJETO = {'nucleo_enemigo', 'campo_energia', 'hoja_puente', 'casco_bunker', 'puerta_bunker', 'consola_bunker'}
 for n in sorted(bloques):
     d = cargar(os.path.join(A, 'blockstates', n + '.json'))
@@ -158,7 +160,7 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio', 'baliza_refuerzos', 'placa_nucleo', 'medalla_defensor', 'corazon_titan', 'torreta_enemiga'} - SIN_OBJETO):
+for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio', 'baliza_refuerzos', 'placa_nucleo', 'medalla_defensor', 'corazon_titan', 'torreta_enemiga', 'aleacion_alienigena', 'nucleo_plasma', 'cerebro_nodriza'} - SIN_OBJETO):
     if not n.endswith('_spawn_egg'):
         err(f'{n} no tiene receta')
 for n in re.findall(r'DefensaLogros\.dar\(\w+, "([a-z0-9_]+)"', todo):

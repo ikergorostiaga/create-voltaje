@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.voltaje.defensa.ovni.OvniEntity;
 
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -73,7 +74,8 @@ public class OvniRenderer extends EntityRenderer<OvniEntity> {
         ms.pushPose();
         ms.translate(0, caza ? 0.94 : 1.46, 0);
         ms.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot)));
-        ms.scale(0.85f, 0.85f, 0.85f);
+        float cabeza = caza ? 0.58f : 0.66f; // que quepa en la cúpula
+        ms.scale(cabeza, cabeza, cabeza);
         VehiculoRenderer.ir(ms, 0, 1.2, 0);
         PiezasRenderer.pieza(DefensaPartials.MARCIANO_CABEZA, ms, buffer, luz, golpe);
         ms.popPose();
@@ -107,7 +109,8 @@ public class OvniRenderer extends EntityRenderer<OvniEntity> {
 
     /** Bloques que hay por debajo hasta el suelo. */
     static float hastaElSuelo(net.minecraft.world.entity.Entity e, float maximo) {
-        double suelo = e.level().getHeight(Heightmap.Types.MOTION_BLOCKING, e.getBlockX(), e.getBlockZ());
+        // en Ponder el suelo está siempre a un bloque
+        double suelo = e.level() instanceof ClientLevel l ? l.getHeight(Heightmap.Types.MOTION_BLOCKING, e.getBlockX(), e.getBlockZ()) : 1;
         return (float) Mth.clamp(e.getY() - suelo, 1, maximo);
     }
 

@@ -457,5 +457,104 @@
       }
     ],
     "subtitle": "subtitles.voltaje_defensa.torreta_enemiga"
+  },
+  "plasma": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:plasma",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.plasma"
+  },
+  "plasma_golpe": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:plasma_golpe",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.plasma_golpe"
+  },
+  "ovni": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:ovni",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.ovni"
+  },
+  "ovni_cae": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:ovni_cae",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.ovni_cae"
+  },
+  "platillo": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:platillo",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.platillo"
+  },
+  "rayo_tractor": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:rayo_tractor",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.rayo_tractor"
+  },
+  "abducido": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:abducido",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.abducido"
+  },
+  "marciano": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:marciano",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.marciano"
+  },
+  "nave_nodriza": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:nave_nodriza",
+        "attenuation_distance": 200
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.nave_nodriza"
+  },
+  "nodriza_rayo": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:nodriza_rayo",
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.nodriza_rayo"
+  },
+  "transmisor": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:transmisor",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.transmisor"
   }
 }

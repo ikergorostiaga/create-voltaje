@@ -43,7 +43,7 @@ NUEVAS3 = ['torreta_tren', 'cuartel_robots', 'silo_misiles', 'carcasa_silo', 'co
 BUNKER = ['cristal_blindado', 'aspillera', 'rejilla_blindada', 'trampilla_blindada']
 GRANADAS = ['granada_explosiva', 'granada_congelante', 'granada_electrica', 'granada_gravedad']
 MAQUINAS = ['nucleo_base', 'radar_base', 'centro_mando', 'fabrica_municion', 'hangar_dron', 'senuelo', 'poste_energia', 'pinchos_electricos', 'base_canon'] + TORRETAS + NUEVAS
-NUEVAS4 = ['boton_panico', 'suelo_falso', 'prensa_trampa', 'puente_levadizo', 'torreta_enemiga']
+NUEVAS4 = ['boton_panico', 'suelo_falso', 'prensa_trampa', 'puente_levadizo', 'torreta_enemiga', 'transmisor']
 NORMALES = MAQUINAS + NUEVAS4 + ['muro_blindado', 'alambrada_electrica', 'porton_blindado'] + MINAS + NUEVAS3 + BUNKER
 SOBREVIVE = [{'condition': 'minecraft:survives_explosion'}]
 
@@ -99,6 +99,13 @@ suelta('soldado_robot', ('voltaje:lingote_acero', 1, 3))
 suelta('soldado_asalto', ('balas', 0, 6), ('chatarra_asedio', 0, 1), ('minecraft:iron_ingot', 0, 1))
 suelta('comandante', ('chatarra_asedio', 10, 16), ('mejora_dano', 1, 1), ('granada_explosiva', 2, 5), ('voltaje:lingote_acero', 4, 9), ('minecraft:diamond', 1, 3))
 suelta('titan', ('corazon_titan', 1, 1), ('chatarra_asedio', 40, 60), ('mejora_dano', 3, 4), ('voltaje:bloque_acero', 6, 10), ('minecraft:netherite_scrap', 2, 4), ('minecraft:diamond', 4, 8))
+suelta('marciano', ('aleacion_alienigena', 0, 1), ('minecraft:glowstone_dust', 0, 2))
+suelta('nave_nodriza', ('cerebro_nodriza', 1, 1), ('aleacion_alienigena', 10, 16), ('nucleo_plasma', 2, 3), ('mejora_dano', 1, 2), ('chatarra_asedio', 16, 26), ('minecraft:diamond', 3, 6))
+# los platillos llevan un núcleo de plasma, pero casi siempre se rompe con el golpe
+escribir(f'{MOD}/loot_table/entities/ovni.json', {'type': 'minecraft:entity', 'pools': [
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:aleacion_alienigena', 'functions': cantidad(1, 2)}]},
+    {'rolls': 1, 'conditions': [{'condition': 'minecraft:random_chance', 'chance': 0.15}], 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:nucleo_plasma'}]},
+    {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'voltaje:circuito', 'functions': cantidad(0, 1)}]}]})
 
 
 def cofre(ruta, *partes):
@@ -124,7 +131,7 @@ etiqueta('minecraft/tags/item/doors.json', propio('puerta_blindada'))
 etiqueta('minecraft/tags/block/trapdoors.json', propio('trampilla_blindada'))
 etiqueta('minecraft/tags/item/trapdoors.json', propio('trampilla_blindada'))
 # así el matadero de Voltaje y otros mods lo tratan como un jefe
-etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio', 'dirigible', 'gusano_acero', 'titan', 'comandante'))
+etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio', 'dirigible', 'gusano_acero', 'titan', 'comandante', 'nave_nodriza'))
 etiqueta('voltaje/tags/worldgen/structure/escaner/base_enemiga.json', propio('base_enemiga'))
 
 
@@ -232,6 +239,12 @@ forma('prensa_trampa', ['HXH', 'PSP', 'AAA'], {'H': HIE, 'X': CIR, 'P': 'minecra
 forma('puente_levadizo', ['CSC', 'PPP', 'AEA'], {'C': 'minecraft:chain', 'S': 'create:shaft', 'P': 'minecraft:dark_oak_planks', 'A': ACE, 'E': 'create:cogwheel'}, n=6)
 forma('capsula_bunker', ['MCM', 'PXP', 'MBM'], {'M': f'{MOD}:muro_blindado', 'C': f'{MOD}:cristal_blindado', 'P': f'{MOD}:puerta_blindada', 'X': PREC, 'B': BAT}, 'equipment')
 
+# 0.5.0
+ALE, NUP = f'{MOD}:aleacion_alienigena', f'{MOD}:nucleo_plasma'
+forma('transmisor', [' N ', 'XEX', 'ABA'], {'N': 'voltaje:antena', 'X': CIR, 'E': 'minecraft:ender_eye', 'A': ACE, 'B': BAT})
+forma('fusil_plasma', ['LAA', 'CNX', ' C '], {'L': 'minecraft:spyglass', 'A': ALE, 'C': CUE, 'N': NUP, 'X': PREC}, 'equipment')
+forma('platillo', ['AGA', 'NCN', 'ABA'], {'A': ALE, 'G': f'{MOD}:cristal_blindado', 'N': NUP, 'C': f'{MOD}:cerebro_nodriza', 'B': 'voltaje:bateria_litio'}, 'equipment')
+
 # ------------------------------------------------------------ logros
 TIENE = 'tiene'
 LOGROS = [
@@ -329,6 +342,19 @@ LOGROS = [
      ('Derrota al Titán', 'Defeat the Titan'), 'titan'),
     ('base_enemiga', 'armas', 'torreta_enemiga', 'goal', ('Ahora es mía', "It's Mine Now"),
      ('Captura una base enemiga', 'Capture an enemy base'), None),
+    # 0.5.0
+    ('ovni', 'noche_especial', 'ovni_spawn_egg', 'task', ('Derribo certificado', 'Certified Shootdown'),
+     ('Derriba un platillo volante', 'Shoot down a flying saucer'), None),
+    ('abducido', 'ovni', 'marciano_spawn_egg', 'task', ('Encuentros en la tercera fase', 'Close Encounters'),
+     ('Deja que un abductor te suba por su rayo', 'Let an abductor lift you with its beam'), None),
+    ('invasion', 'ovni', 'transmisor', 'goal', ('No venimos en son de paz', 'We Do Not Come in Peace'),
+     ('Supera una invasión ovni', 'Survive a UFO invasion'), None),
+    ('nodriza', 'invasion', 'nave_nodriza_spawn_egg', 'challenge', ('Día de la independencia', 'Independence Day'),
+     ('Derriba la nave nodriza', 'Bring down the mothership'), None),
+    ('fusil_plasma', 'ovni', 'fusil_plasma', 'goal', ('Tecnología punta', 'Out of This World'),
+     ('Fabrica un fusil de plasma', 'Craft a plasma rifle'), ['fusil_plasma']),
+    ('platillo', 'nodriza', 'platillo', 'challenge', ('Ahora el marciano soy yo', "I'm the Alien Now"),
+     ('Fabrica tu propio platillo volante', 'Craft your own flying saucer'), ['platillo']),
 ]
 
 
@@ -499,7 +525,7 @@ NOMBRES = {
                                        '%1$s was shot from very far away while trying to escape %2$s'),
     # 0.4.0
     'key.categories.voltaje_defensa': ('Voltaje: Defensa', 'Voltaje: Defense'),
-    'key.voltaje_defensa.bajar': ('Bajar (helicóptero y submarino)', 'Descend (helicopter and submarine)'),
+    'key.voltaje_defensa.bajar': ('Bajar (helicóptero, submarino y platillo)', 'Descend (helicopter, submarine and saucer)'),
     'key.voltaje_defensa.recargar': ('Recargar el arma', 'Reload weapon'),
     'item.helicoptero': ('Helicóptero de combate', 'Combat Helicopter'),
     'item.submarino': ('Submarino', 'Submarine'),
@@ -544,6 +570,32 @@ NOMBRES = {
     'subtitles.titan_paso': ('El Titán camina', 'Titan stomps'),
     'subtitles.titan_rayo': ('El Titán dispara su rayo', 'Titan fires its beam'),
     'subtitles.torreta_enemiga': ('Dispara una torreta enemiga', 'Enemy turret fires'),
+    # 0.5.0
+    'block.transmisor': ('Transmisor', 'Transmitter'),
+    'item.aleacion_alienigena': ('Aleación alienígena', 'Alien Alloy'),
+    'item.nucleo_plasma': ('Núcleo de plasma', 'Plasma Core'),
+    'item.cerebro_nodriza': ('Cerebro de la nodriza', 'Mothership Brain'),
+    'item.fusil_plasma': ('Fusil de plasma', 'Plasma Rifle'),
+    'item.platillo': ('Platillo volante', 'Flying Saucer'),
+    'item.ovni_spawn_egg': ('Generar Platillo enemigo', 'Enemy Saucer Spawn Egg'),
+    'item.marciano_spawn_egg': ('Generar Marciano', 'Martian Spawn Egg'),
+    'item.nave_nodriza_spawn_egg': ('Generar Nave nodriza', 'Mothership Spawn Egg'),
+    'entity.ovni': ('Platillo enemigo', 'Enemy Saucer'),
+    'entity.marciano': ('Marciano', 'Martian'),
+    'entity.nave_nodriza': ('La nave nodriza', 'The Mothership'),
+    'entity.platillo': ('Platillo volante', 'Flying Saucer'),
+    'entity.plasma': ('Plasma', 'Plasma'),
+    'subtitles.plasma': ('Disparo de plasma', 'Plasma fires'),
+    'subtitles.plasma_golpe': ('El plasma chisporrotea', 'Plasma sizzles'),
+    'subtitles.ovni': ('Un platillo zumba', 'Saucer hums'),
+    'subtitles.ovni_cae': ('Un platillo cae', 'Saucer falls'),
+    'subtitles.platillo': ('Tu platillo zumba', 'Your saucer hums'),
+    'subtitles.rayo_tractor': ('Se enciende un rayo tractor', 'Tractor beam hums'),
+    'subtitles.abducido': ('Se llevan algo por el rayo', 'Something is abducted'),
+    'subtitles.marciano': ('Un marciano parlotea', 'Martian chatters'),
+    'subtitles.nave_nodriza': ('Llega la nave nodriza', 'Mothership arrives'),
+    'subtitles.nodriza_rayo': ('La nave nodriza dispara su rayo', 'Mothership fires its beam'),
+    'subtitles.transmisor': ('Un transmisor llama al espacio', 'Transmitter calls into space'),
     'death.attack.disparo': ('%1$s recibió un disparo', '%1$s was shot'),
     'death.attack.disparo.player': ('%1$s recibió un disparo de %2$s', '%1$s was shot by %2$s'),
     'death.attack.torreta': ('%1$s se acercó demasiado a una torreta', '%1$s got too close to a turret'),
@@ -762,6 +814,20 @@ INGLES = {
         'It stomps, throws bombs and fires a beam from its eyes. Jump right as it stomps and it hurts much less',
         'Each broken knee brings it down and opens its chest. Now, hit the reactor!',
         'It drops the Titan heart: right-click to stomp like it does']),
+    'ovnis': ('The UFOs are coming!', [
+        'The Transmitter calls the UFOs: an invasion starts at the nearest core, always with the mothership',
+        'They also come without it: from wave 5, some special nights are a UFO invasion. The hunters fire plasma that shuts turrets down',
+        'Abductors lower martians through their beam and then steal your animals. Shoot them down and you get them back',
+        'The mothership has a shield that stops everything. Break the four generators hanging from its belly',
+        'Then it drops, half stunned. Its weak spot is the cannon that shows when the hatch below opens',
+        'Watch out for its beam: before firing, it marks on the ground where it will hit',
+        'It drops its brain, alien alloy and plasma cores. With all that you can craft your own saucer']),
+    'platillo': ('Your own flying saucer', [
+        'Right-click the ground to place the saucer, and right-click it to get in',
+        'Jump to go up and Control to go down. It flies sideways as well as forward, and hovers in place',
+        'Left click fires plasma. It needs no ammo: everything comes from its 1,000,000 FE battery',
+        'Right click turns on the tractor beam: it lifts animals, monsters and items, and they come with you',
+        'It is charged and repaired in the Armored station, like the other vehicles. Sneak and right-click to pick it up']),
 }
 java = open(os.path.join(JAVA, 'ponder', 'DefensaPonderScenes.java'), encoding='utf-8').read()
 escenas = re.findall(r'scene\.title\("([a-z0-9_]+)", "([^"]*)"\);(.*?)\n    }\n', java, re.S)

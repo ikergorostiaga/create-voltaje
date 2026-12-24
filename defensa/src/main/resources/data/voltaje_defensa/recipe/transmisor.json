@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " N ",
+    "XEX",
+    "ABA"
+  ],
+  "key": {
+    "N": {
+      "item": "voltaje:antena"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:transmisor",
+    "count": 1
+  }
+}

@@ -46,6 +46,7 @@
               "voltaje_defensa:prensa_trampa",
               "voltaje_defensa:puente_levadizo",
               "voltaje_defensa:torreta_enemiga",
+              "voltaje_defensa:transmisor",
               "voltaje_defensa:muro_blindado",
               "voltaje_defensa:alambrada_electrica",
               "voltaje_defensa:porton_blindado",

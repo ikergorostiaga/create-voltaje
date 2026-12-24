@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:invasion",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:nave_nodriza_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.nodriza.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.nodriza.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

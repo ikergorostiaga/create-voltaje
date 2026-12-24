@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:noche_especial",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:ovni_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.ovni.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.ovni.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

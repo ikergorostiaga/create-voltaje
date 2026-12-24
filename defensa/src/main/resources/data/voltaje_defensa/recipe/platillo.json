@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AGA",
+    "NCN",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje_defensa:aleacion_alienigena"
+    },
+    "G": {
+      "item": "voltaje_defensa:cristal_blindado"
+    },
+    "N": {
+      "item": "voltaje_defensa:nucleo_plasma"
+    },
+    "C": {
+      "item": "voltaje_defensa:cerebro_nodriza"
+    },
+    "B": {
+      "item": "voltaje:bateria_litio"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:platillo",
+    "count": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:nodriza",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:platillo"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.platillo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.platillo.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "platillo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:platillo"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "platillo"
+    ]
+  ]
+}

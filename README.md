@@ -66,10 +66,14 @@ Create: Voltaje, usa su misma energía y tiene su propia pestaña del creativo.
 - **Bases enemigas** repartidas por el mundo, con torretas, soldados de asalto y su Comandante. Acaba con todos y apaga el núcleo
   enemigo (clic derecho, aunque lleves un arma en la mano): la base y el botín son tuyos. El escáner de exploración tiene un modo para buscarlas.
 - **Paracaidistas** en las oleadas y un jefe final en la 30, el **Titán**: rómpele las rodillas y se le abre el pecho.
+- **Invasión ovni**: otra noche especial, desde la oleada 5 (o cuando tú quieras, con el **Transmisor alienígena**). Los cazas
+  disparan plasma, los abductores se llevan a los animales y a quien pillen con su rayo, y sueltan marcianos. Desde la oleada 8
+  puede venir la **Nave nodriza**: rómpele los cuatro generadores del escudo y aprovecha cuando abra la compuerta.
+- Con lo que sueltan se hacen el **Fusil de plasma** y tu propio **Platillo**, que vuela, dispara y levanta cosas con el rayo.
 - **Radar de base** y **Centro de mando** para verlo y manejarlo todo.
 
 El código está en `defensa/src/main/java/com/voltaje/defensa/`. Las texturas, sonidos y datos se hacen con
-`herramientas/texturas/arte_defensa.py`, `arte_defensa_v2.py` a `arte_defensa_v8.py`, `iconos_vehiculos.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
+`herramientas/texturas/arte_defensa.py`, `arte_defensa_v2.py` a `arte_defensa_v9.py`, `naves.py`, `iconos_vehiculos.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
 `herramientas/datos_defensa.py` y `herramientas/ponder/estructuras_defensa.py`; `herramientas/validar_defensa.py` revisa que no
 falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`), y abre el juego para hacer fotos (`.github/escena-defensa`).
 

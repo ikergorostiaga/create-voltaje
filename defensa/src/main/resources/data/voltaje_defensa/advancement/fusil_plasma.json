@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:ovni",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:fusil_plasma"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.fusil_plasma.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.fusil_plasma.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fusil_plasma": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:fusil_plasma"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fusil_plasma"
+    ]
+  ]
+}

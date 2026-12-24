@@ -18,6 +18,11 @@ import com.voltaje.defensa.granada.TipoGranada;
 import com.voltaje.defensa.nucleo.GusanoEntity;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.orbital.RayoOrbitalEntity;
+import com.voltaje.defensa.ovni.NaveNodrizaEntity;
+import com.voltaje.defensa.ovni.OvniEntity;
+import com.voltaje.defensa.ovni.PlasmaEntity;
+import com.voltaje.defensa.ovni.PlatilloEntity;
+import com.voltaje.defensa.ovni.TransmisorBlockEntity;
 import com.voltaje.defensa.panico.BotonPanicoBlockEntity;
 import com.voltaje.defensa.porton.PortonBlock;
 import com.voltaje.defensa.porton.PortonBlockEntity;
@@ -1409,5 +1414,134 @@ public class DefensaPonderScenes {
         scene.idle(10);
         clic(scene, suelo.add(0, 0.5, 0), DefensaItems.CORAZON_TITAN.get());
         texto(scene, "Deja el Corazón del Titán: con clic derecho das un pisotón como el suyo", suelo, true);
+    }
+
+    // ---------------------------------------------------------------- 0.5.0
+
+    /** Un disparo de plasma que vuela en línea recta y desaparece al llegar. */
+    private static ElementLink<EntityElement> plasma(CreateSceneBuilder scene, Vec3 de, Vec3 a, boolean tuya, int ticks) {
+        return scene.world().createEntity(w -> {
+            PlasmaEntity e = new PlasmaEntity(DefensaRegistro.PLASMA.get(), w);
+            e.setPos(de);
+            e.setOldPosAndRot();
+            e.demo(tuya, a.subtract(de).scale(1.0 / ticks));
+            return e;
+        });
+    }
+
+    public static void ovnis(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("ovnis", "¡Vienen los ovnis!");
+        scene.scaleSceneView(0.65f);
+        mostrar(scene, util);
+        BlockPos antena = util.grid().at(3, 1, 2);
+        Vec3 plato = util.vector().topOf(antena), centro = util.vector().of(2.5, 5.6, 2.5);
+        encender(scene, antena);
+        scene.world().modifyBlockEntity(antena, TransmisorBlockEntity.class, t -> t.demo(true));
+        texto(scene, "El Transmisor llama a los ovnis: en el núcleo más cercano empieza una invasión, siempre con la nave nodriza", plato, true);
+        scene.world().modifyBlockEntity(antena, TransmisorBlockEntity.class, t -> t.demo(false));
+        var caza = bicho(scene, DefensaRegistro.OVNI.get(), centro.add(-3, 1, 1), 0);
+        Vec3 torreta = util.vector().centerOf(util.grid().at(1, 1, 1));
+        textoMoviendo(scene, "Sin él también vienen: desde la oleada 5, alguna noche especial es una invasión ovni. El plasma de los cazas apaga las torretas", centro, i -> {
+            double a = 2.6 + i * 0.075;
+            Vec3 q = util.vector().of(2.5 + Math.cos(a) * 2.6, 4.6 + Math.sin(i * 0.1) * 0.3, 2.5 + Math.sin(a) * 2.6);
+            scene.world().modifyEntity(caza, e -> e.setPos(q));
+            if (i == 24 || i == 34 || i == 44) {
+                scene.world().modifyEntity(caza, e -> ((OvniEntity) e).demoTiro());
+                var bola = plasma(scene, q, torreta, false, 8);
+                scene.world().modifyEntity(bola, e -> e.tickCount = 1);
+                particulas(scene, torreta.add(0, 0.6, 0), ParticleTypes.ELECTRIC_SPARK, Vec3.ZERO, 3, 2);
+            }
+        });
+        scene.world().modifyEntity(caza, Entity::discard);
+        scene.world().modifyEntities(PlasmaEntity.class, Entity::discard);
+
+        Vec3 cerdo = util.vector().topOf(util.grid().at(2, 0, 0)), encima = cerdo.add(0, 3.6, 0);
+        var victima = bicho(scene, EntityType.PIG, cerdo, 180);
+        var abductor = scene.world().createEntity(w -> {
+            OvniEntity e = new OvniEntity(DefensaRegistro.OVNI.get(), w);
+            e.setTipo(OvniEntity.ABDUCTOR);
+            e.demoRayo(true);
+            e.setPos(encima);
+            e.setOldPosAndRot();
+            return e;
+        });
+        textoMoviendo(scene, "Los abductores bajan marcianos por su rayo y luego se llevan a los animales. Si los derribas, los devuelven", encima, i -> {
+            if (i > 15)
+                scene.world().modifyEntity(victima, e -> {
+                    e.setPos(cerdo.lerp(encima, Math.min(1, (i - 15) / 50.0)));
+                    e.setYRot(180 + i * 5);
+                    e.setYBodyRot(180 + i * 5);
+                });
+            if (i == 65)
+                scene.world().modifyEntity(victima, Entity::discard);
+        });
+        scene.world().modifyEntity(abductor, Entity::discard);
+
+        var nave = bicho(scene, DefensaRegistro.NAVE_NODRIZA.get(), centro, 0);
+        nodriza(scene, nave, NaveNodrizaEntity.VUELA, NaveNodrizaEntity.TODOS);
+        texto(scene, "La nave nodriza tiene un escudo que lo para todo. Rómpele los cuatro generadores que le cuelgan de la panza", centro.add(0.95, -0.2, -0.95), true);
+        for (int i = 1; i <= 4; i++) {
+            nodriza(scene, nave, NaveNodrizaEntity.VUELA, NaveNodrizaEntity.TODOS >> i);
+            particulas(scene, centro.add(i % 2 == 0 ? 0.95 : -0.95, -0.3, i < 3 ? -0.95 : 0.95), ParticleTypes.EXPLOSION, Vec3.ZERO, 1, 2);
+            scene.idle(7);
+        }
+        nodriza(scene, nave, NaveNodrizaEntity.ATURDIDA, 0);
+        texto(scene, "Entonces cae medio aturdida. Su punto débil es el cañón que asoma cuando se abre la compuerta de abajo", centro.add(0, -0.3, 0), true);
+        nodriza(scene, nave, NaveNodrizaEntity.RAYO, 0);
+        scene.world().modifyEntity(nave, e -> ((NaveNodrizaEntity) e).posarRayo(util.vector().topOf(util.grid().at(2, 0, 2))));
+        texto(scene, "Cuidado con su rayo: antes de disparar marca en el suelo dónde va a dar", util.vector().topOf(util.grid().at(2, 0, 2)), true);
+        scene.world().modifyEntity(nave, Entity::discard);
+        particulas(scene, centro, ParticleTypes.EXPLOSION, Vec3.ZERO, 5, 6);
+        scene.idle(10);
+        clic(scene, util.vector().of(2.5, 1.5, 2.5), DefensaItems.CEREBRO_NODRIZA.get());
+        texto(scene, "Deja su cerebro, aleación alienígena y núcleos de plasma. Con todo eso se fabrica tu propio platillo", util.vector().topOf(util.grid().at(2, 0, 2)), true);
+    }
+
+    private static void nodriza(CreateSceneBuilder scene, ElementLink<EntityElement> nave, int estado, int generadores) {
+        scene.world().modifyEntity(nave, e -> ((NaveNodrizaEntity) e).posar(0.2f, estado, generadores));
+    }
+
+    public static void platillo(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder, util);
+        scene.title("platillo", "Tu propio platillo volante");
+        scene.scaleSceneView(0.75f);
+        mostrar(scene, util);
+        Vec3 suelo = util.vector().of(2.5, 1, 2.5), aire = util.vector().of(2.5, 4.4, 2.5);
+        var p = scene.world().createEntity(w -> {
+            PlatilloEntity e = new PlatilloEntity(DefensaRegistro.PLATILLO.get(), w);
+            e.setEnergia(e.capacidad());
+            e.setPos(suelo);
+            e.setYRot(180);
+            e.setOldPosAndRot();
+            return e;
+        });
+        clic(scene, suelo.add(0, 2.2, 0), DefensaItems.PLATILLO.get());
+        texto(scene, "Clic derecho en el suelo para poner el platillo, y otro en él para subirte", suelo.add(0, 1.4, 0), true);
+        textoMoviendo(scene, "Salto para subir y Control para bajar. Vuela igual de bien de lado que de frente, y se queda quieto en el aire", aire.add(0, 1, 0), i -> {
+            float f = Math.min(1, i / 40f);
+            Vec3 q = suelo.lerp(aire, f * f * (3 - 2 * f)).add(i > 40 ? Math.sin((i - 40) * Math.PI / 20) * 1.2 : 0, 0, 0);
+            scene.world().modifyEntity(p, e -> e.setPos(q));
+        });
+        Vec3 a = util.vector().topOf(util.grid().at(2, 0, 0));
+        var zombi = bicho(scene, EntityType.ZOMBIE, a, 0);
+        textoMoviendo(scene, "Clic izquierdo dispara plasma. No lleva munición: todo sale de su batería de 1.000.000 FE", aire.add(0, 0.6, 0), i -> {
+            if (i == 20 || i == 27 || i == 34) {
+                plasma(scene, aire.add(i == 27 ? 1.1 : -1.1, 0.35, -1.4), a.add(0, 1, 0), true, 6);
+                particulas(scene, a.add(0, 1, 0), ParticleTypes.ELECTRIC_SPARK, Vec3.ZERO, 3, 2);
+            }
+            if (i == 41) {
+                scene.world().modifyEntities(PlasmaEntity.class, Entity::discard);
+                caer(scene, zombi, a);
+            }
+        });
+        Vec3 debajo = util.vector().topOf(util.grid().at(2, 0, 2)), arriba = debajo.add(0, 1.7, 0);
+        var vaca = bicho(scene, EntityType.COW, debajo, 200);
+        scene.world().modifyEntity(p, e -> ((PlatilloEntity) e).demoRayo(true));
+        textoMoviendo(scene, "Clic derecho enciende el rayo tractor: levanta animales, monstruos y objetos, y se vienen contigo", debajo.add(0, 1.6, 0),
+                i -> scene.world().modifyEntity(vaca, e -> e.setPos(debajo.lerp(arriba, Mth.clamp((i - 10) / 35.0, 0, 1)))));
+        scene.world().modifyEntity(p, e -> ((PlatilloEntity) e).demoRayo(false));
+        scene.world().modifyEntity(vaca, e -> e.setPos(debajo));
+        texto(scene, "Se carga y se arregla en la Estación blindada, como los demás vehículos. Agachado y clic derecho lo recoge", aire.add(0, 0.6, 0), true);
     }
 }

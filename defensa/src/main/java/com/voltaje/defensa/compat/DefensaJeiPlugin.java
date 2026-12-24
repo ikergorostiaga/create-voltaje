@@ -104,6 +104,13 @@ public class DefensaJeiPlugin implements IModPlugin {
         info(r, DefensaItems.CAPSULA_BUNKER.get(), "Lánzala con clic derecho: monta sola un búnker de 7x7 con cama, barril, mesa de trabajo y troneras para disparar. Dentro te curas. Agachado y clic derecho en su consola lo pliega, te devuelve la cápsula y deja el terreno como estaba.");
         info(r, DefensaItems.CORAZON_TITAN.get(), "Solo lo deja el Titán, el jefe de la oleada 30. Clic derecho: un pisotón que hiere y lanza por los aires a los enemigos de alrededor. Se puede usar cada 12 segundos.");
         info(r, DefensaBlocks.TORRETA_ENEMIGA.get(), "Defiende las bases enemigas, que se buscan con el escáner de exploración de Voltaje en el modo Base enemiga. Si acabas con todos y apagas su núcleo, las que queden en pie son tuyas: disparan a los monstruos a 24 bloques sin gastar energía, y las puedes recoger.");
+        // 0.5.0
+        info(r, DefensaBlocks.TRANSMISOR.get(), "Llama a los ovnis: la próxima oleada del núcleo más cercano (a menos de 48 bloques) empieza ya y es una invasión con nave nodriza. Necesita ver el cielo y 100.000 FE cada vez. También se dispara con un pulso de redstone. Sin él, las invasiones salen solas alguna noche especial desde la oleada 5.");
+        info(r, DefensaItems.ALEACION.get(), "La sueltan los platillos, los marcianos y la nave nodriza, y el núcleo cuando superas una invasión ovni.");
+        info(r, DefensaItems.NUCLEO_PLASMA.get(), "Uno de cada siete platillos derribados deja uno. La nave nodriza deja 2 o 3 siempre.");
+        info(r, DefensaItems.CEREBRO_NODRIZA.get(), "Lo deja la nave nodriza. Viene en las invasiones ovni desde la oleada 8, o cuando la llamas con el transmisor. Primero hay que romperle los cuatro generadores que le cuelgan debajo; luego, su punto débil es el cañón que asoma al abrir la compuerta.");
+        info(r, DefensaItems.FUSIL_PLASMA.get(), "11 de daño, dispara seguido y salpica un poco. No usa balas: gasta 1.000 FE por disparo y lleva 300. Se carga en un cargador.");
+        info(r, DefensaItems.PLATILLO.get(), "Para uno. Salto para subir, Control para bajar, y vuela igual de bien en cualquier dirección. Clic izquierdo: plasma (11 de daño, 400 FE). Clic derecho: rayo tractor, que levanta animales, monstruos y objetos y los lleva debajo. 220 de blindaje y 1.000.000 FE. Se carga en la estación blindada. Agachado y clic derecho lo recoge.");
     }
 
     private static void info(IRecipeRegistration r, ItemLike item, String texto) {

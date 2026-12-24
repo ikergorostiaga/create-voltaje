@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:ovni",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:transmisor"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.invasion.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.invasion.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LAA",
+    "CNX",
+    " C "
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:spyglass"
+    },
+    "A": {
+      "item": "voltaje_defensa:aleacion_alienigena"
+    },
+    "C": {
+      "item": "minecraft:leather"
+    },
+    "N": {
+      "item": "voltaje_defensa:nucleo_plasma"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:fusil_plasma",
+    "count": 1
+  }
+}

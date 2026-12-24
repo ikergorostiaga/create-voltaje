@@ -70,6 +70,15 @@ public class PlasmaEntity extends Projectile {
         return entityData.get(TUYA);
     }
 
+    /** Suelta y sin dueño, para Ponder y para las fotos. */
+    public void demo(boolean tuya, Vec3 rapidez) {
+        entityData.set(TUYA, tuya);
+        setDeltaMovement(rapidez);
+        girar();
+        yRotO = getYRot();
+        xRotO = getXRot();
+    }
+
     private void girar() {
         Vec3 v = getDeltaMovement();
         setYRot((float) Math.toDegrees(Math.atan2(v.x, v.z)));

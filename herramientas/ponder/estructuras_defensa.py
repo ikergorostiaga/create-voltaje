@@ -141,4 +141,8 @@ b = {(x, 1, z): muro for x, z in ((0, 4), (1, 4), (3, 4), (4, 4), (4, 3), (0, 3)
 b.update({(0, 2, 4): muro, (4, 2, 4): muro, (4, 3, 4): d('torreta_enemiga'), (0, 3, 4): d('torreta_enemiga'), (2, 1, 3): d('nucleo_enemigo')})
 e10.build('base_enemiga', 6, b)
 e10.build('titan', 9, {})
+
+# ------------------------------------------------------------ 0.5.0
+e10.build('ovnis', 9, {(3, 1, 3): bat('north'), (3, 1, 2): d('transmisor'), (1, 1, 3): d('nucleo_base'), (1, 1, 1): d('torreta_ametralladora')})
+e10.build('platillo', 7, {})
 print('ok', len(os.listdir(SALIDA)))

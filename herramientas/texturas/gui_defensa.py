@@ -209,5 +209,5 @@ if __name__ == '__main__':
     torreta('torreta_antiaerea', (175, 130, 130, 255)); torreta('torreta_lanzallamas', tanque=True); torreta('torreta_criogenica')
     torreta('torreta_francotiradora', (200, 175, 120, 255)); torreta('torreta_sonica'); torreta('torreta_reparadora')
     torreta('torreta_tripulada', (170, 160, 120, 255)); torreta('canon_pesado', (190, 130, 110, 255))
-    fabrica(); nucleo(); radar(); mando(); cuartel(); tienda(); silo()
+    fabrica(); nucleo(); radar(); mando(); cuartel(); tienda(); silo(); transmisor()
     print('ok')
