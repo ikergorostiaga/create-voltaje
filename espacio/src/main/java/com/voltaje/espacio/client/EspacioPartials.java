@@ -61,6 +61,9 @@ public class EspacioPartials {
     public static final PartialModel ROVER_RUEDA = parte("rover_rueda");
     public static final PartialModel ROVER_BRAZO = parte("rover_brazo");
     public static final PartialModel ROVER_ANTENA = parte("rover_antena");
+    /** El capullo de la reina, de tres bloques de alto: el centro del modelo es (8, -16, 8), en el suelo. */
+    public static final PartialModel CAPULLO = parte("capullo");
+    public static final PartialModel CAPULLO_VENAS = parte("capullo_venas");
 
     private static PartialModel parte(String nombre) {
         return PartialModel.of(VoltajeEspacio.rl("block/" + nombre));

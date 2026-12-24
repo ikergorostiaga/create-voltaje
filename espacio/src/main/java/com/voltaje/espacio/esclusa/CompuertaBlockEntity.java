@@ -40,7 +40,9 @@ import net.minecraft.world.phys.Vec3;
 public class CompuertaBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, Ajustable {
 
     public enum Modo {
-        AUTOMATICA("Automática"), BOTON("Con botón"), CERRADA("Con llave");
+        AUTOMATICA("Automática"), BOTON("Con botón"), CERRADA("Con llave"),
+        /** Se abre sola y no hace esclusa con ninguna: para pasar entre dos habitaciones con aire. */
+        INTERIOR("Interior");
 
         public final String nombre;
 
@@ -188,6 +190,8 @@ public class CompuertaBlockEntity extends SmartBlockEntity implements IHaveGoggl
     /** La más cercana que hay enfrente, sin paredes en medio. */
     @Nullable
     private BlockPos buscar(int w, int h) {
+        if (modo == Modo.INTERIOR)
+            return null;
         Direction d = paso();
         boolean[][] tapada = new boolean[2][w];
         for (int n = 1; n <= LEJOS; n++)
@@ -199,7 +203,7 @@ public class CompuertaBlockEntity extends SmartBlockEntity implements IHaveGoggl
                     if (esMia(p)) {
                         tapada[lado][x] = true;
                         CompuertaBlockEntity m = n < 2 ? null : CompuertaBlock.maestro(level, p);
-                        if (m != null)
+                        if (m != null && m.modo != Modo.INTERIOR)
                             return m.worldPosition;
                     } else if (level.getBlockState(p).isCollisionShapeFullBlock(level, p))
                         tapada[lado][x] = true;
@@ -253,7 +257,7 @@ public class CompuertaBlockEntity extends SmartBlockEntity implements IHaveGoggl
     private boolean pide() {
         if (aMano())
             return true;
-        if (modo != Modo.AUTOMATICA)
+        if (modo != Modo.AUTOMATICA && modo != Modo.INTERIOR)
             return false;
         Direction p = haciaPareja();
         return p == null ? cerca(paso()) || cerca(paso().getOpposite()) : cerca(p.getOpposite());
@@ -463,7 +467,8 @@ public class CompuertaBlockEntity extends SmartBlockEntity implements IHaveGoggl
             t.add(Component.literal("    Tiene que ser un rectángulo de 2 a 5 de alto").withStyle(ChatFormatting.RED));
         else {
             t.add(Component.literal("    " + (abriendo ? "Abierta" : "Cerrada") + "   Modo: " + modo.nombre).withStyle(abriendo ? ChatFormatting.GREEN : ChatFormatting.AQUA));
-            t.add(Component.literal(pareja != null ? "    Hace esclusa con la de enfrente" : "    Pon otra enfrente para hacer una esclusa").withStyle(pareja != null ? ChatFormatting.GRAY : ChatFormatting.GOLD));
+            if (modo != Modo.INTERIOR)
+                t.add(Component.literal(pareja != null ? "    Hace esclusa con la de enfrente" : "    Pon otra enfrente para hacer una esclusa").withStyle(pareja != null ? ChatFormatting.GRAY : ChatFormatting.GOLD));
         }
         t.add(Component.literal("    Agachado y clic derecho: ajustes").withStyle(ChatFormatting.DARK_GRAY));
         return true;

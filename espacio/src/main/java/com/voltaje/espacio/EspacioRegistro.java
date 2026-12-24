@@ -8,6 +8,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.voltaje.TieneEnergia;
 import com.voltaje.VoltajeComponents;
+import com.voltaje.espacio.alien.AcidoEntity;
+import com.voltaje.espacio.alien.LarvaEntity;
+import com.voltaje.espacio.alien.NidoFeature;
+import com.voltaje.espacio.alien.ReinaEntity;
+import com.voltaje.espacio.alien.SelenitaEntity;
 import com.voltaje.espacio.carga.CoheteCargaEntity;
 import com.voltaje.espacio.carga.RegistroCarga;
 import com.voltaje.espacio.carga.TorreCargaMenu;
@@ -28,6 +33,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -35,12 +41,17 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.energy.ComponentEnergyStorage;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -53,6 +64,7 @@ public class EspacioRegistro {
     private static final DeferredRegister<MapCodec<? extends DensityFunction>> TERRENOS = DeferredRegister.create(Registries.DENSITY_FUNCTION_TYPE, VoltajeEspacio.MOD_ID);
     private static final DeferredRegister.DataComponents COMPONENTES = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, VoltajeEspacio.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, VoltajeEspacio.MOD_ID);
+    private static final DeferredRegister<Feature<?>> RASGOS = DeferredRegister.create(Registries.FEATURE, VoltajeEspacio.MOD_ID);
     private static final DeferredRegister<ArmorMaterial> ARMADURAS = DeferredRegister.create(Registries.ARMOR_MATERIAL, VoltajeEspacio.MOD_ID);
 
     static {
@@ -141,6 +153,18 @@ public class EspacioRegistro {
                     .fireImmune()
                     .build("meteorito_lunar"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<LarvaEntity>> LARVA = ENTIDADES.register("larva_selenita",
+            () -> EntityType.Builder.<LarvaEntity>of(LarvaEntity::new, MobCategory.MONSTER).sized(0.7f, 0.5f).eyeHeight(0.3f).clientTrackingRange(8).build("larva_selenita"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SelenitaEntity>> SELENITA = ENTIDADES.register("selenita",
+            () -> EntityType.Builder.<SelenitaEntity>of(SelenitaEntity::new, MobCategory.MONSTER).sized(0.8f, 1.95f).eyeHeight(1.7f).clientTrackingRange(8).build("selenita"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ReinaEntity>> REINA = ENTIDADES.register("reina_selenita",
+            () -> EntityType.Builder.<ReinaEntity>of(ReinaEntity::new, MobCategory.MONSTER).sized(3, 3.6f).eyeHeight(3.1f).clientTrackingRange(12).fireImmune().build("reina_selenita"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<AcidoEntity>> ACIDO = ENTIDADES.register("acido_selenita",
+            () -> EntityType.Builder.<AcidoEntity>of(AcidoEntity::new, MobCategory.MISC).sized(0.4f, 0.4f).clientTrackingRange(6).updateInterval(2).build("acido_selenita"));
+
     // ---------------------------------------------------------------- sonidos
 
     public static final Supplier<SoundEvent> SON_DESPEGUE = sonido("despegue");
@@ -156,6 +180,12 @@ public class EspacioRegistro {
     public static final Supplier<SoundEvent> SON_PROPULSOR = sonido("propulsor");
     public static final Supplier<SoundEvent> SON_ROVER = sonido("rover");
     public static final Supplier<SoundEvent> SON_VIENTO = sonido("viento_marte");
+    public static final Supplier<SoundEvent> SON_SELENITA = sonido("selenita");
+    public static final Supplier<SoundEvent> SON_SELENITA_DANO = sonido("selenita_dano");
+    public static final Supplier<SoundEvent> SON_REINA = sonido("reina_rugido");
+    public static final Supplier<SoundEvent> SON_ESCUPIR = sonido("escupir");
+    public static final Supplier<SoundEvent> SON_GRAVITON = sonido("rayo_gravedad");
+    public static final Supplier<SoundEvent> SON_LANZAR = sonido("lanzar_gravedad");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre, () -> SoundEvent.createVariableRangeEvent(VoltajeEspacio.rl(nombre)));
@@ -171,9 +201,22 @@ public class EspacioRegistro {
         COMPONENTES.register(bus);
         ARMADURAS.register(bus);
         MENUS.register(bus);
+        RASGOS.register(bus);
+        bus.addListener((EntityAttributeCreationEvent e) -> {
+            e.put(LARVA.get(), LarvaEntity.atributos().build());
+            e.put(SELENITA.get(), SelenitaEntity.atributos().build());
+            e.put(REINA.get(), ReinaEntity.atributos().build());
+        });
+        bus.addListener((RegisterSpawnPlacementsEvent e) -> {
+            e.register(LARVA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SelenitaEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            e.register(SELENITA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SelenitaEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        });
         bus.addListener((RegisterTicketControllersEvent e) -> e.register(RegistroCarga.CONTROLADOR));
         bus.addListener(EspacioRegistro::capacidades);
     }
+
+    /** El nido de las cuevas de la Luna. */
+    public static final Supplier<Feature<NoneFeatureConfiguration>> NIDO = RASGOS.register("nido_selenita", () -> new NidoFeature(NoneFeatureConfiguration.CODEC));
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, tipo, (be, cara) -> be.getEnergyStorage());
@@ -201,5 +244,7 @@ public class EspacioRegistro {
                 EspacioItems.ROVER.get().getCapacidad(), EspacioItems.ROVER.get().getMaxTransferencia(), 0), EspacioItems.ROVER.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> Propulsores.tiene(s) ? new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
                 Propulsores.CAPACIDAD, Propulsores.ENTRADA, 0) : null, EspacioItems.PECHERA.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
+                EspacioItems.PISTOLA_GRAVEDAD.get().getCapacidad(), EspacioItems.PISTOLA_GRAVEDAD.get().getMaxTransferencia(), 0), EspacioItems.PISTOLA_GRAVEDAD.get());
     }
 }

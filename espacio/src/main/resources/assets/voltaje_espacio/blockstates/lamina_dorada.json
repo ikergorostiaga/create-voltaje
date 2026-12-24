@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/lamina_dorada"
+      },
+      {
+        "model": "voltaje_espacio:block/lamina_dorada",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/lamina_dorada",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/lamina_dorada",
+        "y": 270
+      }
+    ]
+  }
+}

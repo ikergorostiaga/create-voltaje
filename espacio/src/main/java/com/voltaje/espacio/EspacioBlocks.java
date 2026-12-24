@@ -3,6 +3,8 @@ package com.voltaje.espacio;
 import java.util.function.Supplier;
 
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.voltaje.espacio.alien.CapulloBlock;
+import com.voltaje.espacio.alien.HuevoBlock;
 import com.voltaje.espacio.bandera.BanderaBlock;
 import com.voltaje.espacio.carga.TorreCargaBlock;
 import com.voltaje.espacio.esclusa.CompuertaBlock;
@@ -10,6 +12,7 @@ import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
 import com.voltaje.espacio.marte.HieloSecoBlock;
+import com.voltaje.espacio.orbita.PuertoBlock;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 import com.voltaje.generador.BloqueConBE;
 
@@ -126,6 +129,30 @@ public class EspacioBlocks {
             .block("torre_carga", p -> new TorreCargaBlock(p, () -> EspacioBlockEntities.TORRE_CARGA.get()))
             .properties(p -> p.mapColor(MapColor.COLOR_ORANGE).strength(4, 12).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)
                     .lightLevel(st -> st.getValue(TorreCargaBlock.PARTE) == TorreCargaBlock.ALTO - 1 ? 7 : 0).requiresCorrectToolForDrops())
+            .item().build().register();
+
+    // ---------------------------------------------------------------- la estación
+
+    public static final BlockEntry<Block> CASCO_ESTACION = metal("casco_estacion", MapColor.SNOW, 0);
+    public static final BlockEntry<Block> LAMINA = metal("lamina_dorada", MapColor.GOLD, 0);
+    public static final BlockEntry<Block> VIGA = VoltajeEspacio.REGISTRATE.block("viga_estacion", Block::new)
+            .properties(p -> p.mapColor(MapColor.METAL).strength(2, 10).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
+                    .isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false)).item().build().register();
+    public static final BlockEntry<PuertoBlock> PUERTO = VoltajeEspacio.REGISTRATE.block("puerto_acoplamiento", PuertoBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE).strength(3, 12).sound(SoundType.METAL).lightLevel(st -> 6).requiresCorrectToolForDrops()).item().build().register();
+
+    // ---------------------------------------------------------------- los nidos de los selenitas
+
+    public static final BlockEntry<Block> RESINA = VoltajeEspacio.REGISTRATE.block("resina_alienigena", Block::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_PURPLE).strength(1.2f, 4).sound(SoundType.HONEY_BLOCK).speedFactor(0.8f)).item().build().register();
+    public static final BlockEntry<Block> BIOLUZ = VoltajeEspacio.REGISTRATE.block("bioluz", Block::new)
+            .properties(p -> p.mapColor(MapColor.WARPED_WART_BLOCK).strength(0.8f).sound(SoundType.FROGLIGHT).lightLevel(st -> 11)).item().build().register();
+    public static final BlockEntry<Block> BLOQUE_QUITINA = piedra("bloque_quitina", MapColor.COLOR_BLUE, 3, 9);
+    public static final BlockEntry<HuevoBlock> HUEVO = VoltajeEspacio.REGISTRATE.block("huevo_alienigena", HuevoBlock::new)
+            .properties(p -> p.mapColor(MapColor.WARPED_WART_BLOCK).strength(0.5f).sound(SoundType.SNIFFER_EGG).lightLevel(st -> 5).noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY))
+            .item().build().register();
+    public static final BlockEntry<CapulloBlock> CAPULLO = VoltajeEspacio.REGISTRATE.block("capullo_real", p -> new CapulloBlock(p, () -> EspacioBlockEntities.CAPULLO.get()))
+            .properties(p -> p.mapColor(MapColor.WARPED_WART_BLOCK).strength(30, 1200).sound(SoundType.SLIME_BLOCK).lightLevel(st -> 9).noOcclusion().pushReaction(PushReaction.BLOCK))
             .item().build().register();
 
     // ----------------------------------------------------------------

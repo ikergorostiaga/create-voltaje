@@ -7,6 +7,7 @@ import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.marte.Marte;
+import com.voltaje.espacio.orbita.Orbita;
 import com.voltaje.espacio.oxigeno.TrajeEspacialItem;
 import com.voltaje.espacio.ponder.EspacioPonderPlugin;
 import com.voltaje.espacio.propulsores.Propulsores;
@@ -66,17 +67,25 @@ public final class EspacioClient {
             event.registerEntityRenderer(EspacioRegistro.COHETE_CARGA.get(), CoheteCargaRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.ROVER.get(), RoverRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.METEORITO.get(), MeteoritoRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.LARVA.get(), c -> new BichoRenderer<>(c, new LarvaModel(c.bakeLayer(LarvaModel.CAPA)), 0.35f, "larva_selenita"));
+            event.registerEntityRenderer(EspacioRegistro.SELENITA.get(), c -> new BichoRenderer<>(c, new SelenitaModel(c.bakeLayer(SelenitaModel.CAPA)), 0.5f, "selenita"));
+            event.registerEntityRenderer(EspacioRegistro.REINA.get(), c -> new BichoRenderer<>(c, new ReinaModel(c.bakeLayer(ReinaModel.CAPA)), 1.7f, "reina_selenita"));
+            event.registerEntityRenderer(EspacioRegistro.ACIDO.get(), AcidoRenderer::new);
         }
 
         @SubscribeEvent
         public static void capas(EntityRenderersEvent.RegisterLayerDefinitions event) {
             event.registerLayerDefinition(TrajeModelo.CAPA, TrajeModelo::crear);
+            event.registerLayerDefinition(LarvaModel.CAPA, MallasAlien::larva);
+            event.registerLayerDefinition(SelenitaModel.CAPA, MallasAlien::selenita);
+            event.registerLayerDefinition(ReinaModel.CAPA, MallasAlien::reina);
         }
 
         @SubscribeEvent
         public static void cielos(RegisterDimensionSpecialEffectsEvent event) {
             event.register(Luna.MUNDO.location(), new CieloLunar());
             event.register(Marte.MUNDO.location(), new CieloMarciano());
+            event.register(Orbita.MUNDO.location(), new CieloOrbital());
         }
 
         @SubscribeEvent
@@ -130,14 +139,14 @@ public final class EspacioClient {
                 flotar(yo);
         }
 
-        /** Sin gravedad, la tecla de saltar empuja hacia arriba y la de agacharse hacia abajo. */
+        /** Sin gravedad se flota como buceando: hacia donde se mira, y con las teclas de saltar y agacharse arriba y abajo. */
         private static void flotar(LocalPlayer p) {
             if (p.getAbilities().flying || p.isPassenger() || p.isInWater() || p.getAttributeValue(Attributes.GRAVITY) > 1e-4)
                 return;
-            double y = (p.input.jumping ? 0.014 : 0) - (p.input.shiftKeyDown ? 0.014 : 0);
+            double y = ((p.input.jumping ? 1 : 0) - (p.input.shiftKeyDown ? 1 : 0) - p.input.forwardImpulse * Mth.sin(p.getXRot() * Mth.DEG_TO_RAD)) * 0.014;
             Vec3 v = p.getDeltaMovement();
             // sin tocar nada se va frenando, para poder quedarse quieto en el aire
-            p.setDeltaMovement(v.x, y == 0 ? v.y * 0.94 : Mth.clamp(v.y + y, -0.22, 0.22), v.z);
+            p.setDeltaMovement(v.x, Math.abs(y) < 0.001 ? v.y * 0.94 : Mth.clamp(v.y + y, -0.22, 0.22), v.z);
         }
 
         /** Cada paso en el polvo de la Luna (o en la arena de Marte) deja su pisada. */

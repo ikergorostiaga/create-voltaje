@@ -64,7 +64,7 @@ public class CoheteMarcianoEntity extends CoheteLunarEntity implements HasCustom
 
     @Override
     protected List<Astro> alcance() {
-        return List.of(Astro.values());
+        return List.of(Astro.TIERRA, Astro.ORBITA, Astro.LUNA, Astro.MARTE);
     }
 
     @Override
@@ -74,7 +74,7 @@ public class CoheteMarcianoEntity extends CoheteLunarEntity implements HasCustom
 
     /** Si ahora mismo lleva los propulsores de los lados. */
     public boolean conPropulsores() {
-        return Astro.de(level()) != Astro.LUNA && Astro.de(level()) != Astro.MARTE && estado() != BAJANDO && (estado() != SUBIENDO || ticks <= SUELTA);
+        return !Astro.sinAire(level()) && estado() != BAJANDO && (estado() != SUBIENDO || ticks <= SUELTA);
     }
 
     @Override

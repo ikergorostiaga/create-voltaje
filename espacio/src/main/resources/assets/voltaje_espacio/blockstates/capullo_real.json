@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "voltaje_espacio:block/capullo_real"
+    }
+  }
+}
