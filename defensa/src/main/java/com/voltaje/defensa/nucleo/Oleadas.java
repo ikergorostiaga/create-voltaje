@@ -3,21 +3,23 @@ package com.voltaje.defensa.nucleo;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.jetbrains.annotations.Nullable;
-
 import com.voltaje.defensa.DefensaRegistro;
 import com.voltaje.defensa.VoltajeDefensa;
 import com.voltaje.defensa.asalto.AsaltoEntity;
 import com.voltaje.defensa.asalto.TitanEntity;
+import com.voltaje.defensa.ovni.NaveNodrizaEntity;
+import com.voltaje.defensa.ovni.OvniEntity;
+
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -41,9 +43,11 @@ public final class Oleadas {
     private static final int MAXIMO = 40;
 
     /** Los jefes. Cada uno es un bit, porque en las oleadas altas vienen varios juntos. */
-    public static final int COLOSO = 1, DIRIGIBLE = 2, GUSANO = 4, TITAN = 8;
+    public static final int COLOSO = 1, DIRIGIBLE = 2, GUSANO = 4, TITAN = 8, NODRIZA = 16;
+    /** Desde qué oleada viene la nave nodriza en las invasiones ovni. */
+    public static final int DESDE_NODRIZA = 8;
 
-    /** Los tipos de enemigo: desde qué oleada salen y cuánto salen (cuanto más peso, más). */
+    /** Los tipos de enemigo: desde qué oleada salen y cuánto salen (cuanto más peso, más). Los tres últimos, solo en la invasión ovni. */
     public enum Enemigo {
         ZOMBI("Zombis", 1, 10),
         ESQUELETO("Arqueros", 2, 6),
@@ -56,7 +60,10 @@ public final class Oleadas {
         VINDICADOR("Vindicadores", 8, 3),
         SABOTEADOR("Saboteadores (apagan las torretas)", 8, 1),
         PARACAIDISTA("Paracaidistas (caen dentro de la base y disparan)", 8, 2),
-        ESCUDERO("Escuderos (su burbuja para los disparos)", 9, 1);
+        ESCUDERO("Escuderos (su burbuja para los disparos)", 9, 1),
+        MARCIANO("Marcianos (bajan por un rayo y disparan plasma)", 1, 7),
+        CAZA_OVNI("Cazas (platillos muy rápidos: su plasma apaga las torretas)", 1, 4),
+        ABDUCTOR("Abductores (bajan marcianos y se llevan a los animales)", 3, 2);
 
         public final String nombre;
         public final int desde, peso;
@@ -65,6 +72,10 @@ public final class Oleadas {
             this.nombre = nombre;
             this.desde = desde;
             this.peso = peso;
+        }
+
+        boolean esOvni() {
+            return ordinal() >= MARCIANO.ordinal();
         }
 
         EntityType<? extends Mob> tipo() {
@@ -81,6 +92,8 @@ public final class Oleadas {
                 case MEDICO -> DefensaRegistro.MEDICO.get();
                 case SABOTEADOR -> DefensaRegistro.SABOTEADOR.get();
                 case PARACAIDISTA -> DefensaRegistro.ASALTO.get();
+                case MARCIANO -> DefensaRegistro.MARCIANO.get();
+                case CAZA_OVNI, ABDUCTOR -> DefensaRegistro.OVNI.get();
             };
         }
     }
@@ -100,7 +113,10 @@ public final class Oleadas {
      * Qué jefes vienen: el Coloso en la 5, el Dirigible en la 10 y el Gusano en la 15. Después se juntan: los dos primeros en
      * la 20, el Coloso y el Gusano en la 25, y en la 30 llega el Titán. A partir de ahí se turnan los tres a la vez y el Titán.
      */
-    public static int jefes(int oleada) {
+    public static int jefes(int oleada, Noche noche) {
+        // en la invasión ovni manda la nave nodriza: los demás jefes se quedan en casa
+        if (noche == Noche.OVNIS)
+            return oleada >= DESDE_NODRIZA ? NODRIZA : 0;
         if (!hayJefe(oleada))
             return 0;
         return switch (oleada / CADA_JEFE) {
@@ -116,12 +132,12 @@ public final class Oleadas {
 
     /** Todos los que vienen en esa oleada, con los jefes. */
     public static int total(int oleada, Dificultad dificultad, Noche noche) {
-        return cuantos(oleada, dificultad, noche) + Integer.bitCount(jefes(oleada));
+        return cuantos(oleada, dificultad, noche) + Integer.bitCount(jefes(oleada, noche));
     }
 
     /** Si es uno de los jefes: a esos no se les congela ni se les arrastra. */
     public static boolean esJefe(LivingEntity e) {
-        return e instanceof ColosoEntity || e instanceof DirigibleEntity || e instanceof GusanoEntity || e instanceof TitanEntity;
+        return e instanceof ColosoEntity || e instanceof DirigibleEntity || e instanceof GusanoEntity || e instanceof TitanEntity || e instanceof NaveNodrizaEntity;
     }
 
     public static String nombreJefes(int jefes) {
@@ -134,20 +150,22 @@ public final class Oleadas {
             l.add("un Gusano de acero");
         if ((jefes & TITAN) != 0)
             l.add("el TITÁN");
+        if ((jefes & NODRIZA) != 0)
+            l.add("la NAVE NODRIZA");
         return l.size() < 2 ? String.join("", l) : String.join(", ", l.subList(0, l.size() - 1)) + " y " + l.get(l.size() - 1);
     }
 
     /** Los tipos que pueden salir en esa oleada. */
-    public static List<Enemigo> tipos(int oleada) {
+    public static List<Enemigo> tipos(int oleada, Noche noche) {
         List<Enemigo> l = new ArrayList<>();
         for (Enemigo e : Enemigo.values())
-            if (oleada >= e.desde)
+            if (oleada >= e.desde && e.esOvni() == (noche == Noche.OVNIS))
                 l.add(e);
         return l;
     }
 
-    private static Enemigo elegir(int oleada, RandomSource azar) {
-        List<Enemigo> l = tipos(oleada);
+    private static Enemigo elegir(int oleada, Noche noche, RandomSource azar) {
+        List<Enemigo> l = tipos(oleada, noche);
         int total = l.stream().mapToInt(e -> e.peso).sum();
         int n = azar.nextInt(total);
         for (Enemigo e : l) {
@@ -160,8 +178,8 @@ public final class Oleadas {
 
     /** Crea un enemigo de esa oleada en ese sitio y lo manda contra el núcleo. */
     @Nullable
-    public static Mob crear(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, Dificultad dificultad) {
-        Enemigo tipo = elegir(oleada, level.random);
+    public static Mob crear(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, Dificultad dificultad, Noche noche) {
+        Enemigo tipo = elegir(oleada, noche, level.random);
         Mob m = tipo.tipo().create(level);
         if (m == null)
             return null;
@@ -170,6 +188,12 @@ public final class Oleadas {
             p = nucleo.offset(level.random.nextInt(21) - 10, 16, level.random.nextInt(21) - 10);
         if (tipo == Enemigo.PARACAIDISTA) // cae del cielo, por encima de los muros
             p = nucleo.offset(level.random.nextInt(25) - 12, 34 + level.random.nextInt(12), level.random.nextInt(25) - 12);
+        if (tipo == Enemigo.MARCIANO) // baja por un rayo, fuera de los muros o dentro
+            p = nucleo.offset(level.random.nextInt(33) - 16, 24 + level.random.nextInt(10), level.random.nextInt(33) - 16);
+        if (m instanceof OvniEntity o) {
+            o.setTipo(tipo == Enemigo.ABDUCTOR ? OvniEntity.ABDUCTOR : OvniEntity.CAZA);
+            p = sitio.above(36);
+        }
         m = soltar(level, m, nucleo, p, oleada, dificultad);
         if (m instanceof AsaltoEntity a)
             a.abrirParacaidas();
@@ -178,9 +202,11 @@ public final class Oleadas {
 
     @Nullable
     public static Mob crearJefe(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, Dificultad dificultad, int cual) {
-        Mob m = (cual == DIRIGIBLE ? DefensaRegistro.DIRIGIBLE : cual == GUSANO ? DefensaRegistro.GUSANO : cual == TITAN ? DefensaRegistro.TITAN : DefensaRegistro.COLOSO).get().create(level);
-        // el dirigible llega por el aire y el gusano por debajo del suelo
-        return m == null ? null : soltar(level, m, nucleo, cual == DIRIGIBLE ? sitio.above(14) : cual == GUSANO ? sitio.below(6) : sitio, oleada, dificultad);
+        Mob m = (cual == DIRIGIBLE ? DefensaRegistro.DIRIGIBLE : cual == GUSANO ? DefensaRegistro.GUSANO : cual == TITAN ? DefensaRegistro.TITAN
+                : cual == NODRIZA ? DefensaRegistro.NAVE_NODRIZA : DefensaRegistro.COLOSO).get().create(level);
+        // el dirigible llega por el aire, el gusano por debajo del suelo y la nodriza baja del cielo, justo encima
+        return m == null ? null : soltar(level, m, nucleo, cual == DIRIGIBLE ? sitio.above(14) : cual == GUSANO ? sitio.below(6)
+                : cual == NODRIZA ? nucleo.above(62) : sitio, oleada, dificultad);
     }
 
     /** Un paracaidista que salta del Dirigible. Si hay un núcleo en marcha cuenta para su oleada. */

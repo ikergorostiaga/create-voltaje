@@ -2,6 +2,7 @@ package com.voltaje.defensa.client;
 
 import com.voltaje.defensa.DefensaItems;
 import com.voltaje.defensa.VoltajeDefensa;
+import com.voltaje.defensa.ovni.PlatilloEntity;
 import com.voltaje.defensa.vehiculo.GatilloPayload;
 import com.voltaje.defensa.vehiculo.HelicopteroEntity;
 import com.voltaje.defensa.vehiculo.SubmarinoEntity;
@@ -18,9 +19,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
@@ -97,7 +98,7 @@ public class VehiculoCliente {
     public static void lejos(CalculateDetachedCameraDistanceEvent event) {
         VehiculoBlindado v = vehiculo();
         if (v != null)
-            event.setDistance(Math.max(event.getDistance(), v instanceof HelicopteroEntity ? 10 : v instanceof SubmarinoEntity ? 8 : 6.5f));
+            event.setDistance(Math.max(event.getDistance(), v instanceof HelicopteroEntity ? 10 : v instanceof PlatilloEntity ? 9 : v instanceof SubmarinoEntity ? 8 : 6.5f));
     }
 
     /** El artillero del tanque va dentro y no se le ve; al que asoma por la escotilla no se le ven las piernas, ni aunque se gire. */
@@ -147,6 +148,14 @@ public class VehiculoCliente {
         barra(g, x + 5, y + 16, w - 10, "Blindaje", vida, vida > 50 ? 0xFF4FC060 : vida > 25 ? 0xFFE0B030 : 0xFFE04838);
         barra(g, x + 5, y + 34, w - 10, "Batería", bat, bat > 15 ? 0xFF2FB8D0 : 0xFFE04838);
         boolean tanque = v instanceof TanqueEntity;
+        if (v instanceof PlatilloEntity p) {
+            // no lleva munición: cuántos disparos le quedan a la batería, y si el rayo está encendido
+            arma(g, x + 5, y + 53, new ItemStack(DefensaItems.NUCLEO_PLASMA.get()), v.getBalas(), "Izq.");
+            g.renderItem(new ItemStack(DefensaItems.PLATILLO.get()), x + 68, y + 53);
+            g.drawString(mc.font, "Rayo", x + 87, y + 53, p.conRayo() ? 0xFF6CFF9A : 0xFFFFFFFF, false);
+            g.drawString(mc.font, "Der.", x + 87, y + 62, 0xFF7F98A4, false);
+            return;
+        }
         arma(g, x + 5, y + 53, new ItemStack(DefensaItems.BALAS.get()), v.getBalas(), tanque ? "Der." : "Izq.");
         arma(g, x + 68, y + 53, new ItemStack(v.municionPesada()), v.getPesada(), tanque ? "Izq." : "Der.");
     }
@@ -159,6 +168,8 @@ public class VehiculoCliente {
             int suelo = h.level().getHeight(Heightmap.Types.WORLD_SURFACE, h.getBlockX(), h.getBlockZ());
             return "Altura: " + Math.max(0, Math.round(h.getY() - suelo)) + " m";
         }
+        if (v instanceof PlatilloEntity p)
+            return !p.enElAire() ? "Salto para despegar" : "Altura: " + Math.max(0, Math.round(p.getY() - p.level().getHeight(Heightmap.Types.WORLD_SURFACE, p.getBlockX(), p.getBlockZ()))) + " m";
         if (v instanceof SubmarinoEntity s) {
             if (!s.isInWater())
                 return "Fuera del agua";

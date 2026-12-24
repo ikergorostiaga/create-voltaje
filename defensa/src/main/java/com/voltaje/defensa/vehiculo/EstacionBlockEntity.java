@@ -25,7 +25,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 public class EstacionBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, TieneEnergia {
 
     private static final int CARGA = 2_000, FE_POR_VIDA = 400;
-    private static final String[] NOMBRES = { "", "Mecha", "Tanque", "Helicóptero", "Submarino" };
+    private static final String[] NOMBRES = { "", "Mecha", "Tanque", "Helicóptero", "Submarino", "Platillo" };
 
     private final MotorEnergyStorage energy = new MotorEnergyStorage(200_000, 10_000);
     /** Para las gafas y el dibujo: qué hay (0 nada; si no, {@link VehiculoBlindado#tipo}) y cómo está. */

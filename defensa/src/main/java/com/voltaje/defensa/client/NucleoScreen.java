@@ -60,6 +60,9 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             case MEDICO -> DefensaItems.HUEVO_MEDICO.get();
             case SABOTEADOR -> DefensaItems.HUEVO_SABOTEADOR.get();
             case PARACAIDISTA -> DefensaItems.HUEVO_ASALTO.get();
+            case MARCIANO -> DefensaItems.HUEVO_MARCIANO.get();
+            case CAZA_OVNI -> DefensaItems.HUEVO_OVNI.get();
+            case ABDUCTOR -> DefensaItems.ALEACION.get();
         });
     }
 
@@ -123,9 +126,9 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             g.drawString(font, noche.corto, x0 + W - 16 - font.width(noche.corto), y0 + 70, noche.color, false);
 
         // qué viene
-        int total = Oleadas.total(ol, n.getDificultad(), noche), jefes = Oleadas.jefes(ol);
+        int total = n.enCurso() ? n.getTotal() : Oleadas.total(ol, n.getDificultad(), noche), jefes = n.jefes();
         g.drawString(font, "Vienen " + total + ":", x0 + 12, y0 + 92, 0xFFB8C8D8, false);
-        List<Oleadas.Enemigo> tipos = Oleadas.tipos(ol);
+        List<Oleadas.Enemigo> tipos = Oleadas.tipos(ol, noche);
         Component encima = null;
         // cuantos más tipos hay, más juntos van
         int x = 12, salto = Math.min(22, 184 / Math.max(1, tipos.size() + Integer.bitCount(jefes)));
@@ -157,6 +160,12 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             g.renderItem(DefensaItems.HUEVO_TITAN.asStack(), x0 + x, y0 + 106);
             if (dentro(mx, my, x - 1, 105, 18, 18))
                 encima = Component.literal("El Titán (el jefe final: rómpele las rodillas y dale en el pecho)");
+            x += salto;
+        }
+        if ((jefes & Oleadas.NODRIZA) != 0) {
+            g.renderItem(DefensaItems.HUEVO_NODRIZA.asStack(), x0 + x, y0 + 106);
+            if (dentro(mx, my, x - 1, 105, 18, 18))
+                encima = Component.literal("La nave nodriza (rómpele los cuatro generadores y luego dale en el cañón)");
         }
         if (noche != Noche.NORMAL && dentro(mx, my, W - 18 - font.width(noche.corto), 68, font.width(noche.corto) + 6, 12))
             encima = Component.literal(noche.nombre + ": " + noche.que.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + noche.que.substring(1));

@@ -5,14 +5,14 @@ import java.util.function.Supplier;
 import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.util.entry.BlockEntry;
-import com.voltaje.defensa.basenemiga.NucleoEnemigoBlock;
-import com.voltaje.defensa.basenemiga.TorretaEnemigaBlock;
 import com.voltaje.defensa.barrera.AlambradaBlock;
 import com.voltaje.defensa.barrera.MinaBlock;
 import com.voltaje.defensa.barrera.MinaElectricaBlock;
 import com.voltaje.defensa.barrera.MuroBlindadoBlock;
 import com.voltaje.defensa.barrera.PinchosBlock;
 import com.voltaje.defensa.barrera.PuertaBlindadaBlock;
+import com.voltaje.defensa.basenemiga.NucleoEnemigoBlock;
+import com.voltaje.defensa.basenemiga.TorretaEnemigaBlock;
 import com.voltaje.defensa.bunker.AspilleraBlock;
 import com.voltaje.defensa.bunker.CristalBlindadoBlock;
 import com.voltaje.defensa.bunker.RejillaBlock;
@@ -31,6 +31,7 @@ import com.voltaje.defensa.fabrica.FabricaBlock;
 import com.voltaje.defensa.gui.TipoDefensa;
 import com.voltaje.defensa.mando.CentroMandoBlockEntity;
 import com.voltaje.defensa.nucleo.NucleoBlock;
+import com.voltaje.defensa.ovni.TransmisorBlock;
 import com.voltaje.defensa.panico.BotonPanicoBlock;
 import com.voltaje.defensa.porton.PortonBlock;
 import com.voltaje.defensa.puente.HojaPuenteBlock;
@@ -319,6 +320,14 @@ public class DefensaBlocks {
             // aguanta las explosiones: los zapadores vienen a estallar justo aquí
             .properties(p -> p.mapColor(MapColor.COLOR_CYAN).strength(4f, 1200f).sound(SoundType.METAL).noOcclusion()
                     .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 10 : 0).requiresCorrectToolForDrops())
+            .item().build()
+            .register();
+
+    /** Llama a la invasión ovni. */
+    public static final BlockEntry<TransmisorBlock> TRANSMISOR = VoltajeDefensa.REGISTRATE
+            .block("transmisor", p -> new TransmisorBlock(p, () -> DefensaBlockEntities.TRANSMISOR.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_GREEN).strength(4f, 1200f).sound(SoundType.METAL).noOcclusion()
+                    .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 13 : 3).requiresCorrectToolForDrops())
             .item().build()
             .register();
 

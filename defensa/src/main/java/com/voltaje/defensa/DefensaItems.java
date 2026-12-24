@@ -2,6 +2,7 @@ package com.voltaje.defensa;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.voltaje.defensa.arma.ArmaItem;
+import com.voltaje.defensa.arma.FusilPlasmaItem;
 import com.voltaje.defensa.arma.TipoArma;
 import com.voltaje.defensa.asalto.CorazonTitanItem;
 import com.voltaje.defensa.camuflaje.CamuflajeItem;
@@ -158,6 +159,42 @@ public class DefensaItems {
     public static final ItemEntry<CorazonTitanItem> CORAZON_TITAN = VoltajeDefensa.REGISTRATE
             .item("corazon_titan", CorazonTitanItem::new)
             .properties(p -> p.stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+            .register();
+
+    // ---------------------------------------------------------------- invasión ovni
+
+    public static final ItemEntry<ItemConTexto> ALEACION = VoltajeDefensa.REGISTRATE
+            .item("aleacion_alienigena", p -> new ItemConTexto(p, "Metal de platillo: no pesa casi nada", "La sueltan los platillos, los marcianos y las invasiones superadas"))
+            .properties(p -> p.rarity(Rarity.UNCOMMON).fireResistant())
+            .register();
+    public static final ItemEntry<ItemConTexto> NUCLEO_PLASMA = VoltajeDefensa.REGISTRATE
+            .item("nucleo_plasma", p -> new ItemConTexto(p, "Lo que hace volar a los platillos", "A veces lo sueltan al estrellarse; la nave nodriza, siempre"))
+            .properties(p -> p.stacksTo(16).rarity(Rarity.RARE).fireResistant())
+            .register();
+    public static final ItemEntry<ItemConTexto> CEREBRO_NODRIZA = VoltajeDefensa.REGISTRATE
+            .item("cerebro_nodriza", p -> new ItemConTexto(p, "El ordenador de la nave nodriza", "Con él puedes fabricarte tu propio platillo"))
+            .properties(p -> p.stacksTo(1).rarity(Rarity.EPIC).fireResistant())
+            .register();
+    public static final ItemEntry<FusilPlasmaItem> FUSIL_PLASMA = VoltajeDefensa.REGISTRATE
+            .item("fusil_plasma", FusilPlasmaItem::new)
+            .properties(p -> p.rarity(Rarity.RARE).fireResistant())
+            .register();
+    public static final ItemEntry<VehiculoItem> PLATILLO = VoltajeDefensa.REGISTRATE
+            .item("platillo", p -> new VehiculoItem(p, () -> DefensaRegistro.PLATILLO.get(), 1_000_000,
+                    "Clic derecho en el suelo para ponerlo, y en él para subirte",
+                    "Salto para subir y Control para bajar; se queda quieto en el aire",
+                    "Clic izquierdo, plasma; clic derecho, rayo tractor. Todo sale de la batería",
+                    "Agachado y clic derecho para recogerlo"))
+            .properties(p -> p.rarity(Rarity.EPIC).fireResistant())
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_OVNI = VoltajeDefensa.REGISTRATE
+            .item("ovni_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.OVNI, 0x4A5560, 0x6CFF9A, p))
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_MARCIANO = VoltajeDefensa.REGISTRATE
+            .item("marciano_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.MARCIANO, 0x7FBF6A, 0x1C1420, p))
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_NODRIZA = VoltajeDefensa.REGISTRATE
+            .item("nave_nodriza_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.NAVE_NODRIZA, 0x2A2438, 0x50FF90, p))
             .register();
 
     // ---------------------------------------------------------------- cuartel, silo y tienda

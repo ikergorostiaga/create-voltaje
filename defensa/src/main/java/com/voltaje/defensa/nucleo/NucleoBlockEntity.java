@@ -99,6 +99,8 @@ public class NucleoBlockEntity extends SmartBlockEntity
     private Dificultad dificultad = Dificultad.NORMAL;
     /** Lo que trae la oleada que toca además de enemigos. */
     private Noche noche = Noche.NORMAL;
+    /** La ha llamado alguien con el transmisor: entonces la nave nodriza viene seguro. */
+    private boolean llamada = false;
     private int placas = 0;
     private boolean conRedstone = false;
     private final Map<UUID, Integer> enemigos = new HashMap<>();
@@ -226,7 +228,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         sinSitio = 0;
         enemigos.clear();
         porSalir = total = Oleadas.cuantos(oleada, dificultad, noche);
-        faltanJefes = Oleadas.jefes(oleada);
+        faltanJefes = jefes();
         total += Integer.bitCount(faltanJefes);
         quedan = total;
         level.playSound(null, worldPosition, DefensaRegistro.SON_CUERNO.get(), SoundSource.HOSTILE, 4f, 1f);
@@ -283,7 +285,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
             BlockPos p = sitio(server);
             int jefe = Integer.lowestOneBit(faltanJefes);
             Mob m = p == null ? null : jefe != 0 ? Oleadas.crearJefe(server, worldPosition, p, oleada, dificultad, jefe)
-                    : Oleadas.crear(server, worldPosition, p, oleada, dificultad);
+                    : Oleadas.crear(server, worldPosition, p, oleada, dificultad, noche);
             if (m == null) {
                 // algo les impide aparecer (un escudo, terreno raro...): a los 30 segundos se da por perdido
                 if (++sinSitio > 30) {
@@ -341,7 +343,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
     }
 
     private void victoria(ServerLevel server) {
-        boolean jefe = Oleadas.hayJefe(oleada);
+        boolean jefe = jefes() != 0;
         decir(server, Component.literal("¡Oleada " + oleada + " superada! El botín está encima del núcleo.")
                 .withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
         float k = dificultad.botin * noche.botin;
@@ -354,6 +356,8 @@ public class NucleoBlockEntity extends SmartBlockEntity
             soltar(DefensaItems.MEJORA_DANO.get(), 1);
             soltar(Items.DIAMOND, (oleada % 10 == 0 ? 3 : 1) + level.random.nextInt(3));
         }
+        if (noche == Noche.OVNIS)
+            soltar(DefensaItems.ALEACION.get(), Math.round((2 + oleada / 3f) * dificultad.botin));
         ExperienceOrb.award(server, arriba(), 20 + 15 * oleada);
         Vec3 c = arriba();
         server.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, c.x, c.y, c.z, 60, 0.4, 0.5, 0.4, 0.4);
@@ -367,6 +371,8 @@ public class NucleoBlockEntity extends SmartBlockEntity
                 DefensaLogros.dar(p, "noche_especial");
             if (dificultad == Dificultad.PESADILLA)
                 DefensaLogros.dar(p, "pesadilla");
+            if (noche == Noche.OVNIS)
+                DefensaLogros.dar(p, "invasion");
         }
         oleada++;
         terminar();
@@ -408,6 +414,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         porSalir = total = quedan = 0;
         faltanJefes = 0;
         enemigos.clear();
+        llamada = false;
         // ya se sabe qué noche tocará la próxima vez
         noche = level == null ? Noche.NORMAL : Noche.sortear(oleada, level.random);
         barra.removeAllPlayers();
@@ -426,6 +433,26 @@ public class NucleoBlockEntity extends SmartBlockEntity
             Containers.dropItemStack(level, c.x, c.y, c.z, new ItemStack(item, k));
             n -= k;
         }
+    }
+
+    /** Los jefes de la oleada que toca. */
+    public int jefes() {
+        return llamada ? Oleadas.NODRIZA : Oleadas.jefes(oleada, noche);
+    }
+
+    /** El transmisor: la oleada que toca empieza ya y es una invasión ovni con su nave nodriza. Devuelve si ha empezado. */
+    public boolean llamarOvnis() {
+        if (enCurso)
+            return false;
+        Noche antes = noche;
+        noche = Noche.OVNIS;
+        llamada = true;
+        empezar(null);
+        if (!enCurso) {
+            noche = antes;
+            llamada = false;
+        }
+        return enCurso;
     }
 
     /** Un enemigo lo golpea, o algo estalla a su lado. */
@@ -632,6 +659,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         tag.putInt("Placas", placas);
         tag.putInt("Dificultad", dificultad.ordinal());
         tag.putInt("Noche", noche.ordinal());
+        tag.putBoolean("Llamada", llamada);
         tag.putBoolean("Automatica", automatica);
         tag.putInt("Oleada", oleada);
         tag.putInt("Superadas", superadas);
@@ -662,6 +690,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         placas = tag.getInt("Placas");
         dificultad = tag.contains("Dificultad") ? Dificultad.de(tag.getInt("Dificultad")) : Dificultad.NORMAL;
         noche = Noche.de(tag.getInt("Noche"));
+        llamada = tag.getBoolean("Llamada");
         vida = tag.contains("Vida") ? tag.getInt("Vida") : VIDA_MAX;
         automatica = tag.getBoolean("Automatica");
         oleada = Math.max(1, tag.getInt("Oleada"));

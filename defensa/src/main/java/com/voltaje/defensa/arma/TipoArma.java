@@ -18,7 +18,9 @@ public enum TipoArma {
     /** Ocho perdigones: de cerca, demoledora. */
     ESCOPETA(4, 16, 6, 3, 20, 8, 5.5f, false, 36, 4.5f, 0.12f),
     /** Un cohete que estalla sin romper bloques. */
-    LANZACOHETES(36, 14, 1, 1, 96, 0, 0, false, 40, 5, 0.3f);
+    LANZACOHETES(36, 14, 1, 1, 96, 0, 0, false, 40, 5, 0.3f),
+    /** Bolas de plasma: el cargador es su batería. */
+    PLASMA(11, 4, 300, 0, 96, 1, 0.8f, true, 20, 0.6f, 0.3f);
 
     public final float dano;
     /** Ticks entre disparos. */
@@ -52,7 +54,7 @@ public enum TipoArma {
     }
 
     public Item municion() {
-        return this == LANZACOHETES ? DefensaItems.MISIL.get() : DefensaItems.BALAS.get();
+        return this == LANZACOHETES ? DefensaItems.MISIL.get() : this == PLASMA ? DefensaItems.NUCLEO_PLASMA.get() : DefensaItems.BALAS.get();
     }
 
     public SoundEvent sonido() {
@@ -61,6 +63,7 @@ public enum TipoArma {
             case FUSIL -> DefensaRegistro.SON_FUSIL;
             case ESCOPETA -> DefensaRegistro.SON_ESCOPETA;
             case LANZACOHETES -> DefensaRegistro.SON_MISIL;
+            case PLASMA -> DefensaRegistro.SON_PLASMA;
         };
         return s.get();
     }

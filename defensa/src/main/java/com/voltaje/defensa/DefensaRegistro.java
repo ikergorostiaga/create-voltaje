@@ -27,6 +27,11 @@ import com.voltaje.defensa.nucleo.MeteoritoEntity;
 import com.voltaje.defensa.nucleo.SaboteadorEntity;
 import com.voltaje.defensa.nucleo.TaladradorEntity;
 import com.voltaje.defensa.orbital.RayoOrbitalEntity;
+import com.voltaje.defensa.ovni.MarcianoEntity;
+import com.voltaje.defensa.ovni.NaveNodrizaEntity;
+import com.voltaje.defensa.ovni.OvniEntity;
+import com.voltaje.defensa.ovni.PlasmaEntity;
+import com.voltaje.defensa.ovni.PlatilloEntity;
 import com.voltaje.defensa.proyectil.BombaEntity;
 import com.voltaje.defensa.proyectil.MisilEntity;
 import com.voltaje.defensa.proyectil.ProyectilMorteroEntity;
@@ -348,6 +353,48 @@ public class DefensaRegistro {
                     .fireImmune()
                     .build("titan"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<OvniEntity>> OVNI = ENTIDADES.register("ovni",
+            () -> EntityType.Builder.<OvniEntity>of(OvniEntity::new, MobCategory.MONSTER)
+                    .sized(3f, 1.4f)
+                    .eyeHeight(0.7f)
+                    .clientTrackingRange(12)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .build("ovni"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MarcianoEntity>> MARCIANO = ENTIDADES.register("marciano",
+            () -> EntityType.Builder.<MarcianoEntity>of(MarcianoEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.55f)
+                    .eyeHeight(1.3f)
+                    .clientTrackingRange(10)
+                    .build("marciano"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<NaveNodrizaEntity>> NAVE_NODRIZA = ENTIDADES.register("nave_nodriza",
+            () -> EntityType.Builder.<NaveNodrizaEntity>of(NaveNodrizaEntity::new, MobCategory.MONSTER)
+                    .sized(9f, 6f)
+                    .eyeHeight(2f)
+                    .clientTrackingRange(16)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .build("nave_nodriza"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PlatilloEntity>> PLATILLO = ENTIDADES.register("platillo",
+            () -> EntityType.Builder.<PlatilloEntity>of(PlatilloEntity::new, MobCategory.MISC)
+                    .sized(3f, 1.5f)
+                    .clientTrackingRange(12)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .build("platillo"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PlasmaEntity>> PLASMA = ENTIDADES.register("plasma",
+            () -> EntityType.Builder.<PlasmaEntity>of(PlasmaEntity::new, MobCategory.MISC)
+                    .sized(0.35f, 0.35f)
+                    .clientTrackingRange(10)
+                    .updateInterval(2)
+                    .noSummon()
+                    .noSave()
+                    .build("plasma"));
+
     // ---------------------------------------------------------------- sonidos (herramientas/sonidos/sonidos_defensa.py)
 
     public static final Supplier<SoundEvent> SON_BALA = sonido("ametralladora");
@@ -402,6 +449,18 @@ public class DefensaRegistro {
     public static final Supplier<SoundEvent> SON_TITAN_RAYO = sonido("titan_rayo");
     public static final Supplier<SoundEvent> SON_TORRETA_ENEMIGA = sonido("torreta_enemiga");
 
+    public static final Supplier<SoundEvent> SON_PLASMA = sonido("plasma");
+    public static final Supplier<SoundEvent> SON_PLASMA_GOLPE = sonido("plasma_golpe");
+    public static final Supplier<SoundEvent> SON_OVNI = sonido("ovni");
+    public static final Supplier<SoundEvent> SON_OVNI_CAE = sonido("ovni_cae");
+    public static final Supplier<SoundEvent> SON_PLATILLO = sonido("platillo");
+    public static final Supplier<SoundEvent> SON_TRACTOR = sonido("rayo_tractor");
+    public static final Supplier<SoundEvent> SON_ABDUCIDO = sonido("abducido");
+    public static final Supplier<SoundEvent> SON_MARCIANO = sonido("marciano");
+    public static final Supplier<SoundEvent> SON_NODRIZA = sonido("nave_nodriza");
+    public static final Supplier<SoundEvent> SON_NODRIZA_RAYO = sonido("nodriza_rayo");
+    public static final Supplier<SoundEvent> SON_TRANSMISOR = sonido("transmisor");
+
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre,
                 () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, nombre)));
@@ -431,6 +490,9 @@ public class DefensaRegistro {
         event.put(ASALTO.get(), AsaltoEntity.atributos().build());
         event.put(COMANDANTE.get(), ComandanteEntity.atributos().build());
         event.put(TITAN.get(), TitanEntity.atributos().build());
+        event.put(OVNI.get(), OvniEntity.atributos().build());
+        event.put(MARCIANO.get(), MarcianoEntity.atributos().build());
+        event.put(NAVE_NODRIZA.get(), NaveNodrizaEntity.atributos().build());
     }
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {
@@ -464,6 +526,7 @@ public class DefensaRegistro {
         energia(event, DefensaBlockEntities.PRENSA.get());
         energia(event, DefensaBlockEntities.HANGAR_DRON.get());
         energia(event, DefensaBlockEntities.SENUELO.get());
+        energia(event, DefensaBlockEntities.TRANSMISOR.get());
         energia(event, DefensaBlockEntities.ESTACION.get());
         energia(event, DefensaBlockEntities.MONITOR.get());
         maquina(event, DefensaBlockEntities.FRANCOTIRADORA.get());
@@ -497,6 +560,8 @@ public class DefensaRegistro {
         bateria(event, DefensaItems.TANQUE.get());
         bateria(event, DefensaItems.HELICOPTERO.get());
         bateria(event, DefensaItems.SUBMARINO.get());
+        bateria(event, DefensaItems.PLATILLO.get());
+        bateria(event, DefensaItems.FUSIL_PLASMA.get());
         bateria(event, DefensaItems.CAMUFLAJE_CHAQUETA.get());
     }
 }

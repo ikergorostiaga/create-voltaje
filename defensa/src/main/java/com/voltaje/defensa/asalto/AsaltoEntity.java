@@ -181,11 +181,16 @@ public class AsaltoEntity extends Monster {
             planear((ServerLevel) level());
     }
 
+    /** Acaba de tocar el suelo. */
+    protected void posarse(ServerLevel server) {
+        server.playSound(null, blockPosition(), SoundEvents.WOOL_FALL, SoundSource.HOSTILE, 1.2f, 0.8f);
+    }
+
     private void planear(ServerLevel server) {
         fallDistance = 0;
         if (onGround() || isInWater()) {
             entityData.set(PARACAIDAS, false);
-            server.playSound(null, blockPosition(), SoundEvents.WOOL_FALL, SoundSource.HOSTILE, 1.2f, 0.8f);
+            posarse(server);
             return;
         }
         Vec3 v = getDeltaMovement(), quiere = Vec3.ZERO;
@@ -265,6 +270,11 @@ public class AsaltoEntity extends Monster {
             server.sendParticles(ParticleTypes.CRIT, c.x, c.y, c.z, 3, 0.15, 0.2, 0.15, 0.1);
         }
         server.playSound(null, getX(), getY(), getZ(), DefensaRegistro.SON_FUSIL.get(), SoundSource.HOSTILE, 0.8f, 0.9f + random.nextFloat() * 0.1f);
+        avisarTiro();
+    }
+
+    /** Para que el juego de cada jugador dibuje el fogonazo. */
+    protected void avisarTiro() {
         entityData.set(TIROS, entityData.get(TIROS) + 1);
     }
 

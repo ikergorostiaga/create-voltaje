@@ -144,10 +144,12 @@ public class ArmasCliente {
         Vec3 boca = boca(e, TipoArma.values()[Mth.clamp(msg.arma(), 0, TipoArma.values().length - 1)]);
         for (Vec3 fin : msg.fines())
             ESTELAS.add(new Estela(boca, fin, reloj));
-        mc.level.addParticle(ParticleTypes.SMOKE, boca.x, boca.y, boca.z, 0, 0.02, 0);
+        boolean plasma = msg.arma() == TipoArma.PLASMA.ordinal();
+        if (!plasma)
+            mc.level.addParticle(ParticleTypes.SMOKE, boca.x, boca.y, boca.z, 0, 0.02, 0);
         if (e != mc.player || !mc.options.getCameraType().isFirstPerson())
             for (int i = 0; i < 3; i++)
-                mc.level.addParticle(ParticleTypes.FLAME, boca.x, boca.y, boca.z, 0, 0, 0);
+                mc.level.addParticle(plasma ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, boca.x, boca.y, boca.z, 0, 0, 0);
     }
 
     public static void impacto(boolean muerto) {
@@ -233,7 +235,8 @@ public class ArmasCliente {
 
         @SubscribeEvent
         public static void manos(RegisterClientExtensionsEvent event) {
-            event.registerItem(new Manos(), DefensaItems.PISTOLA.get(), DefensaItems.FUSIL.get(), DefensaItems.ESCOPETA.get(), DefensaItems.LANZACOHETES.get());
+            event.registerItem(new Manos(), DefensaItems.PISTOLA.get(), DefensaItems.FUSIL.get(), DefensaItems.ESCOPETA.get(), DefensaItems.LANZACOHETES.get(),
+                    DefensaItems.FUSIL_PLASMA.get());
         }
     }
 
@@ -288,7 +291,7 @@ public class ArmasCliente {
         }
         boolean recargando = mc.player.getCooldowns().isOnCooldown(a);
         int x = cx + 100, y = g.guiHeight() - 24;
-        String n = recargando ? "···" : String.valueOf(quedan), resto = "/ " + (mc.player.isCreative() ? "∞" : reserva);
+        String n = recargando ? "···" : String.valueOf(quedan), resto = "/ " + (a.tipo == TipoArma.PLASMA ? String.valueOf(a.tipo.cargador) : mc.player.isCreative() ? "∞" : String.valueOf(reserva));
         int w = 26 + mc.font.width(n) + 4 + mc.font.width(resto) + 4;
         g.fill(x - 1, y - 1, x + w + 1, y + 21, 0xFF3FD8E8);
         g.fill(x, y, x + w, y + 20, 0xE00C141C);

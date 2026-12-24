@@ -49,7 +49,7 @@ public class VoltajeDefensa {
                                 DefensaBlocks.CRIOGENICA, DefensaBlocks.ANTIAEREA, DefensaBlocks.FRANCOTIRADORA, DefensaBlocks.SONICA,
                                 DefensaBlocks.REPARADORA, DefensaBlocks.TRIPULADA, DefensaBlocks.TORRETA_TREN, DefensaBlocks.CANON_PESADO, DefensaBlocks.BASE_CANON,
                                 DefensaBlocks.SILO, DefensaBlocks.CARCASA_SILO, DefensaBlocks.COMPUERTA_SILO, DefensaBlocks.CUARTEL,
-                                DefensaBlocks.HANGAR_DRON, DefensaBlocks.SENUELO, DefensaBlocks.CAMARA, DefensaBlocks.MONITOR, DefensaBlocks.ESTACION,
+                                DefensaBlocks.HANGAR_DRON, DefensaBlocks.SENUELO, DefensaBlocks.TRANSMISOR, DefensaBlocks.CAMARA, DefensaBlocks.MONITOR, DefensaBlocks.ESTACION,
                                 DefensaBlocks.FABRICA, DefensaBlocks.MURO, DefensaBlocks.CRISTAL, DefensaBlocks.ASPILLERA, DefensaBlocks.REJILLA,
                                 DefensaBlocks.TRAMPILLA, DefensaBlocks.PUERTA, DefensaBlocks.PORTON, DefensaBlocks.POSTE_ENERGIA, DefensaBlocks.ALAMBRADA,
                                 DefensaBlocks.PINCHOS, DefensaBlocks.SUELO_FALSO, DefensaBlocks.PRENSA, DefensaBlocks.PUENTE, DefensaBlocks.BOTON_PANICO, DefensaBlocks.MINA_EXPLOSIVA,
@@ -58,14 +58,15 @@ public class VoltajeDefensa {
                         for (var i : java.util.List.of(DefensaItems.BALAS, DefensaItems.PROYECTIL_MORTERO, DefensaItems.MISIL,
                                 DefensaItems.BALA_PERFORANTE, DefensaItems.OBUS, DefensaItems.MISIL_EXPLOSIVO, DefensaItems.MISIL_INCENDIARIO,
                                 DefensaItems.MISIL_NUCLEAR, DefensaItems.TORPEDO, DefensaItems.GRANADA_EXPLOSIVA, DefensaItems.GRANADA_CONGELANTE,
-                                DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD, DefensaItems.PISTOLA, DefensaItems.FUSIL, DefensaItems.ESCOPETA, DefensaItems.LANZACOHETES,
+                                DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD, DefensaItems.PISTOLA, DefensaItems.FUSIL, DefensaItems.ESCOPETA, DefensaItems.LANZACOHETES, DefensaItems.FUSIL_PLASMA,
                                 DefensaItems.CAMUFLAJE_CAPUCHA, DefensaItems.CAMUFLAJE_CHAQUETA, DefensaItems.CAMUFLAJE_PANTALONES, DefensaItems.CAMUFLAJE_BOTAS,
                                 DefensaItems.ESCUDO_ELECTRICO, DefensaItems.CAPSULA_BUNKER, DefensaItems.MECHA,
-                                DefensaItems.TANQUE, DefensaItems.HELICOPTERO, DefensaItems.SUBMARINO, DefensaItems.MANDO_ORBITAL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS,
+                                DefensaItems.TANQUE, DefensaItems.HELICOPTERO, DefensaItems.SUBMARINO, DefensaItems.PLATILLO, DefensaItems.MANDO_ORBITAL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS,
                                 DefensaItems.PLACA_NUCLEO, DefensaItems.MEJORA_DANO, DefensaItems.CHATARRA_ASEDIO, DefensaItems.MEDALLA_DEFENSOR, DefensaItems.CORAZON_TITAN,
+                                DefensaItems.ALEACION, DefensaItems.NUCLEO_PLASMA, DefensaItems.CEREBRO_NODRIZA,
                                 DefensaItems.HUEVO_TALADRADOR, DefensaItems.HUEVO_ESCUDERO, DefensaItems.HUEVO_MEDICO, DefensaItems.HUEVO_SABOTEADOR,
-                                DefensaItems.HUEVO_ASALTO, DefensaItems.HUEVO_COMANDANTE,
-                                DefensaItems.HUEVO_COLOSO, DefensaItems.HUEVO_DIRIGIBLE, DefensaItems.HUEVO_GUSANO, DefensaItems.HUEVO_TITAN))
+                                DefensaItems.HUEVO_ASALTO, DefensaItems.HUEVO_COMANDANTE, DefensaItems.HUEVO_OVNI, DefensaItems.HUEVO_MARCIANO,
+                                DefensaItems.HUEVO_COLOSO, DefensaItems.HUEVO_DIRIGIBLE, DefensaItems.HUEVO_GUSANO, DefensaItems.HUEVO_TITAN, DefensaItems.HUEVO_NODRIZA))
                             output.accept(i.get());
                         deVoltaje().forEach(output::accept);
                     })

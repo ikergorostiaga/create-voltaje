@@ -62,7 +62,7 @@ public abstract class VehiculoBlindado extends Entity {
     private static final int POR_CAJA = 10, POR_LINGOTE = 30;
 
     /** Los de la estación de carga, en el orden de sus nombres. */
-    public static final int MECHA = 1, TANQUE = 2, HELICOPTERO = 3, SUBMARINO = 4;
+    public static final int MECHA = 1, TANQUE = 2, HELICOPTERO = 3, SUBMARINO = 4, PLATILLO = 5;
 
     protected float velocidad = 0;
     /** 1 si el que conduce quiere subir, -1 si quiere bajar (solo en su juego). */
@@ -289,6 +289,10 @@ public abstract class VehiculoBlindado extends Entity {
                 : (vidaMaxima() - getVida() + POR_LINGOTE - 1) / POR_LINGOTE;
         // los lingotes, de uno en uno
         int n = Math.min(balas || pesada ? s.getCount() : 1, hueco);
+        if ((balas || pesada) && balasMaximas() == 0) {
+            avisar(p, "No usa munición: dispara con su batería", ChatFormatting.GOLD);
+            return;
+        }
         if (n <= 0) {
             avisar(p, balas || pesada ? "Ya va lleno de munición" : "El blindaje está entero", ChatFormatting.GOLD);
             return;

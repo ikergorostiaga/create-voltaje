@@ -13,6 +13,7 @@ import com.voltaje.defensa.dron.HangarDronBlockEntity;
 import com.voltaje.defensa.fabrica.FabricaBlockEntity;
 import com.voltaje.defensa.mando.CentroMandoBlockEntity;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
+import com.voltaje.defensa.ovni.TransmisorBlockEntity;
 import com.voltaje.defensa.porton.PortonBlockEntity;
 import com.voltaje.defensa.radar.RadarBaseBlockEntity;
 import com.voltaje.defensa.senuelo.SenueloBlockEntity;
@@ -150,6 +151,12 @@ public class DefensaBlockEntities {
             .blockEntity("senuelo", SenueloBlockEntity::new)
             .validBlocks(DefensaBlocks.SENUELO)
             .renderer(() -> com.voltaje.defensa.client.SenueloRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<TransmisorBlockEntity> TRANSMISOR = VoltajeDefensa.REGISTRATE
+            .blockEntity("transmisor", TransmisorBlockEntity::new)
+            .validBlocks(DefensaBlocks.TRANSMISOR)
+            .renderer(() -> com.voltaje.defensa.client.TransmisorRenderer::new)
             .register();
 
     public static final BlockEntityEntry<EstacionBlockEntity> ESTACION = VoltajeDefensa.REGISTRATE

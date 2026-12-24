@@ -1,7 +1,6 @@
 package com.voltaje.defensa;
 
 import com.voltaje.defensa.client.AsaltoRenderer;
-import com.voltaje.defensa.client.TitanRenderer;
 import com.voltaje.defensa.client.CapsulaRenderer;
 import com.voltaje.defensa.client.ColosoModel;
 import com.voltaje.defensa.client.ColosoRenderer;
@@ -20,6 +19,10 @@ import com.voltaje.defensa.client.MechaRenderer;
 import com.voltaje.defensa.client.MedicoRenderer;
 import com.voltaje.defensa.client.MeteoritoRenderer;
 import com.voltaje.defensa.client.MisilSiloRenderer;
+import com.voltaje.defensa.client.NaveNodrizaRenderer;
+import com.voltaje.defensa.client.OvniRenderer;
+import com.voltaje.defensa.client.PlasmaRenderer;
+import com.voltaje.defensa.client.PlatilloRenderer;
 import com.voltaje.defensa.client.PozoGravedadRenderer;
 import com.voltaje.defensa.client.ProyectilRenderer;
 import com.voltaje.defensa.client.RayoOrbitalRenderer;
@@ -29,6 +32,7 @@ import com.voltaje.defensa.client.SubmarinoRenderer;
 import com.voltaje.defensa.client.TaladradorModel;
 import com.voltaje.defensa.client.TaladradorRenderer;
 import com.voltaje.defensa.client.TanqueRenderer;
+import com.voltaje.defensa.client.TitanRenderer;
 import com.voltaje.defensa.ponder.DefensaPonderPlugin;
 
 import net.createmod.ponder.foundation.PonderIndex;
@@ -88,6 +92,11 @@ public class DefensaClient {
         event.registerEntityRenderer(DefensaRegistro.ASALTO.get(), AsaltoRenderer::soldado);
         event.registerEntityRenderer(DefensaRegistro.COMANDANTE.get(), AsaltoRenderer::comandante);
         event.registerEntityRenderer(DefensaRegistro.TITAN.get(), TitanRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.OVNI.get(), OvniRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.PLATILLO.get(), PlatilloRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.MARCIANO.get(), AsaltoRenderer::marciano);
+        event.registerEntityRenderer(DefensaRegistro.NAVE_NODRIZA.get(), NaveNodrizaRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.PLASMA.get(), PlasmaRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.METEORITO.get(), MeteoritoRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.MISIL_SILO.get(), MisilSiloRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.EXPLOSION_MISIL.get(), ExplosionMisilRenderer::new);

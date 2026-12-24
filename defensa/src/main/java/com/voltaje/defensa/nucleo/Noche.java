@@ -7,10 +7,11 @@ public enum Noche {
     NORMAL("Noche normal", "Normal", "Sin sorpresas", 1f, 1f, 0xFF8FA8C0),
     NIEBLA("Noche de niebla", "Niebla", "Se ve poco y las torretas alcanzan un 40% menos", 1f, 1.5f, 0xFFC8D4DC),
     METEORITOS("Lluvia de meteoritos", "Meteoritos", "Caen meteoritos alrededor del núcleo; dejan chatarra", 1f, 1.5f, 0xFFFF9A40),
-    LUNA_ROJA("Luna roja", "Luna roja", "Viene el doble de enemigos", 2f, 2f, 0xFFFF5A4A);
+    LUNA_ROJA("Luna roja", "Luna roja", "Viene el doble de enemigos", 2f, 2f, 0xFFFF5A4A),
+    OVNIS("Invasión ovni", "Ovnis", "Vienen platillos volantes y marcianos en vez de monstruos, y desde la oleada 8 la nave nodriza", 0.7f, 1.5f, 0xFF6CFF9A);
 
     /** Desde qué oleada puede haberlas, y cuánto alcanzan las torretas con niebla. */
-    public static final int DESDE = 3;
+    public static final int DESDE = 3, DESDE_OVNIS = 5;
     public static final float ALCANCE_NIEBLA = 0.6f;
 
     public final String nombre, corto, que;
@@ -32,6 +33,6 @@ public enum Noche {
 
     /** La que toca en esa oleada: tres de cada diez son especiales. */
     public static Noche sortear(int oleada, RandomSource azar) {
-        return oleada < DESDE || azar.nextFloat() > 0.3f ? NORMAL : values()[1 + azar.nextInt(3)];
+        return oleada < DESDE || azar.nextFloat() > 0.3f ? NORMAL : values()[1 + azar.nextInt(oleada < DESDE_OVNIS ? 3 : 4)];
     }
 }

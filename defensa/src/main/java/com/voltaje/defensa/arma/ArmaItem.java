@@ -8,7 +8,9 @@ import java.util.UUID;
 import com.voltaje.defensa.Danos;
 import com.voltaje.defensa.DefensaRegistro;
 import com.voltaje.defensa.camuflaje.Camuflaje;
+import com.voltaje.defensa.ovni.PlasmaEntity;
 import com.voltaje.defensa.vehiculo.CoheteEntity;
+import com.voltaje.item.ObjetoConEnergia;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -55,7 +57,7 @@ public class ArmaItem extends Item {
     }
 
     public static int balas(ItemStack s) {
-        return s.getOrDefault(DefensaRegistro.MUNICION.get(), 0);
+        return s.getItem() instanceof FusilPlasmaItem ? ObjetoConEnergia.energia(s) / FusilPlasmaItem.FE : s.getOrDefault(DefensaRegistro.MUNICION.get(), 0);
     }
 
     // ------------------------------------------------------------------ en el servidor
@@ -75,9 +77,16 @@ public class ArmaItem extends Item {
         }
         ULTIMO.put(p.getUUID(), ahora);
         if (!p.isCreative())
-            s.set(DefensaRegistro.MUNICION.get(), balas(s) - 1);
+            gastar(s);
         a.fuego(p.serverLevel(), p, apunta);
         Camuflaje.descubrir(p, 100);
+    }
+
+    private static void gastar(ItemStack s) {
+        if (s.getItem() instanceof FusilPlasmaItem)
+            ObjetoConEnergia.setEnergia(s, ObjetoConEnergia.energia(s) - FusilPlasmaItem.FE);
+        else
+            s.set(DefensaRegistro.MUNICION.get(), balas(s) - 1);
     }
 
     private void fuego(ServerLevel server, ServerPlayer p, boolean apunta) {
@@ -92,6 +101,14 @@ public class ArmaItem extends Item {
             server.addFreshEntity(c);
             Vec3 atras = ojo.subtract(d.scale(0.9)).add(lado);
             server.sendParticles(ParticleTypes.CLOUD, atras.x, atras.y, atras.z, 14, 0.15, 0.1, 0.15, 0.08);
+            PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new TiroPayload(p.getId(), List.of(), tipo.ordinal()));
+            return;
+        }
+        if (tipo == TipoArma.PLASMA) {
+            Vec3 d = Vec3.directionFromRotation(p.getXRot() + (float) server.random.nextGaussian() * (apunta ? 0.1f : 0.5f), p.getYRot() + (float) server.random.nextGaussian() * (apunta ? 0.1f : 0.5f));
+            BlockHitResult b = server.clip(new ClipContext(ojo, ojo.add(d.scale(tipo.alcance)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+            Vec3 lado = d.cross(new Vec3(0, 1, 0)).normalize().scale(apunta ? 0 : 0.22);
+            PlasmaEntity.lanzar(server, p, ojo.add(d.scale(0.8)).add(lado).add(0, -0.12, 0), b.getLocation(), 3, tipo.dano, 1.3f, true);
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new TiroPayload(p.getId(), List.of(), tipo.ordinal()));
             return;
         }
@@ -141,6 +158,16 @@ public class ArmaItem extends Item {
         ItemStack s = p.getMainHandItem();
         if (!(s.getItem() instanceof ArmaItem a) || p.getCooldowns().isOnCooldown(a))
             return;
+        if (a instanceof FusilPlasmaItem f) {
+            if (p.isCreative())
+                ObjetoConEnergia.setEnergia(s, f.getCapacidad());
+            else if (balas(s) <= 0) {
+                p.displayClientMessage(Component.literal("Sin batería: ponlo en un cargador").withStyle(ChatFormatting.RED), true);
+                p.playNotifySound(SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 0.6f, 1.5f);
+                p.getCooldowns().addCooldown(a, 8);
+            }
+            return;
+        }
         TipoArma t = a.tipo;
         int tiene = balas(s), cajas = (t.cargador - tiene + t.porCaja - 1) / t.porCaja;
         if (cajas <= 0)
