@@ -27,8 +27,7 @@ execute in voltaje_espacio:luna run data get block -43 221 50
 execute in voltaje_espacio:luna run data get block -33 221 52
 execute in voltaje_espacio:luna run setblock -50 221 50 voltaje_espacio:generador_oxigeno
 execute in voltaje_espacio:luna run data merge block -50 221 50 {Energia:200000,Hielo:{Size:1,Items:[{Slot:0,id:"voltaje_espacio:hielo_lunar",count:3}]}}
-execute in voltaje_espacio:luna run setblock -47 221 43 iron_door[facing=east,half=lower,open=true]
-execute in voltaje_espacio:luna run setblock -47 222 43 iron_door[facing=east,half=upper,open=true]
+execute in voltaje_espacio:luna run setblock -47 220 43 redstone_block
 execute in voltaje_espacio:luna run setblock -38 222 43 voltaje_espacio:cristal_base
 execute in voltaje_espacio:luna run data merge block -30 221 52 {Energia:200000}
 schedule function prueba:aire_abierta 4s

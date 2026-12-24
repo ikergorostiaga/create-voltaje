@@ -1,3 +1,5 @@
+execute in voltaje_espacio:luna if block -47 221 43 iron_door[open=true] run say OK la puerta se abre
+execute in voltaje_espacio:luna unless block -47 221 43 iron_door[open=true] run say FALLO la puerta se abre
 execute in voltaje_espacio:luna if block -59 221 41 voltaje_espacio:generador_oxigeno{Cerrada:1b,Llena:179} run say OK con la puerta abierta el aire aguanta unos segundos
 execute in voltaje_espacio:luna unless block -59 221 41 voltaje_espacio:generador_oxigeno{Cerrada:1b,Llena:179} run say FALLO con la puerta abierta el aire aguanta unos segundos
 execute in voltaje_espacio:luna if block -59 221 50 voltaje_espacio:generador_oxigeno{Volumen:298,Activos:2} run say OK dos generadores
