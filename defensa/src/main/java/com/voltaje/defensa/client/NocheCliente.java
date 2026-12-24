@@ -20,24 +20,26 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 
-/** Cómo se ven las noches especiales: la niebla que se cierra y la luna roja. Entran y se van poco a poco. */
+/** Cómo se ven las noches especiales: la niebla que se cierra, la luna roja y el cielo verde de los ovnis. Entran y se van poco a poco. */
 @EventBusSubscriber(modid = VoltajeDefensa.MOD_ID, value = Dist.CLIENT)
 public class NocheCliente {
 
-    private static float niebla = 0, nieblaAntes = 0, roja = 0, rojaAntes = 0;
+    private static float niebla = 0, nieblaAntes = 0, roja = 0, rojaAntes = 0, verde = 0, verdeAntes = 0;
 
     @SubscribeEvent
     public static void cadaTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         nieblaAntes = niebla;
         rojaAntes = roja;
+        verdeAntes = verde;
         if (mc.level == null || mc.player == null) {
-            niebla = roja = 0;
+            niebla = roja = verde = 0;
             return;
         }
         Noche n = NucleoBlockEntity.nocheEn(mc.level, mc.player.blockPosition());
         niebla = Mth.clamp(niebla + (n == Noche.NIEBLA ? 0.01f : -0.01f), 0, 1);
         roja = Mth.clamp(roja + (n == Noche.LUNA_ROJA ? 0.01f : -0.01f), 0, 1);
+        verde = Mth.clamp(verde + (n == Noche.OVNIS ? 0.01f : -0.01f), 0, 1);
     }
 
     @SubscribeEvent
@@ -53,14 +55,14 @@ public class NocheCliente {
 
     @SubscribeEvent
     public static void color(ViewportEvent.ComputeFogColor event) {
-        float f = Mth.lerp((float) event.getPartialTick(), nieblaAntes, niebla) * 0.85f, r = Mth.lerp((float) event.getPartialTick(), rojaAntes, roja) * 0.7f;
-        if (f <= 0 && r <= 0)
+        float pt = (float) event.getPartialTick(), f = Mth.lerp(pt, nieblaAntes, niebla) * 0.85f, r = Mth.lerp(pt, rojaAntes, roja) * 0.7f, v = Mth.lerp(pt, verdeAntes, verde) * 0.6f;
+        if (f <= 0 && r <= 0 && v <= 0)
             return;
-        // la niebla, gris azulada; con luna roja, el horizonte se tiñe
+        // la niebla, gris azulada; con luna roja, el horizonte se tiñe, y con ovnis se pone verde
         float luz = 0.10f + 0.5f * Mth.clamp((event.getRed() + event.getGreen() + event.getBlue()) / 3, 0, 1);
-        event.setRed(Mth.lerp(r, Mth.lerp(f, event.getRed(), luz * 0.95f), 0.32f));
-        event.setGreen(Mth.lerp(r, Mth.lerp(f, event.getGreen(), luz), 0.03f));
-        event.setBlue(Mth.lerp(r, Mth.lerp(f, event.getBlue(), luz * 1.12f), 0.03f));
+        event.setRed(Mth.lerp(v, Mth.lerp(r, Mth.lerp(f, event.getRed(), luz * 0.95f), 0.32f), 0.03f));
+        event.setGreen(Mth.lerp(v, Mth.lerp(r, Mth.lerp(f, event.getGreen(), luz), 0.03f), 0.24f));
+        event.setBlue(Mth.lerp(v, Mth.lerp(r, Mth.lerp(f, event.getBlue(), luz * 1.12f), 0.03f), 0.11f));
     }
 
     /** Un resplandor rojo encima de la luna de siempre. */

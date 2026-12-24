@@ -55,6 +55,20 @@ final class Luz extends RenderStateShard {
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false));
 
+    /** Lo mismo con una textura propia: las cúpulas de los platillos. */
+    static RenderType cristalDe(ResourceLocation t) {
+        return RenderType.create("voltaje_defensa_cupula", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false, true,
+                RenderType.CompositeState.builder()
+                        .setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
+                        .setTextureState(new TextureStateShard(t, false, false))
+                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                        .setCullState(NO_CULL)
+                        .setLightmapState(LIGHTMAP)
+                        .setOverlayState(OVERLAY)
+                        .setWriteMaskState(COLOR_WRITE)
+                        .createCompositeState(false));
+    }
+
     private Luz() {
         super("voltaje_defensa_luz", () -> {
         }, () -> {

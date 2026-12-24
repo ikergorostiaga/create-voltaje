@@ -120,6 +120,13 @@ public class DefensaPartials {
     public static final PartialModel MISIL_INCENDIARIO = parte("misil_incendiario_silo");
     public static final PartialModel MISIL_NUCLEAR = parte("misil_nuclear_silo");
     public static final PartialModel TREN_CABEZA = parte("torreta_tren_cabeza");
+    public static final PartialModel MARCIANO_CUERPO = parte("marciano_cuerpo");
+    public static final PartialModel MARCIANO_CABEZA = parte("marciano_cabeza");
+    public static final PartialModel MARCIANO_PIERNA = parte("marciano_pierna");
+    public static final PartialModel MARCIANO_BRAZOS = parte("marciano_brazos");
+    public static final PartialModel PLATILLO_CABINA = parte("platillo_cabina");
+    public static final PartialModel PLATILLO_CANON = parte("platillo_canon");
+    public static final PartialModel TRANSMISOR_PLATO = parte("transmisor_plato");
 
     private static PartialModel parte(String nombre) {
         return PartialModel.of(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "block/" + nombre));

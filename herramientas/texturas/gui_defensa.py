@@ -189,6 +189,21 @@ def silo():
     im.save(SAL + 'silo_misiles.png')
 
 
+def transmisor():
+    im = panel(176, 164, 6)
+    hueco(im, 10, 20, 165, 79, (6, 22, 12, 255), rayas=True)
+    # la cuadrícula del osciloscopio
+    for x in range(11, 165):
+        for y in range(21, 79):
+            if (x - 88) % 22 == 0 or y == 50:
+                im.putpixel((x, y), (18, 74, 38, 255))
+            elif (y - 50) % 14 == 0 and x % 2:
+                im.putpixel((x, y), (12, 50, 26, 255))
+    hueco(im, 10, 87, 165, 97)
+    hueco(im, 10, 101, 165, 130, (22, 26, 32, 255))
+    im.save(SAL + 'transmisor.png')
+
+
 if __name__ == '__main__':
     torreta('torreta_ametralladora', (170, 160, 120, 255)); torreta('torreta_mortero', (140, 155, 110, 255))
     torreta('torreta_antiaerea', (175, 130, 130, 255)); torreta('torreta_lanzallamas', tanque=True); torreta('torreta_criogenica')

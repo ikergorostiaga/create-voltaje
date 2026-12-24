@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_defensa:block/transmisor"
+    },
+    "activa=true": {
+      "model": "voltaje_defensa:block/transmisor_on"
+    }
+  }
+}
