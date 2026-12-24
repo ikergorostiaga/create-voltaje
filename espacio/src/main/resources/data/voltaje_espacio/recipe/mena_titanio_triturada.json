@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:ores/titanium"
+    }
+  ],
+  "processing_time": 300,
+  "results": [
+    {
+      "id": "voltaje_espacio:titanio_bruto"
+    },
+    {
+      "chance": 0.75,
+      "id": "voltaje_espacio:titanio_bruto"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "id": "voltaje_espacio:piedra_lunar"
+    }
+  ]
+}

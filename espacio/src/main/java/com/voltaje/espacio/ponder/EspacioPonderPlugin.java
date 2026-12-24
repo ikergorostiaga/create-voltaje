@@ -1,0 +1,38 @@
+package com.voltaje.espacio.ponder;
+
+import com.tterrag.registrate.util.entry.ItemProviderEntry;
+import com.tterrag.registrate.util.entry.RegistryEntry;
+import com.voltaje.espacio.EspacioBlocks;
+import com.voltaje.espacio.EspacioItems;
+import com.voltaje.espacio.VoltajeEspacio;
+
+import net.createmod.ponder.api.registration.PonderPlugin;
+import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
+import net.minecraft.resources.ResourceLocation;
+
+/** Las escenas de ayuda de Espacio (mantén la W sobre un objeto). Estructuras en assets/voltaje_espacio/ponder/*.nbt */
+public class EspacioPonderPlugin implements PonderPlugin {
+
+    @Override
+    public String getModId() {
+        return VoltajeEspacio.MOD_ID;
+    }
+
+    @Override
+    public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        PonderSceneRegistrationHelper<ItemProviderEntry<?, ?>> h = helper.withKeyFunction(RegistryEntry::getId);
+
+        h.forComponents(EspacioItems.COHETE)
+                .addStoryBoard("cohete_lunar", EspacioPonderScenes::cohete);
+        h.forComponents(EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES, EspacioItems.BOTAS, EspacioItems.BOMBONA, EspacioItems.COHETE)
+                .addStoryBoard("traje_espacial", EspacioPonderScenes::traje);
+        h.forComponents(EspacioBlocks.GENERADOR_OXIGENO, EspacioBlocks.HIELO_LUNAR, EspacioItems.BOMBONA)
+                .addStoryBoard("generador_oxigeno", EspacioPonderScenes::oxigeno);
+        h.forComponents(EspacioBlocks.GENERADOR_GRAVEDAD)
+                .addStoryBoard("generador_gravedad", EspacioPonderScenes::gravedad);
+        h.forComponents(EspacioBlocks.GENERADOR_HELIO, EspacioItems.HELIO3, EspacioBlocks.CRISTAL_HELIO, EspacioBlocks.ROCA_HELIO)
+                .addStoryBoard("generador_helio", EspacioPonderScenes::helio);
+        h.forComponents(EspacioBlocks.MENA_TITANIO, EspacioItems.TITANIO_BRUTO, EspacioItems.LINGOTE_TITANIO, EspacioBlocks.METEORITO, EspacioBlocks.BANDERA,
+                EspacioBlocks.MENA_LITIO, EspacioBlocks.MENA_HIERRO).addStoryBoard("la_luna", EspacioPonderScenes::luna);
+    }
+}

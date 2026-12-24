@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "voltaje_espacio:block/cristal_helio"
+    },
+    "facing=down": {
+      "model": "voltaje_espacio:block/cristal_helio",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "voltaje_espacio:block/cristal_helio",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "voltaje_espacio:block/cristal_helio",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "voltaje_espacio:block/cristal_helio",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "voltaje_espacio:block/cristal_helio",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

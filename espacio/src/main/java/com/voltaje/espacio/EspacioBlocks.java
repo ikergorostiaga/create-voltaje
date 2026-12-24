@@ -1,0 +1,119 @@
+package com.voltaje.espacio;
+
+import java.util.function.Supplier;
+
+import com.tterrag.registrate.util.entry.BlockEntry;
+import com.voltaje.espacio.bandera.BanderaBlock;
+import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
+import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
+import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
+import com.voltaje.generador.BloqueConBE;
+
+import net.minecraft.world.level.block.AmethystClusterBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HalfTransparentBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TransparentBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+
+public class EspacioBlocks {
+
+    // ---------------------------------------------------------------- el suelo de la Luna
+
+    public static final BlockEntry<Block> REGOLITO = polvo("regolito", MapColor.COLOR_LIGHT_GRAY);
+    public static final BlockEntry<Block> REGOLITO_OSCURO = polvo("regolito_oscuro", MapColor.COLOR_GRAY);
+    public static final BlockEntry<Block> PIEDRA_LUNAR = piedra("piedra_lunar", MapColor.STONE, 1.6f, 6);
+    public static final BlockEntry<Block> LADRILLOS = piedra("ladrillos_lunares", MapColor.STONE, 1.8f, 7);
+    public static final BlockEntry<StairBlock> ESCALERAS = VoltajeEspacio.REGISTRATE
+            .block("escaleras_ladrillos_lunares", p -> new StairBlock(LADRILLOS.getDefaultState(), p))
+            .properties(p -> roca(p, MapColor.STONE, 1.8f, 7)).item().build().register();
+    public static final BlockEntry<SlabBlock> LOSA = VoltajeEspacio.REGISTRATE
+            .block("losa_ladrillos_lunares", SlabBlock::new)
+            .properties(p -> roca(p, MapColor.STONE, 1.8f, 7)).item().build().register();
+    public static final BlockEntry<HalfTransparentBlock> HIELO_LUNAR = VoltajeEspacio.REGISTRATE
+            .block("hielo_lunar", HalfTransparentBlock::new)
+            .properties(p -> p.mapColor(MapColor.ICE).strength(0.8f).friction(0.98f).sound(SoundType.GLASS).noOcclusion())
+            .item().build().register();
+
+    // ---------------------------------------------------------------- minerales
+
+    public static final BlockEntry<Block> MENA_TITANIO = piedra("mena_titanio", MapColor.STONE, 3.5f, 5);
+    public static final BlockEntry<Block> MENA_HIERRO = piedra("mena_hierro_lunar", MapColor.STONE, 3, 4);
+    public static final BlockEntry<Block> MENA_LITIO = piedra("mena_litio_lunar", MapColor.STONE, 3, 4);
+    /** La pared de las geodas de helio-3, y los cristales que crecen en ella. */
+    public static final BlockEntry<Block> ROCA_HELIO = VoltajeEspacio.REGISTRATE
+            .block("roca_helio", Block::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN).strength(1.8f, 4).sound(SoundType.AMETHYST).lightLevel(st -> 4).requiresCorrectToolForDrops())
+            .item().build().register();
+    public static final BlockEntry<AmethystClusterBlock> CRISTAL_HELIO = VoltajeEspacio.REGISTRATE
+            .block("cristal_helio", p -> new AmethystClusterBlock(9, 3, p))
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN).strength(1.5f).sound(SoundType.AMETHYST_CLUSTER).lightLevel(st -> 11).noOcclusion().forceSolidOn()
+                    .pushReaction(PushReaction.DESTROY).requiresCorrectToolForDrops())
+            .item().build().register();
+    public static final BlockEntry<Block> METEORITO = VoltajeEspacio.REGISTRATE
+            .block("roca_meteorito", Block::new)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BLACK).strength(4, 9).sound(SoundType.BASALT).lightLevel(st -> 7).requiresCorrectToolForDrops())
+            .item().build().register();
+
+    // ---------------------------------------------------------------- para la base
+
+    public static final BlockEntry<Block> BLOQUE_TITANIO = metal("bloque_titanio", MapColor.METAL, 0);
+    public static final BlockEntry<Block> PANEL_BASE = metal("panel_base", MapColor.SNOW, 0);
+    public static final BlockEntry<Block> LUZ_BASE = metal("luz_base", MapColor.SNOW, 15);
+    public static final BlockEntry<TransparentBlock> CRISTAL_BASE = VoltajeEspacio.REGISTRATE
+            .block("cristal_base", TransparentBlock::new)
+            .properties(p -> p.mapColor(MapColor.NONE).strength(2, 12).sound(SoundType.GLASS).noOcclusion()
+                    .isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false))
+            .item().build().register();
+    public static final BlockEntry<BanderaBlock> BANDERA = VoltajeEspacio.REGISTRATE
+            .block("bandera", BanderaBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL).strength(0.6f, 3).sound(SoundType.METAL).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY))
+            .item().build().register();
+
+    // ---------------------------------------------------------------- máquinas
+
+    public static final BlockEntry<AparatoBlock<GeneradorOxigenoBlockEntity>> GENERADOR_OXIGENO = aparato("generador_oxigeno", GeneradorOxigenoBlockEntity.class,
+            () -> EspacioBlockEntities.GENERADOR_OXIGENO.get(), 9);
+    public static final BlockEntry<AparatoBlock<GeneradorGravedadBlockEntity>> GENERADOR_GRAVEDAD = aparato("generador_gravedad", GeneradorGravedadBlockEntity.class,
+            () -> EspacioBlockEntities.GENERADOR_GRAVEDAD.get(), 9);
+    public static final BlockEntry<AparatoBlock<GeneradorHelioBlockEntity>> GENERADOR_HELIO = aparato("generador_helio", GeneradorHelioBlockEntity.class,
+            () -> EspacioBlockEntities.GENERADOR_HELIO.get(), 12);
+
+    // ----------------------------------------------------------------
+
+    private static BlockBehaviour.Properties roca(BlockBehaviour.Properties p, MapColor color, float dureza, float aguante) {
+        return p.mapColor(color).strength(dureza, aguante).sound(SoundType.STONE).requiresCorrectToolForDrops();
+    }
+
+    private static BlockEntry<Block> piedra(String nombre, MapColor color, float dureza, float aguante) {
+        return VoltajeEspacio.REGISTRATE.block(nombre, Block::new).properties(p -> roca(p, color, dureza, aguante)).item().build().register();
+    }
+
+    private static BlockEntry<Block> polvo(String nombre, MapColor color) {
+        return VoltajeEspacio.REGISTRATE.block(nombre, Block::new)
+                .properties(p -> p.mapColor(color).strength(0.6f).sound(SoundType.SUSPICIOUS_SAND)).item().build().register();
+    }
+
+    private static BlockEntry<Block> metal(String nombre, MapColor color, int luz) {
+        return VoltajeEspacio.REGISTRATE.block(nombre, Block::new)
+                .properties(p -> p.mapColor(color).strength(3, 12).sound(SoundType.METAL).lightLevel(st -> luz).requiresCorrectToolForDrops()).item().build().register();
+    }
+
+    private static <T extends BlockEntity> BlockEntry<AparatoBlock<T>> aparato(String nombre, Class<T> clase, Supplier<BlockEntityType<? extends T>> tipo, int luz) {
+        return VoltajeEspacio.REGISTRATE
+                .block(nombre, p -> new AparatoBlock<T>(p, clase, tipo, null))
+                .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY).strength(3, 8).sound(SoundType.METAL).noOcclusion()
+                        .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? luz : 0).requiresCorrectToolForDrops())
+                .item().build().register();
+    }
+
+    /** Se llama desde la clase principal para que Java cargue esta clase. */
+    public static void register() {
+    }
+}

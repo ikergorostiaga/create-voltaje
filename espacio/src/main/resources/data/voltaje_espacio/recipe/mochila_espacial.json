@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BWB",
+    "WXW",
+    "WHW"
+  ],
+  "key": {
+    "B": {
+      "item": "voltaje_espacio:bombona_oxigeno"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:mochila_espacial",
+    "count": 1
+  }
+}

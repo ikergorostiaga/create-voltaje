@@ -1,0 +1,42 @@
+{
+  "type": "voltaje_espacio:luna",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "voltaje_espacio:luna",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "voltaje_espacio:mar_lunar",
+          "parameters": {
+            "temperature": [
+              -2,
+              -0.06
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:tierras_altas",
+          "parameters": {
+            "temperature": [
+              -0.06,
+              2
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

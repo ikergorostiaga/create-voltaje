@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HGH",
+    "GXG",
+    "HGH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "X": {
+      "item": "minecraft:sea_lantern"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:luz_base",
+    "count": 4
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "values": [
+    "voltaje_espacio:piedra_lunar",
+    "voltaje_espacio:ladrillos_lunares",
+    "voltaje_espacio:escaleras_ladrillos_lunares",
+    "voltaje_espacio:losa_ladrillos_lunares",
+    "voltaje_espacio:roca_helio",
+    "voltaje_espacio:cristal_helio",
+    "voltaje_espacio:roca_meteorito",
+    "voltaje_espacio:mena_titanio",
+    "voltaje_espacio:mena_hierro_lunar",
+    "voltaje_espacio:mena_litio_lunar",
+    "voltaje_espacio:bloque_titanio",
+    "voltaje_espacio:panel_base",
+    "voltaje_espacio:luz_base",
+    "voltaje_espacio:cristal_base",
+    "voltaje_espacio:bandera",
+    "voltaje_espacio:generador_oxigeno",
+    "voltaje_espacio:generador_gravedad",
+    "voltaje_espacio:generador_helio",
+    "voltaje_espacio:hielo_lunar"
+  ]
+}

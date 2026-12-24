@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_espacio:block/generador_gravedad"
+    },
+    "activa=true": {
+      "model": "voltaje_espacio:block/generador_gravedad_on"
+    }
+  }
+}

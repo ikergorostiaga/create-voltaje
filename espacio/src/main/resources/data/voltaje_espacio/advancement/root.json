@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:cohete_lunar"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "voltaje_espacio:textures/block/piedra_lunar.png"
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

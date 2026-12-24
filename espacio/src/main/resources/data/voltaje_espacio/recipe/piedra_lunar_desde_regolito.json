@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "voltaje_espacio:regolito"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:piedra_lunar",
+    "count": 1
+  }
+}

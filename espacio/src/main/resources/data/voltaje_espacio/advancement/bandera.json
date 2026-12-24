@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:luna",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:bandera"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.bandera.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.bandera.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "values": [
+    "voltaje_espacio:regolito",
+    "voltaje_espacio:regolito_oscuro",
+    "voltaje_espacio:piedra_lunar",
+    "voltaje_espacio:hielo_lunar",
+    "voltaje_espacio:mena_titanio",
+    "voltaje_espacio:mena_hierro_lunar",
+    "voltaje_espacio:mena_litio_lunar"
+  ]
+}

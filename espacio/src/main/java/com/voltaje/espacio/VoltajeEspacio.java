@@ -1,0 +1,69 @@
+package com.voltaje.espacio;
+
+import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.voltaje.espacio.red.Red;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Voltaje: Espacio. Un mod aparte para ir a la Luna: el cohete, la poca gravedad, el traje con oxígeno y los minerales de
+ * allí. Necesita Create: Voltaje (su energía, su gasolina y su plataforma de lanzamiento).
+ */
+@Mod(VoltajeEspacio.MOD_ID)
+public class VoltajeEspacio {
+
+    public static final String MOD_ID = "voltaje_espacio";
+
+    public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MOD_ID)
+            .defaultCreativeTab((ResourceKey<CreativeModeTab>) null);
+
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("espacio",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.voltaje_espacio"))
+                    .icon(() -> EspacioItems.COHETE.asStack())
+                    .displayItems((params, output) -> {
+                        for (var i : java.util.List.of(EspacioItems.COHETE, EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES,
+                                EspacioItems.BOTAS, EspacioItems.BOMBONA))
+                            output.accept(i.get());
+                        for (var b : java.util.List.of(EspacioBlocks.GENERADOR_OXIGENO, EspacioBlocks.GENERADOR_GRAVEDAD, EspacioBlocks.GENERADOR_HELIO,
+                                EspacioBlocks.BANDERA, EspacioBlocks.PANEL_BASE, EspacioBlocks.CRISTAL_BASE, EspacioBlocks.LUZ_BASE))
+                            output.accept(b.get());
+                        for (var i : java.util.List.of(EspacioItems.TITANIO_BRUTO, EspacioItems.LINGOTE_TITANIO, EspacioItems.HELIO3, EspacioItems.PICO,
+                                EspacioItems.ESPADA, EspacioItems.HACHA, EspacioItems.PALA, EspacioItems.AZADA))
+                            output.accept(i.get());
+                        for (var b : java.util.List.of(EspacioBlocks.REGOLITO, EspacioBlocks.REGOLITO_OSCURO, EspacioBlocks.PIEDRA_LUNAR,
+                                EspacioBlocks.LADRILLOS, EspacioBlocks.ESCALERAS, EspacioBlocks.LOSA, EspacioBlocks.HIELO_LUNAR, EspacioBlocks.MENA_TITANIO,
+                                EspacioBlocks.MENA_HIERRO, EspacioBlocks.MENA_LITIO, EspacioBlocks.ROCA_HELIO, EspacioBlocks.CRISTAL_HELIO,
+                                EspacioBlocks.METEORITO, EspacioBlocks.BLOQUE_TITANIO))
+                            output.accept(b.get());
+                    })
+                    .build());
+
+    public VoltajeEspacio(IEventBus modEventBus, ModContainer modContainer) {
+        REGISTRATE.registerEventListeners(modEventBus);
+        EspacioBlocks.register();
+        EspacioItems.register();
+        EspacioBlockEntities.register();
+        EspacioRegistro.register(modEventBus);
+        modEventBus.addListener(Red::registrar);
+        if (FMLEnvironment.dist.isClient())
+            com.voltaje.espacio.client.EspacioPartials.init();
+        CREATIVE_TABS.register(modEventBus);
+    }
+
+    public static ResourceLocation rl(String ruta) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, ruta);
+    }
+}

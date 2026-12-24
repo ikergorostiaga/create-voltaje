@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:cohete",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:regolito"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.luna.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.luna.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

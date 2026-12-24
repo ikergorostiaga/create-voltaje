@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/piedra_lunar"
+      },
+      {
+        "model": "voltaje_espacio:block/piedra_lunar",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/piedra_lunar",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/piedra_lunar",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "TCT",
+    "XHX",
+    "TBT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:ingots/titanium"
+    },
+    "C": {
+      "item": "voltaje_espacio:cristal_base"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "H": {
+      "item": "voltaje_espacio:helio3"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:generador_helio",
+    "count": 1
+  }
+}

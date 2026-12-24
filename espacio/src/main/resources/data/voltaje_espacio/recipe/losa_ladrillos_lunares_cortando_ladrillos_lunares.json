@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "voltaje_espacio:ladrillos_lunares"
+  },
+  "result": {
+    "id": "voltaje_espacio:losa_ladrillos_lunares",
+    "count": 2
+  }
+}

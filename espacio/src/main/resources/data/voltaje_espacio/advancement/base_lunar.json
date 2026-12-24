@@ -1,0 +1,41 @@
+{
+  "parent": "voltaje_espacio:luna",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:panel_base"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.base_lunar.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.base_lunar.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "voltaje_espacio:base_lunar"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

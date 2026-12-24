@@ -1,0 +1,8 @@
+{
+  "values": [
+    "voltaje_espacio:mena_titanio",
+    "voltaje_espacio:roca_meteorito",
+    "voltaje_espacio:bloque_titanio",
+    "voltaje_espacio:cristal_helio"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "voltaje_espacio:block/bandera"
+    },
+    "facing=west": {
+      "model": "voltaje_espacio:block/bandera",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "voltaje_espacio:block/bandera",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "voltaje_espacio:block/bandera",
+      "y": 270
+    }
+  }
+}

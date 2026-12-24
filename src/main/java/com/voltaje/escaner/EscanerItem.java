@@ -52,9 +52,17 @@ public class EscanerItem extends Item implements ObjetoConEnergia {
             new Modo("Chunks de slime", null),
     };
 
-    /** Con Voltaje: Defensa, además encuentra las bases enemigas (la etiqueta la pone ese mod). */
-    public static final Modo[] MODOS = net.neoforged.fml.ModList.get().isLoaded("voltaje_defensa")
-            ? org.apache.commons.lang3.ArrayUtils.add(DE_SIEMPRE, new Modo("Base enemiga", "base_enemiga")) : DE_SIEMPRE;
+    /** Con los otros mods de la familia encuentra además sus estructuras (la etiqueta la pone cada uno). */
+    public static final Modo[] MODOS = modos();
+
+    private static Modo[] modos() {
+        var l = new java.util.ArrayList<>(java.util.List.of(DE_SIEMPRE));
+        if (net.neoforged.fml.ModList.get().isLoaded("voltaje_defensa"))
+            l.add(new Modo("Base enemiga", "base_enemiga"));
+        if (net.neoforged.fml.ModList.get().isLoaded("voltaje_espacio"))
+            l.add(new Modo("Base lunar abandonada", "base_lunar"));
+        return l.toArray(Modo[]::new);
+    }
 
     public EscanerItem(Properties properties) {
         super(properties.stacksTo(1));

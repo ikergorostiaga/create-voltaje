@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "voltaje_espacio:item/hacha_titanio"
+  }
+}

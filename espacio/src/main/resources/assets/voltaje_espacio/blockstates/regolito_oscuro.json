@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/regolito_oscuro"
+      },
+      {
+        "model": "voltaje_espacio:block/regolito_oscuro",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/regolito_oscuro",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/regolito_oscuro",
+        "y": 270
+      }
+    ]
+  }
+}

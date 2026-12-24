@@ -6,6 +6,7 @@ from PIL import Image
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'main', 'resources', 'assets')
 CREATE = '/tmp/ref/create/src/main/resources/assets'
 DEFENSA = ASSETS.replace(os.path.join('src', 'main'), os.path.join('defensa', 'src', 'main'))   # el segundo mod
+ESPACIO = ASSETS.replace(os.path.join('src', 'main'), os.path.join('espacio', 'src', 'main'))   # el tercero
 
 VANILLA = {
  'minecraft:block/block': {},
@@ -16,6 +17,7 @@ VANILLA = {
  'minecraft:block/cube_all': {'parent':'minecraft:block/cube','textures':{'particle':'#all','down':'#all','up':'#all','north':'#all','south':'#all','west':'#all','east':'#all'}},
  'minecraft:block/cube_bottom_top': {'parent':'minecraft:block/cube','textures':{'particle':'#side','down':'#bottom','up':'#top','north':'#side','south':'#side','west':'#side','east':'#side'}},
  'minecraft:block/cube_column': {'parent':'minecraft:block/cube','textures':{'particle':'#side','down':'#end','up':'#end','north':'#side','south':'#side','west':'#side','east':'#side'}},
+ 'minecraft:block/cross': {'elements':[{'from':[0.8,0,8],'to':[15.2,16,8],'rotation':{'origin':[8,8,8],'axis':'y','angle':45},'shade':False,'faces':{'north':{'uv':[0,0,16,16],'texture':'#cross'},'south':{'uv':[0,0,16,16],'texture':'#cross'}}},{'from':[8,0,0.8],'to':[8,16,15.2],'rotation':{'origin':[8,8,8],'axis':'y','angle':45},'shade':False,'faces':{'west':{'uv':[0,0,16,16],'texture':'#cross'},'east':{'uv':[0,0,16,16],'texture':'#cross'}}}]},
  'minecraft:block/orientable': {'parent':'minecraft:block/orientable_with_bottom','textures':{'bottom':'#top'}},
  'minecraft:block/orientable_with_bottom': {'parent':'minecraft:block/cube','textures':{'particle':'#front','down':'#bottom','up':'#top','north':'#front','east':'#side','south':'#side','west':'#side'}},
 }
@@ -27,7 +29,7 @@ def load_model(name, overrides=None):
         d = VANILLA[name]
     else:
         ns, p = name.split(':') if ':' in name else ('minecraft', name)
-        d = json.load(open(f'{DEFENSA if ns == "voltaje_defensa" else ASSETS}/{ns}/models/{p}.json'))
+        d = json.load(open(f'{DEFENSA if ns == "voltaje_defensa" else ESPACIO if ns == "voltaje_espacio" else ASSETS}/{ns}/models/{p}.json'))
     textures = {}
     elements = None
     if 'parent' in d:
@@ -43,7 +45,7 @@ def load_tex(ref, frame=0):
     ns, p = ref.split(':') if ':' in ref else ('minecraft', ref)
     key = (ns, p, frame)
     if key in _texcache: return _texcache[key]
-    for base in (ASSETS, DEFENSA, CREATE):
+    for base in (ASSETS, DEFENSA, ESPACIO, CREATE):
         f = f'{base}/{ns}/textures/{p}.png'
         if os.path.exists(f):
             im = Image.open(f).convert('RGBA')

@@ -1,0 +1,266 @@
+package com.voltaje.espacio.ponder;
+
+import java.util.function.IntConsumer;
+
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import com.voltaje.cohete.PlataformaBlock;
+import com.voltaje.espacio.AparatoBlockEntity;
+import com.voltaje.espacio.EspacioBlocks;
+import com.voltaje.espacio.EspacioItems;
+import com.voltaje.espacio.EspacioRegistro;
+import com.voltaje.espacio.cohete.CoheteLunarEntity;
+import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
+import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
+import com.voltaje.generador.BloqueConBE;
+import com.voltaje.multibloque.Parte;
+
+import net.createmod.catnip.math.Pointing;
+import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.EntityElement;
+import net.createmod.ponder.api.scene.SceneBuilder;
+import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Las escenas de ayuda de Espacio. Cada texto tiene su traducción en assets/voltaje_espacio/lang/*.json, con la clave
+ * voltaje_espacio.ponder.escena.text_N (las escribe herramientas/datos_espacio.py leyendo este archivo).
+ */
+public class EspacioPonderScenes {
+
+    // ---------------------------------------------------------------- ayudas
+
+    private static CreateSceneBuilder empezar(SceneBuilder builder) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.configureBasePlate(0, 0, 5);
+        return scene;
+    }
+
+    /** Muestra el suelo y luego todo lo que hay encima. */
+    private static void mostrar(CreateSceneBuilder scene, SceneBuildingUtil util) {
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(20);
+    }
+
+    private static void texto(CreateSceneBuilder scene, String text, Vec3 donde, boolean clave) {
+        var t = scene.overlay().showText(70).text(text).placeNearTarget().pointAt(donde);
+        if (clave)
+            t.attachKeyFrame();
+        scene.idle(80);
+    }
+
+    private static void textoMoviendo(CreateSceneBuilder scene, String text, Vec3 donde, IntConsumer cadaTick) {
+        scene.overlay().showText(70).text(text).placeNearTarget().pointAt(donde).attachKeyFrame();
+        for (int i = 0; i < 80; i++) {
+            cadaTick.accept(i);
+            scene.idle(1);
+        }
+    }
+
+    private static void clic(CreateSceneBuilder scene, Vec3 donde, ItemStack con) {
+        scene.overlay().showControls(donde, Pointing.DOWN, 60).rightClick().withItem(con);
+    }
+
+    private static void marcha(CreateSceneBuilder scene, BlockPos pos, boolean encendida) {
+        scene.world().modifyBlockEntity(pos, AparatoBlockEntity.class, be -> be.demo(encendida));
+        scene.world().modifyBlock(pos, st -> st.setValue(BloqueConBE.ACTIVA, encendida), false);
+    }
+
+    private static void particulas(CreateSceneBuilder scene, Vec3 donde, ParticleOptions tipo, Vec3 hacia, float cuantas, int ticks) {
+        scene.effects().emitParticles(donde, scene.effects().simpleParticleEmitter(tipo, hacia), cuantas, ticks);
+    }
+
+    /** Un astronauta (un soporte de armadura con el traje puesto). */
+    private static ElementLink<EntityElement> astronauta(CreateSceneBuilder scene, Vec3 donde, float giro) {
+        return scene.world().createEntity(w -> {
+            ArmorStand a = EntityType.ARMOR_STAND.create(w);
+            a.setPos(donde);
+            a.setOldPosAndRot();
+            a.setYRot(giro);
+            a.yRotO = giro;
+            a.setNoGravity(true);
+            a.setShowArms(true);
+            a.setNoBasePlate(true);
+            a.setItemSlot(EquipmentSlot.HEAD, EspacioItems.CASCO.asStack());
+            a.setItemSlot(EquipmentSlot.CHEST, EspacioItems.PECHERA.asStack());
+            a.setItemSlot(EquipmentSlot.LEGS, EspacioItems.PANTALONES.asStack());
+            a.setItemSlot(EquipmentSlot.FEET, EspacioItems.BOTAS.asStack());
+            return a;
+        });
+    }
+
+    private static void poner(CreateSceneBuilder scene, ElementLink<EntityElement> quien, Vec3 donde) {
+        scene.world().modifyEntity(quien, e -> e.setPos(donde));
+    }
+
+    /** Lo alto que está alguien que salta con esa gravedad, a los t ticks (0 cuando ya ha caído). */
+    private static double salto(double t, double gravedad) {
+        return Math.max(0, 0.42 * t - 0.04 * gravedad * t * t);
+    }
+
+    // ---------------------------------------------------------------- escenas
+
+    public static void cohete(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("cohete_lunar", "A la Luna en cohete");
+        scene.scaleSceneView(0.45f);
+        scene.setSceneOffsetY(-3.5f);
+        mostrar(scene, util);
+        BlockPos pad = util.grid().at(2, 1, 2);
+        scene.world().modifyBlock(pad, st -> st.setValue(PlataformaBlock.FORMADO, true), false);
+        BlockPos min = util.grid().at(1, 1, 1), max = util.grid().at(3, 1, 3);
+        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
+            int parte = Parte.indice(p, min, max);
+            scene.world().modifyBlock(p.immutable(), st -> st.hasProperty(Parte.PARTE) ? st.setValue(Parte.PARTE, parte) : st, false);
+        }
+        texto(scene, "El cohete sale de la Plataforma de lanzamiento de Voltaje: la de los satélites, con 3x3 bloques", util.vector().topOf(pad), true);
+        Vec3 sitio = util.vector().topOf(pad);
+        clic(scene, sitio, EspacioItems.COHETE.asStack());
+        scene.idle(10);
+        var c = scene.world().createEntity(w -> {
+            CoheteLunarEntity e = EspacioRegistro.COHETE.get().create(w);
+            e.setPos(sitio);
+            e.setOldPosAndRot();
+            e.setYRot(180);
+            e.yRotO = 180;
+            return e;
+        });
+        particulas(scene, sitio.add(0, 0.2, 0), ParticleTypes.CLOUD, Vec3.ZERO, 6, 3);
+        texto(scene, "Clic derecho con el cohete para ponerlo encima. Hace falta que se vea el cielo", sitio.add(0, 5, 0), true);
+        texto(scene, "Se llena solo de la gasolina de la plataforma. Caben 12.000 mB, y cada viaje gasta 5.000", sitio.add(0, 2, 0), true);
+        texto(scene, "Clic derecho para subirte: hay dos plazas. Con la tecla de saltar empieza la cuenta atrás", sitio.add(0, 6, 0), true);
+        scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.CUENTA));
+        scene.idle(95);
+        scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.SUBIENDO));
+        scene.idle(70);
+        scene.world().modifyEntity(c, Entity::discard);
+        texto(scene, "Aparta: el fuego de los motores quema. Arriba del todo, el cohete llega a la Luna", sitio, true);
+        texto(scene, "Al bajar frena solo, y con las teclas de andar eliges dónde posarse. Para volver, dale otra vez a saltar", sitio, true);
+        texto(scene, "Agachado y clic derecho lo guarda en el inventario con su gasolina", sitio, false);
+    }
+
+    public static void traje(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("traje_espacial", "El traje espacial y el oxígeno");
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(20);
+        Vec3 sitio = util.vector().topOf(util.grid().at(2, 0, 2));
+        var quien = astronauta(scene, sitio, 180);
+        scene.idle(10);
+        texto(scene, "En la Luna no hay aire. Para respirar hacen falta las cuatro piezas del traje", sitio.add(0, 1.6, 0), true);
+        texto(scene, "La mochila lleva 15 minutos de oxígeno. Lo que te queda sale en la pantalla, y te avisa cuando hay poco", sitio.add(0, 1.2, 0), true);
+        scene.overlay().showControls(sitio.add(0, 2.2, 0), Pointing.DOWN, 60).rightClick().withItem(EspacioItems.BOMBONA.asStack());
+        particulas(scene, sitio.add(0, 1.2, 0.4), ParticleTypes.CLOUD, new Vec3(0, 0.05, 0), 2, 12);
+        texto(scene, "Una Bombona de oxígeno da 10 minutos más: clic derecho con ella en la mano", sitio.add(0, 1.2, 0), true);
+        for (int s = 0; s < 2; s++) {
+            for (int t = 0; t < 63; t++) {
+                Vec3 p = sitio.add(0, salto(t, 0.17), 0);
+                poner(scene, quien, p);
+                scene.idle(1);
+            }
+            if (s == 0)
+                scene.overlay().showText(70).text("Allí pesas seis veces menos: saltas muy alto y caes despacio, sin hacerte daño").placeNearTarget().pointAt(sitio.add(0, 2, 0))
+                        .attachKeyFrame();
+        }
+        scene.idle(20);
+        texto(scene, "También sirve debajo del agua. Se vuelve a llenar dentro de la burbuja de un Generador de oxígeno", sitio.add(0, 1.2, 0), false);
+    }
+
+    public static void oxigeno(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("generador_oxigeno", "Respirar en la base con el Generador de oxígeno");
+        scene.scaleSceneView(0.62f);
+        mostrar(scene, util);
+        BlockPos gen = util.grid().at(2, 1, 2);
+        Vec3 arriba = util.vector().topOf(gen);
+        clic(scene, arriba, EspacioBlocks.HIELO_LUNAR.asStack());
+        texto(scene, "Necesita energía, y agua o hielo. En la Luna hay hielo en las cuevas y en el fondo de los cráteres hondos", arriba, true);
+        scene.world().modifyBlockEntityNBT(util.select().position(gen), GeneradorOxigenoBlockEntity.class, nbt -> nbt.putInt("Radio", 4));
+        marcha(scene, gen, true);
+        scene.idle(30);
+        texto(scene, "Hace una burbuja de aire de 4 a 20 bloques: dentro se respira sin el traje", arriba.add(0, 2.5, 0), true);
+        astronauta(scene, util.vector().topOf(util.grid().at(1, 0, 0)), 150);
+        texto(scene, "Los trajes y las bombonas que lleves encima se llenan solos dentro de ella", util.vector().of(1.5, 2.4, 0.5), true);
+        texto(scene, "En su pantalla cambias el tamaño y puedes esconder la burbuja. Cuanto más grande, más gasta", arriba, false);
+        texto(scene, "Además para los meteoritos: se deshacen al tocarla", arriba.add(0, 2.5, 0), false);
+    }
+
+    public static void gravedad(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("generador_gravedad", "Cambiar lo que pesas con el Generador de gravedad");
+        scene.scaleSceneView(0.7f);
+        mostrar(scene, util);
+        BlockPos gen = util.grid().at(2, 1, 2);
+        Vec3 arriba = util.vector().topOf(gen), sitio = util.vector().topOf(util.grid().at(1, 0, 0));
+        var quien = astronauta(scene, sitio, 180);
+        scene.world().modifyBlockEntityNBT(util.select().position(gen), GeneradorGravedadBlockEntity.class, nbt -> nbt.putInt("Radio", 4));
+        marcha(scene, gen, true);
+        texto(scene, "Con energía cambia la gravedad a su alrededor, hasta a 24 bloques. En su pantalla eliges entre cuatro", arriba, true);
+        textoMoviendo(scene, "Normal: en la Luna, para andar por la base como en casa", sitio.add(0, 1, 0), i -> poner(scene, quien, sitio.add(0, salto(i % 24, 1), 0)));
+        modo(scene, util, gen, 1);
+        textoMoviendo(scene, "Lunar: en la Tierra, para saltar muy alto", sitio.add(0, 2, 0), i -> poner(scene, quien, sitio.add(0, salto(i, 0.17), 0)));
+        modo(scene, util, gen, 2);
+        textoMoviendo(scene, "Cero: flotas. Saltar te sube y agacharte te baja", sitio.add(0, 2, 0),
+                i -> poner(scene, quien, sitio.add(0, 1.3 * Math.min(1, i / 40.0) + 0.1 * Math.sin(i * 0.15), 0)));
+        modo(scene, util, gen, 3);
+        textoMoviendo(scene, "Pesada: nadie salta, y los que caen se hacen más daño. Los monstruos también", sitio.add(0, 1, 0),
+                i -> poner(scene, quien, sitio.add(0, Math.max(0, 1.3 - 0.06 * i * i), 0)));
+    }
+
+    private static void modo(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos gen, int cual) {
+        scene.world().modifyBlockEntityNBT(util.select().position(gen), GeneradorGravedadBlockEntity.class, nbt -> nbt.putInt("Modo", cual));
+    }
+
+    public static void helio(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("generador_helio", "Mucha energía con el helio-3");
+        mostrar(scene, util);
+        BlockPos gen = util.grid().at(2, 1, 2), cristal = util.grid().at(0, 2, 3);
+        texto(scene, "El helio-3 crece en cristales, dentro de las geodas turquesa que hay bajo el suelo de la Luna", util.vector().centerOf(cristal), true);
+        clic(scene, util.vector().topOf(gen), EspacioItems.HELIO3.asStack());
+        scene.idle(20);
+        marcha(scene, gen, true);
+        texto(scene, "Un cristal da 2.500 FE/t durante un minuto: 3 millones de FE. También se los pueden meter las tolvas", util.vector().topOf(gen), true);
+        texto(scene, "Reparte la energía a los cables y a lo que tenga pegado, y guarda 4 millones", util.vector().blockSurface(util.grid().at(3, 1, 2), Direction.UP), true);
+        texto(scene, "Ni humo ni radiación. Si su batería está llena, no gasta cristales", util.vector().topOf(gen), false);
+    }
+
+    public static void luna(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("la_luna", "Qué hay en la Luna");
+        mostrar(scene, util);
+        BlockPos titanio = util.grid().at(1, 1, 3), litio = util.grid().at(3, 1, 3), hierro = util.grid().at(2, 1, 3);
+        scene.overlay().showOutlineWithText(util.select().position(titanio), 70).colored(PonderPalette.BLUE)
+                .text("El titanio solo se encuentra allí. Da herramientas mejores que las de diamante, y piezas para las máquinas del espacio").placeNearTarget()
+                .pointAt(util.vector().centerOf(titanio)).attachKeyFrame();
+        scene.idle(80);
+        texto(scene, "También hay hierro y litio, y mucho más que en la Tierra", util.vector().topOf(litio).lerp(util.vector().topOf(hierro), 0.5), true);
+        Vec3 choque = util.vector().topOf(util.grid().at(1, 0, 1));
+        scene.world().createEntity(w -> {
+            var m = EspacioRegistro.METEORITO.get().create(w);
+            m.setPos(choque.add(5, 12, 0));
+            m.setOldPosAndRot();
+            m.setDeltaMovement(new Vec3(-5, -12, 0).scale(1 / 24.0));
+            return m;
+        });
+        scene.idle(23);
+        scene.world().modifyEntities(com.voltaje.espacio.luna.MeteoritoLunarEntity.class, Entity::discard);
+        particulas(scene, choque, ParticleTypes.EXPLOSION, Vec3.ZERO, 4, 3);
+        particulas(scene, choque, ParticleTypes.LAVA, Vec3.ZERO, 6, 3);
+        scene.world().setBlock(util.grid().at(1, 1, 1), EspacioBlocks.METEORITO.getDefaultState(), false);
+        texto(scene, "De vez en cuando llueven meteoritos: ponte a cubierto. Donde caen dejan una roca con minerales", choque.add(0, 1, 0), true);
+        texto(scene, "Y no te vayas sin plantar tu bandera. Con un tinte le cambias el color", util.vector().topOf(util.grid().at(3, 1, 1)), true);
+        texto(scene, "Busca las bases abandonadas: guardan trajes, oxígeno y titanio", util.vector().topOf(util.grid().at(2, 0, 2)), false);
+    }
+}

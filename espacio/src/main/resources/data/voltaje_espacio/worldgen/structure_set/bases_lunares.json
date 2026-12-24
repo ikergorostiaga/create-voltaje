@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "voltaje_espacio:base_lunar",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 7,
+    "salt": 1969072016
+  }
+}

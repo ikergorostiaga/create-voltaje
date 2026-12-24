@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HHH",
+    "HGH",
+    " X "
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "minecraft:orange_stained_glass_pane"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:casco_espacial",
+    "count": 1
+  }
+}

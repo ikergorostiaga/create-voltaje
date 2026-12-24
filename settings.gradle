@@ -14,3 +14,6 @@ rootProject.name = 'voltaje'
 
 // El segundo mod: Voltaje: Defensa (necesita Voltaje)
 include 'defensa'
+
+// El tercer mod: Voltaje: Espacio (necesita Voltaje, pero no Defensa)
+include 'espacio'

@@ -1,0 +1,151 @@
+"""Sonidos de Voltaje: Espacio, hechos con matemáticas como los de Voltaje (sonidos.py).
+
+    python3 herramientas/sonidos/sonidos_espacio.py [nombres]     (necesita numpy y ffmpeg; sin nombres, los hace todos)
+
+Escribe assets/voltaje_espacio/sounds/*.ogg y sounds.json. Los subtítulos los pone datos_espacio.py.
+"""
+import json
+import os
+import sys
+
+import numpy as np
+
+import sonidos as s
+from sonidos import SR, fundido, marron, paso_alto, paso_bajo, ruido, t_
+
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'espacio', 'src', 'main', 'resources', 'assets', 'voltaje_espacio')
+s.SONIDOS = os.path.join(RAIZ, 'sounds')
+s.rng = np.random.default_rng(1969)
+
+
+def despegue():
+    """Diez segundos: las bombas que cogen velocidad y el vapor, el chispazo a los cuatro, y el rugido que se aleja."""
+    t = t_(10)
+    n = len(t)
+    sube = np.clip(t / 3.6, 0, 1)
+    bombas = np.sin(2 * np.pi * np.cumsum(60 + 340 * sube ** 2) / SR) * 0.16 * sube * np.clip((4.6 - t) * 1.6, 0, 1)
+    vapor = paso_alto(ruido(n), 6) * 0.16 * np.clip(t * 2, 0, 1) * np.clip((4.2 - t) * 2, 0, 1) * (1 + 0.5 * np.sin(2 * np.pi * 0.8 * t))
+    e = np.clip((t - 3.9) / 0.5, 0, 1) * np.clip((10 - t) / 4.2, 0, 1) ** 1.2
+    fuego = marron(n) * 1.3 + paso_bajo(ruido(n), 5) * 0.7
+    crep = (s.rng.uniform(0, 1, n) > 0.9965) * ruido(n) * 2.6
+    fuego += np.convolve(crep, np.exp(-np.arange(420) / 85), mode='same')
+    golpe = np.sin(2 * np.pi * (34 * t + 2.5 * (1 - np.exp(-np.clip(t - 4, 0, 9) * 6)))) * np.exp(-np.clip(t - 4, 0, 9) * 2.2) * (t > 4)
+    return fundido(np.tanh(bombas + vapor + fuego * e + golpe * 0.9), 0.05, 0.4)
+
+
+def en_bucle(f, dur, cruce=1.0):
+    """Un sonido que se puede repetir sin que se note: el final se funde con el principio."""
+    x = f(t_(dur + cruce))
+    n, c = int(SR * dur), int(SR * cruce)
+    k = np.linspace(0, 1, c)
+    y = x[:n].copy()
+    y[:c] = x[:c] * np.sqrt(k) + x[n:n + c] * np.sqrt(1 - k)
+    return y
+
+
+def motor_cohete():
+    """Los motores a tope: grave, ronco y con crepitar."""
+    def f(t):
+        n = len(t)
+        x = marron(n) * 1.2 + paso_bajo(ruido(n), 7) * 0.8 + paso_alto(ruido(n), 9) * 0.07
+        crep = (s.rng.uniform(0, 1, n) > 0.997) * ruido(n) * 2
+        x += np.convolve(crep, np.exp(-np.arange(300) / 60), mode='same')
+        return np.tanh(x * (1 + 0.15 * np.sin(2 * np.pi * 11 * t)))
+    return en_bucle(f, 4)
+
+
+def aterrizaje():
+    """El motor que se apaga, el golpe de las patas y el vapor."""
+    t = t_(3.2)
+    n = len(t)
+    x = (marron(n) + paso_bajo(ruido(n), 6) * 0.5) * np.exp(-t * 4) * 0.9
+    x += np.sin(2 * np.pi * (48 * t + 1.8 * (1 - np.exp(-t * 20)))) * np.exp(-t * 7) * 1.1
+    for f, a in ((310, 0.16), (523, 0.1), (877, 0.07)):
+        x += np.sin(2 * np.pi * f * t) * np.exp(-t * 9) * a
+    for i, a in ((0.35, 0.5), (0.52, 0.35)):
+        k = int(i * SR)
+        c = t[:n - k]
+        x[k:] += np.sin(2 * np.pi * (70 * c + (1 - np.exp(-c * 30)))) * np.exp(-c * 16) * a
+    x += paso_alto(ruido(n), 7) * 0.3 * np.clip((t - 0.6) * 5, 0, 1) * np.exp(-np.clip(t - 0.7, 0, 9) * 1.7)
+    return fundido(np.tanh(x), 0, 0.4)
+
+
+def cuenta_cohete():
+    """Un pitido de radio, con su eco."""
+    t = t_(0.55)
+    x = (np.sin(2 * np.pi * 740 * t) + 0.35 * np.sin(2 * np.pi * 1480 * t)) * (t < 0.16)
+    x = paso_bajo(x, 3)
+    y = x.copy()
+    for k, a in ((0.11, 0.3), (0.22, 0.12)):
+        i = int(k * SR)
+        y[i:] += x[:len(x) - i] * a
+    return fundido(y + paso_alto(ruido(len(t)), 8) * 0.03 * np.exp(-t * 6), 0.004, 0.1)
+
+
+def aire():
+    """Un soplido de aire a presión que se va cerrando."""
+    t = t_(1.4)
+    x = paso_alto(ruido(len(t)), 9) * 0.5 + paso_bajo(ruido(len(t)), 4) * 0.5
+    x *= np.minimum(1, t * 14) * np.exp(-t * 2.6)
+    x += np.sin(2 * np.pi * np.cumsum(900 - 300 * t) / SR) * 0.03 * np.exp(-t * 3)
+    return fundido(x, 0.01, 0.3)
+
+
+def poco_aire():
+    """La alarma del casco: tres pitidos dobles."""
+    t = t_(1.5)
+    x = np.zeros(len(t))
+    for i in range(3):
+        for j, f in enumerate((1180, 880)):
+            a = 0.46 * i + 0.13 * j
+            m = (t >= a) & (t < a + 0.11)
+            c = t[m] - a
+            x[m] += (np.sin(2 * np.pi * f * c) + 0.25 * np.sign(np.sin(2 * np.pi * f * c))) * np.minimum(1, c * 200) * np.minimum(1, (0.11 - c) * 200)
+    return fundido(paso_bajo(x, 2), 0, 0.1)
+
+
+def gravedad():
+    """Un zumbido hondo que da vueltas."""
+    t = t_(4.4)
+    x = sum(np.sin(2 * np.pi * f * t + 1.4 * np.sin(2 * np.pi * v * t)) * a for f, v, a in ((55, 0.5, 0.9), (82.5, 0.7, 0.5), (110.4, 1.1, 0.35), (221, 0.4, 0.12), (443, 0.9, 0.05)))
+    x *= 0.75 + 0.25 * np.sin(2 * np.pi * 1.6 * t)
+    return fundido(x + paso_bajo(ruido(len(t)), 40) * 0.4, 0.5, 0.6)
+
+
+def helio():
+    """El plasma: un coro agudo y suave con chisporroteo."""
+    t = t_(3.4)
+    x = sum(np.sin(2 * np.pi * f * t + 0.8 * np.sin(2 * np.pi * (0.6 + i * 0.23) * t)) / (i + 1.3) for i, f in enumerate((146.8, 220, 293.7, 440, 587.3)))
+    chisp = (s.rng.uniform(0, 1, len(t)) > 0.9991) * 1.0
+    x += np.convolve(chisp, np.exp(-np.arange(260) / 40), mode='same') * paso_alto(ruido(len(t)), 4) * 0.7
+    x += paso_alto(ruido(len(t)), 5) * 0.05
+    return fundido(x, 0.4, 0.5)
+
+
+def meteorito():
+    """El golpe contra el suelo: seco, muy grave, y las piedras que caen después."""
+    t = t_(3.4)
+    n = len(t)
+    x = np.sin(2 * np.pi * (30 * t + 3.4 * (1 - np.exp(-t * 16)))) * np.exp(-t * 3.2) * 1.3
+    x += marron(n) * np.exp(-t * 2.6) * 1.5 + paso_bajo(ruido(n), 4) * np.exp(-t * 13) * 1.2
+    for _ in range(26):
+        i = int(s.rng.uniform(0.35, 2.4) * SR)
+        c = t_(0.12)
+        f = s.rng.uniform(170, 620)
+        x[i:i + len(c)] += (np.sin(2 * np.pi * f * c) * 0.5 + paso_bajo(ruido(len(c)), 6)) * np.exp(-c * 55) * s.rng.uniform(0.08, 0.3)
+    return fundido(np.tanh(x * 1.3), 0, 0.5)
+
+
+LISTA = {'despegue': (despegue, 96), 'motor_cohete': (motor_cohete, 80), 'aterrizaje': (aterrizaje, 48), 'cuenta_cohete': (cuenta_cohete, 32), 'aire': (aire, 16), 'poco_aire': (poco_aire, 16),
+         'gravedad': (gravedad, 16), 'helio': (helio, 16), 'meteorito': (meteorito, 24)}
+
+if __name__ == '__main__':
+    os.makedirs(s.SONIDOS, exist_ok=True)
+    js = {}
+    for nombre, (f, dist) in LISTA.items():
+        if len(sys.argv) < 2 or nombre in sys.argv[1:]:
+            s.guardar_ogg(nombre, f())
+        js[nombre] = {'sounds': [{'name': f'voltaje_espacio:{nombre}', 'attenuation_distance': dist}],
+                      'subtitle': f'subtitles.voltaje_espacio.{nombre}'}
+    json.dump(js, open(os.path.join(RAIZ, 'sounds.json'), 'w'), indent=2)
+    print('sonidos:', len(LISTA))

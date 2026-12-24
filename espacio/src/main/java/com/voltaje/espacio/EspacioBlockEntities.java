@@ -1,0 +1,38 @@
+package com.voltaje.espacio;
+
+import com.tterrag.registrate.util.entry.BlockEntityEntry;
+import com.voltaje.espacio.bandera.BanderaBlockEntity;
+import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
+import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
+import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
+
+public class EspacioBlockEntities {
+
+    public static final BlockEntityEntry<GeneradorOxigenoBlockEntity> GENERADOR_OXIGENO = VoltajeEspacio.REGISTRATE
+            .blockEntity("generador_oxigeno", GeneradorOxigenoBlockEntity::new)
+            .validBlocks(EspacioBlocks.GENERADOR_OXIGENO)
+            .renderer(() -> com.voltaje.espacio.client.OxigenoRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<GeneradorGravedadBlockEntity> GENERADOR_GRAVEDAD = VoltajeEspacio.REGISTRATE
+            .blockEntity("generador_gravedad", GeneradorGravedadBlockEntity::new)
+            .validBlocks(EspacioBlocks.GENERADOR_GRAVEDAD)
+            .renderer(() -> com.voltaje.espacio.client.GravedadRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<GeneradorHelioBlockEntity> GENERADOR_HELIO = VoltajeEspacio.REGISTRATE
+            .blockEntity("generador_helio", GeneradorHelioBlockEntity::new)
+            .validBlocks(EspacioBlocks.GENERADOR_HELIO)
+            .renderer(() -> com.voltaje.espacio.client.HelioRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<BanderaBlockEntity> BANDERA = VoltajeEspacio.REGISTRATE
+            .blockEntity("bandera", BanderaBlockEntity::new)
+            .validBlocks(EspacioBlocks.BANDERA)
+            .renderer(() -> com.voltaje.espacio.client.BanderaRenderer::new)
+            .register();
+
+    /** Se llama desde la clase principal para que Java cargue esta clase. */
+    public static void register() {
+    }
+}

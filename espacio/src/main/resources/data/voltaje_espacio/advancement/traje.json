@@ -1,0 +1,44 @@
+{
+  "parent": "voltaje_espacio:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:casco_espacial"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.traje.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.traje.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_espacio:casco_espacial"
+          },
+          {
+            "items": "voltaje_espacio:mochila_espacial"
+          },
+          {
+            "items": "voltaje_espacio:pantalones_espaciales"
+          },
+          {
+            "items": "voltaje_espacio:botas_espaciales"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

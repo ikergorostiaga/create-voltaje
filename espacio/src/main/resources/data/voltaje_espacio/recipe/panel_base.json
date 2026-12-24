@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HQH",
+    "QHQ",
+    "HQH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "Q": {
+      "item": "minecraft:white_concrete"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:panel_base",
+    "count": 8
+  }
+}

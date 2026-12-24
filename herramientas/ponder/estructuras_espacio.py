@@ -1,0 +1,43 @@
+"""Estructuras de las escenas Ponder de Voltaje: Espacio.  python3 herramientas/ponder/estructuras_espacio.py
+(al importar estructuras_v10 se vuelven a escribir las de Voltaje v0.10: luego hay que dejarlas como estaban con git checkout)"""
+import os
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+if len(sys.argv) < 2:
+    sys.argv.append(os.path.join(AQUI, '..', '..', 'src', 'main', 'resources', 'assets', 'voltaje', 'ponder'))
+import estructuras_v10 as e10  # noqa: E402
+from estructuras_v10 import bat  # noqa: E402
+
+SALIDA = os.path.abspath(os.path.join(AQUI, '..', '..', 'espacio', 'src', 'main', 'resources', 'assets', 'voltaje_espacio', 'ponder'))
+os.makedirs(SALIDA, exist_ok=True)
+e10.out = SALIDA
+
+
+def e(n, **p):
+    return (f'voltaje_espacio:{n}', p)
+
+
+def maquina(n):
+    return e(n, activa='false')
+
+
+# el suelo de la Luna en vez del ajedrezado blanco
+LUNA = {(x, 0, z): e('regolito' if (x * 7 + z * 5) % 9 else 'regolito_oscuro') for x in range(5) for z in range(5)}
+# Ponder no pone nada fuera del tamaño de la estructura: un aire en la esquina de arriba lo agranda
+AIRE = lambda alto: {(4, alto - 1, 4): ('minecraft:air',)}
+
+pista = {(x, 1, z): ('voltaje:suelo_plataforma', {'parte': '64'}) for x in (1, 2, 3) for z in (1, 2, 3)}
+pista[(2, 1, 2)] = ('voltaje:plataforma_lanzamiento', {'formado': 'false'})
+e10.build('cohete_lunar', 12, {**pista, **AIRE(12)})
+e10.build('traje_espacial', 4, {**LUNA, **AIRE(4)})
+e10.build('generador_oxigeno', 6, {**LUNA, (2, 1, 2): maquina('generador_oxigeno'), (2, 1, 3): bat('north'), **AIRE(6)})
+e10.build('generador_gravedad', 5, {(2, 1, 2): maquina('generador_gravedad'), (2, 1, 3): bat('north'), **AIRE(5)})
+geoda = {(0, 1, 3): e('roca_helio'), (0, 1, 4): e('roca_helio'), (1, 1, 4): e('roca_helio'), (0, 2, 4): e('roca_helio'), (0, 2, 3): e('cristal_helio', facing='up', waterlogged='false'),
+         (1, 2, 4): e('cristal_helio', facing='up', waterlogged='false'), (0, 1, 2): e('cristal_helio', facing='north', waterlogged='false')}
+e10.build('generador_helio', 4, {**geoda, (2, 1, 2): maquina('generador_helio'), (3, 1, 2): bat('west')})
+menas = {(1, 1, 3): e('mena_titanio'), (2, 1, 3): e('mena_hierro_lunar'), (3, 1, 3): e('mena_litio_lunar'), **{(x, 1, 4): e('piedra_lunar') for x in range(5)}, (0, 1, 3): e('piedra_lunar'),
+         (4, 1, 3): e('piedra_lunar'), (1, 2, 4): e('piedra_lunar'), (2, 2, 4): e('regolito'), (3, 2, 4): e('regolito')}
+e10.build('la_luna', 6, {**LUNA, **menas, (3, 1, 1): e('bandera', facing='north'), **AIRE(6)})
+print('hecho')

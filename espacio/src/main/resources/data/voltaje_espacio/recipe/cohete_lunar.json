@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "GXG",
+    "CSC"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:bloque_acero"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "X": {
+      "item": "minecraft:saddle"
+    },
+    "C": {
+      "item": "voltaje:cohete"
+    },
+    "S": {
+      "item": "voltaje:superordenador"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:cohete_lunar",
+    "count": 1
+  }
+}

@@ -1,0 +1,55 @@
+package com.voltaje.espacio.client;
+
+import com.voltaje.espacio.EspacioItems;
+import com.voltaje.espacio.luna.Luna;
+import com.voltaje.espacio.oxigeno.Oxigeno;
+
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+
+/** El aire que queda en el traje, arriba a la izquierda. Sale en la Luna, y en la Tierra solo si se está gastando. */
+final class OxigenoHud {
+
+    private OxigenoHud() {
+    }
+
+    static void dibujar(GuiGraphics g, DeltaTracker delta) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer p = mc.player;
+        if (p == null || mc.options.hideGui || p.isSpectator())
+            return;
+        boolean luna = Luna.es(p.level()), hace = Oxigeno.loNecesita(p);
+        int aire = Oxigeno.aireDe(p);
+        if (!luna && !(hace && aire >= 0 && Oxigeno.trajeEntero(p)))
+            return;
+        boolean entero = Oxigeno.trajeEntero(p);
+        String texto;
+        int color;
+        if (!hace) {
+            texto = "Hay aire";
+            color = 0xFF5FE08A;
+        } else if (!entero) {
+            texto = "¡Sin traje!";
+            color = 0xFFFF5A4A;
+        } else {
+            texto = Oxigeno.reloj(aire);
+            color = aire > 120 ? 0xFF59D8FF : aire > 60 ? 0xFFFFB84A : 0xFFFF5A4A;
+        }
+        // parpadea cuando corre prisa
+        if (hace && (!entero || aire <= 60) && p.tickCount / 8 % 2 == 0)
+            color = 0xFFFFFFFF;
+        int x = 6, y = 6, w = 86;
+        g.fill(x - 1, y - 1, x + w + 1, y + 25, 0xFF8C98A6);
+        g.fill(x, y, x + w, y + 24, 0xE0101820);
+        ItemStack s = p.getItemBySlot(EquipmentSlot.CHEST);
+        g.renderItem(aire >= 0 ? s : new ItemStack(EspacioItems.PECHERA.get()), x + 3, y + 4);
+        g.drawString(mc.font, texto, x + 23, y + 4, color, false);
+        g.fill(x + 23, y + 15, x + w - 5, y + 19, 0xFF26343E);
+        if (aire > 0)
+            g.fill(x + 23, y + 15, x + 23 + (w - 28) * aire / Oxigeno.TRAJE, y + 19, aire > 120 ? 0xFF59D8FF : 0xFFFF5A4A);
+    }
+}

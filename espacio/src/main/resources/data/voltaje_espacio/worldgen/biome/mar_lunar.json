@@ -1,0 +1,50 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 0,
+    "sky_color": 0,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "carvers": {
+    "air": [
+      "voltaje_espacio:cueva_lunar"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "voltaje_espacio:roca_suelta"
+    ],
+    [
+      "voltaje_espacio:geoda_helio"
+    ],
+    [],
+    [],
+    [],
+    [
+      "voltaje_espacio:mena_titanio",
+      "voltaje_espacio:mena_titanio_honda",
+      "voltaje_espacio:mena_hierro_lunar",
+      "voltaje_espacio:mena_litio_lunar",
+      "voltaje_espacio:hielo_lunar"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {}
+}

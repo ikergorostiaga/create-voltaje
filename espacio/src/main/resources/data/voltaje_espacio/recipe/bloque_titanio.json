@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT",
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:ingots/titanium"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:bloque_titanio",
+    "count": 1
+  }
+}

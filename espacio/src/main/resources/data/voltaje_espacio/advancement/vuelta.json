@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:luna",
+  "display": {
+    "icon": {
+      "id": "minecraft:grass_block"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.vuelta.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.vuelta.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "voltaje_espacio:regolito"
+    },
+    {
+      "item": "voltaje_espacio:regolito_oscuro"
+    }
+  ],
+  "result": {
+    "id": "minecraft:glass"
+  }
+}
