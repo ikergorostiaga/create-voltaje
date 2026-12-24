@@ -30,6 +30,12 @@ public class EspacioPonderPlugin implements PonderPlugin {
                 .addStoryBoard("torre_carga", EspacioPonderScenes::carga);
         h.forComponents(EspacioItems.COHETE_MARCIANO, EspacioBlocks.MENA_WOLFRAMIO, EspacioItems.WOLFRAMIO_BRUTO, EspacioItems.LINGOTE_WOLFRAMIO, EspacioItems.OLIVINO, EspacioBlocks.MENA_OLIVINO,
                 EspacioBlocks.MENA_HEMATITES, EspacioBlocks.HIELO_SECO).addStoryBoard("marte", EspacioPonderScenes::marte);
+        h.forComponents(EspacioBlocks.PUERTO, EspacioItems.MODULO_NUDO, EspacioItems.MODULO_VIVIENDA, EspacioItems.MODULO_INVERNADERO, EspacioItems.MODULO_SOLAR, EspacioItems.MODULO_CUPULA, EspacioItems.MODULO_ATRAQUE,
+                EspacioBlocks.CASCO_ESTACION).addStoryBoard("estacion", EspacioPonderScenes::estacion);
+        h.forComponents(EspacioItems.QUITINA, EspacioItems.GELATINA, EspacioItems.CORAZON, EspacioBlocks.HUEVO, EspacioBlocks.CAPULLO, EspacioBlocks.RESINA, EspacioBlocks.BIOLUZ)
+                .addStoryBoard("selenitas", EspacioPonderScenes::selenitas);
+        h.forComponents(EspacioItems.PISTOLA_GRAVEDAD, EspacioItems.CORAZON)
+                .addStoryBoard("traje_espacial", EspacioPonderScenes::pistola);
         h.forComponents(EspacioItems.ROVER)
                 .addStoryBoard("rover", EspacioPonderScenes::rover);
         h.forComponents(EspacioBlocks.COMPUERTA)

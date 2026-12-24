@@ -62,4 +62,31 @@ MARTE = {(x, 0, z): e('arena_marciana' if (x * 7 + z * 5) % 9 else 'arena_marcia
 menas = {(1, 1, 3): e('mena_wolframio'), (2, 1, 3): e('mena_olivino'), (3, 1, 3): e('mena_hematites'), **{(x, 1, 4): e('roca_marciana') for x in range(5)}, (0, 1, 3): e('roca_marciana_oscura'),
          (4, 1, 3): e('roca_marciana_oscura'), **{(x, 2, 4): e('roca_marciana_clara') for x in (1, 2, 3, 4)}, (3, 3, 4): e('roca_marciana'), (4, 3, 4): e('roca_marciana'), (4, 2, 3): e('roca_marciana_clara')}
 e10.build('marte', 6, {**MARTE, **menas, (3, 1, 1): ('minecraft:smithing_table',), **AIRE(6)})
+# la estación: el final del núcleo (al sur) y un nudo, dado la vuelta para que la cámara, que mira desde el noroeste, vea el puerto
+sys.path.insert(0, os.path.join(AQUI, '..', 'estructuras'))
+import estacion as est  # noqa: E402
+
+OTRA = {'north': 'south', 'south': 'north'}
+
+
+def modulo(hacer):
+    hecho = []
+    guardar, est.Modulo.guardar = est.Modulo.guardar, lambda m: hecho.append(m)
+    hacer()
+    est.Modulo.guardar = guardar
+    return hecho[0]
+
+
+b = {(x, 0, z): ('minecraft:air',) for x in range(11) for z in range(11)}
+for (x, y, z), (n, p, _) in modulo(est.nudo).b.items():
+    b[(x + 2, y + 1, 6 - z)] = (n, {k: OTRA.get(v, v) for k, v in p.items()})
+for (x, y, z), (n, p, _) in modulo(est.nucleo).b.items():
+    # del núcleo, las cuatro últimas rebanadas, sin lo de arriba
+    if z >= 22 and 7 <= x <= 13 and y < 7:
+        b[(x - 5, y + 1, 7 + 25 - z)] = (n, {k: OTRA.get(v, v) for k, v in p.items()})
+b[(10, 9, 10)] = ('minecraft:air',)
+e10.build('estacion', 10, b, 11)
+nido = {(x, 0, z): e('resina_alienigena' if (x * 7 + z * 5) % 11 else 'bioluz') for x in range(5) for z in range(5)}
+nido.update({(4, 1, 3): e('huevo_alienigena'), (3, 1, 4): e('huevo_alienigena'), (0, 1, 4): e('bloque_quitina'), (0, 2, 4): e('bloque_quitina'), (4, 1, 4): e('resina_alienigena'), (4, 2, 4): e('bioluz')})
+e10.build('selenitas', 7, {**nido, **AIRE(7)})
 print('hecho')

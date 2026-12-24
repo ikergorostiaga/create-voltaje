@@ -80,7 +80,7 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
   Cada viaje gasta 5.000 mB, y para salir de la Tierra pide también la vuelta. Súbete, pulsa **saltar** y empieza la cuenta
   atrás. Al llegar baja solo: mientras tanto eliges con W, A, S y D dónde posarlo. Agachado y clic derecho lo guardas.
 - **La Luna**: otra dimensión con cráteres de tres tamaños, mares y tierras altas, cielo negro y la Tierra arriba. La gravedad
-  es la sexta parte: saltos de seis bloques y caídas que casi no duelen. No sale ningún monstruo, pero **no hay aire**.
+  es la sexta parte: saltos de seis bloques y caídas que casi no duelen. **No hay aire**, y las cuevas tienen dueño.
 - **Traje espacial**: con las cuatro piezas puestas respiras 15 minutos (también debajo del agua). La **bombona de oxígeno**
   lleva 10 minutos más: clic derecho para pasarlos al traje.
 - **Generador de oxígeno**: con energía y agua (o hielo lunar) llena de aire **todo el sitio cerrado donde está**. Cada uno
@@ -111,6 +111,17 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 - **Traje blindado**: cada pieza del traje espacial, mejorada en la mesa de herrería con wolframio y olivino, protege como la
   netherita y sigue dando aire. A la mochila blindada le puedes seguir poniendo los propulsores.
 - **Colonias abandonadas y sondas estrelladas** en Marte, con botín.
+- **Estación espacial**: elige la órbita como destino en cualquiera de los dos cohetes (2.500 mB). La primera vez ya hay un
+  núcleo con aire, corriente, cuatro paneles solares y plataforma, y debajo está la Tierra de verdad, de día y de noche.
+  No pesas nada: **saltar** te sube y **agacharte** te baja. Si te alejas hacia abajo, la Tierra tira de ti y caes desde el cielo.
+- **Módulos**: clic derecho con uno en un **Puerto de acoplamiento** y se despliega solo hacia fuera (un dispensador pegado al
+  puerto por dentro también vale). Hay seis: nudo, vivienda, invernadero, paneles solares, cúpula y atraque. Cada uno coge la
+  corriente del anterior. Los puertos se pueden poner en cualquier pared. Sus puertas están en modo **Interior**, nuevo en la
+  Compuerta de esclusa: se abren solas y no hacen esclusa con ninguna otra.
+- **Selenitas**: en las cuevas de la Luna hay nidos de resina con larvas y selenitas. Dejan **quitina** y **gelatina lunar**.
+- **La reina de los selenitas**, el jefe: en algunos cráteres hay un nido enorme con un capullo en medio. Acércate y despierta.
+- **Pistola de gravedad**, con el corazón de la reina: clic derecho para levantar bichos, objetos y bloques, e izquierdo para
+  lanzarlos.
 - **Minerales**: titanio (herramientas mejores que las de diamante y bloques para la base), hierro, litio, hielo en las cuevas y
   los cráteres, y geodas de **helio-3**. Un cristal en el **Generador de helio-3** da 3 millones de FE sin humo ni radiación.
 - **Lluvias de meteoritos** cada cierto tiempo: hacen un cráter y dejan una roca con minerales. No rompen lo que construyas.

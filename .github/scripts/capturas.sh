@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -36,6 +36,10 @@ case $PARTE in
   marte) PRIMERA=200; LISTA="$(seq 200 218)" ;;
   viaje) PRIMERA=220; LISTA="$(seq 220 229)" ;;
   ponder_marte) PRIMERA=230; LISTA=230 ;;
+  # lo de Espacio 0.5.0: la estación y la Tierra desde arriba; los nidos, la reina y la pistola; y sus escenas de Ponder
+  orbita) PRIMERA=240; LISTA="$(seq 240 258)" ;;
+  selenitas) PRIMERA=260; LISTA="$(seq 260 271)" ;;
+  ponder_orbita) PRIMERA=275; LISTA=275 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -273,7 +277,7 @@ for n in $LISTA; do
   elif [ $n -eq 217 ]; then
     foto "$N"; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool key F5; sleep 0.7; foto "${N}c"; xdotool key F5; sleep 0.4
     inventario; for k in 0 1 2 3 4 5 6; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
-  elif [ $n -eq 218 ]; then
+  elif [ $n -eq 218 ] || [ $n -eq 258 ]; then
     creativo; foto "$N"
     for h in 1 2; do
       xdotool mousemove 816 152 click 1; sleep 0.8
@@ -282,6 +286,38 @@ for n in $LISTA; do
         xdotool mousemove 620 340; for c in 1 2 3 4 5 6 7 8; do xdotool click 5; sleep 0.05; done; sleep 0.4; foto "${N}_${h}_${t}b"
       done
     done; cerrar
+  elif [ $n -eq 240 ] || [ $n -eq 260 ]; then
+    sleep 9; foto "$N"
+  elif [ $n -ge 246 ] && [ $n -le 248 ]; then
+    # los módulos, desplegándose
+    sleep 2; rafaga 16 0.35
+  elif [ $n -eq 251 ]; then
+    # flotando por dentro: quieto, subiendo, hacia delante y por detrás
+    sleep 6; foto "$N"; xdotool keydown w; rafaga 8 0.4; xdotool keyup w; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool key F5; sleep 0.4; xdotool key F5
+  elif [ $n -eq 254 ]; then
+    foto "$N"; xdotool keydown w; rafaga 6 0.5; xdotool keyup w
+  elif [ $n -eq 255 ]; then
+    sleep 2; rafaga 50 0.2
+  elif [ $n -eq 256 ]; then
+    # el salto: la caída, la atmósfera y la Tierra
+    rafaga 26 0.5; xdotool key F5; sleep 0.6; foto "${N}b"; xdotool key F5; sleep 0.4; xdotool key F5; sleep 3; foto "${N}c"
+  elif [ $n -eq 257 ]; then
+    inventario; for k in 0 1 2 3 4 5 6 7 8; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
+  elif [ $n -eq 267 ]; then
+    sleep 2; rafaga 40 0.15
+  elif [ $n -eq 268 ]; then
+    rafaga 40 0.4
+  elif [ $n -eq 269 ]; then
+    rafaga 20 0.25; xdotool keydown w; sleep 2; xdotool keyup w; foto "${N}b"
+  elif [ $n -eq 270 ] || [ $n -eq 271 ]; then
+    # coger, mover, lanzar
+    foto "$N"; xdotool mousedown 3; sleep 0.8; foto "${N}b"; xdotool mousemove_relative -- 0 -80; sleep 0.8; foto "${N}c"; xdotool key F5; sleep 0.7; foto "${N}d"; xdotool key F5; sleep 0.4; xdotool key F5; sleep 0.4
+    xdotool mousedown 1; rafaga 6 0.15; xdotool mouseup 1; xdotool mouseup 3
+  elif [ $n -eq 275 ]; then
+    for k in 0 1 2; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 26); do sleep 2.2; foto "275_ponder${k}_$t"; done
+    done
   elif [ $n -eq 222 ]; then
     # dentro, el destino, la bodega, y todo el viaje hasta Marte
     foto "$N"; xdotool key d; sleep 0.8; foto "${N}b"; xdotool key e; sleep 1.2; foto "${N}c"; cerrar; sleep 0.5

@@ -142,7 +142,7 @@ public class EspacioPonderScenes {
         particulas(scene, sitio.add(0, 0.2, 0), ParticleTypes.CLOUD, Vec3.ZERO, 6, 3);
         texto(scene, "Clic derecho con el cohete para ponerlo encima. Hace falta que se vea el cielo", sitio.add(0, 5, 0), true);
         texto(scene, "Se llena solo de la gasolina de la plataforma. Caben 12.000 mB, y cada viaje gasta 5.000", sitio.add(0, 2, 0), true);
-        texto(scene, "Clic derecho para subirte: hay dos plazas. Con la tecla de saltar empieza la cuenta atrás", sitio.add(0, 6, 0), true);
+        texto(scene, "Clic derecho para subirte: hay dos plazas. Con izquierda y derecha eliges la Luna o la estación espacial, y con la tecla de saltar empieza la cuenta atrás", sitio.add(0, 6, 0), true);
         scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.CUENTA));
         scene.idle(95);
         scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.SUBIENDO));
@@ -187,7 +187,7 @@ public class EspacioPonderScenes {
         scene.idle(10);
         var c = cohete(scene, EspacioRegistro.COHETE_MARCIANO.get(), sitio);
         texto(scene, "El cohete marciano también sale de la Plataforma de lanzamiento. Caben 40.000 mB de gasolina", sitio.add(0, 3, 0), true);
-        texto(scene, "Tiene cuatro plazas. Dentro, con izquierda y derecha se elige adónde ir: a la Luna o a Marte", sitio.add(0, 9.5, 0), true);
+        texto(scene, "Tiene cuatro plazas. Dentro, con izquierda y derecha se elige adónde ir: a la estación, a la Luna o a Marte", sitio.add(0, 9.5, 0), true);
         scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.CUENTA));
         scene.idle(95);
         scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.SUBIENDO));
@@ -507,5 +507,108 @@ public class EspacioPonderScenes {
         texto(scene, "De vez en cuando llueven meteoritos: ponte a cubierto. Donde caen dejan una roca con minerales", choque.add(0, 1, 0), true);
         texto(scene, "Y no te vayas sin plantar tu bandera. Con un tinte le cambias el color", util.vector().topOf(util.grid().at(3, 1, 1)), true);
         texto(scene, "Busca las bases abandonadas: guardan trajes, oxígeno y titanio", util.vector().topOf(util.grid().at(2, 0, 2)), false);
+    }
+
+    // ---------------------------------------------------------------- la estación y los selenitas
+
+    public static void estacion(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("estacion", "Construir tu estación espacial");
+        scene.configureBasePlate(0, 0, 11);
+        scene.scaleSceneView(0.62f);
+        scene.setSceneOffsetY(-2);
+        // el final del núcleo, y luego el nudo, rebanada a rebanada
+        scene.world().showSection(util.select().fromTo(2, 1, 7, 8, 7, 10), Direction.UP);
+        scene.idle(25);
+        BlockPos puerto = util.grid().at(5, 4, 7);
+        texto(scene, "La estación te espera en órbita: en el cohete, elige con izquierda y derecha ir allí. Tiene aire, corriente y una plataforma", util.vector().topOf(5, 7, 9), true);
+        texto(scene, "Se agranda por los Puertos de acoplamiento. También puedes poner puertos nuevos en cualquier pared", util.vector().blockSurface(puerto, Direction.NORTH), true);
+        clic(scene, util.vector().blockSurface(puerto, Direction.NORTH), EspacioItems.MODULO_NUDO.asStack());
+        scene.idle(40);
+        for (int z = 6; z >= 0; z--) {
+            scene.world().showSection(util.select().fromTo(2, 1, z, 8, 7, z), Direction.SOUTH);
+            for (int i = 0; i < 6; i++) {
+                double a = i * Math.PI / 3;
+                particulas(scene, new Vec3(5.5 + 3.8 * Math.cos(a), 4.5 + 3.8 * Math.sin(a), z + 0.5), ParticleTypes.POOF, new Vec3(0.08 * Math.cos(a), 0.08 * Math.sin(a), 0), 1, 2);
+            }
+            scene.idle(6);
+        }
+        scene.idle(10);
+        texto(scene, "Dale clic derecho con un módulo y se despliega solo hacia fuera. Al acabar, se abre el paso", util.vector().topOf(5, 7, 3), true);
+        texto(scene, "Cada módulo trae su oxígeno, y coge la corriente del anterior por un cable que va por debajo", util.vector().blockSurface(util.grid().at(5, 1, 0), Direction.NORTH), true);
+        texto(scene, "Este es el nudo, con tres puertos más. Hay otros cinco: vivienda, invernadero, paneles solares, cúpula y atraque", util.vector().blockSurface(util.grid().at(2, 4, 3), Direction.WEST), true);
+        texto(scene, "Allí no pesas nada: la tecla de saltar te sube y la de agacharte te baja. Un Generador de gravedad lo arregla", util.vector().topOf(5, 7, 5), false);
+        texto(scene, "Si te alejas hacia abajo, la Tierra tira de ti: atraviesas la atmósfera ardiendo y caes desde el cielo", util.vector().blockSurface(util.grid().at(5, 1, 0), Direction.DOWN), false);
+    }
+
+    private static <T extends net.minecraft.world.entity.LivingEntity> ElementLink<EntityElement> bicho(CreateSceneBuilder scene, EntityType<T> tipo, Vec3 donde, float giro) {
+        return scene.world().createEntity(w -> {
+            T b = tipo.create(w);
+            b.setPos(donde);
+            b.setOldPosAndRot();
+            b.setYRot(giro);
+            b.yRotO = b.yBodyRot = b.yBodyRotO = b.yHeadRot = b.yHeadRotO = giro;
+            b.setNoGravity(true);
+            if (b instanceof net.minecraft.world.entity.Mob m)
+                m.setNoAi(true);
+            return b;
+        });
+    }
+
+    public static void selenitas(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("selenitas", "Los habitantes de la Luna");
+        scene.scaleSceneView(0.8f);
+        mostrar(scene, util);
+        Vec3 aqui = util.vector().topOf(1, 0, 2), alli = util.vector().topOf(3, 0, 1);
+        var larva = bicho(scene, EspacioRegistro.LARVA.get(), aqui, 160);
+        var grande = bicho(scene, EspacioRegistro.SELENITA.get(), alli, 200);
+        scene.idle(15);
+        texto(scene, "En las cuevas de la Luna viven los selenitas. Las larvas saltan a morder, y los grandes dan zarpazos y escupen ácido", alli.add(0, 1.8, 0), true);
+        texto(scene, "Sus nidos están forrados de resina y tienen algún barril. Si rompes un huevo sin toque de seda, puede salir una larva", util.vector().topOf(util.grid().at(4, 1, 3)), true);
+        texto(scene, "Dejan quitina y gelatina lunar: comerla te deja ver a oscuras y caer despacio", aqui.add(0, 0.5, 0), false);
+        scene.world().modifyEntity(larva, Entity::discard);
+        scene.world().modifyEntity(grande, Entity::discard);
+        scene.idle(10);
+        BlockPos capullo = util.grid().at(2, 1, 2);
+        scene.world().setBlock(capullo, EspacioBlocks.CAPULLO.getDefaultState(), true);
+        scene.idle(10);
+        texto(scene, "En algunos cráteres hay un nido enorme con un capullo real en medio. Si te acercas, despierta", util.vector().topOf(capullo).add(0, 1.5, 0), true);
+        for (int i = 0; i < 3; i++) {
+            particulas(scene, util.vector().centerOf(capullo).add(0, 0.6, 0), ParticleTypes.ITEM_SLIME, Vec3.ZERO, 8, 4);
+            scene.idle(12);
+        }
+        scene.world().setBlock(capullo, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), true);
+        particulas(scene, util.vector().centerOf(capullo), ParticleTypes.EXPLOSION, Vec3.ZERO, 4, 3);
+        bicho(scene, EspacioRegistro.REINA.get(), util.vector().topOf(2, 0, 2), 180);
+        scene.idle(15);
+        texto(scene, "¡La reina! Salta, llama a sus larvas y escupe ráfagas de ácido. Con media vida se enfurece: lleva el traje blindado", util.vector().topOf(2, 3, 2), true);
+        texto(scene, "Suelta el Corazón de la reina, con el que se hace la Pistola de gravedad", util.vector().topOf(2, 1, 1), false);
+    }
+
+    public static void pistola(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("pistola_gravedad", "Levantar cosas con la Pistola de gravedad");
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(20);
+        Vec3 yo = util.vector().topOf(1, 0, 1), donde = util.vector().topOf(3, 0, 3);
+        var quien = astronauta(scene, yo, -45);
+        scene.world().modifyEntity(quien, e -> ((ArmorStand) e).setItemSlot(EquipmentSlot.MAINHAND, EspacioItems.PISTOLA_GRAVEDAD.asStack()));
+        var vaca = bicho(scene, EntityType.COW, donde, 135);
+        scene.idle(10);
+        scene.overlay().showControls(donde.add(0, 1.6, 0), Pointing.DOWN, 60).rightClick().withItem(EspacioItems.PISTOLA_GRAVEDAD.asStack());
+        textoMoviendo(scene, "Mantén clic derecho para levantar un bicho, un objeto o un bloque, y llévalo por el aire", donde.add(0, 1.4, 0), i -> {
+            poner(scene, vaca, donde.add(0, 1.3 * Math.min(1, i / 25.0) + 0.08 * Math.sin(i * 0.15), 0));
+            if (i % 4 == 0)
+                particulas(scene, yo.lerp(donde, 0.3).add(0, 1.2, 0), ParticleTypes.WITCH, new Vec3(0.12, 0.02, 0.12), 2, 2);
+        });
+        scene.overlay().showControls(donde.add(0, 2.9, 0), Pointing.DOWN, 40).leftClick().withItem(EspacioItems.PISTOLA_GRAVEDAD.asStack());
+        textoMoviendo(scene, "Con clic izquierdo sale disparado. Los bloques también: contra un monstruo hacen mucho daño", donde.add(0, 2, 0), i -> {
+            if (i >= 15 && i < 45)
+                poner(scene, vaca, donde.add((i - 15) * 0.5, 1.3 + (i - 15) * 0.22, (i - 15) * 0.5));
+            if (i == 45)
+                scene.world().modifyEntity(vaca, Entity::discard);
+        });
+        texto(scene, "Gasta energía mientras sujeta algo: cárgala como cualquier objeto eléctrico", yo.add(0, 1.2, 0), false);
     }
 }

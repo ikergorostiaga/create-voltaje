@@ -610,7 +610,7 @@ INGLES = {
         'The rocket leaves from the Launch Pad from Voltaje: the one for satellites, 3x3 blocks',
         'Right-click with the rocket to place it on top. It needs open sky',
         'It fills up with gasoline from the pad by itself. It holds 12,000 mB, and each trip uses 5,000',
-        'Right-click to get in: there are two seats. The jump key starts the countdown',
+        'Right-click to get in: there are two seats. The left and right keys choose the Moon or the space station, and the jump key starts the countdown',
         'Stand back: the engine fire burns. At the very top, the rocket reaches the Moon',
         'On the way down it brakes by itself, and you choose where to land with the movement keys. To come back, press jump again',
         'Sneak and right-click puts it in your inventory with its gasoline']),
@@ -666,7 +666,7 @@ INGLES = {
         'Jump twice to fly. With low gravity they use four times less']),
     'cohete_marciano': ('To Mars on the big rocket', [
         'The Mars rocket also leaves from the Launch Pad. It holds 40,000 mB of gasoline',
-        'It has four seats. Inside, the left and right keys choose where to go: the Moon or Mars',
+        'It has four seats. Inside, the left and right keys choose where to go: the station, the Moon or Mars',
         'Two boosters help it leave Earth: halfway up they drop off and fall. The pad gives it new ones when it comes back',
         'Sneak and right-click opens the hold: 54 slots. Hit it to pick it up with everything inside']),
     'torre_carga': ('Send items on their own with the cargo rocket', [
@@ -681,6 +681,25 @@ INGLES = {
         'With olivine and tungsten you plate your suit on a smithing table: it protects like netherite',
         'Every so often a dust storm arrives: you can barely see, the wind pushes you and solar panels stop',
         'Look for the abandoned colony and the crashed probes. There is ice for your oxygen under the sand']),
+    'estacion': ('Building your space station', [
+        'The station waits for you in orbit: in the rocket, choose to go there with the left and right keys. It has air, power and a launch pad',
+        'It grows from its Docking Ports. You can also place new ports on any wall',
+        'Right-click with a module and it unfolds outwards on its own. When it is done, the way opens',
+        'Each module brings its own oxygen, and takes power from the previous one through a cable along the bottom',
+        'This is the node, with three more ports. There are five others: quarters, greenhouse, solar wings, cupola and docking bay',
+        'You weigh nothing there: jump takes you up and sneak takes you down. A Gravity Generator fixes that',
+        'If you drift too far down, Earth pulls you in: you cross the atmosphere on fire and fall from the sky']),
+    'selenitas': ('Who lives on the Moon', [
+        'Selenites live in the caves of the Moon. Larvae leap to bite, and the big ones slash and spit acid',
+        'Their nests are lined with resin and hold a barrel or two. Break an egg without silk touch and a larva may come out',
+        'They drop chitin and moon jelly: eating it lets you see in the dark and fall slowly',
+        'Some craters hide a huge nest with a royal cocoon in the middle. Get close and it wakes up',
+        'The queen! She leaps, calls her larvae and spits bursts of acid. At half health she goes berserk: wear the plated suit',
+        "She drops the Queen's Heart, used to make the Gravity Gun"]),
+    'pistola_gravedad': ('Lifting things with the Gravity Gun', [
+        'Hold right-click to lift a creature, an item or a block, and carry it through the air',
+        'Left-click launches it. Blocks too: they hit monsters really hard',
+        'It uses energy while it holds something: charge it like any electric item']),
     'la_luna': ('What is on the Moon', [
         'Titanium is only found there. It makes tools better than diamond ones, and the parts of space machines',
         'There is iron and lithium too, much more than on Earth',
