@@ -33,4 +33,5 @@ execute in voltaje_espacio:luna run place feature voltaje_espacio:geoda_helio 60
 execute in voltaje_espacio:luna positioned 10 0 -60 positioned over motion_blocking run function escena:sala
 execute in voltaje_espacio:luna positioned 50 0 -56 positioned over motion_blocking run function escena:base3
 execute in voltaje_espacio:luna positioned 60 0 20 positioned over motion_blocking run function escena:rover
-say MONTADO
+function escena:montar4
+schedule function escena:montado 8s

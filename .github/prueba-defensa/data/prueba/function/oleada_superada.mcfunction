@@ -4,7 +4,7 @@ execute if entity @e[type=item,nbt={Item:{id:"voltaje_defensa:chatarra_asedio"}}
 execute unless entity @e[type=item,nbt={Item:{id:"voltaje_defensa:chatarra_asedio"}}] run say FALLO botín de la oleada
 
 # --- asedio sin torretas: oleada 5 (con Coloso) contra un recinto cerrado
-kill @e[tag=!luna,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
 fill -4 -60 -4 4 -60 4 air replace voltaje_defensa:torreta_ametralladora
 setblock 0 -60 1 air
 fill -3 -60 -3 3 -58 -3 voltaje_defensa:muro_blindado

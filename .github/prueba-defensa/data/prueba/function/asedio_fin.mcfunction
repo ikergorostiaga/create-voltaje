@@ -7,7 +7,7 @@ execute unless data block 0 -60 0 {Oleada:4,EnCurso:0b} run say FALLO el núcleo
 execute if block 0 -60 0 voltaje_defensa:nucleo_base run say OK el núcleo no se rompe
 execute unless block 0 -60 0 voltaje_defensa:nucleo_base run say FALLO el núcleo no se rompe
 # --- el taladrador contra los muros
-kill @e[tag=!luna,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
 setblock 0 -60 1 air
 # tapa los cráteres que han dejado los zapadores
 fill -12 -63 -12 12 -61 12 dirt replace air

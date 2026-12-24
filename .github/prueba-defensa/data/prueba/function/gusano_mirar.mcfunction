@@ -6,4 +6,4 @@ execute unless score total prueba matches 40.. run say FALLO en Pesadilla vienen
 data get block -40 -60 0 Total
 # que el núcleo aguante para ver saltar al Gusano
 data merge block -40 -60 0 {Vida:200}
-kill @e[tag=!luna,type=!player,type=!voltaje_defensa:gusano_acero]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player,type=!voltaje_defensa:gusano_acero]
