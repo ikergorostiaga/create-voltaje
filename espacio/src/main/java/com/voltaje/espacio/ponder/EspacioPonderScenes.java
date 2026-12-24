@@ -202,7 +202,7 @@ public class EspacioPonderScenes {
         scene.scaleSceneView(0.7f);
         mostrar(scene, util);
         BlockPos gen = util.grid().at(2, 1, 2);
-        Vec3 arriba = util.vector().topOf(gen), sitio = util.vector().topOf(util.grid().at(1, 0, 0));
+        Vec3 arriba = util.vector().topOf(gen), sitio = util.vector().topOf(util.grid().at(3, 0, 0));
         var quien = astronauta(scene, sitio, 180);
         scene.world().modifyBlockEntityNBT(util.select().position(gen), GeneradorGravedadBlockEntity.class, nbt -> nbt.putInt("Radio", 4));
         marcha(scene, gen, true);

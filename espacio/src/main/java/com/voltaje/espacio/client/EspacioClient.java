@@ -110,10 +110,10 @@ public final class EspacioClient {
         private static void flotar(LocalPlayer p) {
             if (p.getAbilities().flying || p.isPassenger() || p.isInWater() || p.getAttributeValue(Attributes.GRAVITY) > 1e-4)
                 return;
-            double y = (p.input.jumping ? 0.022 : 0) - (p.input.shiftKeyDown ? 0.022 : 0);
+            double y = (p.input.jumping ? 0.014 : 0) - (p.input.shiftKeyDown ? 0.014 : 0);
             Vec3 v = p.getDeltaMovement();
-            if (y != 0)
-                p.setDeltaMovement(v.x, Mth.clamp(v.y + y, -0.35, 0.35), v.z);
+            // sin tocar nada se va frenando, para poder quedarse quieto en el aire
+            p.setDeltaMovement(v.x, y == 0 ? v.y * 0.94 : Mth.clamp(v.y + y, -0.22, 0.22), v.z);
         }
 
         /** Cada paso en el polvo de la Luna deja su pisada. */

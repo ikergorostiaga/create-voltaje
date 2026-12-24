@@ -186,7 +186,7 @@ for n in $LISTA; do
     sleep 4; rafaga 30 0.15
   elif [ $n -eq 132 ]; then
     # dentro, fuera, y despegue: la subida, la llegada y el aterrizaje
-    foto "$N"; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool key F5; sleep 0.3; xdotool key F5; sleep 0.3
+    foto "$N"; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool key F5; sleep 0.8; foto "${N}c"; xdotool key F5; sleep 0.3
     xdotool key space; for q in $(seq -w 1 50); do
       [ $q -eq 12 ] || [ $q -eq 28 ] && xdotool key F5
       [ $q -eq 18 ] || [ $q -eq 44 ] && { xdotool key F5; sleep 0.1; xdotool key F5; }
@@ -195,7 +195,7 @@ for n in $LISTA; do
   elif [ $n -eq 133 ]; then
     foto "$N"; xdotool keydown shift; sleep 0.8; xdotool keyup shift; sleep 1; foto "${N}b"
     xdotool key F5; sleep 0.6; foto "${N}c"; xdotool keydown w; sleep 2; foto "${N}d"; xdotool key space; sleep 0.6; foto "${N}e"; sleep 0.6; foto "${N}f"; sleep 1; xdotool keyup w; sleep 2; foto "${N}g"
-    xdotool key F5; sleep 0.6; foto "${N}h"; xdotool key F5; sleep 0.3; xdotool mousemove_relative 0 260; sleep 0.7; foto "${N}i"
+    xdotool key F5; sleep 0.6; foto "${N}h"; xdotool key F5; sleep 0.3; esperar HUELLAS 40; sleep 0.7; foto "${N}i"
   elif [ $n -eq 134 ]; then
     sleep 2; rafaga 34 0.2
   elif [ $n -eq 135 ]; then

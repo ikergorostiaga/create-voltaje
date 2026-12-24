@@ -168,21 +168,21 @@ def build_cohete():
     modelo('cohete_deposito', COH, els)
     # la cabina (de -8 a 32): abajo la escotilla y la escalerilla; en medio, la ventana corrida; dentro, los asientos y los mandos
     els = anillo(15.35, -8, -6.4, '#roja', tapa='#roja', base='#roja', v=3) + anillo(15, -6.4, 7, '#chapa', lados={0: '#esc'}, tapa='#gris') + disco(14.4, 0.6, 1.6, '#gris')
-    els += anillo(15.3, 7, 8.4, '#gris', tapa='#acero', base='#acero') + anillo(15.3, 22, 23.4, '#gris', tapa='#acero', base='#acero') + anillo(15, 23.4, 30.6, '#chapa', base='#gris') + anillo(15.35, 30.6, 32, '#roja', tapa='#roja', base='#roja', v=3)
+    els += anillo(15.3, 7, 8.4, '#gris', tapa='#acero', base='#acero') + anillo(15.3, 26, 27.4, '#gris', tapa='#acero', base='#acero') + anillo(15, 27.4, 30.6, '#chapa', base='#gris') + anillo(15.35, 30.6, 32, '#roja', tapa='#roja', base='#roja', v=3)
     # los montantes de la ventana, uno en cada esquina
     e = 15 * TAN
     for x, z in ((8 - e, 23), (8 + e, 23), (8 - e, -7), (8 + e, -7), (23, 8 - e), (23, 8 + e), (-7, 8 - e), (-7, 8 + e)):
-        els.append(pieza((x - 0.8, 8.4, z - 0.8), (x + 0.8, 22, z + 0.8), '#acero'))
-    els += disco(14.4, 23, 23.6, '#gris')
+        els.append(pieza((x - 0.8, 8.4, z - 0.8), (x + 0.8, 26, z + 0.8), '#acero'))
+    els += disco(14.4, 27, 27.6, '#gris')
     for z in (8 + 5.3 - 4, 8 - 8 - 4):
         els += [pieza((3.6, 1.6, z + 0.6), (12.4, 4.6, z + 8), '#osc'), pieza((3.4, 4.6, z + 0.2), (12.6, 6, z + 8.4), '#cuero'), pieza((3.4, 6, z - 1), (12.6, 18, z + 0.6), '#cuero')]
     els += [pieza((-1, 1.6, 18.6), (17, 9, 21), '#osc', north=fc('#mandos', uv=[0, 0, 16, 8], glow=True)), pieza((-4, 8.4, 17.6), (20, 9.4, 21), '#mandos', up=fc('#mandos', uv=[0, 6, 16, 9], glow=True))]
     # la luz de la escotilla y una antena a cada lado
     els += [pieza((3, 5.4, 22.9), (4.2, 6.6, 23.6), '#luzr', brillo='todo')]
     for x in (-8.6, 24):
-        els += [pieza((x, 24, 7.4), (x + 0.6, 27, 8.6), '#osc'), pieza((x + 0.1, 27, 7.8), (x + 0.5, 32, 8.2), '#acero')]
+        els += [pieza((x, 27.6, 7.4), (x + 0.6, 29.4, 8.6), '#osc'), pieza((x + 0.1, 29.4, 7.8), (x + 0.5, 32, 8.2), '#acero')]
     modelo('cohete_cabina', COH, els)
-    modelo('cohete_cristal', COH, [dict(e, faces={k: v for k, v in e['faces'].items() if k in LADOS}) for e in anillo(14.7, 8.4, 22, '#cristal', 0.3)], rt='minecraft:translucent')
+    modelo('cohete_cristal', COH, [dict(e, faces={k: v for k, v in e['faces'].items() if k in LADOS}) for e in anillo(14.7, 8.4, 26, '#cristal', 0.3)], rt='minecraft:translucent')
     # la punta: aros cada vez más estrechos, blanca abajo y roja arriba, con su aguja
     els = []
     n, alto = 9, 27
