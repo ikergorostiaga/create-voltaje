@@ -97,6 +97,20 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 - **Rover lunar**: seis ruedas que se adaptan al terreno, dos plazas con aire dentro, maletero y panel solar. Con saltar da un
   impulso. También se carga en el Poste de carga de Voltaje.
 - **Propulsores del traje**: se montan en la mochila espacial (clic derecho con ella puesta) y con energía dejan volar.
+- **Marte**: otro planeta entero, rojo, con dunas, mesetas, cañones hondos, volcanes enormes y campos de hielo. La gravedad es
+  poco más de la tercera parte, tampoco hay aire, y las puestas de sol son azules. Cada 10 a 20 minutos hay una **tormenta de
+  polvo**: no se ve casi nada, el viento empuja y los paneles solares dan muy poco (los molinos, en cambio, van a tope).
+- **Cohete marciano**: el doble de grande, con cuatro plazas y bodega (agachado y clic derecho). Dentro, **A y D eligen el
+  destino**. El viaje a Marte gasta 15.000 mB, y para salir pide también la vuelta. De la Tierra sale con dos propulsores a los
+  lados que se sueltan en plena subida. Se recoge dándole un golpe.
+- **Cohete de carga y Torre de carga**: llevan objetos solos entre la Tierra, la Luna y Marte. Pon una torre al lado de una
+  Plataforma de lanzamiento en cada sitio, dale energía, ponle nombre y elige a cuál manda. La torre carga el cohete con lo que
+  le metas (también con tolvas y tubos) y la otra lo descarga. Sale con el botón, con redstone, al tener carga, lleno, o siempre.
+- **Minerales de Marte**: hematites (hierro), **wolframio** (en lo más hondo, hace falta un pico de diamante o mejor),
+  olivino y hielo enterrado.
+- **Traje blindado**: cada pieza del traje espacial, mejorada en la mesa de herrería con wolframio y olivino, protege como la
+  netherita y sigue dando aire. A la mochila blindada le puedes seguir poniendo los propulsores.
+- **Colonias abandonadas y sondas estrelladas** en Marte, con botín.
 - **Minerales**: titanio (herramientas mejores que las de diamante y bloques para la base), hierro, litio, hielo en las cuevas y
   los cráteres, y geodas de **helio-3**. Un cristal en el **Generador de helio-3** da 3 millones de FE sin humo ni radiación.
 - **Lluvias de meteoritos** cada cierto tiempo: hacen un cráter y dejan una roca con minerales. No rompen lo que construyas.
@@ -104,7 +118,7 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 - **Bandera** que se tiñe con tintes, huellas en el polvo, logros y escenas de ayuda (tecla W).
 - La primera vez que abras un mundo con este mod, Minecraft avisa de que usa «ajustes experimentales»: sale con cualquier mod
   que añade una dimensión. Dale a **¡Sé lo que estoy haciendo!** y no vuelve a salir en ese mundo.
-- `/voltaje_espacio meteoritos` empieza una lluvia (para operadores).
+- Para operadores: `/voltaje_espacio meteoritos` empieza una lluvia y `/voltaje_espacio tormenta` una tormenta en Marte.
 
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").

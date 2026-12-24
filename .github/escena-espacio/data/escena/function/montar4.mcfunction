@@ -20,7 +20,7 @@ item replace entity @e[tag=blinda] armor.head with voltaje_espacio:casco_espacia
 item replace entity @e[tag=blinda] armor.chest with voltaje_espacio:mochila_espacial[voltaje_espacio:oxigeno=640,voltaje_espacio:blindado=true]
 item replace entity @e[tag=blinda] armor.legs with voltaje_espacio:pantalones_espaciales[voltaje_espacio:blindado=true]
 item replace entity @e[tag=blinda] armor.feet with voltaje_espacio:botas_espaciales[voltaje_espacio:blindado=true]
-item replace entity @e[tag=blinda,limit=1] weapon.mainhand with voltaje_espacio:wolframio
+item replace entity @e[tag=blinda,limit=1] weapon.mainhand with voltaje_espacio:lingote_wolframio
 setblock 10 -60 -12 voltaje_espacio:arena_marciana
 setblock 12 -60 -12 voltaje_espacio:arena_marciana_oscura
 setblock 14 -60 -12 voltaje_espacio:roca_marciana
