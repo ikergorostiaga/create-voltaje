@@ -2,8 +2,10 @@ package com.voltaje.espacio;
 
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.voltaje.espacio.bandera.BanderaBlockEntity;
+import com.voltaje.espacio.esclusa.CompuertaBlockEntity;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
+import com.voltaje.espacio.huerto.HuertoBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 
 public class EspacioBlockEntities {
@@ -24,6 +26,18 @@ public class EspacioBlockEntities {
             .blockEntity("generador_helio", GeneradorHelioBlockEntity::new)
             .validBlocks(EspacioBlocks.GENERADOR_HELIO)
             .renderer(() -> com.voltaje.espacio.client.HelioRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<HuertoBlockEntity> HUERTO = VoltajeEspacio.REGISTRATE
+            .blockEntity("huerto_espacial", HuertoBlockEntity::new)
+            .validBlocks(EspacioBlocks.HUERTO)
+            .renderer(() -> com.voltaje.espacio.client.HuertoRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<CompuertaBlockEntity> COMPUERTA = VoltajeEspacio.REGISTRATE
+            .blockEntity("compuerta_esclusa", CompuertaBlockEntity::new)
+            .validBlocks(EspacioBlocks.COMPUERTA)
+            .renderer(() -> com.voltaje.espacio.client.EsclusaRenderer::new)
             .register();
 
     public static final BlockEntityEntry<BanderaBlockEntity> BANDERA = VoltajeEspacio.REGISTRATE

@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGC",
+    "TOT",
+    "MBM"
+  ],
+  "key": {
+    "S": {
+      "item": "voltaje:panel_solar"
+    },
+    "G": {
+      "item": "voltaje_espacio:cristal_base"
+    },
+    "C": {
+      "item": "voltaje:circuito"
+    },
+    "T": {
+      "tag": "c:ingots/titanium"
+    },
+    "O": {
+      "item": "voltaje_espacio:bombona_oxigeno"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:rover",
+    "count": 1
+  }
+}

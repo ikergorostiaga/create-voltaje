@@ -18,6 +18,8 @@
     "voltaje_espacio:generador_oxigeno",
     "voltaje_espacio:generador_gravedad",
     "voltaje_espacio:generador_helio",
+    "voltaje_espacio:huerto_espacial",
+    "voltaje_espacio:compuerta_esclusa",
     "voltaje_espacio:hielo_lunar"
   ]
 }

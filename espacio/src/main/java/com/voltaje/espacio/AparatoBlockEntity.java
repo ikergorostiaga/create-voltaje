@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
 /** Lo común a las máquinas del espacio: la batería, si está en marcha y los ajustes de su pantalla. Con redstone se paran. */
-public abstract class AparatoBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, TieneEnergia, AparatoBlock.Aparato {
+public abstract class AparatoBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, TieneEnergia, AparatoBlock.Aparato, Ajustable {
 
     protected final MotorEnergyStorage energia;
     protected boolean marcha = false;
@@ -39,7 +39,7 @@ public abstract class AparatoBlockEntity extends SmartBlockEntity implements IHa
     /** El trabajo de cada tick. Dice si está en marcha. */
     protected abstract boolean trabajar(ServerLevel server);
 
-    /** Lo que se cambia desde su pantalla. */
+    @Override
     public void ajustar(Player p, int campo, int valor) {
     }
 
@@ -100,13 +100,18 @@ public abstract class AparatoBlockEntity extends SmartBlockEntity implements IHa
             BloqueConBE.activa(level, worldPosition, marcha);
             alCambiar(marcha);
         }
-        if (antes != marcha || ++reloj >= 10) {
+        if (antes != marcha || ++reloj >= cadaCuanto()) {
             reloj = 0;
             sendData();
         }
     }
 
     protected void alCambiar(boolean encendida) {
+    }
+
+    /** Cada cuántos ticks se cuenta cómo va a los jugadores. */
+    protected int cadaCuanto() {
+        return 10;
     }
 
     @Override

@@ -5,6 +5,7 @@ import org.joml.Matrix4f;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.voltaje.espacio.AparatoDeSala;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -48,7 +49,7 @@ public class OxigenoRenderer implements BlockEntityRenderer<GeneradorOxigenoBloc
     }
 
     /** Un cuadrado de luz en cada lado por donde el aire no sigue. Si se está escapando, parpadea en rojo. */
-    private static void cortina(VertexConsumer vc, Matrix4f m, GeneradorOxigenoBlockEntity be, float t, float f) {
+    static void cortina(VertexConsumer vc, Matrix4f m, AparatoDeSala be, float t, float f) {
         long[] celdas = be.borde();
         byte[] lados = be.ladoBorde();
         boolean fuga = be.escape() > 0;

@@ -7,9 +7,12 @@ import java.util.function.Supplier;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.voltaje.TieneEnergia;
+import com.voltaje.VoltajeComponents;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.luna.MeteoritoLunarEntity;
 import com.voltaje.espacio.luna.SueloLunar;
+import com.voltaje.espacio.propulsores.Propulsores;
+import com.voltaje.espacio.rover.RoverEntity;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleType;
@@ -29,6 +32,7 @@ import net.minecraft.world.level.levelgen.DensityFunction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.energy.ComponentEnergyStorage;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -55,6 +59,10 @@ public class EspacioRegistro {
     public static final Supplier<DataComponentType<Integer>> GASOLINA = COMPONENTES.registerComponentType("gasolina",
             b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** Si la mochila del traje lleva propulsores. */
+    public static final Supplier<DataComponentType<Boolean>> PROPULSORES = COMPONENTES.registerComponentType("propulsores",
+            b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> TRAJE = ARMADURAS.register("espacial", () -> {
         EnumMap<ArmorItem.Type, Integer> defensa = new EnumMap<>(ArmorItem.Type.class);
         defensa.put(ArmorItem.Type.HELMET, 3);
@@ -68,6 +76,8 @@ public class EspacioRegistro {
 
     public static final Supplier<SimpleParticleType> HUELLA = PARTICULAS.register("huella", () -> new SimpleParticleType(true));
 
+    public static final Supplier<SimpleParticleType> RODADA = PARTICULAS.register("rodada", () -> new SimpleParticleType(true));
+
     // ---------------------------------------------------------------- entidades
 
     public static final DeferredHolder<EntityType<?>, EntityType<CoheteLunarEntity>> COHETE = ENTIDADES.register("cohete_lunar",
@@ -77,6 +87,14 @@ public class EspacioRegistro {
                     .updateInterval(1)
                     .fireImmune()
                     .build("cohete_lunar"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<RoverEntity>> ROVER = ENTIDADES.register("rover",
+            () -> EntityType.Builder.<RoverEntity>of(RoverEntity::new, MobCategory.MISC)
+                    .sized(2.6f, 2.3f)
+                    .clientTrackingRange(12)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .build("rover"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<MeteoritoLunarEntity>> METEORITO = ENTIDADES.register("meteorito_lunar",
             () -> EntityType.Builder.<MeteoritoLunarEntity>of(MeteoritoLunarEntity::new, MobCategory.MISC)
@@ -97,6 +115,9 @@ public class EspacioRegistro {
     public static final Supplier<SoundEvent> SON_GRAVEDAD = sonido("gravedad");
     public static final Supplier<SoundEvent> SON_HELIO = sonido("helio");
     public static final Supplier<SoundEvent> SON_METEORITO = sonido("meteorito");
+    public static final Supplier<SoundEvent> SON_COMPUERTA = sonido("compuerta");
+    public static final Supplier<SoundEvent> SON_PROPULSOR = sonido("propulsor");
+    public static final Supplier<SoundEvent> SON_ROVER = sonido("rover");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre, () -> SoundEvent.createVariableRangeEvent(VoltajeEspacio.rl(nombre)));
@@ -123,10 +144,18 @@ public class EspacioRegistro {
         energia(event, EspacioBlockEntities.GENERADOR_OXIGENO.get());
         energia(event, EspacioBlockEntities.GENERADOR_GRAVEDAD.get());
         energia(event, EspacioBlockEntities.GENERADOR_HELIO.get());
+        energia(event, EspacioBlockEntities.HUERTO.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.HUERTO.get(), (be, cara) -> be.objetos());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EspacioBlockEntities.GENERADOR_OXIGENO.get(), (be, cara) -> be.fluidos());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.GENERADOR_OXIGENO.get(), (be, cara) -> be.objetos());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.GENERADOR_HELIO.get(), (be, cara) -> be.objetos());
         // el cohete se llena también con bidones y con tuberías que den a entidades
         event.registerEntity(Capabilities.FluidHandler.ENTITY, COHETE.get(), (cohete, lado) -> cohete.deposito());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, ROVER.get(), (rover, lado) -> rover);
+        // los objetos que se cargan: el rover guardado, y la mochila si lleva propulsores
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
+                EspacioItems.ROVER.get().getCapacidad(), EspacioItems.ROVER.get().getMaxTransferencia(), 0), EspacioItems.ROVER.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> Propulsores.tiene(s) ? new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
+                Propulsores.CAPACIDAD, Propulsores.ENTRADA, 0) : null, EspacioItems.PECHERA.get());
     }
 }

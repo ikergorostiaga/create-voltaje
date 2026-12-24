@@ -4,6 +4,8 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 import com.voltaje.espacio.cohete.CoheteLunarItem;
 import com.voltaje.espacio.oxigeno.BombonaItem;
 import com.voltaje.espacio.oxigeno.TrajeEspacialItem;
+import com.voltaje.espacio.propulsores.PropulsoresItem;
+import com.voltaje.espacio.rover.RoverItem;
 
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ArmorItem;
@@ -25,6 +27,11 @@ public class EspacioItems {
             .properties(p -> p.rarity(Rarity.RARE))
             .register();
 
+    public static final ItemEntry<RoverItem> ROVER = VoltajeEspacio.REGISTRATE
+            .item("rover", RoverItem::new)
+            .properties(p -> p.rarity(Rarity.RARE))
+            .register();
+
     // ---------------------------------------------------------------- el traje y el aire
 
     public static final ItemEntry<TrajeEspacialItem> CASCO = traje("casco_espacial", ArmorItem.Type.HELMET);
@@ -32,6 +39,8 @@ public class EspacioItems {
     public static final ItemEntry<TrajeEspacialItem> PANTALONES = traje("pantalones_espaciales", ArmorItem.Type.LEGGINGS);
     public static final ItemEntry<TrajeEspacialItem> BOTAS = traje("botas_espaciales", ArmorItem.Type.BOOTS);
     public static final ItemEntry<BombonaItem> BOMBONA = VoltajeEspacio.REGISTRATE.item("bombona_oxigeno", BombonaItem::new).register();
+    public static final ItemEntry<PropulsoresItem> PROPULSORES = VoltajeEspacio.REGISTRATE
+            .item("propulsores_espaciales", PropulsoresItem::new).properties(p -> p.rarity(Rarity.UNCOMMON)).register();
 
     // ---------------------------------------------------------------- titanio y helio-3
 

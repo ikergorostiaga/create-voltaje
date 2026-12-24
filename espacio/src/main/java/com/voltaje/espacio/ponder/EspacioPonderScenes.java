@@ -9,8 +9,11 @@ import com.voltaje.espacio.EspacioBlocks;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
+import com.voltaje.espacio.esclusa.CompuertaBlockEntity;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
+import com.voltaje.espacio.huerto.HuertoBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
+import com.voltaje.espacio.rover.RoverEntity;
 import com.voltaje.generador.BloqueConBE;
 import com.voltaje.multibloque.Parte;
 
@@ -29,7 +32,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.phys.Vec3;
 
@@ -218,7 +223,7 @@ public class EspacioPonderScenes {
         // se abre la puerta
         scene.world().modifyBlocks(util.select().fromTo(puerta, puerta.above()), st -> st.setValue(DoorBlock.OPEN, true), false);
         particulas(scene, util.vector().of(1.5, 2, 0.3), ParticleTypes.CLOUD, new Vec3(0, 0.04, -0.14), 1.5f, 70);
-        texto(scene, "Si dejas abierta una puerta al exterior, o hay un agujero, el aire se escapa en 10 segundos. Dos puertas seguidas hacen de esclusa", util.vector().of(1.5, 2.5, 0.5), true);
+        texto(scene, "Si dejas abierta una puerta al exterior, o hay un agujero, el aire se escapa en 10 segundos. Para salir sin perderlo están las Compuertas de esclusa", util.vector().of(1.5, 2.5, 0.5), true);
         scene.world().modifyBlocks(util.select().fromTo(puerta, puerta.above()), st -> st.setValue(DoorBlock.OPEN, false), false);
         texto(scene, "Su pantalla dice cuántos bloques hay que llenar, cuántos generadores faltan y por dónde se escapa el aire", arriba, true);
         texto(scene, "Además protege la base de los meteoritos: se deshacen al acercarse", util.vector().of(2.5, 5, 2.5), false);
@@ -234,7 +239,8 @@ public class EspacioPonderScenes {
         var quien = astronauta(scene, sitio, 180);
         scene.world().modifyBlockEntityNBT(util.select().position(gen), GeneradorGravedadBlockEntity.class, nbt -> nbt.putInt("Radio", 4));
         marcha(scene, gen, true);
-        texto(scene, "Con energía cambia la gravedad a su alrededor, hasta a 24 bloques. En su pantalla eliges entre cuatro", arriba, true);
+        texto(scene, "Con energía cambia la gravedad en toda la habitación cerrada donde está, hasta las esquinas. Fuera no se nota", arriba, true);
+        texto(scene, "Al aire libre, o si eliges Esfera en su pantalla, llega hasta 24 bloques a su alrededor. Puedes elegir entre cuatro", arriba.add(0, 1, 0), true);
         textoMoviendo(scene, "Normal: en la Luna, para andar por la base como en casa", sitio.add(0, 1, 0), i -> poner(scene, quien, sitio.add(0, salto(i % 24, 1), 0)));
         modo(scene, util, gen, 1);
         textoMoviendo(scene, "Lunar: en la Tierra, para saltar muy alto", sitio.add(0, 2, 0), i -> poner(scene, quien, sitio.add(0, salto(i, 0.17), 0)));
@@ -248,6 +254,121 @@ public class EspacioPonderScenes {
 
     private static void modo(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos gen, int cual) {
         scene.world().modifyBlockEntityNBT(util.select().position(gen), GeneradorGravedadBlockEntity.class, nbt -> nbt.putInt("Modo", cual));
+    }
+
+    public static void esclusa(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("compuerta_esclusa", "Salir de la base sin perder aire: la esclusa");
+        scene.scaleSceneView(0.85f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(15);
+        BlockPos una = util.grid().at(1, 1, 0), otra = util.grid().at(1, 1, 4);
+        compuerta(scene, una, false, CompuertaBlockEntity.LIBRE);
+        compuerta(scene, otra, false, CompuertaBlockEntity.LIBRE);
+        scene.world().showSection(util.select().fromTo(una, util.grid().at(3, 3, 0)), Direction.DOWN);
+        scene.idle(20);
+        Vec3 puerta = util.vector().of(2.5, 2.5, 0.3);
+        texto(scene, "Pon las Compuertas de esclusa como un muro: un rectángulo de 2 a 5 bloques de alto y hasta 5 de ancho. Todas juntas son una sola puerta", puerta, true);
+        scene.world().showSection(util.select().fromTo(otra, util.grid().at(3, 3, 4)), Direction.DOWN);
+        scene.idle(15);
+        scene.world().showSection(util.select().layersFrom(1).substract(util.select().fromTo(una, util.grid().at(3, 3, 0))).substract(util.select().fromTo(otra, util.grid().at(3, 3, 4))), Direction.DOWN);
+        scene.idle(20);
+        texto(scene, "Pon otra enfrente, a 10 bloques como mucho, con la cámara bien cerrada en medio", util.vector().of(2.5, 2.5, 4), true);
+        Vec3 fuera = util.vector().of(2.5, 1, -1.2), dentro = util.vector().of(2.5, 1, 2.5), lejos = util.vector().of(2.5, 1, 6);
+        var quien = astronauta(scene, fuera, 0);
+        scene.idle(10);
+        compuerta(scene, una, true, CompuertaBlockEntity.LIBRE);
+        compuerta(scene, otra, false, CompuertaBlockEntity.OCUPADA);
+        scene.idle(16);
+        textoMoviendo(scene, "Se abren solas al acercarte: entra en la cámara", puerta, i -> poner(scene, quien, fuera.lerp(dentro, Math.min(1, i / 45.0))));
+        compuerta(scene, una, false, CompuertaBlockEntity.ESPERA);
+        scene.idle(16);
+        for (int x = 0; x < 2; x++)
+            for (int z = 0; z < 2; z++)
+                particulas(scene, util.vector().of(1.3 + x * 2.4, 3.7, 1.3 + z * 2.4), ParticleTypes.CLOUD, new Vec3(0, -0.14, 0), 0.6f, 30);
+        compuerta(scene, otra, false, CompuertaBlockEntity.ESPERA);
+        scene.idle(32);
+        compuerta(scene, otra, true, CompuertaBlockEntity.LIBRE);
+        compuerta(scene, una, false, CompuertaBlockEntity.OCUPADA);
+        textoMoviendo(scene, "La primera se cierra, sale vapor y solo entonces se abre la otra. Nunca están abiertas las dos", util.vector().of(2.5, 2.5, 4),
+                i -> poner(scene, quien, dentro.lerp(lejos, Math.max(0, Math.min(1, (i - 14) / 55.0)))));
+        scene.world().modifyEntity(quien, Entity::discard);
+        compuerta(scene, otra, false, CompuertaBlockEntity.LIBRE);
+        texto(scene, "La luz de encima te dice cómo está: verde, libre; ámbar, espera; roja, la otra está abierta", util.vector().of(2.5, 3.8, 0), true);
+        texto(scene, "Agachado y clic derecho eliges: que se abra sola, solo con un clic o con redstone, o cerrada con llave", puerta, false);
+    }
+
+    private static void compuerta(CreateSceneBuilder scene, BlockPos esquina, boolean abierta, int luz) {
+        scene.world().modifyBlockEntity(esquina, CompuertaBlockEntity.class, be -> be.demo(3, 3, abierta, luz));
+    }
+
+    public static void huerto(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("huerto_espacial", "Oxígeno con plantas: el Huerto espacial");
+        mostrar(scene, util);
+        BlockPos uno = util.grid().at(1, 1, 2), dos = util.grid().at(3, 1, 2);
+        Vec3 arriba = util.vector().topOf(uno);
+        clic(scene, arriba, new ItemStack(Items.CARROT));
+        scene.idle(10);
+        planta(scene, uno, Items.CARROT, 0);
+        texto(scene, "Clic derecho con semillas de trigo, zanahorias, patatas o semillas de remolacha para plantarlas", arriba, true);
+        marcha(scene, uno, true);
+        textoMoviendo(scene, "Con energía y una planta da aire a 100 bloques de la habitación cerrada donde está. No gasta agua", arriba,
+                i -> planta(scene, uno, Items.CARROT, i / 79f));
+        planta(scene, dos, Items.WHEAT_SEEDS, 0.6f);
+        marcha(scene, dos, true);
+        texto(scene, "Se suma a los demás huertos y a los Generadores de oxígeno", util.vector().topOf(dos), true);
+        planta(scene, uno, Items.CARROT, 0);
+        texto(scene, "Cuando la planta madura, la cosecha y la vuelve a plantar él solo. Recógela en su pantalla o con una tolva", arriba, true);
+    }
+
+    private static void planta(CreateSceneBuilder scene, BlockPos pos, Item semilla, float crecida) {
+        scene.world().modifyBlockEntity(pos, HuertoBlockEntity.class, be -> be.demo(new ItemStack(semilla), crecida));
+    }
+
+    public static void rover(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("rover", "Conducir por la Luna con el Rover");
+        scene.scaleSceneView(0.8f);
+        mostrar(scene, util);
+        Vec3 sitio = util.vector().of(2.5, 1, 3.4), lejos = util.vector().of(2.5, 1, 1.4);
+        var r = scene.world().createEntity(w -> {
+            RoverEntity e = EspacioRegistro.ROVER.get().create(w);
+            e.setPos(sitio);
+            e.setOldPosAndRot();
+            e.setYRot(180);
+            e.yRotO = 180;
+            return e;
+        });
+        scene.idle(15);
+        texto(scene, "El Rover lleva a dos personas y tiene aire dentro: no hace falta el traje", sitio.add(0, 1.8, -0.5), true);
+        textoMoviendo(scene, "Sube solo los escalones de un bloque, y la tecla de saltar le da un impulso para pasar los cráteres", sitio.add(0, 1.2, -1), i -> {
+            double a = Math.min(1, i / 40.0), salta = i < 45 ? 0 : Math.max(0, 0.13 * (i - 45) - 0.0037 * (i - 45) * (i - 45));
+            poner(scene, r, sitio.lerp(lejos, a).add(0, salta, 0));
+        });
+        texto(scene, "El panel del techo lo carga con la luz del sol. También el Poste de carga de Voltaje", lejos.add(0, 2.3, 0), true);
+        clic(scene, lejos.add(0, 2.4, 0), EspacioItems.BOMBONA.asStack());
+        texto(scene, "El aire dura media hora para uno. Se rellena donde lo haya, o con una Bombona de oxígeno", lejos.add(0, 1.6, 0.9), true);
+        texto(scene, "Agachado y clic derecho abre el maletero. Dale un golpe para guardarlo con todo lo que lleva", lejos.add(0, 1, 1.4), false);
+    }
+
+    public static void propulsores(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("propulsores", "Volar por el espacio con los propulsores del traje");
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(20);
+        Vec3 sitio = util.vector().topOf(util.grid().at(2, 0, 2));
+        var quien = astronauta(scene, sitio, 0);
+        scene.idle(10);
+        clic(scene, sitio.add(0, 2.2, 0), EspacioItems.PROPULSORES.asStack());
+        scene.idle(15);
+        scene.world().modifyEntity(quien, e -> ((ArmorStand) e).getItemBySlot(EquipmentSlot.CHEST).set(EspacioRegistro.PROPULSORES.get(), true));
+        texto(scene, "Con la mochila espacial puesta, dale clic derecho a los propulsores para montarlos en ella", sitio.add(0, 1.2, 0), true);
+        texto(scene, "La mochila ahora guarda energía: cárgala como cualquier objeto eléctrico", sitio.add(0, 1.2, 0), true);
+        for (int i = 0; i < 6; i++)
+            particulas(scene, sitio.add(i % 2 == 0 ? -0.4 : 0.4, 0.8 + i * 0.25, -0.4), ParticleTypes.POOF, new Vec3(i % 2 == 0 ? -0.05 : 0.05, -0.1, -0.05), 0.7f, 70);
+        textoMoviendo(scene, "Salta dos veces para volar. Con poca gravedad gastan cuatro veces menos", sitio.add(0, 2, 0),
+                i -> poner(scene, quien, sitio.add(0.8 * Math.sin(i * 0.04), 1.5 * Math.min(1, i / 35.0) + 0.1 * Math.sin(i * 0.12), 0)));
     }
 
     public static void helio(SceneBuilder builder, SceneBuildingUtil util) {

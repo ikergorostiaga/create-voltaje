@@ -15,17 +15,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 
-/** Una pisada en el polvo de la Luna: se queda marcada en el suelo un minuto y pico y se borra poco a poco. */
+/** Una pisada o una rodada en el polvo de la Luna: se queda marcada en el suelo un rato y se borra poco a poco. */
 public class HuellaParticle extends TextureSheetParticle {
 
     private final float rumbo;
 
     /** La velocidad no hace falta, así que lleva el rumbo (vx) y el pie, 1 o -1 (vz). */
-    protected HuellaParticle(ClientLevel level, double x, double y, double z, double rumbo, double pie, SpriteSet dibujos) {
+    protected HuellaParticle(ClientLevel level, double x, double y, double z, double rumbo, double pie, float mitad, int dura, SpriteSet dibujos) {
         super(level, x, y, z);
         this.rumbo = (float) rumbo;
-        lifetime = 1600;
-        quadSize = 0.17f * (pie < 0 ? -1 : 1);
+        lifetime = dura;
+        quadSize = mitad * (pie < 0 ? -1 : 1);
         hasPhysics = false;
         gravity = 0;
         pickSprite(dibujos);
@@ -50,12 +50,12 @@ public class HuellaParticle extends TextureSheetParticle {
         return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
     }
 
-    /** Hace las partículas. */
-    public record Fabrica(SpriteSet dibujos) implements ParticleProvider<SimpleParticleType> {
+    /** Hace las partículas: la mitad de su tamaño, en bloques, y los ticks que duran. */
+    public record Fabrica(float mitad, int dura, SpriteSet dibujos) implements ParticleProvider<SimpleParticleType> {
 
         @Override
         public Particle createParticle(SimpleParticleType tipo, ClientLevel level, double x, double y, double z, double vx, double vy, double vz) {
-            return new HuellaParticle(level, x, y, z, vx, vz, dibujos);
+            return new HuellaParticle(level, x, y, z, vx, vz, mitad, dura, dibujos);
         }
     }
 }

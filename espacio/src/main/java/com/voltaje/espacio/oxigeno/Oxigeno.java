@@ -5,6 +5,7 @@ import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.Zonas;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.luna.Luna;
+import com.voltaje.espacio.rover.RoverEntity;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -46,7 +47,7 @@ public final class Oxigeno {
 
     /** Si ahí donde tiene la cabeza le hace falta el aire del traje. */
     public static boolean loNecesita(LivingEntity v) {
-        if (v.getRootVehicle() instanceof CoheteLunarEntity)
+        if (v.getRootVehicle() instanceof CoheteLunarEntity || v.getRootVehicle() instanceof RoverEntity r && r.conAire())
             return false;
         return !hayAire(v.level(), v.getEyePosition()) || v.isEyeInFluid(FluidTags.WATER);
     }
@@ -97,7 +98,8 @@ public final class Oxigeno {
         if (!(v instanceof Player) && !(sinAire && (v instanceof Animal || v instanceof AbstractVillager)))
             return;
         if (!loNecesita(v)) {
-            if (sinAire)
+            // también en el rover por debajo del agua
+            if (sinAire || v.isEyeInFluid(FluidTags.WATER))
                 event.setCanBreathe(true);
             return;
         }

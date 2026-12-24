@@ -3,6 +3,8 @@ package com.voltaje.espacio.oxigeno;
 import java.util.List;
 
 import com.voltaje.espacio.EspacioRegistro;
+import com.voltaje.espacio.propulsores.Propulsores;
+import com.voltaje.item.ObjetoConEnergia;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -40,6 +42,8 @@ public class TrajeEspacialItem extends ArmorItem {
     public void appendHoverText(ItemStack s, TooltipContext context, List<Component> t, TooltipFlag flag) {
         if (mochila())
             t.add(Component.literal("Aire: " + Oxigeno.reloj(Oxigeno.aire(s)) + " / " + Oxigeno.reloj(Oxigeno.TRAJE)).withStyle(ChatFormatting.AQUA));
+        if (Propulsores.tiene(s))
+            t.add(Component.literal("Propulsores: " + ObjetoConEnergia.energia(s) + " / " + Propulsores.CAPACIDAD + " FE").withStyle(ChatFormatting.GOLD));
         t.add(Component.literal("Con las cuatro piezas respiras en la Luna y debajo del agua").withStyle(ChatFormatting.GRAY));
         if (mochila())
             t.add(Component.literal("Se llena con el aire de un Generador de oxígeno o con una Bombona").withStyle(ChatFormatting.DARK_GRAY));

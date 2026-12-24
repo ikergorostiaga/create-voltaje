@@ -136,8 +136,41 @@ def meteorito():
     return fundido(np.tanh(x * 1.3), 0, 0.5)
 
 
+def compuerta():
+    """La esclusa: el soplido del aire, las hojas que corren por su carril y el golpe del cierre."""
+    t = t_(1.15)
+    n = len(t)
+    x = paso_alto(ruido(n), 7) * 0.34 * np.exp(-t * 9)
+    corre = np.clip(t * 14, 0, 1) * np.clip((0.74 - t) * 16, 0, 1)
+    f = 118 + 60 * np.sin(np.clip(t / 0.74, 0, 1) * np.pi)
+    x += (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.3 + np.sin(2 * np.pi * np.cumsum(f * 3.02) / SR) * 0.1 + paso_bajo(ruido(n), 9) * 0.45) * corre
+    k = int(0.7 * SR)
+    c = t[:n - k]
+    x[k:] += (np.sin(2 * np.pi * (62 * c + 1.2 * (1 - np.exp(-c * 34)))) * 0.95 + paso_bajo(ruido(n - k), 5) * 0.4) * np.exp(-c * 15)
+    x[k:] += np.sin(2 * np.pi * 417 * c) * np.exp(-c * 26) * 0.14
+    return fundido(np.tanh(x * 1.2), 0.004, 0.12)
+
+
+def propulsor():
+    """Un chorrito de gas frío, corto y suave."""
+    t = t_(0.8)
+    n = len(t)
+    x = (paso_alto(ruido(n), 5) * 0.4 + paso_bajo(ruido(n), 6) * 0.5) * np.minimum(1, t * 30) * np.exp(-t * 4.2)
+    return fundido(x, 0.01, 0.25)
+
+
+def rover():
+    """Los seis motores eléctricos y las ruedas de malla, en bucle."""
+    def f(t):
+        n = len(t)
+        x = sum(np.sin(2 * np.pi * g * t + 0.9 * np.sin(2 * np.pi * v * t)) * a for g, v, a in ((92, 0.5, 0.5), (185, 1, 0.28), (277, 1.5, 0.16), (554, 0.5, 0.05)))
+        rueda = 0.6 + 0.4 * np.sin(2 * np.pi * 6 * t) ** 2
+        return np.tanh((x + paso_bajo(ruido(n), 12) * 0.5 * rueda + paso_alto(ruido(n), 6) * 0.05 * rueda) * 0.9)
+    return en_bucle(f, 2, 0.5)
+
+
 LISTA = {'despegue': (despegue, 96), 'motor_cohete': (motor_cohete, 80), 'aterrizaje': (aterrizaje, 48), 'cuenta_cohete': (cuenta_cohete, 32), 'aire': (aire, 16), 'poco_aire': (poco_aire, 16),
-         'gravedad': (gravedad, 16), 'helio': (helio, 16), 'meteorito': (meteorito, 24)}
+         'gravedad': (gravedad, 16), 'helio': (helio, 16), 'meteorito': (meteorito, 24), 'compuerta': (compuerta, 20), 'propulsor': (propulsor, 20), 'rover': (rover, 32)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

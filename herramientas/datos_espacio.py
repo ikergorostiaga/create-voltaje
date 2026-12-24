@@ -138,7 +138,7 @@ etiqueta('voltaje/tags/worldgen/structure/escaner/base_lunar.json', ID)
 SOBREVIVE = [{'condition': 'minecraft:survives_explosion'}]
 SEDA = [{'condition': 'minecraft:match_tool', 'predicate': {'predicates': {'minecraft:enchantments': [{'enchantments': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}}]
 SIMPLES = ['regolito', 'regolito_oscuro', 'piedra_lunar', 'ladrillos_lunares', 'escaleras_ladrillos_lunares', 'hielo_lunar', 'roca_helio', 'bloque_titanio', 'panel_base',
-           'luz_base', 'cristal_base', 'bandera', 'generador_oxigeno', 'generador_gravedad', 'generador_helio']
+           'luz_base', 'cristal_base', 'bandera', 'generador_oxigeno', 'generador_gravedad', 'generador_helio', 'huerto_espacial', 'compuerta_esclusa']
 
 
 def cosa(n, **mas):
@@ -186,20 +186,20 @@ escribir(f'{MOD}/loot_table/chests/base_lunar.json', {'type': 'minecraft:chest',
 SUELOS = ['regolito', 'regolito_oscuro']
 MENAS = ['mena_titanio', 'mena_hierro_lunar', 'mena_litio_lunar']
 ROCAS = ['piedra_lunar', 'ladrillos_lunares', 'escaleras_ladrillos_lunares', 'losa_ladrillos_lunares', 'roca_helio', 'cristal_helio', 'roca_meteorito'] + MENAS
-METALES = ['bloque_titanio', 'panel_base', 'luz_base', 'cristal_base', 'bandera', 'generador_oxigeno', 'generador_gravedad', 'generador_helio']
+METALES = ['bloque_titanio', 'panel_base', 'luz_base', 'cristal_base', 'bandera', 'generador_oxigeno', 'generador_gravedad', 'generador_helio', 'huerto_espacial', 'compuerta_esclusa']
 M = lambda l: [P(n) for n in l]
 etiqueta(f'{MOD}/tags/block/suelo_lunar.json', *M(SUELOS + ['piedra_lunar', 'hielo_lunar'] + MENAS))
 etiqueta(f'{MOD}/tags/block/polvo_lunar.json', *M(SUELOS))
 # para el aire de las habitaciones: lo que no lo deja pasar aunque no llene su hueco, lo que se cruza andando y también lo para,
 # y las puertas, que cerradas unen las habitaciones de los dos lados
 puede = lambda *l: [{'id': n, 'required': False} for n in l]
-etiqueta(f'{MOD}/tags/block/estanco.json', *puede('#c:glass_panes', '#c:chests', '#c:barrels'), 'minecraft:hopper',
+etiqueta(f'{MOD}/tags/block/estanco.json', *puede('#c:glass_panes', '#c:chests', '#c:barrels'), 'minecraft:hopper', P('compuerta_esclusa'),
          *(f'voltaje:{n}' for n in ('cable', 'cable_oro', 'cable_superconductor', 'tubo_objetos', 'tubo_objetos_oro', 'tubo_objetos_super', 'tubo_filtro', 'tubo_viaje', 'estacion_tubo', 'bomba_electrica')),
          *puede(*(f'create:{n}' for n in ('fluid_pipe', 'glass_fluid_pipe', 'smart_fluid_pipe', 'mechanical_pump', 'fluid_valve', 'shaft', 'cogwheel', 'large_cogwheel', 'gearbox', 'vertical_gearbox', 'clutch',
                                           'gearshift', 'belt', 'chute', 'smart_chute', 'andesite_tunnel', 'brass_tunnel', 'fluid_tank', 'item_vault')),
                   'voltaje_defensa:porton_blindado', 'voltaje_defensa:hoja_puente', 'voltaje_defensa:compuerta_silo'))
 etiqueta(f'{MOD}/tags/block/cortina_de_aire.json', *puede('voltaje_defensa:campo_energia'))
-etiqueta(f'{MOD}/tags/block/puertas.json', '#minecraft:doors', '#minecraft:trapdoors', *puede('voltaje_defensa:porton_blindado'))
+etiqueta(f'{MOD}/tags/block/puertas.json', '#minecraft:doors', '#minecraft:trapdoors', P('compuerta_esclusa'), *puede('voltaje_defensa:porton_blindado'))
 etiqueta('minecraft/tags/block/mineable/pickaxe.json', *M(ROCAS + METALES + ['hielo_lunar']))
 etiqueta('minecraft/tags/block/mineable/shovel.json', *M(SUELOS))
 etiqueta('minecraft/tags/block/needs_iron_tool.json', *M(['mena_titanio', 'roca_meteorito', 'bloque_titanio', 'cristal_helio']))
@@ -256,6 +256,10 @@ forma('bombona_oxigeno', [' P ', 'HGH', 'HHH'], {'P': 'create:fluid_pipe', 'H': 
 forma('generador_oxigeno', ['HPH', 'BXB', 'ATA'], {'H': HIE, 'P': 'create:propeller', 'B': BOB, 'X': CIR, 'A': ACE, 'T': 'create:fluid_tank'}, 'redstone')
 forma('generador_gravedad', ['TBT', 'XEX', 'TAT'], {'T': TI, 'B': BOB, 'X': CIR, 'E': 'minecraft:ender_eye', 'A': 'voltaje:electroiman'}, 'redstone')
 forma('generador_helio', ['TCT', 'XHX', 'TBT'], {'T': TI, 'C': 'cristal_base', 'X': CIR, 'H': 'helio3', 'B': BAT}, 'redstone')
+forma('huerto_espacial', ['HLH', 'GDG', 'PXP'], {'H': HIE, 'L': 'minecraft:redstone_lamp', 'G': 'minecraft:glass', 'D': 'minecraft:dirt', 'P': 'create:fluid_pipe', 'X': CIR}, 'redstone')
+forma('compuerta_esclusa', ['HQH', 'QXQ', 'HQH'], {'H': HIE, 'Q': 'panel_base', 'X': CIR}, 'redstone', 9)
+forma('propulsores_espaciales', [' X ', 'TJT', 'T T'], {'T': TI, 'X': CIR, 'J': 'voltaje:jetpack'}, 'equipment')
+forma('rover', ['SGC', 'TOT', 'MBM'], {'S': 'voltaje:panel_solar', 'G': 'cristal_base', 'C': CIR, 'T': TI, 'O': 'bombona_oxigeno', 'M': 'voltaje:motor_electrico', 'B': BAT})
 forma('panel_base', ['HQH', 'QHQ', 'HQH'], {'H': HIE, 'Q': 'minecraft:white_concrete'}, 'building', 8)
 forma('luz_base', ['HGH', 'GXG', 'HGH'], {'H': HIE, 'G': 'minecraft:glowstone_dust', 'X': 'minecraft:sea_lantern'}, 'building', 4)
 forma('cristal_base', ['GHG', 'HGH', 'GHG'], {'G': 'minecraft:glass', 'H': HIE}, 'building', 8)
@@ -298,6 +302,10 @@ LOGROS = [
     ('bandera', 'luna', 'bandera', 'task', ('Esto es mío', 'This Is Mine'), ('Planta una bandera en la Luna', 'Plant a flag on the Moon'), JUEGO),
     ('vuelta', 'luna', 'minecraft:grass_block', 'goal', ('Hogar, dulce hogar', 'Home Sweet Home'), ('Vuelve de la Luna de una pieza', 'Come back from the Moon in one piece'), JUEGO),
     ('titanio', 'luna', 'lingote_titanio', 'task', ('Duro y ligero', 'Hard and Light'), ('Consigue un lingote de titanio', 'Get a titanium ingot'), TENER('lingote_titanio')),
+    ('esclusa', 'traje', 'compuerta_esclusa', 'task', ('Primero una y luego la otra', 'One Door at a Time'), ('Sal de la base por una esclusa sin perder aire', 'Leave your base through an airlock without losing air'), JUEGO),
+    ('huerto', 'traje', 'huerto_espacial', 'task', ('Agricultura de altura', 'High-Altitude Farming'), ('Planta algo en un Huerto espacial', 'Plant something in a Space Garden'), JUEGO),
+    ('propulsores', 'titanio', 'propulsores_espaciales', 'task', ('Paseo espacial', 'Spacewalk'), ('Vuela con los propulsores del traje', 'Fly with the suit thrusters'), JUEGO),
+    ('rover', 'titanio', 'rover', 'goal', ('De paseo por los cráteres', 'Crater Cruise'), ('Conduce un Rover por la Luna', 'Drive a Rover on the Moon'), JUEGO),
     ('helio', 'luna', 'helio3', 'task', ('El combustible del futuro', 'Fuel of the Future'), ('Encuentra helio-3 en una geoda de la Luna', 'Find helium-3 in a Moon geode'), TENER('helio3')),
     ('base_lunar', 'luna', 'panel_base', 'goal', ('¿Hay alguien?', 'Anybody Here?'), ('Entra en una base abandonada de la Luna', 'Enter an abandoned Moon base'),
      {'trigger': 'minecraft:location', 'conditions': {'player': [{'condition': 'minecraft:entity_properties', 'entity': 'this', 'predicate': {'location': {'structures': ID}}}]}}),
@@ -327,6 +335,8 @@ for k, v in {
     'block.cristal_base': ('Cristal de base espacial', 'Space Base Glass'), 'block.bandera': ('Bandera espacial', 'Space Flag'),
     'block.generador_oxigeno': ('Generador de oxígeno', 'Oxygen Generator'), 'block.generador_gravedad': ('Generador de gravedad', 'Gravity Generator'),
     'block.generador_helio': ('Generador de helio-3', 'Helium-3 Generator'),
+    'block.huerto_espacial': ('Huerto espacial', 'Space Garden'), 'block.compuerta_esclusa': ('Compuerta de esclusa', 'Airlock Door'),
+    'item.rover': ('Rover lunar', 'Moon Rover'), 'entity.rover': ('Rover lunar', 'Moon Rover'), 'item.propulsores_espaciales': ('Propulsores del traje', 'Suit Thrusters'),
     'item.cohete_lunar': ('Cohete lunar', 'Moon Rocket'), 'item.casco_espacial': ('Casco espacial', 'Space Helmet'), 'item.mochila_espacial': ('Mochila espacial', 'Space Pack'),
     'item.pantalones_espaciales': ('Pantalones espaciales', 'Space Leggings'), 'item.botas_espaciales': ('Botas espaciales', 'Space Boots'), 'item.bombona_oxigeno': ('Bombona de oxígeno', 'Oxygen Tank'),
     'item.titanio_bruto': ('Titanio en bruto', 'Raw Titanium'), 'item.lingote_titanio': ('Lingote de titanio', 'Titanium Ingot'), 'item.helio3': ('Helio-3', 'Helium-3'),
@@ -338,6 +348,7 @@ for k, v in {
     'subtitles.aterrizaje': ('Un cohete se posa', 'Rocket lands'), 'subtitles.cuenta_cohete': ('Cuenta atrás', 'Countdown'), 'subtitles.aire': ('Sale aire', 'Air hisses'),
     'subtitles.poco_aire': ('Suena la alarma del traje', 'Suit alarm'), 'subtitles.gravedad': ('Zumba un generador de gravedad', 'Gravity generator hums'),
     'subtitles.helio': ('Zumba un generador de helio-3', 'Helium-3 generator hums'), 'subtitles.meteorito': ('Cae un meteorito', 'Meteorite hits'),
+    'subtitles.compuerta': ('Se mueve una compuerta', 'Airlock door slides'), 'subtitles.propulsor': ('Soplan unos propulsores', 'Thrusters puff'), 'subtitles.rover': ('Zumba un rover', 'Rover hums'),
 }.items():
     tipo, _, resto = k.partition('.')
     NOMBRES[k if tipo == 'itemGroup' else f'{tipo}.{MOD}.{resto}'] = v
@@ -365,11 +376,12 @@ INGLES = {
         'Inside you can breathe without the suit, and the suits and tanks you carry fill up by themselves',
         'Each generator fills 200 blocks of air. If your base is bigger, add more: they share it out',
         'Rooms joined by closed doors count together. Cables and pipes can go through the walls',
-        'If you leave a door to the outside open, or there is a hole, the air escapes in 10 seconds. Two doors in a row work as an airlock',
+        'If you leave a door to the outside open, or there is a hole, the air escapes in 10 seconds. To go out without losing any, use Airlock Doors',
         'Its screen shows how many blocks there are to fill, how many generators are missing and where the air is leaking',
         'It also protects your base from meteorites: they burn up as they get close']),
     'generador_gravedad': ('Change how much you weigh with the Gravity Generator', [
-        'With energy it changes gravity around it, up to 24 blocks. Choose between four on its screen',
+        'With energy it changes gravity in the whole closed room it is in, right to the corners. Outside you notice nothing',
+        'In the open, or if you choose Sphere on its screen, it reaches up to 24 blocks around it. You can choose between four gravities',
         'Normal: on the Moon, to walk around your base like at home',
         'Lunar: on Earth, to jump really high',
         'Zero: you float. Jump takes you up and sneak takes you down',
@@ -379,6 +391,28 @@ INGLES = {
         'One crystal gives 2,500 FE/t for a minute: 3 million FE. Hoppers can feed it too',
         'It sends the energy to cables and to whatever touches it, and stores 4 million',
         'No smoke and no radiation. When its battery is full, it does not use crystals']),
+    'compuerta_esclusa': ('Leaving the base without losing air: the airlock', [
+        'Place Airlock Doors like a wall: a rectangle 2 to 5 blocks high and up to 5 wide. All together they are one door',
+        'Place another one facing it, 10 blocks away at most, with a closed chamber in between',
+        'They open by themselves when you come close: walk into the chamber',
+        'The first one closes, steam comes out, and only then the other one opens. They are never both open',
+        'The light above tells you: green, free; amber, wait; red, the other one is open',
+        'Sneak and right-click to choose: opens by itself, only with a click or redstone, or locked']),
+    'huerto_espacial': ('Oxygen from plants with the Space Garden', [
+        'Right-click with wheat seeds, carrots, potatoes or beetroot seeds to plant them',
+        'With energy and a plant it makes air for 100 blocks of the closed room it is in. It uses no water',
+        'It adds up with other gardens and with Oxygen Generators',
+        'When the plant is ripe it harvests and replants it by itself. Collect it on its screen or with a hopper']),
+    'rover': ('Driving on the Moon with the Rover', [
+        'The Rover seats two and has air inside: you do not need the suit',
+        'It climbs one-block steps by itself, and the jump key gives it a boost to clear craters',
+        'The panel on the roof charges it with sunlight. The Charging Post from Voltaje charges it too',
+        'The air lasts half an hour for one person. It refills wherever there is air, or with an Oxygen Tank',
+        'Sneak and right-click opens the trunk. Hit it to pick it up with everything inside']),
+    'propulsores': ('Flying in space with the suit thrusters', [
+        'With the space pack on, right-click with the thrusters to fit them to it',
+        'The pack now holds energy: charge it like any electric item',
+        'Jump twice to fly. With low gravity they use four times less']),
     'la_luna': ('What is on the Moon', [
         'Titanium is only found there. It makes tools better than diamond ones, and the parts of space machines',
         'There is iron and lithium too, much more than on Earth',

@@ -26,10 +26,11 @@ public class TrajeModelo {
     private TrajeModelo() {
     }
 
-    /** El modelo ya montado (se crea la primera vez que hace falta). */
-    public static HumanoidModel<LivingEntity> get() {
+    /** El modelo ya montado (se crea la primera vez que hace falta), con los propulsores o sin ellos. */
+    public static HumanoidModel<LivingEntity> get(boolean propulsores) {
         if (modelo == null)
             modelo = new HumanoidModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(CAPA));
+        modelo.body.getChild("propulsores").visible = propulsores;
         return modelo;
     }
 
@@ -47,7 +48,7 @@ public class TrajeModelo {
                 .texOffs(60, 0).addBox(-1.5f, -10.2f, -5, 3, 1, 3, nada)
                 .texOffs(60, 6).addBox(5.2f, -11.5f, 0, 0.6f, 6, 0.6f, nada), PartPose.ZERO);
         raiz.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
-        raiz.addOrReplaceChild("body", CubeListBuilder.create()
+        PartDefinition cuerpo = raiz.addOrReplaceChild("body", CubeListBuilder.create()
                 .texOffs(16, 16).addBox(-4, 0, -2, 8, 12, 4, gordo)
                 // el aro del cuello
                 .texOffs(72, 0).addBox(-4.5f, -1.1f, -3, 9, 1.4f, 6, new CubeDeformation(0.5f))
@@ -61,6 +62,21 @@ public class TrajeModelo {
                 // los tubos del aire, de la mochila al pecho por encima de la cintura
                 .texOffs(72, 16).addBox(-5.4f, 5.5f, -3.2f, 1, 1, 7, nada)
                 .texOffs(72, 16).addBox(4.4f, 5.5f, -3.2f, 1, 1, 7, nada), PartPose.ZERO);
+        cuerpo.addOrReplaceChild("propulsores", CubeListBuilder.create()
+                // el respaldo que abraza la mochila, con sus dos torres
+                .texOffs(96, 24).addBox(-6.2f, -1.5f, 3.2f, 1.6f, 13, 4, nada)
+                .texOffs(96, 24).addBox(4.6f, -1.5f, 3.2f, 1.6f, 13, 4, nada)
+                .texOffs(92, 41).addBox(-6.2f, 10.5f, 3.2f, 12.4f, 1.6f, 4, nada)
+                // las toberas de las cuatro esquinas
+                .texOffs(108, 24).addBox(-7.6f, -2.2f, 3.8f, 1.6f, 2.4f, 2.8f, nada)
+                .texOffs(108, 24).addBox(6, -2.2f, 3.8f, 1.6f, 2.4f, 2.8f, nada)
+                .texOffs(108, 24).addBox(-7.6f, 10, 3.8f, 1.6f, 2.4f, 2.8f, nada)
+                .texOffs(108, 24).addBox(6, 10, 3.8f, 1.6f, 2.4f, 2.8f, nada)
+                // los reposabrazos con los mandos
+                .texOffs(92, 47).addBox(-6.4f, 6.6f, -3.6f, 1.4f, 1.2f, 7, nada)
+                .texOffs(92, 47).addBox(5, 6.6f, -3.6f, 1.4f, 1.2f, 7, nada)
+                .texOffs(118, 24).addBox(-6.2f, 5.2f, -3.4f, 1, 1.4f, 1, nada)
+                .texOffs(118, 24).addBox(5.2f, 5.2f, -3.4f, 1, 1.4f, 1, nada), PartPose.ZERO);
         raiz.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 16).addBox(-3, -2, -2, 4, 12, 4, gordo)
                 .texOffs(52, 34).addBox(-4.1f, 3, -1.5f, 1, 2, 3, nada), PartPose.offset(-5, 2, 0));
         raiz.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1, -2, -2, 4, 12, 4, gordo), PartPose.offset(5, 2, 0));

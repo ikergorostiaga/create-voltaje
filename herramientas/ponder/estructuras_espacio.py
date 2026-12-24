@@ -46,4 +46,12 @@ e10.build('generador_helio', 4, {**geoda, (2, 1, 2): maquina('generador_helio'),
 menas = {(1, 1, 3): e('mena_titanio'), (2, 1, 3): e('mena_hierro_lunar'), (3, 1, 3): e('mena_litio_lunar'), **{(x, 1, 4): e('piedra_lunar') for x in range(5)}, (0, 1, 3): e('piedra_lunar'),
          (4, 1, 3): e('piedra_lunar'), (1, 2, 4): e('piedra_lunar'), (2, 2, 4): e('regolito'), (3, 2, 4): e('regolito')}
 e10.build('la_luna', 6, {**LUNA, **menas, (3, 1, 1): e('bandera', facing='north'), **AIRE(6)})
+# la esclusa: dos compuertas de 3x3 una enfrente de la otra; el pasillo, de cristal normal para que se vea dentro
+c = {(x, y, z): e('compuerta_esclusa', axis='x', open='false') for x in (1, 2, 3) for y in (1, 2, 3) for z in (0, 4)}
+c.update({(x, y, z): e('panel_base') for x in (0, 4) for y in (1, 2, 3, 4) for z in (0, 4)}); c.update({(x, 4, z): e('panel_base') for x in (1, 2, 3) for z in (0, 4)})
+c.update({(4, y, z): e('panel_base') for y in (1, 2, 3, 4) for z in (1, 2, 3)})
+c.update({(0, y, z): ('minecraft:glass',) for y in (1, 2, 3, 4) for z in (1, 2, 3)}); c.update({(x, 4, z): ('minecraft:glass',) for x in (1, 2, 3) for z in (1, 2, 3)})
+e10.build('compuerta_esclusa', 6, {**LUNA, **c, **AIRE(6)})
+e10.build('huerto_espacial', 4, {(1, 1, 2): maquina('huerto_espacial'), (3, 1, 2): maquina('huerto_espacial'), (2, 1, 2): bat('west'), **AIRE(4)})
+e10.build('rover', 6, {**LUNA, (0, 1, 0): e('piedra_lunar'), (0, 1, 1): e('regolito'), (4, 1, 4): e('regolito'), **AIRE(6)})
 print('hecho')

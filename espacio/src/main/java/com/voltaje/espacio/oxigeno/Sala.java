@@ -2,6 +2,7 @@ package com.voltaje.espacio.oxigeno;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -30,13 +31,32 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * El hueco cerrado donde está un generador de oxígeno: se recorre el aire desde sus lados hasta las paredes. Las habitaciones
- * que se tocan por una puerta cerrada cuentan juntas, y si dentro hay varios generadores se reparten los bloques.
+ * El hueco cerrado donde está una máquina de aire o de gravedad: se recorre desde sus lados hasta las paredes. Las habitaciones
+ * que se tocan por una puerta cerrada cuentan juntas, y si dentro hay varias máquinas se reparten los bloques.
  */
 public final class Sala {
 
-    /** Los bloques de aire que llena cada generador, y lo más grande que puede ser una base. */
+    /** Los bloques de aire que llena cada generador de oxígeno, y lo más grande que puede ser una base. */
     public static final int POR_GENERADOR = 200, MAX = 6_000;
+
+    /** Lo que llena una sala. Las de aire y las de gravedad van cada una por su lado. */
+    public enum Clase {
+        AIRE, GRAVEDAD;
+
+        boolean es(BlockState st) {
+            return this == GRAVEDAD ? EspacioBlocks.GENERADOR_GRAVEDAD.has(st) : EspacioBlocks.GENERADOR_OXIGENO.has(st) || EspacioBlocks.HUERTO.has(st);
+        }
+    }
+
+    /** Una máquina que llena su sala. */
+    public interface Llenador {
+        /** Si puede trabajar ahora. */
+        boolean puede();
+
+        /** Los bloques que puede llenar, como mucho. */
+        int cupo();
+    }
+
     /** Los que no dejan pasar el aire aunque no llenen su hueco (cables, tubos, cristales finos...). */
     private static final TagKey<Block> ESTANCO = BlockTags.create(VoltajeEspacio.rl("estanco"));
     /** Los que se cruzan andando y aun así paran el aire (el muro de energía). */
@@ -49,7 +69,9 @@ public final class Sala {
     private final LongOpenHashSet dentro = new LongOpenHashSet();
     private final List<BlockPos> generadores = new ArrayList<>();
     private final Map<BlockPos, LongOpenHashSet> reparto = new HashMap<>();
+    private final Clase clase;
     private final long caduca;
+    private int capacidad = 0;
     @Nullable
     private BlockPos fuga;
 
@@ -63,26 +85,27 @@ public final class Sala {
     }
 
     /** La sala de ese generador. Si ya la ha mirado hace poco otro de los suyos, es la misma. */
-    static Sala de(ServerLevel level, BlockPos generador) {
+    public static Sala de(ServerLevel level, BlockPos generador, Clase clase) {
         List<Sala> vistas = VISTAS.computeIfAbsent(level, l -> new ArrayList<>());
         long ahora = level.getGameTime();
         vistas.removeIf(s -> s.caduca <= ahora || s.caduca > ahora + 200);
         for (Sala s : vistas)
-            if (s.generadores.contains(generador))
+            if (s.clase == clase && s.generadores.contains(generador))
                 return s;
-        Sala s = new Sala(level, generador.immutable());
+        Sala s = new Sala(level, generador.immutable(), clase);
         vistas.add(s);
         return s;
     }
 
     /** Han puesto o quitado un generador: hay que volver a mirar. */
-    static void olvidar(Level level) {
+    public static void olvidar(Level level) {
         List<Sala> vistas = VISTAS.get(level);
         if (vistas != null)
             vistas.clear();
     }
 
-    private Sala(ServerLevel level, BlockPos generador) {
+    private Sala(ServerLevel level, BlockPos generador, Clase clase) {
+        this.clase = clase;
         LongOpenHashSet fuera = new LongOpenHashSet();
         ArrayDeque<BlockPos> probar = new ArrayDeque<>();
         boolean grande = false;
@@ -92,7 +115,7 @@ public final class Sala {
             BlockPos desde = probar.poll();
             if (dentro.contains(desde.asLong()) || fuera.contains(desde.asLong()) || !cabe(level, desde))
                 continue;
-            Trozo t = recorrer(level, desde, MAX - dentro.size());
+            Trozo t = recorrer(level, desde, MAX - dentro.size(), clase);
             if (t.abierto) {
                 fuera.addAll(t.celdas);
                 grande |= t.fuga == null;
@@ -175,7 +198,16 @@ public final class Sala {
         return true;
     }
 
-    private static Trozo recorrer(Level level, BlockPos desde, int max) {
+    /** Los bloques de aire que hay desde ahí hasta las paredes, o null si da al exterior o son demasiados. */
+    @Nullable
+    public static LongSet hueco(Level level, BlockPos desde, int max) {
+        if (!cabe(level, desde))
+            return null;
+        Trozo t = recorrer(level, desde, max, null);
+        return t.abierto ? null : t.celdas;
+    }
+
+    private static Trozo recorrer(Level level, BlockPos desde, int max, @Nullable Clase clase) {
         Trozo t = new Trozo();
         LongArrayFIFOQueue cola = new LongArrayFIFOQueue();
         t.celdas.add(desde.asLong());
@@ -195,7 +227,7 @@ public final class Sala {
                 if (t.celdas.contains(clave) || level.isOutsideBuildHeight(q) || !level.isLoaded(q))
                     continue;
                 BlockState st = level.getBlockState(q);
-                if (EspacioBlocks.GENERADOR_OXIGENO.has(st)) {
+                if (clase != null && clase.es(st)) {
                     t.generadores.add(q.immutable());
                     continue;
                 }
@@ -219,15 +251,17 @@ public final class Sala {
 
     // ------------------------------------------------------------------ el reparto
 
-    /** A cada generador que puede trabajar le tocan los bloques que tiene más cerca, por turnos y hasta 200. */
+    /** A cada máquina que puede trabajar le tocan los bloques que tiene más cerca, por turnos y hasta los que pueda llenar. */
     private void repartir(ServerLevel level) {
-        List<BlockPos> vivos = generadores.stream().filter(g -> level.getBlockEntity(g) instanceof GeneradorOxigenoBlockEntity o && o.puede())
+        List<BlockPos> vivos = generadores.stream().filter(g -> level.getBlockEntity(g) instanceof Llenador o && o.puede())
                 .sorted(Comparator.comparingLong(BlockPos::asLong)).toList();
+        int[] cupo = vivos.stream().mapToInt(g -> level.getBlockEntity(g) instanceof Llenador o ? o.cupo() : 0).toArray();
+        capacidad = Arrays.stream(cupo).sum();
         LongOpenHashSet libres = new LongOpenHashSet(dentro);
         List<LongArrayFIFOQueue> colas = new ArrayList<>();
         for (BlockPos g : vivos) {
             LongArrayFIFOQueue cola = new LongArrayFIFOQueue();
-            vecinas(g.asLong(), libres, cola);
+            vecinas(level, g.asLong(), libres, cola, false);
             colas.add(cola);
             reparto.put(g, new LongOpenHashSet());
         }
@@ -236,71 +270,73 @@ public final class Sala {
             for (int i = 0; i < vivos.size(); i++) {
                 LongOpenHashSet suyas = reparto.get(vivos.get(i));
                 LongArrayFIFOQueue cola = colas.get(i);
-                while (suyas.size() < POR_GENERADOR && !cola.isEmpty()) {
+                while (suyas.size() < cupo[i] && !cola.isEmpty()) {
                     long c = cola.dequeueLong();
                     if (!libres.remove(c))
                         continue;
                     suyas.add(c);
-                    vecinas(c, libres, cola);
+                    vecinas(level, c, libres, cola, true);
                     sigue = true;
                     break;
                 }
             }
         }
-        // a los que se han quedado encajonados entre otros les toca lo que falte, aunque les pille lejos
+        // lo que falta (las habitaciones sin máquina, al otro lado de una puerta) es para los que aún pueden, aunque les pille lejos
         LongArrayFIFOQueue cola = new LongArrayFIFOQueue();
         for (LongOpenHashSet suyas : reparto.values())
             for (LongIterator it = suyas.iterator(); it.hasNext();)
-                vecinas(it.nextLong(), libres, cola);
-        for (BlockPos g : vivos) {
-            LongOpenHashSet suyas = reparto.get(g);
-            while (suyas.size() < POR_GENERADOR && !libres.isEmpty()) {
+                vecinas(level, it.nextLong(), libres, cola, false);
+        for (int i = 0; i < vivos.size(); i++) {
+            LongOpenHashSet suyas = reparto.get(vivos.get(i));
+            while (suyas.size() < cupo[i] && !libres.isEmpty()) {
                 long c = cola.isEmpty() ? libres.iterator().nextLong() : cola.dequeueLong();
                 if (!libres.remove(c))
                     continue;
                 suyas.add(c);
-                vecinas(c, libres, cola);
+                vecinas(level, c, libres, cola, false);
             }
         }
     }
 
-    private static void vecinas(long celda, LongSet libres, LongArrayFIFOQueue cola) {
+    /** Apunta las de al lado que quedan libres. Con {@code pasando}, solo adonde se puede ir sin cruzar una puerta cerrada. */
+    private static void vecinas(Level level, long celda, LongSet libres, LongArrayFIFOQueue cola, boolean pasando) {
         for (Direction d : LADOS) {
             long v = BlockPos.offset(celda, d);
-            if (libres.contains(v))
+            if (libres.contains(v) && (!pasando || pasa(level, BlockPos.of(celda), BlockPos.of(v), d)))
                 cola.enqueue(v);
         }
     }
 
     // ------------------------------------------------------------------ lo que se sabe de ella
 
-    boolean cerrada() {
+    public boolean cerrada() {
         return !dentro.isEmpty();
     }
 
     /** Los bloques de aire que tiene. */
-    int volumen() {
+    public int volumen() {
         return dentro.size();
     }
 
-    /** Los generadores que hay dentro con agua y energía. */
-    int activos() {
+    /** Las máquinas que hay dentro trabajando. */
+    public int activos() {
         return reparto.size();
     }
 
-    /** Lo que le toca llenar a ese generador. */
-    LongSet celdas(BlockPos generador) {
+    /** Los bloques que pueden llenar entre todas. */
+    public int capacidad() {
+        return capacidad;
+    }
+
+    /** Lo que le toca llenar a esa máquina. */
+    public LongSet celdas(BlockPos generador) {
         LongSet s = reparto.get(generador);
         return s == null ? LongSets.EMPTY_SET : s;
     }
 
     /** Por dónde se escapa el aire, o null si no se sabe (es demasiado grande) o está cerrada. */
     @Nullable
-    BlockPos fuga() {
+    public BlockPos fuga() {
         return fuga;
-    }
-
-    static int hacenFalta(int volumen) {
-        return (volumen + POR_GENERADOR - 1) / POR_GENERADOR;
     }
 }

@@ -2,6 +2,7 @@
   "values": [
     "#minecraft:doors",
     "#minecraft:trapdoors",
+    "voltaje_espacio:compuerta_esclusa",
     {
       "id": "voltaje_defensa:porton_blindado",
       "required": false

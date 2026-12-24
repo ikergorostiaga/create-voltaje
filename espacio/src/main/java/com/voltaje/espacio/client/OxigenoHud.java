@@ -3,6 +3,8 @@ package com.voltaje.espacio.client;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.oxigeno.Oxigeno;
+import com.voltaje.espacio.propulsores.Propulsores;
+import com.voltaje.item.ObjetoConEnergia;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -51,5 +53,13 @@ final class OxigenoHud {
         g.fill(x + 23, y + 15, x + w - 5, y + 19, 0xFF26343E);
         if (aire > 0)
             g.fill(x + 23, y + 15, x + 23 + (w - 28) * aire / Oxigeno.TRAJE, y + 19, aire > 120 ? 0xFF59D8FF : 0xFFFF5A4A);
+        if (!Propulsores.tiene(s))
+            return;
+        // la batería de los propulsores, debajo
+        int e = ObjetoConEnergia.energia(s);
+        g.fill(x - 1, y + 25, x + w + 1, y + 34, 0xFF8C98A6);
+        g.fill(x, y + 25, x + w, y + 33, 0xE0101820);
+        g.fill(x + 4, y + 27, x + w - 5, y + 31, 0xFF26343E);
+        g.fill(x + 4, y + 27, x + 4 + Math.round((w - 9f) * e / Propulsores.CAPACIDAD), y + 31, e > Propulsores.CAPACIDAD / 10 ? 0xFFFFC83C : 0xFFFF5A4A);
     }
 }

@@ -5,6 +5,7 @@ import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.ponder.EspacioPonderPlugin;
+import com.voltaje.espacio.propulsores.Propulsores;
 
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.model.HumanoidModel;
@@ -50,6 +51,7 @@ public final class EspacioClient {
         @SubscribeEvent
         public static void entidades(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(EspacioRegistro.COHETE.get(), CoheteRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.ROVER.get(), RoverRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.METEORITO.get(), MeteoritoRenderer::new);
         }
 
@@ -65,13 +67,15 @@ public final class EspacioClient {
 
         @SubscribeEvent
         public static void particulas(RegisterParticleProvidersEvent event) {
-            event.registerSpriteSet(EspacioRegistro.HUELLA.get(), HuellaParticle.Fabrica::new);
+            event.registerSpriteSet(EspacioRegistro.HUELLA.get(), d -> new HuellaParticle.Fabrica(0.17f, 1600, d));
+            event.registerSpriteSet(EspacioRegistro.RODADA.get(), d -> new HuellaParticle.Fabrica(0.36f, 1200, d));
         }
 
         @SubscribeEvent
         public static void pantalla(RegisterGuiLayersEvent event) {
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("aire"), OxigenoHud::dibujar);
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("cohete"), CoheteCliente::dibujar);
+            event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("rover"), RoverCliente::dibujar);
         }
 
         /** Puesto, el traje se dibuja con su modelo 3D (menos los pantalones). */
@@ -80,7 +84,7 @@ public final class EspacioClient {
             event.registerItem(new IClientItemExtensions() {
                 @Override
                 public HumanoidModel<?> getHumanoidArmorModel(LivingEntity quien, ItemStack stack, EquipmentSlot hueco, HumanoidModel<?> original) {
-                    return hueco == EquipmentSlot.LEGS ? original : TrajeModelo.get();
+                    return hueco == EquipmentSlot.LEGS ? original : TrajeModelo.get(Propulsores.tiene(stack));
                 }
             }, EspacioItems.CASCO.get(), EspacioItems.PECHERA.get(), EspacioItems.BOTAS.get());
         }

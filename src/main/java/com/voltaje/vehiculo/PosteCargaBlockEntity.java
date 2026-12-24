@@ -2,6 +2,8 @@ package com.voltaje.vehiculo;
 
 import java.util.List;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -21,9 +23,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 
-/** Poste de carga: carga los coches y patinetes que estén a 3 bloques o menos. La energía le llega por cables. */
+/** Poste de carga: carga los coches, los patinetes y otros vehículos eléctricos que estén a 3 bloques o menos. La energía le llega por cables. */
 public class PosteCargaBlockEntity extends SmartBlockEntity implements TieneEnergia, IHaveGoggleInformation {
 
     private final MotorEnergyStorage energy = new MotorEnergyStorage(400_000, 40_000);
@@ -50,7 +53,7 @@ public class PosteCargaBlockEntity extends SmartBlockEntity implements TieneEner
         int porVehiculo = VoltajeConfig.get(VoltajeConfig.POSTE_CARGA) * 10;
         AABB zona = new AABB(worldPosition).inflate(3);
         int n = 0, total = 0;
-        for (Entity e : level.getEntitiesOfClass(Entity.class, zona, x -> x instanceof CocheEntity || x instanceof PatineteEntity)) {
+        for (Entity e : level.getEntitiesOfClass(Entity.class, zona, x -> x instanceof CocheEntity || x instanceof PatineteEntity || otro(x) != null)) {
             int puede = Math.min(porVehiculo, energy.getEnergyStored());
             if (puede <= 0)
                 break;
@@ -61,7 +64,8 @@ public class PosteCargaBlockEntity extends SmartBlockEntity implements TieneEner
                 int antes = p.getEnergia();
                 p.setEnergia(antes + puede);
                 entra = p.getEnergia() - antes;
-            }
+            } else
+                entra = otro(e).receiveEnergy(puede, false);
             if (entra > 0) {
                 energy.consume(entra);
                 total += entra;
@@ -78,6 +82,13 @@ public class PosteCargaBlockEntity extends SmartBlockEntity implements TieneEner
             sendData();
     }
 
+    /** Los vehículos de otros mods, como el rover lunar, que dejan cargar su batería. */
+    @Nullable
+    private static IEnergyStorage otro(Entity e) {
+        IEnergyStorage bateria = e.getCapability(Capabilities.EnergyStorage.ENTITY, null);
+        return bateria != null && bateria.canReceive() ? bateria : null;
+    }
+
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         tooltip.add(Component.literal("    Poste de carga").withStyle(ChatFormatting.WHITE));
@@ -85,7 +96,7 @@ public class PosteCargaBlockEntity extends SmartBlockEntity implements TieneEner
             tooltip.add(Component.literal("    Cargando " + cargando + (cargando == 1 ? " vehículo" : " vehículos") + ": " + dado + " FE/t")
                     .withStyle(ChatFormatting.GREEN));
         else
-            tooltip.add(Component.literal("    Acerca un coche o un patinete (3 bloques)").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.literal("    Acerca un vehículo eléctrico (3 bloques)").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal("    Energía: " + energy.getEnergyStored() + " / " + energy.getMaxEnergyStored() + " FE")
                 .withStyle(ChatFormatting.GRAY));
         return true;

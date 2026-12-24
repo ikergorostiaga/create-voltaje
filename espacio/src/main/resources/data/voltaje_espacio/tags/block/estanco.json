@@ -13,6 +13,7 @@
       "required": false
     },
     "minecraft:hopper",
+    "voltaje_espacio:compuerta_esclusa",
     "voltaje:cable",
     "voltaje:cable_oro",
     "voltaje:cable_superconductor",

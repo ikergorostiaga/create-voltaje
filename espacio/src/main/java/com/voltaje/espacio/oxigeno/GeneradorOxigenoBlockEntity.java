@@ -2,20 +2,12 @@ package com.voltaje.espacio.oxigeno;
 
 import java.util.List;
 
-import org.jetbrains.annotations.Nullable;
-
-import com.voltaje.espacio.AparatoBlockEntity;
+import com.voltaje.espacio.AparatoDeSala;
 import com.voltaje.espacio.EspacioBlocks;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.Zonas;
 import com.voltaje.sonido.VoltajeSonidos;
 
-import it.unimi.dsi.fastutil.bytes.ByteArrayList;
-import it.unimi.dsi.fastutil.longs.LongArrayList;
-import it.unimi.dsi.fastutil.longs.LongIterator;
-import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
-import it.unimi.dsi.fastutil.longs.LongSet;
-import it.unimi.dsi.fastutil.longs.LongSets;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -50,11 +42,11 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * Generador de oxígeno: con energía y agua (o hielo) llena de aire la habitación cerrada donde está ({@link Sala}), 200 bloques
  * cada uno. Al aire libre solo hace una burbuja pequeña. Donde hay aire se llenan los trajes y las bombonas.
  */
-public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
+public class GeneradorOxigenoBlockEntity extends AparatoDeSala {
 
     public static final int TANQUE = 8_000, MIN = 3, MAX = 6, TICKS_MB = 8;
     /** La energía que pide para arrancar, y los ticks que aguanta el aire con una puerta abierta. */
-    private static final int ARRANQUE = 600, AGUANTE = 200, CADA = 10;
+    private static final int ARRANQUE = 600, AGUANTE = 200;
 
     private final FluidTank agua = new FluidTank(TANQUE, f -> f.getFluid().is(FluidTags.WATER)) {
         @Override
@@ -86,23 +78,8 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
     /** Si se dibuja la burbuja, o hasta dónde llega el aire. */
     private boolean visible = true;
 
-    /** Si está en una habitación cerrada, cuántos bloques de aire tiene y cuántos generadores la llenan. */
-    private boolean cerrada = false;
-    private int volumen = 0, activos = 0;
-    /** Lo que llena este, con la caja donde cabe. */
-    private LongSet celdas = LongSets.EMPTY_SET;
-    @Nullable
-    private AABB caja;
-    /** Los ticks de aire que quedan desde que se ha abierto, y por dónde se escapa. */
-    private int escape = 0;
-    @Nullable
-    private BlockPos fuga;
-    /** Solo en el juego de cada jugador: por dónde se acaba el aire (el bloque de dentro y el lado), para dibujarlo. */
-    private long[] borde = {};
-    private byte[] ladoBorde = {};
-
     public GeneradorOxigenoBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state, 200_000, 2_000);
+        super(type, pos, state, 200_000, 2_000, Sala.Clase.AIRE);
     }
 
     /** Los mB de agua que da ese hielo al derretirse, o 0 si no es hielo. */
@@ -137,96 +114,39 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
     }
 
     public int gasto() {
-        return cerrada ? 10 + celdas.size() / 10 : 10 + radio * radio * 3 / 10;
+        return cerrada() ? 10 + celdas().size() / 10 : 10 + radio * radio * 3 / 10;
     }
 
-    public boolean cerrada() {
-        return cerrada;
-    }
-
-    public int volumen() {
-        return volumen;
-    }
-
-    public int activos() {
-        return activos;
-    }
-
-    /** Los generadores que hacen falta para llenar toda la habitación. */
+    /** Los que hacen falta (contando los huertos que ya haya) para llenar toda la habitación. */
     public int hacenFalta() {
-        return Sala.hacenFalta(volumen);
+        return activos() + (volumen() - lleno() + Sala.POR_GENERADOR - 1) / Sala.POR_GENERADOR;
     }
 
-    public LongSet celdas() {
-        return celdas;
+    @Override
+    protected Zonas zonas() {
+        return Oxigeno.ZONAS;
     }
 
-    @Nullable
-    public AABB caja() {
-        return caja;
+    @Override
+    protected int aguante() {
+        return AGUANTE;
     }
 
-    /** Los segundos de aire que quedan si se acaba de abrir, o 0. */
-    public int escape() {
-        return (escape + 19) / 20;
-    }
-
-    @Nullable
-    public BlockPos fuga() {
-        return fuga;
-    }
-
-    /** Está al aire libre, y no en una base con un agujero. */
-    public boolean fuera() {
-        return fuga != null && fuga.distManhattan(worldPosition) <= 2;
+    @Override
+    public int cupo() {
+        return Sala.POR_GENERADOR;
     }
 
     /** Si tiene agua y energía para trabajar. */
-    boolean puede() {
+    @Override
+    public boolean puede() {
         return !parada() && !agua.isEmpty() && (marcha || fe() >= ARRANQUE);
     }
 
-    /** En las escenas de ayuda no hay servidor que mire la habitación. */
-    public void demoSala(boolean cerrada, LongSet celdas) {
-        this.cerrada = cerrada;
-        poner(celdas);
-    }
-
-    private void poner(LongSet nuevas) {
-        if (nuevas.equals(celdas))
-            return;
-        celdas = nuevas;
-        caja = Zonas.caja(nuevas);
-    }
-
-    /** Mira cómo es la habitación y qué parte le toca. Si se ha abierto, el aire aguanta unos segundos. */
-    private void mirar(ServerLevel server) {
-        Sala s = Sala.de(server, worldPosition);
-        boolean antes = cerrada;
-        int habia = celdas.size();
-        fuga = s.fuga();
-        if (s.cerrada()) {
-            cerrada = true;
-            escape = 0;
-            volumen = s.volumen();
-            activos = s.activos();
-            poner(s.celdas(worldPosition));
-        } else if (cerrada) {
-            escape = escape == 0 ? AGUANTE : escape - CADA;
-            if (escape <= 0) {
-                escape = 0;
-                cerrada = false;
-                volumen = activos = 0;
-                poner(LongSets.EMPTY_SET);
-            } else if (marcha)
-                silbar(server);
-        }
-        if (antes != cerrada || habia != celdas.size())
-            sendData();
-    }
-
     /** El aire sale a chorro por el agujero. */
-    private void silbar(ServerLevel server) {
+    @Override
+    protected void escapando(ServerLevel server) {
+        BlockPos fuga = fuga();
         if (escape % 20 == 0)
             server.playSound(null, fuga == null ? worldPosition : fuga, EspacioRegistro.SON_AIRE.get(), SoundSource.BLOCKS, 0.9f, 1.7f);
         if (fuga == null)
@@ -238,7 +158,7 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
     }
 
     private boolean llega(Player p) {
-        return cerrada ? celdas.contains(BlockPos.containing(p.getEyePosition()).asLong()) : p.position().distanceToSqr(worldPosition.getCenter()) < radio * radio;
+        return cerrada() ? celdas().contains(BlockPos.containing(p.getEyePosition()).asLong()) : p.position().distanceToSqr(worldPosition.getCenter()) < radio * radio;
     }
 
     @Override
@@ -260,7 +180,7 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
             agua.drain(1, IFluidHandler.FluidAction.EXECUTE);
         VoltajeSonidos.cada(server, worldPosition, EspacioRegistro.SON_AIRE, 100, 0.25f, 0.8f);
         if (ticks % 10 == 0)
-            for (Player p : server.getEntitiesOfClass(Player.class, !cerrada ? new AABB(worldPosition).inflate(radio) : caja == null ? new AABB(worldPosition) : caja))
+            for (Player p : server.getEntitiesOfClass(Player.class, !cerrada() ? new AABB(worldPosition).inflate(radio) : caja() == null ? new AABB(worldPosition) : caja()))
                 if (llega(p) && Oxigeno.rellenar(p, 5) && ticks % 40 == 0)
                     server.playSound(null, p.getX(), p.getY(), p.getZ(), EspacioRegistro.SON_AIRE.get(), SoundSource.PLAYERS, 0.3f, 1.5f);
         return true;
@@ -268,48 +188,21 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
 
     @Override
     public void tick() {
-        if (level instanceof ServerLevel server && ticks % CADA == 0)
-            mirar(server);
         super.tick();
         if (level == null || !marcha)
             return;
-        if (cerrada)
-            Oxigeno.ZONAS.apuntar(level, worldPosition, celdas, caja, 1);
-        else
+        if (!cerrada())
             Oxigeno.ZONAS.apuntar(level, worldPosition, radio + 0.5, 1);
         if (level.isClientSide)
             adornar();
     }
 
-    /** Los sitios por donde el aire podría seguir y no sigue: una puerta abierta, o la parte sin llenar. */
-    private void mirarBorde() {
-        LongArrayList b = new LongArrayList();
-        ByteArrayList l = new ByteArrayList();
-        BlockPos.MutableBlockPos de = new BlockPos.MutableBlockPos(), a = new BlockPos.MutableBlockPos();
-        for (LongIterator it = celdas.iterator(); it.hasNext();) {
-            long c = it.nextLong();
-            de.set(c);
-            for (Direction d : Direction.values())
-                if (!celdas.contains(BlockPos.offset(c, d)) && Sala.pasa(level, de, a.setWithOffset(de, d), d) && !Oxigeno.ZONAS.conBloque(level, a.asLong())) {
-                    b.add(c);
-                    l.add((byte) d.ordinal());
-                }
-        }
-        borde = b.toLongArray();
-        ladoBorde = l.toByteArray();
-    }
-
-    public long[] borde() {
-        return borde;
-    }
-
-    public byte[] ladoBorde() {
-        return ladoBorde;
-    }
-
     /** El aire que se ve: sale por el ventilador, flota por la habitación y se va por el agujero que quede. */
     private void adornar() {
         RandomSource azar = level.random;
+        boolean cerrada = cerrada();
+        AABB caja = caja();
+        BlockPos fuga = fuga();
         if (cerrada && visible && ticks % 10 == 0)
             mirarBorde();
         if (ticks % 12 == 0)
@@ -318,20 +211,13 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
         if (cerrada && visible && caja != null)
             for (int i = 0; i < 6; i++) {
                 double x = Mth.lerp(azar.nextDouble(), caja.minX, caja.maxX), y = Mth.lerp(azar.nextDouble(), caja.minY, caja.maxY), z = Mth.lerp(azar.nextDouble(), caja.minZ, caja.maxZ);
-                if (celdas.contains(BlockPos.asLong(Mth.floor(x), Mth.floor(y), Mth.floor(z))))
+                if (celdas().contains(BlockPos.asLong(Mth.floor(x), Mth.floor(y), Mth.floor(z))))
                     level.addParticle(ParticleTypes.WHITE_ASH, x, y, z, 0, 0, 0);
             }
         if (!cerrada && fuga != null && !fuera() && azar.nextInt(4) == 0) {
             Vec3 hacia = fuga.getCenter().subtract(worldPosition.getCenter()).normalize().scale(0.12);
             level.addParticle(ParticleTypes.CLOUD, fuga.getX() + azar.nextDouble(), fuga.getY() + azar.nextDouble(), fuga.getZ() + azar.nextDouble(), hacia.x, hacia.y + 0.03, hacia.z);
         }
-    }
-
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        if (level != null && !level.isClientSide)
-            Sala.olvidar(level);
     }
 
     @Override
@@ -372,9 +258,7 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
 
     @Override
     public void alRomper() {
-        Oxigeno.ZONAS.quitar(level, worldPosition);
-        if (!level.isClientSide)
-            Sala.olvidar(level);
+        super.alRomper();
         Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), hielo());
     }
 
@@ -386,13 +270,13 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
     @Override
     protected void info(List<Component> t) {
         t.add(Component.literal("    Agua: " + agua() + " / " + TANQUE + " mB   Hielo: " + hielo().getCount()).withStyle(ChatFormatting.BLUE));
-        if (!cerrada)
-            t.add(Component.literal("    " + (fuera() ? "Al aire libre" : fuga == null ? "Sin cerrar" : "Se escapa por " + fuga.toShortString()) + ": burbuja de " + radio + " bloques")
+        if (!cerrada())
+            t.add(Component.literal("    " + (fuera() ? "Al aire libre" : fuga() == null ? "Sin cerrar" : "Se escapa por " + fuga().toShortString()) + ": burbuja de " + radio + " bloques")
                     .withStyle(fuera() ? ChatFormatting.GRAY : ChatFormatting.GOLD));
         else {
-            t.add(Component.literal("    Habitación: " + volumen + " bloques").withStyle(ChatFormatting.GRAY));
+            t.add(Component.literal("    Habitación: " + volumen() + " bloques").withStyle(ChatFormatting.GRAY));
             t.add(escape > 0 ? Component.literal("    ¡Se escapa el aire! Quedan " + escape() + " s").withStyle(ChatFormatting.RED)
-                    : Component.literal("    Generadores: " + activos + " de " + hacenFalta()).withStyle(activos < hacenFalta() ? ChatFormatting.GOLD : ChatFormatting.GREEN));
+                    : Component.literal("    Generadores: " + activos() + " de " + hacenFalta()).withStyle(activos() < hacenFalta() ? ChatFormatting.GOLD : ChatFormatting.GREEN));
         }
         t.add(Component.literal("    Gasta " + gasto() + " FE/t").withStyle(ChatFormatting.GRAY));
     }
@@ -404,16 +288,6 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
         tag.put("Hielo", hielo.serializeNBT(registries));
         tag.putInt("Radio", radio);
         tag.putBoolean("Oculta", !visible);
-        tag.putBoolean("Cerrada", cerrada);
-        tag.putInt("Volumen", volumen);
-        tag.putInt("Activos", activos);
-        tag.putInt("Llena", celdas.size());
-        if (!clientPacket)
-            return;
-        tag.putInt("Escape", escape);
-        if (fuga != null)
-            tag.putLong("Fuga", fuga.asLong());
-        tag.putLongArray("Celdas", tiras());
     }
 
     @Override
@@ -425,42 +299,5 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
         if (tag.contains("Radio"))
             radio = Mth.clamp(tag.getInt("Radio"), MIN, MAX);
         visible = !tag.getBoolean("Oculta");
-        if (!clientPacket)
-            return;
-        cerrada = tag.getBoolean("Cerrada");
-        volumen = tag.getInt("Volumen");
-        activos = tag.getInt("Activos");
-        escape = tag.getInt("Escape");
-        fuga = tag.contains("Fuga") ? BlockPos.of(tag.getLong("Fuga")) : null;
-        if (tag.contains("Celdas"))
-            poner(deTiras(tag.getLongArray("Celdas")));
-    }
-
-    /** Los bloques en tiras de oeste a este, para mandarlos con pocos números: donde empieza cada una y lo que mide. */
-    private long[] tiras() {
-        LongArrayList l = new LongArrayList();
-        for (LongIterator it = celdas.iterator(); it.hasNext();) {
-            long c = it.nextLong();
-            if (celdas.contains(BlockPos.offset(c, Direction.WEST)))
-                continue;
-            int n = 1;
-            for (long v = BlockPos.offset(c, Direction.EAST); celdas.contains(v); v = BlockPos.offset(v, Direction.EAST))
-                n++;
-            l.add(c);
-            l.add(n);
-        }
-        return l.toLongArray();
-    }
-
-    private static LongSet deTiras(long[] t) {
-        LongOpenHashSet s = new LongOpenHashSet();
-        for (int i = 0; i + 1 < t.length; i += 2) {
-            long c = t[i];
-            for (long n = Math.min(t[i + 1], Sala.POR_GENERADOR); n > 0; n--) {
-                s.add(c);
-                c = BlockPos.offset(c, Direction.EAST);
-            }
-        }
-        return s;
     }
 }

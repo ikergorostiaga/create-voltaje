@@ -4,8 +4,10 @@ import java.util.function.Supplier;
 
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.voltaje.espacio.bandera.BanderaBlock;
+import com.voltaje.espacio.esclusa.CompuertaBlock;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
+import com.voltaje.espacio.huerto.HuertoBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 import com.voltaje.generador.BloqueConBE;
 
@@ -84,6 +86,14 @@ public class EspacioBlocks {
             () -> EspacioBlockEntities.GENERADOR_GRAVEDAD.get(), 9);
     public static final BlockEntry<AparatoBlock<GeneradorHelioBlockEntity>> GENERADOR_HELIO = aparato("generador_helio", GeneradorHelioBlockEntity.class,
             () -> EspacioBlockEntities.GENERADOR_HELIO.get(), 12);
+
+    public static final BlockEntry<AparatoBlock<HuertoBlockEntity>> HUERTO = aparato("huerto_espacial", HuertoBlockEntity.class,
+            () -> EspacioBlockEntities.HUERTO.get(), 12);
+    public static final BlockEntry<CompuertaBlock> COMPUERTA = VoltajeEspacio.REGISTRATE
+            .block("compuerta_esclusa", p -> new CompuertaBlock(p, () -> EspacioBlockEntities.COMPUERTA.get()))
+            .properties(p -> p.mapColor(MapColor.SNOW).strength(4, 16).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)
+                    .isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false).requiresCorrectToolForDrops())
+            .item().build().register();
 
     // ----------------------------------------------------------------
 

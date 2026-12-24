@@ -86,7 +86,7 @@ def modelo(ref, donde):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {'escaleras_ladrillos_lunares': 40, 'losa_ladrillos_lunares': 3, 'cristal_helio': 6, 'bandera': 4, 'generador_oxigeno': 2, 'generador_gravedad': 2, 'generador_helio': 2}
+ESTADOS = {'escaleras_ladrillos_lunares': 40, 'losa_ladrillos_lunares': 3, 'cristal_helio': 6, 'bandera': 4, 'generador_oxigeno': 2, 'generador_gravedad': 2, 'generador_helio': 2, 'huerto_espacial': 2}
 for n in sorted(bloques):
     v = cargar(os.path.join(A, 'blockstates', n + '.json')).get('variants', {})
     if len(v) != ESTADOS.get(n, 1):
@@ -147,7 +147,7 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
         if 'pattern' in d and ({c for fila in d['pattern'] for c in fila if c != ' '} != set(d['key']) or len({len(x) for x in d['pattern']}) != 1):
             err(f'{rel}: el patrón no cuadra con la clave')
     for n in re.findall(rf'"#?{MOD}:([a-z0-9_/]+)"', txt):
-        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'oxigeno', 'gasolina', 'textures'} and not n.startswith('textures'):
+        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'oxigeno', 'gasolina', 'propulsores', 'textures'} and not n.startswith('textures'):
             err(f'{rel} nombra {MOD}:{n}, que no existe')
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:

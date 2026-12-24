@@ -79,5 +79,32 @@
       }
     ],
     "subtitle": "subtitles.voltaje_espacio.meteorito"
+  },
+  "compuerta": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:compuerta",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.compuerta"
+  },
+  "propulsor": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:propulsor",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.propulsor"
+  },
+  "rover": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:rover",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.rover"
   }
 }

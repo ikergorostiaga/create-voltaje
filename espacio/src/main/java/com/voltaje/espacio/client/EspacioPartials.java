@@ -21,6 +21,25 @@ public class EspacioPartials {
     public static final PartialModel HELIO_ARO = parte("generador_helio_aro");
     public static final PartialModel METEORITO = parte("meteorito_volando");
 
+    /** Las hojas de la compuerta (medio bloque de ancho cada pieza, con el centro de la puerta al este) y su marco. */
+    public static final PartialModel ESCLUSA_CENTRO = parte("esclusa_centro");
+    public static final PartialModel ESCLUSA_CENTRO_ABAJO = parte("esclusa_centro_abajo");
+    public static final PartialModel ESCLUSA_CENTRO_VENTANA = parte("esclusa_centro_ventana");
+    public static final PartialModel ESCLUSA_LISA = parte("esclusa_lisa");
+    public static final PartialModel ESCLUSA_LISA_ABAJO = parte("esclusa_lisa_abajo");
+    public static final PartialModel ESCLUSA_LADO = parte("esclusa_lado");
+    public static final PartialModel ESCLUSA_DINTEL = parte("esclusa_dintel");
+    public static final PartialModel ESCLUSA_UMBRAL = parte("esclusa_umbral");
+    public static final PartialModel ESCLUSA_VERDE = parte("esclusa_verde");
+    public static final PartialModel ESCLUSA_AMBAR = parte("esclusa_ambar");
+    public static final PartialModel ESCLUSA_ROJA = parte("esclusa_roja");
+    /** El rover: el centro del modelo es (8, -8, 8), en el suelo, y mira hacia +z. */
+    public static final PartialModel ROVER = parte("rover");
+    public static final PartialModel ROVER_CRISTAL = parte("rover_cristal");
+    public static final PartialModel ROVER_RUEDA = parte("rover_rueda");
+    public static final PartialModel ROVER_BRAZO = parte("rover_brazo");
+    public static final PartialModel ROVER_ANTENA = parte("rover_antena");
+
     private static PartialModel parte(String nombre) {
         return PartialModel.of(VoltajeEspacio.rl("block/" + nombre));
     }

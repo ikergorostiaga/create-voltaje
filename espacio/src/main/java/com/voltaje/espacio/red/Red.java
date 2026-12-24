@@ -1,6 +1,6 @@
 package com.voltaje.espacio.red;
 
-import com.voltaje.espacio.AparatoBlockEntity;
+import com.voltaje.espacio.Ajustable;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 
@@ -48,7 +48,7 @@ public final class Red {
     private static void ajustar(Ajuste msg, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
             var p = ctx.player();
-            if (p.level().isLoaded(msg.pos()) && p.distanceToSqr(msg.pos().getCenter()) < 100 && p.level().getBlockEntity(msg.pos()) instanceof AparatoBlockEntity a)
+            if (p.level().isLoaded(msg.pos()) && p.distanceToSqr(msg.pos().getCenter()) < 100 && p.level().getBlockEntity(msg.pos()) instanceof Ajustable a)
                 a.ajustar(p, msg.campo(), msg.valor());
         });
     }

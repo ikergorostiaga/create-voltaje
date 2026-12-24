@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activa=false": {
+      "model": "voltaje_espacio:block/huerto_espacial"
+    },
+    "activa=true": {
+      "model": "voltaje_espacio:block/huerto_espacial_on"
+    }
+  }
+}

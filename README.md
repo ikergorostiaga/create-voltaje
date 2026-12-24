@@ -74,7 +74,7 @@ El código está en `defensa/src/main/java/com/voltaje/defensa/`. Las texturas, 
 falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`), y abre el juego para hacer fotos (`.github/escena-defensa`).
 
 ## Voltaje: Espacio (el tercer mod)
-Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita Create: Voltaje **0.20.1** o más nuevo.
+Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita Create: Voltaje **0.20.2** o más nuevo.
 
 - **Cohete lunar** (dos plazas): se pone encima de la **Plataforma de lanzamiento** de Voltaje, que lo llena de gasolina.
   Cada viaje gasta 5.000 mB, y para salir de la Tierra pide también la vuelta. Súbete, pulsa **saltar** y empieza la cuenta
@@ -86,10 +86,17 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 - **Generador de oxígeno**: con energía y agua (o hielo lunar) llena de aire **todo el sitio cerrado donde está**. Cada uno
   llena 200 bloques: si la base es más grande, pon más y se la reparten. Las habitaciones unidas por puertas cerradas cuentan
   juntas, y los cables y los tubos pueden cruzar las paredes. Si queda una puerta abierta al exterior o hay un agujero, el aire
-  aguanta 10 segundos: dos puertas seguidas hacen de esclusa. Su pantalla dice cuántos generadores faltan y por dónde se
+  aguanta 10 segundos. Su pantalla dice cuántos generadores faltan y por dónde se
   escapa. Al aire libre solo hace una burbuja de hasta 6 bloques. Llena el traje y las bombonas, y los meteoritos se deshacen
   al acercarse.
-- **Generador de gravedad**: en una esfera pone gravedad normal, lunar, cero (flotas) o pesada, en la Luna o en la Tierra.
+- **Compuerta de esclusa**: se pone como un muro y todo junto es una puerta que se abre sola al acercarte. Dos, una enfrente de
+  la otra, hacen una esclusa: nunca se abren a la vez, así que se entra y se sale sin perder aire. Con 3x3 bloques cabe el rover.
+- **Huerto espacial**: planta algo en él y da aire a 100 bloques con 40 FE/t y sin agua. Además cosecha y replanta solo.
+- **Generador de gravedad**: pone gravedad normal, lunar, cero (flotas) o pesada en toda la habitación cerrada donde está, o en
+  una esfera al aire libre, en la Luna o en la Tierra.
+- **Rover lunar**: seis ruedas que se adaptan al terreno, dos plazas con aire dentro, maletero y panel solar. Con saltar da un
+  impulso. También se carga en el Poste de carga de Voltaje.
+- **Propulsores del traje**: se montan en la mochila espacial (clic derecho con ella puesta) y con energía dejan volar.
 - **Minerales**: titanio (herramientas mejores que las de diamante y bloques para la base), hierro, litio, hielo en las cuevas y
   los cráteres, y geodas de **helio-3**. Un cristal en el **Generador de helio-3** da 3 millones de FE sin humo ni radiación.
 - **Lluvias de meteoritos** cada cierto tiempo: hacen un cráter y dejan una roca con minerales. No rompen lo que construyas.

@@ -34,11 +34,11 @@ public class VoltajeEspacio {
                     .title(Component.translatable("itemGroup.voltaje_espacio"))
                     .icon(() -> EspacioItems.COHETE.asStack())
                     .displayItems((params, output) -> {
-                        for (var i : java.util.List.of(EspacioItems.COHETE, EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES,
-                                EspacioItems.BOTAS, EspacioItems.BOMBONA))
+                        for (var i : java.util.List.of(EspacioItems.COHETE, EspacioItems.ROVER, EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES,
+                                EspacioItems.BOTAS, EspacioItems.PROPULSORES, EspacioItems.BOMBONA))
                             output.accept(i.get());
-                        for (var b : java.util.List.of(EspacioBlocks.GENERADOR_OXIGENO, EspacioBlocks.GENERADOR_GRAVEDAD, EspacioBlocks.GENERADOR_HELIO,
-                                EspacioBlocks.BANDERA, EspacioBlocks.PANEL_BASE, EspacioBlocks.CRISTAL_BASE, EspacioBlocks.LUZ_BASE))
+                        for (var b : java.util.List.of(EspacioBlocks.GENERADOR_OXIGENO, EspacioBlocks.HUERTO, EspacioBlocks.GENERADOR_GRAVEDAD, EspacioBlocks.GENERADOR_HELIO,
+                                EspacioBlocks.COMPUERTA, EspacioBlocks.BANDERA, EspacioBlocks.PANEL_BASE, EspacioBlocks.CRISTAL_BASE, EspacioBlocks.LUZ_BASE))
                             output.accept(b.get());
                         for (var i : java.util.List.of(EspacioItems.TITANIO_BRUTO, EspacioItems.LINGOTE_TITANIO, EspacioItems.HELIO3, EspacioItems.PICO,
                                 EspacioItems.ESPADA, EspacioItems.HACHA, EspacioItems.PALA, EspacioItems.AZADA))

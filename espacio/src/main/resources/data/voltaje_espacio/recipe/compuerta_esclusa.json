@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "HQH",
+    "QXQ",
+    "HQH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "Q": {
+      "item": "voltaje_espacio:panel_base"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:compuerta_esclusa",
+    "count": 9
+  }
+}
