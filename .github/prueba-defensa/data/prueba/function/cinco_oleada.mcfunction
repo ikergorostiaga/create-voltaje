@@ -3,4 +3,4 @@ execute unless entity @e[type=voltaje_defensa:titan] run say FALLO en la oleada 
 setblock 0 -60 1 air
 setblock 0 -60 0 air
 kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
-schedule function prueba:gusano 2s
+schedule function prueba:seis 2s

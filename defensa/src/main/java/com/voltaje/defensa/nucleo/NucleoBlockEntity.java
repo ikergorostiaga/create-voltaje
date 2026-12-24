@@ -335,7 +335,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
     }
 
     /** Uno que llega a mitad de la oleada (los paracaidistas del Dirigible): también hay que acabar con él. */
-    void refuerzo(Mob m) {
+    public void refuerzo(Mob m) {
         if (enCurso) {
             enemigos.put(m.getUUID(), 0);
             total++;
