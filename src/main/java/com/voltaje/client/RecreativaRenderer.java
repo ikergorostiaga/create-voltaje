@@ -78,6 +78,7 @@ public class RecreativaRenderer implements BlockEntityRenderer<RecreativaBlockEn
                 if (muestra == null || cual != toca || muestra.fin && muestra.acabado > 80) {
                     cual = toca;
                     muestra = Juegos.values()[toca].nuevo();
+                    muestra.muestra = true;
                     mandos.soltarTodo();
                 }
                 for (int i = 0; i < 2; i++) {

@@ -77,6 +77,7 @@ public class RecreativaScreen extends Screen {
     private void elegir(int cual) {
         elegido = Math.floorMod(cual, Juegos.values().length);
         muestra = Juegos.values()[elegido].nuevo();
+        muestra.muestra = true;
     }
 
     private void empezar() {

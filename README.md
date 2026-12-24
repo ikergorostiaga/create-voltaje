@@ -700,6 +700,15 @@ El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta
 - **Tele**: varias juntas forman una sola pantalla. Seis canales; se enciende con clic o con redstone.
 - **Equipo de sonido** y **Altavoces**: hasta 9 discos en orden o al azar, y la música suena en todos los altavoces cercanos.
 
+## Avioneta y máquina recreativa (v0.21)
+- **Avioneta eléctrica**: caben dos (la primera persona que sube pilota) y lleva maletero. Con W das motor y con S lo quitas;
+  necesita unos 25 bloques en llano para despegar. En el aire va hacia donde miras y se inclina al girar. Si vas muy despacio
+  las alas dejan de sostenerla, y sin batería aún planea. En la esquina salen el velocímetro, el horizonte, la altura y la
+  batería. Se carga en el Poste de carga.
+- **Máquina recreativa**: cinco juegos de verdad (Serpiente, Bloques, Ladrillos, Invasores y Avioneta), con sonido y tabla de
+  récords. Los demás ven tu partida en la pantalla del mueble, y cuando no hay nadie juega sola. Al batir un récord da una
+  señal de redstone. Gasta 4 FE/t.
+
 ## Tumba
 Al morir, tus cosas se guardan en una **Tumba** donde caíste (el chat te dice las coordenadas). Clic derecho en ella te
 lo devuelve todo y te vuelve a poner la armadura. Nadie más puede romperla. Se puede quitar en la configuración.
