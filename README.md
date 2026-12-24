@@ -91,6 +91,8 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 - **Lluvias de meteoritos** cada cierto tiempo: hacen un cráter y dejan una roca con minerales. No rompen lo que construyas.
 - **Bases abandonadas** con botín: el Escáner de exploración de Voltaje las encuentra.
 - **Bandera** que se tiñe con tintes, huellas en el polvo, logros y escenas de ayuda (tecla W).
+- La primera vez que abras un mundo con este mod, Minecraft avisa de que usa «ajustes experimentales»: sale con cualquier mod
+  que añade una dimensión. Dale a **¡Sé lo que estoy haciendo!** y no vuelve a salir en ese mundo.
 - `/voltaje_espacio meteoritos` empieza una lluvia (para operadores).
 
 ## Qué instalar (una sola vez)

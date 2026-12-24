@@ -83,6 +83,8 @@ esperar() { # texto, segundos
 for i in $(seq 1 24); do
   esperar "ESCENA $PRIMERA\$" 20 && break
   foto "00_cargando"
+  # con una dimensión nueva, la primera vez avisa de que son ajustes experimentales: "¡Sé lo que estoy haciendo!"
+  grep -q 'joined the game' cliente.log || xdotool mousemove 799 330 click 1
   kill -0 $PID 2>/dev/null || break
 done
 # las pantallas y Ponder van al final
