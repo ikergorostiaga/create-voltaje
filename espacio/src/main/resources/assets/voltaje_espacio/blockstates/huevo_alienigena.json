@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/huevo_alienigena"
+      },
+      {
+        "model": "voltaje_espacio:block/huevo_alienigena",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/huevo_alienigena",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/huevo_alienigena",
+        "y": 270
+      }
+    ]
+  }
+}

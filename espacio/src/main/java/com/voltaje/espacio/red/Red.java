@@ -5,12 +5,14 @@ import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.marte.TormentaMarciana;
+import com.voltaje.espacio.pistola.Agarre;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -66,9 +68,33 @@ public final class Red {
         }
     }
 
+    /** El rayo de la pistola de gravedad: quién la lleva y qué tiene cogido. */
+    public record Rayo(int jugador, int cosa) implements CustomPacketPayload {
+        public static final Type<Rayo> TYPE = new Type<>(VoltajeEspacio.rl("rayo"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Rayo> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Rayo::jugador, ByteBufCodecs.VAR_INT, Rayo::cosa, Rayo::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Clic izquierdo con la pistola de gravedad cargada con algo. */
+    public record Lanzar() implements CustomPacketPayload {
+        public static final Type<Lanzar> TYPE = new Type<>(VoltajeEspacio.rl("lanzar"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Lanzar> CODEC = StreamCodec.unit(new Lanzar());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void registrar(RegisterPayloadHandlersEvent event) {
-        event.registrar("2").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar)
+        event.registrar("3").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar)
                 .playToServer(Despegue.TYPE, Despegue.CODEC, Red::despegar).playToServer(Nombre.TYPE, Nombre.CODEC, Red::nombrar)
+                .playToServer(Lanzar.TYPE, Lanzar.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> Agarre.lanzar((ServerPlayer) ctx.player())))
+                .playToClient(Rayo.TYPE, Rayo.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> com.voltaje.espacio.client.RayoGravedad.ver(msg.jugador(), msg.cosa())))
                 .playToClient(Tormenta.TYPE, Tormenta.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> TormentaMarciana.ver(msg.fuerza(), msg.rumbo())));
     }
 

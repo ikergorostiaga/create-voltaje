@@ -37,10 +37,12 @@ public class VoltajeEspacio {
                     .icon(() -> EspacioItems.COHETE.asStack())
                     .displayItems((params, output) -> {
                         for (var i : java.util.List.of(EspacioItems.COHETE, EspacioItems.COHETE_MARCIANO, EspacioItems.COHETE_CARGA, EspacioItems.ROVER, EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES,
-                                EspacioItems.BOTAS, EspacioItems.PROPULSORES, EspacioItems.BOMBONA))
+                                EspacioItems.BOTAS, EspacioItems.PROPULSORES, EspacioItems.BOMBONA, EspacioItems.PISTOLA_GRAVEDAD, EspacioItems.MODULO_NUDO, EspacioItems.MODULO_VIVIENDA,
+                                EspacioItems.MODULO_INVERNADERO, EspacioItems.MODULO_SOLAR, EspacioItems.MODULO_CUPULA, EspacioItems.MODULO_ATRAQUE))
                             output.accept(i.get());
                         for (var b : java.util.List.of(EspacioBlocks.GENERADOR_OXIGENO, EspacioBlocks.HUERTO, EspacioBlocks.GENERADOR_GRAVEDAD, EspacioBlocks.GENERADOR_HELIO,
-                                EspacioBlocks.COMPUERTA, EspacioBlocks.TORRE_CARGA, EspacioBlocks.BANDERA, EspacioBlocks.PANEL_BASE, EspacioBlocks.CRISTAL_BASE, EspacioBlocks.LUZ_BASE))
+                                EspacioBlocks.COMPUERTA, EspacioBlocks.TORRE_CARGA, EspacioBlocks.BANDERA, EspacioBlocks.PANEL_BASE, EspacioBlocks.CRISTAL_BASE, EspacioBlocks.LUZ_BASE,
+                                EspacioBlocks.PUERTO, EspacioBlocks.CASCO_ESTACION, EspacioBlocks.LAMINA, EspacioBlocks.VIGA))
                             output.accept(b.get());
                         for (var i : java.util.List.of(EspacioItems.TITANIO_BRUTO, EspacioItems.LINGOTE_TITANIO, EspacioItems.HELIO3, EspacioItems.WOLFRAMIO_BRUTO, EspacioItems.LINGOTE_WOLFRAMIO, EspacioItems.OLIVINO, EspacioItems.PICO,
                                 EspacioItems.ESPADA, EspacioItems.HACHA, EspacioItems.PALA, EspacioItems.AZADA))
@@ -54,6 +56,9 @@ public class VoltajeEspacio {
                                 EspacioBlocks.ROCA_OSCURA, EspacioBlocks.LADRILLOS_MARCIANOS, EspacioBlocks.ESCALERAS_MARCIANAS, EspacioBlocks.LOSA_MARCIANA, EspacioBlocks.HIELO_SECO,
                                 EspacioBlocks.MENA_HEMATITES, EspacioBlocks.MENA_WOLFRAMIO, EspacioBlocks.MENA_OLIVINO, EspacioBlocks.BLOQUE_WOLFRAMIO))
                             output.accept(b.get());
+                        for (var i : java.util.List.of(EspacioItems.QUITINA, EspacioItems.GELATINA, EspacioItems.CORAZON, EspacioBlocks.RESINA, EspacioBlocks.BIOLUZ, EspacioBlocks.BLOQUE_QUITINA,
+                                EspacioBlocks.HUEVO, EspacioBlocks.CAPULLO, EspacioItems.HUEVO_LARVA, EspacioItems.HUEVO_SELENITA, EspacioItems.HUEVO_REINA))
+                            output.accept(i.asStack());
                     })
                     .build());
 

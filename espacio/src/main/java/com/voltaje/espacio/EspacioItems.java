@@ -5,12 +5,17 @@ import com.voltaje.espacio.carga.CoheteCargaEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.cohete.CoheteLunarItem;
 import com.voltaje.espacio.cohete.CoheteMarcianoEntity;
+import com.voltaje.espacio.orbita.ModuloItem;
 import com.voltaje.espacio.oxigeno.BombonaItem;
 import com.voltaje.espacio.oxigeno.TrajeEspacialItem;
+import com.voltaje.espacio.pistola.PistolaGravedadItem;
 import com.voltaje.espacio.propulsores.PropulsoresItem;
 import com.voltaje.espacio.rover.RoverItem;
 
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
@@ -21,6 +26,7 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.common.SimpleTier;
 
 public class EspacioItems {
@@ -63,6 +69,29 @@ public class EspacioItems {
     public static final ItemEntry<PropulsoresItem> PROPULSORES = VoltajeEspacio.REGISTRATE
             .item("propulsores_espaciales", PropulsoresItem::new).properties(p -> p.rarity(Rarity.UNCOMMON)).register();
 
+    // ---------------------------------------------------------------- la estación
+
+    public static final ItemEntry<ModuloItem> MODULO_NUDO = modulo("modulo_nudo", "Un cruce con tres puertos más, para seguir por donde quieras");
+    public static final ItemEntry<ModuloItem> MODULO_VIVIENDA = modulo("modulo_vivienda", "Camas, mesa de trabajo, cofres y ventanas a la Tierra");
+    public static final ItemEntry<ModuloItem> MODULO_INVERNADERO = modulo("modulo_invernadero", "Cuatro huertos espaciales: comida y aire para 400 bloques");
+    public static final ItemEntry<ModuloItem> MODULO_SOLAR = modulo("modulo_solar", "Dos alas con ocho paneles solares gigantes");
+    public static final ItemEntry<ModuloItem> MODULO_CUPULA = modulo("modulo_cupula", "Un mirador de cristal para ver la Tierra");
+    public static final ItemEntry<ModuloItem> MODULO_ATRAQUE = modulo("modulo_atraque", "Otra plataforma con su esclusa, para más cohetes");
+
+    // ---------------------------------------------------------------- los selenitas
+
+    public static final ItemEntry<Item> QUITINA = VoltajeEspacio.REGISTRATE.item("quitina", Item::new).register();
+    public static final ItemEntry<Item> GELATINA = VoltajeEspacio.REGISTRATE.item("gelatina_lunar", Item::new)
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.5f).alwaysEdible()
+                    .effect(() -> new MobEffectInstance(MobEffects.NIGHT_VISION, 1_800), 1).effect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, 600), 1).build()))
+            .register();
+    public static final ItemEntry<Item> CORAZON = VoltajeEspacio.REGISTRATE.item("corazon_reina", Item::new).properties(p -> p.rarity(Rarity.EPIC).stacksTo(16).fireResistant()).register();
+    public static final ItemEntry<PistolaGravedadItem> PISTOLA_GRAVEDAD = VoltajeEspacio.REGISTRATE
+            .item("pistola_gravedad", PistolaGravedadItem::new).properties(p -> p.rarity(Rarity.EPIC)).register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_LARVA = huevo("larva_selenita", EspacioRegistro.LARVA, 0x6E7F9C, 0x7CF7C4);
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_SELENITA = huevo("selenita", EspacioRegistro.SELENITA, 0x3E4A66, 0x49E8C0);
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_REINA = huevo("reina_selenita", EspacioRegistro.REINA, 0x2C2F4C, 0xB06CFF);
+
     // ---------------------------------------------------------------- titanio y helio-3
 
     public static final ItemEntry<Item> TITANIO_BRUTO = VoltajeEspacio.REGISTRATE.item("titanio_bruto", Item::new).register();
@@ -91,6 +120,14 @@ public class EspacioItems {
 
     private static ItemEntry<TrajeEspacialItem> traje(String nombre, ArmorItem.Type tipo) {
         return VoltajeEspacio.REGISTRATE.item(nombre, p -> new TrajeEspacialItem(tipo, p)).properties(p -> p.rarity(Rarity.UNCOMMON)).register();
+    }
+
+    private static ItemEntry<ModuloItem> modulo(String nombre, String para) {
+        return VoltajeEspacio.REGISTRATE.<ModuloItem>item(nombre, p -> new ModuloItem(p, nombre, para)).properties(p -> p.rarity(Rarity.UNCOMMON)).register();
+    }
+
+    private static ItemEntry<DeferredSpawnEggItem> huevo(String bicho, java.util.function.Supplier<? extends net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob>> tipo, int fondo, int manchas) {
+        return VoltajeEspacio.REGISTRATE.<DeferredSpawnEggItem>item(bicho + "_spawn_egg", p -> new DeferredSpawnEggItem(tipo, fondo, manchas, p)).register();
     }
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

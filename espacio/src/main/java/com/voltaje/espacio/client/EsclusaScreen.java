@@ -36,7 +36,7 @@ public class EsclusaScreen extends PantallaEspacial {
 
     @Override
     protected int alto() {
-        return 146;
+        return 164;
     }
 
     @Override
@@ -58,18 +58,21 @@ public class EsclusaScreen extends PantallaEspacial {
             return;
         CompuertaBlockEntity otra = compuerta(c.pareja());
         plano(g, x + 8, y + 24, c, otra);
-        String t = c.ancho() == 0 ? "Haz un rectángulo: 2 a 5 de alto" : otra == null ? "Pon otra compuerta enfrente" : "Esclusa: nunca se abren las dos";
-        g.drawString(font, t, x + 8, y + 70, c.ancho() == 0 ? ROJO : otra == null ? NARANJA : VERDE, false);
-        int w = (W - 16 - 4) / 3;
-        for (int i = 0; i < Modo.values().length; i++)
-            if (boton(g, x + 8 + i * (w + 2), y + 84, w, Modo.values()[i].nombre, c.modo().ordinal() == i, i == 2 ? ROJO : CIAN))
-                mandar(0, i);
+        String t = c.ancho() == 0 ? "Haz un rectángulo: 2 a 5 de alto" : c.modo() == Modo.INTERIOR ? "Puerta entre dos salas con aire" : otra == null ? "Pon otra compuerta enfrente" : "Esclusa: nunca se abren las dos";
+        g.drawString(font, t, x + 8, y + 70, c.ancho() == 0 ? ROJO : otra == null && c.modo() != Modo.INTERIOR ? NARANJA : VERDE, false);
+        int w = (W - 16 - 2) / 2, i = 0;
+        for (Modo m : new Modo[] { Modo.AUTOMATICA, Modo.INTERIOR, Modo.BOTON, Modo.CERRADA }) {
+            if (boton(g, x + 8 + i % 2 * (w + 2), y + 84 + i / 2 * 18, w, m.nombre, c.modo() == m, m == Modo.CERRADA ? ROJO : CIAN))
+                mandar(0, m.ordinal());
+            i++;
+        }
         g.drawString(font, switch (c.modo()) {
             case AUTOMATICA -> "Se abre sola al acercarte";
             case BOTON -> "Clic derecho, botón o redstone";
             case CERRADA -> "No se abre de ninguna manera";
-        }, x + 8, y + 105, GRIS, false);
-        if (boton(g, x + 8, y + 122, W - 16, "Abrir esta compuerta", false, VERDE))
+            case INTERIOR -> "Se abre sola y no espera a otra";
+        }, x + 8, y + 123, GRIS, false);
+        if (boton(g, x + 8, y + 140, W - 16, "Abrir esta compuerta", false, VERDE))
             mandar(1, 0);
     }
 

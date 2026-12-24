@@ -167,7 +167,7 @@ public class TorreCargaBlockEntity extends AparatoBlockEntity implements MenuPro
 
     void nombrePorDefecto(ItemStack s) {
         Component c = s.get(DataComponents.CUSTOM_NAME);
-        String donde = Astro.de(level) == Astro.LUNA ? " lunar" : Astro.de(level) == Astro.MARTE ? " marciana" : " terrestre";
+        String donde = Astro.de(level) == Astro.LUNA ? " lunar" : Astro.de(level) == Astro.MARTE ? " marciana" : Astro.de(level) == Astro.ORBITA ? " orbital" : " terrestre";
         nombrar(c != null ? c.getString() : NOMBRES[level.random.nextInt(NOMBRES.length)] + donde);
         mirarSenal();
     }

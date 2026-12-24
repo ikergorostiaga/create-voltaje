@@ -1,6 +1,7 @@
 package com.voltaje.espacio;
 
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
+import com.voltaje.espacio.alien.CapulloBlockEntity;
 import com.voltaje.espacio.bandera.BanderaBlockEntity;
 import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.esclusa.CompuertaBlockEntity;
@@ -51,6 +52,12 @@ public class EspacioBlockEntities {
             .blockEntity("bandera", BanderaBlockEntity::new)
             .validBlocks(EspacioBlocks.BANDERA)
             .renderer(() -> com.voltaje.espacio.client.BanderaRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<CapulloBlockEntity> CAPULLO = VoltajeEspacio.REGISTRATE
+            .blockEntity("capullo_real", CapulloBlockEntity::new)
+            .validBlocks(EspacioBlocks.CAPULLO)
+            .renderer(() -> com.voltaje.espacio.client.CapulloRenderer::new)
             .register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

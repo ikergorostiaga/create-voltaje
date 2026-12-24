@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/casco_estacion",
+        "weight": 9
+      },
+      {
+        "model": "voltaje_espacio:block/casco_estacion_asidero"
+      },
+      {
+        "model": "voltaje_espacio:block/casco_estacion_registro"
+      }
+    ]
+  }
+}
