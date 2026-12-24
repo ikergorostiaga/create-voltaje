@@ -25,6 +25,7 @@
     "mandos": "voltaje_espacio:block/cohete_mandos",
     "cuero": "voltaje_espacio:block/cohete_asiento",
     "cristal": "voltaje_espacio:block/cohete_cristal",
+    "cristald": "voltaje_espacio:block/cohete_cristal_dentro",
     "luzr": "voltaje_espacio:block/luz_roja"
   },
   "elements": [
@@ -50,7 +51,7 @@
           ]
         },
         "north": {
-          "texture": "#cristal",
+          "texture": "#cristald",
           "uv": [
             0,
             0,
@@ -82,7 +83,7 @@
           ]
         },
         "north": {
-          "texture": "#cristal",
+          "texture": "#cristald",
           "uv": [
             0,
             0,
@@ -123,7 +124,7 @@
           ]
         },
         "west": {
-          "texture": "#cristal",
+          "texture": "#cristald",
           "uv": [
             0,
             0,
@@ -155,7 +156,7 @@
           ]
         },
         "west": {
-          "texture": "#cristal",
+          "texture": "#cristald",
           "uv": [
             0,
             0,
@@ -196,7 +197,7 @@
           ]
         },
         "south": {
-          "texture": "#cristal",
+          "texture": "#cristald",
           "uv": [
             0,
             0,
@@ -228,7 +229,7 @@
           ]
         },
         "south": {
-          "texture": "#cristal",
+          "texture": "#cristald",
           "uv": [
             0,
             0,
@@ -269,7 +270,7 @@
           ]
         },
         "east": {
-          "texture": "#cristal",
+          "texture": "#cristald",
           "uv": [
             0,
             0,
@@ -301,7 +302,7 @@
           ]
         },
         "east": {
-          "texture": "#cristal",
+          "texture": "#cristald",
           "uv": [
             0,
             0,

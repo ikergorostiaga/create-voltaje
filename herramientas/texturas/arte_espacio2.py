@@ -88,8 +88,17 @@ def cristal_cohete():
     return t
 
 
+def cristal_dentro():
+    """Desde el asiento: el mismo tinte, sin los reflejos, para que no estorben."""
+    t = Tex()
+    for y in range(16):
+        for x in range(16):
+            t.px(x, y, (150, 205, 235, 34) if (x + y) % 16 in (5, 6) else (120, 190, 225, 26))
+    return t
+
+
 COH = dict(MAT, chapa='cohete_blanco', roja='cohete_rojo', gris='cohete_gris', cuad='cohete_cuadros', logo='cohete_logo', tob='cohete_tobera', fuego='cohete_fuego', esc='cohete_escotilla',
-           mandos='cohete_mandos', cuero='cohete_asiento', cristal='cohete_cristal', luzr='luz_roja', particle='cohete_blanco')
+           mandos='cohete_mandos', cuero='cohete_asiento', cristal='cohete_cristal', cristald='cohete_cristal_dentro', luzr='luz_roja', particle='cohete_blanco')
 TAN = math.tan(math.pi / 8)
 
 
@@ -147,7 +156,7 @@ def campana(x, z, r0, r1, y0, y1):
 
 def build_cohete():
     save(chapa(BLANCO, 8, 1800), 'cohete_blanco'); save(chapa(RED, 5, 1808), 'cohete_rojo'); save(metal(GRAPH, 5, 1809), 'cohete_gris'); save(cuadros(), 'cohete_cuadros'); save(logo(), 'cohete_logo')
-    save(tobera(), 'cohete_tobera'); save(fuego_dentro(), 'cohete_fuego'); save(escotilla(), 'cohete_escotilla'); save(mandos(), 'cohete_mandos'); save(metal(ORO, 2, 1810), 'cohete_asiento'); save(cristal_cohete(), 'cohete_cristal')
+    save(tobera(), 'cohete_tobera'); save(fuego_dentro(), 'cohete_fuego'); save(escotilla(), 'cohete_escotilla'); save(mandos(), 'cohete_mandos'); save(metal(ORO, 2, 1810), 'cohete_asiento'); save(cristal_cohete(), 'cohete_cristal'); save(cristal_dentro(), 'cohete_cristal_dentro')
     # los motores (de 0 a 20): cinco campanas debajo de una falda, con las tuberías de la gasolina
     els = campana(8, 8, 3.4, 6.2, 0, 8)
     for x in (2, 14):
@@ -182,7 +191,7 @@ def build_cohete():
     for x in (-8.6, 24):
         els += [pieza((x, 27.6, 7.4), (x + 0.6, 29.4, 8.6), '#osc'), pieza((x + 0.1, 29.4, 7.8), (x + 0.5, 32, 8.2), '#acero')]
     modelo('cohete_cabina', COH, els)
-    modelo('cohete_cristal', COH, [dict(e, faces={k: v for k, v in e['faces'].items() if k in LADOS}) for e in anillo(14.7, 8.4, 26, '#cristal', 0.3, dentro='#cristal')], rt='minecraft:translucent')
+    modelo('cohete_cristal', COH, [dict(e, faces={k: v for k, v in e['faces'].items() if k in LADOS}) for e in anillo(14.7, 8.4, 26, '#cristal', 0.3, dentro='#cristald')], rt='minecraft:translucent')
     # la punta: aros cada vez más estrechos, blanca abajo y roja arriba, con su aguja
     els = []
     n, alto = 9, 27

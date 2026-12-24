@@ -25,6 +25,7 @@
     "mandos": "voltaje_espacio:block/cohete_mandos",
     "cuero": "voltaje_espacio:block/cohete_asiento",
     "cristal": "voltaje_espacio:block/cohete_cristal",
+    "cristald": "voltaje_espacio:block/cohete_cristal_dentro",
     "luzr": "voltaje_espacio:block/luz_roja"
   },
   "elements": [
