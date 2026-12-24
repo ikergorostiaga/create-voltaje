@@ -111,6 +111,11 @@ def build_estacion():
     blockstate('casco_estacion', {'variants': {'': [{'model': B('casco_estacion'), 'weight': 9}, {'model': B('casco_estacion_asidero')}, {'model': B('casco_estacion_registro')}]}}); objeto('casco_estacion', 'casco_estacion')
     save(lamina(), 'lamina_dorada'); cubo_entero('lamina_dorada', True)
     con_brillo('puerto_acoplamiento', puerto(), puerto(True))
+    # el anillo, solo por fuera; por los demás lados es casco
+    F = {f: fc('#t' if f == 'north' else '#c', f, uv=[0, 0, 16, 16]) for f in FACES}
+    modelo('puerto_acoplamiento', {'t': 'puerto_acoplamiento', 'c': 'casco_estacion', 'g': 'puerto_acoplamiento_brillo', 'particle': 'casco_estacion'},
+           [box((0, 0, 0), (16, 16, 16), F), box((0, 0, 0), (16, 16, 16), {'north': fc('#g', 'north', uv=[0, 0, 16, 16], glow=True)})])
+    blockstate('puerto_acoplamiento', {'variants': {f'facing={f}': {'model': B('puerto_acoplamiento'), **({'y': g} if g else {})} for f, g in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
     save(viga_tex(), 'viga_estacion'); save(viga_cruz(), 'viga_estacion_cruz')
     els = beams({f: '#v' for f in FACES}, '#v', 2, 0)
     for e in els:
@@ -318,6 +323,60 @@ def build_objetos5():
         item_model(n + '_spawn_egg', {'parent': 'minecraft:item/template_spawn_egg'})
 
 
+# ====================================================================== los módulos, dibujados con sus propias estructuras
+COLORES = {'casco_estacion': '#e9edf2', 'lamina_dorada': '#e2a336', 'panel_base': '#cfd6de', 'cristal_base': '#7fc4ea', 'viga_estacion': '#77828f', 'puerto_acoplamiento': '#f08a2c', 'luz_base': '#fff6cf',
+           'compuerta_esclusa': '#ef8f2a', 'cable_oro': '#b98a2c', 'panel_solar_gigante': '#2f55b8', 'suelo_plataforma': '#4b5462', 'plataforma_lanzamiento': '#f2c02e'}
+
+
+def icono_modulo(nombre):
+    import os
+    import sys
+    from PIL import Image, ImageDraw
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'estructuras'))
+    import estacion
+    e = estacion.Modulo.__new__(estacion.Modulo)
+    hecho = []
+    guardar, estacion.Modulo.guardar = estacion.Modulo.guardar, lambda m: hecho.append(m)
+    getattr(estacion, nombre)()
+    estacion.Modulo.guardar = guardar
+    e = hecho[0]
+    b = {q: v[0].split(':')[1] for q, v in e.b.items()}
+    for (x, y, z), n in list(b.items()):
+        if n == 'panel_solar_gigante':
+            b.update({(x + i, y, z + j): n for i in (-1, 0, 1) for j in (-1, 0, 1)})
+    k, c30 = 16, math.cos(math.pi / 6)
+    pr = lambda x, y, z: ((x - z) * c30 * k + 700, (x + z) * 0.5 * k - y * k + 400)
+    im = Image.new('RGBA', (1400, 1200)); d = ImageDraw.Draw(im)
+    for (x, y, z), n in sorted(b.items(), key=lambda q: sum(q[0])):
+        r, g, a = (int(COLORES.get(n, '#8fae6a')[i:i + 2], 16) for i in (1, 3, 5))
+        f = lambda m: tuple(min(255, int(v * m)) for v in (r, g, a)) + (255,)
+        if (x, y + 1, z) not in b:
+            d.polygon([pr(x, y + 1, z), pr(x + 1, y + 1, z), pr(x + 1, y + 1, z + 1), pr(x, y + 1, z + 1)], fill=f(1.06))
+        if (x + 1, y, z) not in b:
+            d.polygon([pr(x + 1, y, z), pr(x + 1, y + 1, z), pr(x + 1, y + 1, z + 1), pr(x + 1, y, z + 1)], fill=f(0.55))
+        if (x, y, z + 1) not in b:
+            d.polygon([pr(x, y, z + 1), pr(x, y + 1, z + 1), pr(x + 1, y + 1, z + 1), pr(x + 1, y, z + 1)], fill=f(0.8))
+    im = im.crop(im.getbbox())
+    m = 30 / max(im.size)
+    im = im.resize((max(1, round(im.width * m)), max(1, round(im.height * m))), Image.BOX)
+    t = Image.new('RGBA', (32, 32)); t.paste(im, ((32 - im.width) // 2, (32 - im.height) // 2))
+    q = t.load()
+    lleno = {(x, y) for x in range(32) for y in range(32) if q[x, y][3] > 110}
+    for x in range(32):
+        for y in range(32):
+            if (x, y) in lleno:
+                q[x, y] = q[x, y][:3] + (255,)
+            else:
+                # el contorno oscuro de los objetos
+                q[x, y] = (24, 28, 38, 255) if any((x + i, y + j) in lleno for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))) else (0, 0, 0, 0)
+    return t
+
+
+def build_modulos():
+    for n in ('nudo', 'vivienda', 'invernadero', 'solar', 'cupula', 'atraque'):
+        icono_modulo(n).save(f'{px.OUT}/textures/item/modulo_{n}.png'); objeto(f'modulo_{n}')
+
+
 def ver(salida):
     from render import render
     from iconos_vehiculos import colocar
@@ -348,6 +407,6 @@ def ver(salida):
 
 if __name__ == '__main__':
     import sys
-    build_estacion(); build_nido(); build_pistola(); build_objetos5()
+    build_estacion(); build_nido(); build_pistola(); build_objetos5(); build_modulos()
     if len(sys.argv) > 2:
         ver(sys.argv[2])

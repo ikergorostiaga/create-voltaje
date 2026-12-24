@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "QQ",
+    "QQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "voltaje_espacio:quitina"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:bloque_quitina",
+    "count": 1
+  }
+}

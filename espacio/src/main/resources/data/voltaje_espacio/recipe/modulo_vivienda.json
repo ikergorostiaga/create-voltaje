@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BNB",
+    "BMB",
+    "ATA"
+  ],
+  "key": {
+    "B": {
+      "tag": "minecraft:beds"
+    },
+    "N": {
+      "item": "voltaje:nevera"
+    },
+    "M": {
+      "item": "voltaje_espacio:modulo_nudo"
+    },
+    "A": {
+      "item": "minecraft:barrel"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:modulo_vivienda",
+    "count": 1
+  }
+}

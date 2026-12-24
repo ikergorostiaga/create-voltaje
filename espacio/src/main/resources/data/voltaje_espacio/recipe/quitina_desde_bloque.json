@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "voltaje_espacio:bloque_quitina"
+    }
+  ],
+  "result": {
+    "id": "voltaje_espacio:quitina",
+    "count": 4
+  }
+}

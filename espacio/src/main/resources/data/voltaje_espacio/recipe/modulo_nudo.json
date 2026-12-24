@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QPQ",
+    "POP",
+    "QTQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "voltaje_espacio:casco_estacion"
+    },
+    "P": {
+      "item": "voltaje_espacio:puerto_acoplamiento"
+    },
+    "O": {
+      "item": "voltaje_espacio:generador_oxigeno"
+    },
+    "T": {
+      "item": "voltaje_espacio:bloque_titanio"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:modulo_nudo",
+    "count": 1
+  }
+}

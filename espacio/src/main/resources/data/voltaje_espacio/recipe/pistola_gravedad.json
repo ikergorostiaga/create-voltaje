@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TB ",
+    "CRX",
+    " QA"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:ingots/titanium"
+    },
+    "B": {
+      "item": "voltaje_espacio:bioluz"
+    },
+    "C": {
+      "item": "voltaje:electroiman"
+    },
+    "R": {
+      "item": "voltaje_espacio:corazon_reina"
+    },
+    "X": {
+      "item": "voltaje:superordenador"
+    },
+    "Q": {
+      "item": "voltaje_espacio:bloque_quitina"
+    },
+    "A": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:pistola_gravedad",
+    "count": 1
+  }
+}

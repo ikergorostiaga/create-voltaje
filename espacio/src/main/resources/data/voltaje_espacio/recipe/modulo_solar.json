@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SMS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "voltaje:panel_solar_gigante"
+    },
+    "M": {
+      "item": "voltaje_espacio:modulo_nudo"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:modulo_solar",
+    "count": 1
+  }
+}

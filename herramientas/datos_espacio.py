@@ -74,13 +74,15 @@ escribir(f'{MOD}/worldgen/noise_settings/luna.json', {
             si({'type': 'minecraft:steep'}, bloque('piedra_lunar')),
             si({'type': 'minecraft:biome', 'biome_is': [P('mar_lunar')]}, bloque('regolito_oscuro')),
             bloque('regolito'))))})
+# los nidos de las cuevas, y los selenitas que salen de ellos
+SELENITAS = [{'type': P('larva_selenita'), 'weight': 20, 'minCount': 2, 'maxCount': 4}, {'type': P('selenita'), 'weight': 12, 'minCount': 1, 'maxCount': 3}]
 VACIO = {k: [] for k in ('ambient', 'axolotls', 'creature', 'misc', 'monster', 'underground_water_creature', 'water_ambient', 'water_creature')}
-PASOS = [[], [P('roca_suelta')], [P('geoda_helio')], [], [], [], [P('mena_titanio'), P('mena_titanio_honda'), P('mena_hierro_lunar'), P('mena_litio_lunar'), P('hielo_lunar')], [], [], [], []]
+PASOS = [[], [P('roca_suelta')], [P('geoda_helio')], [], [], [], [P('mena_titanio'), P('mena_titanio_honda'), P('mena_hierro_lunar'), P('mena_litio_lunar'), P('hielo_lunar')], [P('nido_selenita')], [], [], []]
 for n in ('mar_lunar', 'tierras_altas'):
     escribir(f'{MOD}/worldgen/biome/{n}.json', {
         'has_precipitation': False, 'temperature': 0.5, 'downfall': 0.0,
         'effects': {'fog_color': 0, 'sky_color': 0, 'water_color': 4159204, 'water_fog_color': 329011},
-        'carvers': {'air': [P('cueva_lunar')]}, 'features': PASOS, 'spawners': VACIO, 'spawn_costs': {}})
+        'carvers': {'air': [P('cueva_lunar')]}, 'features': PASOS, 'spawners': {**VACIO, 'monster': SELENITAS}, 'spawn_costs': {}})
 U = lambda a, b: {'type': 'minecraft:uniform', 'min_inclusive': a, 'max_exclusive': b}
 escribir(f'{MOD}/worldgen/configured_carver/cueva_lunar.json', {'type': 'minecraft:cave', 'config': {
     'probability': 0.13, 'y': {'type': 'minecraft:uniform', 'min_inclusive': {'above_bottom': 8}, 'max_inclusive': {'absolute': 66}},
@@ -134,6 +136,32 @@ escribir(f'{MOD}/worldgen/structure_set/bases_lunares.json', {'structures': [{'s
                                                               'placement': {'type': 'minecraft:random_spread', 'spacing': 18, 'separation': 7, 'salt': 1969072016}})
 etiqueta(f'{MOD}/tags/worldgen/biome/has_structure/base_lunar.json', P('mar_lunar'), P('tierras_altas'))
 etiqueta('voltaje/tags/worldgen/structure/escaner/base_lunar.json', ID, P('colonia_marciana'))
+
+escribir(f'{MOD}/worldgen/configured_feature/nido_selenita.json', {'type': P('nido_selenita'), 'config': {}})
+escribir(f'{MOD}/worldgen/placed_feature/nido_selenita.json', {'feature': P('nido_selenita'), 'placement': [
+    {'type': 'minecraft:count', 'count': 3}, {'type': 'minecraft:in_square'}, {'type': 'minecraft:height_range', 'height': entre(12, 62)}, {'type': 'minecraft:biome'}]})
+# el cráter de la reina: es una hondonada, así que empieza por debajo del suelo (lo hace herramientas/estructuras/crater_reina.py)
+CRATER = P('crater_reina')
+escribir(f'{MOD}/worldgen/template_pool/crater_reina.json', {'fallback': 'minecraft:empty', 'elements': [
+    {'weight': 1, 'element': {'element_type': 'minecraft:single_pool_element', 'location': CRATER, 'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
+escribir(f'{MOD}/worldgen/structure/crater_reina.json', {
+    'type': 'minecraft:jigsaw', 'biomes': f'#{P("has_structure/crater_reina")}', 'step': 'surface_structures', 'spawn_overrides': {}, 'terrain_adaptation': 'none',
+    'start_pool': CRATER, 'size': 1, 'start_height': {'absolute': -14}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG', 'max_distance_from_center': 80, 'use_expansion_hack': False})
+escribir(f'{MOD}/worldgen/structure_set/crateres_reina.json', {'structures': [{'structure': CRATER, 'weight': 1}], 'placement': {
+    'type': 'minecraft:random_spread', 'spacing': 22, 'separation': 9, 'salt': 1902090117, 'exclusion_zone': {'other_set': P('bases_lunares'), 'chunk_count': 4}}})
+etiqueta(f'{MOD}/tags/worldgen/biome/has_structure/crater_reina.json', P('mar_lunar'), P('tierras_altas'))
+etiqueta('voltaje/tags/worldgen/structure/escaner/crater_reina.json', CRATER)
+
+# ------------------------------------------------------------ la órbita: no hay nada, solo la estación (herramientas/estructuras/estacion.py)
+escribir(f'{MOD}/dimension_type/orbita.json', {
+    'ultrawarm': False, 'natural': False, 'piglin_safe': True, 'respawn_anchor_works': False, 'bed_works': True, 'has_raids': False, 'has_skylight': True,
+    'has_ceiling': False, 'coordinate_scale': 1.0, 'ambient_light': 0.08, 'logical_height': 256, 'min_y': 0, 'height': 256,
+    'effects': P('orbita'), 'infiniburn': '#minecraft:infiniburn_overworld', 'monster_spawn_light_level': 0, 'monster_spawn_block_light_limit': 0})
+escribir(f'{MOD}/dimension/orbita.json', {'type': P('orbita'), 'generator': {'type': 'minecraft:flat', 'settings': {
+    'biome': P('orbita'), 'features': False, 'lakes': False, 'layers': [{'block': 'minecraft:air', 'height': 1}], 'structure_overrides': []}}})
+escribir(f'{MOD}/worldgen/biome/orbita.json', {
+    'has_precipitation': False, 'temperature': 0.5, 'downfall': 0.0, 'effects': {'fog_color': 0, 'sky_color': 0, 'water_color': 4159204, 'water_fog_color': 329011},
+    'carvers': {}, 'features': [], 'spawners': VACIO, 'spawn_costs': {}})
 
 # ------------------------------------------------------------ Marte
 escribir(f'{MOD}/dimension_type/marte.json', {
@@ -224,7 +252,7 @@ SOBREVIVE = [{'condition': 'minecraft:survives_explosion'}]
 SEDA = [{'condition': 'minecraft:match_tool', 'predicate': {'predicates': {'minecraft:enchantments': [{'enchantments': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}}]
 SIMPLES = ['regolito', 'regolito_oscuro', 'piedra_lunar', 'ladrillos_lunares', 'escaleras_ladrillos_lunares', 'hielo_lunar', 'roca_helio', 'bloque_titanio', 'panel_base',
            'luz_base', 'cristal_base', 'bandera', 'generador_oxigeno', 'generador_gravedad', 'generador_helio', 'huerto_espacial', 'compuerta_esclusa', 'arena_marciana', 'arena_marciana_oscura', 'roca_marciana', 'roca_marciana_clara', 'roca_marciana_oscura', 'ladrillos_marcianos',
-           'escaleras_ladrillos_marcianos', 'bloque_wolframio']
+           'escaleras_ladrillos_marcianos', 'bloque_wolframio', 'casco_estacion', 'lamina_dorada', 'viga_estacion', 'puerto_acoplamiento', 'resina_alienigena', 'bioluz', 'bloque_quitina']
 
 
 def cosa(n, **mas):
@@ -243,6 +271,15 @@ for n in ('losa_ladrillos_lunares', 'losa_ladrillos_marcianos'):
         {'function': 'minecraft:explosion_decay'}])]}]})
 # el hielo seco, solo con toque de seda: si no, se evapora
 escribir(f'{MOD}/loot_table/blocks/hielo_seco.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [cosa('hielo_seco')], 'conditions': SEDA}]})
+# un huevo suelta gelatina (y lo de dentro, si nadie lo coge con cuidado); el capullo, nada: lo que hay que ganar es la reina
+escribir(f'{MOD}/loot_table/blocks/huevo_alienigena.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:alternatives', 'children': [
+    cosa('huevo_alienigena', conditions=SEDA), cosa('gelatina_lunar')]}]}]})
+escribir(f'{MOD}/loot_table/blocks/capullo_real.json', {'type': 'minecraft:block', 'pools': []})
+MAS = lambda n: {'function': 'minecraft:enchanted_count_increase', 'enchantment': 'minecraft:looting', 'count': {'type': 'minecraft:uniform', 'min': 0, 'max': n}}
+for n, cosas in (('larva_selenita', [('gelatina_lunar', 0, 1)]), ('selenita', [('quitina', 0, 2), ('gelatina_lunar', 0, 1)]),
+                 ('reina_selenita', [('corazon_reina', 1, 1), ('quitina', 14, 22), ('gelatina_lunar', 4, 8), ('helio3', 3, 6), ('minecraft:diamond', 2, 5)])):
+    escribir(f'{MOD}/loot_table/entities/{n}.json', {'type': 'minecraft:entity', 'pools': [
+        {'rolls': 1, 'entries': [cosa(q, functions=[cuantos(a, b)] + ([] if q == 'corazon_reina' else [MAS(1)]))]} for q, a, b in cosas]})
 # la torre de carga es de cuatro bloques: la suelta el de abajo
 escribir(f'{MOD}/loot_table/blocks/torre_carga.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [cosa('torre_carga')], 'conditions': SOBREVIVE + [
     {'condition': 'minecraft:block_state_property', 'block': P('torre_carga'), 'properties': {'parte': '0'}}]}]})
@@ -288,6 +325,22 @@ escribir(f'{MOD}/loot_table/chests/sonda_marciana.json', {'type': 'minecraft:che
     tirada((2, 4), cosa('voltaje:circuito', weight=6, functions=[cuantos(1, 3)]), cosa('minecraft:gold_ingot', weight=5, functions=[cuantos(2, 5)]), cosa('minecraft:redstone', weight=5, functions=[cuantos(4, 12)]),
            cosa('voltaje:bobina_cobre', weight=4, functions=[cuantos(1, 3)]), cosa('voltaje:panel_solar', weight=2), cosa('minecraft:spyglass'))]})
 
+escribir(f'{MOD}/loot_table/chests/nido_selenita.json', {'type': 'minecraft:chest', 'pools': [
+    tirada((2, 4), cosa('quitina', weight=6, functions=[cuantos(2, 6)]), cosa('gelatina_lunar', weight=6, functions=[cuantos(1, 4)]), cosa('titanio_bruto', weight=6, functions=[cuantos(2, 6)]),
+           cosa('helio3', weight=4, functions=[cuantos(1, 3)]), cosa('minecraft:diamond', weight=3, functions=[cuantos(1, 3)]), cosa('voltaje:litio_crudo', weight=4, functions=[cuantos(2, 6)])),
+    tirada((1, 2), cosa('bombona_oxigeno', weight=4, functions=[aire(600)]), cosa('huevo_alienigena', weight=2), cosa('bioluz', weight=3, functions=[cuantos(1, 3)]), cosa('casco_espacial'),
+           cosa('minecraft:golden_apple', weight=2), cosa('minecraft:ancient_debris'))]})
+escribir(f'{MOD}/loot_table/chests/crater_reina.json', {'type': 'minecraft:chest', 'pools': [
+    tirada((3, 5), cosa('lingote_titanio', weight=6, functions=[cuantos(3, 8)]), cosa('helio3', weight=5, functions=[cuantos(2, 6)]), cosa('minecraft:diamond', weight=4, functions=[cuantos(2, 4)]),
+           cosa('quitina', weight=5, functions=[cuantos(4, 9)]), cosa('minecraft:gold_ingot', weight=4, functions=[cuantos(4, 10)]), cosa('voltaje:superordenador', weight=2), cosa('minecraft:ancient_debris', weight=2)),
+    tirada((1, 3), cosa('bombona_oxigeno', weight=4, functions=[aire(600)]), cosa('gelatina_lunar', weight=5, functions=[cuantos(2, 6)]), cosa('minecraft:enchanted_golden_apple'), cosa('minecraft:golden_apple', weight=3))]})
+escribir(f'{MOD}/loot_table/chests/estacion.json', {'type': 'minecraft:chest', 'pools': [
+    tirada((2, 3), cosa('bombona_oxigeno', weight=6, functions=[aire(600)]), cosa('casco_estacion', weight=5, functions=[cuantos(8, 24)]), cosa('puerto_acoplamiento', weight=4, functions=[cuantos(1, 2)]),
+           cosa('cristal_base', weight=4, functions=[cuantos(4, 12)]), cosa('viga_estacion', weight=4, functions=[cuantos(6, 16)]), cosa('modulo_nudo', weight=2), cosa('modulo_cupula')),
+    tirada((2, 4), cosa('lingote_titanio', weight=6, functions=[cuantos(2, 5)]), cosa('voltaje:circuito', weight=6, functions=[cuantos(2, 6)]), cosa('hielo_lunar', weight=6, functions=[cuantos(4, 12)]),
+           cosa('helio3', weight=3, functions=[cuantos(1, 3)]), cosa('voltaje:bateria', weight=2), cosa('minecraft:dried_kelp', weight=4, functions=[cuantos(6, 16)]), cosa('minecraft:cooked_beef', weight=4, functions=[cuantos(3, 8)])),
+    tirada((0, 1), cosa('casco_espacial'), cosa('mochila_espacial', functions=[aire(900)]), cosa('pantalones_espaciales'), cosa('botas_espaciales'), cosa('propulsores_espaciales'), cosa('minecraft:spyglass', weight=3))]})
+
 # ------------------------------------------------------------ etiquetas
 SUELOS = ['regolito', 'regolito_oscuro']
 MENAS = ['mena_titanio', 'mena_hierro_lunar', 'mena_litio_lunar']
@@ -297,7 +350,7 @@ MENAS_M = ['mena_hematites', 'mena_wolframio', 'mena_olivino']
 ROCAS = ['piedra_lunar', 'ladrillos_lunares', 'escaleras_ladrillos_lunares', 'losa_ladrillos_lunares', 'roca_helio', 'cristal_helio', 'roca_meteorito'] + MENAS + ROJAS + MENAS_M + [
     'ladrillos_marcianos', 'escaleras_ladrillos_marcianos', 'losa_ladrillos_marcianos']
 METALES = ['bloque_titanio', 'panel_base', 'luz_base', 'cristal_base', 'bandera', 'generador_oxigeno', 'generador_gravedad', 'generador_helio', 'huerto_espacial', 'compuerta_esclusa',
-           'bloque_wolframio', 'torre_carga']
+           'bloque_wolframio', 'torre_carga', 'casco_estacion', 'lamina_dorada', 'viga_estacion', 'puerto_acoplamiento']
 M = lambda l: [P(n) for n in l]
 etiqueta(f'{MOD}/tags/block/suelo_lunar.json', *M(SUELOS + ['piedra_lunar', 'hielo_lunar'] + MENAS))
 # donde se marcan las pisadas y las ruedas
@@ -316,7 +369,10 @@ etiqueta(f'{MOD}/tags/block/estanco.json', *puede('#c:glass_panes', '#c:chests',
                   'voltaje_defensa:porton_blindado', 'voltaje_defensa:hoja_puente', 'voltaje_defensa:compuerta_silo'))
 etiqueta(f'{MOD}/tags/block/cortina_de_aire.json', *puede('voltaje_defensa:campo_energia'))
 etiqueta(f'{MOD}/tags/block/puertas.json', '#minecraft:doors', '#minecraft:trapdoors', P('compuerta_esclusa'), *puede('voltaje_defensa:porton_blindado'))
-etiqueta('minecraft/tags/block/mineable/pickaxe.json', *M(ROCAS + METALES + ['hielo_lunar', 'hielo_seco']))
+# lo que se quita al abrir el paso a un módulo nuevo de la estación
+etiqueta(f'{MOD}/tags/block/pared_estacion.json', *M(['puerto_acoplamiento', 'casco_estacion', 'lamina_dorada', 'panel_base', 'cristal_base', 'luz_base', 'bloque_titanio']))
+etiqueta('minecraft/tags/block/mineable/pickaxe.json', *M(ROCAS + METALES + ['hielo_lunar', 'hielo_seco', 'bloque_quitina']))
+etiqueta('minecraft/tags/block/mineable/hoe.json', *M(['resina_alienigena', 'bioluz', 'huevo_alienigena', 'capullo_real']))
 etiqueta('minecraft/tags/block/mineable/shovel.json', *M(SUELOS + ARENAS))
 etiqueta('minecraft/tags/block/needs_iron_tool.json', *M(['mena_titanio', 'roca_meteorito', 'bloque_titanio', 'cristal_helio', 'mena_olivino', 'torre_carga']))
 etiqueta('minecraft/tags/block/needs_diamond_tool.json', *M(['mena_wolframio', 'bloque_wolframio']))
@@ -417,6 +473,20 @@ forma('espada_titanio', ['T', 'T', 'S'], PALO, 'equipment')
 forma('hacha_titanio', ['TT', 'TS', ' S'], PALO, 'equipment')
 forma('pala_titanio', ['T', 'S', 'S'], PALO, 'equipment')
 forma('azada_titanio', ['TT', ' S', ' S'], PALO, 'equipment')
+# la estación: todos los módulos salen de un nudo, y cuestan por lo menos lo que llevan dentro
+forma('casco_estacion', ['HWH', 'WQW', 'HWH'], {'H': HIE, 'W': 'minecraft:white_wool', 'Q': 'panel_base'}, 'building', 16)
+forma('lamina_dorada', ['OHO', 'HOH', 'OHO'], {'O': 'minecraft:gold_nugget', 'H': HIE}, 'building', 16)
+forma('viga_estacion', ['HIH', 'I I', 'HIH'], {'H': HIE, 'I': 'minecraft:iron_bars'}, 'building', 8)
+forma('puerto_acoplamiento', ['QCQ', 'CXC', 'QCQ'], {'Q': 'casco_estacion', 'C': 'compuerta_esclusa', 'X': CIR})
+forma('modulo_nudo', ['QPQ', 'POP', 'QTQ'], {'Q': 'casco_estacion', 'P': 'puerto_acoplamiento', 'O': 'generador_oxigeno', 'T': 'bloque_titanio'})
+forma('modulo_vivienda', ['BNB', 'BMB', 'ATA'], {'B': '#minecraft:beds', 'N': 'voltaje:nevera', 'M': 'modulo_nudo', 'A': 'minecraft:barrel', 'T': 'minecraft:crafting_table'})
+forma('modulo_invernadero', ['UGU', 'GMG', 'UGU'], {'U': 'huerto_espacial', 'G': 'cristal_base', 'M': 'modulo_nudo'})
+forma('modulo_solar', ['SSS', 'SMS', 'SSS'], {'S': 'voltaje:panel_solar_gigante', 'M': 'modulo_nudo'})
+forma('modulo_cupula', ['GGG', 'GMG', 'GGG'], {'G': 'cristal_base', 'M': 'modulo_nudo'})
+forma('modulo_atraque', ['SLS', 'SMS', 'SSS'], {'S': 'voltaje:suelo_plataforma', 'L': 'voltaje:plataforma_lanzamiento', 'M': 'modulo_nudo'})
+forma('bloque_quitina', ['QQ', 'QQ'], {'Q': 'quitina'}, 'building')
+receta('quitina_desde_bloque', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I('bloque_quitina')], 'result': {'id': P('quitina'), 'count': 4}})
+forma('pistola_gravedad', ['TB ', 'CRX', ' QA'], {'T': TI, 'B': 'bioluz', 'C': 'voltaje:electroiman', 'R': 'corazon_reina', 'X': 'voltaje:superordenador', 'Q': 'bloque_quitina', 'A': BAT}, 'equipment')
 for metal, ingles in (('titanio', 'titanium'), ('wolframio', 'tungsten')):
     for de, corto in ((f'#c:ores/{ingles}', 'mena'), (f'{metal}_bruto', 'bruto')):
         for tipo, t in (('smelting', 200), ('blasting', 100)):
@@ -458,6 +528,14 @@ LOGROS = [
     ('blindado', 'wolframio', 'casco_espacial', 'challenge', ('Hombre de hierro', 'Man of Tungsten'), ('Blinda las cuatro piezas del traje espacial', 'Plate all four pieces of the space suit'),
      {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': P(i), 'components': {P('blindado'): True}} for i in ('casco_espacial', 'mochila_espacial', 'pantalones_espaciales', 'botas_espaciales')]}}),
     ('colonia', 'marte', 'ladrillos_marcianos', 'goal', ('Los primeros marcianos', 'The First Martians'), ('Entra en la colonia abandonada de Marte', 'Enter the abandoned Mars colony'), ESTAR(COLONIA)),
+    ('orbita', 'luna', 'casco_estacion', 'goal', ('La casa sobre el mundo', 'Home Above the World'), ('Llega a la estación espacial', 'Reach the space station'),
+     {'trigger': 'minecraft:changed_dimension', 'conditions': {'to': P('orbita')}}),
+    ('modulo', 'orbita', 'modulo_nudo', 'task', ('Con vistas', 'Room with a View'), ('Despliega un módulo nuevo en la estación', 'Deploy a new module on the station'), JUEGO),
+    ('salto_orbital', 'orbita', 'minecraft:feather', 'challenge', ('Desde muy arriba', 'The Long Way Down'), ('Salta de la estación y llega vivo a la Tierra', 'Jump off the station and reach the ground alive'), JUEGO),
+    ('selenita', 'luna', 'quitina', 'task', ('No estamos solos', 'We Are Not Alone'), ('Vence a un selenita en las cuevas de la Luna', 'Defeat a selenite in the caves of the Moon'),
+     {'trigger': 'minecraft:player_killed_entity', 'conditions': {'entity': [{'condition': 'minecraft:entity_properties', 'entity': 'this', 'predicate': {'type': P('selenita')}}]}}),
+    ('reina', 'selenita', 'corazon_reina', 'challenge', ('Larga vida a la reina', 'Long Live the Queen'), ('Vence a la reina de los selenitas en su cráter', 'Defeat the selenite queen in her crater'), JUEGO),
+    ('pistola_gravedad', 'reina', 'pistola_gravedad', 'goal', ('Que la fuerza te acompañe', 'Heavy Lifting'), ('Levanta algo con la pistola de gravedad', 'Lift something with the gravity gun'), JUEGO),
 ]
 NOMBRES = {}
 for lid, padre, icono, marco, titulo, desc, criterio in LOGROS:
@@ -509,6 +587,18 @@ for k, v in {
     'item.pantalones_espaciales_blindado': ('Pantalones espaciales blindados', 'Plated Space Leggings'), 'item.botas_espaciales_blindado': ('Botas espaciales blindadas', 'Plated Space Boots'),
     'biome.dunas_marcianas': ('Dunas de Marte', 'Martian Dunes'), 'biome.mesetas_marcianas': ('Mesetas de Marte', 'Martian Mesas'), 'biome.canon_marciano': ('Cañón de Marte', 'Martian Canyon'),
     'biome.volcan_marciano': ('Volcán de Marte', 'Martian Volcano'), 'biome.hielos_marcianos': ('Hielos de Marte', 'Martian Ice Fields'), 'subtitles.viento_marte': ('Sopla el viento de Marte', 'Martian wind howls'),
+    'block.casco_estacion': ('Casco de la estación', 'Station Hull'), 'block.lamina_dorada': ('Lámina dorada', 'Gold Foil'), 'block.viga_estacion': ('Viga de la estación', 'Station Truss'),
+    'block.puerto_acoplamiento': ('Puerto de acoplamiento', 'Docking Port'), 'block.resina_alienigena': ('Resina alienígena', 'Alien Resin'), 'block.bioluz': ('Bioluz', 'Bioluminescent Pod'),
+    'block.bloque_quitina': ('Bloque de quitina', 'Block of Chitin'), 'block.huevo_alienigena': ('Huevo alienígena', 'Alien Egg'), 'block.capullo_real': ('Capullo real', 'Royal Cocoon'),
+    'item.modulo_nudo': ('Módulo: nudo', 'Module: Node'), 'item.modulo_vivienda': ('Módulo: vivienda', 'Module: Quarters'), 'item.modulo_invernadero': ('Módulo: invernadero', 'Module: Greenhouse'),
+    'item.modulo_solar': ('Módulo: paneles solares', 'Module: Solar Wings'), 'item.modulo_cupula': ('Módulo: cúpula', 'Module: Cupola'), 'item.modulo_atraque': ('Módulo: atraque', 'Module: Docking Bay'),
+    'item.quitina': ('Quitina', 'Chitin'), 'item.gelatina_lunar': ('Gelatina lunar', 'Moon Jelly'), 'item.corazon_reina': ('Corazón de la reina', "Queen's Heart"),
+    'item.pistola_gravedad': ('Pistola de gravedad', 'Gravity Gun'), 'item.larva_selenita_spawn_egg': ('Huevo de larva selenita', 'Selenite Larva Spawn Egg'),
+    'item.selenita_spawn_egg': ('Huevo de selenita', 'Selenite Spawn Egg'), 'item.reina_selenita_spawn_egg': ('Huevo de reina selenita', 'Selenite Queen Spawn Egg'),
+    'entity.larva_selenita': ('Larva selenita', 'Selenite Larva'), 'entity.selenita': ('Selenita', 'Selenite'), 'entity.reina_selenita': ('Reina de los selenitas', 'Selenite Queen'),
+    'entity.acido_selenita': ('Ácido', 'Acid'), 'biome.orbita': ('Órbita de la Tierra', 'Earth Orbit'),
+    'subtitles.selenita': ('Chasquea un selenita', 'Selenite clicks'), 'subtitles.selenita_dano': ('Chilla un selenita', 'Selenite shrieks'), 'subtitles.reina_rugido': ('Ruge la reina', 'Selenite queen roars'),
+    'subtitles.escupir': ('Escupen ácido', 'Acid spits'), 'subtitles.rayo_gravedad': ('Zumba una pistola de gravedad', 'Gravity gun hums'), 'subtitles.lanzar_gravedad': ('Dispara una pistola de gravedad', 'Gravity gun launches'),
     'subtitles.compuerta': ('Se mueve una compuerta', 'Airlock door slides'), 'subtitles.propulsor': ('Soplan unos propulsores', 'Thrusters puff'), 'subtitles.rover': ('Zumba un rover', 'Rover hums'),
 }.items():
     tipo, _, resto = k.partition('.')
@@ -558,7 +648,7 @@ INGLES = {
         'They open by themselves when you come close: walk into the chamber',
         'The first one closes, steam comes out, and only then the other one opens. They are never both open',
         'The light above tells you: green, free; amber, wait; red, the other one is open',
-        'Sneak and right-click to choose: opens by itself, only with a click or redstone, or locked']),
+        'Sneak and right-click to choose: opens by itself, only with a click or redstone, locked, or Interior: a plain door between two rooms with air']),
     'huerto_espacial': ('Oxygen from plants with the Space Garden', [
         'Right-click with wheat seeds, carrots, potatoes or beetroot seeds to plant them',
         'With energy and a plant it makes air for 100 blocks of the closed room it is in. It uses no water',

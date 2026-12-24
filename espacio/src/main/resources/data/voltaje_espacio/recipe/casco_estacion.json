@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HWH",
+    "WQW",
+    "HWH"
+  ],
+  "key": {
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "Q": {
+      "item": "voltaje_espacio:panel_base"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:casco_estacion",
+    "count": 16
+  }
+}

@@ -115,5 +115,59 @@
       }
     ],
     "subtitle": "subtitles.voltaje_espacio.viento_marte"
+  },
+  "selenita": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:selenita",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.selenita"
+  },
+  "selenita_dano": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:selenita_dano",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.selenita_dano"
+  },
+  "reina_rugido": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:reina_rugido",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.reina_rugido"
+  },
+  "escupir": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:escupir",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.escupir"
+  },
+  "rayo_gravedad": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:rayo_gravedad",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.rayo_gravedad"
+  },
+  "lanzar_gravedad": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:lanzar_gravedad",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.lanzar_gravedad"
   }
 }

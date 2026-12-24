@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:orbita",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:modulo_nudo"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.modulo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.modulo.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:orbita",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.salto_orbital.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.salto_orbital.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

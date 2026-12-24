@@ -86,7 +86,7 @@ def modelo(ref, donde):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {'escaleras_ladrillos_lunares': 40, 'losa_ladrillos_lunares': 3, 'cristal_helio': 6, 'bandera': 4, 'generador_oxigeno': 2, 'generador_gravedad': 2, 'generador_helio': 2, 'huerto_espacial': 2,
+ESTADOS = {'puerto_acoplamiento': 4, 'escaleras_ladrillos_lunares': 40, 'losa_ladrillos_lunares': 3, 'cristal_helio': 6, 'bandera': 4, 'generador_oxigeno': 2, 'generador_gravedad': 2, 'generador_helio': 2, 'huerto_espacial': 2,
            'escaleras_ladrillos_marcianos': 40, 'losa_ladrillos_marcianos': 3, 'torre_carga': 16}
 for n in sorted(bloques):
     v = cargar(os.path.join(A, 'blockstates', n + '.json')).get('variants', {})
@@ -153,7 +153,7 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-NATURALES = {'regolito', 'regolito_oscuro', 'hielo_lunar', 'mena_titanio', 'mena_hierro_lunar', 'mena_litio_lunar', 'roca_helio', 'cristal_helio', 'roca_meteorito', 'helio3', 'arena_marciana', 'arena_marciana_oscura',
+NATURALES = {'resina_alienigena', 'bioluz', 'huevo_alienigena', 'capullo_real', 'corazon_reina', 'gelatina_lunar', 'quitina', 'regolito', 'regolito_oscuro', 'hielo_lunar', 'mena_titanio', 'mena_hierro_lunar', 'mena_litio_lunar', 'roca_helio', 'cristal_helio', 'roca_meteorito', 'helio3', 'arena_marciana', 'arena_marciana_oscura',
              'roca_marciana_clara', 'hielo_seco', 'mena_hematites', 'mena_wolframio', 'mena_olivino', 'wolframio_bruto', 'olivino'}
 for n in sorted((bloques | objetos) - con_receta - NATURALES):
     err(f'{n} no tiene receta')

@@ -1,0 +1,18 @@
+{
+  "type": "voltaje_espacio:orbita",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "voltaje_espacio:orbita",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 1
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

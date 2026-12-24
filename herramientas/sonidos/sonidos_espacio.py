@@ -186,9 +186,91 @@ def viento_marte():
     return en_bucle(f, 8, 1.5)
 
 
+def chasquidos(t, cuando, tono, dura=0.012, eco=0.35):
+    """Golpes secos de quitina: un ruido cortísimo que resuena en dos cavidades."""
+    x = np.zeros(len(t))
+    for i, c in enumerate(cuando):
+        k = int(c * SR)
+        u = t[:len(t) - k]
+        f = tono * (1 + 0.13 * np.sin(i * 2.4))
+        x[k:] += (paso_alto(ruido(len(u)), 5) * 0.5 * np.exp(-u / dura) + np.sin(2 * np.pi * f * u) * np.exp(-u / (dura * 1.6)) * 0.7
+                  + np.sin(2 * np.pi * f * 2.34 * u) * np.exp(-u / dura) * eco)
+    return x
+
+
+def selenita():
+    """Un chasquido que se acelera y se frena, con un ronroneo húmedo debajo."""
+    t = t_(1.1)
+    cuando, c = [], 0.02
+    for i in range(15):
+        cuando.append(c)
+        c += 0.105 - 0.075 * np.sin(np.pi * i / 14)
+    x = chasquidos(t, cuando, 1150)
+    x += np.sin(2 * np.pi * np.cumsum(140 + 40 * np.sin(2 * np.pi * 2 * t)) / SR) * paso_bajo(np.abs(ruido(len(t))), 40) * 0.8 * np.sin(np.pi * np.clip(t / 1.1, 0, 1)) ** 2
+    return fundido(np.tanh(x * 1.1), 0.002, 0.15)
+
+
+def selenita_dano():
+    """Un chillido que cae, roto, y dos chasquidos."""
+    t = t_(0.6)
+    f = 1900 * np.exp(-t * 2.6) + 420 + 160 * np.sin(2 * np.pi * 38 * t)
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(fase + 1.8 * np.sin(fase * 0.503)) * 0.6 + paso_alto(ruido(len(t)), 5) * 0.22) * np.minimum(1, t * 90) * np.exp(-t * 6)
+    return fundido(np.tanh(x * 1.3 + chasquidos(t, (0.27, 0.34), 900) * 0.6), 0.002, 0.12)
+
+
+def reina_rugido():
+    """Un rugido enorme de insecto: tres gargantas desafinadas, el aire que sale y las guadañas que chocan al final."""
+    t = t_(3.2)
+    n = len(t)
+    e = np.minimum(1, t * 5) * np.clip((3.1 - t) / 1.6, 0, 1) ** 1.3
+    sube = 1 + 0.5 * np.sin(np.pi * np.clip(t / 2.2, 0, 1)) - 0.25 * np.clip(t - 1.6, 0, 9)
+    x = np.zeros(n)
+    for f, a in ((58, 0.8), (87.7, 0.55), (131, 0.4)):
+        fase = 2 * np.pi * np.cumsum(f * sube * (1 + 0.02 * np.sin(2 * np.pi * 5.3 * t + f))) / SR
+        x += np.sin(fase + 2.6 * np.sin(fase * 0.5) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t))) * a
+    chillido = 2 * np.pi * np.cumsum(920 * sube + 90 * np.sin(2 * np.pi * 31 * t)) / SR
+    x += np.sin(chillido + np.sin(chillido * 0.51) * 2) * 0.24 * np.clip(np.sin(np.pi * np.clip(t / 2.4, 0, 1)), 0, 1) ** 2
+    x += marron(n) * 0.9 + paso_alto(ruido(n), 6) * 0.14
+    x = np.tanh(x * 1.5) * e + chasquidos(t, (2.35, 2.47, 2.56, 2.63, 2.7), 640, 0.02) * 0.55
+    return fundido(x, 0.01, 0.3)
+
+
+def escupir():
+    """Una gárgara corta y el escupitajo."""
+    t = t_(0.5)
+    n = len(t)
+    f = 260 + 90 * np.sin(2 * np.pi * 27 * t)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6 * np.exp(-((t - 0.09) / 0.06) ** 2)
+    x += (paso_alto(ruido(n), 4) * 0.6 + paso_bajo(ruido(n), 6) * 0.6) * np.exp(-np.clip(t - 0.17, 0, 9) * 13) * np.clip((t - 0.15) * 60, 0, 1)
+    return fundido(np.tanh(x * 1.3), 0.003, 0.1)
+
+
+def rayo_gravedad():
+    """Lo que zumba el rayo mientras sujeta algo, en bucle: notas muy graves que baten entre ellas y un brillo que da vueltas."""
+    def f(t):
+        x = sum(np.sin(2 * np.pi * g * t + 1.4 * np.sin(2 * np.pi * v * t)) * a for g, v, a in ((55, 1, 0.6), (110.5, 0.5, 0.35), (165, 1.5, 0.22)))
+        x += np.sin(2 * np.pi * 880 * t + 5 * np.sin(2 * np.pi * 2 * t)) * 0.06 * (0.5 + 0.5 * np.sin(2 * np.pi * 4 * t))
+        return np.tanh(x + paso_bajo(ruido(len(t)), 14) * 0.18)
+    return en_bucle(f, 2, 0.5)
+
+
+def lanzar_gravedad():
+    """El empujón: el rayo se encoge hacia agudo y suelta un golpe hondo que se aleja."""
+    t = t_(1.1)
+    n = len(t)
+    carga = np.sin(2 * np.pi * np.cumsum(180 + 2400 * np.clip(t / 0.12, 0, 1) ** 2) / SR) * 0.35 * np.clip((0.14 - t) * 30, 0, 1)
+    u = np.clip(t - 0.12, 0, 9)
+    golpe = np.sin(2 * np.pi * np.cumsum(40 + 260 * np.exp(-u * 16)) / SR) * np.exp(-u * 5) * (t > 0.12)
+    aire_ = paso_bajo(ruido(n), 5) * np.exp(-u * 9) * (t > 0.12) * 0.8
+    cola = np.sin(2 * np.pi * np.cumsum(620 * np.exp(-u * 1.6) + 60) / SR + 2 * np.sin(2 * np.pi * 9 * t)) * np.exp(-u * 4) * 0.16 * (t > 0.12)
+    return fundido(np.tanh((carga + golpe + aire_ + cola) * 1.3), 0.004, 0.25)
+
+
 LISTA = {'despegue': (despegue, 96), 'motor_cohete': (motor_cohete, 80), 'aterrizaje': (aterrizaje, 48), 'cuenta_cohete': (cuenta_cohete, 32), 'aire': (aire, 16), 'poco_aire': (poco_aire, 16),
          'gravedad': (gravedad, 16), 'helio': (helio, 16), 'meteorito': (meteorito, 24), 'compuerta': (compuerta, 20), 'propulsor': (propulsor, 20), 'rover': (rover, 32),
-         'viento_marte': (viento_marte, 16)}
+         'viento_marte': (viento_marte, 16), 'selenita': (selenita, 16), 'selenita_dano': (selenita_dano, 16), 'reina_rugido': (reina_rugido, 64), 'escupir': (escupir, 20),
+         'rayo_gravedad': (rayo_gravedad, 16), 'lanzar_gravedad': (lanzar_gravedad, 32)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

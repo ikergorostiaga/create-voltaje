@@ -1,0 +1,11 @@
+{
+  "values": [
+    "voltaje_espacio:puerto_acoplamiento",
+    "voltaje_espacio:casco_estacion",
+    "voltaje_espacio:lamina_dorada",
+    "voltaje_espacio:panel_base",
+    "voltaje_espacio:cristal_base",
+    "voltaje_espacio:luz_base",
+    "voltaje_espacio:bloque_titanio"
+  ]
+}

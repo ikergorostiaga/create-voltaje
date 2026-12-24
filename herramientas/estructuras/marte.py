@@ -247,5 +247,6 @@ def sonda():
     e.guardar()
 
 
-colonia()
-sonda()
+if __name__ == '__main__':
+    colonia()
+    sonda()

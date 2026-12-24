@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "voltaje_espacio:block/puerto_acoplamiento"
+    },
+    "facing=east": {
+      "model": "voltaje_espacio:block/puerto_acoplamiento",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje_espacio:block/puerto_acoplamiento",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje_espacio:block/puerto_acoplamiento",
+      "y": 270
     }
   }
 }

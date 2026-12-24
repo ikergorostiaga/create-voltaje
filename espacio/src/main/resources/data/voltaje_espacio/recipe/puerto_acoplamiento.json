@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QCQ",
+    "CXC",
+    "QCQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "voltaje_espacio:casco_estacion"
+    },
+    "C": {
+      "item": "voltaje_espacio:compuerta_esclusa"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:puerto_acoplamiento",
+    "count": 1
+  }
+}

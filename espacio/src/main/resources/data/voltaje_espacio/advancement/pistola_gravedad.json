@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:reina",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:pistola_gravedad"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.pistola_gravedad.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.pistola_gravedad.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

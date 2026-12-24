@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:selenita",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:corazon_reina"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.reina.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.reina.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

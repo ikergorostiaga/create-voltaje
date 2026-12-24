@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "SMS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "voltaje:suelo_plataforma"
+    },
+    "L": {
+      "item": "voltaje:plataforma_lanzamiento"
+    },
+    "M": {
+      "item": "voltaje_espacio:modulo_nudo"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:modulo_atraque",
+    "count": 1
+  }
+}

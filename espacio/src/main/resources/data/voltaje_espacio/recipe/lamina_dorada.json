@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "OHO",
+    "HOH",
+    "OHO"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:gold_nugget"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:lamina_dorada",
+    "count": 16
+  }
+}

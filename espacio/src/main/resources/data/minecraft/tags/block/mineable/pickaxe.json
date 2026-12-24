@@ -31,7 +31,12 @@
     "voltaje_espacio:compuerta_esclusa",
     "voltaje_espacio:bloque_wolframio",
     "voltaje_espacio:torre_carga",
+    "voltaje_espacio:casco_estacion",
+    "voltaje_espacio:lamina_dorada",
+    "voltaje_espacio:viga_estacion",
+    "voltaje_espacio:puerto_acoplamiento",
     "voltaje_espacio:hielo_lunar",
-    "voltaje_espacio:hielo_seco"
+    "voltaje_espacio:hielo_seco",
+    "voltaje_espacio:bloque_quitina"
   ]
 }

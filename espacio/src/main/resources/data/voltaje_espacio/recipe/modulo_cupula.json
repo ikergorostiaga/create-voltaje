@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GMG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "voltaje_espacio:cristal_base"
+    },
+    "M": {
+      "item": "voltaje_espacio:modulo_nudo"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:modulo_cupula",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "UGU",
+    "GMG",
+    "UGU"
+  ],
+  "key": {
+    "U": {
+      "item": "voltaje_espacio:huerto_espacial"
+    },
+    "G": {
+      "item": "voltaje_espacio:cristal_base"
+    },
+    "M": {
+      "item": "voltaje_espacio:modulo_nudo"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:modulo_invernadero",
+    "count": 1
+  }
+}

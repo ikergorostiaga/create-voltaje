@@ -391,7 +391,7 @@ public class EspacioPonderScenes {
         scene.world().modifyEntity(quien, Entity::discard);
         compuerta(scene, otra, false, CompuertaBlockEntity.LIBRE);
         texto(scene, "La luz de encima te dice cómo está: verde, libre; ámbar, espera; roja, la otra está abierta", util.vector().of(2.5, 3.8, 0), true);
-        texto(scene, "Agachado y clic derecho eliges: que se abra sola, solo con un clic o con redstone, o cerrada con llave", puerta, false);
+        texto(scene, "Agachado y clic derecho eliges: que se abra sola, solo con un clic o con redstone, con llave, o Interior: una puerta normal entre dos salas con aire", puerta, false);
     }
 
     private static void compuerta(CreateSceneBuilder scene, BlockPos esquina, boolean abierta, int luz) {

@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "voltaje_espacio:crater_reina",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 9,
+    "salt": 1902090117,
+    "exclusion_zone": {
+      "other_set": "voltaje_espacio:bases_lunares",
+      "chunk_count": 4
+    }
+  }
+}

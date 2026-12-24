@@ -31,7 +31,9 @@
       "voltaje_espacio:mena_litio_lunar",
       "voltaje_espacio:hielo_lunar"
     ],
-    [],
+    [
+      "voltaje_espacio:nido_selenita"
+    ],
     [],
     [],
     []
@@ -41,7 +43,20 @@
     "axolotls": [],
     "creature": [],
     "misc": [],
-    "monster": [],
+    "monster": [
+      {
+        "type": "voltaje_espacio:larva_selenita",
+        "weight": 20,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "voltaje_espacio:selenita",
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
