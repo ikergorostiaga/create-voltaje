@@ -182,7 +182,7 @@ public class EspacioPonderScenes {
     public static void oxigeno(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = empezar(builder);
         scene.title("generador_oxigeno", "Respirar en la base con el Generador de oxígeno");
-        scene.scaleSceneView(0.8f);
+        scene.scaleSceneView(0.95f);
         scene.world().showSection(util.select().layer(0), Direction.UP);
         scene.idle(10);
         BlockPos gen = util.grid().at(2, 1, 3), puerta = util.grid().at(1, 1, 0);
@@ -217,7 +217,7 @@ public class EspacioPonderScenes {
         texto(scene, "Las habitaciones unidas por puertas cerradas cuentan juntas. Los cables y los tubos pueden cruzar las paredes", util.vector().of(1.5, 2.5, 0.5), false);
         // se abre la puerta
         scene.world().modifyBlocks(util.select().fromTo(puerta, puerta.above()), st -> st.setValue(DoorBlock.OPEN, true), false);
-        particulas(scene, util.vector().of(1.5, 2, 0.3), ParticleTypes.CLOUD, new Vec3(0, 0.05, -0.25), 2, 70);
+        particulas(scene, util.vector().of(1.5, 2, 0.3), ParticleTypes.CLOUD, new Vec3(0, 0.04, -0.14), 1.5f, 70);
         texto(scene, "Si dejas abierta una puerta al exterior, o hay un agujero, el aire se escapa en 10 segundos. Dos puertas seguidas hacen de esclusa", util.vector().of(1.5, 2.5, 0.5), true);
         scene.world().modifyBlocks(util.select().fromTo(puerta, puerta.above()), st -> st.setValue(DoorBlock.OPEN, false), false);
         texto(scene, "Su pantalla dice cuántos bloques hay que llenar, cuántos generadores faltan y por dónde se escapa el aire", arriba, true);

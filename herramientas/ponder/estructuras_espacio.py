@@ -32,14 +32,10 @@ pista = {(x, 1, z): ('voltaje:suelo_plataforma', {'parte': '64'}) for x in (1, 2
 pista[(2, 1, 2)] = ('voltaje:plataforma_lanzamiento', {'formado': 'false'})
 e10.build('cohete_lunar', 12, {**pista, **AIRE(12)})
 e10.build('traje_espacial', 4, {**LUNA, **AIRE(4)})
-# una habitación de cristal con el marco de paneles y una puerta de hierro
-sala = {}
-for x in range(5):
-    for z in range(5):
-        for y in range(1, 5):
-            lados = (x in (0, 4)) + (z in (0, 4)) + (y == 4)
-            if lados:
-                sala[(x, y, z)] = e('panel_base' if lados > 1 or y == 1 else 'cristal_base')
+# una habitación con las paredes de atrás de paneles, y las de delante (norte y oeste, donde mira la cámara) y el techo de
+# cristal para que se vea dentro. Con una puerta de hierro
+sala = {(x, y, z): e('panel_base' if y < 4 and (x == 4 or z == 4) and not (y == 2 and 0 < x + z - 4 < 4) else 'cristal_base')
+        for x in range(5) for z in range(5) for y in range(1, 5) if x in (0, 4) or z in (0, 4) or y == 4}
 for y, mitad in ((1, 'lower'), (2, 'upper')):
     sala[(1, y, 0)] = ('minecraft:iron_door', {'facing': 'south', 'half': mitad, 'hinge': 'left', 'open': 'false', 'powered': 'false'})
 e10.build('generador_oxigeno', 6, {**LUNA, **sala, (2, 1, 3): maquina('generador_oxigeno'), (3, 1, 3): bat('west'), **AIRE(6)})

@@ -312,7 +312,7 @@ public class GeneradorOxigenoBlockEntity extends AparatoBlockEntity {
         RandomSource azar = level.random;
         if (cerrada && visible && ticks % 10 == 0)
             mirarBorde();
-        if (ticks % 6 == 0)
+        if (ticks % 12 == 0)
             level.addParticle(ParticleTypes.CLOUD, worldPosition.getX() + 0.3 + azar.nextDouble() * 0.4, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.3 + azar.nextDouble() * 0.4,
                     (azar.nextDouble() - 0.5) * 0.04, 0.06, (azar.nextDouble() - 0.5) * 0.04);
         if (cerrada && visible && caja != null)
