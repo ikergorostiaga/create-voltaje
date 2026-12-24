@@ -30,4 +30,5 @@ data merge block -30 -60 20 {Energia:200000,Modo:2,Radio:7}
 execute in voltaje_espacio:luna positioned 40 0 40 positioned over motion_blocking run function escena:maquinas
 execute in voltaje_espacio:luna run place structure voltaje_espacio:base_lunar -40 0 40
 execute in voltaje_espacio:luna run place feature voltaje_espacio:geoda_helio 60 40 -40
+execute in voltaje_espacio:luna positioned 10 0 -60 positioned over motion_blocking run function escena:sala
 say MONTADO

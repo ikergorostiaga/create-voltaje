@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in luna|cohete|aparatos|ponder_espacio) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in luna|cohete|aparatos|sala|ponder_espacio) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -25,6 +25,8 @@ case $PARTE in
   luna) PRIMERA=120; LISTA="$(seq 120 130)" ;;
   cohete) PRIMERA=131; LISTA="$(seq 131 135)" ;;
   aparatos) PRIMERA=136; LISTA="$(seq 136 145)" ;;
+  # la habitación que se llena de aire, y su escena de Ponder
+  sala) PRIMERA=160; LISTA="$(seq 160 168)" ;;
   ponder_espacio) PRIMERA=150; LISTA=150 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
@@ -220,6 +222,18 @@ for n in $LISTA; do
       xdotool mousemove 816 152 click 1; sleep 0.8
       for t in 0 1 2 3 4; do xdotool mousemove $((472 + t * 54)) 205 click 1; sleep 0.8; foto "${N}_${h}_$t"; done
     done; cerrar
+  elif [ $n -eq 160 ]; then
+    # recién llegado a la Luna: hay que dejar que la cargue
+    sleep 8; foto "$N"; sleep 1; foto "${N}b"
+  elif [ $n -eq 161 ] || [ $n -eq 163 ]; then
+    xdotool click 3; sleep 1.5; foto "$N"; cerrar
+  elif [ $n -eq 164 ]; then
+    rafaga 20 0.4
+  elif [ $n -eq 165 ]; then
+    # la pantalla mientras se abre la puerta: llena, escapándose y vacía
+    xdotool click 3; rafaga 12 2; cerrar
+  elif [ $n -eq 168 ]; then
+    inventario; xdotool mousemove 497 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w; rafaga 32 1.8
   elif [ $n -eq 150 ]; then
     for k in 0 1 2 3 4 5; do
       inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
