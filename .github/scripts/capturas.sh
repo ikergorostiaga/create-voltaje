@@ -84,7 +84,8 @@ for i in $(seq 1 24); do
   esperar "ESCENA $PRIMERA\$" 20 && break
   foto "00_cargando"
   # con una dimensión nueva, la primera vez avisa de que son ajustes experimentales: "¡Sé lo que estoy haciendo!"
-  grep -q 'joined the game' cliente.log || xdotool mousemove 799 330 click 1
+  # (moviendo antes el ratón: si ya estaba ahí, el juego no se entera de dónde está)
+  grep -q 'joined the game' cliente.log || { xdotool mousemove 300 500; sleep 0.3; xdotool mousemove 799 330; sleep 0.3; xdotool click 1; }
   kill -0 $PID 2>/dev/null || break
 done
 # las pantallas y Ponder van al final

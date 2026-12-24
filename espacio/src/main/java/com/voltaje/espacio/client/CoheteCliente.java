@@ -34,7 +34,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 @EventBusSubscriber(modid = VoltajeEspacio.MOD_ID, value = Dist.CLIENT)
 public final class CoheteCliente {
 
-    private static boolean saltaba = true;
+    /** Si la tecla de saltar ya cuenta: antes hay que haberla soltado dentro del cohete. */
+    private static boolean lista = false;
     /** La cámara que tenía antes de subir, para dejarla igual al bajar. */
     private static CameraType antes = null;
     private static CoheteLunarEntity ultimo;
@@ -59,7 +60,7 @@ public final class CoheteCliente {
         float quiere = c != null && c.estado() == CoheteLunarEntity.SUBIENDO ? (float) Mth.clamp((c.getY() - 350) / 70, 0, 1) : 0;
         negro = quiere > negro ? quiere : Math.max(quiere, negro - 0.035f);
         if (c == null) {
-            saltaba = true;
+            lista = false;
             // al cambiar de mundo se queda un momento sin cohete: la cámara no se toca hasta estar seguros
             if (antes != null && (ultimo == null || !ultimo.vuela())) {
                 mc.options.setCameraType(antes);
@@ -73,10 +74,16 @@ public final class CoheteCliente {
             if (antes.isFirstPerson())
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         }
-        boolean salta = mc.screen == null && mc.options.keyJump.isDown();
-        if (salta && !saltaba && c.estado() == CoheteLunarEntity.TIERRA)
+        // se cuentan las pulsaciones, para que valga también un toque muy corto
+        boolean pulsada = false;
+        while (mc.options.keyJump.consumeClick())
+            pulsada = true;
+        if (c.estado() != CoheteLunarEntity.TIERRA)
+            lista = false;
+        else if (!lista)
+            lista = !mc.options.keyJump.isDown();
+        else if (pulsada && mc.screen == null)
             PacketDistributor.sendToServer(new Red.Despegue(c.getId()));
-        saltaba = salta;
     }
 
     @SubscribeEvent

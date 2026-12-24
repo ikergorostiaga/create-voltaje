@@ -54,6 +54,13 @@ def cubo_entero(nombre, giros=False, rt=None):
     objeto(nombre, nombre)
 
 
+def suelo_variado(nombre, liso, marcado):
+    """Casi siempre liso y, de vez en cuando, un bloque con hoyitos: si los llevan todos, se ve la cuadrícula."""
+    save(liso, nombre); save(marcado, nombre + '_hoyos'); cubo_entero(nombre)
+    model(nombre + '_hoyos', {'parent': 'minecraft:block/cube_all', 'textures': {'all': V(nombre + '_hoyos')}})
+    blockstate(nombre, {'variants': {'': [{'model': B(m), 'weight': p, **({'y': y} if y else {})} for m, p in ((nombre, 7), (nombre + '_hoyos', 1)) for y in (0, 90, 180, 270)]}})
+
+
 # ====================================================================== el suelo
 def polvo(r, base, seed, crater=None):
     """Polvo fino con piedrecitas y, si se pide, un crater pequeño."""
@@ -202,8 +209,8 @@ def con_brillo(nombre, base, glow, anim=None):
 
 
 def build_suelo():
-    save(polvo(LUNA, 8, 1701, ((11, 5, 2.6), (4, 11, 1.8))), 'regolito'); cubo_entero('regolito', True)
-    save(polvo(LUNA, 4, 1702, ((5, 5, 2.4), (12, 12, 1.7))), 'regolito_oscuro'); cubo_entero('regolito_oscuro', True)
+    suelo_variado('regolito', polvo(LUNA, 8, 1701), polvo(LUNA, 8, 1703, ((10, 6, 3.1), (3, 12, 1.6))))
+    suelo_variado('regolito_oscuro', polvo(LUNA, 4, 1702), polvo(LUNA, 4, 1704, ((6, 6, 2.9), (13, 13, 1.6))))
     save(piedra(1700), 'piedra_lunar'); cubo_entero('piedra_lunar', True)
     save(ladrillos(), 'ladrillos_lunares'); cubo_entero('ladrillos_lunares')
     for n, r in (('mena_titanio', TITANIO), ('mena_hierro_lunar', HIERRO), ('mena_litio_lunar', LITIO)):

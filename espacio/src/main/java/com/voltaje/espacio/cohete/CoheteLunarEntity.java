@@ -482,7 +482,7 @@ public class CoheteLunarEntity extends Entity {
     /** Se baja por la escalerilla: al lado del cohete, en el suelo. */
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity e) {
-        for (double r : new double[] { 1.9, 2.6 })
+        for (double r : new double[] { 2.8, 2.1 })
             for (int i = 0; i < 8; i++) {
                 Vec3 lado = new Vec3(0, 0, r).yRot(-(getYRot() + i * 45) * Mth.DEG_TO_RAD);
                 for (int y = 1; y >= -3; y--) {
