@@ -18,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -26,6 +27,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
@@ -96,8 +98,17 @@ public final class Estacion {
             hechas++;
             if (hechas < largo)
                 return false;
+            camas();
             abrir();
             return true;
+        }
+
+        /** Cada cama ocupa dos rebanadas, y media cama sola se rompe: se ponen al final, las dos mitades a la vez. */
+        private void camas() {
+            for (Block cama : BuiltInRegistries.BLOCK)
+                if (cama instanceof BedBlock)
+                    for (StructureTemplate.StructureBlockInfo b : que.filterBlocks(origen, ajustes, cama))
+                        level.setBlock(b.pos(), b.state(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
         }
 
         /** Con todo puesto, el puerto y la pared de alrededor dejan paso: la compuerta del módulo cierra el hueco. */

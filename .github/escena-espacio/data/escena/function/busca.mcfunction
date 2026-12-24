@@ -1,120 +1,120 @@
-execute if block -10 20 -20 voltaje_espacio:capullo_real run summon marker -10 20 -20 {Tags:["capullo"]}
-execute if block -10 21 -20 voltaje_espacio:capullo_real run summon marker -10 21 -20 {Tags:["capullo"]}
-execute if block -10 22 -20 voltaje_espacio:capullo_real run summon marker -10 22 -20 {Tags:["capullo"]}
-execute if block -10 23 -20 voltaje_espacio:capullo_real run summon marker -10 23 -20 {Tags:["capullo"]}
-execute if block -10 24 -20 voltaje_espacio:capullo_real run summon marker -10 24 -20 {Tags:["capullo"]}
-execute if block -10 25 -20 voltaje_espacio:capullo_real run summon marker -10 25 -20 {Tags:["capullo"]}
-execute if block -10 26 -20 voltaje_espacio:capullo_real run summon marker -10 26 -20 {Tags:["capullo"]}
-execute if block -10 27 -20 voltaje_espacio:capullo_real run summon marker -10 27 -20 {Tags:["capullo"]}
-execute if block -10 28 -20 voltaje_espacio:capullo_real run summon marker -10 28 -20 {Tags:["capullo"]}
-execute if block -10 29 -20 voltaje_espacio:capullo_real run summon marker -10 29 -20 {Tags:["capullo"]}
-execute if block -10 30 -20 voltaje_espacio:capullo_real run summon marker -10 30 -20 {Tags:["capullo"]}
-execute if block -10 31 -20 voltaje_espacio:capullo_real run summon marker -10 31 -20 {Tags:["capullo"]}
-execute if block -10 32 -20 voltaje_espacio:capullo_real run summon marker -10 32 -20 {Tags:["capullo"]}
-execute if block -10 33 -20 voltaje_espacio:capullo_real run summon marker -10 33 -20 {Tags:["capullo"]}
-execute if block -10 34 -20 voltaje_espacio:capullo_real run summon marker -10 34 -20 {Tags:["capullo"]}
-execute if block -10 35 -20 voltaje_espacio:capullo_real run summon marker -10 35 -20 {Tags:["capullo"]}
-execute if block -10 36 -20 voltaje_espacio:capullo_real run summon marker -10 36 -20 {Tags:["capullo"]}
-execute if block -10 37 -20 voltaje_espacio:capullo_real run summon marker -10 37 -20 {Tags:["capullo"]}
-execute if block -10 38 -20 voltaje_espacio:capullo_real run summon marker -10 38 -20 {Tags:["capullo"]}
-execute if block -10 39 -20 voltaje_espacio:capullo_real run summon marker -10 39 -20 {Tags:["capullo"]}
-execute if block -10 40 -20 voltaje_espacio:capullo_real run summon marker -10 40 -20 {Tags:["capullo"]}
-execute if block -10 41 -20 voltaje_espacio:capullo_real run summon marker -10 41 -20 {Tags:["capullo"]}
-execute if block -10 42 -20 voltaje_espacio:capullo_real run summon marker -10 42 -20 {Tags:["capullo"]}
-execute if block -10 43 -20 voltaje_espacio:capullo_real run summon marker -10 43 -20 {Tags:["capullo"]}
-execute if block -10 44 -20 voltaje_espacio:capullo_real run summon marker -10 44 -20 {Tags:["capullo"]}
-execute if block -10 45 -20 voltaje_espacio:capullo_real run summon marker -10 45 -20 {Tags:["capullo"]}
-execute if block -10 46 -20 voltaje_espacio:capullo_real run summon marker -10 46 -20 {Tags:["capullo"]}
-execute if block -10 47 -20 voltaje_espacio:capullo_real run summon marker -10 47 -20 {Tags:["capullo"]}
-execute if block -10 48 -20 voltaje_espacio:capullo_real run summon marker -10 48 -20 {Tags:["capullo"]}
-execute if block -10 49 -20 voltaje_espacio:capullo_real run summon marker -10 49 -20 {Tags:["capullo"]}
-execute if block -10 50 -20 voltaje_espacio:capullo_real run summon marker -10 50 -20 {Tags:["capullo"]}
-execute if block -10 51 -20 voltaje_espacio:capullo_real run summon marker -10 51 -20 {Tags:["capullo"]}
-execute if block -10 52 -20 voltaje_espacio:capullo_real run summon marker -10 52 -20 {Tags:["capullo"]}
-execute if block -10 53 -20 voltaje_espacio:capullo_real run summon marker -10 53 -20 {Tags:["capullo"]}
-execute if block -10 54 -20 voltaje_espacio:capullo_real run summon marker -10 54 -20 {Tags:["capullo"]}
-execute if block -10 55 -20 voltaje_espacio:capullo_real run summon marker -10 55 -20 {Tags:["capullo"]}
-execute if block -10 56 -20 voltaje_espacio:capullo_real run summon marker -10 56 -20 {Tags:["capullo"]}
-execute if block -10 57 -20 voltaje_espacio:capullo_real run summon marker -10 57 -20 {Tags:["capullo"]}
-execute if block -10 58 -20 voltaje_espacio:capullo_real run summon marker -10 58 -20 {Tags:["capullo"]}
-execute if block -10 59 -20 voltaje_espacio:capullo_real run summon marker -10 59 -20 {Tags:["capullo"]}
-execute if block -10 60 -20 voltaje_espacio:capullo_real run summon marker -10 60 -20 {Tags:["capullo"]}
-execute if block -10 61 -20 voltaje_espacio:capullo_real run summon marker -10 61 -20 {Tags:["capullo"]}
-execute if block -10 62 -20 voltaje_espacio:capullo_real run summon marker -10 62 -20 {Tags:["capullo"]}
-execute if block -10 63 -20 voltaje_espacio:capullo_real run summon marker -10 63 -20 {Tags:["capullo"]}
-execute if block -10 64 -20 voltaje_espacio:capullo_real run summon marker -10 64 -20 {Tags:["capullo"]}
-execute if block -10 65 -20 voltaje_espacio:capullo_real run summon marker -10 65 -20 {Tags:["capullo"]}
-execute if block -10 66 -20 voltaje_espacio:capullo_real run summon marker -10 66 -20 {Tags:["capullo"]}
-execute if block -10 67 -20 voltaje_espacio:capullo_real run summon marker -10 67 -20 {Tags:["capullo"]}
-execute if block -10 68 -20 voltaje_espacio:capullo_real run summon marker -10 68 -20 {Tags:["capullo"]}
-execute if block -10 69 -20 voltaje_espacio:capullo_real run summon marker -10 69 -20 {Tags:["capullo"]}
-execute if block -10 70 -20 voltaje_espacio:capullo_real run summon marker -10 70 -20 {Tags:["capullo"]}
-execute if block -10 71 -20 voltaje_espacio:capullo_real run summon marker -10 71 -20 {Tags:["capullo"]}
-execute if block -10 72 -20 voltaje_espacio:capullo_real run summon marker -10 72 -20 {Tags:["capullo"]}
-execute if block -10 73 -20 voltaje_espacio:capullo_real run summon marker -10 73 -20 {Tags:["capullo"]}
-execute if block -10 74 -20 voltaje_espacio:capullo_real run summon marker -10 74 -20 {Tags:["capullo"]}
-execute if block -10 75 -20 voltaje_espacio:capullo_real run summon marker -10 75 -20 {Tags:["capullo"]}
-execute if block -10 76 -20 voltaje_espacio:capullo_real run summon marker -10 76 -20 {Tags:["capullo"]}
-execute if block -10 77 -20 voltaje_espacio:capullo_real run summon marker -10 77 -20 {Tags:["capullo"]}
-execute if block -10 78 -20 voltaje_espacio:capullo_real run summon marker -10 78 -20 {Tags:["capullo"]}
-execute if block -10 79 -20 voltaje_espacio:capullo_real run summon marker -10 79 -20 {Tags:["capullo"]}
-execute if block -10 80 -20 voltaje_espacio:capullo_real run summon marker -10 80 -20 {Tags:["capullo"]}
-execute if block -10 81 -20 voltaje_espacio:capullo_real run summon marker -10 81 -20 {Tags:["capullo"]}
-execute if block -10 82 -20 voltaje_espacio:capullo_real run summon marker -10 82 -20 {Tags:["capullo"]}
-execute if block -10 83 -20 voltaje_espacio:capullo_real run summon marker -10 83 -20 {Tags:["capullo"]}
-execute if block -10 84 -20 voltaje_espacio:capullo_real run summon marker -10 84 -20 {Tags:["capullo"]}
-execute if block -10 85 -20 voltaje_espacio:capullo_real run summon marker -10 85 -20 {Tags:["capullo"]}
-execute if block -10 86 -20 voltaje_espacio:capullo_real run summon marker -10 86 -20 {Tags:["capullo"]}
-execute if block -10 87 -20 voltaje_espacio:capullo_real run summon marker -10 87 -20 {Tags:["capullo"]}
-execute if block -10 88 -20 voltaje_espacio:capullo_real run summon marker -10 88 -20 {Tags:["capullo"]}
-execute if block -10 89 -20 voltaje_espacio:capullo_real run summon marker -10 89 -20 {Tags:["capullo"]}
-execute if block -10 90 -20 voltaje_espacio:capullo_real run summon marker -10 90 -20 {Tags:["capullo"]}
-execute if block -10 91 -20 voltaje_espacio:capullo_real run summon marker -10 91 -20 {Tags:["capullo"]}
-execute if block -10 92 -20 voltaje_espacio:capullo_real run summon marker -10 92 -20 {Tags:["capullo"]}
-execute if block -10 93 -20 voltaje_espacio:capullo_real run summon marker -10 93 -20 {Tags:["capullo"]}
-execute if block -10 94 -20 voltaje_espacio:capullo_real run summon marker -10 94 -20 {Tags:["capullo"]}
-execute if block -10 95 -20 voltaje_espacio:capullo_real run summon marker -10 95 -20 {Tags:["capullo"]}
-execute if block -10 96 -20 voltaje_espacio:capullo_real run summon marker -10 96 -20 {Tags:["capullo"]}
-execute if block -10 97 -20 voltaje_espacio:capullo_real run summon marker -10 97 -20 {Tags:["capullo"]}
-execute if block -10 98 -20 voltaje_espacio:capullo_real run summon marker -10 98 -20 {Tags:["capullo"]}
-execute if block -10 99 -20 voltaje_espacio:capullo_real run summon marker -10 99 -20 {Tags:["capullo"]}
-execute if block -10 100 -20 voltaje_espacio:capullo_real run summon marker -10 100 -20 {Tags:["capullo"]}
-execute if block -10 101 -20 voltaje_espacio:capullo_real run summon marker -10 101 -20 {Tags:["capullo"]}
-execute if block -10 102 -20 voltaje_espacio:capullo_real run summon marker -10 102 -20 {Tags:["capullo"]}
-execute if block -10 103 -20 voltaje_espacio:capullo_real run summon marker -10 103 -20 {Tags:["capullo"]}
-execute if block -10 104 -20 voltaje_espacio:capullo_real run summon marker -10 104 -20 {Tags:["capullo"]}
-execute if block -10 105 -20 voltaje_espacio:capullo_real run summon marker -10 105 -20 {Tags:["capullo"]}
-execute if block -10 106 -20 voltaje_espacio:capullo_real run summon marker -10 106 -20 {Tags:["capullo"]}
-execute if block -10 107 -20 voltaje_espacio:capullo_real run summon marker -10 107 -20 {Tags:["capullo"]}
-execute if block -10 108 -20 voltaje_espacio:capullo_real run summon marker -10 108 -20 {Tags:["capullo"]}
-execute if block -10 109 -20 voltaje_espacio:capullo_real run summon marker -10 109 -20 {Tags:["capullo"]}
-execute if block -10 110 -20 voltaje_espacio:capullo_real run summon marker -10 110 -20 {Tags:["capullo"]}
-execute if block -10 111 -20 voltaje_espacio:capullo_real run summon marker -10 111 -20 {Tags:["capullo"]}
-execute if block -10 112 -20 voltaje_espacio:capullo_real run summon marker -10 112 -20 {Tags:["capullo"]}
-execute if block -10 113 -20 voltaje_espacio:capullo_real run summon marker -10 113 -20 {Tags:["capullo"]}
-execute if block -10 114 -20 voltaje_espacio:capullo_real run summon marker -10 114 -20 {Tags:["capullo"]}
-execute if block -10 115 -20 voltaje_espacio:capullo_real run summon marker -10 115 -20 {Tags:["capullo"]}
-execute if block -10 116 -20 voltaje_espacio:capullo_real run summon marker -10 116 -20 {Tags:["capullo"]}
-execute if block -10 117 -20 voltaje_espacio:capullo_real run summon marker -10 117 -20 {Tags:["capullo"]}
-execute if block -10 118 -20 voltaje_espacio:capullo_real run summon marker -10 118 -20 {Tags:["capullo"]}
-execute if block -10 119 -20 voltaje_espacio:capullo_real run summon marker -10 119 -20 {Tags:["capullo"]}
-execute if block -10 120 -20 voltaje_espacio:capullo_real run summon marker -10 120 -20 {Tags:["capullo"]}
-execute if block -10 121 -20 voltaje_espacio:capullo_real run summon marker -10 121 -20 {Tags:["capullo"]}
-execute if block -10 122 -20 voltaje_espacio:capullo_real run summon marker -10 122 -20 {Tags:["capullo"]}
-execute if block -10 123 -20 voltaje_espacio:capullo_real run summon marker -10 123 -20 {Tags:["capullo"]}
-execute if block -10 124 -20 voltaje_espacio:capullo_real run summon marker -10 124 -20 {Tags:["capullo"]}
-execute if block -10 125 -20 voltaje_espacio:capullo_real run summon marker -10 125 -20 {Tags:["capullo"]}
-execute if block -10 126 -20 voltaje_espacio:capullo_real run summon marker -10 126 -20 {Tags:["capullo"]}
-execute if block -10 127 -20 voltaje_espacio:capullo_real run summon marker -10 127 -20 {Tags:["capullo"]}
-execute if block -10 128 -20 voltaje_espacio:capullo_real run summon marker -10 128 -20 {Tags:["capullo"]}
-execute if block -10 129 -20 voltaje_espacio:capullo_real run summon marker -10 129 -20 {Tags:["capullo"]}
-execute if block -10 130 -20 voltaje_espacio:capullo_real run summon marker -10 130 -20 {Tags:["capullo"]}
-execute if block -10 131 -20 voltaje_espacio:capullo_real run summon marker -10 131 -20 {Tags:["capullo"]}
-execute if block -10 132 -20 voltaje_espacio:capullo_real run summon marker -10 132 -20 {Tags:["capullo"]}
-execute if block -10 133 -20 voltaje_espacio:capullo_real run summon marker -10 133 -20 {Tags:["capullo"]}
-execute if block -10 134 -20 voltaje_espacio:capullo_real run summon marker -10 134 -20 {Tags:["capullo"]}
-execute if block -10 135 -20 voltaje_espacio:capullo_real run summon marker -10 135 -20 {Tags:["capullo"]}
-execute if block -10 136 -20 voltaje_espacio:capullo_real run summon marker -10 136 -20 {Tags:["capullo"]}
-execute if block -10 137 -20 voltaje_espacio:capullo_real run summon marker -10 137 -20 {Tags:["capullo"]}
-execute if block -10 138 -20 voltaje_espacio:capullo_real run summon marker -10 138 -20 {Tags:["capullo"]}
-execute if block -10 139 -20 voltaje_espacio:capullo_real run summon marker -10 139 -20 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 20 200 voltaje_espacio:capullo_real run summon marker 200.5 20 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 21 200 voltaje_espacio:capullo_real run summon marker 200.5 21 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 22 200 voltaje_espacio:capullo_real run summon marker 200.5 22 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 23 200 voltaje_espacio:capullo_real run summon marker 200.5 23 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 24 200 voltaje_espacio:capullo_real run summon marker 200.5 24 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 25 200 voltaje_espacio:capullo_real run summon marker 200.5 25 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 26 200 voltaje_espacio:capullo_real run summon marker 200.5 26 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 27 200 voltaje_espacio:capullo_real run summon marker 200.5 27 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 28 200 voltaje_espacio:capullo_real run summon marker 200.5 28 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 29 200 voltaje_espacio:capullo_real run summon marker 200.5 29 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 30 200 voltaje_espacio:capullo_real run summon marker 200.5 30 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 31 200 voltaje_espacio:capullo_real run summon marker 200.5 31 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 32 200 voltaje_espacio:capullo_real run summon marker 200.5 32 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 33 200 voltaje_espacio:capullo_real run summon marker 200.5 33 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 34 200 voltaje_espacio:capullo_real run summon marker 200.5 34 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 35 200 voltaje_espacio:capullo_real run summon marker 200.5 35 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 36 200 voltaje_espacio:capullo_real run summon marker 200.5 36 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 37 200 voltaje_espacio:capullo_real run summon marker 200.5 37 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 38 200 voltaje_espacio:capullo_real run summon marker 200.5 38 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 39 200 voltaje_espacio:capullo_real run summon marker 200.5 39 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 40 200 voltaje_espacio:capullo_real run summon marker 200.5 40 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 41 200 voltaje_espacio:capullo_real run summon marker 200.5 41 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 42 200 voltaje_espacio:capullo_real run summon marker 200.5 42 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 43 200 voltaje_espacio:capullo_real run summon marker 200.5 43 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 44 200 voltaje_espacio:capullo_real run summon marker 200.5 44 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 45 200 voltaje_espacio:capullo_real run summon marker 200.5 45 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 46 200 voltaje_espacio:capullo_real run summon marker 200.5 46 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 47 200 voltaje_espacio:capullo_real run summon marker 200.5 47 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 48 200 voltaje_espacio:capullo_real run summon marker 200.5 48 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 49 200 voltaje_espacio:capullo_real run summon marker 200.5 49 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 50 200 voltaje_espacio:capullo_real run summon marker 200.5 50 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 51 200 voltaje_espacio:capullo_real run summon marker 200.5 51 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 52 200 voltaje_espacio:capullo_real run summon marker 200.5 52 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 53 200 voltaje_espacio:capullo_real run summon marker 200.5 53 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 54 200 voltaje_espacio:capullo_real run summon marker 200.5 54 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 55 200 voltaje_espacio:capullo_real run summon marker 200.5 55 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 56 200 voltaje_espacio:capullo_real run summon marker 200.5 56 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 57 200 voltaje_espacio:capullo_real run summon marker 200.5 57 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 58 200 voltaje_espacio:capullo_real run summon marker 200.5 58 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 59 200 voltaje_espacio:capullo_real run summon marker 200.5 59 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 60 200 voltaje_espacio:capullo_real run summon marker 200.5 60 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 61 200 voltaje_espacio:capullo_real run summon marker 200.5 61 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 62 200 voltaje_espacio:capullo_real run summon marker 200.5 62 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 63 200 voltaje_espacio:capullo_real run summon marker 200.5 63 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 64 200 voltaje_espacio:capullo_real run summon marker 200.5 64 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 65 200 voltaje_espacio:capullo_real run summon marker 200.5 65 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 66 200 voltaje_espacio:capullo_real run summon marker 200.5 66 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 67 200 voltaje_espacio:capullo_real run summon marker 200.5 67 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 68 200 voltaje_espacio:capullo_real run summon marker 200.5 68 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 69 200 voltaje_espacio:capullo_real run summon marker 200.5 69 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 70 200 voltaje_espacio:capullo_real run summon marker 200.5 70 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 71 200 voltaje_espacio:capullo_real run summon marker 200.5 71 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 72 200 voltaje_espacio:capullo_real run summon marker 200.5 72 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 73 200 voltaje_espacio:capullo_real run summon marker 200.5 73 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 74 200 voltaje_espacio:capullo_real run summon marker 200.5 74 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 75 200 voltaje_espacio:capullo_real run summon marker 200.5 75 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 76 200 voltaje_espacio:capullo_real run summon marker 200.5 76 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 77 200 voltaje_espacio:capullo_real run summon marker 200.5 77 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 78 200 voltaje_espacio:capullo_real run summon marker 200.5 78 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 79 200 voltaje_espacio:capullo_real run summon marker 200.5 79 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 80 200 voltaje_espacio:capullo_real run summon marker 200.5 80 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 81 200 voltaje_espacio:capullo_real run summon marker 200.5 81 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 82 200 voltaje_espacio:capullo_real run summon marker 200.5 82 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 83 200 voltaje_espacio:capullo_real run summon marker 200.5 83 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 84 200 voltaje_espacio:capullo_real run summon marker 200.5 84 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 85 200 voltaje_espacio:capullo_real run summon marker 200.5 85 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 86 200 voltaje_espacio:capullo_real run summon marker 200.5 86 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 87 200 voltaje_espacio:capullo_real run summon marker 200.5 87 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 88 200 voltaje_espacio:capullo_real run summon marker 200.5 88 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 89 200 voltaje_espacio:capullo_real run summon marker 200.5 89 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 90 200 voltaje_espacio:capullo_real run summon marker 200.5 90 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 91 200 voltaje_espacio:capullo_real run summon marker 200.5 91 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 92 200 voltaje_espacio:capullo_real run summon marker 200.5 92 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 93 200 voltaje_espacio:capullo_real run summon marker 200.5 93 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 94 200 voltaje_espacio:capullo_real run summon marker 200.5 94 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 95 200 voltaje_espacio:capullo_real run summon marker 200.5 95 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 96 200 voltaje_espacio:capullo_real run summon marker 200.5 96 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 97 200 voltaje_espacio:capullo_real run summon marker 200.5 97 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 98 200 voltaje_espacio:capullo_real run summon marker 200.5 98 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 99 200 voltaje_espacio:capullo_real run summon marker 200.5 99 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 100 200 voltaje_espacio:capullo_real run summon marker 200.5 100 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 101 200 voltaje_espacio:capullo_real run summon marker 200.5 101 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 102 200 voltaje_espacio:capullo_real run summon marker 200.5 102 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 103 200 voltaje_espacio:capullo_real run summon marker 200.5 103 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 104 200 voltaje_espacio:capullo_real run summon marker 200.5 104 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 105 200 voltaje_espacio:capullo_real run summon marker 200.5 105 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 106 200 voltaje_espacio:capullo_real run summon marker 200.5 106 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 107 200 voltaje_espacio:capullo_real run summon marker 200.5 107 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 108 200 voltaje_espacio:capullo_real run summon marker 200.5 108 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 109 200 voltaje_espacio:capullo_real run summon marker 200.5 109 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 110 200 voltaje_espacio:capullo_real run summon marker 200.5 110 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 111 200 voltaje_espacio:capullo_real run summon marker 200.5 111 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 112 200 voltaje_espacio:capullo_real run summon marker 200.5 112 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 113 200 voltaje_espacio:capullo_real run summon marker 200.5 113 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 114 200 voltaje_espacio:capullo_real run summon marker 200.5 114 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 115 200 voltaje_espacio:capullo_real run summon marker 200.5 115 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 116 200 voltaje_espacio:capullo_real run summon marker 200.5 116 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 117 200 voltaje_espacio:capullo_real run summon marker 200.5 117 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 118 200 voltaje_espacio:capullo_real run summon marker 200.5 118 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 119 200 voltaje_espacio:capullo_real run summon marker 200.5 119 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 120 200 voltaje_espacio:capullo_real run summon marker 200.5 120 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 121 200 voltaje_espacio:capullo_real run summon marker 200.5 121 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 122 200 voltaje_espacio:capullo_real run summon marker 200.5 122 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 123 200 voltaje_espacio:capullo_real run summon marker 200.5 123 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 124 200 voltaje_espacio:capullo_real run summon marker 200.5 124 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 125 200 voltaje_espacio:capullo_real run summon marker 200.5 125 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 126 200 voltaje_espacio:capullo_real run summon marker 200.5 126 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 127 200 voltaje_espacio:capullo_real run summon marker 200.5 127 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 128 200 voltaje_espacio:capullo_real run summon marker 200.5 128 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 129 200 voltaje_espacio:capullo_real run summon marker 200.5 129 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 130 200 voltaje_espacio:capullo_real run summon marker 200.5 130 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 131 200 voltaje_espacio:capullo_real run summon marker 200.5 131 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 132 200 voltaje_espacio:capullo_real run summon marker 200.5 132 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 133 200 voltaje_espacio:capullo_real run summon marker 200.5 133 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 134 200 voltaje_espacio:capullo_real run summon marker 200.5 134 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 135 200 voltaje_espacio:capullo_real run summon marker 200.5 135 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 136 200 voltaje_espacio:capullo_real run summon marker 200.5 136 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 137 200 voltaje_espacio:capullo_real run summon marker 200.5 137 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 138 200 voltaje_espacio:capullo_real run summon marker 200.5 138 200.5 {Tags:["capullo"]}
+execute in voltaje_espacio:luna if block 200 139 200 voltaje_espacio:capullo_real run summon marker 200.5 139 200.5 {Tags:["capullo"]}

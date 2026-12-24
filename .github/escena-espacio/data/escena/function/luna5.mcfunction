@@ -8,4 +8,3 @@ fill -43 30 -77 -43 56 -43 voltaje_espacio:piedra_lunar
 place feature voltaje_espacio:nido_selenita -60 38 -60
 place feature voltaje_espacio:nido_selenita -53 38 -64
 place feature voltaje_espacio:nido_selenita -67 38 -55
-place structure voltaje_espacio:crater_reina -10 100 -20
