@@ -64,7 +64,7 @@ public record SueloLunar(DensityFunction.NoiseHolder colinas, DensityFunction.No
         return Mth.clamp(h, 24, 200);
     }
 
-    private static double crateres(double[] c, long semilla, double x, double z) {
+    public static double crateres(double[] c, long semilla, double x, double z) {
         double lado = c[0], suma = 0;
         int cx = Mth.floor(x / lado), cz = Mth.floor(z / lado);
         for (int i = cx - 1; i <= cx + 1; i++)
@@ -94,19 +94,19 @@ public record SueloLunar(DensityFunction.NoiseHolder colinas, DensityFunction.No
         return cuenco + b;
     }
 
-    private static double suave(double a, double b, double v) {
+    public static double suave(double a, double b, double v) {
         double t = Mth.clamp((v - a) / (b - a), 0, 1);
         return t * t * (3 - 2 * t);
     }
 
-    private static long mezcla(long h) {
+    public static long mezcla(long h) {
         h = (h ^ h >>> 30) * 0xBF58476D1CE4E5B9L;
         h = (h ^ h >>> 27) * 0x94D049BB133111EBL;
         return h ^ h >>> 31;
     }
 
     /** Un número de 0 a 1 sacado de esos bits. */
-    private static double parte(long h, int cual) {
+    public static double parte(long h, int cual) {
         return (h >>> cual * 16 & 0xFFFF) / 65535.0;
     }
 

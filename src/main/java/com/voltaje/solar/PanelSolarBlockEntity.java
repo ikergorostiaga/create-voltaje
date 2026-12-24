@@ -5,6 +5,7 @@ import java.util.List;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.voltaje.clima.Ambiente;
 import com.voltaje.VoltajeConfig;
 
 import net.minecraft.ChatFormatting;
@@ -46,8 +47,9 @@ public class PanelSolarBlockEntity extends SmartBlockEntity implements IHaveGogg
 
         // Solo de día, sin lluvia y viendo el cielo
         generating = 0;
-        if (level.isDay() && !level.isRaining() && level.canSeeSky(worldPosition.above()))
-            generating = VoltajeConfig.get(VoltajeConfig.SOLAR_FE_PER_TICK);
+        float sol = Ambiente.sol(level);
+        if (sol > 0 && level.canSeeSky(worldPosition.above()))
+            generating = Math.round(VoltajeConfig.get(VoltajeConfig.SOLAR_FE_PER_TICK) * sol);
         energy.generate(generating);
 
         // Reparte por abajo y los lados

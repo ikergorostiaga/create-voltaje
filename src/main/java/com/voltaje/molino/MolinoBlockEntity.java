@@ -5,6 +5,7 @@ import java.util.List;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.voltaje.clima.Ambiente;
 import com.voltaje.TieneEnergia;
 import com.voltaje.VoltajeConfig;
 import com.voltaje.solar.PanelSolarBlockEntity.SolarEnergy;
@@ -95,8 +96,7 @@ public class MolinoBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
                         aire++;
                 }
         libre = aire * 100 / total;
-        float clima = level.isThundering() ? 1.5f : level.isRaining() ? 1.25f : 1f;
-        generando = Math.round(VoltajeConfig.get(VoltajeConfig.MOLINO_FE_MAX) * altura * (libre / 100f) * clima);
+        generando = Math.round(VoltajeConfig.get(VoltajeConfig.MOLINO_FE_MAX) * altura * (libre / 100f) * Ambiente.viento(level));
     }
 
     @Override
@@ -105,7 +105,7 @@ public class MolinoBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         if (generando > 0)
             tooltip.add(Component.literal("    Generando: " + generando + " FE/t").withStyle(ChatFormatting.GREEN));
         else
-            tooltip.add(Component.literal("    Sin viento (ponlo más alto)").withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(Component.literal(Ambiente.viento(level) <= 0 ? "    Aquí no hay viento" : "    Sin viento (ponlo más alto)").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.literal("    Altura: " + worldPosition.getY() + " (el máximo a partir de "
                 + VoltajeConfig.get(VoltajeConfig.MOLINO_ALTURA_MAX) + ")").withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.literal("    Aire libre alrededor: " + libre + "%").withStyle(ChatFormatting.GRAY));

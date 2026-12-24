@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.voltaje.clima.Ambiente;
 import com.voltaje.accion.Acelerable;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
@@ -322,7 +323,7 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
         if (isVehicle() && dx * dx + dz * dz > 0.0004)
             setEnergia(getEnergia() - GASTO);
         if (tickCount % 10 == 0 && alSol())
-            receiveEnergy(SOL * 10, false);
+            receiveEnergy(Math.round(SOL * 10 * Ambiente.sol(level())), false);
         if (tickCount % 20 != 0)
             return;
         // fuera no hay aire: se gasta el del depósito, uno por persona
@@ -356,7 +357,7 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
 
     /** Si le da el sol al panel del techo. */
     public boolean alSol() {
-        return level().isDay() && !level().isRaining() && level().canSeeSky(BlockPos.containing(getX(), getY() + 2.6, getZ()));
+        return Ambiente.sol(level()) > 0 && level().canSeeSky(BlockPos.containing(getX(), getY() + 2.6, getZ()));
     }
 
     private void conducir() {
@@ -501,7 +502,7 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
 
     /** Se encienden solos cuando está oscuro y va alguien dentro. */
     public boolean faros() {
-        return isVehicle() && getEnergia() > 0 && (!level().isDay() || level().getMaxLocalRawBrightness(blockPosition().above()) < 9);
+        return isVehicle() && getEnergia() > 0 && (!Ambiente.deDia(level()) || level().getMaxLocalRawBrightness(blockPosition().above()) < 9);
     }
 
     // ------------------------------------------------------------------ guardar

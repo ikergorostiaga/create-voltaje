@@ -1,5 +1,6 @@
 package com.voltaje.aero;
 
+import com.voltaje.clima.Ambiente;
 import com.voltaje.VoltajeBlocks;
 import com.voltaje.VoltajeConfig;
 import com.voltaje.generador.GeneradorSimple;
@@ -64,8 +65,8 @@ public class GondolaBlockEntity extends GeneradorSimple {
             return 0;
         }
         double altura = Mth.clamp((worldPosition.getY() - 40) / 120.0, 0.1, 1.0);
-        double clima = level.isThundering() ? 1.5 : level.isRaining() ? 1.25 : 1.0;
-        motivo = "";
+        double clima = Ambiente.viento(level);
+        motivo = clima <= 0 ? "Aquí no hay viento" : "";
         return (int) (VoltajeConfig.get(VoltajeConfig.AERO_FE_MAX) * altura * clima);
     }
 

@@ -1,5 +1,6 @@
 package com.voltaje.solar;
 
+import com.voltaje.clima.Ambiente;
 import com.voltaje.VoltajeConfig;
 import com.voltaje.generador.GeneradorSimple;
 
@@ -20,9 +21,10 @@ public class PanelAvanzadoBlockEntity extends GeneradorSimple {
 
     @Override
     protected int calcular() {
-        if (!level.isDay() || level.isRaining() || !level.canSeeSky(worldPosition.above()))
+        float sol = Ambiente.sol(level);
+        if (sol <= 0 || !level.canSeeSky(worldPosition.above()))
             return 0;
-        return VoltajeConfig.get(gigante ? VoltajeConfig.SOLAR_GIGANTE_FE : VoltajeConfig.SOLAR_AVANZADO_FE);
+        return Math.round(VoltajeConfig.get(gigante ? VoltajeConfig.SOLAR_GIGANTE_FE : VoltajeConfig.SOLAR_AVANZADO_FE) * sol);
     }
 
     @Override

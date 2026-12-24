@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.voltaje.clima.Ambiente;
 import com.voltaje.VoltajeConfig;
 
 import net.minecraft.ChatFormatting;
@@ -63,8 +64,8 @@ public class HeliostatoBlockEntity extends SmartBlockEntity implements IHaveGogg
         funciona = false;
         if (receptor == null)
             motivo = "No hay ningún receptor solar cerca y más alto";
-        else if (!level.isDay() || level.isRaining())
-            motivo = "Solo funciona de día y sin lluvia";
+        else if (Ambiente.sol(level) < 0.2f)
+            motivo = "Solo funciona de día y con el cielo despejado";
         else if (!level.canSeeSky(worldPosition.above()))
             motivo = "Necesita ver el cielo";
         else if (level.getBlockEntity(receptor) instanceof ReceptorSolarBlockEntity r) {

@@ -1,6 +1,8 @@
 package com.voltaje.espacio;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.voltaje.clima.Ambiente;
+import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.red.Red;
 
 import net.minecraft.core.registries.Registries;
@@ -8,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -58,6 +61,18 @@ public class VoltajeEspacio {
         EspacioBlockEntities.register();
         EspacioRegistro.register(modEventBus);
         modEventBus.addListener(Red::registrar);
+        // en la Luna no hay viento para los molinos, y el sol pega más fuerte porque no hay aire
+        Ambiente.registrar(Luna.MUNDO, new Ambiente.Mundo() {
+            @Override
+            public float sol(Level level) {
+                return 1.3f;
+            }
+
+            @Override
+            public float viento(Level level) {
+                return 0;
+            }
+        });
         if (FMLEnvironment.dist.isClient())
             com.voltaje.espacio.client.EspacioPartials.init();
         CREATIVE_TABS.register(modEventBus);

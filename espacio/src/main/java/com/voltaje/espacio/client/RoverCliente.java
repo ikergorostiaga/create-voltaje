@@ -142,7 +142,7 @@ public final class RoverCliente {
                 e > RoverEntity.CAPACIDAD / 8 ? 0xFFFFC83C : 0xFFE04838);
         int a = r.getAire();
         fila(g, mc, x, y + 34, w, "Aire", Oxigeno.reloj(a), (float) a / RoverEntity.AIRE, a > 120 ? 0xFF59D8FF : 0xFFE04838);
-        String t = "[" + mc.options.keyJump.getTranslatedKeyMessage().getString() + "] impulso  [" + mc.options.keyShift.getTranslatedKeyMessage().getString() + "] bajar";
+        String t = "[" + mc.options.keyJump.getTranslatedKeyMessage().getString() + "] salto con impulso";
         g.drawString(mc.font, mc.font.plainSubstrByWidth(t, w - 8), x + 5, y + 57, 0xFFB8C8D0, false);
     }
 
