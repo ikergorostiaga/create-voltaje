@@ -9,9 +9,9 @@ setblock 234 -59 202 voltaje:maquina_recreativa[facing=south,half=upper]
 setblock 234 -60 208 voltaje:maquina_recreativa[facing=south,half=lower]
 setblock 234 -59 208 voltaje:maquina_recreativa[facing=south,half=upper]
 # una avioneta a tope de motor, con un piloto que mira hacia arriba
-summon voltaje:avioneta 408 -60 404 {Tags:["avi","luna"],Rotation:[0f,0f],Energia:1000000,Gas:1f,Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["luna","piloto"],Rotation:[0f,-12f]}]}
+summon voltaje:avioneta 408 -60 404 {Tags:["avi","luna"],Rotation:[0f,0f],Energia:1000000,Gas:1f,Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["luna","piloto_avi"],Rotation:[0f,-12f]}]}
 # otra igual, pero sin batería
-summon voltaje:avioneta 420 -60 404 {Tags:["avi_vacia","luna"],Rotation:[0f,0f],Energia:0,Gas:1f,Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["luna"],Rotation:[0f,-12f]}]}
+summon voltaje:avioneta 420 -60 404 {Tags:["avi_vacia","luna"],Rotation:[0f,0f],Energia:0,Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["luna"],Rotation:[0f,-12f]}]}
 # otra en el aire, sin nadie y sin motor
 summon voltaje:avioneta 432 40 404 {Tags:["avi_planea","luna"],Rotation:[0f,0f],Energia:0,Velocidad:1.0d}
 # y otra vacía al lado de un poste de carga

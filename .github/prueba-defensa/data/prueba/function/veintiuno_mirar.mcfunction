@@ -12,8 +12,8 @@ execute if block 234 -60 208 air run say OK y no queda media
 execute unless block 234 -60 208 air run say FALLO y no queda media
 execute if entity @e[tag=avi,x=400,y=-50,z=430,dx=31,dy=300,dz=200] run say OK la avioneta corre, despega y sube
 execute unless entity @e[tag=avi,x=400,y=-50,z=430,dx=31,dy=300,dz=200] run say FALLO la avioneta corre, despega y sube
-execute if entity @e[tag=piloto,x=400,y=-50,z=430,dx=31,dy=300,dz=200] run say OK y el piloto va dentro
-execute unless entity @e[tag=piloto,x=400,y=-50,z=430,dx=31,dy=300,dz=200] run say FALLO y el piloto va dentro
+execute if entity @e[tag=piloto_avi,x=400,y=-50,z=430,dx=31,dy=300,dz=200] run say OK y el piloto va dentro
+execute unless entity @e[tag=piloto_avi,x=400,y=-50,z=430,dx=31,dy=300,dz=200] run say FALLO y el piloto va dentro
 execute as @e[tag=avi] run data get entity @s Pos
 execute as @e[tag=avi] run data get entity @s Rotation
 execute as @e[tag=avi] store result score avi prueba run data get entity @s Energia
@@ -32,4 +32,4 @@ kill @e[tag=avi]
 kill @e[tag=avi_vacia]
 kill @e[tag=avi_planea]
 kill @e[tag=avi_carga]
-kill @e[tag=piloto]
+kill @e[tag=piloto_avi]
