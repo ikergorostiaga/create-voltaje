@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:root",
+  "display": {
+    "icon": {
+      "id": "voltaje:maquina_recreativa"
+    },
+    "title": {
+      "translate": "advancements.voltaje.recreativa.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.recreativa.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

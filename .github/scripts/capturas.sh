@@ -40,6 +40,9 @@ case $PARTE in
   orbita) PRIMERA=240; LISTA="$(seq 240 258)" ;;
   selenitas) PRIMERA=260; LISTA="$(seq 260 271)" ;;
   ponder_orbita) PRIMERA=275; LISTA=275 ;;
+  # lo de Voltaje 0.21: la recreativa y la avioneta; y sus escenas de Ponder
+  v21) PRIMERA=276; LISTA="276 277 278 280 281 282" ;;
+  ponder21) PRIMERA=283; LISTA=283 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -165,6 +168,39 @@ for n in $LISTA; do
     for k in $(seq 0 8); do
       inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
       for t in 1 2 3 4 5 6 7 8; do sleep 3.2; foto "119_ponder${k}_$t"; done
+    done
+  elif [ $n -eq 276 ]; then
+    foto "$N"; rafaga 5 2.5
+  elif [ $n -eq 277 ]; then
+    rafaga 8 1
+  elif [ $n -eq 278 ]; then
+    # el menú, y un poco de cada juego: con las flechas y el espacio
+    xdotool click 3; sleep 1.5; foto "$N"
+    for k in 0 1 2 3; do
+      foto "${N}_${k}menu"; xdotool key space; sleep 1.2; foto "${N}_${k}a"
+      for q in b c d; do xdotool keydown Right; sleep 0.35; xdotool keyup Right; xdotool key space; sleep 0.2; xdotool keydown Down; sleep 0.3; xdotool keyup Down; xdotool keydown Left; sleep 0.25; xdotool keyup Left; foto "${N}_$k$q"; done
+      xdotool key Escape; sleep 0.4; xdotool key Down; sleep 0.8
+    done
+    # la avioneta, hasta que se choca
+    xdotool key space; for q in 1 2 3 4 5; do xdotool key space; sleep 0.45; done; foto "${N}_4a"; sleep 4; foto "${N}_4b"
+    xdotool key Escape; sleep 0.5; foto "${N}_5"; cerrar; foto "${N}_6"
+  elif [ $n -eq 280 ]; then
+    rafaga 14 0.55
+  elif [ $n -eq 281 ]; then
+    # dentro, corriendo por la pista, despegando, y dando vueltas desde fuera y desde dentro
+    foto "$N"; xdotool keydown w; rafaga 6 0.5; xdotool keydown space; rafaga2 6 0.4; xdotool keyup space
+    xdotool key F5; sleep 0.5; foto "${N}b"
+    for q in 1 2 3 4 5 6 7 8; do xdotool mousemove_relative 260 0; sleep 0.3; foto "${N}_v$q"; done
+    xdotool key F5; sleep 0.5; for q in 1 2 3; do xdotool mousemove_relative -- -260 0; sleep 0.35; foto "${N}_w$q"; done
+    xdotool key F5; sleep 0.4; for q in 1 2 3; do xdotool mousemove_relative 260 0; sleep 0.35; foto "${N}_x$q"; done
+    # sin motor: planea, y baja al suelo
+    xdotool keyup w; xdotool keydown s; xdotool mousemove_relative 0 60; for q in 1 2 3 4 5 6 7 8 9; do sleep 0.9; foto "${N}_y$q"; done; xdotool keyup s
+  elif [ $n -eq 282 ]; then
+    inventario; for k in 0 1 2; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.8; foto "${N}_$k"; done; cerrar
+  elif [ $n -eq 283 ]; then
+    for k in 0 1; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 28); do sleep 1.4; foto "283_ponder${k}_$t"; done
     done
   elif [ $n -eq 81 ]; then
     # despega, dispara, y se ve desde fuera

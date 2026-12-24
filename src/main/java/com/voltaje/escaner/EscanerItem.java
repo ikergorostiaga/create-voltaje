@@ -59,8 +59,10 @@ public class EscanerItem extends Item implements ObjetoConEnergia {
         var l = new java.util.ArrayList<>(java.util.List.of(DE_SIEMPRE));
         if (net.neoforged.fml.ModList.get().isLoaded("voltaje_defensa"))
             l.add(new Modo("Base enemiga", "base_enemiga"));
-        if (net.neoforged.fml.ModList.get().isLoaded("voltaje_espacio"))
-            l.add(new Modo("Base lunar abandonada", "base_lunar"));
+        if (net.neoforged.fml.ModList.get().isLoaded("voltaje_espacio")) {
+            l.add(new Modo("Base espacial abandonada", "base_lunar"));
+            l.add(new Modo("Cráter de la reina", "crater_reina"));
+        }
         return l.toArray(Modo[]::new);
     }
 

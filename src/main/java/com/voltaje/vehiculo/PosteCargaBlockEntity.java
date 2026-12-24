@@ -53,12 +53,12 @@ public class PosteCargaBlockEntity extends SmartBlockEntity implements TieneEner
         int porVehiculo = VoltajeConfig.get(VoltajeConfig.POSTE_CARGA) * 10;
         AABB zona = new AABB(worldPosition).inflate(3);
         int n = 0, total = 0;
-        for (Entity e : level.getEntitiesOfClass(Entity.class, zona, x -> x instanceof CocheEntity || x instanceof PatineteEntity || otro(x) != null)) {
+        for (Entity e : level.getEntitiesOfClass(Entity.class, zona, x -> x instanceof VehiculoConMaletero || x instanceof PatineteEntity || otro(x) != null)) {
             int puede = Math.min(porVehiculo, energy.getEnergyStored());
             if (puede <= 0)
                 break;
             int entra = 0;
-            if (e instanceof CocheEntity c)
+            if (e instanceof VehiculoConMaletero c)
                 entra = c.cargar(puede);
             else if (e instanceof PatineteEntity p) {
                 int antes = p.getEnergia();

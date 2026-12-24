@@ -2,29 +2,9 @@
     python3 arte_defensa_v6.py
 """
 from arte_defensa_v5 import *
+from piezas import en, dos
 
 MARINO = ramp('#0a1017', '#111a24', '#1a2734', '#243645', '#304759', '#3e596e', '#4e6d84', '#61839b', '#7a9cb3', '#9ab8cc')
-
-
-def en(dx, dy, dz):
-    """Para escribir las piezas en píxeles desde el centro del suelo del vehículo: les suma dónde cae ese punto en el modelo."""
-    d = (dx, dy, dz)
-
-    def p(f, t, tex, rot=None, **otras):
-        if rot:
-            rot = dict(rot, origin=[round(rot['origin'][i] + d[i], 3) for i in range(3)])
-        return pieza(tuple(f[i] + d[i] for i in range(3)), tuple(t[i] + d[i] for i in range(3)), tex, rot=rot, **otras)
-    return p
-
-
-def dos(p, f, t, tex, rot=None, **otras):
-    """La misma pieza a los dos lados (x y -x)."""
-    f2, t2 = (-t[0], f[1], f[2]), (-f[0], t[1], t[2])
-    r2 = None
-    if rot:
-        o = rot['origin']
-        r2 = dict(rot, origin=[-o[0], o[1], o[2]], angle=rot['angle'] if rot['axis'] == 'x' else -rot['angle'])
-    return [p(f, t, tex, rot=rot, **otras), p(f2, t2, tex, rot=r2, **otras)]
 
 
 # ====================================================================== helicóptero

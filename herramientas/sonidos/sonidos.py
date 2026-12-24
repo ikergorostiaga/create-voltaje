@@ -240,6 +240,22 @@ def tubo_viento():
     return x * 3 + silbido * 0.25 + 0.06 * np.sin(2 * np.pi * 220 * t + 3 * np.sin(2 * np.pi * t / 3))
 
 
+def avioneta():
+    """Un segundo de motor eléctrico con la hélice de tres palas (60 golpes por segundo), para repetir sin que se note."""
+    n, cola = SR, int(SR * 0.12)
+    t = np.arange(n + cola) / SR
+    x = sum(np.sin(2 * np.pi * f * t + i) * g for i, (f, g) in enumerate(((60, 0.55), (120, 0.5), (180, 0.3), (240, 0.2), (300, 0.1), (420, 0.06))))
+    p = (t * 60) % 1
+    x += paso_bajo(ruido(len(t)), 14) * np.exp(-p * 5) * 1.5
+    x *= 1 + 0.12 * np.sin(2 * np.pi * 5 * t)
+    x += np.sin(2 * np.pi * 880 * t + 1.5 * np.sin(2 * np.pi * 6 * t)) * 0.07 + np.sin(2 * np.pi * 1760 * t) * 0.03
+    x = np.tanh(x * 1.1)
+    # la cola se funde con el principio
+    k = np.linspace(0, 1, cola)
+    x[:cola] = x[:cola] * k + x[n:] * (1 - k)
+    return x[:n]
+
+
 LISTA = {
     # nombre: (función, subtítulo es, subtítulo en, distancia a la que se deja de oír)
     'motor_zumbido': (motor_zumbido, 'Motor eléctrico zumba', 'Electric motor hums', 16),
@@ -260,6 +276,7 @@ LISTA = {
     'tubo_salida': (tubo_salida, 'Un tubo se lleva a alguien', 'Travel tube launches', 24),
     'tubo_llegada': (tubo_llegada, 'Alguien sale de un tubo', 'Travel tube arrives', 24),
     'tubo_viento': (tubo_viento, 'Viento en el tubo', 'Wind in the tube', 16),
+    'avioneta': (avioneta, 'Avioneta eléctrica', 'Electric plane', 48),
 }
 
 

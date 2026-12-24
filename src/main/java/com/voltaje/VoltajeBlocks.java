@@ -1169,6 +1169,18 @@ public class VoltajeBlocks {
             .build()
             .register();
 
+    public static final BlockEntry<com.voltaje.recreativa.RecreativaBlock> RECREATIVA = Voltaje.REGISTRATE
+            .block("maquina_recreativa", p -> new com.voltaje.recreativa.RecreativaBlock(p, () -> VoltajeBlockEntityTypes.RECREATIVA.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_PURPLE)
+                    .strength(2.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.generador.BloqueConBE.ACTIVA) ? 8 : 0)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
     public static final BlockEntry<com.voltaje.mueble.TeleBlock> TELE = Voltaje.REGISTRATE
             .block("tele", p -> new com.voltaje.mueble.TeleBlock(p, () -> VoltajeBlockEntityTypes.TELE.get()))
             .properties(p -> p.mapColor(MapColor.COLOR_BLACK)

@@ -42,6 +42,22 @@ public class VoltajePartials {
     public static final PartialModel ALTAVOZ_GRAVE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/altavoz_grave"));
     public static final PartialModel ALTAVOZ_AGUDO = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/altavoz_agudo"));
 
+    // v0.21
+    public static final PartialModel AVIONETA_CABINA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_cabina"));
+    public static final PartialModel AVIONETA_CRISTAL = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_cristal"));
+    public static final PartialModel AVIONETA_MORRO = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_morro"));
+    public static final PartialModel AVIONETA_COLA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_cola"));
+    public static final PartialModel AVIONETA_TIMON = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_timon"));
+    public static final PartialModel AVIONETA_ELEVADOR = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_elevador"));
+    public static final PartialModel AVIONETA_ALA_I = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_ala_i"));
+    public static final PartialModel AVIONETA_ALA_D = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_ala_d"));
+    public static final PartialModel AVIONETA_ALERON = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_aleron"));
+    public static final PartialModel AVIONETA_PATA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_pata"));
+    public static final PartialModel AVIONETA_RUEDA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_rueda"));
+    public static final PartialModel AVIONETA_BUJE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_buje"));
+    public static final PartialModel AVIONETA_HELICE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/avioneta_helice"));
+    public static final PartialModel RECREATIVA_PALANCA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/recreativa_palanca"));
+
     /** Se llama al arrancar el juego para que los modelos se carguen a tiempo. */
     public static void init() {
     }

@@ -161,6 +161,7 @@
     "voltaje:tele",
     "voltaje:equipo_sonido",
     "voltaje:altavoz",
-    "voltaje:nevera"
+    "voltaje:nevera",
+    "voltaje:maquina_recreativa"
   ]
 }
