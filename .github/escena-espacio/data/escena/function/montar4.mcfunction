@@ -34,10 +34,13 @@ setblock 16 -58 -12 voltaje_espacio:mena_olivino
 setblock 18 -58 -12 voltaje_espacio:bloque_wolframio
 execute in voltaje_espacio:marte run place structure voltaje_espacio:colonia_marciana -50 0 50
 execute in voltaje_espacio:marte run place structure voltaje_espacio:sonda_marciana 50 0 50
-execute in voltaje_espacio:marte positioned 40 0 -40 positioned over motion_blocking run function escena:basemarte
-execute in voltaje_espacio:marte positioned 0 0 -50 positioned over motion_blocking run function escena:puerto
+execute unless data storage escena:x marte in voltaje_espacio:marte positioned 40 0 -40 positioned over motion_blocking run function escena:basemarte
+execute unless data storage escena:x marte in voltaje_espacio:marte positioned 0 0 -50 positioned over motion_blocking run function escena:puerto
+data modify storage escena:x marte set value 1b
+gamerule sendCommandFeedback true
 setblock -40 -60 40 command_block{auto:1b,Command:"execute in voltaje_espacio:marte positioned 0 0 0 run locate biome voltaje_espacio:dunas_marcianas"}
 setblock -39 -60 40 command_block{auto:1b,Command:"execute in voltaje_espacio:marte positioned 0 0 0 run locate biome voltaje_espacio:mesetas_marcianas"}
 setblock -38 -60 40 command_block{auto:1b,Command:"execute in voltaje_espacio:marte positioned 0 0 0 run locate biome voltaje_espacio:canon_marciano"}
 setblock -37 -60 40 command_block{auto:1b,Command:"execute in voltaje_espacio:marte positioned 0 0 0 run locate biome voltaje_espacio:volcan_marciano"}
 setblock -36 -60 40 command_block{auto:1b,Command:"execute in voltaje_espacio:marte positioned 0 0 0 run locate biome voltaje_espacio:hielos_marcianos"}
+schedule function escena:sitios 5s

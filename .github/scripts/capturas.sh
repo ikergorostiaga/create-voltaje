@@ -44,7 +44,11 @@ sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escen
 for i in $(seq 1 120); do grep -q 'MONTADO' servidor.log && break; sleep 5; done
 sleep 3; pkill -TERM -f 'net.neoforged' ; sleep 15; pkill -f 'net.neoforged'
 mkdir -p $RUN/saves && mv $RUN/world $RUN/saves/prueba
-grep -h 'nearest' servidor.log
+# dónde está cada paisaje de Marte: lo dice el servidor y se pone en las escenas que van a verlo
+sed -nE 's/.*nearest voltaje_espacio:([a-z_]+).* is at \[(-?[0-9]+), [^,]+, (-?[0-9]+)\].*/\1 \2 \3/p' servidor.log | sort -u | while read -r B X Z; do
+  echo "SITIO $B $X $Z"
+  sed -i -E "/^# sitio $B\$/{n;s/tp @a -?[0-9]+ 190 -?[0-9]+/tp @a $X 190 $Z/}" $RUN/saves/prueba/datapacks/$ESCENA/data/escena/function/e2*a.mcfunction
+done
 # 2. el juego
 cat > $RUN/options.txt <<O
 onboardAccessibility:false
