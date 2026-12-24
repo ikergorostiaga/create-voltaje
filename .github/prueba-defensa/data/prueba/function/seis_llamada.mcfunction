@@ -8,5 +8,6 @@ setblock 0 -60 0 voltaje_defensa:nucleo_base
 data merge block 0 -60 0 {Oleada:1,Vida:200,Energy:0,Dificultad:1}
 setblock 14 -60 0 voltaje_defensa:transmisor
 data merge block 14 -60 0 {Energy:200000}
-setblock 14 -60 1 redstone_block
-schedule function prueba:seis_llegan 12s
+# (el núcleo tarda un momento en apuntarse)
+schedule function prueba:seis_pulsa 2s
+schedule function prueba:seis_llegan 14s

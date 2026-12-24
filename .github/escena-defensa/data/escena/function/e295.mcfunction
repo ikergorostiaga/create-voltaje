@@ -1,0 +1,7 @@
+gamemode survival @a
+clear @a
+item replace entity @a hotbar.0 with voltaje_defensa:transmisor
+item replace entity @a hotbar.1 with voltaje_defensa:platillo
+tp @a 4 -60 5.5 180 20
+effect give @a resistance infinite 5 true
+say ESCENA 295

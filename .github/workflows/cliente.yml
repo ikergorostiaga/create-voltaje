@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       partes:
-        description: Qué partes sacar, a la vez (base, nuevas, ponder, tanque, armas4, base4, ponder4, v20, ponder20, luna, cohete, aparatos, sala, ponder_espacio, rover, base3, ponder_base3, marte, viaje, ponder_marte, orbita, selenitas, ponder_orbita, v21, ponder21)
+        description: Qué partes sacar, a la vez (base, nuevas, ponder, tanque, armas4, base4, ponder4, v20, ponder20, luna, cohete, aparatos, sala, ponder_espacio, rover, base3, ponder_base3, marte, viaje, ponder_marte, orbita, selenitas, ponder_orbita, v21, ponder21, ovnis, ovnis2, ponder5)
         default: '["nuevas"]'
   push:
     paths:
@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: ${{ fromJSON(inputs.partes || (contains(github.event.head_commit.message, '[tanque]') && '["tanque"]') || (contains(github.event.head_commit.message, '[cuatro]') && '["armas4","base4","ponder4"]') || (contains(github.event.head_commit.message, '[veinte]') && '["v20","ponder20"]') || (contains(github.event.head_commit.message, '[cohete]') && '["cohete"]') || (contains(github.event.head_commit.message, '[sala]') && '["sala"]') || (contains(github.event.head_commit.message, '[espacio]') && '["luna","cohete","aparatos","ponder_espacio"]') || (contains(github.event.head_commit.message, '[todo]') && '["base","nuevas","ponder"]') || (contains(github.event.head_commit.message, '[ponder]') && '["nuevas","ponder"]') || '["nuevas"]') }}
+        parte: ${{ fromJSON(inputs.partes || (contains(github.event.head_commit.message, '[tanque]') && '["tanque"]') || (contains(github.event.head_commit.message, '[cuatro]') && '["armas4","base4","ponder4"]') || (contains(github.event.head_commit.message, '[veinte]') && '["v20","ponder20"]') || (contains(github.event.head_commit.message, '[ovnis]') && '["ovnis","ovnis2","ponder5"]') || (contains(github.event.head_commit.message, '[cohete]') && '["cohete"]') || (contains(github.event.head_commit.message, '[sala]') && '["sala"]') || (contains(github.event.head_commit.message, '[espacio]') && '["luna","cohete","aparatos","ponder_espacio"]') || (contains(github.event.head_commit.message, '[todo]') && '["base","nuevas","ponder"]') || (contains(github.event.head_commit.message, '[ponder]') && '["nuevas","ponder"]') || '["nuevas"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
