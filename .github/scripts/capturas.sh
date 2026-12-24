@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Abre el juego de verdad (sin monitor, con Xvfb) en un mundo preparado y saca capturas de los bloques, las pantallas y Ponder.
 set -u
-RUN=defensa/run
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
+# las del espacio van en el juego con los tres mods, con sus escenas aparte
+case $PARTE in luna|cohete|aparatos|ponder_espacio) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
-printf 'online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nfunction-permission-level=4\nmax-tick-time=-1\n' > $RUN/server.properties
-cp -r .github/escena-defensa $RUN/world/datapacks/
+printf 'online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nlevel-seed=1969\nfunction-permission-level=4\nmax-tick-time=-1\n' > $RUN/server.properties
+cp -r .github/$ESCENA $RUN/world/datapacks/
 case $PARTE in
   base) PRIMERA=1; LISTA="$(seq 1 9) $(seq 21 32) $(seq 10 18) $(seq 36 40) 19 20" ;;
   ponder) PRIMERA=70; LISTA=70 ;;
@@ -19,22 +21,27 @@ case $PARTE in
   # lo de Voltaje 0.20: los tubos y los muebles; y sus escenas de Ponder (con otras de Voltaje sin mirar)
   v20) PRIMERA=110; LISTA="$(seq 110 118)" ;;
   ponder20) PRIMERA=119; LISTA=119 ;;
+  # Voltaje: Espacio: la Luna; el viaje en cohete; las máquinas, el traje y los objetos; y sus escenas de Ponder
+  luna) PRIMERA=120; LISTA="$(seq 120 130)" ;;
+  cohete) PRIMERA=131; LISTA="$(seq 131 135)" ;;
+  aparatos) PRIMERA=136; LISTA="$(seq 136 145)" ;;
+  ponder_espacio) PRIMERA=150; LISTA=150 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
-sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/escena-defensa/data/escena/function/tick.mcfunction
+sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
 # 1. un servidor hace el mundo
-./gradlew :defensa:runServer --no-daemon > servidor.log 2>&1 &
+./gradlew :$MODULO:runServer --no-daemon > servidor.log 2>&1 &
 for i in $(seq 1 120); do grep -q 'MONTADO' servidor.log && break; sleep 5; done
 sleep 3; pkill -TERM -f 'net.neoforged' ; sleep 15; pkill -f 'net.neoforged'
 mkdir -p $RUN/saves && mv $RUN/world $RUN/saves/prueba
 # 2. el juego
-cat > $RUN/options.txt <<'O'
+cat > $RUN/options.txt <<O
 onboardAccessibility:false
 tutorialStep:none
 pauseOnLostFocus:false
 skipMultiplayerWarning:true
 joinedFirstServer:true
-renderDistance:6
+renderDistance:$LEJOS
 simulationDistance:5
 guiScale:3
 maxFps:30
@@ -45,7 +52,7 @@ O
 export DISPLAY=:7 LIBGL_ALWAYS_SOFTWARE=1
 Xvfb :7 -screen 0 1280x720x24 > /dev/null 2>&1 &
 sleep 2; openbox > /dev/null 2>&1 &
-./gradlew :defensa:runClient -Pmundo=prueba --no-daemon > cliente.log 2>&1 &
+./gradlew :$MODULO:runClient -Pmundo=prueba --no-daemon > cliente.log 2>&1 &
 PID=$!
 foto() { import -window root "capturas/$1.png"; }
 # muchas seguidas: cuántas y cuánto espera entre una y otra. La primera parte de la escena ya ha pasado
@@ -83,7 +90,7 @@ for n in $LISTA; do
   T=60; [ $n -eq 20 ] && T=240
   esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
-  case $n in 46|53|54|55|56|57|61|90|91|92|98|102) ;; *) sleep 3 ;; esac
+  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135) ;; *) sleep 3 ;; esac
   if [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara
     foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
@@ -169,6 +176,52 @@ for n in $LISTA; do
     rafaga 16 0.4
   elif [ $n -eq 103 ]; then
     sleep 3; foto "$N"; xdotool click 3; sleep 0.7; foto "${N}b"; sleep 1.5; foto "${N}c"
+  elif [ $n -eq 120 ]; then
+    # recién llegado a la Luna: hay que dejar que la cargue
+    sleep 7; foto "$N"
+  elif [ $n -eq 128 ]; then
+    sleep 4; rafaga 30 0.15
+  elif [ $n -eq 132 ]; then
+    # dentro, fuera, y despegue: la subida, la llegada y el aterrizaje
+    foto "$N"; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool key F5; sleep 0.3; xdotool key F5; sleep 0.3
+    xdotool key space; for q in $(seq -w 1 50); do
+      [ $q -eq 12 ] || [ $q -eq 28 ] && xdotool key F5
+      [ $q -eq 18 ] || [ $q -eq 44 ] && { xdotool key F5; sleep 0.1; xdotool key F5; }
+      foto "${N}_$q"; sleep 0.55
+    done
+  elif [ $n -eq 133 ]; then
+    foto "$N"; xdotool keydown shift; sleep 0.8; xdotool keyup shift; sleep 1; foto "${N}b"
+    xdotool key F5; sleep 0.6; foto "${N}c"; xdotool keydown w; sleep 2; foto "${N}d"; xdotool key space; sleep 0.6; foto "${N}e"; sleep 0.6; foto "${N}f"; sleep 1; xdotool keyup w; sleep 2; foto "${N}g"
+    xdotool key F5; sleep 0.6; foto "${N}h"; xdotool key F5; sleep 0.3; xdotool mousemove_relative 0 260; sleep 0.7; foto "${N}i"
+  elif [ $n -eq 134 ]; then
+    sleep 2; rafaga 34 0.2
+  elif [ $n -eq 135 ]; then
+    sleep 5; rafaga 60 0.2
+  elif [ $n -eq 136 ]; then
+    foto "$N"; sleep 2; foto "${N}b"; sleep 2; foto "${N}c"
+  elif [ $n -eq 137 ] || [ $n -eq 139 ]; then
+    xdotool click 3; sleep 1.5; foto "$N"; cerrar
+  elif [ $n -eq 138 ]; then
+    # el tercer botón: gravedad cero
+    xdotool click 3; sleep 1.5; foto "$N"; xdotool mousemove 700 350; sleep 0.4; xdotool click 1; sleep 1.2; foto "${N}b"; cerrar; foto "${N}c"
+  elif [ $n -eq 142 ]; then
+    foto "$N"; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool key F5; sleep 0.7; foto "${N}c"; xdotool key F5; sleep 0.4
+  elif [ $n -eq 143 ]; then
+    xdotool key F5; sleep 0.5; foto "$N"; xdotool keydown space; sleep 1.5; foto "${N}b"; xdotool keyup space; sleep 1; foto "${N}c"; xdotool key F5; sleep 0.3; xdotool key F5
+  elif [ $n -eq 144 ]; then
+    foto "$N"; inventario; for k in 0 1 2 3 4 5 6 7 8; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
+  elif [ $n -eq 145 ]; then
+    # la pestaña del creativo, esté donde esté
+    creativo; foto "$N"
+    for h in 1 2; do
+      xdotool mousemove 816 152 click 1; sleep 0.8
+      for t in 0 1 2 3 4; do xdotool mousemove $((472 + t * 54)) 205 click 1; sleep 0.8; foto "${N}_${h}_$t"; done
+    done; cerrar
+  elif [ $n -eq 150 ]; then
+    for k in 0 1 2 3 4 5; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 13); do sleep 2.6; foto "150_ponder${k}_$t"; done
+    done
   elif [ $n -eq 46 ]; then
     rafaga 36 0.2
   elif [ $n -eq 47 ] || [ $n -eq 48 ]; then

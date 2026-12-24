@@ -1,19 +1,19 @@
 # --- Voltaje: Espacio: la Luna, sus máquinas y el viaje en cohete
 # una losa en el aire: burbuja de oxígeno en un lado, vacío en el otro
 execute in voltaje_espacio:luna run fill 0 220 0 31 220 31 voltaje_espacio:regolito
-execute in voltaje_espacio:luna run setblock 5 221 5 voltaje_espacio:generador_oxigeno[facing=south]
+execute in voltaje_espacio:luna run setblock 5 221 5 voltaje_espacio:generador_oxigeno
 execute in voltaje_espacio:luna run data merge block 5 221 5 {Energia:200000,Radio:6,Hielo:{Size:1,Items:[{Slot:0,id:"voltaje_espacio:hielo_lunar",count:3}]}}
 execute in voltaje_espacio:luna run summon villager 7 221 5 {NoAI:1b,Tags:["luna","aire"]}
 execute in voltaje_espacio:luna run summon villager 25 221 25 {NoAI:1b,Tags:["luna","vacio"]}
 execute in voltaje_espacio:luna run summon zombie 28 221 25 {NoAI:1b,Tags:["luna","muerto"]}
 # el generador de helio da energía al de gravedad que tiene al lado
-execute in voltaje_espacio:luna run setblock 24 221 5 voltaje_espacio:generador_helio[facing=south]
+execute in voltaje_espacio:luna run setblock 24 221 5 voltaje_espacio:generador_helio
 execute in voltaje_espacio:luna run data merge block 24 221 5 {Cristales:{Size:1,Items:[{Slot:0,id:"voltaje_espacio:helio3",count:2}]}}
-execute in voltaje_espacio:luna run setblock 25 221 5 voltaje_espacio:generador_gravedad[facing=south]
+execute in voltaje_espacio:luna run setblock 25 221 5 voltaje_espacio:generador_gravedad
 execute in voltaje_espacio:luna run data merge block 25 221 5 {Modo:0,Radio:5}
 execute in voltaje_espacio:luna run summon armor_stand 27 221 5 {Tags:["luna","normal"]}
 # en la Tierra: gravedad cero alrededor del aparato
-setblock 244 -60 266 voltaje_espacio:generador_gravedad[facing=south]
+setblock 244 -60 266 voltaje_espacio:generador_gravedad
 data merge block 244 -60 266 {Energia:200000,Modo:2,Radio:6}
 summon armor_stand 246 -60 266 {Tags:["luna","cero"]}
 # caen a la vez en los dos mundos
