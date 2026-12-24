@@ -12,6 +12,6 @@ forceload add 200 200 239 239
 schedule function prueba:veinte 2s
 # lo de Voltaje: Espacio: la Luna, y en la Tierra la plataforma del cohete
 forceload add 240 240 271 271
-execute in voltaje_espacio:luna run forceload add -32 -32 63 63
+execute in voltaje_espacio:luna run forceload add -64 -64 63 63
 execute in voltaje_espacio:luna run forceload add 240 240 271 271
 schedule function prueba:luna 6s

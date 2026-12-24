@@ -31,7 +31,7 @@ public class PlataformaRenderer implements BlockEntityRenderer<PlataformaBlockEn
         boolean vuela = be.vuelo() >= 0;
         double h = vuela ? PlataformaBlockEntity.altura(be.vuelo() + pt) : 0;
         int luz = vuela ? LightTexture.FULL_BRIGHT : light;
-        float t = be.getLevel().getGameTime() + pt;
+        float t = Reloj.de(be.getLevel()) + pt;
         ms.pushPose();
         ms.translate(0, 1 + h, 0);
         if ((be.cuenta() >= 0 && be.cuenta() < 60) || (vuela && be.vuelo() < 30)) {

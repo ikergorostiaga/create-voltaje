@@ -13,5 +13,5 @@ fill -60 -60 88 70 -52 108 air
 fill -52 -63 92 -48 -62 104 dirt
 fill -52 -61 92 -48 -61 104 grass_block
 fill 58 -62 100 68 -61 106 dirt
-kill @e[type=!player]
+kill @e[tag=!luna,type=!player]
 schedule function prueba:cinco 3s

@@ -97,7 +97,7 @@ public class HologramaRenderer implements BlockEntityRenderer<HologramaBlockEnti
         if (level == null || !be.encendida())
             return;
         Estado e = preparar(be, level);
-        float t = level.getGameTime() % 72000 + pt;
+        float t = Reloj.de(level) % 72000 + pt;
         ms.pushPose();
         ms.translate(0.5, BASE, 0.5);
 

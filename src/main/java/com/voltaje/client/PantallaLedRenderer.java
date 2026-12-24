@@ -63,7 +63,7 @@ public class PantallaLedRenderer implements BlockEntityRenderer<PantallaLedBlock
             float x = tw <= anchoDisp ? (anchoDisp - tw) / 2f : 0;
             dibujar(font, texto, x, anchoDisp, m, buffer, color, luz);
         } else {
-            float t = (be.getLevel().getGameTime() + pt) / 20f;
+            float t = (Reloj.de(be.getLevel()) + pt) / 20f;
             float ciclo = tw + anchoDisp;
             float x = anchoDisp - (t * PX_POR_SEGUNDO[vel]) % ciclo;
             dibujar(font, texto, x, anchoDisp, m, buffer, color, luz);

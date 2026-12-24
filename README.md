@@ -73,6 +73,26 @@ El código está en `defensa/src/main/java/com/voltaje/defensa/`. Las texturas, 
 `herramientas/datos_defensa.py` y `herramientas/ponder/estructuras_defensa.py`; `herramientas/validar_defensa.py` revisa que no
 falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`), y abre el juego para hacer fotos (`.github/escena-defensa`).
 
+## Voltaje: Espacio (el tercer mod)
+Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita Create: Voltaje **0.20.1** o más nuevo.
+
+- **Cohete lunar** (dos plazas): se pone encima de la **Plataforma de lanzamiento** de Voltaje, que lo llena de gasolina.
+  Cada viaje gasta 5.000 mB, y para salir de la Tierra pide también la vuelta. Súbete, pulsa **saltar** y empieza la cuenta
+  atrás. Al llegar baja solo: mientras tanto eliges con W, A, S y D dónde posarlo. Agachado y clic derecho lo guardas.
+- **La Luna**: otra dimensión con cráteres de tres tamaños, mares y tierras altas, cielo negro y la Tierra arriba. La gravedad
+  es la sexta parte: saltos de seis bloques y caídas que casi no duelen. No sale ningún monstruo, pero **no hay aire**.
+- **Traje espacial**: con las cuatro piezas puestas respiras 15 minutos (también debajo del agua). La **bombona de oxígeno**
+  lleva 10 minutos más: clic derecho para pasarlos al traje.
+- **Generador de oxígeno**: con energía y agua (o hielo lunar) hace una burbuja de aire de 4 a 20 bloques. Dentro se respira
+  y se llenan solos el traje y las bombonas. Los meteoritos se deshacen al tocarla.
+- **Generador de gravedad**: en una esfera pone gravedad normal, lunar, cero (flotas) o pesada, en la Luna o en la Tierra.
+- **Minerales**: titanio (herramientas mejores que las de diamante y bloques para la base), hierro, litio, hielo en las cuevas y
+  los cráteres, y geodas de **helio-3**. Un cristal en el **Generador de helio-3** da 3 millones de FE sin humo ni radiación.
+- **Lluvias de meteoritos** cada cierto tiempo: hacen un cráter y dejan una roca con minerales. No rompen lo que construyas.
+- **Bases abandonadas** con botín: el Escáner de exploración de Voltaje las encuentra.
+- **Bandera** que se tiñe con tintes, huellas en el polvo, logros y escenas de ayuda (tecla W).
+- `/voltaje_espacio meteoritos` empieza una lluvia (para operadores).
+
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").
 2. **IntelliJ IDEA Community**: https://www.jetbrains.com/idea/download

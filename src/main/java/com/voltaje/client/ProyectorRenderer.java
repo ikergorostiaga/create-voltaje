@@ -43,7 +43,7 @@ public class ProyectorRenderer implements BlockEntityRenderer<ProyectorBlockEnti
         Planos.Plano plano = be.plano();
         BlockPos base = be.getBlockPos();
         BlockRenderDispatcher br = Minecraft.getInstance().getBlockRenderer();
-        float t = level.getGameTime() + pt;
+        float t = Reloj.de(level) + pt;
         float alfa = 0.38f + 0.08f * Mth.sin(t * 0.15f);
         VertexConsumer translucido = buffer.getBuffer(RenderType.translucent());
         for (Planos.Pieza p : plano.piezas()) {

@@ -1,7 +1,7 @@
 execute if entity @e[type=item,nbt={Item:{id:"voltaje_defensa:mejora_dano"}}] run say OK botín del Coloso
 execute unless entity @e[type=item,nbt={Item:{id:"voltaje_defensa:mejora_dano"}}] run say FALLO botín del Coloso
 
-kill @e[type=!player]
+kill @e[tag=!luna,type=!player]
 fill -100 -60 -100 -90 -60 6 air
 setblock 0 -60 -100 air
 setblock 0 -60 0 voltaje_defensa:nucleo_base

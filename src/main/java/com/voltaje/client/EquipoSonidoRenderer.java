@@ -35,7 +35,7 @@ public class EquipoSonidoRenderer implements BlockEntityRenderer<EquipoSonidoBlo
             ms.pushPose();
             ms.translate(6.5 / 16, 0, 8.5 / 16);
             if (suena)
-                ms.mulPose(Axis.YP.rotationDegrees(-(be.getLevel().getGameTime() % 40 + pt) * 9));
+                ms.mulPose(Axis.YP.rotationDegrees(-(Reloj.de(be.getLevel()) % 40 + pt) * 9));
             ms.translate(-0.5, 0, -0.5);
             poner(VoltajePartials.EQUIPO_DISCO, ms, buffer, light, c);
             ms.popPose();

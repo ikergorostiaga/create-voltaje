@@ -30,7 +30,7 @@ public class CupulaRenderer implements BlockEntityRenderer<CupulaBlockEntity> {
         if (tam <= 0.001f || be.getLevel() == null)
             return;
         float r = be.radio() * tam;
-        float tiempo = (be.getLevel().getGameTime() + pt) / 400f;
+        float tiempo = (Reloj.de(be.getLevel()) + pt) / 400f;
         float alfa = 0.55f * tam;
         VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucentEmissive(TEXTURA));
         PoseStack.Pose pose = ms.last();

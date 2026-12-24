@@ -30,7 +30,7 @@ public class AceleradorRenderer implements BlockEntityRenderer<AceleradorParticu
         if (!be.trabajando() || anillo.size() < 4 || be.getLevel() == null)
             return;
         int n = anillo.size();
-        double t = ((be.getLevel().getGameTime() + pt) * VELOCIDAD) % n;
+        double t = ((Reloj.de(be.getLevel()) + pt) * VELOCIDAD) % n;
         BlockPos base = be.getBlockPos();
         VertexConsumer vc = buffer.getBuffer(RenderType.lightning());
         Matrix4f m = ms.last().pose();

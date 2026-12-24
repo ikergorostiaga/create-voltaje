@@ -2,5 +2,5 @@ execute unless block 60 -60 -100 voltaje_defensa:campo_energia run say OK el cam
 execute if block 60 -60 -100 voltaje_defensa:campo_energia run say FALLO el campo se apaga sin poste
 execute unless entity @e[type=voltaje_defensa:dron_centinela] run say OK sin hangar no hay dron
 execute if entity @e[type=voltaje_defensa:dron_centinela] run say FALLO sin hangar no hay dron
-kill @e[type=!player]
+kill @e[tag=!luna,type=!player]
 schedule function prueba:tres 1s

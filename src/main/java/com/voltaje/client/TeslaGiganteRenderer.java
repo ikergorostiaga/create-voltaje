@@ -24,7 +24,7 @@ public class TeslaGiganteRenderer implements BlockEntityRenderer<TeslaGiganteBlo
     public void render(TeslaGiganteBlockEntity be, float pt, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
         if (!be.activa() || be.getLevel() == null)
             return;
-        long t = be.getLevel().getGameTime();
+        long t = Reloj.de(be.getLevel());
         RandomSource rnd = RandomSource.create(be.getBlockPos().asLong() * 31 + t / 2);
         Vec3 centro = new Vec3(0.5, be.alturaToroide() + 0.5, 0.5);
         VertexConsumer vc = buffer.getBuffer(RenderType.lightning());

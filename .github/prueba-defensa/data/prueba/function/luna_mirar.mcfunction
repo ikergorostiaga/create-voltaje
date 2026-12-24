@@ -20,7 +20,7 @@ execute if score #b prueba matches 795..805 run say OK junto al generador, la no
 execute unless score #b prueba matches 795..805 run say FALLO junto al generador, la normal
 execute if score #c prueba matches -1..1 run say OK y en la Tierra, gravedad cero
 execute unless score #c prueba matches -1..1 run say FALLO y en la Tierra, gravedad cero
-execute store result score #r prueba run execute in voltaje_espacio:luna run fill 40 60 40 56 110 56 gold_block replace voltaje_espacio:roca_meteorito
+execute store result score #r prueba run execute in voltaje_espacio:luna run fill -28 40 -28 -12 110 -12 gold_block replace voltaje_espacio:roca_meteorito
 execute if score #r prueba matches 1.. run say OK el meteorito deja su roca en un cráter
 execute unless score #r prueba matches 1.. run say FALLO el meteorito deja su roca en un cráter
 execute store result score #n prueba run execute in voltaje_espacio:luna run fill 0 220 0 31 220 31 voltaje_espacio:regolito_oscuro replace voltaje_espacio:regolito

@@ -37,14 +37,19 @@ public class MeteoritoLunarEntity extends Entity {
         setNoGravity(true);
     }
 
-    /** Lo lanza para que caiga ahí. */
+    /** Lo lanza para que caiga ahí, viniendo de un lado donde el mundo esté cargado (si no, se quedaría colgado en el cielo). */
     public static void lanzar(ServerLevel server, Vec3 donde) {
-        MeteoritoLunarEntity m = new MeteoritoLunarEntity(EspacioRegistro.METEORITO.get(), server);
-        double a = server.random.nextDouble() * Math.PI * 2;
-        Vec3 desde = donde.add(Math.cos(a) * 38, 70, Math.sin(a) * 38);
-        m.setPos(desde);
-        m.setDeltaMovement(donde.subtract(desde).normalize().scale(1.5));
-        server.addFreshEntity(m);
+        for (int i = 0; i < 12; i++) {
+            double a = server.random.nextDouble() * Math.PI * 2;
+            Vec3 desde = donde.add(Math.cos(a) * 38, 70, Math.sin(a) * 38);
+            if (!server.isPositionEntityTicking(BlockPos.containing(desde)))
+                continue;
+            MeteoritoLunarEntity m = new MeteoritoLunarEntity(EspacioRegistro.METEORITO.get(), server);
+            m.setPos(desde);
+            m.setDeltaMovement(donde.subtract(desde).normalize().scale(1.5));
+            server.addFreshEntity(m);
+            return;
+        }
     }
 
     @Override
