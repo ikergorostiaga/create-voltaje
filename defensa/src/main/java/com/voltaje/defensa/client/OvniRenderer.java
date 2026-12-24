@@ -31,7 +31,7 @@ public class OvniRenderer extends EntityRenderer<OvniEntity> {
         // al caer no se pone roja como los bichos: se queda chamuscada
         boolean cae = e.isDeadOrDying();
         int golpe = cae ? OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(e, 0);
-        float claro = cae ? 0.5f : 1;
+        float claro = cae ? 0.65f : 1;
         float t = e.tickCount + pt, giro = Mth.lerp(pt, e.giroAntes, e.giro);
         // averiado, las luces parpadean
         float vivo = e.isDeadOrDying() ? (int) (t / 2) % 3 == 0 ? 0.8f : 0.1f : 1;

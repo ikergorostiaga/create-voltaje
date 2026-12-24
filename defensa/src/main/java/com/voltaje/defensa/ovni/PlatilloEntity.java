@@ -39,6 +39,8 @@ public class PlatilloEntity extends VehiculoBlindado {
 
     private double vx, vy, vz;
     private int tractor = 0, lado = 1;
+    /** Solo en el servidor, que no sabe a qué velocidad lo lleva el piloto: dónde estaba en el tick anterior. */
+    private double antesX, antesZ;
 
     /** Solo en el cliente. */
     public float giro, giroAntes, inclinaX, inclinaXAntes, inclinaZ, inclinaZAntes, luzRayo, luzRayoAntes;
@@ -233,6 +235,8 @@ public class PlatilloEntity extends VehiculoBlindado {
                 entityData.set(TRACTOR, false);
             if (tractor > 0)
                 atraer(server);
+            antesX = getX();
+            antesZ = getZ();
             return;
         }
         giroAntes = giro;
@@ -315,10 +319,12 @@ public class PlatilloEntity extends VehiculoBlindado {
         double suelo = Math.max(getY() - ALCANCE_TRACTOR, server.getHeight(Heightmap.Types.MOTION_BLOCKING, getBlockX(), getBlockZ()) - 1);
         AABB zona = new AABB(getX() - RADIO_TRACTOR, suelo, getZ() - RADIO_TRACTOR, getX() + RADIO_TRACTOR, getY(), getZ() + RADIO_TRACTOR);
         List<Entity> l = server.getEntities(this, zona, PlatilloEntity::pesa);
+        // lo que acaba de moverse el platillo, para que lo de abajo no se quede atrás
+        double mx = Mth.clamp((getX() - antesX) * 1.1, -1.5, 1.5), mz = Mth.clamp((getZ() - antesZ) * 1.1, -1.5, 1.5);
         for (int i = 0; i < Math.min(8, l.size()); i++) {
             Entity e = l.get(i);
             double falta = getY() - 1.6 - e.getBbHeight() - e.getY();
-            Vec3 v = new Vec3((getX() - e.getX()) * 0.3 + vx * 0.7, Mth.clamp(falta * 0.2, -0.3, 0.42) + (e.isNoGravity() ? 0 : 0.08), (getZ() - e.getZ()) * 0.3 + vz * 0.7);
+            Vec3 v = new Vec3((getX() - e.getX()) * 0.35 + mx, Mth.clamp(falta * 0.2, -0.3, 0.42) + (e.isNoGravity() ? 0 : 0.08), (getZ() - e.getZ()) * 0.35 + mz);
             e.setDeltaMovement(v);
             e.fallDistance = 0;
             e.hurtMarked = true;

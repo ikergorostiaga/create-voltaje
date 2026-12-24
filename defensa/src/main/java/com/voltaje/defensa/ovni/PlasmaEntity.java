@@ -165,7 +165,7 @@ public class PlasmaEntity extends Projectile {
             t.sabotear(APAGON);
         NucleoBlockEntity n = be instanceof NucleoBlockEntity x ? x : null;
         if (n != null)
-            n.danar(Math.max(2, Math.round(dano * 0.6f)));
+            n.danar(Math.max(1, Math.round(dano * 0.35f)));
     }
 
     @Override

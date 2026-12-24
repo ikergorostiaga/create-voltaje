@@ -325,7 +325,7 @@ public class OvniEntity extends FlyingMob implements Enemy {
             // chupa la energía del núcleo desde arriba
             ir(new Vec3(c.x, Math.max(c.y + ALTO_RAYO, suelo(server, c.x, c.z) + 3), c.z), 0.36, 0.08);
             if (conRayo() && tickCount % 30 == 0)
-                n.danar(3);
+                n.danar(2);
             return;
         }
         Vec3 c = presa.position();

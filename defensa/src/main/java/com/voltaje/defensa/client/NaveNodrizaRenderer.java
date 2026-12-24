@@ -49,7 +49,7 @@ public class NaveNodrizaRenderer extends EntityRenderer<NaveNodrizaEntity> {
         ms.mulPose(Axis.ZP.rotationDegrees(tuerce * 9 * Mth.cos(t * 0.05f)));
         ms.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot)));
 
-        Naves.NODRIZA.dibujar(ms, buffer, luz, golpe, muere ? 0.5f : 1);
+        Naves.NODRIZA.dibujar(ms, buffer, luz, golpe, muere ? 0.65f : 1);
         Naves.NODRIZA.brillar(ms, buffer, vivo * (0.85f + 0.15f * Mth.sin(t * 0.12f)));
         Naves.NODRIZA.petalos(ms, buffer, luz, golpe, 2.4f, -0.8f, HOJAS, abre);
         if (abre > 0.02f) {

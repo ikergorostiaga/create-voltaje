@@ -145,6 +145,8 @@ public class NaveNodrizaEntity extends FlyingMob implements Enemy {
     private int tiempo = 0, descanso = 40, ultimo = 0, aviso = 0;
     private final float[] danoGenerador = new float[4];
     private Vec3 vel = Vec3.ZERO;
+    /** El sitio del suelo que persigue con el rayo. */
+    private Vec3 apunta = Vec3.ZERO;
     private double rumbo = 0;
     /** Dónde estaba cuando empezó a bajar, si no hay ningún núcleo que atacar. */
     @Nullable
@@ -428,7 +430,8 @@ public class NaveNodrizaEntity extends FlyingMob implements Enemy {
         ultimo = x == ultimo ? CANONES + (x - CANONES + 1) % 3 : x;
         cambiar(ultimo);
         if (ultimo == RAYO) {
-            entityData.set(DIANA, position().add(0, -ALTURA, 0).toVector3f());
+            apunta = position().add(0, -ALTURA, 0);
+            entityData.set(DIANA, apunta.toVector3f());
             level().playSound(null, getX(), getY() - 6, getZ(), DefensaRegistro.SON_NODRIZA_RAYO.get(), SoundSource.HOSTILE, 6f, 1f);
         }
     }
@@ -507,12 +510,14 @@ public class NaveNodrizaEntity extends FlyingMob implements Enemy {
             descansar();
             return;
         }
-        Vec3 diana = getDiana(), busca = blanco != null ? blanco.position() : n != null ? n.getBlockPos().getCenter() : diana;
-        Vec3 d = busca.subtract(diana).multiply(1, 0, 1);
+        // a dónde apunta va aparte de dónde da: si no, según cava la zanja el punto se le iría cada vez más lejos
+        Vec3 busca = blanco != null ? blanco.position() : n != null ? n.getBlockPos().getCenter() : apunta.add(Math.cos(rumbo) * 4, 0, Math.sin(rumbo) * 4);
+        Vec3 d = busca.subtract(apunta).multiply(1, 0, 1);
         double corre = tiempo < CARGA ? 0.3 : 0.17;
-        diana = diana.add(d.length() < corre ? d : d.normalize().scale(corre));
+        d = d.length() < corre ? d : d.normalize().scale(corre);
+        apunta = new Vec3(apunta.x + d.x, busca.y, apunta.z + d.z);
         // hasta el primer bloque que encuentra
-        Vec3 boca = boca(), hacia = new Vec3(diana.x, busca.y, diana.z).subtract(boca).normalize();
+        Vec3 boca = boca(), hacia = apunta.subtract(boca).normalize();
         BlockHitResult b = server.clip(new ClipContext(boca, boca.add(hacia.scale(64)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         Vec3 fin = b.getLocation();
         entityData.set(DIANA, fin.toVector3f());
@@ -531,7 +536,7 @@ public class NaveNodrizaEntity extends FlyingMob implements Enemy {
                 e.hurt(server.damageSources().source(Danos.DISPARO, this), 7);
             }
             if (n != null && n.getBlockPos().getCenter().distanceToSqr(fin) < 9)
-                n.danar(6);
+                n.danar(2);
         }
         if (b.getType() == HitResult.Type.MISS || tiempo % 2 != 0)
             return;
