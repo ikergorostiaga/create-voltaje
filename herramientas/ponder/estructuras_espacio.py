@@ -32,7 +32,17 @@ pista = {(x, 1, z): ('voltaje:suelo_plataforma', {'parte': '64'}) for x in (1, 2
 pista[(2, 1, 2)] = ('voltaje:plataforma_lanzamiento', {'formado': 'false'})
 e10.build('cohete_lunar', 12, {**pista, **AIRE(12)})
 e10.build('traje_espacial', 4, {**LUNA, **AIRE(4)})
-e10.build('generador_oxigeno', 6, {**LUNA, (2, 1, 2): maquina('generador_oxigeno'), (2, 1, 3): bat('north'), **AIRE(6)})
+# una habitación de cristal con el marco de paneles y una puerta de hierro
+sala = {}
+for x in range(5):
+    for z in range(5):
+        for y in range(1, 5):
+            lados = (x in (0, 4)) + (z in (0, 4)) + (y == 4)
+            if lados:
+                sala[(x, y, z)] = e('panel_base' if lados > 1 or y == 1 else 'cristal_base')
+for y, mitad in ((1, 'lower'), (2, 'upper')):
+    sala[(1, y, 0)] = ('minecraft:iron_door', {'facing': 'south', 'half': mitad, 'hinge': 'left', 'open': 'false', 'powered': 'false'})
+e10.build('generador_oxigeno', 6, {**LUNA, **sala, (2, 1, 3): maquina('generador_oxigeno'), (3, 1, 3): bat('west'), **AIRE(6)})
 e10.build('generador_gravedad', 5, {(2, 1, 2): maquina('generador_gravedad'), (2, 1, 3): bat('north'), **AIRE(5)})
 geoda = {(0, 1, 3): e('roca_helio'), (0, 1, 4): e('roca_helio'), (1, 1, 4): e('roca_helio'), (0, 2, 4): e('roca_helio'), (0, 2, 3): e('cristal_helio', facing='up', waterlogged='false'),
          (1, 2, 4): e('cristal_helio', facing='up', waterlogged='false'), (0, 1, 2): e('cristal_helio', facing='north', waterlogged='false')}

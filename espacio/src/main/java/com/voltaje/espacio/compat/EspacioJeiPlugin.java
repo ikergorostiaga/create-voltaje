@@ -28,11 +28,11 @@ public class EspacioJeiPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration r) {
         info(r, EspacioItems.COHETE.get(), "Ponlo en una Plataforma de lanzamiento de Voltaje. Se llena solo de su gasolina: caben 12.000 mB, y para salir de la Tierra pide 10.000 (ida y vuelta). Clic derecho para subir (2 plazas) y la tecla de saltar para despegar. Al bajar se mueve con las teclas de andar. Agachado y clic derecho lo guarda.");
         info(r, EspacioItems.CASCO.get(), "Con las cuatro piezas del traje puestas se respira en la Luna y debajo del agua mientras quede oxígeno en la mochila.");
-        info(r, EspacioItems.PECHERA.get(), "Lleva 15 minutos de oxígeno. Se llena con bombonas o dentro de la burbuja de un Generador de oxígeno.");
+        info(r, EspacioItems.PECHERA.get(), "Lleva 15 minutos de oxígeno. Se llena con bombonas o donde llegue el aire de un Generador de oxígeno.");
         info(r, EspacioItems.PANTALONES.get(), "Parte del traje espacial: hacen falta las cuatro piezas para respirar en la Luna.");
         info(r, EspacioItems.BOTAS.get(), "Parte del traje espacial: hacen falta las cuatro piezas para respirar en la Luna.");
-        info(r, EspacioItems.BOMBONA.get(), "Clic derecho para pasar 10 minutos de oxígeno a la mochila. Vacía se vuelve a llenar llevándola encima dentro de la burbuja de un Generador de oxígeno.");
-        info(r, EspacioBlocks.GENERADOR_OXIGENO.get(), "Con energía y agua (o hielo) hace una burbuja de 4 a 20 bloques donde se respira. Llena los trajes y las bombonas, y deshace los meteoritos que la tocan.");
+        info(r, EspacioItems.BOMBONA.get(), "Clic derecho para pasar 10 minutos de oxígeno a la mochila. Vacía se vuelve a llenar llevándola encima donde llegue el aire de un Generador de oxígeno.");
+        info(r, EspacioBlocks.GENERADOR_OXIGENO.get(), "Con energía y agua (o hielo) llena de aire el sitio cerrado donde está: 200 bloques cada generador, y si es más grande se ponen varios. Las habitaciones unidas por puertas cuentan juntas. Si se abre al exterior, el aire aguanta 10 segundos. Al aire libre solo hace una burbuja de hasta 6 bloques. Llena los trajes y las bombonas, y deshace los meteoritos que se acercan.");
         info(r, EspacioBlocks.GENERADOR_GRAVEDAD.get(), "Cambia la gravedad de 4 a 24 bloques a su alrededor: normal, lunar, cero (saltar sube y agacharse baja) o pesada. Afecta también a los monstruos y a lo que cae.");
         info(r, EspacioBlocks.GENERADOR_HELIO.get(), "Cada cristal de helio-3 da 2.500 FE/t durante un minuto: 3 millones de FE. Guarda 4 millones y los reparte a lo que tenga pegado.");
         info(r, EspacioBlocks.BANDERA.get(), "Para plantarla donde llegues. Con un tinte cambia de color.");

@@ -83,8 +83,12 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
   es la sexta parte: saltos de seis bloques y caídas que casi no duelen. No sale ningún monstruo, pero **no hay aire**.
 - **Traje espacial**: con las cuatro piezas puestas respiras 15 minutos (también debajo del agua). La **bombona de oxígeno**
   lleva 10 minutos más: clic derecho para pasarlos al traje.
-- **Generador de oxígeno**: con energía y agua (o hielo lunar) hace una burbuja de aire de 4 a 20 bloques. Dentro se respira
-  y se llenan solos el traje y las bombonas. Los meteoritos se deshacen al tocarla.
+- **Generador de oxígeno**: con energía y agua (o hielo lunar) llena de aire **todo el sitio cerrado donde está**. Cada uno
+  llena 200 bloques: si la base es más grande, pon más y se la reparten. Las habitaciones unidas por puertas cerradas cuentan
+  juntas, y los cables y los tubos pueden cruzar las paredes. Si queda una puerta abierta al exterior o hay un agujero, el aire
+  aguanta 10 segundos: dos puertas seguidas hacen de esclusa. Su pantalla dice cuántos generadores faltan y por dónde se
+  escapa. Al aire libre solo hace una burbuja de hasta 6 bloques. Llena el traje y las bombonas, y los meteoritos se deshacen
+  al acercarse.
 - **Generador de gravedad**: en una esfera pone gravedad normal, lunar, cero (flotas) o pesada, en la Luna o en la Tierra.
 - **Minerales**: titanio (herramientas mejores que las de diamante y bloques para la base), hierro, litio, hielo en las cuevas y
   los cráteres, y geodas de **helio-3**. Un cristal en el **Generador de helio-3** da 3 millones de FE sin humo ni radiación.

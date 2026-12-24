@@ -20,6 +20,7 @@ import net.createmod.ponder.api.element.ElementLink;
 import net.createmod.ponder.api.element.EntityElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
@@ -29,6 +30,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -174,26 +176,50 @@ public class EspacioPonderScenes {
                         .attachKeyFrame();
         }
         scene.idle(20);
-        texto(scene, "También sirve debajo del agua. Se vuelve a llenar dentro de la burbuja de un Generador de oxígeno", sitio.add(0, 1.2, 0), false);
+        texto(scene, "También sirve debajo del agua. Se vuelve a llenar donde llegue el aire de un Generador de oxígeno", sitio.add(0, 1.2, 0), false);
     }
 
     public static void oxigeno(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = empezar(builder);
         scene.title("generador_oxigeno", "Respirar en la base con el Generador de oxígeno");
-        scene.scaleSceneView(0.62f);
-        mostrar(scene, util);
-        BlockPos gen = util.grid().at(2, 1, 2);
+        scene.scaleSceneView(0.8f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        BlockPos gen = util.grid().at(2, 1, 3), puerta = util.grid().at(1, 1, 0);
         Vec3 arriba = util.vector().topOf(gen);
+        scene.world().showSection(util.select().fromTo(2, 1, 3, 3, 1, 3), Direction.DOWN);
+        scene.idle(15);
         clic(scene, arriba, EspacioBlocks.HIELO_LUNAR.asStack());
         texto(scene, "Necesita energía, y agua o hielo. En la Luna hay hielo en las cuevas y en el fondo de los cráteres hondos", arriba, true);
-        scene.world().modifyBlockEntityNBT(util.select().position(gen), GeneradorOxigenoBlockEntity.class, nbt -> nbt.putInt("Radio", 4));
+        scene.world().modifyBlockEntityNBT(util.select().position(gen), GeneradorOxigenoBlockEntity.class, nbt -> nbt.putInt("Radio", 3));
         marcha(scene, gen, true);
         scene.idle(30);
-        texto(scene, "Hace una burbuja de aire de 4 a 20 bloques: dentro se respira sin el traje", arriba.add(0, 2.5, 0), true);
-        astronauta(scene, util.vector().topOf(util.grid().at(1, 0, 0)), 150);
-        texto(scene, "Los trajes y las bombonas que lleves encima se llenan solos dentro de ella", util.vector().of(1.5, 2.4, 0.5), true);
-        texto(scene, "En su pantalla cambias el tamaño y puedes esconder la burbuja. Cuanto más grande, más gasta", arriba, false);
-        texto(scene, "Además para los meteoritos: se deshacen al tocarla", arriba.add(0, 2.5, 0), false);
+        texto(scene, "Al aire libre solo hace una burbuja pequeña, de hasta 6 bloques", arriba.add(0, 1.5, 0), true);
+        // las paredes, el techo y la puerta
+        marcha(scene, gen, false);
+        scene.idle(15);
+        scene.world().showSection(util.select().layers(1, 3).substract(util.select().fromTo(1, 1, 1, 3, 3, 3)), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().layer(4), Direction.DOWN);
+        scene.idle(20);
+        LongOpenHashSet aire = new LongOpenHashSet();
+        for (BlockPos p : BlockPos.betweenClosed(1, 1, 1, 3, 3, 3))
+            if (p.getY() > 1 || p.getZ() < 3 || p.getX() == 1)
+                aire.add(p.asLong());
+        scene.world().modifyBlockEntity(gen, GeneradorOxigenoBlockEntity.class, be -> be.demoSala(true, aire));
+        marcha(scene, gen, true);
+        texto(scene, "En un sitio cerrado llena de aire todo el hueco, tenga la forma que tenga", util.vector().of(2.5, 3, 1.5), true);
+        astronauta(scene, util.vector().topOf(util.grid().at(3, 0, 1)), 150);
+        texto(scene, "Dentro se respira sin el traje, y los trajes y las bombonas que lleves encima se llenan solos", util.vector().of(3.5, 2.4, 1.5), false);
+        texto(scene, "Cada generador llena 200 bloques de aire. Si la base es más grande, pon más: se la reparten entre todos", arriba, true);
+        texto(scene, "Las habitaciones unidas por puertas cerradas cuentan juntas. Los cables y los tubos pueden cruzar las paredes", util.vector().of(1.5, 2.5, 0.5), false);
+        // se abre la puerta
+        scene.world().modifyBlocks(util.select().fromTo(puerta, puerta.above()), st -> st.setValue(DoorBlock.OPEN, true), false);
+        particulas(scene, util.vector().of(1.5, 2, 0.3), ParticleTypes.CLOUD, new Vec3(0, 0.05, -0.25), 2, 70);
+        texto(scene, "Si dejas abierta una puerta al exterior, o hay un agujero, el aire se escapa en 10 segundos. Dos puertas seguidas hacen de esclusa", util.vector().of(1.5, 2.5, 0.5), true);
+        scene.world().modifyBlocks(util.select().fromTo(puerta, puerta.above()), st -> st.setValue(DoorBlock.OPEN, false), false);
+        texto(scene, "Su pantalla dice cuántos bloques hay que llenar, cuántos generadores faltan y por dónde se escapa el aire", arriba, true);
+        texto(scene, "Además protege la base de los meteoritos: se deshacen al acercarse", util.vector().of(2.5, 5, 2.5), false);
     }
 
     public static void gravedad(SceneBuilder builder, SceneBuildingUtil util) {

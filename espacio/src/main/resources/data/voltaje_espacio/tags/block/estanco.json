@@ -1,0 +1,115 @@
+{
+  "values": [
+    {
+      "id": "#c:glass_panes",
+      "required": false
+    },
+    {
+      "id": "#c:chests",
+      "required": false
+    },
+    {
+      "id": "#c:barrels",
+      "required": false
+    },
+    "minecraft:hopper",
+    "voltaje:cable",
+    "voltaje:cable_oro",
+    "voltaje:cable_superconductor",
+    "voltaje:tubo_objetos",
+    "voltaje:tubo_objetos_oro",
+    "voltaje:tubo_objetos_super",
+    "voltaje:tubo_filtro",
+    "voltaje:tubo_viaje",
+    "voltaje:estacion_tubo",
+    "voltaje:bomba_electrica",
+    {
+      "id": "create:fluid_pipe",
+      "required": false
+    },
+    {
+      "id": "create:glass_fluid_pipe",
+      "required": false
+    },
+    {
+      "id": "create:smart_fluid_pipe",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_pump",
+      "required": false
+    },
+    {
+      "id": "create:fluid_valve",
+      "required": false
+    },
+    {
+      "id": "create:shaft",
+      "required": false
+    },
+    {
+      "id": "create:cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:large_cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:gearbox",
+      "required": false
+    },
+    {
+      "id": "create:vertical_gearbox",
+      "required": false
+    },
+    {
+      "id": "create:clutch",
+      "required": false
+    },
+    {
+      "id": "create:gearshift",
+      "required": false
+    },
+    {
+      "id": "create:belt",
+      "required": false
+    },
+    {
+      "id": "create:chute",
+      "required": false
+    },
+    {
+      "id": "create:smart_chute",
+      "required": false
+    },
+    {
+      "id": "create:andesite_tunnel",
+      "required": false
+    },
+    {
+      "id": "create:brass_tunnel",
+      "required": false
+    },
+    {
+      "id": "create:fluid_tank",
+      "required": false
+    },
+    {
+      "id": "create:item_vault",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:porton_blindado",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:hoja_puente",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:compuerta_silo",
+      "required": false
+    }
+  ]
+}

@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Un meteorito en la Luna: hace un cráter en el suelo natural (lo que construya la gente no lo toca) y deja una roca con
- * minerales. Si da en la burbuja de un generador de oxígeno, se deshace antes de llegar.
+ * minerales. Cerca de una base con aire se deshace antes de llegar.
  */
 public class MeteoritoLunarEntity extends Entity {
 
@@ -61,7 +61,7 @@ public class MeteoritoLunarEntity extends Entity {
         super.tick();
         Vec3 v = getDeltaMovement(), a = position(), b = a.add(v);
         if (level() instanceof ServerLevel server) {
-            if (Oxigeno.ZONAS.en(server, b) != null) {
+            if (Oxigeno.ZONAS.cerca(server, b, 4)) {
                 deshacer(server, b);
                 return;
             }
@@ -81,7 +81,7 @@ public class MeteoritoLunarEntity extends Entity {
         setPos(b);
     }
 
-    /** La burbuja lo para. */
+    /** El aire de una base lo para. */
     private void deshacer(ServerLevel server, Vec3 c) {
         discard();
         lejos(server, ParticleTypes.FLASH, c, 1, 0, 0);

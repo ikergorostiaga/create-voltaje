@@ -42,6 +42,6 @@ public class TrajeEspacialItem extends ArmorItem {
             t.add(Component.literal("Aire: " + Oxigeno.reloj(Oxigeno.aire(s)) + " / " + Oxigeno.reloj(Oxigeno.TRAJE)).withStyle(ChatFormatting.AQUA));
         t.add(Component.literal("Con las cuatro piezas respiras en la Luna y debajo del agua").withStyle(ChatFormatting.GRAY));
         if (mochila())
-            t.add(Component.literal("Se llena en la burbuja de un Generador de oxígeno o con una Bombona").withStyle(ChatFormatting.DARK_GRAY));
+            t.add(Component.literal("Se llena con el aire de un Generador de oxígeno o con una Bombona").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

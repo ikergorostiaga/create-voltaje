@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "voltaje_defensa:campo_energia",
+      "required": false
+    }
+  ]
+}

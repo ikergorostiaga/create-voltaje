@@ -10,7 +10,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
@@ -26,7 +25,7 @@ import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * El aire. En la Luna no hay: hace falta el traje espacial entero con aire en la mochila, o estar en la burbuja de un generador
+ * El aire. En la Luna no hay: hace falta el traje espacial entero con aire en la mochila, o estar donde llegue el aire de un generador
  * de oxígeno. Sin él se gastan las burbujas de siempre, y luego se ahoga uno. El traje también vale debajo del agua.
  */
 @EventBusSubscriber(modid = VoltajeEspacio.MOD_ID)
@@ -34,7 +33,7 @@ public final class Oxigeno {
 
     /** Los segundos de aire que caben en un traje y en una bombona. */
     public static final int TRAJE = 900, BOMBONA = 600;
-    /** Las burbujas de los generadores. */
+    /** Adonde llega el aire de los generadores: su habitación, o una burbuja si están al aire libre. */
     public static final Zonas ZONAS = new Zonas();
 
     private Oxigeno() {
@@ -133,9 +132,5 @@ public final class Oxigeno {
     /** El aire, como en un reloj: 14:35. */
     public static String reloj(int segundos) {
         return segundos / 60 + ":" + (segundos % 60 < 10 ? "0" : "") + segundos % 60;
-    }
-
-    static boolean enBurbuja(Entity e) {
-        return ZONAS.en(e.level(), e.position()) != null;
     }
 }

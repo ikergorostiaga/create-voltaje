@@ -190,6 +190,16 @@ METALES = ['bloque_titanio', 'panel_base', 'luz_base', 'cristal_base', 'bandera'
 M = lambda l: [P(n) for n in l]
 etiqueta(f'{MOD}/tags/block/suelo_lunar.json', *M(SUELOS + ['piedra_lunar', 'hielo_lunar'] + MENAS))
 etiqueta(f'{MOD}/tags/block/polvo_lunar.json', *M(SUELOS))
+# para el aire de las habitaciones: lo que no lo deja pasar aunque no llene su hueco, lo que se cruza andando y también lo para,
+# y las puertas, que cerradas unen las habitaciones de los dos lados
+puede = lambda *l: [{'id': n, 'required': False} for n in l]
+etiqueta(f'{MOD}/tags/block/estanco.json', *puede('#c:glass_panes', '#c:chests', '#c:barrels'), 'minecraft:hopper',
+         *(f'voltaje:{n}' for n in ('cable', 'cable_oro', 'cable_superconductor', 'tubo_objetos', 'tubo_objetos_oro', 'tubo_objetos_super', 'tubo_filtro', 'tubo_viaje', 'estacion_tubo', 'bomba_electrica')),
+         *puede(*(f'create:{n}' for n in ('fluid_pipe', 'glass_fluid_pipe', 'smart_fluid_pipe', 'mechanical_pump', 'fluid_valve', 'shaft', 'cogwheel', 'large_cogwheel', 'gearbox', 'vertical_gearbox', 'clutch',
+                                          'gearshift', 'belt', 'chute', 'smart_chute', 'andesite_tunnel', 'brass_tunnel', 'fluid_tank', 'item_vault')),
+                  'voltaje_defensa:porton_blindado', 'voltaje_defensa:hoja_puente', 'voltaje_defensa:compuerta_silo'))
+etiqueta(f'{MOD}/tags/block/cortina_de_aire.json', *puede('voltaje_defensa:campo_energia'))
+etiqueta(f'{MOD}/tags/block/puertas.json', '#minecraft:doors', '#minecraft:trapdoors', *puede('voltaje_defensa:porton_blindado'))
 etiqueta('minecraft/tags/block/mineable/pickaxe.json', *M(ROCAS + METALES + ['hielo_lunar']))
 etiqueta('minecraft/tags/block/mineable/shovel.json', *M(SUELOS))
 etiqueta('minecraft/tags/block/needs_iron_tool.json', *M(['mena_titanio', 'roca_meteorito', 'bloque_titanio', 'cristal_helio']))
@@ -347,13 +357,17 @@ INGLES = {
         'The pack holds 15 minutes of oxygen. What is left shows on screen, and it warns you when it is low',
         'An Oxygen Tank gives 10 more minutes: right-click with it in your hand',
         'You weigh six times less there: you jump very high and fall slowly, without getting hurt',
-        'It also works underwater. It refills inside the bubble of an Oxygen Generator']),
+        'It also works underwater. It refills wherever the air of an Oxygen Generator reaches']),
     'generador_oxigeno': ('Breathing at your base with the Oxygen Generator', [
         'It needs energy, and water or ice. On the Moon there is ice in caves and at the bottom of deep craters',
-        'It makes a bubble of air 4 to 20 blocks wide: inside you can breathe without the suit',
-        'Suits and tanks you carry fill up by themselves inside it',
-        'On its screen you change the size and can hide the bubble. The bigger, the more it uses',
-        'It also stops meteorites: they burn up when they touch it']),
+        'In the open it only makes a small bubble, up to 6 blocks',
+        'In a closed space it fills the whole room with air, whatever its shape',
+        'Inside you can breathe without the suit, and the suits and tanks you carry fill up by themselves',
+        'Each generator fills 200 blocks of air. If your base is bigger, add more: they share it out',
+        'Rooms joined by closed doors count together. Cables and pipes can go through the walls',
+        'If you leave a door to the outside open, or there is a hole, the air escapes in 10 seconds. Two doors in a row work as an airlock',
+        'Its screen shows how many blocks there are to fill, how many generators are missing and where the air is leaking',
+        'It also protects your base from meteorites: they burn up as they get close']),
     'generador_gravedad': ('Change how much you weigh with the Gravity Generator', [
         'With energy it changes gravity around it, up to 24 blocks. Choose between four on its screen',
         'Normal: on the Moon, to walk around your base like at home',

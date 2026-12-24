@@ -5,6 +5,7 @@ import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
+import com.voltaje.espacio.oxigeno.Sala;
 import com.voltaje.espacio.red.Red;
 
 import net.minecraft.client.Minecraft;
@@ -20,12 +21,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** La pantalla de las máquinas del espacio: su batería, lo que gastan o hacen, y los botones de cada una. */
 public class AparatoScreen extends Screen {
 
-    private static final int W = 210, H = 132;
+    private static final int W = 210;
     private static final int FONDO = 0xF0141A22, ACERO = 0xFFC9D2DA, SOMBRA = 0xFF55606C, CIAN = 0xFF59D8FF, GRIS = 0xFF9AA8B4, OSCURO = 0xFF0A0E14;
 
     private final BlockPos pos;
     private int mx, my;
     private boolean clic;
+    /** La del oxígeno es más alta. */
+    private int h = 132;
 
     private AparatoScreen(BlockPos pos, Component titulo) {
         super(titulo);
@@ -52,13 +55,14 @@ public class AparatoScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
         super.renderBackground(g, mx, my, pt);
-        int x = (width - W) / 2, y = (height - H) / 2;
+        h = aparato() instanceof GeneradorOxigenoBlockEntity ? 158 : 132;
+        int x = (width - W) / 2, y = (height - h) / 2;
         // marco blanco de nave y panel oscuro
-        g.fill(x - 4, y - 4, x + W + 4, y + H + 4, 0xFF20262D);
-        g.fill(x - 3, y - 3, x + W + 3, y + H + 3, ACERO);
-        g.fill(x - 1, y - 1, x + W + 3, y + H + 3, SOMBRA);
-        g.fill(x - 1, y - 1, x + W + 1, y + H + 1, OSCURO);
-        g.fill(x, y, x + W, y + H, FONDO);
+        g.fill(x - 4, y - 4, x + W + 4, y + h + 4, 0xFF20262D);
+        g.fill(x - 3, y - 3, x + W + 3, y + h + 3, ACERO);
+        g.fill(x - 1, y - 1, x + W + 3, y + h + 3, SOMBRA);
+        g.fill(x - 1, y - 1, x + W + 1, y + h + 1, OSCURO);
+        g.fill(x, y, x + W, y + h, FONDO);
         g.fill(x, y, x + W, y + 16, 0xFF222C38);
         g.fill(x, y + 16, x + W, y + 17, CIAN);
     }
@@ -71,7 +75,7 @@ public class AparatoScreen extends Screen {
         AparatoBlockEntity a = aparato();
         if (a == null)
             return;
-        int x = (width - W) / 2, y = (height - H) / 2;
+        int x = (width - W) / 2, y = (height - h) / 2;
         g.drawString(font, title, x + 8, y + 4, 0xFFFFFFFF, false);
         String e = a.enMarcha() ? "En marcha" : a.parada() ? "Parado (redstone)" : "Parado";
         g.drawString(font, e, x + W - 8 - font.width(e), y + 4, a.enMarcha() ? 0xFF6FE08A : 0xFFFFB84A, false);
@@ -92,9 +96,25 @@ public class AparatoScreen extends Screen {
         hueco(g, x + 8, y + 66, hielo);
         g.drawString(font, "Hielo en espera", x + 32, y + 66, GRIS, false);
         g.drawString(font, "Clic derecho con hielo o cubos", x + 32, y + 76, 0xFF6C7884, false);
-        radio(g, x + 8, y + 92, o.radio(), 1);
-        g.drawString(font, "Gasta " + o.gasto() + " FE/t", x + 116, y + 96, GRIS, false);
-        if (boton(g, x + 8, y + 112, W - 16, o.visible() ? "Burbuja: se ve" : "Burbuja: escondida", false, 0xFF59D8FF))
+        g.fill(x + 8, y + 91, x + W - 8, y + 92, 0xFF2C3846);
+        String gasta = "Gasta " + o.gasto() + " FE/t";
+        if (o.cerrada()) {
+            int faltan = o.hacenFalta() - o.activos(), lleno = Math.min(o.volumen(), o.activos() * Sala.POR_GENERADOR);
+            barra(g, x + 8, y + 97, W - 16, "Aire de la habitación", num(lleno) + " / " + num(o.volumen()) + " bloques", o.volumen() == 0 ? 0 : lleno / (float) o.volumen(),
+                    faltan > 0 ? 0xFFFFB84A : 0xFF5FE08A);
+            if (o.escape() > 0)
+                g.drawString(font, "¡Se escapa el aire! Quedan " + o.escape() + " s", x + 8, y + 118, 0xFFFF5A4A, false);
+            else {
+                g.drawString(font, "Generadores: " + o.activos() + " de " + o.hacenFalta(), x + 8, y + 118, faltan > 0 ? 0xFFFFB84A : 0xFF6FE08A, false);
+                g.drawString(font, gasta, x + W - 8 - font.width(gasta), y + 118, GRIS, false);
+            }
+        } else {
+            radio(g, x + 8, y + 97, o.radio(), 1);
+            g.drawString(font, gasta, x + 116, y + 101, GRIS, false);
+            g.drawString(font, o.fuera() ? "Al aire libre: solo hace una burbuja" : o.fuga() == null ? "Sin cerrar, o demasiado grande" : "Se escapa por X " + o.fuga().getX() + "  Y " + o.fuga().getY() + "  Z " + o.fuga().getZ(),
+                    x + 8, y + 118, o.fuera() ? GRIS : 0xFFFFB84A, false);
+        }
+        if (boton(g, x + 8, y + 134, W - 16, (o.cerrada() ? "Dónde acaba el aire: " : "Burbuja: ") + (o.visible() ? "se ve" : "no se ve"), false, CIAN))
             mandar(0, o.visible() ? 0 : 1);
     }
 
