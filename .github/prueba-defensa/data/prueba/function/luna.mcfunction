@@ -39,3 +39,4 @@ schedule function prueba:luna_mirar 14s
 schedule function prueba:luna_meteoro 3s
 schedule function prueba:luna_despegue 9s
 schedule function prueba:aire 2s
+schedule function prueba:base 2s
