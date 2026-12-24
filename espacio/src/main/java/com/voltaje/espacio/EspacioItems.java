@@ -38,7 +38,7 @@ public class EspacioItems {
             .register();
 
     public static final ItemEntry<CoheteLunarItem> COHETE_CARGA = VoltajeEspacio.REGISTRATE
-            .item("cohete_carga", p -> new CoheteLunarItem(p, EspacioRegistro.COHETE_CARGA, CoheteCargaEntity.CAPACIDAD,
+            .<CoheteLunarItem>item("cohete_carga", p -> new CoheteLunarItem(p, EspacioRegistro.COHETE_CARGA, CoheteCargaEntity.CAPACIDAD,
                     "Lleva objetos solo, de una Torre de carga a otra", "Ponlo en una Plataforma de lanzamiento con su torre al lado", "Agachado + clic derecho para recogerlo") {
                 @Override
                 protected boolean soloEnPlataforma() {

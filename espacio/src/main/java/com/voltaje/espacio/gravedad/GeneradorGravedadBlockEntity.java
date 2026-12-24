@@ -6,6 +6,7 @@ import java.util.List;
 import com.voltaje.espacio.AparatoDeSala;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.Zonas;
+import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.oxigeno.Sala;
 import com.voltaje.sonido.VoltajeSonidos;
 
@@ -33,7 +34,7 @@ public class GeneradorGravedadBlockEntity extends AparatoDeSala {
 
     /** Lo que se puede elegir. */
     public enum Modo {
-        NORMAL("Normal", 1, 0x5FD25D), LUNAR("Lunar", Gravedad.LUNA, 0x66E6EA), CERO("Cero", 0, 0xC792EA), PESADA("Pesada", 2.4, 0xFF7A3C);
+        NORMAL("Normal", 1, 0x5FD25D), LUNAR("Lunar", Astro.LUNA.gravedad, 0x66E6EA), CERO("Cero", 0, 0xC792EA), PESADA("Pesada", 2.4, 0xFF7A3C);
 
         public final String nombre;
         public final double valor;

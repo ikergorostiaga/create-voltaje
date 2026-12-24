@@ -29,7 +29,7 @@ java = {p: open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(RAIZ
 todo = '\n'.join(java.values())
 de = lambda n: next(t for p, t in java.items() if p.endswith(n))
 bloques = set(re.findall(r'(?:\.block|= polvo|= piedra|= metal|= aparato)\(\s*"([a-z0-9_]+)"', de('EspacioBlocks.java')))
-objetos = set(re.findall(r'(?:\.item|= traje)\("([a-z0-9_]+)"', de('EspacioItems.java')))
+objetos = set(re.findall(r'(?:\.(?:<\w+>)?item|= traje)\("([a-z0-9_]+)"', de('EspacioItems.java')))
 sonidos = set(re.findall(r'sonido\("([a-z0-9_]+)"\)', de('EspacioRegistro.java')))
 entidades = set(re.findall(r'ENTIDADES\.register\("([a-z0-9_]+)"', de('EspacioRegistro.java')))
 lang = {f: cargar(os.path.join(A, 'lang', f)) for f in ('es_es.json', 'en_us.json')}

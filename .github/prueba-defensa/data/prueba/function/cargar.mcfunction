@@ -15,3 +15,7 @@ forceload add 240 240 271 271
 execute in voltaje_espacio:luna run forceload add -64 -64 63 63
 execute in voltaje_espacio:luna run forceload add 240 240 271 271
 schedule function prueba:luna 6s
+# Marte, y la plataforma del cohete de carga
+forceload add 300 300 331 331
+execute in voltaje_espacio:marte run forceload add -64 -64 63 63
+schedule function prueba:marte 6s
