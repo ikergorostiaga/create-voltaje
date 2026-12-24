@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AGA",
+    "PMP",
+    "WBW"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "M": {
+      "item": "voltaje:motor_potente"
+    },
+    "W": {
+      "item": "create:belt_connector"
+    },
+    "B": {
+      "item": "voltaje:bateria_litio"
+    }
+  },
+  "result": {
+    "id": "voltaje:avioneta_electrica",
+    "count": 1
+  }
+}

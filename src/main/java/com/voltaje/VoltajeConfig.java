@@ -337,6 +337,10 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue DOBLE_SALTO_FE;
     public static final ModConfigSpec.IntValue ESCANER_FE;
     public static final ModConfigSpec.IntValue LANCHA_FE;
+    public static final ModConfigSpec.IntValue AVIONETA_CAPACIDAD;
+    public static final ModConfigSpec.IntValue AVIONETA_FE;
+    public static final ModConfigSpec.DoubleValue AVIONETA_VELOCIDAD;
+    public static final ModConfigSpec.IntValue RECREATIVA_FE;
     public static final ModConfigSpec.IntValue TRAMPOLIN_FE;
     public static final ModConfigSpec.IntValue PISTA_FE;
     public static final ModConfigSpec.IntValue FOCO_FE;
@@ -999,6 +1003,16 @@ public class VoltajeConfig {
         b.push("escaner");
         ESCANER_FE = b.comment("FE por cada búsqueda").defineInRange("fePorBusqueda", 500, 0, 1_000_000);
         b.pop();
+        b.push("avioneta");
+        AVIONETA_CAPACIDAD = b.comment("FE de la batería de la avioneta").defineInRange("capacidad", 1_500_000, 1_000, 100_000_000);
+        AVIONETA_FE = b.comment("FE por tick con el motor a tope (a medio gas, la mitad)").defineInRange("fePorTick", 60, 0, 100_000);
+        AVIONETA_VELOCIDAD = b.comment("Velocidad máxima en bloques por tick, volando recto").defineInRange("velocidad", 1.4, 0.7, 3.0);
+        b.pop();
+
+        b.push("maquina_recreativa");
+        RECREATIVA_FE = b.comment("FE por tick mientras está encendida").defineInRange("fePorTick", 4, 0, 1_000_000);
+        b.pop();
+
         b.push("lancha");
         LANCHA_FE = b.comment("FE/t mientras el motor empuja").defineInRange("fePorTick", 10, 0, 1_000_000);
         b.pop();

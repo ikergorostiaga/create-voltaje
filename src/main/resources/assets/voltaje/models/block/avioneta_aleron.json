@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "blanca": "voltaje:block/avioneta_blanca",
+    "ala": "voltaje:block/avioneta_ala",
+    "azul": "voltaje:block/avioneta_azul",
+    "osc": "voltaje:block/avioneta_oscura",
+    "acero": "voltaje:block/avioneta_acero",
+    "graf": "voltaje:block/avioneta_grafito",
+    "cuero": "voltaje:block/avioneta_cuero",
+    "tablero": "voltaje:block/avioneta_tablero",
+    "rayo": "voltaje:block/avioneta_rayo",
+    "cian": "voltaje:block/avioneta_cian",
+    "roja": "voltaje:block/avioneta_luz_roja",
+    "verde": "voltaje:block/avioneta_luz_verde",
+    "luz": "voltaje:block/avioneta_luz",
+    "cristal": "voltaje:block/avioneta_cristal",
+    "aviso": "voltaje:block/avioneta_naranja",
+    "rejilla": "voltaje:block/avioneta_rejilla",
+    "bobina": "voltaje:block/avioneta_bobina",
+    "rueda": "voltaje:block/avioneta_rueda",
+    "banda": "voltaje:block/avioneta_banda",
+    "pala": "voltaje:block/avioneta_pala",
+    "laton": "create:block/brass_block",
+    "particle": "voltaje:block/avioneta_blanca"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        7.3,
+        3.4
+      ],
+      "to": [
+        16,
+        8.7,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#azul",
+          "uv": [
+            0,
+            0,
+            16,
+            1.4
+          ]
+        },
+        "south": {
+          "texture": "#azul",
+          "uv": [
+            0,
+            0,
+            16,
+            1.4
+          ]
+        },
+        "east": {
+          "texture": "#azul",
+          "uv": [
+            0,
+            0,
+            4.6,
+            1.4
+          ]
+        },
+        "west": {
+          "texture": "#azul",
+          "uv": [
+            0,
+            0,
+            4.6,
+            1.4
+          ]
+        },
+        "up": {
+          "texture": "#azul",
+          "uv": [
+            0,
+            0,
+            16,
+            4.6
+          ]
+        },
+        "down": {
+          "texture": "#azul",
+          "uv": [
+            0,
+            0,
+            16,
+            4.6
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -32,6 +32,7 @@ public class VoltajeSonidos {
     public static final DeferredHolder<SoundEvent, SoundEvent> RAILGUN_CARGA = reg("railgun_carga");
     public static final DeferredHolder<SoundEvent, SoundEvent> RAILGUN_DISPARO = reg("railgun_disparo");
     public static final DeferredHolder<SoundEvent, SoundEvent> COCHE = reg("coche");
+    public static final DeferredHolder<SoundEvent, SoundEvent> AVIONETA = reg("avioneta");
     public static final DeferredHolder<SoundEvent, SoundEvent> ALARMA = reg("alarma");
     public static final DeferredHolder<SoundEvent, SoundEvent> SUPERORDENADOR = reg("superordenador");
     public static final DeferredHolder<SoundEvent, SoundEvent> IMPRESORA = reg("impresora");

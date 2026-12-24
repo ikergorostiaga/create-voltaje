@@ -33,6 +33,8 @@ public class VoltajeClient {
     public static void onRegisterGuiLayers(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
         event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR, com.voltaje.client.MinimapaHud.ID,
                 com.voltaje.client.MinimapaHud::dibujar);
+        event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR, com.voltaje.client.AvionetaCliente.ID,
+                com.voltaje.client.AvionetaCliente::dibujar);
     }
 
     @SubscribeEvent
@@ -52,6 +54,7 @@ public class VoltajeClient {
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.PATINETE.get(), com.voltaje.client.PatineteRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.COCHE.get(), com.voltaje.client.CocheRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.LANCHA.get(), com.voltaje.client.LanchaRenderer::new);
+        event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.AVIONETA.get(), com.voltaje.client.AvionetaRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.VIAJERO.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.ROBOT.get(), com.voltaje.client.RobotRenderer::new);
     }

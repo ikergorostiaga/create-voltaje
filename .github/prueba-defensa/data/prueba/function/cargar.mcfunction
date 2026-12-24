@@ -23,3 +23,6 @@ schedule function prueba:marte 6s
 forceload add 340 340 371 371
 execute in voltaje_espacio:orbita run forceload add -48 -48 47 47
 schedule function prueba:orbita 8s
+# lo de Voltaje 0.21: la recreativa y la avioneta, que necesita sitio para volar
+forceload add 400 400 447 639
+schedule function prueba:veintiuno 4s

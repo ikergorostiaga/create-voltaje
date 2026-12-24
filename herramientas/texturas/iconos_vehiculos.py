@@ -74,6 +74,27 @@ def submarino(giro=20):
             colocar(D + 'submarino_helice', P, (0, 18, -46), rot_matrix('z', giro)), colocar(D + 'submarino_aro', P, (0, 18, -46)), colocar(D + 'submarino_patas', (8, 0, 8), (0, 0, 0))]
 
 
+def avioneta(giro=20, tren=0, mandos=0, diedro=4):
+    """tren: grados que se han recogido las ruedas; mandos: grados de alerones, timón y elevadores."""
+    A = 'voltaje:block/avioneta_'
+    m = [colocar(A + 'cabina', (8, -4, 8), (0, 0, 0)), colocar(A + 'cristal', (8, -4, 8), (0, 0, 0)), colocar(A + 'morro', (8, 8, 0), (0, 17, 14)), colocar(A + 'cola', (8, 8, 32), (0, 17, -22)),
+         colocar(A + 'buje', P, (0, 16.6, 41), rot_matrix('z', giro)), colocar(A + 'timon', P, (0, 28, -62.8), rot_matrix('x', -22.5) @ rot_matrix('y', mandos))]
+    m += [colocar(A + 'helice', P, (0, 16.6, 41), rot_matrix('z', giro + 120 * i)) for i in range(3)]
+    m += [colocar(A + 'elevador', (0, 8, 8), (s * 10.6, 20.4, -59), rot_matrix('x', mandos)) for s in (-1, 1)]
+    for s, n in ((1, 'i'), (-1, 'd')):
+        g = rot_matrix('z', s * diedro)
+        raiz = np.array([s * 8, 13, -6])
+        m.append(colocar(A + 'ala_' + n, (-12 if s > 0 else 28, 8, 8), raiz + np.array([0, 0, 8 - 8]), g))
+        for x0, ang in ((9, 0), (27, mandos * s)):
+            m.append(colocar(A + 'aleron', P, raiz + g @ np.array([s * (x0 + 0), 0, [-9, -7.8][x0 > 20]]), g @ rot_matrix('x', ang)))
+        pie = rot_matrix('z', s * tren)
+        q = raiz + g @ np.array([s * 14, -1.4, 2])
+        m += [colocar(A + 'pata', (8, 16, 8), q, pie), colocar(A + 'rueda', P, q + pie @ np.array([s * 2.4, -9.2, 0]), pie)]
+    pie = rot_matrix('x', -tren)
+    q = np.array([0, 9.6, 29])
+    return m + [colocar(A + 'pata', (8, 16, 8), q, pie), colocar(A + 'rueda', P, q + pie @ np.array([2.6, -6.2, 0]), pie)]
+
+
 def guardar(cual, ruta, lado=32):
     if cual == 'mecha':
         im = render(mecha(), 512, yaw=30, pitch=18, scale=8.6, centro=(0, 27, 2), bg=(0, 0, 0, 0))
@@ -81,6 +102,8 @@ def guardar(cual, ruta, lado=32):
         im = render(helicoptero(), 512, yaw=50, pitch=24, scale=4.6, centro=(0, 24, -10), bg=(0, 0, 0, 0))
     elif cual == 'submarino':
         im = render(submarino(), 512, yaw=50, pitch=16, scale=6, centro=(0, 22, -8), bg=(0, 0, 0, 0))
+    elif cual == 'avioneta_electrica':
+        im = render(avioneta(), 512, yaw=48, pitch=26, scale=4.0, centro=(0, 18, -8), bg=(0, 0, 0, 0))
     else:
         im = render(tanque(), 512, yaw=40, pitch=24, scale=8.2, centro=(0, 13, 3), bg=(0, 0, 0, 0))
     im = im.convert('RGBA')
@@ -103,3 +126,4 @@ if __name__ == '__main__':
                                                                  'resources', 'assets', 'voltaje_defensa', 'textures', 'item')
     for n in ('mecha', 'tanque', 'helicoptero', 'submarino'):
         guardar(n, os.path.join(destino, n + '.png'))
+    guardar('avioneta_electrica', os.path.join(destino if len(sys.argv) > 1 else destino.replace(os.path.join('defensa', 'src'), 'src').replace('voltaje_defensa', 'voltaje'), 'avioneta_electrica.png'))

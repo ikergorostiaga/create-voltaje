@@ -196,8 +196,12 @@ public class VoltajeItems {
             .properties(p -> p.stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE))
             .register();
 
-    public static final ItemEntry<com.voltaje.vehiculo.CocheItem> COCHE = Voltaje.REGISTRATE
-            .item("coche_electrico", com.voltaje.vehiculo.CocheItem::new)
+    public static final ItemEntry<com.voltaje.vehiculo.VehiculoConMaleteroItem> COCHE = Voltaje.REGISTRATE
+            .item("coche_electrico", p -> new com.voltaje.vehiculo.VehiculoConMaleteroItem(p, com.voltaje.vehiculo.VehiculoRegistro.COCHE,
+                    () -> VoltajeConfig.get(VoltajeConfig.COCHE_CAPACIDAD),
+                    "Clic derecho en el suelo para ponerlo; clic derecho para subirte (caben 2)",
+                    "W/S: acelerar y frenar · A/D: girar · Agachado + clic derecho: maletero",
+                    "Golpéalo para recogerlo · Se carga en el Poste de carga"))
             .register();
 
     public static final ItemEntry<com.voltaje.item.VaritaItem> VARITA = Voltaje.REGISTRATE
@@ -287,6 +291,14 @@ public class VoltajeItems {
 
     public static final ItemEntry<com.voltaje.vehiculo.LanchaItem> LANCHA_ELECTRICA = Voltaje.REGISTRATE
             .item("lancha_electrica", com.voltaje.vehiculo.LanchaItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.vehiculo.VehiculoConMaleteroItem> AVIONETA = Voltaje.REGISTRATE
+            .item("avioneta_electrica", p -> new com.voltaje.vehiculo.VehiculoConMaleteroItem(p.rarity(net.minecraft.world.item.Rarity.RARE),
+                    com.voltaje.vehiculo.VehiculoRegistro.AVIONETA, () -> VoltajeConfig.get(VoltajeConfig.AVIONETA_CAPACIDAD),
+                    "Clic derecho en el suelo para ponerla; clic derecho para subirte (caben 2)",
+                    "W/S: más o menos motor · En el aire va hacia donde miras · Agachado + clic derecho: maletero",
+                    "Necesita unos 25 bloques en llano para despegar · Se carga en el Poste de carga"))
             .register();
 
     public static void register() {

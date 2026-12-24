@@ -211,6 +211,9 @@ public class Voltaje {
                         for (var b : java.util.List.of(VoltajeBlocks.TUBO_VIAJE, VoltajeBlocks.ESTACION_TUBO, VoltajeBlocks.TELE,
                                 VoltajeBlocks.NEVERA, VoltajeBlocks.EQUIPO_SONIDO, VoltajeBlocks.ALTAVOZ))
                             output.accept(b.get());
+                        // v0.21
+                        output.accept(VoltajeItems.AVIONETA.get());
+                        output.accept(VoltajeBlocks.RECREATIVA.get());
                     })
                     .build());
 
@@ -242,6 +245,8 @@ public class Voltaje {
         modEventBus.addListener(com.voltaje.modulos.DobleSaltoPayload::registrar);
         modEventBus.addListener(com.voltaje.pantalla.PantallaLedPayload::registrar);
         modEventBus.addListener(com.voltaje.viaje.EstacionPayload::registrar);
+        modEventBus.addListener(com.voltaje.vehiculo.ChoquePayload::registrar);
+        modEventBus.addListener(com.voltaje.recreativa.PartidaPayload::registrar);
         com.voltaje.sonido.VoltajeSonidos.SONIDOS.register(modEventBus);
         com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
         com.voltaje.ascensor.AscensorRegistro.register(modEventBus);
@@ -303,6 +308,9 @@ public class Voltaje {
                 ? n.getEnergyStorage() : null, VoltajeBlocks.NEVERA.get());
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (l, pos, st, be, side) -> com.voltaje.mueble.NeveraBlock.nevera(l, pos, st) instanceof com.voltaje.mueble.NeveraBlockEntity n
                 ? n.items() : null, VoltajeBlocks.NEVERA.get());
+        // v0.21: la recreativa, igual
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (l, pos, st, be, side) -> com.voltaje.recreativa.RecreativaBlock.maquina(l, pos, st) instanceof com.voltaje.recreativa.RecreativaBlockEntity r
+                ? r.getEnergyStorage() : null, VoltajeBlocks.RECREATIVA.get());
         registerEnergy(event, VoltajeBlockEntityTypes.LAMPARA.get());
         registerEnergy(event, VoltajeBlockEntityTypes.ELECTROIMAN.get());
         registerEnergy(event, VoltajeBlockEntityTypes.GENERADOR.get());
@@ -515,7 +523,7 @@ public class Voltaje {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
         }
         for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.VARITA.get(), VoltajeItems.RAILGUN.get(),
-                VoltajeItems.COCHE.get()))
+                VoltajeItems.COCHE.get(), VoltajeItems.AVIONETA.get()))
             event.registerItem(Capabilities.EnergyStorage.ITEM,
                     (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
                             item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);

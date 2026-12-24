@@ -1843,6 +1843,88 @@ public class VoltajePonderScenes {
         scene.idle(10);
     }
 
+    /** Pone la avioneta en un sitio, mirando hacia un lado, con el morro inclinado y el motor a lo que se diga. */
+    private static void avioneta(CreateSceneBuilder scene, net.createmod.ponder.api.element.ElementLink<net.createmod.ponder.api.element.EntityElement> quien, Vec3 p, float giro, float morro, float gas) {
+        scene.world().modifyEntity(quien, e -> {
+            e.setPos(p);
+            e.setYRot(giro);
+            e.setXRot(morro);
+            if (e instanceof com.voltaje.vehiculo.AvionetaEntity a)
+                a.ponerGas(gas);
+        });
+        scene.idle(1);
+    }
+
+    /** Dónde está al dar vueltas sobre la base, en grados desde el norte. */
+    private static Vec3 vuelta(Vec3 centro, float grados, double radio) {
+        double a = Math.toRadians(grados);
+        return centro.add(Math.sin(a) * radio, 0, -Math.cos(a) * radio);
+    }
+
+    public static void avioneta(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("avioneta", "Volar con la Avioneta eléctrica");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(0.55f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(20);
+        Vec3 centro = util.vector().topOf(util.grid().at(4, 0, 4)), sitio = vuelta(centro, 270, 1.6), aire = centro.add(0, 2.6, 0);
+        // con el morro al norte (180 grados), que es hacia donde se la ve mejor
+        var a = scene.world().createEntity(w -> {
+            var e = new com.voltaje.vehiculo.AvionetaEntity(com.voltaje.vehiculo.VehiculoRegistro.AVIONETA.get(), w);
+            e.setPos(sitio);
+            e.xOld = sitio.x;
+            e.yOld = sitio.y;
+            e.zOld = sitio.z;
+            e.setYRot(180);
+            e.yRotO = 180;
+            return e;
+        });
+        scene.idle(10);
+        texto(scene, "Pon la Avioneta eléctrica en un sitio llano con clic derecho. Caben dos: la primera persona que sube pilota", sitio.add(0, 1.6, 0), true);
+        scene.overlay().showText(70).text("Con W das motor y con S lo quitas. Necesita correr unos 25 bloques para despegar").placeNearTarget().pointAt(sitio.add(0, 1, -2.4)).attachKeyFrame();
+        for (int i = 0; i < 80; i++)
+            avioneta(scene, a, sitio, 180, 0, Math.min(1, i / 40f));
+        scene.overlay().showText(70).text("Cuando corra, mira hacia arriba (o mantén Espacio) y se irá al aire").placeNearTarget().pointAt(sitio.add(0, 2.6, 0)).attachKeyFrame();
+        for (int i = 0; i < 80; i++) {
+            float f = i / 79f, s = f * f * (3 - 2 * f);
+            avioneta(scene, a, sitio.lerp(vuelta(aire, 270, 1.6), s), 180, -18 * (float) Math.sin(Math.PI * Math.min(1, f * 1.15)), 1);
+        }
+        scene.overlay().showText(150).text("En el aire va hacia donde miras, y se inclina sola al girar. A y D ayudan. Con la tecla de correr puedes mirar alrededor sin cambiar de rumbo").placeNearTarget().pointAt(aire).attachKeyFrame();
+        for (int i = 1; i <= 160; i++) {
+            float f = i / 160f, g = 270 + 360 * f * f * (3 - 2 * f);
+            avioneta(scene, a, vuelta(aire, g, 1.6), 180 + (g - 270), 0, 1);
+        }
+        scene.overlay().showText(80).text("No vayas muy despacio: las alas dejan de sostenerla y cae. Sin batería aún planea, así que da tiempo a aterrizar").placeNearTarget().pointAt(vuelta(aire, 270, 1.6)).attachKeyFrame();
+        for (int i = 0; i < 90; i++) {
+            float f = i / 89f, s = f * f * (3 - 2 * f);
+            avioneta(scene, a, vuelta(aire, 270, 1.6).lerp(sitio, s), 180, 9 * (float) Math.sin(Math.PI * f), 1 - s);
+        }
+        BlockPos poste = util.grid().at(7, 1, 4);
+        activar(scene, poste);
+        texto(scene, "Se carga cerca de un Poste de carga. Lleva maletero (agachado + clic derecho), y si le pegas sin nadie dentro la recoges", util.vector().topOf(poste), false);
+    }
+
+    public static void recreativa(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("maquina_recreativa", "Echar una partida en la Máquina recreativa");
+        introTodo(scene, util);
+        BlockPos abajo = util.grid().at(2, 1, 2), arriba = abajo.above();
+        texto(scene, "La Máquina recreativa solo gasta 4 FE/t. La energía le puede entrar por la mitad de arriba o por la de abajo", util.vector().topOf(arriba), true);
+        activar(scene, abajo);
+        activar(scene, arriba);
+        Vec3 pantalla = util.vector().blockSurface(arriba, Direction.NORTH);
+        scene.overlay().showControls(pantalla, Pointing.RIGHT, 60).rightClick();
+        texto(scene, "Clic derecho para jugar. Trae cinco juegos de verdad: Serpiente, Bloques, Ladrillos, Invasores y Avioneta", pantalla, true);
+        texto(scene, "Los demás ven tu partida en la pantalla del mueble. Cuando no hay nadie, juega ella sola", pantalla, true);
+        BlockPos lampara = util.grid().at(1, 1, 2);
+        scene.world().modifyBlock(lampara, st -> st.setValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT, true), false);
+        scene.effects().indicateRedstone(abajo);
+        texto(scene, "Guarda los cinco mejores de cada juego. Al batir un récord da una señal de redstone de 2 segundos", util.vector().topOf(lampara), false);
+    }
+
     /** Une los imanes del borde en un tubo, como hace el inyector al comprobar el anillo. */
     private static void anillo(CreateSceneBuilder scene, SceneBuildingUtil util) {
         for (int x = 0; x <= 4; x++)

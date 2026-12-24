@@ -77,4 +77,5 @@ function escena:recargar
 function escena:montar_tres
 function escena:montar_cuatro
 function escena:montar_veinte
+function escena:montar_veintiuno
 say MONTADO

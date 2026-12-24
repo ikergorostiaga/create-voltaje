@@ -656,6 +656,12 @@ public class VoltajeBlockEntityTypes {
             .renderer(() -> com.voltaje.client.NeveraRenderer::new)
             .register();
 
+    public static final BlockEntityEntry<com.voltaje.recreativa.RecreativaBlockEntity> RECREATIVA = Voltaje.REGISTRATE
+            .blockEntity("maquina_recreativa", com.voltaje.recreativa.RecreativaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.RECREATIVA)
+            .renderer(() -> com.voltaje.client.RecreativaRenderer::new)
+            .register();
+
     public static final BlockEntityEntry<com.voltaje.mueble.TeleBlockEntity> TELE = Voltaje.REGISTRATE
             .blockEntity("tele", com.voltaje.mueble.TeleBlockEntity::new)
             .validBlocks(VoltajeBlocks.TELE)

@@ -50,7 +50,7 @@ def load_tex(ref, frame=0):
         if os.path.exists(f):
             im = Image.open(f).convert('RGBA')
             w = im.width
-            if im.height > w:
+            if im.height > w and os.path.exists(f + '.mcmeta'):
                 n = im.height // w
                 fr = frame % n
                 im = im.crop((0, fr*w, w, fr*w+w))

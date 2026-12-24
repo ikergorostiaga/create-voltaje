@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:avioneta",
+  "display": {
+    "icon": {
+      "id": "voltaje:avioneta_electrica"
+    },
+    "title": {
+      "translate": "advancements.voltaje.avioneta_lejos.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.avioneta_lejos.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

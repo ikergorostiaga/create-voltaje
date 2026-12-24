@@ -12,7 +12,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Registra el patinete eléctrico y el robot ayudante. */
+/** Registra los vehículos eléctricos y el robot ayudante. */
 public class VehiculoRegistro {
 
     public static final DeferredRegister<EntityType<?>> ENTIDADES = DeferredRegister.create(Registries.ENTITY_TYPE, Voltaje.MOD_ID);
@@ -44,6 +44,13 @@ public class VehiculoRegistro {
                     .clientTrackingRange(10)
                     .noSummon()
                     .build("lancha"));
+
+    public static final Supplier<EntityType<AvionetaEntity>> AVIONETA = ENTIDADES.register("avioneta",
+            () -> EntityType.Builder.<AvionetaEntity>of(AvionetaEntity::new, MobCategory.MISC)
+                    .sized(1.6f, 1.6f)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .build("avioneta"));
 
     /** Lo que lleva por dentro de los tubos al que viaja: no se ve, y se guarda con él por si sale del juego a medio camino. */
     public static final Supplier<EntityType<com.voltaje.viaje.ViajeroEntity>> VIAJERO = ENTIDADES.register("viajero",

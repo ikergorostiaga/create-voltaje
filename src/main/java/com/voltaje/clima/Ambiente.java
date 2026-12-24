@@ -19,6 +19,11 @@ public final class Ambiente {
         float sol(Level level);
 
         float viento(Level level);
+
+        /** Lo que sostiene el aire a unas alas. Donde no sopla nada de viento es que no hay aire. */
+        default float aire(Level level) {
+            return viento(level) > 0 ? 1 : 0;
+        }
     }
 
     private static final Map<ResourceKey<Level>, Mundo> MUNDOS = new HashMap<>();
@@ -47,5 +52,11 @@ public final class Ambiente {
     public static float viento(Level level) {
         Mundo m = MUNDOS.get(level.dimension());
         return m != null ? m.viento(level) : level.isThundering() ? 1.5f : level.isRaining() ? 1.25f : 1;
+    }
+
+    /** Lo que el aire sostiene a unas alas: 1 en la Tierra y 0 donde no hay. */
+    public static float aire(Level level) {
+        Mundo m = MUNDOS.get(level.dimension());
+        return m != null ? m.aire(level) : 1;
     }
 }

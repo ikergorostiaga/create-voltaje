@@ -160,5 +160,14 @@
       }
     ],
     "subtitle": "subtitles.voltaje.tubo_viento"
+  },
+  "avioneta": {
+    "sounds": [
+      {
+        "name": "voltaje:avioneta",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje.avioneta"
   }
 }

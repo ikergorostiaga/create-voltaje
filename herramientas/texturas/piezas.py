@@ -48,3 +48,24 @@ def rueda(cx, cy, cz, r, ancho, lado, banda, detalle=True, uv=None):
         els.append(box([round(cx - a, 3), round(cy - s, 3), round(cz - r2, 3)], [round(cx + a, 3), round(cy + s, 3), round(cz + r2, 3)],
                        {'north': fc(banda, uv=b), 'south': fc(banda, uv=b)}, rot=rot))
     return els
+
+
+def en(dx, dy, dz):
+    """Para escribir las piezas en píxeles desde el centro del suelo del vehículo: les suma dónde cae ese punto en el modelo."""
+    d = (dx, dy, dz)
+
+    def p(f, t, tex, rot=None, **otras):
+        if rot:
+            rot = dict(rot, origin=[round(rot['origin'][i] + d[i], 3) for i in range(3)])
+        return pieza(tuple(f[i] + d[i] for i in range(3)), tuple(t[i] + d[i] for i in range(3)), tex, rot=rot, **otras)
+    return p
+
+
+def dos(p, f, t, tex, rot=None, **otras):
+    """La misma pieza a los dos lados (x y -x)."""
+    f2, t2 = (-t[0], f[1], f[2]), (-f[0], t[1], t[2])
+    r2 = None
+    if rot:
+        o = rot['origin']
+        r2 = dict(rot, origin=[-o[0], o[1], o[2]], angle=rot['angle'] if rot['axis'] == 'x' else -rot['angle'])
+    return [p(f, t, tex, rot=rot, **otras), p(f2, t2, tex, rot=r2, **otras)]
