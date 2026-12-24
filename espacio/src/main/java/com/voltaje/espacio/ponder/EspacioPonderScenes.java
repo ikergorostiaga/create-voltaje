@@ -206,6 +206,8 @@ public class EspacioPonderScenes {
         for (BlockPos p : BlockPos.betweenClosed(1, 1, 1, 3, 3, 3))
             if (p.getY() > 1 || p.getZ() < 3 || p.getX() == 1)
                 aire.add(p.asLong());
+        aire.add(puerta.asLong());
+        aire.add(puerta.above().asLong());
         scene.world().modifyBlockEntity(gen, GeneradorOxigenoBlockEntity.class, be -> be.demoSala(true, aire));
         marcha(scene, gen, true);
         texto(scene, "En un sitio cerrado llena de aire todo el hueco, tenga la forma que tenga", util.vector().of(2.5, 3, 1.5), true);
