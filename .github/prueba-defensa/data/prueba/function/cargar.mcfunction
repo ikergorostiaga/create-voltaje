@@ -19,3 +19,7 @@ schedule function prueba:luna 6s
 forceload add 300 300 331 331
 execute in voltaje_espacio:marte run forceload add -64 -64 63 63
 schedule function prueba:marte 6s
+# la estación, y la plataforma del cohete que va a ella
+forceload add 340 340 371 371
+execute in voltaje_espacio:orbita run forceload add -48 -48 47 47
+schedule function prueba:orbita 8s

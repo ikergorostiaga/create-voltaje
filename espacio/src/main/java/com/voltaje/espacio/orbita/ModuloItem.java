@@ -8,6 +8,8 @@ import com.voltaje.espacio.cohete.Logro;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,6 +20,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
 /** Un módulo plegado: con clic derecho en un Puerto de acoplamiento se despliega solo, rebanada a rebanada, y se abre el paso. */
 public class ModuloItem extends Item {
@@ -28,6 +32,22 @@ public class ModuloItem extends Item {
         super(p.stacksTo(16));
         this.plantilla = plantilla;
         this.para = para;
+        DispenserBlock.registerBehavior(this, new Dispensa());
+    }
+
+    /** Un dispensador pegado a la parte de dentro de un puerto también lo despliega. */
+    private class Dispensa extends DefaultDispenseItemBehavior {
+        @Override
+        protected ItemStack execute(BlockSource de, ItemStack s) {
+            Direction mira = de.state().getValue(DispenserBlock.FACING);
+            BlockPos puerto = de.pos().relative(mira);
+            BlockState st = de.level().getBlockState(puerto);
+            if (!st.is(EspacioBlocks.PUERTO.get()))
+                return super.execute(de, s);
+            if (st.getValue(PuertoBlock.FACING) == mira && Estacion.acoplar(de.level(), puerto, mira, plantilla) == null)
+                s.shrink(1);
+            return s;
+        }
     }
 
     /** Con el puerto delante (lo llama el propio bloque). Devuelve si ha empezado. */
