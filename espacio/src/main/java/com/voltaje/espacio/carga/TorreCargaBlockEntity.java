@@ -302,7 +302,7 @@ public class TorreCargaBlockEntity extends AparatoBlockEntity implements MenuPro
         RegistroCarga r = RegistroCarga.de(server.getServer());
         RegistroCarga.Torre t = r.torre(destino);
         if (t == null || t.plataforma == null)
-            return "Elige un destino: hace falta otra torre";
+            return destinos > 0 ? "Elige un destino" : "Elige un destino: hace falta otra torre";
         long hora = server.getServer().overworld().getGameTime();
         if (r.ocupada(t, hora))
             return "Hay otro cohete en " + t.nombre;
@@ -349,7 +349,8 @@ public class TorreCargaBlockEntity extends AparatoBlockEntity implements MenuPro
         if (t != null && t.plataforma == null)
             t = null;
         List<RegistroCarga.Torre> todas = r.destinos(id);
-        if (t == null && destino == null && !todas.isEmpty())
+        // si no tenía destino, o su torre ya no existe y solo queda otra, va a esa
+        if (t == null && (destino == null && !todas.isEmpty() || r.torre(destino) == null && todas.size() == 1))
             destino = (t = todas.get(0)).id;
         destinos = todas.size();
         destinoNombre = t == null ? "" : t.nombre;

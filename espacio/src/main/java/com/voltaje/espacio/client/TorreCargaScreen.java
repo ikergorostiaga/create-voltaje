@@ -92,7 +92,7 @@ public class TorreCargaScreen extends AbstractContainerScreen<TorreCargaMenu> {
         // el destino, con una flecha a cada lado
         g.drawString(font, "Destino", x + 172, y + 24, GRIS, false);
         g.fill(x + 230, y + 20, x + 328, y + 36, OSCURO);
-        String d = t.destinoNombre().isEmpty() ? "Falta otra torre" : t.destinoNombre();
+        String d = !t.destinoNombre().isEmpty() ? t.destinoNombre() : t.destinos() > 0 ? "Elige destino" : "Falta otra torre";
         d = font.plainSubstrByWidth(d, 94);
         g.drawString(font, d, x + 279 - font.width(d) / 2, y + 24, t.destinoNombre().isEmpty() ? NARANJA : 0xFFFFFFFF, false);
         if (boton(g, mx, my, x + 213, y + 20, 15, "<", false, CIAN))

@@ -36,6 +36,8 @@ execute in voltaje_espacio:marte run place structure voltaje_espacio:colonia_mar
 execute in voltaje_espacio:marte run place structure voltaje_espacio:sonda_marciana 50 0 50
 execute unless data storage escena:x marte in voltaje_espacio:marte positioned 40 0 -40 positioned over motion_blocking run function escena:basemarte
 execute unless data storage escena:x marte in voltaje_espacio:marte positioned 0 0 -50 positioned over motion_blocking run function escena:puerto
+execute in voltaje_espacio:marte positioned 0 0 -50 positioned over motion_blocking run summon marker ~ ~-1 ~ {Tags:["pu"]}
+execute in voltaje_espacio:marte positioned 40 0 -40 positioned over motion_blocking run summon marker ~ ~-4 ~ {Tags:["bm"]}
 data modify storage escena:x marte set value 1b
 gamerule sendCommandFeedback true
 setblock -40 -60 40 command_block{auto:1b,Command:"execute in voltaje_espacio:marte positioned 0 0 0 run locate biome voltaje_espacio:dunas_marcianas"}

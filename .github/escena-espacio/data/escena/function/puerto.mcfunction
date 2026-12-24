@@ -1,4 +1,3 @@
-summon marker ~ ~ ~ {Tags:["pu"]}
 fill ~-6 ~ ~-6 ~6 ~9 ~6 air
 fill ~-6 ~-1 ~-6 ~6 ~-1 ~6 voltaje_espacio:ladrillos_marcianos
 fill ~-1 ~ ~-1 ~1 ~ ~1 voltaje:suelo_plataforma

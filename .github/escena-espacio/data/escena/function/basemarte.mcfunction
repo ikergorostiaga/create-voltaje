@@ -1,4 +1,3 @@
-summon marker ~ ~ ~ {Tags:["bm"]}
 fill ~-7 ~ ~-6 ~7 ~8 ~6 air
 fill ~-7 ~-1 ~-6 ~7 ~-1 ~6 voltaje_espacio:ladrillos_marcianos
 fill ~-5 ~-1 ~-4 ~1 ~3 ~4 voltaje_espacio:panel_base hollow
