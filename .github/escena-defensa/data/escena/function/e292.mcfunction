@@ -12,5 +12,7 @@ summon husk 143 -60 -286 {NoAI:1b,Tags:["orb6"],Rotation:[0f,0f],attributes:[{id
 tp @a 140 -60 -258 180 10
 execute as @a run ride @s mount @e[tag=plati,limit=1]
 say ESCENA 292
-schedule function escena:e292b 14s
+schedule function escena:e292b 9s
+schedule function escena:e292b 11s append
+schedule function escena:e292b 13s append
 schedule function escena:e293 38s

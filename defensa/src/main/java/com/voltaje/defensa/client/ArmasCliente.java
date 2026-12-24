@@ -254,7 +254,7 @@ public class ArmasCliente {
             float a = Mth.lerp(pt, apuntaAntes, apunta), g = Mth.lerp(pt, golpeAntes, golpe), r = Mth.lerp(pt, recargaAntes, recarga);
             TipoArma t = s.getItem() instanceof ArmaItem i ? i.tipo : TipoArma.PISTOLA;
             float fuerza = Math.min(1.6f, t.retroceso * 0.4f + 0.4f);
-            ms.translate(lado * Mth.lerp(a, 0.5f, 0f), Mth.lerp(a, -0.5f, t == TipoArma.LANZACOHETES ? -0.5f : -0.385f) - saca * 0.6f - r * 0.22f, Mth.lerp(a, -0.72f, -0.62f) + g * 0.09f * fuerza);
+            ms.translate(lado * Mth.lerp(a, 0.5f, 0f), Mth.lerp(a, -0.5f, t == TipoArma.LANZACOHETES ? -0.5f : t == TipoArma.PLASMA ? -0.345f : -0.385f) - saca * 0.6f - r * 0.22f, Mth.lerp(a, -0.72f, -0.62f) + g * 0.09f * fuerza);
             ms.mulPose(Axis.XP.rotationDegrees(g * 5 * fuerza * (1 - a * 0.6f) - r * 28));
             ms.mulPose(Axis.ZP.rotationDegrees(lado * r * 24));
             // en la cadera, el cañón converge un poco hacia el centro

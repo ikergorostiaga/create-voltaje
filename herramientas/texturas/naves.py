@@ -159,12 +159,14 @@ class Lienzo:
             Image.fromarray(brillo).convert('RGB').save(f'{SALIDA}/{self.nombre}_brillo.png')
 
 
-def cupula(nombre, d, tinte, alfa, marco):
-    """Cristal: casi transparente, con un brillo de lado y las varillas del marco."""
+def cupula(nombre, d, tinte, alfa, marco, dentro=False):
+    """Cristal: casi transparente, con un brillo de lado y las varillas del marco. Desde dentro, sin reflejos: solo el marco."""
     c = Lienzo(nombre, d)
     c.chapas(6, (1,), 3, 0.2, 0)
     c.alfa[:] = alfa
     brillo = (np.abs(((c.a / TAU * 4) % 1) - 0.3) < 0.05) | (np.abs(((c.a / TAU * 4) % 1) - 0.42) < 0.015)
+    if dentro:
+        brillo[:] = False
     c.tinta(brillo, k=9)
     c.alfa = np.where(brillo, alfa + 70, c.alfa)
     v = np.zeros_like(brillo)
@@ -172,6 +174,11 @@ def cupula(nombre, d, tinte, alfa, marco):
         v |= c.rayas(zona, a - 0.01, b + 0.01, 4, 0.06, 0.5)
     v |= (c.zona == 2) & (c.y < c.y0 + 1.5 * c.px)
     v |= (c.zona == 0) & (c.r < 0.09)
+    if dentro:
+        # arriba no hay varillas, que taparían el cielo: acaban en un aro
+        v = v & (c.zona == 2)
+        alto = max(max(a, b) for zona, a, b, _ in c.bandas() if zona == 2)
+        v |= (c.zona == 2) & (abs(c.y - alto) < 1.2 * c.px)
     c.tinta(v, rampa=1, k=5)
     c.alfa = np.where(v, 255, c.alfa)
     c.guardar([tinte, marco])
@@ -225,6 +232,7 @@ def hacer():
     c.enciende(c.ventanas(0, 1.54, 1.62, 48, 0.4), AZUL, 0.8); c.enciende(c.ventanas(1, 1.54, 1.62, 48, 0.4), AZUL, 0.6)
     c.guardar([CLARO, OSCURO])
     cupula('platillo_cupula', 32, rampa(*['#12303e', '#1a4456', '#245a70', '#30728c', '#4289a4', '#5aa2bc', '#7abad0', '#a2d2e2', '#cce9f3', '#f4fcff']), 60, CLARO)
+    cupula('platillo_cupula_dentro', 32, rampa(*['#12303e', '#1a4456', '#245a70', '#30728c', '#4289a4', '#5aa2bc', '#7abad0', '#a2d2e2', '#cce9f3', '#f4fcff']), 14, CLARO, True)
     nodriza()
 
 

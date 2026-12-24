@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.voltaje.defensa.ovni.PlatilloEntity;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -68,7 +69,9 @@ public class PlatilloRenderer extends VehiculoRenderer<PlatilloEntity> {
             RayoOrbitalRenderer.suelo(vc, ms.last().pose(), 0.05f, 1.1f * late, 0, 0.2f, 0.7f, 1f, 0.8f * vivo);
             RayoOrbitalRenderer.suelo(vc, ms.last().pose(), 0.03f, 0.5f * late, 0, 0.8f, 0.95f, 1f, 0.8f * vivo);
         }
-        Naves.PLATILLO_CUPULA.cristal(ms, buffer, luz);
+        Minecraft mc = Minecraft.getInstance();
+        boolean dentro = mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && e.hasPassenger(mc.getCameraEntity());
+        (dentro ? Naves.PLATILLO_CUPULA_DENTRO : Naves.PLATILLO_CUPULA).cristal(ms, buffer, luz);
         ms.popPose();
         super.render(e, yaw, pt, ms, buffer, luz);
     }

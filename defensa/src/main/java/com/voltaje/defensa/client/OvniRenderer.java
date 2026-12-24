@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -27,7 +28,10 @@ public class OvniRenderer extends EntityRenderer<OvniEntity> {
     @Override
     public void render(OvniEntity e, float yaw, float pt, PoseStack ms, MultiBufferSource buffer, int luz) {
         boolean caza = e.getTipo() == OvniEntity.CAZA;
-        int golpe = LivingEntityRenderer.getOverlayCoords(e, 0);
+        // al caer no se pone roja como los bichos: se queda chamuscada
+        boolean cae = e.isDeadOrDying();
+        int golpe = cae ? OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(e, 0);
+        float claro = cae ? 0.5f : 1;
         float t = e.tickCount + pt, giro = Mth.lerp(pt, e.giroAntes, e.giro);
         // averiado, las luces parpadean
         float vivo = e.isDeadOrDying() ? (int) (t / 2) % 3 == 0 ? 0.8f : 0.1f : 1;
@@ -49,13 +53,13 @@ public class OvniRenderer extends EntityRenderer<OvniEntity> {
         Torno casco = caza ? Naves.CAZA : Naves.ABDUCTOR, aro = caza ? Naves.CAZA_ARO : Naves.ABDUCTOR_ARO;
         ms.pushPose();
         ms.mulPose(Axis.YP.rotationDegrees(-giro * 0.12f));
-        casco.dibujar(ms, buffer, luz, golpe);
+        casco.dibujar(ms, buffer, luz, golpe, claro);
         casco.brillar(ms, buffer, vivo * (0.8f + 0.2f * Mth.sin(t * 0.3f)));
         ms.popPose();
 
         ms.pushPose();
         ms.mulPose(Axis.YP.rotationDegrees(giro));
-        aro.dibujar(ms, buffer, luz, golpe);
+        aro.dibujar(ms, buffer, luz, golpe, claro);
         aro.brillar(ms, buffer, vivo);
         // las bombillas del borde, que se persiguen
         int n = caza ? 8 : 12;
@@ -116,7 +120,7 @@ public class OvniRenderer extends EntityRenderer<OvniEntity> {
 
     /** Que de noche no sean una mancha negra: un mínimo de luz, como si las alumbraran sus bombillas. */
     static int conAlgo(int luz) {
-        return LightTexture.pack(Math.max(6, LightTexture.block(luz)), LightTexture.sky(luz));
+        return LightTexture.pack(Math.max(10, LightTexture.block(luz)), LightTexture.sky(luz));
     }
 
     @Override

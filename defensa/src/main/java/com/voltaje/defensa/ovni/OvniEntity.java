@@ -100,7 +100,7 @@ public class OvniEntity extends FlyingMob implements Enemy {
 
     public static AttributeSupplier.Builder atributos() {
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 44)
+                .add(Attributes.MAX_HEALTH, 56)
                 .add(Attributes.ARMOR, 4)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8)
                 .add(Attributes.FOLLOW_RANGE, 64);
@@ -137,7 +137,7 @@ public class OvniEntity extends FlyingMob implements Enemy {
         entityData.set(TIPO, tipo);
         var vida = getAttribute(Attributes.MAX_HEALTH);
         if (vida != null && tipo == ABDUCTOR)
-            vida.setBaseValue(72);
+            vida.setBaseValue(90);
         setHealth(getMaxHealth());
     }
 

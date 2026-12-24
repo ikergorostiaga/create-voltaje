@@ -209,21 +209,21 @@ for n in $LISTA; do
   elif [ $n -eq 284 ]; then
     foto "$N"; sleep 1; rafaga 12 1
   elif [ $n -eq 285 ]; then
-    rafaga 40 0.5
+    rafaga 28 0.5
   elif [ $n -eq 286 ] || [ $n -eq 287 ]; then
-    rafaga 32 0.35
+    rafaga 22 0.3
   elif [ $n -eq 288 ]; then
-    rafaga 64 0.35
+    rafaga 46 0.35
   elif [ $n -eq 289 ]; then
-    rafaga 50 0.3
+    rafaga 32 0.3
   elif [ $n -eq 290 ]; then
-    xdotool click 3; sleep 1.5; foto "$N"; xdotool mousemove 640 552; sleep 0.5; foto "${N}b"; xdotool click 1; sleep 1.2; foto "${N}c"; cerrar
+    xdotool click 3; sleep 1.5; foto "$N"; xdotool mousemove 640 496; sleep 0.5; foto "${N}b"; xdotool click 1; sleep 1.2; foto "${N}c"; cerrar
     xdotool mousemove_relative -- 0 -60; rafaga 14 0.3
   elif [ $n -eq 291 ]; then
-    rafaga 44 0.5
+    rafaga 34 0.5
   elif [ $n -eq 292 ]; then
     # dentro, subiendo, disparando, el rayo con el cerdo, desde fuera por detrás y por delante
-    foto "$N"; xdotool keydown space; rafaga 5 0.4; xdotool keyup space; xdotool mousemove_relative 0 70
+    foto "$N"; xdotool keydown space; rafaga 2 0.2; xdotool keyup space; xdotool mousemove_relative 0 70
     xdotool mousedown 1; rafaga2 4 0.25; xdotool mouseup 1; xdotool key F5; sleep 0.6; foto "${N}b"; xdotool keydown w; sleep 0.8; foto "${N}c"; xdotool keyup w; sleep 1
     xdotool mousedown 1; for q in 1 2 3; do sleep 0.25; foto "${N}_t$q"; done; xdotool mouseup 1; sleep 3
     xdotool mousedown 3; for q in 1 2 3 4 5 6 7 8; do sleep 0.4; foto "${N}_r$q"; done; xdotool keydown d; for q in 1 2 3; do sleep 0.4; foto "${N}_s$q"; done; xdotool keyup d; xdotool mouseup 3

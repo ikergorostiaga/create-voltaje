@@ -227,8 +227,10 @@ def build_objetos5():
         # empuñaduras, gatillo y el núcleo que lo alimenta
         pieza((7, 1.4, 1), (9, 7.6, 4), '#cachas', rot=giro('x', 22.5, (8, 7.6, 2.6))), pieza((7.4, 5, 4), (8.6, 5.6, 7.4), '#osc'), pieza((7.6, 5.6, 5.2), (8.4, 7.4, 5.9), '#acero'),
         pieza((7.1, 3.4, 15.6), (8.9, 6.8, 18), '#cachas'), pieza((6.6, 4.2, 8), (9.4, 7.4, 10.8), '#cian', brillo='todo', rot=giro('x', 45, (8, 5.8, 9.4))), pieza((6.3, 6.4, 7.4), (9.7, 7.6, 11.4), '#osc'),
-        # el visor
-        pieza((7.4, 12.2, 3), (8.6, 13, 8), '#osc'), pieza((7, 13, 2.6), (9, 15, 8.4), '#metal', south=fc('#cristal', uv=[0, 0, 16, 16]), north=fc('#cian', uv=[4, 4, 12, 12], glow=True))]),
+        # el visor: un marco abierto con un punto de luz en medio, que al apuntar queda justo en el centro
+        pieza((7, 12.2, 3.4), (9, 12.5, 7.8), '#osc'), pieza((6.2, 12.4, 4.6), (9.8, 12.8, 6.6), '#metal'), pieza((6.2, 15.2, 4.6), (9.8, 15.6, 6.6), '#metal'),
+        pieza((6.2, 12.8, 4.8), (6.6, 15.2, 6.4), '#metal'), pieza((9.4, 12.8, 4.8), (9.8, 15.2, 6.4), '#metal'), pieza((7.9, 13.9, 6.2), (8.1, 14.1, 6.24), '#cian', brillo='todo'),
+        pieza((6.1, 13.4, 5.1), (6.2, 14.6, 6.1), '#cian', brillo='todo'), pieza((9.8, 13.4, 5.1), (9.9, 14.6, 6.1), '#cian', brillo='todo')]),
         parent='minecraft:block/block', display=en_mano(largo=40, gui=0.6, alto=0.2, lado=0.4, mano=(0, -0.4, -1))))
     save(icono_aleacion(), 'aleacion_alienigena', 'item'); save(icono_nucleo(), 'nucleo_plasma', 'item'); save(icono_cerebro(), 'cerebro_nodriza', 'item')
     for n in ('aleacion_alienigena', 'nucleo_plasma', 'cerebro_nodriza'):

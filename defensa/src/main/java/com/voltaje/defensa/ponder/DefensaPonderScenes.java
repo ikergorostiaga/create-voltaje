@@ -1491,6 +1491,7 @@ public class DefensaPonderScenes {
         nodriza(scene, nave, NaveNodrizaEntity.RAYO, 0);
         scene.world().modifyEntity(nave, e -> ((NaveNodrizaEntity) e).posarRayo(util.vector().topOf(util.grid().at(2, 0, 2))));
         texto(scene, "Cuidado con su rayo: antes de disparar marca en el suelo dónde va a dar", util.vector().topOf(util.grid().at(2, 0, 2)), true);
+        scene.idle(45);
         scene.world().modifyEntity(nave, Entity::discard);
         particulas(scene, centro, ParticleTypes.EXPLOSION, Vec3.ZERO, 5, 6);
         scene.idle(10);

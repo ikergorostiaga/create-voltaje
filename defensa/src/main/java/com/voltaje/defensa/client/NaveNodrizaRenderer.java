@@ -1,19 +1,20 @@
 package com.voltaje.defensa.client;
 
-import org.joml.Matrix4f;
-import org.joml.Quaternionf;
-import org.joml.Vector3f;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.voltaje.defensa.ovni.NaveNodrizaEntity;
+
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -35,8 +36,8 @@ public class NaveNodrizaRenderer extends EntityRenderer<NaveNodrizaEntity> {
 
     @Override
     public void render(NaveNodrizaEntity e, float yaw, float pt, PoseStack ms, MultiBufferSource buffer, int luz) {
-        int golpe = LivingEntityRenderer.getOverlayCoords(e, 0), estado = e.getEstado();
         boolean muere = e.isDeadOrDying();
+        int golpe = muere ? OverlayTexture.NO_OVERLAY : LivingEntityRenderer.getOverlayCoords(e, 0), estado = e.getEstado();
         float t = e.tickCount + pt, tiempo = e.tiempo(pt), esc = e.getEscala();
         float abre = Mth.lerp(pt, e.abreAntes, e.abre), tuerce = Mth.lerp(pt, e.tuerceAntes, e.tuerce), escudo = Mth.lerp(pt, e.escudoAntes, e.escudo);
         // aturdida o cayendo, se le va la luz
@@ -48,7 +49,7 @@ public class NaveNodrizaRenderer extends EntityRenderer<NaveNodrizaEntity> {
         ms.mulPose(Axis.ZP.rotationDegrees(tuerce * 9 * Mth.cos(t * 0.05f)));
         ms.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot)));
 
-        Naves.NODRIZA.dibujar(ms, buffer, luz, golpe);
+        Naves.NODRIZA.dibujar(ms, buffer, luz, golpe, muere ? 0.5f : 1);
         Naves.NODRIZA.brillar(ms, buffer, vivo * (0.85f + 0.15f * Mth.sin(t * 0.12f)));
         Naves.NODRIZA.petalos(ms, buffer, luz, golpe, 2.4f, -0.8f, HOJAS, abre);
         if (abre > 0.02f) {

@@ -31,6 +31,10 @@ final class Naves {
     static final Torno PLATILLO_CUPULA = new Torno("platillo_cupula", 16, 4,
             0.0f, 2.08f, 0.28f, 2.04f, 0.54f, 1.90f, 0.72f, 1.64f, 0.80f, 1.28f, 0.80f, 0.90f);
 
+    /** Lo mismo visto desde el asiento: solo el marco, que los reflejos no dejan ver. */
+    static final Torno PLATILLO_CUPULA_DENTRO = new Torno("platillo_cupula_dentro", 16, 4,
+            0.0f, 2.08f, 0.28f, 2.04f, 0.54f, 1.90f, 0.72f, 1.64f, 0.80f, 1.28f, 0.80f, 0.90f);
+
     /** La nave nodriza, sin la compuerta (va de 2,4 bloques del centro hacia fuera). */
     static final Torno NODRIZA = new Torno("nodriza", 32, 2,
             0.0f, 6.10f, 0.7f, 6.05f, 0.8f, 5.75f, 1.7f, 5.60f, 2.7f, 5.10f, 3.4f, 4.35f, 3.7f, 3.70f, 4.3f, 3.60f, 4.4f, 3.05f, 5.1f, 2.95f,
