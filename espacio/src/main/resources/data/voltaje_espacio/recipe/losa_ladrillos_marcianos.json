@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "voltaje_espacio:ladrillos_marcianos"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:losa_ladrillos_marcianos",
+    "count": 6
+  }
+}

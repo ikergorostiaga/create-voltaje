@@ -1,0 +1,48 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 12615770,
+    "sky_color": 12615770,
+    "water_color": 4159204,
+    "water_fog_color": 329011
+  },
+  "carvers": {
+    "air": [
+      "voltaje_espacio:cueva_marciana"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "voltaje_espacio:roca_marciana_suelta"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "voltaje_espacio:mena_hematites",
+      "voltaje_espacio:mena_hematites_alta",
+      "voltaje_espacio:mena_wolframio",
+      "voltaje_espacio:mena_olivino",
+      "voltaje_espacio:hielo_enterrado"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {}
+}

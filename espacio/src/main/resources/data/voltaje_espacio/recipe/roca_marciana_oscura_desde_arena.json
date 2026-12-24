@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RR",
+    "RR"
+  ],
+  "key": {
+    "R": {
+      "item": "voltaje_espacio:arena_marciana_oscura"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:roca_marciana_oscura",
+    "count": 1
+  }
+}

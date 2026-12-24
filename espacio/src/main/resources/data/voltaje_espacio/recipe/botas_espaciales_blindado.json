@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "voltaje_espacio:olivino"
+  },
+  "base": {
+    "item": "voltaje_espacio:botas_espaciales"
+  },
+  "addition": {
+    "tag": "c:ingots/tungsten"
+  },
+  "result": {
+    "id": "voltaje_espacio:botas_espaciales",
+    "count": 1,
+    "components": {
+      "voltaje_espacio:blindado": true,
+      "minecraft:max_damage": 481,
+      "minecraft:fire_resistant": {}
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "blanco": "voltaje_espacio:block/blanco",
+    "osc": "voltaje_espacio:block/oscuro",
+    "acero": "voltaje_espacio:block/acero",
+    "cobre": "voltaje_espacio:block/cobre",
+    "graf": "voltaje_espacio:block/grafito",
+    "tit": "voltaje_espacio:block/titanio",
+    "oro": "voltaje_espacio:block/dorado",
+    "cian": "voltaje_espacio:block/luz_cian",
+    "morada": "voltaje_espacio:block/luz_morada",
+    "turq": "voltaje_espacio:block/luz_turquesa",
+    "roja": "voltaje_espacio:block/luz_roja",
+    "ambar": "voltaje_espacio:block/luz_ambar",
+    "particle": "voltaje_espacio:block/carga_chapa",
+    "lado": "voltaje_espacio:block/torre_lado",
+    "pant": "voltaje_espacio:block/torre_pantalla",
+    "pantb": "voltaje_espacio:block/torre_pantalla_brillo",
+    "arr": "voltaje_espacio:block/torre_arriba",
+    "am": "voltaje_espacio:block/carga_amarillo",
+    "franja": "voltaje_espacio:block/franja_aviso",
+    "goma": "voltaje_espacio:block/grafito",
+    "faro": "voltaje_espacio:block/torre_faro",
+    "caja": "voltaje_espacio:block/torre_caja"
+  },
+  "elements": [
+    {
+      "from": [
+        5.4,
+        5.4,
+        5.4
+      ],
+      "to": [
+        10.6,
+        10.6,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#caja",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#caja",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#caja",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#caja",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#caja",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#caja",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

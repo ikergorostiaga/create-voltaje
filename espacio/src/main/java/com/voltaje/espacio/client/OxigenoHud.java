@@ -1,7 +1,7 @@
 package com.voltaje.espacio.client;
 
 import com.voltaje.espacio.EspacioItems;
-import com.voltaje.espacio.luna.Luna;
+import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.oxigeno.Oxigeno;
 import com.voltaje.espacio.propulsores.Propulsores;
 import com.voltaje.item.ObjetoConEnergia;
@@ -13,7 +13,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
-/** El aire que queda en el traje, arriba a la izquierda. Sale en la Luna, y en la Tierra solo si se está gastando. */
+/** El aire que queda en el traje, arriba a la izquierda. Sale donde no hay aire, y en la Tierra solo si se está gastando. */
 final class OxigenoHud {
 
     private OxigenoHud() {
@@ -24,7 +24,7 @@ final class OxigenoHud {
         LocalPlayer p = mc.player;
         if (p == null || mc.options.hideGui || p.isSpectator())
             return;
-        boolean luna = Luna.es(p.level()), hace = Oxigeno.loNecesita(p);
+        boolean luna = Astro.sinAire(p.level()), hace = Oxigeno.loNecesita(p);
         int aire = Oxigeno.aireDe(p);
         if (!luna && !(hace && aire >= 0 && Oxigeno.trajeEntero(p)))
             return;

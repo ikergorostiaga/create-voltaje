@@ -1,5 +1,5 @@
 """Revisa que en Voltaje: Espacio no falte nada: estados, modelos, texturas, sonidos, botín, recetas, logros, traducciones,
-el mundo de la Luna y las estructuras de Ponder.    python3 herramientas/validar_espacio.py
+los mundos y las estructuras de Ponder.    python3 herramientas/validar_espacio.py
 """
 import glob
 import json
@@ -86,7 +86,8 @@ def modelo(ref, donde):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {'escaleras_ladrillos_lunares': 40, 'losa_ladrillos_lunares': 3, 'cristal_helio': 6, 'bandera': 4, 'generador_oxigeno': 2, 'generador_gravedad': 2, 'generador_helio': 2, 'huerto_espacial': 2}
+ESTADOS = {'escaleras_ladrillos_lunares': 40, 'losa_ladrillos_lunares': 3, 'cristal_helio': 6, 'bandera': 4, 'generador_oxigeno': 2, 'generador_gravedad': 2, 'generador_helio': 2, 'huerto_espacial': 2,
+           'escaleras_ladrillos_marcianos': 40, 'losa_ladrillos_marcianos': 3, 'torre_carga': 16}
 for n in sorted(bloques):
     v = cargar(os.path.join(A, 'blockstates', n + '.json')).get('variants', {})
     if len(v) != ESTADOS.get(n, 1):
@@ -111,7 +112,7 @@ for n in re.findall(r'parte\("([a-z0-9_]+)"', de('EspacioPartials.java')):
 for p in set(re.findall(r'"(textures/[a-z0-9_/]+\.png)"', todo)) | {f'textures/luz/{n}.png' for n in re.findall(r'(?:Luz\.textura|= de|, de|cuadro)\((?:m, )?"([a-z]+)"', todo)}:
     if not os.path.exists(os.path.join(A, p)):
         err(f'falta {p} (la nombra el código)')
-for n in ('espacial_layer_1', 'espacial_layer_2'):
+for n in ('espacial_layer_1', 'espacial_layer_2', 'espacial_blindado_layer_1', 'espacial_blindado_layer_2'):
     if not os.path.exists(os.path.join(A, 'textures', 'models', 'armor', n + '.png')):
         err(f'falta la textura del traje {n}')
 for p in glob.glob(os.path.join(A, 'particles', '*.json')):
@@ -147,12 +148,13 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
         if 'pattern' in d and ({c for fila in d['pattern'] for c in fila if c != ' '} != set(d['key']) or len({len(x) for x in d['pattern']}) != 1):
             err(f'{rel}: el patrón no cuadra con la clave')
     for n in re.findall(rf'"#?{MOD}:([a-z0-9_/]+)"', txt):
-        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'oxigeno', 'gasolina', 'propulsores', 'textures'} and not n.startswith('textures'):
+        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'oxigeno', 'gasolina', 'propulsores', 'blindado', 'textures'} and not n.startswith('textures'):
             err(f'{rel} nombra {MOD}:{n}, que no existe')
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-NATURALES = {'regolito', 'regolito_oscuro', 'hielo_lunar', 'mena_titanio', 'mena_hierro_lunar', 'mena_litio_lunar', 'roca_helio', 'cristal_helio', 'roca_meteorito', 'helio3'}
+NATURALES = {'regolito', 'regolito_oscuro', 'hielo_lunar', 'mena_titanio', 'mena_hierro_lunar', 'mena_litio_lunar', 'roca_helio', 'cristal_helio', 'roca_meteorito', 'helio3', 'arena_marciana', 'arena_marciana_oscura',
+             'roca_marciana_clara', 'hielo_seco', 'mena_hematites', 'mena_wolframio', 'mena_olivino', 'wolframio_bruto', 'olivino'}
 for n in sorted((bloques | objetos) - con_receta - NATURALES):
     err(f'{n} no tiene receta')
 for n in re.findall(r'Logro\.dar\(\w+, "([a-z0-9_]+)"', todo):

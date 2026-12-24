@@ -1,5 +1,6 @@
 {
   "values": [
-    "voltaje_espacio:mena_hierro_lunar"
+    "voltaje_espacio:mena_hierro_lunar",
+    "voltaje_espacio:mena_hematites"
   ]
 }

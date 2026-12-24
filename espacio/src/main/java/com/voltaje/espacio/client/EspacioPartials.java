@@ -15,6 +15,28 @@ public class EspacioPartials {
     public static final PartialModel COHETE_CRISTAL = parte("cohete_cristal");
     public static final PartialModel COHETE_PUNTA = parte("cohete_punta");
     public static final PartialModel COHETE_PATA = parte("cohete_pata");
+    /** El cohete marciano, de abajo arriba, y los propulsores que lleva a los lados. */
+    public static final PartialModel MARTE_MOTORES = parte("marte_motores");
+    public static final PartialModel MARTE_DEPOSITO = parte("marte_deposito");
+    public static final PartialModel MARTE_DEPOSITO_LOGO = parte("marte_deposito_logo");
+    public static final PartialModel MARTE_BODEGA = parte("marte_bodega");
+    public static final PartialModel MARTE_CABINA = parte("marte_cabina");
+    public static final PartialModel MARTE_CRISTAL = parte("marte_cristal");
+    public static final PartialModel MARTE_PUNTA = parte("marte_punta");
+    public static final PartialModel MARTE_PATA = parte("marte_pata");
+    public static final PartialModel MARTE_ALETA = parte("marte_aleta");
+    public static final PartialModel MARTE_PROPULSOR_BASE = parte("marte_propulsor_base");
+    public static final PartialModel MARTE_PROPULSOR = parte("marte_propulsor");
+    public static final PartialModel MARTE_PROPULSOR_PUNTA = parte("marte_propulsor_punta");
+    public static final PartialModel MARTE_ANCLAJE = parte("marte_anclaje");
+    /** El cohete de carga, y lo que se mueve en su torre. */
+    public static final PartialModel CARGA_MOTOR = parte("carga_motor");
+    public static final PartialModel CARGA_BODEGA = parte("carga_bodega");
+    public static final PartialModel CARGA_PILOTO = parte("carga_piloto");
+    public static final PartialModel CARGA_PUNTA = parte("carga_punta");
+    public static final PartialModel CARGA_ALETA = parte("carga_aleta");
+    public static final PartialModel TORRE_BRAZO = parte("torre_brazo");
+    public static final PartialModel TORRE_CAJA = parte("torre_caja");
     public static final PartialModel OXIGENO_HELICE = parte("generador_oxigeno_helice");
     public static final PartialModel GRAVEDAD_ARO = parte("generador_gravedad_aro");
     public static final PartialModel GRAVEDAD_NUCLEO = parte("generador_gravedad_nucleo");

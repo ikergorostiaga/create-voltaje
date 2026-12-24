@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " X ",
+    "TCT",
+    "TPT"
+  ],
+  "key": {
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "T": {
+      "tag": "c:ingots/titanium"
+    },
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "P": {
+      "item": "voltaje:cohete"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:cohete_carga",
+    "count": 1
+  }
+}

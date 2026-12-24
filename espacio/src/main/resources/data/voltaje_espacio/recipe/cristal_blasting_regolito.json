@@ -9,6 +9,12 @@
     },
     {
       "item": "voltaje_espacio:regolito_oscuro"
+    },
+    {
+      "item": "voltaje_espacio:arena_marciana"
+    },
+    {
+      "item": "voltaje_espacio:arena_marciana_oscura"
     }
   ],
   "result": {

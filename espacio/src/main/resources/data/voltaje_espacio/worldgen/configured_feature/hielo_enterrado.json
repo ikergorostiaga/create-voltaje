@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 30,
+    "discard_chance_on_air_exposure": 0.0,
+    "targets": [
+      {
+        "state": {
+          "Name": "minecraft:packed_ice"
+        },
+        "target": {
+          "predicate_type": "minecraft:tag_match",
+          "tag": "voltaje_espacio:roca_marciana"
+        }
+      }
+    ]
+  }
+}

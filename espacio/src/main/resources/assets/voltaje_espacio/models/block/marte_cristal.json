@@ -1,0 +1,333 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "blanco": "voltaje_espacio:block/blanco",
+    "osc": "voltaje_espacio:block/oscuro",
+    "acero": "voltaje_espacio:block/acero",
+    "cobre": "voltaje_espacio:block/cobre",
+    "graf": "voltaje_espacio:block/grafito",
+    "tit": "voltaje_espacio:block/titanio",
+    "oro": "voltaje_espacio:block/dorado",
+    "cian": "voltaje_espacio:block/luz_cian",
+    "morada": "voltaje_espacio:block/luz_morada",
+    "turq": "voltaje_espacio:block/luz_turquesa",
+    "roja": "voltaje_espacio:block/cohete_rojo",
+    "ambar": "voltaje_espacio:block/luz_ambar",
+    "particle": "voltaje_espacio:block/cohete_blanco",
+    "chapa": "voltaje_espacio:block/cohete_blanco",
+    "gris": "voltaje_espacio:block/cohete_gris",
+    "cuad": "voltaje_espacio:block/cohete_cuadros",
+    "logo": "voltaje_espacio:block/cohete_logo",
+    "tob": "voltaje_espacio:block/cohete_tobera",
+    "fuego": "voltaje_espacio:block/cohete_fuego",
+    "esc": "voltaje_espacio:block/cohete_escotilla",
+    "mandos": "voltaje_espacio:block/cohete_mandos",
+    "cuero": "voltaje_espacio:block/cohete_asiento",
+    "cristal": "voltaje_espacio:block/cohete_cristal",
+    "cristald": "voltaje_espacio:block/cohete_cristal_dentro",
+    "luzr": "voltaje_espacio:block/luz_roja",
+    "esp": "voltaje_espacio:block/marte_espuma",
+    "espj": "voltaje_espacio:block/marte_espuma_junta",
+    "espl": "voltaje_espacio:block/marte_espuma_logo",
+    "neg": "voltaje_espacio:block/marte_losetas",
+    "bod": "voltaje_espacio:block/marte_bodega",
+    "seg": "voltaje_espacio:block/marte_segmento",
+    "nar": "voltaje_espacio:block/naranja",
+    "solar": "voltaje_espacio:block/rover_solar"
+  },
+  "elements": [
+    {
+      "from": [
+        -1.028,
+        9.4,
+        29.4
+      ],
+      "to": [
+        17.028,
+        25,
+        29.7
+      ],
+      "faces": {
+        "south": {
+          "texture": "#cristal",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        },
+        "north": {
+          "texture": "#cristald",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -1.028,
+        9.4,
+        29.4
+      ],
+      "to": [
+        17.028,
+        25,
+        29.7
+      ],
+      "faces": {
+        "south": {
+          "texture": "#cristal",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        },
+        "north": {
+          "texture": "#cristald",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        29.4,
+        9.4,
+        -1.028
+      ],
+      "to": [
+        29.7,
+        25,
+        17.028
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cristal",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        },
+        "west": {
+          "texture": "#cristald",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        29.4,
+        9.4,
+        -1.028
+      ],
+      "to": [
+        29.7,
+        25,
+        17.028
+      ],
+      "faces": {
+        "east": {
+          "texture": "#cristal",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        },
+        "west": {
+          "texture": "#cristald",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        -1.028,
+        9.4,
+        -13.7
+      ],
+      "to": [
+        17.028,
+        25,
+        -13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cristal",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        },
+        "south": {
+          "texture": "#cristald",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -1.028,
+        9.4,
+        -13.7
+      ],
+      "to": [
+        17.028,
+        25,
+        -13.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cristal",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        },
+        "south": {
+          "texture": "#cristald",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        -13.7,
+        9.4,
+        -1.028
+      ],
+      "to": [
+        -13.4,
+        25,
+        17.028
+      ],
+      "faces": {
+        "west": {
+          "texture": "#cristal",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        },
+        "east": {
+          "texture": "#cristald",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -13.7,
+        9.4,
+        -1.028
+      ],
+      "to": [
+        -13.4,
+        25,
+        17.028
+      ],
+      "faces": {
+        "west": {
+          "texture": "#cristal",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        },
+        "east": {
+          "texture": "#cristald",
+          "uv": [
+            0,
+            0,
+            16,
+            15.6
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/arena_marciana",
+        "weight": 7
+      },
+      {
+        "model": "voltaje_espacio:block/arena_marciana",
+        "weight": 7,
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/arena_marciana",
+        "weight": 7,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/arena_marciana",
+        "weight": 7,
+        "y": 270
+      },
+      {
+        "model": "voltaje_espacio:block/arena_marciana_hoyos",
+        "weight": 1
+      },
+      {
+        "model": "voltaje_espacio:block/arena_marciana_hoyos",
+        "weight": 1,
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/arena_marciana_hoyos",
+        "weight": 1,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/arena_marciana_hoyos",
+        "weight": 1,
+        "y": 270
+      }
+    ]
+  }
+}

@@ -24,6 +24,12 @@ public class EspacioPonderPlugin implements PonderPlugin {
 
         h.forComponents(EspacioItems.COHETE)
                 .addStoryBoard("cohete_lunar", EspacioPonderScenes::cohete);
+        h.forComponents(EspacioItems.COHETE_MARCIANO)
+                .addStoryBoard("cohete_marciano", EspacioPonderScenes::marciano);
+        h.forComponents(EspacioBlocks.TORRE_CARGA, EspacioItems.COHETE_CARGA)
+                .addStoryBoard("torre_carga", EspacioPonderScenes::carga);
+        h.forComponents(EspacioItems.COHETE_MARCIANO, EspacioBlocks.MENA_WOLFRAMIO, EspacioItems.WOLFRAMIO_BRUTO, EspacioItems.LINGOTE_WOLFRAMIO, EspacioItems.OLIVINO, EspacioBlocks.MENA_OLIVINO,
+                EspacioBlocks.MENA_HEMATITES, EspacioBlocks.HIELO_SECO).addStoryBoard("marte", EspacioPonderScenes::marte);
         h.forComponents(EspacioItems.ROVER)
                 .addStoryBoard("rover", EspacioPonderScenes::rover);
         h.forComponents(EspacioBlocks.COMPUERTA)

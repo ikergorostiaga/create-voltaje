@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "voltaje_espacio:block/ladrillos_marcianos",
+    "top": "voltaje_espacio:block/ladrillos_marcianos",
+    "side": "voltaje_espacio:block/ladrillos_marcianos"
+  }
+}

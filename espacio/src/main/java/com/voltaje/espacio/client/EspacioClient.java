@@ -1,15 +1,20 @@
 package com.voltaje.espacio.client;
 
+import java.util.List;
+
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.luna.Luna;
+import com.voltaje.espacio.marte.Marte;
+import com.voltaje.espacio.oxigeno.TrajeEspacialItem;
 import com.voltaje.espacio.ponder.EspacioPonderPlugin;
 import com.voltaje.espacio.propulsores.Propulsores;
 
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -25,13 +30,14 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
-/** Cosas que solo existen en el juego (no en servidores): cómo se dibuja todo, el cielo de la Luna y las ayudas. */
+/** Cosas que solo existen en el juego (no en servidores): cómo se dibuja todo, los cielos y las ayudas. */
 public final class EspacioClient {
 
     private EspacioClient() {
@@ -46,11 +52,18 @@ public final class EspacioClient {
         @SubscribeEvent
         public static void alEmpezar(FMLClientSetupEvent event) {
             PonderIndex.addPlugin(new EspacioPonderPlugin());
+            // el icono de las piezas blindadas
+            event.enqueueWork(() -> {
+                for (var i : List.of(EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES, EspacioItems.BOTAS))
+                    ItemProperties.register(i.get(), VoltajeEspacio.rl("blindado"), (s, nivel, quien, semilla) -> TrajeEspacialItem.blindado(s) ? 1 : 0);
+            });
         }
 
         @SubscribeEvent
         public static void entidades(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(EspacioRegistro.COHETE.get(), CoheteRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.COHETE_MARCIANO.get(), CoheteMarcianoRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.COHETE_CARGA.get(), CoheteCargaRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.ROVER.get(), RoverRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.METEORITO.get(), MeteoritoRenderer::new);
         }
@@ -63,11 +76,18 @@ public final class EspacioClient {
         @SubscribeEvent
         public static void cielos(RegisterDimensionSpecialEffectsEvent event) {
             event.register(Luna.MUNDO.location(), new CieloLunar());
+            event.register(Marte.MUNDO.location(), new CieloMarciano());
+        }
+
+        @SubscribeEvent
+        public static void menus(RegisterMenuScreensEvent event) {
+            event.register(EspacioRegistro.MENU_CARGA.get(), TorreCargaScreen::new);
         }
 
         @SubscribeEvent
         public static void particulas(RegisterParticleProvidersEvent event) {
             event.registerSpriteSet(EspacioRegistro.HUELLA.get(), d -> new HuellaParticle.Fabrica(0.17f, 1600, d));
+            event.registerSpriteSet(EspacioRegistro.POLVO.get(), PolvoParticle.Fabrica::new);
             event.registerSpriteSet(EspacioRegistro.RODADA.get(), d -> new HuellaParticle.Fabrica(0.36f, 1200, d));
         }
 
@@ -120,7 +140,7 @@ public final class EspacioClient {
             p.setDeltaMovement(v.x, y == 0 ? v.y * 0.94 : Mth.clamp(v.y + y, -0.22, 0.22), v.z);
         }
 
-        /** Cada paso en el polvo de la Luna deja su pisada. */
+        /** Cada paso en el polvo de la Luna (o en la arena de Marte) deja su pisada. */
         private static void huellas(Player p) {
             if (!p.onGround() || p.isPassenger() || p.isSpectator())
                 return;

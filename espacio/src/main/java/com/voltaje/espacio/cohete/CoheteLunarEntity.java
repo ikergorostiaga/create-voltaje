@@ -1,6 +1,9 @@
 package com.voltaje.espacio.cohete;
 
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -9,7 +12,7 @@ import com.voltaje.cohete.PlataformaBlockEntity;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
-import com.voltaje.espacio.luna.Luna;
+import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.oxigeno.Oxigeno;
 import com.voltaje.hidrogeno.VoltajeFluidos;
 
@@ -52,16 +55,16 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
- * El cohete a la Luna, de dos plazas. Se llena de gasolina en la plataforma de lanzamiento de Voltaje; con la tecla de saltar
- * empieza la cuenta atrás. Sube hasta salir del mundo, aparece encima del otro y baja frenando solo: mientras baja se
+ * El cohete a la Luna, de dos plazas (y la base del de Marte y del de carga). Se llena de gasolina en la plataforma de
+ * lanzamiento de Voltaje; con la tecla de saltar empieza la cuenta atrás. Sube hasta salir del mundo, aparece encima del otro y baja frenando solo: mientras baja se
  * elige dónde posarse. Lo lleva el servidor, menos la subida, que cada juego calcula por su cuenta para que vaya suave.
  */
 @EventBusSubscriber(modid = VoltajeEspacio.MOD_ID)
 public class CoheteLunarEntity extends Entity {
 
     public static final int TIERRA = 0, CUENTA = 1, SUBIENDO = 2, BAJANDO = 3;
-    /** Lo que cabe en su depósito y lo que gasta cada viaje, en mB. */
-    public static final int CAPACIDAD = 12_000, VIAJE = 5_000;
+    /** Lo que cabe en su depósito, en mB. Lo que gasta cada viaje lo dice Astro. */
+    public static final int CAPACIDAD = 12_000;
     /** Los ticks de la cuenta atrás, la altura a la que sale del mundo y desde la que empieza a bajar. */
     public static final int TICKS_CUENTA = 100, ESPACIO = 430, LLEGADA = 230;
     private static final double SUBE = 0.0065;
@@ -69,13 +72,13 @@ public class CoheteLunarEntity extends Entity {
 
     private static final EntityDataAccessor<Integer> ESTADO = SynchedEntityData.defineId(CoheteLunarEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> GASOLINA = SynchedEntityData.defineId(CoheteLunarEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DESTINO = SynchedEntityData.defineId(CoheteLunarEntity.class, EntityDataSerializers.INT);
 
     /** Ticks que lleva en este estado, y la altura a la que empezó. */
     public int ticks = 0;
     private double desde = 0, vx, vy, vz;
-    /** La plataforma de la que salió, para volver a ella. */
-    @Nullable
-    private BlockPos base;
+    /** De dónde salió la última vez en cada mundo, para volver allí. */
+    private final Map<Astro, BlockPos> bases = new EnumMap<>(Astro.class);
     private boolean suelta = false;
     private int pasosLerp;
     private double lerpX, lerpY, lerpZ;
@@ -84,10 +87,10 @@ public class CoheteLunarEntity extends Entity {
     private final IFluidHandler deposito = new IFluidHandler() {
         public int getTanks() { return 1; }
         public FluidStack getFluidInTank(int t) { return getGasolina() > 0 ? new FluidStack(VoltajeFluidos.GASOLINA.quieto().get(), getGasolina()) : FluidStack.EMPTY; }
-        public int getTankCapacity(int t) { return CAPACIDAD; }
+        public int getTankCapacity(int t) { return capacidad(); }
         public boolean isFluidValid(int t, FluidStack f) { return f.getFluid().isSame(VoltajeFluidos.GASOLINA.quieto().get()); }
         public int fill(FluidStack f, FluidAction a) {
-            int n = isFluidValid(0, f) && estado() == TIERRA ? Math.min(f.getAmount(), CAPACIDAD - getGasolina()) : 0;
+            int n = isFluidValid(0, f) && estado() == TIERRA ? Math.min(f.getAmount(), capacidad() - getGasolina()) : 0;
             if (n > 0 && a.execute())
                 setGasolina(getGasolina() + n);
             return n;
@@ -106,6 +109,65 @@ public class CoheteLunarEntity extends Entity {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(ESTADO, TIERRA);
         builder.define(GASOLINA, 0);
+        builder.define(DESTINO, Astro.LUNA.ordinal());
+    }
+
+    // ------------------------------------------------------------------ lo que cambia de un cohete a otro
+
+    public int capacidad() {
+        return CAPACIDAD;
+    }
+
+    protected Vec3[] sitios() {
+        return SITIOS;
+    }
+
+    protected ItemStack nuevo() {
+        return new ItemStack(EspacioItems.COHETE.get());
+    }
+
+    /** Adónde sabe llegar, contando el mundo en el que está. */
+    protected List<Astro> alcance() {
+        return List.of(Astro.TIERRA, Astro.LUNA);
+    }
+
+    /** A cuántos bloques de su centro se baja la gente. */
+    protected double escalerilla() {
+        return 2.8;
+    }
+
+    // ------------------------------------------------------------------ adónde va
+
+    /** Los sitios a los que puede ir desde aquí. Ninguno, si está en otra dimensión o más lejos de lo que alcanza. */
+    public List<Astro> destinos() {
+        Astro aqui = Astro.de(level());
+        if (aqui == null || !alcance().contains(aqui))
+            return List.of();
+        List<Astro> l = new ArrayList<>(alcance());
+        l.remove(aqui);
+        return l;
+    }
+
+    /** El que está elegido, o null si desde aquí no va a ningún sitio. */
+    @Nullable
+    public Astro destino() {
+        List<Astro> l = destinos();
+        Astro a = Astro.numero(entityData.get(DESTINO));
+        return l.contains(a) ? a : l.isEmpty() ? null : l.get(0);
+    }
+
+    public void elegirDestino(Player p, int paso) {
+        List<Astro> l = destinos();
+        if (level().isClientSide || estado() != TIERRA || getFirstPassenger() != p || l.size() < 2)
+            return;
+        entityData.set(DESTINO, l.get(Math.floorMod(l.indexOf(destino()) + paso, l.size())).ordinal());
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.NEUTRAL, 0.4f, 1.4f);
+    }
+
+    /** La gasolina que pide para salir: la del viaje y la de volver luego a la Tierra, para que nadie se quede tirado. */
+    public int pide() {
+        Astro aqui = Astro.de(level()), a = destino();
+        return aqui == null || a == null ? 0 : aqui.hasta(a) + (a == Astro.TIERRA ? 0 : a.hasta(Astro.TIERRA));
     }
 
     public int estado() {
@@ -121,14 +183,14 @@ public class CoheteLunarEntity extends Entity {
     }
 
     public void setGasolina(int mb) {
-        entityData.set(GASOLINA, Mth.clamp(mb, 0, CAPACIDAD));
+        entityData.set(GASOLINA, Mth.clamp(mb, 0, capacidad()));
     }
 
     public IFluidHandler deposito() {
         return deposito;
     }
 
-    private void pasarA(int estado) {
+    protected void pasarA(int estado) {
         entityData.set(ESTADO, estado);
         empezarEstado();
     }
@@ -202,7 +264,7 @@ public class CoheteLunarEntity extends Entity {
     }
 
     /** Posado: se asienta en el suelo y se llena de la plataforma. */
-    private void parado(ServerLevel server) {
+    protected void parado(ServerLevel server) {
         BlockPos abajo = BlockPos.containing(getX(), getY() - 0.2, getZ());
         if (server.noCollision(this, getBoundingBox().move(0, -0.06, 0))) {
             vy = Math.max(vy - 0.03, -1);
@@ -212,12 +274,12 @@ public class CoheteLunarEntity extends Entity {
                 vy = 0;
         } else
             vy = 0;
-        if (getGasolina() < CAPACIDAD && server.getBlockEntity(abajo) instanceof PlataformaBlockEntity p && p.libre()) {
-            int n = p.sacarGasolina(Math.min(120, CAPACIDAD - getGasolina()));
+        if (getGasolina() < capacidad() && server.getBlockEntity(abajo) instanceof PlataformaBlockEntity p && p.libre()) {
+            int n = p.sacarGasolina(Math.min(120, capacidad() - getGasolina()));
             if (n > 0) {
                 setGasolina(getGasolina() + n);
                 if (ticks % 10 == 0)
-                    server.playSound(null, getX(), getY(), getZ(), SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.4f, 0.7f + getGasolina() / (float) CAPACIDAD);
+                    server.playSound(null, getX(), getY(), getZ(), SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.4f, 0.7f + getGasolina() / (float) capacidad());
             }
         }
     }
@@ -233,33 +295,37 @@ public class CoheteLunarEntity extends Entity {
             p.displayClientMessage(Component.literal(pega).withStyle(ChatFormatting.RED), true);
             return;
         }
-        base = Luna.es(server) ? base : blockPosition();
+        bases.put(Astro.de(server), blockPosition());
+        entityData.set(DESTINO, destino().ordinal());
         pasarA(CUENTA);
         server.playSound(null, getX(), getY(), getZ(), EspacioRegistro.SON_DESPEGUE.get(), SoundSource.NEUTRAL, 6, 1);
     }
 
     @Nullable
     private String pega(ServerLevel server) {
-        boolean luna = Luna.es(server);
-        if (!luna && server.dimension() != Level.OVERWORLD)
-            return "Desde esta dimensión no se llega a la Luna";
-        if (!luna && !enPlataforma(server))
+        Astro aqui = Astro.de(server);
+        if (destino() == null)
+            return aqui == null ? "Desde esta dimensión no se llega a ningún sitio" : "Este cohete no tiene fuerza para salir de aquí: hace falta el de Marte";
+        if (aqui == Astro.TIERRA && !enPlataforma(server))
             return "Para salir de la Tierra tiene que estar en una Plataforma de lanzamiento";
-        // desde la Tierra se pide también la gasolina de la vuelta: así nadie se queda tirado allí
-        int hace = luna ? VIAJE : 2 * VIAJE;
-        if (getGasolina() < hace)
-            return "Le falta gasolina: " + getGasolina() + " / " + hace + " mB" + (luna ? "" : " (ida y vuelta)");
+        if (getGasolina() < pide())
+            return "Le falta gasolina: " + getGasolina() + " / " + pide() + " mB" + (destino() == Astro.TIERRA ? "" : " (contando la vuelta)");
         if (!server.canSeeSky(BlockPos.containing(getX(), getY() + getBbHeight() + 1, getZ())))
             return "Encima del cohete tiene que estar el cielo despejado";
         return null;
     }
 
-    private boolean enPlataforma(ServerLevel server) {
+    protected boolean enPlataforma(ServerLevel server) {
         return server.getBlockEntity(BlockPos.containing(getX(), getY() - 0.2, getZ())) instanceof PlataformaBlockEntity p && p.libre();
     }
 
+    /** Si sigue la cuenta atrás: sin nadie dentro, se para. */
+    protected boolean listo() {
+        return !getPassengers().isEmpty();
+    }
+
     private void cuenta(ServerLevel server) {
-        if (getPassengers().isEmpty()) {
+        if (!listo()) {
             pasarA(TIERRA);
             return;
         }
@@ -287,23 +353,22 @@ public class CoheteLunarEntity extends Entity {
 
     // ------------------------------------------------------------------ de un mundo al otro
 
-    private void viajar(ServerLevel server) {
-        boolean vuelta = Luna.es(server);
-        ServerLevel destino = server.getServer().getLevel(vuelta ? Level.OVERWORLD : Luna.MUNDO);
+    protected void viajar(ServerLevel server) {
+        Astro aqui = Astro.de(server), va = destino();
+        ServerLevel destino = va == null ? null : server.getServer().getLevel(va.mundo);
         if (destino == null) {
-            // no debería pasar nunca: si no está la Luna, baja por donde ha subido
+            // no debería pasar nunca: si no está ese mundo, baja por donde ha subido
             pasarA(BAJANDO);
             return;
         }
-        double x = getX(), z = getZ();
-        if (vuelta) {
-            BlockPos b = base != null ? base : destino.getSharedSpawnPos();
-            x = b.getX() + 0.5;
-            z = b.getZ() + 0.5;
-        }
+        // adonde estuvo la última vez; si es la primera, donde caiga
+        BlockPos b = bases.get(va);
+        if (b == null && va == Astro.TIERRA)
+            b = destino.getSharedSpawnPos();
+        double x = b == null ? getX() : b.getX() + 0.5, z = b == null ? getZ() : b.getZ() + 0.5;
         destino.getChunk(Mth.floor(x) >> 4, Mth.floor(z) >> 4);
         double y = suelo(destino, x, z) + LLEGADA;
-        setGasolina(getGasolina() - VIAJE);
+        setGasolina(getGasolina() - aqui.hasta(va));
         suelta = true;
         List<Entity> van = List.copyOf(getPassengers());
         Entity nuevo = changeDimension(new DimensionTransition(destino, new Vec3(x, y, z), Vec3.ZERO, getYRot(), 0, DimensionTransition.DO_NOTHING));
@@ -316,19 +381,21 @@ public class CoheteLunarEntity extends Entity {
             return;
         }
         c.suelta = false;
-        c.base = base;
+        c.bases.putAll(bases);
         c.pasarA(BAJANDO);
         c.vy = -1.4;
+        // de vuelta, lo normal es volver a salir hacia el mismo sitio
+        c.entityData.set(DESTINO, (va == Astro.TIERRA ? aqui : Astro.TIERRA).ordinal());
         for (Entity p : c.getPassengers())
             if (p instanceof ServerPlayer sp) {
-                sp.displayClientMessage(Component.literal(vuelta ? "De vuelta en la Tierra" : "¡Bienvenido a la Luna!").withStyle(ChatFormatting.AQUA), true);
-                if (!vuelta && !Oxigeno.trajeEntero(sp))
+                sp.displayClientMessage(Component.literal(va == Astro.TIERRA ? "De vuelta en la Tierra" : "¡Bienvenido " + va.a() + "!").withStyle(ChatFormatting.AQUA), true);
+                if (!va.aire && !Oxigeno.trajeEntero(sp))
                     sp.sendSystemMessage(Component.literal("Ahí fuera no hay aire: sin el traje espacial entero, no salgas del cohete").withStyle(ChatFormatting.RED));
             }
     }
 
     /** El suelo más alto debajo del cohete. */
-    private static double suelo(Level l, double x, double z) {
+    protected static double suelo(Level l, double x, double z) {
         int alto = l.getMinBuildHeight();
         for (int dx = -1; dx <= 1; dx++)
             for (int dz = -1; dz <= 1; dz++)
@@ -373,7 +440,7 @@ public class CoheteLunarEntity extends Entity {
             quemar(server);
     }
 
-    private void posarse(ServerLevel server) {
+    protected void posarse(ServerLevel server) {
         vx = vy = vz = 0;
         pasarA(TIERRA);
         server.playSound(null, getX(), getY(), getZ(), EspacioRegistro.SON_ATERRIZAJE.get(), SoundSource.NEUTRAL, 3, 1);
@@ -386,10 +453,8 @@ public class CoheteLunarEntity extends Entity {
         for (Entity p : getPassengers())
             if (p instanceof ServerPlayer sp) {
                 sp.displayClientMessage(Component.literal("Posado. Agáchate para salir").withStyle(ChatFormatting.GREEN), true);
-                if (Luna.es(server))
-                    Logro.dar(sp, "luna");
-                else
-                    Logro.dar(sp, "vuelta");
+                Astro a = Astro.de(server);
+                Logro.dar(sp, a == Astro.LUNA ? "luna" : a == Astro.MARTE ? "marte" : "vuelta");
             }
     }
 
@@ -415,15 +480,15 @@ public class CoheteLunarEntity extends Entity {
         if (vuela() || !canAddPassenger(p))
             return InteractionResult.PASS;
         if (p.startRiding(this)) {
-            if (!Luna.es(level()) && !Oxigeno.trajeEntero(p))
-                p.sendSystemMessage(Component.literal("Ojo: en la Luna no hay aire. Llévate puesto el traje espacial entero").withStyle(ChatFormatting.GOLD));
+            if (Astro.de(level()) == Astro.TIERRA && !Oxigeno.trajeEntero(p))
+                p.sendSystemMessage(Component.literal("Ojo: ahí arriba no hay aire. Llévate puesto el traje espacial entero").withStyle(ChatFormatting.GOLD));
             return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;
     }
 
     public ItemStack comoObjeto() {
-        ItemStack s = new ItemStack(EspacioItems.COHETE.get());
+        ItemStack s = nuevo();
         if (getGasolina() > 0)
             s.set(EspacioRegistro.GASOLINA.get(), getGasolina());
         if (hasCustomName())
@@ -433,7 +498,7 @@ public class CoheteLunarEntity extends Entity {
 
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(EspacioItems.COHETE.get());
+        return nuevo();
     }
 
     /** Solo lo rompe alguien en creativo (y el vacío). */
@@ -463,12 +528,12 @@ public class CoheteLunarEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity e) {
-        return getPassengers().size() < SITIOS.length;
+        return getPassengers().size() < sitios().length;
     }
 
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity e, EntityDimensions dimensions, float scale) {
-        return SITIOS[Mth.clamp(getPassengers().indexOf(e), 0, SITIOS.length - 1)].yRot(-getYRot() * Mth.DEG_TO_RAD);
+        return sitios()[Mth.clamp(getPassengers().indexOf(e), 0, sitios().length - 1)].yRot(-getYRot() * Mth.DEG_TO_RAD);
     }
 
     /** En vuelo nadie se baja. */
@@ -482,7 +547,7 @@ public class CoheteLunarEntity extends Entity {
     /** Se baja por la escalerilla: al lado del cohete, en el suelo. */
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity e) {
-        for (double r : new double[] { 2.8, 2.1 })
+        for (double r : new double[] { escalerilla(), escalerilla() - 0.7 })
             for (int i = 0; i < 8; i++) {
                 Vec3 lado = new Vec3(0, 0, r).yRot(-(getYRot() + i * 45) * Mth.DEG_TO_RAD);
                 for (int y = 1; y >= -3; y--) {
@@ -544,7 +609,14 @@ public class CoheteLunarEntity extends Entity {
         setGasolina(tag.getInt("Gasolina"));
         ticks = tag.getInt("Ticks");
         desde = tag.contains("Desde") ? tag.getDouble("Desde") : getY();
-        base = tag.contains("Base") ? BlockPos.of(tag.getLong("Base")) : null;
+        entityData.set(DESTINO, tag.contains("Destino") ? Astro.numero(tag.getInt("Destino")).ordinal() : Astro.LUNA.ordinal());
+        bases.clear();
+        // "Base" a secas es la de la Tierra, la única que se guardaba antes
+        for (Astro a : Astro.values()) {
+            String n = a == Astro.TIERRA ? "Base" : "Base" + a.name();
+            if (tag.contains(n))
+                bases.put(a, BlockPos.of(tag.getLong(n)));
+        }
     }
 
     @Override
@@ -553,8 +625,8 @@ public class CoheteLunarEntity extends Entity {
         tag.putInt("Gasolina", getGasolina());
         tag.putInt("Ticks", ticks);
         tag.putDouble("Desde", desde);
-        if (base != null)
-            tag.putLong("Base", base.asLong());
+        tag.putInt("Destino", entityData.get(DESTINO));
+        bases.forEach((a, b) -> tag.putLong(a == Astro.TIERRA ? "Base" : "Base" + a.name(), b.asLong()));
     }
 
     /** El centro de la plataforma que tiene ese bloque (el centro o uno de los de alrededor), o null. */

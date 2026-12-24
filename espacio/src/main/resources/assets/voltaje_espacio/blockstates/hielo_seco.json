@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/hielo_seco"
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_seco",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_seco",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_seco",
+        "y": 270
+      }
+    ]
+  }
+}

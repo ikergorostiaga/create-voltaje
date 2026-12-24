@@ -1,0 +1,56 @@
+{
+  "parent": "voltaje_espacio:wolframio",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:casco_espacial"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.blindado.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.blindado.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_espacio:casco_espacial",
+            "components": {
+              "voltaje_espacio:blindado": true
+            }
+          },
+          {
+            "items": "voltaje_espacio:mochila_espacial",
+            "components": {
+              "voltaje_espacio:blindado": true
+            }
+          },
+          {
+            "items": "voltaje_espacio:pantalones_espaciales",
+            "components": {
+              "voltaje_espacio:blindado": true
+            }
+          },
+          {
+            "items": "voltaje_espacio:botas_espaciales",
+            "components": {
+              "voltaje_espacio:blindado": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -2,7 +2,7 @@ package com.voltaje.espacio.gravedad;
 
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.Zonas;
-import com.voltaje.espacio.luna.Luna;
+import com.voltaje.espacio.mundo.Astro;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -17,11 +17,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
-/** Cuánto se cae en cada sitio: en la Luna, la sexta parte; y cerca de un generador de gravedad, lo que él diga. */
+/** Cuánto se cae en cada sitio: en la Luna, la sexta parte; en Marte, algo más de un tercio; y cerca de un generador de gravedad, lo que él diga. */
 @EventBusSubscriber(modid = VoltajeEspacio.MOD_ID)
 public final class Gravedad {
 
-    public static final double LUNA = 0.17;
     /** Las esferas de los generadores. Su valor es cuántas veces la gravedad normal. */
     public static final Zonas ZONAS = new Zonas();
     private static final ResourceLocation ID = VoltajeEspacio.rl("gravedad");
@@ -32,14 +31,14 @@ public final class Gravedad {
     /** Cuántas veces la gravedad de la Tierra hay en ese sitio. */
     public static double en(Level level, Vec3 p) {
         Zonas.Zona z = ZONAS.en(level, p);
-        return z != null ? z.valor() : Luna.es(level) ? LUNA : 1;
+        return z != null ? z.valor() : Astro.gravedad(level);
     }
 
     @SubscribeEvent
     public static void cadaTick(EntityTickEvent.Post event) {
         Entity e = event.getEntity();
         Level level = e.level();
-        boolean rara = Luna.es(level) || ZONAS.hay(level);
+        boolean rara = Astro.gravedad(level) != 1 || ZONAS.hay(level);
         if (e instanceof LivingEntity v) {
             // el atributo viaja solo al jugador, así que basta con ponerlo en el servidor
             if (!level.isClientSide && (e.tickCount + e.getId()) % 4 == 0)

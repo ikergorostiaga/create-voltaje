@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "L  ",
+    "LL ",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "voltaje_espacio:ladrillos_marcianos"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:escaleras_ladrillos_marcianos",
+    "count": 4
+  }
+}

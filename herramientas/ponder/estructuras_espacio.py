@@ -54,4 +54,12 @@ c.update({(0, y, z): ('minecraft:glass',) for y in (1, 2, 3, 4) for z in (1, 2, 
 e10.build('compuerta_esclusa', 6, {**LUNA, **c, **AIRE(6)})
 e10.build('huerto_espacial', 4, {(1, 1, 2): maquina('huerto_espacial'), (3, 1, 2): maquina('huerto_espacial'), (2, 1, 2): bat('west'), **AIRE(4)})
 e10.build('rover', 6, {**LUNA, (0, 1, 0): e('piedra_lunar'), (0, 1, 1): e('regolito'), (4, 1, 4): e('regolito'), **AIRE(6)})
+# lo de Marte: el cohete grande, el de carga con su torre (de cuatro bloques) y los minerales
+e10.build('cohete_marciano', 18, {**pista, **AIRE(18)})
+torre = {(4, 1 + n, 2): e('torre_carga', facing='west', parte=str(n)) for n in range(4)}
+e10.build('torre_carga', 11, {**pista, **torre, (4, 1, 1): ('minecraft:hopper', {'enabled': 'true', 'facing': 'south'}), (4, 2, 1): ('minecraft:barrel', {'facing': 'up', 'open': 'false'}), **AIRE(11)})
+MARTE = {(x, 0, z): e('arena_marciana' if (x * 7 + z * 5) % 9 else 'arena_marciana_oscura') for x in range(5) for z in range(5)}
+menas = {(1, 1, 3): e('mena_wolframio'), (2, 1, 3): e('mena_olivino'), (3, 1, 3): e('mena_hematites'), **{(x, 1, 4): e('roca_marciana') for x in range(5)}, (0, 1, 3): e('roca_marciana_oscura'),
+         (4, 1, 3): e('roca_marciana_oscura'), **{(x, 2, 4): e('roca_marciana_clara') for x in (1, 2, 3, 4)}, (3, 3, 4): e('roca_marciana'), (4, 3, 4): e('roca_marciana'), (4, 2, 3): e('roca_marciana_clara')}
+e10.build('marte', 6, {**MARTE, **menas, (3, 1, 1): ('minecraft:smithing_table',), **AIRE(6)})
 print('hecho')

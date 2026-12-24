@@ -10,6 +10,15 @@
     "voltaje_espacio:mena_titanio",
     "voltaje_espacio:mena_hierro_lunar",
     "voltaje_espacio:mena_litio_lunar",
+    "voltaje_espacio:roca_marciana",
+    "voltaje_espacio:roca_marciana_clara",
+    "voltaje_espacio:roca_marciana_oscura",
+    "voltaje_espacio:mena_hematites",
+    "voltaje_espacio:mena_wolframio",
+    "voltaje_espacio:mena_olivino",
+    "voltaje_espacio:ladrillos_marcianos",
+    "voltaje_espacio:escaleras_ladrillos_marcianos",
+    "voltaje_espacio:losa_ladrillos_marcianos",
     "voltaje_espacio:bloque_titanio",
     "voltaje_espacio:panel_base",
     "voltaje_espacio:luz_base",
@@ -20,6 +29,9 @@
     "voltaje_espacio:generador_helio",
     "voltaje_espacio:huerto_espacial",
     "voltaje_espacio:compuerta_esclusa",
-    "voltaje_espacio:hielo_lunar"
+    "voltaje_espacio:bloque_wolframio",
+    "voltaje_espacio:torre_carga",
+    "voltaje_espacio:hielo_lunar",
+    "voltaje_espacio:hielo_seco"
   ]
 }

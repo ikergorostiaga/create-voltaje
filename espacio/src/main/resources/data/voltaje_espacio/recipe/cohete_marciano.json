@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "GCG",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje:cohete"
+    },
+    "T": {
+      "item": "voltaje_espacio:bloque_titanio"
+    },
+    "G": {
+      "item": "voltaje_espacio:cristal_base"
+    },
+    "C": {
+      "item": "voltaje_espacio:cohete_lunar"
+    },
+    "S": {
+      "item": "voltaje:superordenador"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:cohete_marciano",
+    "count": 1
+  }
+}

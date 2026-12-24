@@ -169,8 +169,26 @@ def rover():
     return en_bucle(f, 2, 0.5)
 
 
+def viento_marte():
+    """El viento de Marte, en bucle: grave y ronco, con aullidos que suben y bajan y la arena que raspa."""
+    def f(t):
+        n = len(t)
+        racha = 0.62 + 0.24 * np.sin(2 * np.pi * t / 8 * 2) + 0.14 * np.sin(2 * np.pi * t / 8 * 5 + 1)
+        x = marron(n) * 1.15 * racha + paso_bajo(ruido(n), 10) * 0.5 * racha
+        # los aullidos: un silbido con mucho aire, que se pasea entre dos notas
+        aire_ = paso_bajo(ruido(n), 60)
+        aire_ = aire_ / (np.abs(aire_).max() + 1e-9)
+        for base, vaga, v, a in ((310, 90, 1, 0.2), (205, 45, 2, 0.24), (468, 130, 3, 0.08)):
+            tono = base + vaga * np.sin(2 * np.pi * t / 8 * v + base)
+            x += np.sin(2 * np.pi * np.cumsum(tono * (1 + 0.05 * aire_)) / SR) * a * np.clip(np.sin(2 * np.pi * t / 8 * v + base * 0.7) * 0.7 + 0.3, 0, 1) ** 2
+        x += paso_alto(ruido(n), 6) * 0.1 * racha ** 2
+        return np.tanh(x * 0.9)
+    return en_bucle(f, 8, 1.5)
+
+
 LISTA = {'despegue': (despegue, 96), 'motor_cohete': (motor_cohete, 80), 'aterrizaje': (aterrizaje, 48), 'cuenta_cohete': (cuenta_cohete, 32), 'aire': (aire, 16), 'poco_aire': (poco_aire, 16),
-         'gravedad': (gravedad, 16), 'helio': (helio, 16), 'meteorito': (meteorito, 24), 'compuerta': (compuerta, 20), 'propulsor': (propulsor, 20), 'rover': (rover, 32)}
+         'gravedad': (gravedad, 16), 'helio': (helio, 16), 'meteorito': (meteorito, 24), 'compuerta': (compuerta, 20), 'propulsor': (propulsor, 20), 'rover': (rover, 32),
+         'viento_marte': (viento_marte, 16)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

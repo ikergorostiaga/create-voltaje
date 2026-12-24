@@ -4,10 +4,12 @@ import java.util.function.Supplier;
 
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.voltaje.espacio.bandera.BanderaBlock;
+import com.voltaje.espacio.carga.TorreCargaBlock;
 import com.voltaje.espacio.esclusa.CompuertaBlock;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
+import com.voltaje.espacio.marte.HieloSecoBlock;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 import com.voltaje.generador.BloqueConBE;
 
@@ -43,11 +45,35 @@ public class EspacioBlocks {
             .properties(p -> p.mapColor(MapColor.ICE).strength(0.8f).friction(0.98f).sound(SoundType.GLASS).noOcclusion())
             .item().build().register();
 
+    // ---------------------------------------------------------------- el suelo de Marte
+
+    public static final BlockEntry<Block> ARENA_MARCIANA = polvo("arena_marciana", MapColor.TERRACOTTA_ORANGE);
+    public static final BlockEntry<Block> ARENA_OSCURA = polvo("arena_marciana_oscura", MapColor.TERRACOTTA_BROWN);
+    /** La roca de Marte va a capas: se ven en las paredes de los cañones. */
+    public static final BlockEntry<Block> ROCA_MARCIANA = piedra("roca_marciana", MapColor.TERRACOTTA_RED, 1.6f, 6);
+    public static final BlockEntry<Block> ROCA_CLARA = piedra("roca_marciana_clara", MapColor.TERRACOTTA_ORANGE, 1.6f, 6);
+    public static final BlockEntry<Block> ROCA_OSCURA = piedra("roca_marciana_oscura", MapColor.TERRACOTTA_BROWN, 1.6f, 6);
+    public static final BlockEntry<Block> LADRILLOS_MARCIANOS = piedra("ladrillos_marcianos", MapColor.TERRACOTTA_RED, 1.8f, 7);
+    public static final BlockEntry<StairBlock> ESCALERAS_MARCIANAS = VoltajeEspacio.REGISTRATE
+            .block("escaleras_ladrillos_marcianos", p -> new StairBlock(LADRILLOS_MARCIANOS.getDefaultState(), p))
+            .properties(p -> roca(p, MapColor.TERRACOTTA_RED, 1.8f, 7)).item().build().register();
+    public static final BlockEntry<SlabBlock> LOSA_MARCIANA = VoltajeEspacio.REGISTRATE
+            .block("losa_ladrillos_marcianos", SlabBlock::new)
+            .properties(p -> roca(p, MapColor.TERRACOTTA_RED, 1.8f, 7)).item().build().register();
+    /** El hielo de los polos de Marte, que es dióxido de carbono: humea al sol. */
+    public static final BlockEntry<HieloSecoBlock> HIELO_SECO = VoltajeEspacio.REGISTRATE
+            .block("hielo_seco", HieloSecoBlock::new)
+            .properties(p -> p.mapColor(MapColor.SNOW).strength(0.7f).friction(0.97f).sound(SoundType.GLASS))
+            .item().build().register();
+
     // ---------------------------------------------------------------- minerales
 
     public static final BlockEntry<Block> MENA_TITANIO = piedra("mena_titanio", MapColor.STONE, 3.5f, 5);
     public static final BlockEntry<Block> MENA_HIERRO = piedra("mena_hierro_lunar", MapColor.STONE, 3, 4);
     public static final BlockEntry<Block> MENA_LITIO = piedra("mena_litio_lunar", MapColor.STONE, 3, 4);
+    public static final BlockEntry<Block> MENA_HEMATITES = piedra("mena_hematites", MapColor.TERRACOTTA_RED, 3, 4);
+    public static final BlockEntry<Block> MENA_WOLFRAMIO = piedra("mena_wolframio", MapColor.TERRACOTTA_RED, 5, 7);
+    public static final BlockEntry<Block> MENA_OLIVINO = piedra("mena_olivino", MapColor.TERRACOTTA_RED, 3, 4);
     /** La pared de las geodas de helio-3, y los cristales que crecen en ella. */
     public static final BlockEntry<Block> ROCA_HELIO = VoltajeEspacio.REGISTRATE
             .block("roca_helio", Block::new)
@@ -66,6 +92,7 @@ public class EspacioBlocks {
     // ---------------------------------------------------------------- para la base
 
     public static final BlockEntry<Block> BLOQUE_TITANIO = metal("bloque_titanio", MapColor.METAL, 0);
+    public static final BlockEntry<Block> BLOQUE_WOLFRAMIO = metal("bloque_wolframio", MapColor.COLOR_GRAY, 0);
     public static final BlockEntry<Block> PANEL_BASE = metal("panel_base", MapColor.SNOW, 0);
     public static final BlockEntry<Block> LUZ_BASE = metal("luz_base", MapColor.SNOW, 15);
     public static final BlockEntry<TransparentBlock> CRISTAL_BASE = VoltajeEspacio.REGISTRATE
@@ -93,6 +120,12 @@ public class EspacioBlocks {
             .block("compuerta_esclusa", p -> new CompuertaBlock(p, () -> EspacioBlockEntities.COMPUERTA.get()))
             .properties(p -> p.mapColor(MapColor.SNOW).strength(4, 16).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)
                     .isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false).requiresCorrectToolForDrops())
+            .item().build().register();
+
+    public static final BlockEntry<TorreCargaBlock> TORRE_CARGA = VoltajeEspacio.REGISTRATE
+            .block("torre_carga", p -> new TorreCargaBlock(p, () -> EspacioBlockEntities.TORRE_CARGA.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE).strength(4, 12).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)
+                    .lightLevel(st -> st.getValue(TorreCargaBlock.PARTE) == TorreCargaBlock.ALTO - 1 ? 7 : 0).requiresCorrectToolForDrops())
             .item().build().register();
 
     // ----------------------------------------------------------------

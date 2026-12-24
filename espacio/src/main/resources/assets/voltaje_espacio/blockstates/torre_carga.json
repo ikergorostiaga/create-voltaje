@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,parte=0": {
+      "model": "voltaje_espacio:block/torre_carga_0"
+    },
+    "facing=east,parte=0": {
+      "model": "voltaje_espacio:block/torre_carga_0",
+      "y": 90
+    },
+    "facing=south,parte=0": {
+      "model": "voltaje_espacio:block/torre_carga_0",
+      "y": 180
+    },
+    "facing=west,parte=0": {
+      "model": "voltaje_espacio:block/torre_carga_0",
+      "y": 270
+    },
+    "facing=north,parte=1": {
+      "model": "voltaje_espacio:block/torre_carga_1"
+    },
+    "facing=east,parte=1": {
+      "model": "voltaje_espacio:block/torre_carga_1",
+      "y": 90
+    },
+    "facing=south,parte=1": {
+      "model": "voltaje_espacio:block/torre_carga_1",
+      "y": 180
+    },
+    "facing=west,parte=1": {
+      "model": "voltaje_espacio:block/torre_carga_1",
+      "y": 270
+    },
+    "facing=north,parte=2": {
+      "model": "voltaje_espacio:block/torre_carga_2"
+    },
+    "facing=east,parte=2": {
+      "model": "voltaje_espacio:block/torre_carga_2",
+      "y": 90
+    },
+    "facing=south,parte=2": {
+      "model": "voltaje_espacio:block/torre_carga_2",
+      "y": 180
+    },
+    "facing=west,parte=2": {
+      "model": "voltaje_espacio:block/torre_carga_2",
+      "y": 270
+    },
+    "facing=north,parte=3": {
+      "model": "voltaje_espacio:block/torre_carga_3"
+    },
+    "facing=east,parte=3": {
+      "model": "voltaje_espacio:block/torre_carga_3",
+      "y": 90
+    },
+    "facing=south,parte=3": {
+      "model": "voltaje_espacio:block/torre_carga_3",
+      "y": 180
+    },
+    "facing=west,parte=3": {
+      "model": "voltaje_espacio:block/torre_carga_3",
+      "y": 270
+    }
+  }
+}

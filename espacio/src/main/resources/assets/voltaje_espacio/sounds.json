@@ -106,5 +106,14 @@
       }
     ],
     "subtitle": "subtitles.voltaje_espacio.rover"
+  },
+  "viento_marte": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:viento_marte",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.viento_marte"
   }
 }

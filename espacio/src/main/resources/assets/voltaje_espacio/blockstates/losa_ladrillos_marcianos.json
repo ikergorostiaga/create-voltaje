@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "voltaje_espacio:block/losa_ladrillos_marcianos"
+    },
+    "type=top": {
+      "model": "voltaje_espacio:block/losa_ladrillos_marcianos_arriba"
+    },
+    "type=double": {
+      "model": "voltaje_espacio:block/ladrillos_marcianos"
+    }
+  }
+}

@@ -2,7 +2,7 @@ package com.voltaje.espacio;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.voltaje.clima.Ambiente;
-import com.voltaje.espacio.luna.Luna;
+import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.red.Red;
 
 import net.minecraft.core.registries.Registries;
@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -19,7 +18,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Voltaje: Espacio. Un mod aparte para ir a la Luna: el cohete, la poca gravedad, el traje con oxígeno y los minerales de
+ * Voltaje: Espacio. Un mod aparte para ir a la Luna y a Marte: el cohete, la poca gravedad, el traje con oxígeno y los minerales de
  * allí. Necesita Create: Voltaje (su energía, su gasolina y su plataforma de lanzamiento).
  */
 @Mod(VoltajeEspacio.MOD_ID)
@@ -37,19 +36,23 @@ public class VoltajeEspacio {
                     .title(Component.translatable("itemGroup.voltaje_espacio"))
                     .icon(() -> EspacioItems.COHETE.asStack())
                     .displayItems((params, output) -> {
-                        for (var i : java.util.List.of(EspacioItems.COHETE, EspacioItems.ROVER, EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES,
+                        for (var i : java.util.List.of(EspacioItems.COHETE, EspacioItems.COHETE_MARCIANO, EspacioItems.COHETE_CARGA, EspacioItems.ROVER, EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES,
                                 EspacioItems.BOTAS, EspacioItems.PROPULSORES, EspacioItems.BOMBONA))
                             output.accept(i.get());
                         for (var b : java.util.List.of(EspacioBlocks.GENERADOR_OXIGENO, EspacioBlocks.HUERTO, EspacioBlocks.GENERADOR_GRAVEDAD, EspacioBlocks.GENERADOR_HELIO,
-                                EspacioBlocks.COMPUERTA, EspacioBlocks.BANDERA, EspacioBlocks.PANEL_BASE, EspacioBlocks.CRISTAL_BASE, EspacioBlocks.LUZ_BASE))
+                                EspacioBlocks.COMPUERTA, EspacioBlocks.TORRE_CARGA, EspacioBlocks.BANDERA, EspacioBlocks.PANEL_BASE, EspacioBlocks.CRISTAL_BASE, EspacioBlocks.LUZ_BASE))
                             output.accept(b.get());
-                        for (var i : java.util.List.of(EspacioItems.TITANIO_BRUTO, EspacioItems.LINGOTE_TITANIO, EspacioItems.HELIO3, EspacioItems.PICO,
+                        for (var i : java.util.List.of(EspacioItems.TITANIO_BRUTO, EspacioItems.LINGOTE_TITANIO, EspacioItems.HELIO3, EspacioItems.WOLFRAMIO_BRUTO, EspacioItems.LINGOTE_WOLFRAMIO, EspacioItems.OLIVINO, EspacioItems.PICO,
                                 EspacioItems.ESPADA, EspacioItems.HACHA, EspacioItems.PALA, EspacioItems.AZADA))
                             output.accept(i.get());
                         for (var b : java.util.List.of(EspacioBlocks.REGOLITO, EspacioBlocks.REGOLITO_OSCURO, EspacioBlocks.PIEDRA_LUNAR,
                                 EspacioBlocks.LADRILLOS, EspacioBlocks.ESCALERAS, EspacioBlocks.LOSA, EspacioBlocks.HIELO_LUNAR, EspacioBlocks.MENA_TITANIO,
                                 EspacioBlocks.MENA_HIERRO, EspacioBlocks.MENA_LITIO, EspacioBlocks.ROCA_HELIO, EspacioBlocks.CRISTAL_HELIO,
                                 EspacioBlocks.METEORITO, EspacioBlocks.BLOQUE_TITANIO))
+                            output.accept(b.get());
+                        for (var b : java.util.List.of(EspacioBlocks.ARENA_MARCIANA, EspacioBlocks.ARENA_OSCURA, EspacioBlocks.ROCA_MARCIANA, EspacioBlocks.ROCA_CLARA,
+                                EspacioBlocks.ROCA_OSCURA, EspacioBlocks.LADRILLOS_MARCIANOS, EspacioBlocks.ESCALERAS_MARCIANAS, EspacioBlocks.LOSA_MARCIANA, EspacioBlocks.HIELO_SECO,
+                                EspacioBlocks.MENA_HEMATITES, EspacioBlocks.MENA_WOLFRAMIO, EspacioBlocks.MENA_OLIVINO, EspacioBlocks.BLOQUE_WOLFRAMIO))
                             output.accept(b.get());
                     })
                     .build());
@@ -61,18 +64,9 @@ public class VoltajeEspacio {
         EspacioBlockEntities.register();
         EspacioRegistro.register(modEventBus);
         modEventBus.addListener(Red::registrar);
-        // en la Luna no hay viento para los molinos, y el sol pega más fuerte porque no hay aire
-        Ambiente.registrar(Luna.MUNDO, new Ambiente.Mundo() {
-            @Override
-            public float sol(Level level) {
-                return 1.3f;
-            }
-
-            @Override
-            public float viento(Level level) {
-                return 0;
-            }
-        });
+        for (Astro a : Astro.values())
+            if (!a.aire)
+                Ambiente.registrar(a.mundo, a);
         if (FMLEnvironment.dist.isClient())
             com.voltaje.espacio.client.EspacioPartials.init();
         CREATIVE_TABS.register(modEventBus);

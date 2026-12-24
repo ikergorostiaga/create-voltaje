@@ -2,7 +2,9 @@ package com.voltaje.espacio.red;
 
 import com.voltaje.espacio.Ajustable;
 import com.voltaje.espacio.VoltajeEspacio;
+import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
+import com.voltaje.espacio.marte.TormentaMarciana;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -12,7 +14,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Los avisos del juego de cada jugador al servidor: los botones de las máquinas y la tecla de despegar. */
+/** Los avisos entre el juego de cada jugador y el servidor: los botones de las máquinas, las teclas del cohete y la tormenta. */
 public final class Red {
 
     private Red() {
@@ -30,10 +32,33 @@ public final class Red {
         }
     }
 
-    /** El piloto quiere despegar. */
-    public record Despegue(int cohete) implements CustomPacketPayload {
+    /** El nombre de una torre de carga. */
+    public record Nombre(BlockPos pos, String nombre) implements CustomPacketPayload {
+        public static final Type<Nombre> TYPE = new Type<>(VoltajeEspacio.rl("nombre"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Nombre> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Nombre::pos,
+                ByteBufCodecs.stringUtf8(64), Nombre::nombre, Nombre::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Lo que dice el servidor de la tormenta de Marte: su fuerza y hacia dónde sopla. */
+    public record Tormenta(float fuerza, float rumbo) implements CustomPacketPayload {
+        public static final Type<Tormenta> TYPE = new Type<>(VoltajeEspacio.rl("tormenta"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Tormenta> CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT, Tormenta::fuerza, ByteBufCodecs.FLOAT, Tormenta::rumbo, Tormenta::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** El piloto quiere despegar (paso 0) o cambiar de destino (1 o -1). */
+    public record Despegue(int cohete, int paso) implements CustomPacketPayload {
         public static final Type<Despegue> TYPE = new Type<>(VoltajeEspacio.rl("despegue"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Despegue> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Despegue::cohete, Despegue::new);
+        public static final StreamCodec<RegistryFriendlyByteBuf, Despegue> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Despegue::cohete, ByteBufCodecs.INT, Despegue::paso, Despegue::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -42,7 +67,9 @@ public final class Red {
     }
 
     public static void registrar(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar).playToServer(Despegue.TYPE, Despegue.CODEC, Red::despegar);
+        event.registrar("2").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar)
+                .playToServer(Despegue.TYPE, Despegue.CODEC, Red::despegar).playToServer(Nombre.TYPE, Nombre.CODEC, Red::nombrar)
+                .playToClient(Tormenta.TYPE, Tormenta.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> TormentaMarciana.ver(msg.fuerza(), msg.rumbo())));
     }
 
     private static void ajustar(Ajuste msg, IPayloadContext ctx) {
@@ -56,7 +83,18 @@ public final class Red {
     private static void despegar(Despegue msg, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
             if (ctx.player().getVehicle() instanceof CoheteLunarEntity c && c.getId() == msg.cohete())
-                c.despegar(ctx.player());
+                if (msg.paso() == 0)
+                    c.despegar(ctx.player());
+                else
+                    c.elegirDestino(ctx.player(), Integer.signum(msg.paso()));
+        });
+    }
+
+    private static void nombrar(Nombre msg, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            var p = ctx.player();
+            if (p.level().isLoaded(msg.pos()) && p.distanceToSqr(msg.pos().getCenter()) < 100 && p.level().getBlockEntity(msg.pos()) instanceof TorreCargaBlockEntity t)
+                t.nombrar(msg.nombre());
         });
     }
 }

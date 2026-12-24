@@ -4,7 +4,7 @@ import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.Zonas;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
-import com.voltaje.espacio.luna.Luna;
+import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.rover.RoverEntity;
 
 import net.minecraft.ChatFormatting;
@@ -26,7 +26,7 @@ import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * El aire. En la Luna no hay: hace falta el traje espacial entero con aire en la mochila, o estar donde llegue el aire de un generador
+ * El aire. En la Luna y en Marte no hay: hace falta el traje espacial entero con aire en la mochila, o estar donde llegue el aire de un generador
  * de oxígeno. Sin él se gastan las burbujas de siempre, y luego se ahoga uno. El traje también vale debajo del agua.
  */
 @EventBusSubscriber(modid = VoltajeEspacio.MOD_ID)
@@ -42,7 +42,7 @@ public final class Oxigeno {
 
     /** Si en ese sitio se respira sin traje. */
     public static boolean hayAire(Level level, Vec3 p) {
-        return !Luna.es(level) || ZONAS.en(level, p) != null;
+        return !Astro.sinAire(level) || ZONAS.en(level, p) != null;
     }
 
     /** Si ahí donde tiene la cabeza le hace falta el aire del traje. */
@@ -93,7 +93,7 @@ public final class Oxigeno {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void alRespirar(LivingBreatheEvent event) {
         LivingEntity v = event.getEntity();
-        boolean sinAire = Luna.es(v.level());
+        boolean sinAire = Astro.sinAire(v.level());
         // los monstruos y los robots no respiran
         if (!(v instanceof Player) && !(sinAire && (v instanceof Animal || v instanceof AbstractVillager)))
             return;

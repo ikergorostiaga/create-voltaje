@@ -1,0 +1,132 @@
+{
+  "type": "voltaje_espacio:marte",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "voltaje_espacio:marte",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "voltaje_espacio:dunas_marcianas",
+          "parameters": {
+            "temperature": [
+              -2,
+              0.04
+            ],
+            "humidity": [
+              -2,
+              0.3
+            ],
+            "continentalness": [
+              -2,
+              0.5
+            ],
+            "erosion": [
+              -2,
+              0.5
+            ],
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:mesetas_marcianas",
+          "parameters": {
+            "temperature": [
+              0.04,
+              2
+            ],
+            "humidity": [
+              -2,
+              0.3
+            ],
+            "continentalness": [
+              -2,
+              0.5
+            ],
+            "erosion": [
+              -2,
+              0.5
+            ],
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:hielos_marcianos",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              0.3,
+              2
+            ],
+            "continentalness": [
+              -2,
+              0.5
+            ],
+            "erosion": [
+              -2,
+              0.5
+            ],
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:canon_marciano",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              -2,
+              0.5
+            ],
+            "erosion": [
+              0.5,
+              2
+            ],
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:volcan_marciano",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              -2,
+              2
+            ],
+            "continentalness": [
+              0.5,
+              2
+            ],
+            "erosion": [
+              -2,
+              2
+            ],
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

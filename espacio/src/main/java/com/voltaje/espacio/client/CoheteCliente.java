@@ -2,8 +2,11 @@ package com.voltaje.espacio.client;
 
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
+import com.voltaje.espacio.carga.CoheteCargaEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
+import com.voltaje.espacio.cohete.CoheteMarcianoEntity;
 import com.voltaje.espacio.luna.Luna;
+import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.red.Red;
 
 import net.minecraft.client.CameraType;
@@ -83,14 +86,19 @@ public final class CoheteCliente {
         else if (!lista)
             lista = !mc.options.keyJump.isDown();
         else if (pulsada && mc.screen == null)
-            PacketDistributor.sendToServer(new Red.Despegue(c.getId()));
+            PacketDistributor.sendToServer(new Red.Despegue(c.getId(), 0));
+        // posado, izquierda y derecha cambian el destino
+        for (int lado : new int[] { -1, 1 })
+            while ((lado < 0 ? mc.options.keyLeft : mc.options.keyRight).consumeClick())
+                if (c.estado() == CoheteLunarEntity.TIERRA && mc.screen == null && c.destinos().size() > 1)
+                    PacketDistributor.sendToServer(new Red.Despegue(c.getId(), lado));
     }
 
     @SubscribeEvent
     public static void lejos(CalculateDetachedCameraDistanceEvent event) {
         CoheteLunarEntity c = mio();
         if (c != null)
-            event.setDistance(Math.max(event.getDistance(), c.vuela() ? 17 : 13));
+            event.setDistance(Math.max(event.getDistance(), (c.vuela() ? 17 : 13) + (c instanceof CoheteMarcianoEntity ? 8 : 0)));
     }
 
     @SubscribeEvent
@@ -115,14 +123,14 @@ public final class CoheteCliente {
         double x = c.getX(), y = c.getY(), z = c.getZ();
         if (deVerdad)
             TemblorCliente.sumar(c.position().add(0, 5, 0), (c.estado() == CoheteLunarEntity.BAJANDO ? 0.35f : c.ticks < 100 || c.estado() == CoheteLunarEntity.CUENTA ? 1.1f : 0.5f) * p, 6, 40);
-        boolean luna = Luna.es(l);
-        double v = c.rapidez();
-        for (int i = 0; i < 7 * p; i++) {
+        boolean vacio = Luna.es(l), polvo = Astro.sinAire(l);
+        double v = c.rapidez(), gordo = c instanceof CoheteMarcianoEntity ? 1.6 : c instanceof CoheteCargaEntity ? 0.7 : 1;
+        for (int i = 0; i < 7 * p * gordo; i++) {
             double f = r.nextDouble();
-            l.addParticle(ParticleTypes.FLAME, true, x + r.nextGaussian() * 0.35, y - 1.5 + f * v, z + r.nextGaussian() * 0.35, r.nextGaussian() * 0.05, -0.35 - r.nextDouble() * 0.3, r.nextGaussian() * 0.05);
+            l.addParticle(ParticleTypes.FLAME, true, x + r.nextGaussian() * 0.35 * gordo, y - 1.5 + f * v, z + r.nextGaussian() * 0.35 * gordo, r.nextGaussian() * 0.05, -0.35 - r.nextDouble() * 0.3, r.nextGaussian() * 0.05);
             // sin aire no se queda el humo flotando
-            if (!luna)
-                l.addParticle(r.nextInt(3) == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.LARGE_SMOKE, true, x + r.nextGaussian() * 0.5, y - 3 + f * v, z + r.nextGaussian() * 0.5,
+            if (!vacio)
+                l.addParticle(r.nextInt(3) == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.LARGE_SMOKE, true, x + r.nextGaussian() * 0.5 * gordo, y - 3 + f * v, z + r.nextGaussian() * 0.5 * gordo,
                         r.nextGaussian() * 0.04, -0.1, r.nextGaussian() * 0.04);
         }
         int suelo = l.getHeight(Heightmap.Types.MOTION_BLOCKING, c.getBlockX(), c.getBlockZ());
@@ -132,13 +140,13 @@ public final class CoheteCliente {
         // el chorro choca contra el suelo y se abre en un anillo
         BlockState st = l.getBlockState(BlockPos.containing(x, suelo - 1, z));
         float cerca = (float) (1 - Math.max(0, alto) / 16) * p;
-        for (int i = 0; i < 26 * cerca; i++) {
+        for (int i = 0; i < 26 * cerca * gordo; i++) {
             double a = r.nextDouble() * Math.PI * 2, d = 1.2 + r.nextDouble() * 1.6, cx = Math.cos(a), cz = Math.sin(a), k = 0.25 + r.nextDouble() * 0.4;
-            if (luna || i % 5 == 0) {
+            if (polvo || i % 5 == 0) {
                 if (st.getRenderShape() != RenderShape.INVISIBLE)
                     l.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, st), true, x + cx * d, suelo + 0.15, z + cz * d, cx * k * 14, 1.2 + r.nextDouble() * 2, cz * k * 14);
-                if (luna)
-                    l.addParticle(ParticleTypes.POOF, true, x + cx * d, suelo + 0.2, z + cz * d, cx * k, 0.03, cz * k);
+                if (polvo)
+                    l.addParticle(vacio ? ParticleTypes.POOF : EspacioRegistro.POLVO.get(), true, x + cx * d, suelo + 0.2, z + cz * d, cx * k, 0.03, cz * k);
             } else
                 l.addParticle(i % 3 == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.CLOUD, true, x + cx * d, suelo + 0.2, z + cz * d, cx * k, 0.03, cz * k);
         }
@@ -192,15 +200,18 @@ public final class CoheteCliente {
         g.fill(x, y, x + w, y + alto, 0xE00C1018);
         g.fill(x, y, x + w, y + 12, 0xFFB8342A);
         g.drawString(mc.font, c.getDisplayName(), x + 5, y + 2, 0xFFFFFFFF, false);
-        int gas = c.getGasolina();
+        int gas = c.getGasolina(), pide = c.pide();
+        Astro va = c.destino();
         g.drawString(mc.font, "Gasolina", x + 5, y + 16, 0xFFB8C8D0, false);
         String s = gas + " mB";
         g.drawString(mc.font, s, x + w - 5 - mc.font.width(s), y + 16, 0xFFFFFFFF, false);
         g.fill(x + 5, y + 26, x + w - 5, y + 30, 0xFF26343E);
-        g.fill(x + 5, y + 26, x + 5 + (w - 10) * gas / CoheteLunarEntity.CAPACIDAD, y + 30, gas >= CoheteLunarEntity.VIAJE ? 0xFFE6A030 : 0xFFE04838);
-        // lo que hace falta para un viaje
-        int raya = x + 5 + (w - 10) * CoheteLunarEntity.VIAJE / CoheteLunarEntity.CAPACIDAD;
-        g.fill(raya, y + 25, raya + 1, y + 31, 0xFFFFFFFF);
+        g.fill(x + 5, y + 26, x + 5 + (w - 10) * gas / c.capacidad(), y + 30, gas >= pide ? 0xFFE6A030 : 0xFFE04838);
+        // lo que hace falta para el viaje elegido, contando la vuelta
+        if (!c.vuela() && pide > 0) {
+            int raya = x + 5 + (w - 11) * Math.min(pide, c.capacidad()) / c.capacidad();
+            g.fill(raya, y + 25, raya + 1, y + 31, 0xFFFFFFFF);
+        }
         int suelo = c.level().getHeight(Heightmap.Types.MOTION_BLOCKING, c.getBlockX(), c.getBlockZ());
         String uno, dos = null;
         switch (c.estado()) {
@@ -212,8 +223,9 @@ public final class CoheteCliente {
                                 + mc.options.keyRight.getTranslatedKeyMessage().getString() + ": elegir dónde posarse";
             }
             default -> {
-                uno = "[" + mc.options.keyJump.getTranslatedKeyMessage().getString() + "] " + (Luna.es(c.level()) ? "volver a la Tierra" : "ir a la Luna");
-                dos = "[" + mc.options.keyShift.getTranslatedKeyMessage().getString() + "] bajar";
+                uno = "[" + mc.options.keyJump.getTranslatedKeyMessage().getString() + "] " + (va == null ? "de aquí no sale" : va == Astro.TIERRA ? "volver a la Tierra" : "ir " + va.a());
+                dos = c.destinos().size() > 1 ? "[" + mc.options.keyLeft.getTranslatedKeyMessage().getString() + "] [" + mc.options.keyRight.getTranslatedKeyMessage().getString() + "] cambiar destino"
+                        : "[" + mc.options.keyShift.getTranslatedKeyMessage().getString() + "] bajar";
             }
         }
         g.drawString(mc.font, uno, x + 5, y + 35, 0xFF9FE8FF, false);

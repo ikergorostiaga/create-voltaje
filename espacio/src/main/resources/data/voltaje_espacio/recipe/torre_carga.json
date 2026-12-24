@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AXA",
+    "HDH",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "H": {
+      "item": "create:iron_sheet"
+    },
+    "D": {
+      "item": "minecraft:dropper"
+    },
+    "C": {
+      "tag": "c:chests/wooden"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:torre_carga",
+    "count": 2
+  }
+}

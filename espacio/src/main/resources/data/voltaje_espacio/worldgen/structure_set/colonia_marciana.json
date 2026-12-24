@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "voltaje_espacio:colonia_marciana",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 8,
+    "salt": 1971120227
+  }
+}

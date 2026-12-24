@@ -2,6 +2,11 @@
   "values": [
     "voltaje_espacio:regolito",
     "voltaje_espacio:regolito_oscuro",
-    "voltaje_espacio:piedra_lunar"
+    "voltaje_espacio:piedra_lunar",
+    "voltaje_espacio:arena_marciana",
+    "voltaje_espacio:arena_marciana_oscura",
+    "voltaje_espacio:roca_marciana",
+    "voltaje_espacio:roca_marciana_clara",
+    "voltaje_espacio:roca_marciana_oscura"
   ]
 }

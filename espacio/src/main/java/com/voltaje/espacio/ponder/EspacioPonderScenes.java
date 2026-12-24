@@ -8,6 +8,7 @@ import com.voltaje.espacio.AparatoBlockEntity;
 import com.voltaje.espacio.EspacioBlocks;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
+import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.esclusa.CompuertaBlockEntity;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
@@ -125,12 +126,7 @@ public class EspacioPonderScenes {
         scene.setSceneOffsetY(-3.5f);
         mostrar(scene, util);
         BlockPos pad = util.grid().at(2, 1, 2);
-        scene.world().modifyBlock(pad, st -> st.setValue(PlataformaBlock.FORMADO, true), false);
-        BlockPos min = util.grid().at(1, 1, 1), max = util.grid().at(3, 1, 3);
-        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
-            int parte = Parte.indice(p, min, max);
-            scene.world().modifyBlock(p.immutable(), st -> st.hasProperty(Parte.PARTE) ? st.setValue(Parte.PARTE, parte) : st, false);
-        }
+        formarPista(scene, util, pad);
         texto(scene, "El cohete sale de la Plataforma de lanzamiento de Voltaje: la de los satélites, con 3x3 bloques", util.vector().topOf(pad), true);
         Vec3 sitio = util.vector().topOf(pad);
         clic(scene, sitio, EspacioItems.COHETE.asStack());
@@ -155,6 +151,106 @@ public class EspacioPonderScenes {
         texto(scene, "Aparta: el fuego de los motores quema. Arriba del todo, el cohete llega a la Luna", sitio, true);
         texto(scene, "Al bajar frena solo, y con las teclas de andar eliges dónde posarse. Para volver, dale otra vez a saltar", sitio, true);
         texto(scene, "Agachado y clic derecho lo guarda en el inventario con su gasolina", sitio, false);
+    }
+
+    /** La plataforma de 3x3 ya montada, con su centro ahí. */
+    private static void formarPista(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos pad) {
+        scene.world().modifyBlock(pad, st -> st.setValue(PlataformaBlock.FORMADO, true), false);
+        BlockPos min = pad.offset(-1, 0, -1), max = pad.offset(1, 0, 1);
+        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
+            int parte = Parte.indice(p, min, max);
+            scene.world().modifyBlock(p.immutable(), st -> st.hasProperty(Parte.PARTE) ? st.setValue(Parte.PARTE, parte) : st, false);
+        }
+    }
+
+    private static ElementLink<EntityElement> cohete(CreateSceneBuilder scene, EntityType<? extends CoheteLunarEntity> tipo, Vec3 sitio) {
+        return scene.world().createEntity(w -> {
+            CoheteLunarEntity e = tipo.create(w);
+            e.setPos(sitio);
+            e.setOldPosAndRot();
+            e.setYRot(180);
+            e.yRotO = 180;
+            return e;
+        });
+    }
+
+    public static void marciano(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("cohete_marciano", "A Marte en el cohete grande");
+        scene.scaleSceneView(0.34f);
+        scene.setSceneOffsetY(-6);
+        mostrar(scene, util);
+        BlockPos pad = util.grid().at(2, 1, 2);
+        formarPista(scene, util, pad);
+        Vec3 sitio = util.vector().topOf(pad);
+        clic(scene, sitio, EspacioItems.COHETE_MARCIANO.asStack());
+        scene.idle(10);
+        var c = cohete(scene, EspacioRegistro.COHETE_MARCIANO.get(), sitio);
+        texto(scene, "El cohete marciano también sale de la Plataforma de lanzamiento. Caben 40.000 mB de gasolina", sitio.add(0, 3, 0), true);
+        texto(scene, "Tiene cuatro plazas. Dentro, con izquierda y derecha se elige adónde ir: a la Luna o a Marte", sitio.add(0, 9.5, 0), true);
+        scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.CUENTA));
+        scene.idle(95);
+        scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.SUBIENDO));
+        scene.idle(75);
+        scene.world().modifyEntity(c, Entity::discard);
+        texto(scene, "Para salir de la Tierra lleva dos propulsores, que se sueltan a mitad de camino. Al volver, la plataforma le pone otros", sitio, true);
+        texto(scene, "Agachado y clic derecho abre la bodega, de 54 huecos. Dale un golpe para guardarlo con todo lo que lleva", sitio, false);
+    }
+
+    private static void torre(CreateSceneBuilder scene, BlockPos pos, boolean conCohete, boolean trabajando, String como) {
+        scene.world().modifyBlockEntity(pos, TorreCargaBlockEntity.class, be -> be.demo(conCohete, trabajando, como));
+    }
+
+    public static void carga(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("torre_carga", "Mandar objetos solos con el cohete de carga");
+        scene.scaleSceneView(0.55f);
+        scene.setSceneOffsetY(-2.5f);
+        mostrar(scene, util);
+        BlockPos pad = util.grid().at(2, 1, 2), torre = util.grid().at(4, 1, 2);
+        formarPista(scene, util, pad);
+        Vec3 sitio = util.vector().topOf(pad), arriba = util.vector().topOf(torre.above(3));
+        clic(scene, sitio, EspacioItems.COHETE_CARGA.asStack());
+        scene.idle(10);
+        var c = cohete(scene, EspacioRegistro.COHETE_CARGA.get(), sitio);
+        torre(scene, torre, true, false, "Listo");
+        texto(scene, "Pon la Torre de carga pegada a una Plataforma de lanzamiento, con el cohete de carga encima", arriba, true);
+        torre(scene, torre, true, true, "Cargando");
+        texto(scene, "Lo que le metas, a mano, con tolvas o con tubos, lo sube al cohete. Gasta energía", util.vector().topOf(util.grid().at(4, 2, 1)), true);
+        texto(scene, "En su pantalla le pones nombre, y eliges a qué otra torre va y cuándo sale", util.vector().blockSurface(torre, Direction.NORTH), true);
+        torre(scene, torre, true, false, "Despegando");
+        scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.CUENTA));
+        scene.idle(95);
+        scene.world().modifyEntity(c, e -> ((CoheteLunarEntity) e).demo(CoheteLunarEntity.SUBIENDO));
+        scene.idle(65);
+        scene.world().modifyEntity(c, Entity::discard);
+        texto(scene, "Va él solo, aunque no haya nadie allí. La otra torre lo descarga, y las tolvas se lo llevan", arriba, true);
+        texto(scene, "Hace falta una torre y una plataforma en cada sitio, y gasolina para la vuelta", sitio, false);
+    }
+
+    public static void marte(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("marte", "Qué hay en Marte");
+        mostrar(scene, util);
+        Vec3 sitio = util.vector().topOf(util.grid().at(1, 0, 1));
+        var quien = astronauta(scene, sitio, 180);
+        textoMoviendo(scene, "Allí pesas la tercera parte que en la Tierra, y tampoco hay aire: no te olvides del traje", sitio.add(0, 1.6, 0),
+                i -> poner(scene, quien, sitio.add(0, salto(i % 40, 0.38) * 0.6, 0)));
+        BlockPos wolframio = util.grid().at(1, 1, 3);
+        scene.overlay().showOutlineWithText(util.select().position(wolframio), 70).colored(PonderPalette.WHITE)
+                .text("El wolframio solo está allí: en lo hondo y en los volcanes. También hay olivino y mucho hierro").placeNearTarget()
+                .pointAt(util.vector().centerOf(wolframio)).attachKeyFrame();
+        scene.idle(80);
+        clic(scene, util.vector().topOf(util.grid().at(3, 1, 1)), EspacioItems.LINGOTE_WOLFRAMIO.asStack());
+        scene.world().modifyEntity(quien, e -> {
+            for (EquipmentSlot h : new EquipmentSlot[] { EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET })
+                ((ArmorStand) e).getItemBySlot(h).set(EspacioRegistro.BLINDADO.get(), true);
+        });
+        texto(scene, "Con olivino y wolframio blindas el traje en una mesa de herrería: protege como la netherita", util.vector().topOf(util.grid().at(3, 1, 1)), true);
+        for (int i = 0; i < 6; i++)
+            particulas(scene, util.vector().of(-0.5, 1.2 + i * 0.4, (i * 2) % 5 + 0.5), EspacioRegistro.POLVO.get(), new Vec3(0.28, 0, 0.05), 1, 80);
+        texto(scene, "Cada poco llega una tormenta de polvo: casi no se ve, el viento empuja y los paneles solares se paran", sitio.add(0, 1.8, 0), true);
+        texto(scene, "Busca la colonia abandonada y las sondas estrelladas. Y bajo la arena hay hielo para el oxígeno", util.vector().topOf(util.grid().at(2, 0, 2)), false);
     }
 
     public static void traje(SceneBuilder builder, SceneBuildingUtil util) {

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:luna",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:cohete_carga"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.carga.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.carga.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

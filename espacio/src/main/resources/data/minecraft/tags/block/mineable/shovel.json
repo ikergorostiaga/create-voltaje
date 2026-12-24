@@ -1,6 +1,8 @@
 {
   "values": [
     "voltaje_espacio:regolito",
-    "voltaje_espacio:regolito_oscuro"
+    "voltaje_espacio:regolito_oscuro",
+    "voltaje_espacio:arena_marciana",
+    "voltaje_espacio:arena_marciana_oscura"
   ]
 }

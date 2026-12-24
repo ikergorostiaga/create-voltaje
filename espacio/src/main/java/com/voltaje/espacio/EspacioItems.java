@@ -1,7 +1,10 @@
 package com.voltaje.espacio;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
+import com.voltaje.espacio.carga.CoheteCargaEntity;
+import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.cohete.CoheteLunarItem;
+import com.voltaje.espacio.cohete.CoheteMarcianoEntity;
 import com.voltaje.espacio.oxigeno.BombonaItem;
 import com.voltaje.espacio.oxigeno.TrajeEspacialItem;
 import com.voltaje.espacio.propulsores.PropulsoresItem;
@@ -23,7 +26,25 @@ import net.neoforged.neoforge.common.SimpleTier;
 public class EspacioItems {
 
     public static final ItemEntry<CoheteLunarItem> COHETE = VoltajeEspacio.REGISTRATE
-            .item("cohete_lunar", CoheteLunarItem::new)
+            .item("cohete_lunar", p -> new CoheteLunarItem(p, EspacioRegistro.COHETE, CoheteLunarEntity.CAPACIDAD,
+                    "Ponlo en una Plataforma de lanzamiento y te lleva a la Luna", "Ida y vuelta: 10000 mB de gasolina. Dos plazas"))
+            .properties(p -> p.rarity(Rarity.RARE))
+            .register();
+
+    public static final ItemEntry<CoheteLunarItem> COHETE_MARCIANO = VoltajeEspacio.REGISTRATE
+            .item("cohete_marciano", p -> new CoheteLunarItem(p, EspacioRegistro.COHETE_MARCIANO, CoheteMarcianoEntity.CAPACIDAD,
+                    "Llega a Marte y a la Luna: dentro se elige con izquierda y derecha", "Marte, ida y vuelta: 30000 mB. Cuatro plazas y bodega", "Agachado + clic derecho: bodega · Golpéalo para recogerlo"))
+            .properties(p -> p.rarity(Rarity.EPIC))
+            .register();
+
+    public static final ItemEntry<CoheteLunarItem> COHETE_CARGA = VoltajeEspacio.REGISTRATE
+            .item("cohete_carga", p -> new CoheteLunarItem(p, EspacioRegistro.COHETE_CARGA, CoheteCargaEntity.CAPACIDAD,
+                    "Lleva objetos solo, de una Torre de carga a otra", "Ponlo en una Plataforma de lanzamiento con su torre al lado", "Agachado + clic derecho para recogerlo") {
+                @Override
+                protected boolean soloEnPlataforma() {
+                    return true;
+                }
+            })
             .properties(p -> p.rarity(Rarity.RARE))
             .register();
 
@@ -47,6 +68,12 @@ public class EspacioItems {
     public static final ItemEntry<Item> TITANIO_BRUTO = VoltajeEspacio.REGISTRATE.item("titanio_bruto", Item::new).register();
     public static final ItemEntry<Item> LINGOTE_TITANIO = VoltajeEspacio.REGISTRATE.item("lingote_titanio", Item::new).register();
     public static final ItemEntry<Item> HELIO3 = VoltajeEspacio.REGISTRATE.item("helio3", Item::new).properties(p -> p.rarity(Rarity.UNCOMMON)).register();
+
+    // ---------------------------------------------------------------- lo de Marte
+
+    public static final ItemEntry<Item> WOLFRAMIO_BRUTO = VoltajeEspacio.REGISTRATE.item("wolframio_bruto", Item::new).register();
+    public static final ItemEntry<Item> LINGOTE_WOLFRAMIO = VoltajeEspacio.REGISTRATE.item("lingote_wolframio", Item::new).properties(Item.Properties::fireResistant).register();
+    public static final ItemEntry<Item> OLIVINO = VoltajeEspacio.REGISTRATE.item("olivino", Item::new).register();
 
     /** El titanio: pica lo mismo que el diamante, pero más deprisa, y aguanta más. */
     private static final Tier TITANIO = new SimpleTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1_950, 10, 3.5f, 16, () -> Ingredient.of(LINGOTE_TITANIO.get()));

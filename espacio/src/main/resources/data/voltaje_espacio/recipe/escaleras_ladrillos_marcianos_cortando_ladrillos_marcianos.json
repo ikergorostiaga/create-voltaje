@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "voltaje_espacio:ladrillos_marcianos"
+  },
+  "result": {
+    "id": "voltaje_espacio:escaleras_ladrillos_marcianos",
+    "count": 1
+  }
+}

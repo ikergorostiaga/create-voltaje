@@ -2,6 +2,7 @@ package com.voltaje.espacio;
 
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.voltaje.espacio.bandera.BanderaBlockEntity;
+import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.esclusa.CompuertaBlockEntity;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
@@ -38,6 +39,12 @@ public class EspacioBlockEntities {
             .blockEntity("compuerta_esclusa", CompuertaBlockEntity::new)
             .validBlocks(EspacioBlocks.COMPUERTA)
             .renderer(() -> com.voltaje.espacio.client.EsclusaRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<TorreCargaBlockEntity> TORRE_CARGA = VoltajeEspacio.REGISTRATE
+            .blockEntity("torre_carga", TorreCargaBlockEntity::new)
+            .validBlocks(EspacioBlocks.TORRE_CARGA)
+            .renderer(() -> com.voltaje.espacio.client.TorreCargaRenderer::new)
             .register();
 
     public static final BlockEntityEntry<BanderaBlockEntity> BANDERA = VoltajeEspacio.REGISTRATE

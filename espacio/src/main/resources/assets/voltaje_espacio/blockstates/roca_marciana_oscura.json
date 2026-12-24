@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/roca_marciana_oscura"
+      },
+      {
+        "model": "voltaje_espacio:block/roca_marciana_oscura",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/roca_marciana_oscura",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/roca_marciana_oscura",
+        "y": 270
+      }
+    ]
+  }
+}

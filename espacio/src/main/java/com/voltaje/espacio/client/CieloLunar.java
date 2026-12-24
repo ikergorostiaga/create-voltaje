@@ -102,7 +102,7 @@ public class CieloLunar extends DimensionSpecialEffects {
     }
 
     /** Un cuadrado mirando a la cámara, arriba del todo (donde está el sol antes de girar). */
-    private static void cuadro(Matrix4f m, String textura, float t, float r, float g, float b) {
+    static void cuadro(Matrix4f m, String textura, float t, float r, float g, float b) {
         RenderSystem.setShaderTexture(0, Luz.textura(textura));
         BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
         bb.addVertex(m, -t, LEJOS, -t).setUv(0, 0).setColor(r, g, b, 1);
@@ -161,7 +161,7 @@ public class CieloLunar extends DimensionSpecialEffects {
     }
 
     /** Las estrellas, y más juntas en una franja: la Vía Láctea. */
-    private static VertexBuffer hacerEstrellas() {
+    static VertexBuffer hacerEstrellas() {
         RandomSource r = RandomSource.create(1969);
         BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         for (int i = 0; i < 4200; i++) {

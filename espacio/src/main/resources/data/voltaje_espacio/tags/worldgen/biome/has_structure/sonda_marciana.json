@@ -1,0 +1,9 @@
+{
+  "values": [
+    "voltaje_espacio:dunas_marcianas",
+    "voltaje_espacio:mesetas_marcianas",
+    "voltaje_espacio:canon_marciano",
+    "voltaje_espacio:volcan_marciano",
+    "voltaje_espacio:hielos_marcianos"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "voltaje_espacio:sonda_marciana",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 11,
+    "separation": 4,
+    "salt": 1976072001
+  }
+}

@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "voltaje_espacio:item/pantalones_espaciales"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "voltaje_espacio:blindado": 1
+      },
+      "model": "voltaje_espacio:item/pantalones_espaciales_blindado"
+    }
+  ]
 }
