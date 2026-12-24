@@ -28,8 +28,13 @@ summon voltaje_espacio:cohete_lunar 252.5 -59 252.5 {Tags:["luna","cohete"],Pass
 # el suelo de la Luna, antes de tocarlo
 execute in voltaje_espacio:luna positioned 40 0 40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_lunar run say OK el suelo de la Luna es de regolito
 execute in voltaje_espacio:luna positioned 40 0 40 positioned over motion_blocking unless block ~ ~-1 ~ #voltaje_espacio:suelo_lunar run say FALLO el suelo de la Luna es de regolito
-execute in voltaje_espacio:luna if block 40 20 40 #voltaje_espacio:suelo_lunar run say OK debajo del suelo hay roca lunar
-execute in voltaje_espacio:luna unless block 40 20 40 #voltaje_espacio:suelo_lunar run say FALLO debajo del suelo hay roca lunar
+# en un punto puede haber una cueva: vale con que haya roca en alguno de estos tres
+scoreboard players set #r prueba 0
+execute in voltaje_espacio:luna if block 40 20 40 #voltaje_espacio:suelo_lunar run scoreboard players set #r prueba 1
+execute in voltaje_espacio:luna if block 30 12 44 #voltaje_espacio:suelo_lunar run scoreboard players set #r prueba 1
+execute in voltaje_espacio:luna if block 48 8 34 #voltaje_espacio:suelo_lunar run scoreboard players set #r prueba 1
+execute if score #r prueba matches 1 run say OK debajo del suelo hay roca lunar
+execute unless score #r prueba matches 1 run say FALLO debajo del suelo hay roca lunar
 execute in voltaje_espacio:luna if block 40 0 40 bedrock run say OK en el fondo hay piedra base
 execute in voltaje_espacio:luna unless block 40 0 40 bedrock run say FALLO en el fondo hay piedra base
 execute in voltaje_espacio:luna if biome 40 60 40 #voltaje_espacio:has_structure/base_lunar run say OK la Luna tiene sus biomas
