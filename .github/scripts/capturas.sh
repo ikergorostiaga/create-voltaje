@@ -231,7 +231,7 @@ for n in $LISTA; do
     rafaga 20 0.4
   elif [ $n -eq 165 ]; then
     # la pantalla mientras se abre la puerta: llena, escapándose y vacía
-    xdotool click 3; rafaga 12 2; cerrar
+    xdotool click 3; rafaga 10 1.8; cerrar
   elif [ $n -eq 168 ]; then
     inventario; xdotool mousemove 497 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w; rafaga 32 1.8
   elif [ $n -eq 150 ]; then

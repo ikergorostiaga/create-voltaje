@@ -33,8 +33,8 @@ pista[(2, 1, 2)] = ('voltaje:plataforma_lanzamiento', {'formado': 'false'})
 e10.build('cohete_lunar', 12, {**pista, **AIRE(12)})
 e10.build('traje_espacial', 4, {**LUNA, **AIRE(4)})
 # una habitación con las paredes de atrás de paneles, y las de delante (norte y oeste, donde mira la cámara) y el techo de
-# cristal para que se vea dentro. Con una puerta de hierro
-sala = {(x, y, z): e('panel_base' if y < 4 and (x == 4 or z == 4) and not (y == 2 and 0 < x + z - 4 < 4) else 'cristal_base')
+# cristal normal para que se vea dentro (detrás del de base, que es translúcido, Ponder no enseña a nadie). Con una puerta de hierro
+sala = {(x, y, z): e('panel_base') if y < 4 and (x == 4 or z == 4) and not (y == 2 and 0 < x + z - 4 < 4) else ('minecraft:glass',)
         for x in range(5) for z in range(5) for y in range(1, 5) if x in (0, 4) or z in (0, 4) or y == 4}
 for y, mitad in ((1, 'lower'), (2, 'upper')):
     sala[(1, y, 0)] = ('minecraft:iron_door', {'facing': 'south', 'half': mitad, 'hinge': 'left', 'open': 'false', 'powered': 'false'})

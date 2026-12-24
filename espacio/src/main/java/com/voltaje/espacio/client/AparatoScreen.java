@@ -100,7 +100,7 @@ public class AparatoScreen extends Screen {
         String gasta = "Gasta " + o.gasto() + " FE/t";
         if (o.cerrada()) {
             int faltan = o.hacenFalta() - o.activos(), lleno = Math.min(o.volumen(), o.activos() * Sala.POR_GENERADOR);
-            barra(g, x + 8, y + 97, W - 16, "Aire de la habitación", num(lleno) + " / " + num(o.volumen()) + " bloques", o.volumen() == 0 ? 0 : lleno / (float) o.volumen(),
+            barra(g, x + 8, y + 97, W - 16, "Habitación", num(lleno) + " / " + num(o.volumen()) + " bloques", o.volumen() == 0 ? 0 : lleno / (float) o.volumen(),
                     faltan > 0 ? 0xFFFFB84A : 0xFF5FE08A);
             if (o.escape() > 0)
                 g.drawString(font, "¡Se escapa el aire! Quedan " + o.escape() + " s", x + 8, y + 118, 0xFFFF5A4A, false);
