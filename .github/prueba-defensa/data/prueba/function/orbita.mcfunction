@@ -2,7 +2,7 @@
 execute in overworld run fill 351 -60 351 353 -60 353 voltaje:suelo_plataforma
 execute in overworld run setblock 352 -60 352 voltaje:plataforma_lanzamiento
 summon voltaje_espacio:cohete_lunar 352.5 -59 352.5 {Tags:["luna","corb"],Gasolina:12000,Destino:3,Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["luna","corb"]}]}
-execute in voltaje_espacio:orbita run summon armor_stand 45 5 -45 {Tags:["luna","caido"]}
+execute in voltaje_espacio:orbita run summon iron_golem 45 5 -45 {Tags:["luna","caido"]}
 execute in voltaje_espacio:luna run fill -50 200 -30 -34 214 -14 air
 execute in voltaje_espacio:luna run fill -50 199 -30 -34 199 -14 voltaje_espacio:resina_alienigena
 execute in voltaje_espacio:luna run setblock -42 200 -22 voltaje_espacio:capullo_real

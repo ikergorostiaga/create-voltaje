@@ -6,6 +6,6 @@ item replace entity @a armor.legs with voltaje_espacio:pantalones_espaciales
 item replace entity @a armor.feet with voltaje_espacio:botas_espaciales
 effect give @a fire_resistance 60 0 true
 effect give @a resistance 60 4 true
-execute in voltaje_espacio:orbita run tp @a 30 60 -30 40 75
+execute in voltaje_espacio:orbita run tp @a 30 12 -30 40 75
 say ESCENA 256
 schedule function escena:e257 34s
