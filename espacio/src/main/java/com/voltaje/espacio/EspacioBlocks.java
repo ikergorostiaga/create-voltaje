@@ -149,7 +149,7 @@ public class EspacioBlocks {
             .properties(p -> p.mapColor(MapColor.WARPED_WART_BLOCK).strength(0.8f).sound(SoundType.FROGLIGHT).lightLevel(st -> 11)).item().build().register();
     public static final BlockEntry<Block> BLOQUE_QUITINA = piedra("bloque_quitina", MapColor.COLOR_BLUE, 3, 9);
     public static final BlockEntry<HuevoBlock> HUEVO = VoltajeEspacio.REGISTRATE.block("huevo_alienigena", HuevoBlock::new)
-            .properties(p -> p.mapColor(MapColor.WARPED_WART_BLOCK).strength(0.5f).sound(SoundType.SNIFFER_EGG).lightLevel(st -> 5).noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY))
+            .properties(p -> p.mapColor(MapColor.WARPED_WART_BLOCK).strength(0.5f).sound(SoundType.FROGSPAWN).lightLevel(st -> 5).noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY))
             .item().build().register();
     public static final BlockEntry<CapulloBlock> CAPULLO = VoltajeEspacio.REGISTRATE.block("capullo_real", p -> new CapulloBlock(p, () -> EspacioBlockEntities.CAPULLO.get()))
             .properties(p -> p.mapColor(MapColor.WARPED_WART_BLOCK).strength(30, 1200).sound(SoundType.SLIME_BLOCK).lightLevel(st -> 9).noOcclusion().pushReaction(PushReaction.BLOCK))
