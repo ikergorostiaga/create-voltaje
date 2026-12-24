@@ -143,7 +143,7 @@ public final class Vuelo extends Juego {
         marcador(l, "");
         l.marco(60, 1, 34, 5, Lienzo.GRIS);
         l.caja(61, 2, (int) Math.ceil(32 * bateria), 3, bateria < 0.25 && reloj / 6 % 2 == 0 ? Lienzo.ROJO : Lienzo.CIAN);
-        if (reloj < 70)
+        if (reloj < 70 && !muestra)
             l.rotulo("ESPACIO: SUBIR", 60, Lienzo.BLANCO);
     }
 

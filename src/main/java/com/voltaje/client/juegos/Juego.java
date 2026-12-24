@@ -17,6 +17,8 @@ public abstract class Juego {
     public Altavoz altavoz = MUDO;
     public int puntos = 0;
     public boolean fin = false;
+    /** La muestra que se ve en el menú y en el mueble: sin los letreros que dicen qué apretar. */
+    public boolean muestra = false;
     /** Pasos desde que empezó, y desde que acabó. */
     public int reloj = 0, acabado = 0;
 

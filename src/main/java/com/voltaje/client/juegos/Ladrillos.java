@@ -232,7 +232,7 @@ public final class Ladrillos extends Juego {
         }
         marcador(l, "NIVEL " + nivel);
         vidas(l, vidas);
-        if (pegada > 0 && reloj / 12 % 2 == 0 && !fin)
+        if (pegada > 0 && reloj / 12 % 2 == 0 && !fin && !muestra)
             l.rotulo("ESPACIO: SACAR", 58, Lienzo.BLANCO);
     }
 }
