@@ -93,7 +93,7 @@ COH = dict(MAT, chapa='cohete_blanco', roja='cohete_rojo', gris='cohete_gris', c
 TAN = math.tan(math.pi / 8)
 
 
-def anillo(r, y0, y1, tex, grueso=1.0, tapa=None, base=None, lados=None, v=0, sin=()):
+def anillo(r, y0, y1, tex, grueso=1.0, tapa=None, base=None, lados=None, v=0, sin=(), dentro='#gris'):
     """Un tubo de ocho planchas de pie, centrado en (8, 8). lados: {número de lado: textura}, contando desde el sur (0) hacia el este.
     sin: los lados que se quedan abiertos."""
     s = r * TAN + 0.04
@@ -109,7 +109,7 @@ def anillo(r, y0, y1, tex, grueso=1.0, tapa=None, base=None, lados=None, v=0, si
         x = (lados or {}).get(i, tex)
         w, h = min(16, 2 * s), min(16 - v, y1 - y0)
         f, t = caja[cara]
-        caras = {cara: fc(x, uv=[0, round(v, 2), round(w, 2), round(v + h, 2)]), OPP[cara]: fc('#gris', uv=[0, 0, round(w, 2), round(h, 2)])}
+        caras = {cara: fc(x, uv=[0, round(v, 2), round(w, 2), round(v + h, 2)]), OPP[cara]: fc(dentro, uv=[0, 0, round(w, 2), round(h, 2)])}
         for k, q in (('up', tapa), ('down', base)):
             if q:
                 caras[k] = fc(q, uv=[0, 0, round(w, 2), 1])
@@ -182,7 +182,7 @@ def build_cohete():
     for x in (-8.6, 24):
         els += [pieza((x, 27.6, 7.4), (x + 0.6, 29.4, 8.6), '#osc'), pieza((x + 0.1, 29.4, 7.8), (x + 0.5, 32, 8.2), '#acero')]
     modelo('cohete_cabina', COH, els)
-    modelo('cohete_cristal', COH, [dict(e, faces={k: v for k, v in e['faces'].items() if k in LADOS}) for e in anillo(14.7, 8.4, 26, '#cristal', 0.3)], rt='minecraft:translucent')
+    modelo('cohete_cristal', COH, [dict(e, faces={k: v for k, v in e['faces'].items() if k in LADOS}) for e in anillo(14.7, 8.4, 26, '#cristal', 0.3, dentro='#cristal')], rt='minecraft:translucent')
     # la punta: aros cada vez más estrechos, blanca abajo y roja arriba, con su aguja
     els = []
     n, alto = 9, 27
