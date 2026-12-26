@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "voltaje:cable"
+    }
+  ],
+  "result": {
+    "id": "voltaje:libro_misiones",
+    "count": 1
+  }
+}

@@ -26,3 +26,6 @@ schedule function prueba:orbita 8s
 # lo de Voltaje 0.21: la recreativa y la avioneta, que necesita sitio para volar
 forceload add 400 400 447 639
 schedule function prueba:veintiuno 4s
+# lo de Voltaje 0.22: la campaña y los drones constructores
+forceload add 480 480 527 527
+schedule function prueba:veintidos 5s

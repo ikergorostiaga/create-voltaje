@@ -1,0 +1,374 @@
+{
+ "orden": 50,
+ "titulo": "Máquinas gigantes",
+ "texto": "Los multibloques. El proyector de planos te enseña dónde va cada bloque.",
+ "icono": "voltaje:reactor_controlador",
+ "color": "C77DFF",
+ "misiones": [
+  {
+   "id": "proyector",
+   "titulo": "Con plano se entiende",
+   "texto": "Elige una máquina gigante y verás su holograma. Los bloques que faltan salen en azul y los que estorban en rojo.",
+   "icono": "voltaje:proyector_planos",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "acero"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:proyector_planos"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 32
+    }
+   ],
+   "xp": 40,
+   "grande": true
+  },
+  {
+   "id": "bateria_gigante",
+   "titulo": "Un edificio de energía",
+   "texto": "Cuantas más celdas metas dentro, más guarda.",
+   "icono": "voltaje:bateria_gigante",
+   "x": 1.5,
+   "y": -1,
+   "requiere": [
+    "proyector"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:bateria_gigante"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:bateria_gigante_puerto"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:celda_bateria",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:celda_bateria",
+     "cantidad": 4
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "fundicion",
+   "titulo": "Metal líquido",
+   "texto": "Saca el doble de cada mineral, hace acero y latón, y el metal cae líquido a las mesas de colada.",
+   "icono": "voltaje:fundicion",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "proyector"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:fundicion"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:mesa_colada"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:iron_block",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:gold_block",
+     "cantidad": 4
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "presa",
+   "titulo": "Parar un río",
+   "texto": "Un muro, un lago detrás y energía para siempre.",
+   "icono": "voltaje:controlador_presa",
+   "x": 1.5,
+   "y": 2,
+   "requiere": [
+    "proyector"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:controlador_presa"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:compuerta_presa"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:muro_presa",
+     "cantidad": 16
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:muro_presa",
+     "cantidad": 32
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "torre_solar",
+   "titulo": "Mil espejos",
+   "texto": "Los heliostatos apuntan el sol a la torre. Cuantos más pongas, mejor.",
+   "icono": "voltaje:receptor_solar",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "proyector"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:receptor_solar"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:heliostato",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:heliostato",
+     "cantidad": 4
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "aero",
+   "titulo": "Molino de los de verdad",
+   "texto": "Ponle un mástil bien alto y disfruta de las palas.",
+   "icono": "voltaje:gondola_aerogenerador",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "torre_solar"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:gondola_aerogenerador"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:mastil_aerogenerador",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:mastil_aerogenerador",
+     "cantidad": 8
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "fision",
+   "titulo": "Con mucho cuidado",
+   "texto": "Da muchísimo, pero hay que refrigerarlo. Por encima de 1.000 grados... mejor que no lo veas de cerca.",
+   "icono": "voltaje:reactor_fision",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "fundicion",
+    "radiacion"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:reactor_fision"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:barra_combustible",
+     "cantidad": 4
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:barra_control",
+     "cantidad": 2
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_uranio",
+     "cantidad": 8
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "fusion",
+   "titulo": "Un sol en casa",
+   "texto": "Funciona con hidrógeno. Es la central más potente del mod.",
+   "icono": "voltaje:reactor_controlador",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "fision",
+    "bateria_gigante",
+    "hidrogeno"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:reactor_controlador"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:reactor_carcasa",
+     "cantidad": 16
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_scrap",
+     "cantidad": 4
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "antimateria",
+   "titulo": "Lo más caro que existe",
+   "texto": "El acelerador de partículas la hace gramo a gramo. Una celda de antimateria guarda una barbaridad.",
+   "icono": "voltaje:antimateria",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "fusion"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:inyector_acelerador"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:antimateria"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:celda_antimateria",
+     "cantidad": 1
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "cupula",
+   "titulo": "Bajo la cúpula",
+   "texto": "Un campo de fuerza que tapa media base.",
+   "icono": "voltaje:generador_cupula",
+   "x": 3,
+   "y": -1,
+   "requiere": [
+    "bateria_gigante"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:generador_cupula"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:amplificador_cupula",
+     "cantidad": 2
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "tesla",
+   "titulo": "Truenos a la carta",
+   "texto": "Una torre que suelta rayos a todo lo malo que se acerque.",
+   "icono": "voltaje:bobina_tesla_gigante",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "cupula"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:bobina_tesla_gigante"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:toroide_tesla"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:lightning_rod",
+     "cantidad": 8
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "satelite",
+   "titulo": "Tres, dos, uno",
+   "texto": "Monta la plataforma, llénala de gasolina y lanza el cohete con un satélite solar. La antena recibe su energía desde el espacio.",
+   "icono": "voltaje:satelite",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "fision",
+    "petroleo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:plataforma_lanzamiento"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje:satelite",
+     "texto": "Pon un satélite en órbita"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:antena_satelite",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:firework_rocket",
+     "cantidad": 32
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  }
+ ]
+}

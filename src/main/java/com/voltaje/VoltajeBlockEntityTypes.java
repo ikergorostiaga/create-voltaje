@@ -680,6 +680,13 @@ public class VoltajeBlockEntityTypes {
             .renderer(() -> com.voltaje.client.AltavozRenderer::new)
             .register();
 
+    // v0.22
+    public static final BlockEntityEntry<com.voltaje.obra.ConstructoraBlockEntity> BASE_CONSTRUCTORA = Voltaje.REGISTRATE
+            .blockEntity("base_constructora", com.voltaje.obra.ConstructoraBlockEntity::new)
+            .validBlocks(VoltajeBlocks.BASE_CONSTRUCTORA)
+            .renderer(() -> com.voltaje.client.ConstructoraRenderer::new)
+            .register();
+
     public static void register() {
     }
 }

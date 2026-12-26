@@ -154,6 +154,8 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
         usadas = {c for fila in d['pattern'] for c in fila if c != ' '}
         if usadas != set(d['key']) or len({len(x) for x in d['pattern']}) != 1:
             err(f'{rel}: el patrón no cuadra con la clave')
+    if '/campana/' in f.replace(os.sep, '/'):
+        continue  # las misiones nombran logros y otras misiones: las revisa /voltaje_campana revisar
     for n in re.findall(rf'"{MOD}:([a-z0-9_]+)"', txt):
         if n not in bloques | objetos | entidades | estructuras | {'torreta', 'perforante', 'disparo'}:
             err(f'{rel} nombra {MOD}:{n}, que no existe')

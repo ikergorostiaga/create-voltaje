@@ -119,6 +119,12 @@ public class TerminalRedBlockEntity extends MaquinaGranja {
         return cache;
     }
 
+    /** Dónde está cada uno de los {@link #inventarios()}, en el mismo orden. */
+    public List<BlockPos> posiciones() {
+        inventarios();
+        return cachePos;
+    }
+
     private void anadir(Map<BlockPos, IItemHandler> mapa, BlockPos p, Direction cara) {
         if (p.equals(worldPosition) || mapa.containsKey(p) || !level.isLoaded(p))
             return;

@@ -1216,6 +1216,32 @@ public class VoltajeBlocks {
             .build()
             .register();
 
+    // ---------------------------------------------------------------- v0.22
+
+    public static final BlockEntry<com.voltaje.obra.ConstructoraBlock> BASE_CONSTRUCTORA = Voltaje.REGISTRATE
+            .block("base_constructora", com.voltaje.obra.ConstructoraBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_YELLOW)
+                    .strength(3.0f, 6.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(MaquinaGranjaBlock::luz)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    public static final BlockEntry<com.voltaje.campana.TrofeoBlock> TROFEO = Voltaje.REGISTRATE
+            .block("trofeo", com.voltaje.campana.TrofeoBlock::new)
+            .properties(p -> p.mapColor(MapColor.GOLD)
+                    .strength(1.5f, 1200.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> 12))
+            .item()
+            .properties(p -> p.rarity(net.minecraft.world.item.Rarity.EPIC).fireResistant())
+            .build()
+            .register();
+
     public static void register() {
     }
 }

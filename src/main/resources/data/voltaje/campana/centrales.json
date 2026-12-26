@@ -1,0 +1,323 @@
+{
+ "orden": 20,
+ "titulo": "Centrales eléctricas",
+ "texto": "Más formas de sacar energía: sol, viento, agua, volcanes, combustibles... y rayos.",
+ "icono": "voltaje:panel_solar",
+ "color": "FFD25A",
+ "misiones": [
+  {
+   "id": "solar",
+   "titulo": "Energía del cielo",
+   "texto": "De día y sin lluvia, 20 FE por tick cada uno, sin hacer nada.",
+   "icono": "voltaje:panel_solar",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "cable"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:panel_solar",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:glass",
+     "cantidad": 32
+    },
+    {
+     "id": "minecraft:quartz",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40,
+   "grande": true
+  },
+  {
+   "id": "solar2",
+   "titulo": "Mirando al sol",
+   "texto": "El panel avanzado da mucho más que el normal.",
+   "icono": "voltaje:panel_solar_avanzado",
+   "x": 1.5,
+   "y": -1,
+   "requiere": [
+    "solar"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:panel_solar_avanzado"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_litio",
+     "cantidad": 6
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "molino",
+   "titulo": "El viento manda",
+   "texto": "Cuanto más alto lo pongas y más aire libre tenga, más da. Con lluvia, todavía más.",
+   "icono": "voltaje:molino_viento",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "solar"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:molino_viento"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:white_wool",
+     "cantidad": 32
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "turbina",
+   "titulo": "Agua pasada sí mueve",
+   "texto": "Ponla donde corra el agua.",
+   "icono": "voltaje:turbina_hidraulica",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "solar"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:turbina_hidraulica"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:prismarine_crystals",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "combustion",
+   "titulo": "A quemar",
+   "texto": "Quema carbón, madera o lo que arda. Lo de siempre, pero cumple.",
+   "icono": "voltaje:generador_combustion",
+   "x": 3,
+   "y": 2,
+   "requiere": [
+    "turbina"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:generador_combustion"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:coal_block",
+     "cantidad": 8
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "geotermico",
+   "titulo": "Calor de abajo",
+   "texto": "Rodéalo de lava y no pares de contar vatios.",
+   "icono": "voltaje:generador_geotermico",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "turbina"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:generador_geotermico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:magma_block",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "pararrayos",
+   "titulo": "¡Un rayo!",
+   "texto": "Ponle un pararrayos normal encima. En las tormentas caza rayos: medio millón de FE cada uno.",
+   "icono": "voltaje:pararrayos_electrico",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "molino"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:pararrayos_electrico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:copper_block",
+     "cantidad": 8
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "torre",
+   "titulo": "Alta tensión",
+   "texto": "Une torres muy lejanas con un solo cable colgando. Ideal para traer la luz de la central a casa.",
+   "icono": "voltaje:torre_alta_tension",
+   "x": 3,
+   "y": -1,
+   "requiere": [
+    "solar2"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:torre_alta_tension",
+     "cantidad": 2
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:bobina_alta_tension"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:celosia_acero",
+     "cantidad": 16
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "petroleo",
+   "titulo": "Oro negro",
+   "texto": "La bomba saca petróleo de debajo y la torre lo convierte en gasolina y plástico. Los necesitarás para los cohetes.",
+   "icono": "voltaje:bomba_petroleo",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "geotermico",
+    "acero"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:bomba_petroleo"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:torre_destilacion"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:plastico",
+     "cantidad": 16
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "bio",
+   "titulo": "Combustible de huerta",
+   "texto": "Cultivos y restos convertidos en biocombustible.",
+   "icono": "voltaje:fermentador",
+   "x": 4.5,
+   "y": 2,
+   "requiere": [
+    "combustion"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:fermentador"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:generador_biocombustible"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:bone_meal",
+     "cantidad": 64
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "hidrogeno",
+   "titulo": "Solo suelta agua",
+   "texto": "El electrolizador parte el agua. El hidrógeno lo pide el reactor de fusión.",
+   "icono": "voltaje:electrolizador",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "pararrayos"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:electrolizador"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:generador_hidrogeno"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_litio",
+     "cantidad": 8
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "superconductor",
+   "titulo": "Sin límite",
+   "texto": "El mejor cable que hay. Tus centrales grandes lo van a pedir.",
+   "icono": "voltaje:cable_superconductor",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "torre"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:cable_superconductor",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:cable_superconductor",
+     "cantidad": 8
+    }
+   ],
+   "xp": 80
+  }
+ ]
+}

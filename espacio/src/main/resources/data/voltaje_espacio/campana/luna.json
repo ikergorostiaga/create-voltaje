@@ -1,0 +1,383 @@
+{
+ "orden": 80,
+ "titulo": "Rumbo a la Luna",
+ "texto": "Un traje, un cohete y mucha gasolina.",
+ "icono": "voltaje_espacio:cohete_lunar",
+ "color": "B8C8E8",
+ "misiones": [
+  {
+   "id": "traje",
+   "titulo": "Vestido para la ocasión",
+   "texto": "Las cuatro piezas puestas dan 15 minutos de aire. También sirve debajo del agua.",
+   "icono": "voltaje_espacio:casco_espacial",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "voltaje:acero"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:casco_espacial"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:mochila_espacial"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:pantalones_espaciales"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:botas_espaciales"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:bombona_oxigeno",
+     "cantidad": 1
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "cohete",
+   "titulo": "Tu primer cohete",
+   "texto": "Va encima de la plataforma de lanzamiento, que lo llena de gasolina: 5.000 mB la ida y otros tantos la vuelta.",
+   "icono": "voltaje_espacio:cohete_lunar",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "traje",
+    "voltaje:petroleo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:plataforma_lanzamiento"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:cohete_lunar"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:bombona_oxigeno",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_espacio:bandera",
+     "cantidad": 1
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "alunizar",
+   "titulo": "Un pequeño paso",
+   "texto": "Súbete, pulsa saltar y agárrate. Al llegar eliges dónde posarte con W, A, S y D.",
+   "icono": "voltaje_espacio:regolito",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "cohete"
+   ],
+   "tareas": [
+    {
+     "tipo": "viajar",
+     "id": "voltaje_espacio:luna",
+     "texto": "Pisa la Luna"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:panel_base",
+     "cantidad": 32
+    },
+    {
+     "id": "voltaje_espacio:luz_base",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "bandera",
+   "titulo": "Esto es mío",
+   "texto": "Se puede teñir de los colores que quieras.",
+   "icono": "voltaje_espacio:bandera",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "alunizar"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:bandera",
+     "texto": "Clava una bandera en la Luna"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:white_dye",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:blue_dye",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "titanio",
+   "titulo": "Más duro que el diamante",
+   "texto": "Con él se hacen herramientas mejores que las de diamante y casi todo lo que sigue.",
+   "icono": "voltaje_espacio:lingote_titanio",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "alunizar"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:lingote_titanio",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lingote_titanio",
+     "cantidad": 8
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "oxigeno",
+   "titulo": "Respirar en casa",
+   "texto": "Llena de aire el sitio cerrado donde esté: 200 bloques cada uno. Su pantalla dice si hay una fuga.",
+   "icono": "voltaje_espacio:generador_oxigeno",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "alunizar"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:generador_oxigeno"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:hielo_lunar",
+     "cantidad": 32
+    },
+    {
+     "id": "voltaje_espacio:cristal_base",
+     "cantidad": 16
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "esclusa",
+   "titulo": "Cierra al salir",
+   "texto": "Dos compuertas, una enfrente de la otra. Nunca se abren a la vez, así que no se escapa el aire.",
+   "icono": "voltaje_espacio:compuerta_esclusa",
+   "x": 6,
+   "y": 1,
+   "requiere": [
+    "oxigeno"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:esclusa",
+     "texto": "Haz una esclusa que funcione"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:compuerta_esclusa",
+     "cantidad": 9
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "huerto",
+   "titulo": "Lechugas lunares",
+   "texto": "Las plantas dan aire a 100 bloques, sin agua y casi sin energía.",
+   "icono": "voltaje_espacio:huerto_espacial",
+   "x": 6,
+   "y": 2,
+   "requiere": [
+    "oxigeno"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:huerto_espacial"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:bone_meal",
+     "cantidad": 32
+    },
+    {
+     "id": "minecraft:carrot",
+     "cantidad": 16
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "rover",
+   "titulo": "A dar una vuelta",
+   "texto": "Seis ruedas, dos plazas con aire dentro y maletero. Con saltar da un impulso.",
+   "icono": "voltaje_espacio:rover",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "titanio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:rover",
+     "texto": "Conduce el rover"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:bombona_oxigeno",
+     "cantidad": 2
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "propulsores",
+   "titulo": "Sin pisar el suelo",
+   "texto": "Se montan en la mochila espacial: clic derecho con ella puesta.",
+   "icono": "voltaje_espacio:propulsores_espaciales",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "rover"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:propulsores",
+     "texto": "Vuela con los propulsores"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_litio",
+     "cantidad": 1
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "helio",
+   "titulo": "El tesoro de la Luna",
+   "texto": "Está en geodas bajo tierra. Cada cristal da tres millones de FE, sin humo ni radiación.",
+   "icono": "voltaje_espacio:helio3",
+   "x": 7.5,
+   "y": 1,
+   "requiere": [
+    "rover"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:helio3",
+     "cantidad": 4
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:generador_helio"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:helio3",
+     "cantidad": 4
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "selenitas",
+   "titulo": "No estamos solos",
+   "texto": "En las cuevas hay nidos. Y a sus dueños no les gustan las visitas.",
+   "icono": "voltaje_espacio:quitina",
+   "x": 6,
+   "y": -1,
+   "requiere": [
+    "titanio"
+   ],
+   "tareas": [
+    {
+     "tipo": "matar",
+     "id": "voltaje_espacio:selenita",
+     "cantidad": 5
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:bioluz",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "reina",
+   "titulo": "La reina",
+   "texto": "En algunos cráteres hay un nido enorme con un capullo en medio. Acércate solo si vas en serio.",
+   "icono": "voltaje_espacio:corazon_reina",
+   "x": 7.5,
+   "y": -1,
+   "requiere": [
+    "selenitas"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:reina",
+     "texto": "Acaba con la reina de los selenitas"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_espacio:lingote_titanio",
+     "cantidad": 32
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  }
+ ]
+}

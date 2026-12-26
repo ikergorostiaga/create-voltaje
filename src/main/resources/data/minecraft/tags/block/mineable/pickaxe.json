@@ -162,6 +162,8 @@
     "voltaje:equipo_sonido",
     "voltaje:altavoz",
     "voltaje:nevera",
-    "voltaje:maquina_recreativa"
+    "voltaje:maquina_recreativa",
+    "voltaje:base_constructora",
+    "voltaje:trofeo"
   ]
 }

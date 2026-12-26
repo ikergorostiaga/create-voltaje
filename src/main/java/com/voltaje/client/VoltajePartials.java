@@ -29,6 +29,7 @@ public class VoltajePartials {
     public static final PartialModel COCHE_RUEDA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/coche_rueda"));
 
     // v0.19
+    public static final PartialModel DRON_CONSTRUCTOR = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/dron_constructor"));
     public static final PartialModel LANCHA = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/lancha"));
     public static final PartialModel LANCHA_HELICE = PartialModel.of(ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "block/lancha_helice"));
 

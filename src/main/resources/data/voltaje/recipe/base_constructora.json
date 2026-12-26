@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DPD",
+    "ACA",
+    "DBD"
+  ],
+  "key": {
+    "D": {
+      "item": "voltaje:dron"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "C": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje:base_constructora",
+    "count": 1
+  }
+}

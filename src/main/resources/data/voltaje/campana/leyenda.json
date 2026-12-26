@@ -1,0 +1,79 @@
+{
+ "orden": 1000,
+ "titulo": "Leyenda",
+ "texto": "El final del camino. Aquí solo se llega habiéndolo hecho casi todo.",
+ "icono": "voltaje:trofeo",
+ "color": "FFD25A",
+ "misiones": [
+  {
+   "id": "maestro",
+   "titulo": "Maestro de la electricidad",
+   "texto": "De una dínamo movida por una rueda de agua a la antimateria. No está nada mal.",
+   "icono": "voltaje:bateria_creativa",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "antimateria",
+    "satelite",
+    "superordenador",
+    "red",
+    "avioneta",
+    "superconductor"
+   ],
+   "tareas": [
+    {
+     "tipo": "leer",
+     "texto": "Has dominado Create: Voltaje entero"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 2
+    },
+    {
+     "id": "minecraft:diamond_block",
+     "cantidad": 2
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "leyenda",
+   "titulo": "La leyenda",
+   "texto": "Has terminado la campaña de todos los mods que tienes puestos. Este trofeo no se puede fabricar: solo se gana.",
+   "icono": "voltaje:trofeo",
+   "x": 2,
+   "y": 0,
+   "requiere": [
+    "maestro",
+    "voltaje_defensa:nodriza",
+    "voltaje_espacio:reina",
+    "voltaje_espacio:wolframio"
+   ],
+   "tareas": [
+    {
+     "tipo": "leer",
+     "texto": "Reclama lo que es tuyo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:trofeo",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:nether_star",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:enchanted_golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 1000,
+   "grande": true
+  }
+ ]
+}

@@ -70,4 +70,7 @@ public class VoltajeComponents {
     /** Escáner: el sitio encontrado (el modo va en MODO). */
     public static final Supplier<DataComponentType<net.minecraft.core.GlobalPos>> OBJETIVO = COMPONENTS.registerComponentType("objetivo",
             b -> b.persistent(net.minecraft.core.GlobalPos.CODEC).networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC));
+    /** v0.22: el edificio copiado en un plano de construcción. */
+    public static final Supplier<DataComponentType<com.voltaje.obra.PlanoItem.Ficha>> PLANO = COMPONENTS.registerComponentType("plano",
+            b -> b.persistent(com.voltaje.obra.PlanoItem.Ficha.CODEC).networkSynchronized(com.voltaje.obra.PlanoItem.Ficha.STREAM_CODEC));
 }

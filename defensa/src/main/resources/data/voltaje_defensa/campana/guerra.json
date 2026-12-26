@@ -1,0 +1,374 @@
+{
+ "orden": 70,
+ "titulo": "La guerra",
+ "texto": "Jefes, vehículos blindados, misiles... y lo que viene del cielo.",
+ "icono": "voltaje_defensa:tanque",
+ "color": "FF5A5A",
+ "misiones": [
+  {
+   "id": "coloso",
+   "titulo": "El Coloso",
+   "texto": "El primer jefe. Lento, enorme y con muy mala idea. No dejes que llegue a los muros.",
+   "icono": "voltaje_defensa:chatarra_asedio",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "oleada"
+   ],
+   "tareas": [
+    {
+     "tipo": "matar",
+     "id": "voltaje_defensa:coloso_asedio",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:chatarra_asedio",
+     "cantidad": 16
+    }
+   ],
+   "xp": 120,
+   "grande": true
+  },
+  {
+   "id": "estacion",
+   "titulo": "Blindados",
+   "texto": "El mecha se carga y se repara encima de la estación blindada.",
+   "icono": "voltaje_defensa:estacion_blindada",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "coloso"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:estacion_blindada"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:mecha"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:balas",
+     "cantidad": 32
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "tanque",
+   "titulo": "Sobre orugas",
+   "texto": "Uno conduce y otro dispara el cañón.",
+   "icono": "voltaje_defensa:tanque",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "estacion"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:tanque"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:proyectil_mortero",
+     "cantidad": 32
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "helicoptero",
+   "titulo": "Apoyo aéreo",
+   "texto": "Cuatro plazas, ametralladora y cohetes.",
+   "icono": "voltaje_defensa:helicoptero",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "tanque"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:helicoptero"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:misil",
+     "cantidad": 32
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "cuartel",
+   "titulo": "Refuerzos",
+   "texto": "Monta soldados robot que patrullan, hacen guardia o te siguen.",
+   "icono": "voltaje_defensa:cuartel_robots",
+   "x": 1.5,
+   "y": 2,
+   "requiere": [
+    "coloso"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:cuartel_robots"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:peloton",
+     "texto": "Monta un pelotón de robots"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:placa_nucleo",
+     "cantidad": 1
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "base_enemiga",
+   "titulo": "Ahora vamos nosotros",
+   "texto": "El escáner de exploración las encuentra. Acaba con todos y apaga su núcleo: la base es tuya.",
+   "icono": "voltaje_defensa:nucleo_enemigo",
+   "x": 3,
+   "y": 2,
+   "requiere": [
+    "cuartel",
+    "armas"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:base_enemiga",
+     "texto": "Conquista una base enemiga"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_scrap",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_defensa:chatarra_asedio",
+     "cantidad": 32
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "gusano",
+   "titulo": "Algo se mueve abajo",
+   "texto": "El Gusano de acero va por debajo del suelo y salta. Dispárale cuando asome.",
+   "icono": "voltaje_defensa:taladrador_spawn_egg",
+   "x": 1.5,
+   "y": -1,
+   "requiere": [
+    "coloso"
+   ],
+   "tareas": [
+    {
+     "tipo": "matar",
+     "id": "voltaje_defensa:gusano_acero",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:chatarra_asedio",
+     "cantidad": 32
+    },
+    {
+     "id": "voltaje_defensa:mejora_dano",
+     "cantidad": 2
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "silo",
+   "titulo": "Botón rojo",
+   "texto": "Eliges el objetivo en un mapa. Comprueba dos veces que no sea tu casa.",
+   "icono": "voltaje_defensa:silo_misiles",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "coloso"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:silo_misiles"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:misil_silo",
+     "texto": "Lanza un misil del silo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:misil_explosivo",
+     "cantidad": 2
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "orbital",
+   "titulo": "Desde el cielo",
+   "texto": "Necesita un satélite en órbita. Apunta con el mando y aparta la vista.",
+   "icono": "voltaje_defensa:mando_orbital",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "silo",
+    "voltaje:satelite"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:orbital",
+     "texto": "Dispara el rayo orbital"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:satelite",
+     "cantidad": 1
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "titan",
+   "titulo": "El Titán",
+   "texto": "La oleada 30. Rómpele las rodillas y se le abrirá el pecho: ahí es donde le duele.",
+   "icono": "voltaje_defensa:corazon_titan",
+   "x": 3,
+   "y": -1,
+   "requiere": [
+    "gusano"
+   ],
+   "tareas": [
+    {
+     "tipo": "matar",
+     "id": "voltaje_defensa:titan",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_defensa:mejora_dano",
+     "cantidad": 4
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "ovnis",
+   "titulo": "No estamos solos",
+   "texto": "Desde la oleada 5 puede tocarte una noche de ovnis. Con el Transmisor los llamas tú.",
+   "icono": "voltaje_defensa:nucleo_plasma",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "oleada10"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:ovni",
+     "texto": "Derriba un platillo"
+    },
+    {
+     "tipo": "matar",
+     "id": "voltaje_defensa:marciano",
+     "cantidad": 5
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:aleacion_alienigena",
+     "cantidad": 8
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "nodriza",
+   "titulo": "La nave nodriza",
+   "texto": "Rómpele los cuatro generadores del escudo y aprovecha cuando abra la compuerta. Es ella o tú.",
+   "icono": "voltaje_defensa:cerebro_nodriza",
+   "x": 6,
+   "y": -1,
+   "requiere": [
+    "ovnis"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:nodriza",
+     "texto": "Derriba la nave nodriza"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 3
+    },
+    {
+     "id": "voltaje_defensa:aleacion_alienigena",
+     "cantidad": 16
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "platillo",
+   "titulo": "Ahora es mío",
+   "texto": "Con lo que sueltan te haces tu propio platillo, con rayo tractor y todo.",
+   "icono": "voltaje_defensa:platillo",
+   "x": 7.5,
+   "y": -1,
+   "requiere": [
+    "nodriza"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:platillo"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:fusil_plasma"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:nucleo_plasma",
+     "cantidad": 2
+    }
+   ],
+   "xp": 200
+  }
+ ]
+}

@@ -147,6 +147,8 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
             con_receta.add(r['id'].split(':')[1])
         if 'pattern' in d and ({c for fila in d['pattern'] for c in fila if c != ' '} != set(d['key']) or len({len(x) for x in d['pattern']}) != 1):
             err(f'{rel}: el patrón no cuadra con la clave')
+    if '/campana/' in f.replace(os.sep, '/'):
+        continue  # las misiones nombran logros y otras misiones: las revisa /voltaje_campana revisar
     for n in re.findall(rf'"#?{MOD}:([a-z0-9_/]+)"', txt):
         if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'oxigeno', 'gasolina', 'propulsores', 'blindado', 'textures'} and not n.startswith('textures'):
             err(f'{rel} nombra {MOD}:{n}, que no existe')

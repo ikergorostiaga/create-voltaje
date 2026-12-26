@@ -24,6 +24,16 @@ public class DronRegistro {
                     .noSummon()
                     .build("dron"));
 
+    public static final Supplier<EntityType<com.voltaje.obra.DronConstructorEntity>> DRON_CONSTRUCTOR = ENTIDADES.register("dron_constructor",
+            () -> EntityType.Builder.<com.voltaje.obra.DronConstructorEntity>of(com.voltaje.obra.DronConstructorEntity::new, MobCategory.MISC)
+                    .sized(0.5f, 0.35f)
+                    .clientTrackingRange(8)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .noSummon()
+                    .noSave()
+                    .build("dron_constructor"));
+
     public static void register(IEventBus bus) {
         ENTIDADES.register(bus);
     }

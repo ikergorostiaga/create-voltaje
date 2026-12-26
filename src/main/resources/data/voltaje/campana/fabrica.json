@@ -1,0 +1,404 @@
+{
+ "orden": 30,
+ "titulo": "La fábrica",
+ "texto": "Que trabajen las máquinas: tubos, granjas, almacén y drones.",
+ "icono": "voltaje:excavadora",
+ "color": "4FD8E8",
+ "misiones": [
+  {
+   "id": "tubos",
+   "titulo": "Todo por un tubo",
+   "texto": "Llevan objetos de un cofre a otro. En cada extremo eliges si mete o si saca.",
+   "icono": "voltaje:tubo_objetos",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "trituradora"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:tubo_objetos",
+     "cantidad": 16
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:tubo_filtro",
+     "cantidad": 4
+    }
+   ],
+   "xp": 40,
+   "grande": true
+  },
+  {
+   "id": "cosechadora",
+   "titulo": "Granjero vago",
+   "texto": "Cosecha y replanta sola todo lo que tiene alrededor.",
+   "icono": "voltaje:cosechadora",
+   "x": 1.5,
+   "y": -1,
+   "requiere": [
+    "tubos"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:cosechadora"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:bone_meal",
+     "cantidad": 32
+    },
+    {
+     "id": "minecraft:wheat_seeds",
+     "cantidad": 32
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "acelerador",
+   "titulo": "Prisa por crecer",
+   "texto": "Los cultivos cercanos crecen a toda velocidad.",
+   "icono": "voltaje:acelerador_cultivos",
+   "x": 3,
+   "y": -1,
+   "requiere": [
+    "cosechadora"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:acelerador_cultivos"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_carrot",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "animales",
+   "titulo": "La granja sola",
+   "texto": "Una da de comer a los animales para que críen y la otra esquila y ordeña.",
+   "icono": "voltaje:criadora",
+   "x": 3,
+   "y": -2,
+   "requiere": [
+    "cosechadora"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:criadora"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:esquiladora"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:lead",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:name_tag",
+     "cantidad": 2
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "excavadora",
+   "titulo": "Un hoyo enorme",
+   "texto": "Vacía el terreno que tiene debajo, capa a capa, y lo mete en el cofre que tenga pegado.",
+   "icono": "voltaje:excavadora",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "tubos"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:excavadora"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 3
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "enriquecedora",
+   "titulo": "El doble de mineral",
+   "texto": "Pasa los minerales por aquí antes del horno y sacarás más de cada uno.",
+   "icono": "voltaje:enriquecedora",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "excavadora"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:enriquecedora"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:raw_iron",
+     "cantidad": 32
+    },
+    {
+     "id": "minecraft:raw_copper",
+     "cantidad": 32
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "mejoras",
+   "titulo": "Más, más rápido",
+   "texto": "Clic derecho con una mejora en una máquina para ponérsela.",
+   "icono": "voltaje:mejora_velocidad",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "enriquecedora"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:mejora_velocidad"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:mejora_area"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:mejora_eficiencia"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:mejora_velocidad",
+     "cantidad": 1
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "superordenador",
+   "titulo": "Minería sin pala",
+   "texto": "Gasta muchísima energía y mina esmeraldas. De las de verdad.",
+   "icono": "voltaje:superordenador",
+   "x": 6,
+   "y": 1,
+   "requiere": [
+    "mejoras",
+    "acero"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:superordenador"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond_block",
+     "cantidad": 1
+    }
+   ],
+   "xp": 120,
+   "grande": true
+  },
+  {
+   "id": "autocrafteo",
+   "titulo": "Que lo haga otro",
+   "texto": "Enséñale una receta y la repite mientras tenga materiales.",
+   "icono": "voltaje:autocrafteo",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "tubos"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:autocrafteo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:crafting_table",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 4
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "red",
+   "titulo": "Un solo almacén",
+   "texto": "La terminal junta todos tus cofres en una pantalla con buscador. Con el mando la abres desde lejos.",
+   "icono": "voltaje:terminal_red",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "autocrafteo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:terminal_red"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:almacen"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:importador_red",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje:exportador_red",
+     "cantidad": 1
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "drones",
+   "titulo": "Reparto a domicilio",
+   "texto": "Una plataforma manda y la otra recibe. Los drones vuelan de una a otra con la carga.",
+   "icono": "voltaje:plataforma_drones",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "red"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:plataforma_drones",
+     "cantidad": 2
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:dron"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:dron",
+     "cantidad": 1
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "constructores",
+   "titulo": "Obras sin obreros",
+   "texto": "Copia un edificio con el plano, mételo en la base constructora y los drones lo levantan solos con lo que haya en tus cofres.",
+   "icono": "voltaje:base_constructora",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "drones"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:base_constructora"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:plano_construccion"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:bricks",
+     "cantidad": 64
+    },
+    {
+     "id": "minecraft:glass",
+     "cantidad": 32
+    }
+   ],
+   "xp": 120,
+   "grande": true
+  },
+  {
+   "id": "encantar",
+   "titulo": "Magia enchufada",
+   "texto": "Elige el encantamiento y el nivel exactos, sin gastar experiencia. La tuya, guárdala en el banco.",
+   "icono": "voltaje:encantadora",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "acelerador"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:encantadora"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:banco_experiencia"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:experience_bottle",
+     "cantidad": 16
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "robot",
+   "titulo": "Un amigo de metal",
+   "texto": "Te sigue, recoge lo que hay por el suelo y pelea a tu lado.",
+   "icono": "voltaje:robot_ayudante",
+   "x": 6,
+   "y": -1,
+   "requiere": [
+    "encantar"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:robot_ayudante"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:cookie",
+     "cantidad": 32
+    }
+   ],
+   "xp": 60
+  }
+ ]
+}

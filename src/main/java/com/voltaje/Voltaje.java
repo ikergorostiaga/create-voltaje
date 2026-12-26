@@ -214,6 +214,10 @@ public class Voltaje {
                         // v0.21
                         output.accept(VoltajeItems.AVIONETA.get());
                         output.accept(VoltajeBlocks.RECREATIVA.get());
+                        // v0.22
+                        output.accept(VoltajeItems.LIBRO_MISIONES.get());
+                        output.accept(VoltajeBlocks.BASE_CONSTRUCTORA.get());
+                        output.accept(VoltajeItems.PLANO_CONSTRUCCION.get());
                     })
                     .build());
 
@@ -247,10 +251,13 @@ public class Voltaje {
         modEventBus.addListener(com.voltaje.viaje.EstacionPayload::registrar);
         modEventBus.addListener(com.voltaje.vehiculo.ChoquePayload::registrar);
         modEventBus.addListener(com.voltaje.recreativa.PartidaPayload::registrar);
+        modEventBus.addListener(com.voltaje.campana.CampanaPayload::registrar);
+        modEventBus.addListener(com.voltaje.obra.PlanoPayload::registrar);
         com.voltaje.sonido.VoltajeSonidos.SONIDOS.register(modEventBus);
         com.voltaje.hidrogeno.VoltajeFluidos.register(modEventBus);
         com.voltaje.ascensor.AscensorRegistro.register(modEventBus);
         com.voltaje.dron.DronRegistro.register(modEventBus);
+        com.voltaje.campana.Campana.register(modEventBus);
         com.voltaje.vehiculo.VehiculoRegistro.register(modEventBus);
     }
 
@@ -591,6 +598,9 @@ public class Voltaje {
             event.registerItem(Capabilities.EnergyStorage.ITEM,
                     (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
                             item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
+        // v0.22
+        registerEnergy(event, VoltajeBlockEntityTypes.BASE_CONSTRUCTORA.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.BASE_CONSTRUCTORA.get(), (be, side) -> be.getItemHandler());
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,
                 (level, pos, state, be, side) -> new CableEnergyHandler(level, pos, side),

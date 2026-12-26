@@ -273,5 +273,8 @@ public class VoltajePonderPlugin implements PonderPlugin {
                 .addStoryBoard("avioneta", VoltajePonderScenes::avioneta);
         h.forComponents(VoltajeBlocks.RECREATIVA)
                 .addStoryBoard("maquina_recreativa", VoltajePonderScenes::recreativa);
+        // v0.22
+        h.forComponents(VoltajeBlocks.BASE_CONSTRUCTORA, VoltajeItems.PLANO_CONSTRUCCION)
+                .addStoryBoard("base_constructora", VoltajePonderScenes::constructora);
     }
 }

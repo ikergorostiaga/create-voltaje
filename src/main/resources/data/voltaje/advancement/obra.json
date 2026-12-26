@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:root",
+  "display": {
+    "icon": {
+      "id": "voltaje:base_constructora"
+    },
+    "title": {
+      "translate": "advancements.voltaje.obra.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.obra.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

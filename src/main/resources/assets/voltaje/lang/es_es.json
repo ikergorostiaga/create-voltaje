@@ -1013,5 +1013,22 @@
   "voltaje.ponder.maquina_recreativa.text_1": "La Máquina recreativa solo gasta 4 FE/t. La energía le puede entrar por la mitad de arriba o por la de abajo",
   "voltaje.ponder.maquina_recreativa.text_2": "Clic derecho para jugar. Trae cinco juegos de verdad: Serpiente, Bloques, Ladrillos, Invasores y Avioneta",
   "voltaje.ponder.maquina_recreativa.text_3": "Los demás ven tu partida en la pantalla del mueble. Cuando no hay nadie, juega ella sola",
-  "voltaje.ponder.maquina_recreativa.text_4": "Guarda los cinco mejores de cada juego. Al batir un récord da una señal de redstone de 2 segundos"
+  "voltaje.ponder.maquina_recreativa.text_4": "Guarda los cinco mejores de cada juego. Al batir un récord da una señal de redstone de 2 segundos",
+  "block.voltaje.base_constructora": "Base constructora",
+  "block.voltaje.trofeo": "Trofeo de la campaña",
+  "item.voltaje.libro_misiones": "Libro de misiones",
+  "item.voltaje.plano_construccion": "Plano de construcción",
+  "entity.voltaje.dron_constructor": "Dron constructor",
+  "key.voltaje.campana": "Abrir las misiones",
+  "advancements.voltaje.obra.title": "Obra terminada",
+  "advancements.voltaje.obra.description": "Construye un edificio con la Base constructora",
+  "advancements.voltaje.leyenda.title": "Leyenda",
+  "advancements.voltaje.leyenda.description": "Termina la campaña entera",
+  "voltaje.ponder.base_constructora.header": "Copiar edificios con la Base constructora",
+  "voltaje.ponder.base_constructora.text_1": "El Plano de construcción copia edificios: clic derecho en una esquina, clic derecho en la contraria y agachado + clic derecho para copiarlo",
+  "voltaje.ponder.base_constructora.text_2": "Mete el plano escrito en la Base constructora: un holograma enseña cómo va a quedar delante de ella",
+  "voltaje.ponder.base_constructora.text_3": "En su pantalla lo mueves, lo giras y ves los materiales que hacen falta. Los coge de los cofres que haya a 8 bloques",
+  "voltaje.ponder.base_constructora.text_4": "Dale a Empezar y salen cuatro drones, que lo levantan bloque a bloque. Cada bloque gasta 60 FE",
+  "voltaje.ponder.base_constructora.text_5": "También desmonta: con el botón Construir en Desmontar, quita el edificio del plano y guarda los bloques en los cofres",
+  "voltaje.ponder.base_constructora.text_6": "Con Quitar lo que estorbe pican los bloques que haya en medio, pero nunca los cofres ni las máquinas"
 }

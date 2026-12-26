@@ -1,0 +1,355 @@
+{
+ "orden": 10,
+ "titulo": "Primeros voltios",
+ "texto": "Lo básico: sacar electricidad de la rotación de Create, guardarla y gastarla en algo útil.",
+ "icono": "voltaje:dinamo",
+ "color": "F2A33C",
+ "misiones": [
+  {
+   "id": "bobina",
+   "titulo": "Hilo de cobre",
+   "texto": "Casi todas las máquinas llevan bobinas y circuitos. Empieza por ahí.",
+   "icono": "voltaje:bobina_cobre",
+   "x": 0,
+   "y": 0,
+   "requiere": [],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:bobina_cobre",
+     "cantidad": 2
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:circuito"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:copper_ingot",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:redstone",
+     "cantidad": 16
+    }
+   ],
+   "xp": 20
+  },
+  {
+   "id": "dinamo",
+   "titulo": "Tu primera dínamo",
+   "texto": "Conecta un eje de Create a su cara gris. A 64 RPM da 64 FE por tick. Una rueda hidráulica o un molino valen para empezar.",
+   "icono": "voltaje:dinamo",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "bobina"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:dinamo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "create:shaft",
+     "cantidad": 16
+    },
+    {
+     "id": "create:cogwheel",
+     "cantidad": 8
+    }
+   ],
+   "xp": 40,
+   "grande": true
+  },
+  {
+   "id": "cable",
+   "titulo": "Que corra la corriente",
+   "texto": "Los cables se unen solos y llevan la energía de quien la hace a quien la gasta.",
+   "icono": "voltaje:cable",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "dinamo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:cable",
+     "cantidad": 16
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:cable",
+     "cantidad": 16
+    }
+   ],
+   "xp": 20
+  },
+  {
+   "id": "gafas",
+   "titulo": "Ver para creer",
+   "texto": "Con las gafas del ingeniero puestas, mira cualquier máquina y verás qué está haciendo.",
+   "icono": "create:goggles",
+   "x": 1.5,
+   "y": 1.4,
+   "requiere": [
+    "dinamo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "create:goggles"
+    }
+   ],
+   "premios": [
+    {
+     "id": "create:brass_ingot",
+     "cantidad": 8
+    }
+   ],
+   "xp": 20
+  },
+  {
+   "id": "bateria",
+   "titulo": "Guardar para luego",
+   "texto": "Guarda un millón de FE. Sale por el borne de cobre, y en su pantalla eliges qué cara hace qué.",
+   "icono": "voltaje:bateria",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "cable"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:bateria"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:redstone",
+     "cantidad": 32
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "medidor",
+   "titulo": "¿Cuánto pasa por aquí?",
+   "texto": "Va en medio de un cable. La aguja dice los FE por tick que pasan.",
+   "icono": "voltaje:medidor",
+   "x": 3,
+   "y": 1.4,
+   "requiere": [
+    "cable"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:medidor"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:cable",
+     "cantidad": 16
+    }
+   ],
+   "xp": 20
+  },
+  {
+   "id": "horno",
+   "titulo": "Sin carbón",
+   "texto": "Funde el doble de rápido que un horno normal y solo gasta 20 FE por tick.",
+   "icono": "voltaje:horno_electrico",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "cable"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:horno_electrico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:raw_iron",
+     "cantidad": 32
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "trituradora",
+   "titulo": "Hacerlo polvo",
+   "texto": "Hace lo mismo que las ruedas trituradoras de Create, en un solo bloque.",
+   "icono": "voltaje:trituradora",
+   "x": 6,
+   "y": 1,
+   "requiere": [
+    "horno"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:trituradora"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:raw_gold",
+     "cantidad": 24
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "lampara",
+   "titulo": "Hágase la luz",
+   "texto": "Iluminan mucho por muy poco. Y si te gustan los colores, prueba los tubos de neón.",
+   "icono": "voltaje:lampara_electrica",
+   "x": 4.5,
+   "y": 2.4,
+   "requiere": [
+    "medidor"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:lampara_electrica",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:neon_cian",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje:neon_naranja",
+     "cantidad": 4
+    }
+   ],
+   "xp": 20
+  },
+  {
+   "id": "motor",
+   "titulo": "De vuelta a la rotación",
+   "texto": "Convierte la electricidad en rotación. Con la rueda del ratón eliges la velocidad.",
+   "icono": "voltaje:motor_electrico",
+   "x": 6,
+   "y": -1,
+   "requiere": [
+    "bateria"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:motor_electrico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "create:andesite_alloy",
+     "cantidad": 32
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "cargador",
+   "titulo": "Recarga",
+   "texto": "El cargador llena las herramientas. La batería portátil, además, las va cargando mientras las llevas encima.",
+   "icono": "voltaje:cargador",
+   "x": 7.5,
+   "y": -1,
+   "requiere": [
+    "motor"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:cargador"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:bateria_portatil"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:lapis_lazuli",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "litio",
+   "titulo": "El metal ligero",
+   "texto": "El litio sale bajo tierra. De premio, un radar para que encuentres más.",
+   "icono": "voltaje:lingote_litio",
+   "x": 7.5,
+   "y": 1,
+   "requiere": [
+    "trituradora"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:lingote_litio",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:radar_minerales",
+     "cantidad": 1
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "acero",
+   "titulo": "Al rojo vivo",
+   "texto": "El horno de arco hace acero. Todo lo grande de este mod se construye con él.",
+   "icono": "voltaje:lingote_acero",
+   "x": 9,
+   "y": 0,
+   "requiere": [
+    "litio",
+    "cargador"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:horno_arco"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:lingote_acero",
+     "cantidad": 16
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 2
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  }
+ ]
+}

@@ -713,6 +713,16 @@ El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta
   récords. Los demás ven tu partida en la pantalla del mueble, y cuando no hay nadie juega sola. Al batir un récord da una
   señal de redstone. Gasta 4 FE/t.
 
+## Campaña y drones constructores (v0.22)
+- **Libro de misiones** (te lo dan al entrar; también con la tecla **J**): más de cien misiones en capítulos, desde la primera
+  dínamo hasta la nave nodriza. Cada una dice qué hacer, enseña la receta y la escena de Ponder, y da un premio. Los capítulos
+  de Defensa y Espacio salen si tienes esos mods. Una misión se puede fijar para verla en la pantalla mientras juegas. Los
+  operadores pueden usar `/voltaje_campana completar <jugador> <misión|todo>` y `/voltaje_campana reiniciar <jugador>`.
+- **Plano de construcción**: copia un edificio de hasta 48 bloques de lado (una esquina, la contraria y agachado + clic).
+- **Base constructora**: mete el plano y verás un holograma del edificio delante. En su pantalla lo mueves, lo giras y ves los
+  materiales que faltan. Cuatro drones lo levantan con lo que haya en los cofres de alrededor (8 bloques) o en la red de
+  almacenamiento. También desmonta edificios y guarda los bloques. 60 FE por bloque.
+
 ## Tumba
 Al morir, tus cosas se guardan en una **Tumba** donde caíste (el chat te dice las coordenadas). Clic derecho en ella te
 lo devuelve todo y te vuelve a poner la armadura. Nadie más puede romperla. Se puede quitar en la configuración.

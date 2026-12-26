@@ -25,6 +25,7 @@ public class VoltajeClient {
         event.register(VoltajeMenus.ALMACEN.get(), com.voltaje.client.AlmacenScreen::new);
         event.register(VoltajeMenus.RED.get(), com.voltaje.client.RedScreen::new);
         event.register(VoltajeMenus.TABLETA.get(), com.voltaje.client.TabletaScreen::new);
+        event.register(VoltajeMenus.CONSTRUCTORA.get(), com.voltaje.client.ConstructoraScreen::new);
     }
 
     /** La tecla de la mochila. */
@@ -35,22 +36,29 @@ public class VoltajeClient {
                 com.voltaje.client.MinimapaHud::dibujar);
         event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR, com.voltaje.client.AvionetaCliente.ID,
                 com.voltaje.client.AvionetaCliente::dibujar);
+        event.registerBelow(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CHAT, com.voltaje.client.CampanaCliente.ID,
+                com.voltaje.client.CampanaCliente::dibujar);
     }
 
     @SubscribeEvent
     public static void onRegisterKeys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
         event.register(com.voltaje.client.MochilaTecla.TECLA);
+        event.register(com.voltaje.client.CampanaCliente.TECLA);
     }
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         PonderIndex.addPlugin(new VoltajePonderPlugin());
+        // el plano se ve abierto cuando tiene un edificio copiado
+        event.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(VoltajeItems.PLANO_CONSTRUCCION.get(),
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "escrito"), (s, w, e, n) -> com.voltaje.obra.PlanoItem.ficha(s) == null ? 0 : 1));
     }
 
     /** Cómo se dibuja el dron de transporte. */
     @SubscribeEvent
     public static void onRegisterRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(com.voltaje.dron.DronRegistro.DRON.get(), com.voltaje.client.DronRenderer::new);
+        event.registerEntityRenderer(com.voltaje.dron.DronRegistro.DRON_CONSTRUCTOR.get(), com.voltaje.client.DronConstructorRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.PATINETE.get(), com.voltaje.client.PatineteRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.COCHE.get(), com.voltaje.client.CocheRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.LANCHA.get(), com.voltaje.client.LanchaRenderer::new);

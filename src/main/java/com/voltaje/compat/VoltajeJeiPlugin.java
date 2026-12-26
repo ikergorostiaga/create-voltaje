@@ -33,6 +33,18 @@ public class VoltajeJeiPlugin implements IModPlugin {
         return ResourceLocation.fromNamespaceAndPath(Voltaje.MOD_ID, "jei");
     }
 
+    /** El libro de misiones abre las recetas al pulsar en un objeto. */
+    @Override
+    public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime runtime) {
+        com.voltaje.client.CampanaCliente.receta = s -> runtime.getRecipesGui().show(runtime.getJeiHelpers().getFocusFactory()
+                .createFocus(mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, s));
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        com.voltaje.client.CampanaCliente.receta = null;
+    }
+
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(VoltajeBlocks.HORNO.get()), RecipeTypes.SMELTING);
@@ -260,6 +272,11 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.TELE.get(), "Se cuelga en la pared, y las que están juntas son una sola pantalla (hasta 16x16). Clic derecho: encender y cambiar de canal (dibujos, el tiempo de verdad, acuario, chimenea, paisajes y espacio). Agachado + clic derecho: apagar. También va con redstone. No gasta energía.");
         info(registration, VoltajeBlocks.EQUIPO_SONIDO.get(), "Guarda 9 discos y los pone solo: en orden, repitiendo uno o al azar. La música sale de todos los altavoces que haya a 48 bloques, o de él si no hay. 10 FE/t y 2 más por altavoz, solo mientras suena. Con redstone empieza y se para.");
         info(registration, VoltajeBlocks.ALTAVOZ.get(), "Se une solo al equipo de sonido más cercano (48 bloques como mucho), sin cables. Pon varios y oirás la música por toda la base.");
+        // v0.22
+        info(registration, VoltajeItems.LIBRO_MISIONES.get(), "Abre la campaña: capítulos con misiones que te enseñan los mods paso a paso y dan premios. También se abre con la tecla J. Pulsa una misión del mapa para ver qué pide; pulsa un objeto para ver su receta. Te lo dan al entrar por primera vez.");
+        info(registration, VoltajeBlocks.BASE_CONSTRUCTORA.get(), "Mete un plano escrito y cuatro drones levantan el edificio delante de ella. Un holograma enseña cómo va a quedar: lo que está en rojo es que hay algo en medio. En su pantalla lo mueves, lo giras, ves los materiales que faltan y puedes ponerla a desmontar. Coge los bloques de sus huecos, de los cofres que haya a 8 bloques y de la red de almacenamiento si tiene una terminal cerca. 60 FE por bloque. Con mejoras de velocidad va más deprisa y con las de área llega a cofres más lejanos. Con redstone se para.");
+        info(registration, VoltajeItems.PLANO_CONSTRUCCION.get(), "En blanco copia un edificio de hasta 48 bloques de lado: clic derecho en una esquina, clic derecho en la contraria y agachado + clic derecho para copiarlo. Después mételo en una Base constructora. Agachado + clic derecho al aire lo borra. Lo que haya dentro de los cofres no se copia.");
+        info(registration, VoltajeBlocks.TROFEO.get(), "No se puede fabricar: es el premio de la última misión de la campaña.");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

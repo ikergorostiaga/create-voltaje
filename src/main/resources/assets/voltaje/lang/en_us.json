@@ -1013,5 +1013,22 @@
   "voltaje.ponder.maquina_recreativa.text_1": "The Arcade Machine only uses 4 FE/t. Energy can go in through its upper or its lower half",
   "voltaje.ponder.maquina_recreativa.text_2": "Right-click to play. It has five real games: Snake, Blocks, Bricks, Invaders and Plane",
   "voltaje.ponder.maquina_recreativa.text_3": "Others see your game on the screen of the cabinet. When there is nobody around, it plays by itself",
-  "voltaje.ponder.maquina_recreativa.text_4": "It keeps the five best scores of each game. Beating the record gives a 2-second redstone signal"
+  "voltaje.ponder.maquina_recreativa.text_4": "It keeps the five best scores of each game. Beating the record gives a 2-second redstone signal",
+  "block.voltaje.base_constructora": "Construction Base",
+  "block.voltaje.trofeo": "Campaign Trophy",
+  "item.voltaje.libro_misiones": "Quest Book",
+  "item.voltaje.plano_construccion": "Building Blueprint",
+  "entity.voltaje.dron_constructor": "Construction Drone",
+  "key.voltaje.campana": "Open Quests",
+  "advancements.voltaje.obra.title": "Construction Complete",
+  "advancements.voltaje.obra.description": "Build a building with the Construction Base",
+  "advancements.voltaje.leyenda.title": "Legend",
+  "advancements.voltaje.leyenda.description": "Finish the whole campaign",
+  "voltaje.ponder.base_constructora.header": "Copying buildings with the Construction Base",
+  "voltaje.ponder.base_constructora.text_1": "The Building Blueprint copies buildings: right-click one corner, right-click the opposite one, and sneak + right-click to copy it",
+  "voltaje.ponder.base_constructora.text_2": "Put the written blueprint in the Construction Base: a hologram shows how it will look in front of it",
+  "voltaje.ponder.base_constructora.text_3": "On its screen you move it, rotate it and see the materials it needs. It takes them from the chests within 8 blocks",
+  "voltaje.ponder.base_constructora.text_4": "Press Empezar and four drones come out and build it block by block. Each block uses 60 FE",
+  "voltaje.ponder.base_constructora.text_5": "It also takes buildings down: switch the Construir button to Desmontar and it removes the building of the blueprint and stores the blocks in the chests",
+  "voltaje.ponder.base_constructora.text_6": "With \"Quitar lo que estorbe\" they dig out the blocks in the way, but never chests or machines"
 }

@@ -301,6 +301,15 @@ public class VoltajeItems {
                     "Necesita unos 25 bloques en llano para despegar · Se carga en el Poste de carga"))
             .register();
 
+    // v0.22
+    public static final ItemEntry<com.voltaje.campana.LibroMisionesItem> LIBRO_MISIONES = Voltaje.REGISTRATE
+            .item("libro_misiones", com.voltaje.campana.LibroMisionesItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.obra.PlanoItem> PLANO_CONSTRUCCION = Voltaje.REGISTRATE
+            .item("plano_construccion", com.voltaje.obra.PlanoItem::new)
+            .register();
+
     public static void register() {
     }
 }

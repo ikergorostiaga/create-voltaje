@@ -1925,6 +1925,110 @@ public class VoltajePonderScenes {
         texto(scene, "Guarda los cinco mejores de cada juego. Al batir un récord da una señal de redstone de 2 segundos", util.vector().topOf(lampara), false);
     }
 
+    public static void constructora(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("base_constructora", "Copiar edificios con la Base constructora");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(0.8f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        var casa = util.select().fromTo(2, 1, 1, 4, 3, 3);
+        BlockPos base = util.grid().at(3, 1, 5), cofre = util.grid().at(2, 1, 5);
+        scene.world().showSection(casa, Direction.DOWN);
+        scene.idle(20);
+        net.minecraft.world.item.ItemStack plano = new net.minecraft.world.item.ItemStack(com.voltaje.VoltajeItems.PLANO_CONSTRUCCION.get());
+        Vec3 una = util.vector().topOf(4, 0, 1), otra = util.vector().topOf(2, 3, 3);
+        scene.overlay().showControls(una, Pointing.UP, 30).rightClick().withItem(plano);
+        scene.idle(35);
+        scene.overlay().showControls(otra, Pointing.DOWN, 30).rightClick().withItem(plano);
+        scene.overlay().showOutline(net.createmod.ponder.api.PonderPalette.BLUE, casa, casa, 110);
+        scene.idle(20);
+        texto(scene, "El Plano de construcción copia edificios: clic derecho en una esquina, clic derecho en la contraria y agachado + clic derecho para copiarlo", otra, true);
+        scene.world().hideSection(casa, Direction.UP);
+        scene.idle(25);
+        scene.world().showSection(util.select().fromTo(1, 1, 5, 5, 1, 5), Direction.DOWN);
+        scene.idle(20);
+        scene.overlay().showControls(util.vector().topOf(base), Pointing.DOWN, 40).rightClick().withItem(plano);
+        scene.idle(20);
+        activar(scene, base);
+        scene.overlay().showOutline(net.createmod.ponder.api.PonderPalette.BLUE, base, casa, 330);
+        texto(scene, "Mete el plano escrito en la Base constructora: un holograma enseña cómo va a quedar delante de ella", util.vector().centerOf(3, 2, 2), true);
+        texto(scene, "En su pantalla lo mueves, lo giras y ves los materiales que hacen falta. Los coge de los cofres que haya a 8 bloques", util.vector().topOf(cofre), true);
+        // salen dos drones, y cada uno va poniendo un bloque
+        scene.world().modifyBlockEntityNBT(util.select().position(base), com.voltaje.obra.ConstructoraBlockEntity.class, t -> t.putInt("Fuera", 3));
+        var drones = new java.util.ArrayList<net.createmod.ponder.api.element.ElementLink<net.createmod.ponder.api.element.EntityElement>>();
+        Vec3[] donde = new Vec3[2];
+        for (int d = 0; d < 2; d++) {
+            Vec3 n = donde[d] = com.voltaje.obra.DronConstructorEntity.nido(base, d);
+            drones.add(scene.world().createEntity(w -> {
+                var e = new com.voltaje.obra.DronConstructorEntity(com.voltaje.dron.DronRegistro.DRON_CONSTRUCTOR.get(), w);
+                e.setPos(n);
+                e.xOld = n.x;
+                e.yOld = n.y;
+                e.zOld = n.z;
+                e.setYRot(180);
+                e.yRotO = 180;
+                return e;
+            }));
+        }
+        scene.overlay().showText(110).text("Dale a Empezar y salen cuatro drones, que lo levantan bloque a bloque. Cada bloque gasta 60 FE").placeNearTarget()
+                .pointAt(util.vector().centerOf(3, 3, 2)).attachKeyFrame();
+        java.util.List<BlockPos> bloques = new java.util.ArrayList<>();
+        for (int y = 1; y <= 3; y++)
+            for (int z = 3; z >= 1; z--)
+                for (int x = 2; x <= 4; x++)
+                    if (y == 3 || x != 3 || z != 2)
+                        bloques.add(new BlockPos(x, y, z));
+        net.minecraft.world.item.ItemStack lleva = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BRICKS);
+        for (int i = 0; i + 1 < bloques.size() + 1; i += 2) {
+            Vec3[] va = new Vec3[2];
+            BlockPos[] q = new BlockPos[2];
+            for (int d = 0; d < 2; d++) {
+                q[d] = bloques.get(Math.min(i + d, bloques.size() - 1));
+                va[d] = Vec3.atCenterOf(q[d]).add(d == 0 ? -0.7 : 0.7, 1.7, d == 0 ? 0.5 : -0.5);
+            }
+            int pasos = i == 0 ? 20 : 5;
+            for (int k = 1; k <= pasos; k++) {
+                for (int d = 0; d < 2; d++) {
+                    Vec3 p = donde[d].lerp(va[d], k / (double) pasos).add(0, i == 0 ? Math.sin(Math.PI * k / pasos) * 1.2 : 0, 0);
+                    boolean primero = i == 0;
+                    scene.world().modifyEntity(drones.get(d), e -> {
+                        e.setPos(p);
+                        if (primero && e instanceof com.voltaje.obra.DronConstructorEntity dron)
+                            dron.ensenar(lleva, null);
+                    });
+                }
+                scene.idle(1);
+            }
+            for (int d = 0; d < 2; d++) {
+                BlockPos meta = q[d];
+                donde[d] = va[d];
+                if (d == 0 || !q[1].equals(q[0]))
+                    scene.world().showSection(util.select().position(meta), Direction.DOWN);
+                scene.world().modifyEntity(drones.get(d), e -> {
+                    if (e instanceof com.voltaje.obra.DronConstructorEntity dron)
+                        dron.ensenar(lleva, meta);
+                });
+            }
+            scene.idle(4);
+        }
+        // y a casa
+        for (int k = 1; k <= 20; k++) {
+            for (int d = 0; d < 2; d++) {
+                Vec3 p = donde[d].lerp(com.voltaje.obra.DronConstructorEntity.nido(base, d), k / 20.0).add(0, Math.sin(Math.PI * k / 20) * 1.2, 0);
+                scene.world().modifyEntity(drones.get(d), e -> {
+                    e.setPos(p);
+                    if (e instanceof com.voltaje.obra.DronConstructorEntity dron)
+                        dron.ensenar(net.minecraft.world.item.ItemStack.EMPTY, null);
+                });
+            }
+            scene.idle(1);
+        }
+        scene.idle(15);
+        texto(scene, "También desmonta: con el botón Construir en Desmontar, quita el edificio del plano y guarda los bloques en los cofres", util.vector().topOf(base), true);
+        texto(scene, "Con Quitar lo que estorbe pican los bloques que haya en medio, pero nunca los cofres ni las máquinas", util.vector().topOf(base), false);
+    }
+
     /** Une los imanes del borde en un tubo, como hace el inyector al comprobar el anillo. */
     private static void anillo(CreateSceneBuilder scene, SceneBuildingUtil util) {
         for (int x = 0; x <= 4; x++)

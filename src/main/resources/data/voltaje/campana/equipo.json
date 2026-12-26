@@ -1,0 +1,381 @@
+{
+ "orden": 40,
+ "titulo": "Equipo y vehículos",
+ "texto": "Herramientas, armadura y cosas con ruedas, alas y motor.",
+ "icono": "voltaje:taladro_electrico",
+ "color": "9FE84F",
+ "misiones": [
+  {
+   "id": "taladro",
+   "titulo": "Pico y pala a la vez",
+   "texto": "No se gasta: solo usa energía. Con módulos funde lo que pica o le pone fortuna.",
+   "icono": "voltaje:taladro_electrico",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "cargador"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:taladro_electrico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:modulo_fundidor",
+     "cantidad": 1
+    }
+   ],
+   "xp": 40,
+   "grande": true
+  },
+  {
+   "id": "multi",
+   "titulo": "Una para todo",
+   "texto": "Pico, pala, hacha y azada en una. Pica también en 3x3.",
+   "icono": "voltaje:multiherramienta",
+   "x": 1.5,
+   "y": -1,
+   "requiere": [
+    "taladro"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:multiherramienta"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:modulo_selector",
+     "cantidad": 1
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "varita",
+   "titulo": "Paredes de golpe",
+   "texto": "Pone de una vez una fila, una pared o un suelo del bloque que toques.",
+   "icono": "voltaje:varita_construccion",
+   "x": 3,
+   "y": -1,
+   "requiere": [
+    "multi"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:varita_construccion"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:stone_bricks",
+     "cantidad": 128
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "gancho",
+   "titulo": "Como en las pelis",
+   "texto": "Se clava donde apuntas y tira de ti.",
+   "icono": "voltaje:gancho_electrico",
+   "x": 3,
+   "y": -2,
+   "requiere": [
+    "multi"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:gancho_electrico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:slime_ball",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "armadura",
+   "titulo": "Vestido para trabajar",
+   "texto": "Ves en la oscuridad, corres más y las caídas no duelen. Los módulos la mejoran.",
+   "icono": "voltaje:casco_electrico",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "taladro"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:casco_electrico"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:pantalones_electricos"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:botas_electricas"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:modulo_minimapa",
+     "cantidad": 1
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "jetpack",
+   "titulo": "¡A volar!",
+   "texto": "Mantén saltar para subir. Mira la batería antes de cruzar un barranco.",
+   "icono": "voltaje:jetpack",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "armadura"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:jetpack"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:phantom_membrane",
+     "cantidad": 8
+    }
+   ],
+   "xp": 80,
+   "grande": true
+  },
+  {
+   "id": "radiacion",
+   "titulo": "No toques eso",
+   "texto": "El uranio quema. Con el traje completo no te hace nada, y el contador avisa de dónde hay.",
+   "icono": "voltaje:traje_pecho",
+   "x": 3,
+   "y": 2,
+   "requiere": [
+    "armadura"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:contador_geiger"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:traje_casco"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:traje_pecho"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:traje_pantalones"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:traje_botas"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:milk_bucket",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 4
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "mochila",
+   "titulo": "Nunca hay sitio",
+   "texto": "Se abre con la tecla B. La grande guarda el doble.",
+   "icono": "voltaje:mochila",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "taladro"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:mochila"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:iman_bolsillo",
+     "cantidad": 1
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "patinete",
+   "titulo": "Rodando",
+   "texto": "Se carga como cualquier herramienta. Con pistas de aceleración es otra cosa.",
+   "icono": "voltaje:patinete_electrico",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "mochila"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:patinete_electrico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:pista_aceleracion",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "coche",
+   "titulo": "Con maletero",
+   "texto": "Dos plazas y maletero. Apárcalo al lado de un poste y se carga solo.",
+   "icono": "voltaje:coche_electrico",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "patinete"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:coche_electrico"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:poste_carga"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:smooth_stone",
+     "cantidad": 128
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "avioneta",
+   "titulo": "Permiso para despegar",
+   "texto": "Necesita unos 25 bloques en llano. Dale a la W, coge velocidad y mira hacia arriba.",
+   "icono": "voltaje:avioneta_electrica",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "coche"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje:avioneta",
+     "texto": "Despega con la avioneta"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:firework_rocket",
+     "cantidad": 32
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "escaner",
+   "titulo": "El tesoro está ahí",
+   "texto": "Busca aldeas, mansiones, ciudades antiguas... y, si tienes los otros mods, bases enemigas y lunares.",
+   "icono": "voltaje:escaner",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "varita"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:escaner"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:ender_pearl",
+     "cantidad": 8
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "baliza",
+   "titulo": "Volver a casa",
+   "texto": "Guarda un sitio y vuelve a él desde donde estés, incluso desde otra dimensión.",
+   "icono": "voltaje:baliza_regreso",
+   "x": 6,
+   "y": -1,
+   "requiere": [
+    "escaner"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:baliza_regreso"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:ender_pearl",
+     "cantidad": 16
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "railgun",
+   "titulo": "Cañón de riel",
+   "texto": "Atraviesa todo lo que tenga delante. Apunta bien.",
+   "icono": "voltaje:canon_riel",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "jetpack"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:canon_riel"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:iron_ingot",
+     "cantidad": 64
+    }
+   ],
+   "xp": 80
+  }
+ ]
+}

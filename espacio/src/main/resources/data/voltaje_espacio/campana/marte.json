@@ -1,0 +1,271 @@
+{
+ "orden": 90,
+ "titulo": "Más allá",
+ "texto": "Marte, la órbita y lo que haga falta.",
+ "icono": "voltaje_espacio:cohete_marciano",
+ "color": "E0603F",
+ "misiones": [
+  {
+   "id": "cohete_marciano",
+   "titulo": "Uno más grande",
+   "texto": "El doble de grande, con cuatro plazas y bodega. A y D eligen el destino.",
+   "icono": "voltaje_espacio:cohete_marciano",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "titanio",
+    "helio"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:cohete_marciano"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:bombona_oxigeno",
+     "cantidad": 4
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "marte",
+   "titulo": "El planeta rojo",
+   "texto": "Dunas, cañones, volcanes y puestas de sol azules. Cuidado con las tormentas de polvo.",
+   "icono": "voltaje_espacio:arena_marciana",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "cohete_marciano"
+   ],
+   "tareas": [
+    {
+     "tipo": "viajar",
+     "id": "voltaje_espacio:marte",
+     "texto": "Pisa Marte"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:panel_base",
+     "cantidad": 64
+    },
+    {
+     "id": "voltaje_espacio:generador_oxigeno",
+     "cantidad": 1
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "wolframio",
+   "titulo": "En lo más hondo",
+   "texto": "Está muy abajo y pide un pico de diamante o mejor.",
+   "icono": "voltaje_espacio:lingote_wolframio",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "marte"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:lingote_wolframio",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lingote_wolframio",
+     "cantidad": 8
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "blindado",
+   "titulo": "Armadura espacial",
+   "texto": "En la mesa de herrería, con wolframio y olivino. Protege como la netherita y sigue dando aire.",
+   "icono": "voltaje_espacio:mochila_espacial_blindado",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "wolframio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:blindado",
+     "texto": "Consigue el traje blindado"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:olivino",
+     "cantidad": 16
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "colonia",
+   "titulo": "Aquí vivía alguien",
+   "texto": "Hay colonias abandonadas y sondas estrelladas. Con botín.",
+   "icono": "voltaje_espacio:ladrillos_marcianos",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "marte"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:colonia",
+     "texto": "Encuentra una colonia abandonada"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 8
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "tormenta",
+   "titulo": "Mal tiempo",
+   "texto": "Los paneles solares se quedan en nada, pero los molinos van a tope.",
+   "icono": "voltaje_espacio:arena_marciana_oscura",
+   "x": 3,
+   "y": -1,
+   "requiere": [
+    "marte"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:tormenta",
+     "texto": "Aguanta una tormenta de polvo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:molino_viento",
+     "cantidad": 2
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "carga",
+   "titulo": "Envíos interplanetarios",
+   "texto": "Una torre de carga en cada mundo y los objetos viajan solos.",
+   "icono": "voltaje_espacio:torre_carga",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "colonia"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:carga",
+     "texto": "Manda un cohete de carga"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:cohete_carga",
+     "cantidad": 1
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "orbita",
+   "titulo": "Flotando",
+   "texto": "Elige la órbita como destino. Allí no pesas nada: saltar te sube y agacharte te baja.",
+   "icono": "voltaje_espacio:casco_estacion",
+   "x": 1.5,
+   "y": 1.6,
+   "requiere": [
+    "cohete_marciano"
+   ],
+   "tareas": [
+    {
+     "tipo": "viajar",
+     "id": "voltaje_espacio:orbita",
+     "texto": "Sube a la estación espacial"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:modulo_vivienda",
+     "cantidad": 1
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "modulo",
+   "titulo": "Ampliar la casa",
+   "texto": "Clic derecho con un módulo en un puerto de acoplamiento y se despliega solo.",
+   "icono": "voltaje_espacio:modulo_cupula",
+   "x": 3,
+   "y": 2.2,
+   "requiere": [
+    "orbita"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:modulo",
+     "texto": "Acopla un módulo a la estación"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:modulo_solar",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_espacio:modulo_nudo",
+     "cantidad": 1
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "salto",
+   "titulo": "Sin ascensor",
+   "texto": "Aléjate hacia abajo y la Tierra tirará de ti. Lleva algo para frenar.",
+   "icono": "minecraft:feather",
+   "x": 4.5,
+   "y": 2.2,
+   "requiere": [
+    "modulo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:salto_orbital",
+     "texto": "Salta de la estación a la Tierra"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:elytra",
+     "cantidad": 1
+    }
+   ],
+   "xp": 200
+  }
+ ]
+}

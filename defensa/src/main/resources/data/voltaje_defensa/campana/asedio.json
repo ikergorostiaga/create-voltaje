@@ -1,0 +1,341 @@
+{
+ "orden": 60,
+ "titulo": "Bajo asedio",
+ "texto": "Pon un núcleo y vendrán a por él. Prepárate para la noche.",
+ "icono": "voltaje_defensa:nucleo_base",
+ "color": "E8834F",
+ "misiones": [
+  {
+   "id": "nucleo",
+   "titulo": "El corazón de la base",
+   "texto": "Atrae a los enemigos cada noche, y con su botón cuando quieras. Si lo destruyen, pierdes. En su pantalla eliges la dificultad.",
+   "icono": "voltaje_defensa:nucleo_base",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "voltaje:bateria"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:nucleo_base"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:balas",
+     "cantidad": 8
+    }
+   ],
+   "xp": 60,
+   "grande": true
+  },
+  {
+   "id": "ametralladora",
+   "titulo": "Tac tac tac",
+   "texto": "La torreta para todo. Necesita energía y balas.",
+   "icono": "voltaje_defensa:torreta_ametralladora",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "nucleo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:torreta_ametralladora",
+     "cantidad": 2
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:balas",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:balas",
+     "cantidad": 16
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "muros",
+   "titulo": "Que no pasen",
+   "texto": "Aguantan golpes y explosiones, y se arreglan con un lingote de hierro.",
+   "icono": "voltaje_defensa:muro_blindado",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "nucleo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:muro_blindado",
+     "cantidad": 32
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:puerta_blindada"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:muro_blindado",
+     "cantidad": 32
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "oleada",
+   "titulo": "La primera noche",
+   "texto": "Dale al botón del núcleo o espera a que anochezca. Al acabar, el núcleo deja el botín encima.",
+   "icono": "voltaje_defensa:chatarra_asedio",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "ametralladora",
+    "muros"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:primera_oleada",
+     "texto": "Supera tu primera oleada"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:balas",
+     "cantidad": 16
+    },
+    {
+     "id": "voltaje_defensa:mejora_dano",
+     "cantidad": 1
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "fabrica",
+   "titulo": "Munición sin parar",
+   "texto": "Hace balas, proyectiles, misiles y obuses. Con tubos llega sola a las torretas.",
+   "icono": "voltaje_defensa:fabrica_municion",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "ametralladora"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:fabrica_municion"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:gunpowder",
+     "cantidad": 32
+    },
+    {
+     "id": "minecraft:iron_ingot",
+     "cantidad": 32
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "trampas",
+   "titulo": "Suelo peligroso",
+   "texto": "Pinchos, alambradas y minas: lo que no pare la torreta, que lo pise.",
+   "icono": "voltaje_defensa:pinchos_electricos",
+   "x": 3,
+   "y": 2,
+   "requiere": [
+    "muros"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:pinchos_electricos",
+     "cantidad": 4
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:mina_explosiva",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:mina_electrica",
+     "cantidad": 4
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "arsenal",
+   "titulo": "Para cada cosa, una",
+   "texto": "El mortero para los grupos, las llamas para los de cerca y el frío para frenarlos a todos.",
+   "icono": "voltaje_defensa:torreta_mortero",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "oleada"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:torreta_mortero"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:torreta_lanzallamas"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:torreta_criogenica"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:proyectil_mortero",
+     "cantidad": 16
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "antiaerea",
+   "titulo": "Vienen por arriba",
+   "texto": "Algunos enemigos vuelan. El radar te avisa de por dónde llegan.",
+   "icono": "voltaje_defensa:torreta_antiaerea",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "oleada"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:torreta_antiaerea"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:radar_base"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:misil",
+     "cantidad": 16
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "mando",
+   "titulo": "Todo desde la silla",
+   "texto": "Mira y maneja todas las defensas desde una pantalla.",
+   "icono": "voltaje_defensa:centro_mando",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "antiaerea"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:centro_mando"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:camara_vigilancia"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:monitor_camaras"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:pantalla_led",
+     "cantidad": 4
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "armas",
+   "titulo": "En persona",
+   "texto": "Clic izquierdo dispara, clic derecho apunta y la R recarga. Usan las mismas balas que las torretas.",
+   "icono": "voltaje_defensa:fusil",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "fabrica"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:pistola"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:fusil"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:escopeta"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:balas",
+     "cantidad": 16
+    },
+    {
+     "id": "voltaje_defensa:granada_explosiva",
+     "cantidad": 1
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "oleada10",
+   "titulo": "Diez noches",
+   "texto": "A partir de la quinta llegan los jefes, y algunas noches traen niebla, meteoritos o luna roja.",
+   "icono": "voltaje_defensa:medalla_defensor",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "mando",
+    "arsenal"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:oleada_10",
+     "texto": "Supera la oleada 10"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:mejora_dano",
+     "cantidad": 3
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  }
+ ]
+}

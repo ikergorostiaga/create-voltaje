@@ -277,6 +277,11 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue INHIBIDOR_FE_TICK;
     public static final ModConfigSpec.IntValue INHIBIDOR_FE_EXPLOSION;
     public static final ModConfigSpec.BooleanValue TUMBA_ACTIVA;
+    public static final ModConfigSpec.BooleanValue CAMPANA_LIBRO;
+    public static final ModConfigSpec.IntValue PLANO_LADO;
+    public static final ModConfigSpec.IntValue CONSTRUCTORA_CAPACIDAD;
+    public static final ModConfigSpec.IntValue CONSTRUCTORA_FE;
+    public static final ModConfigSpec.IntValue CONSTRUCTORA_COFRES;
     public static final ModConfigSpec.IntValue ALQUIMISTA_FE;
     public static final ModConfigSpec.IntValue ALQUIMISTA_TICKS;
 
@@ -1007,6 +1012,17 @@ public class VoltajeConfig {
         AVIONETA_CAPACIDAD = b.comment("FE de la batería de la avioneta").defineInRange("capacidad", 1_500_000, 1_000, 100_000_000);
         AVIONETA_FE = b.comment("FE por tick con el motor a tope (a medio gas, la mitad)").defineInRange("fePorTick", 60, 0, 100_000);
         AVIONETA_VELOCIDAD = b.comment("Velocidad máxima en bloques por tick, volando recto").defineInRange("velocidad", 1.4, 0.7, 3.0);
+        b.pop();
+
+        b.push("base_constructora");
+        PLANO_LADO = b.comment("Lo más grande que puede ser un edificio copiado, en bloques por lado").defineInRange("lado", 48, 4, 96);
+        CONSTRUCTORA_CAPACIDAD = b.comment("FE que guarda la Base constructora").defineInRange("capacidad", 400_000, 1_000, 100_000_000);
+        CONSTRUCTORA_FE = b.comment("FE por cada bloque que ponen o quitan los drones").defineInRange("fePorBloque", 60, 0, 1_000_000);
+        CONSTRUCTORA_COFRES = b.comment("A cuántos bloques busca cofres con materiales").defineInRange("radioCofres", 8, 1, 32);
+        b.pop();
+
+        b.push("campana");
+        CAMPANA_LIBRO = b.comment("Si cada jugador recibe el libro de misiones la primera vez que entra").define("libroAlEntrar", true);
         b.pop();
 
         b.push("maquina_recreativa");
