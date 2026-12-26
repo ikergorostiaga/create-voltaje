@@ -126,6 +126,19 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 - **La reina de los selenitas**, el jefe: en algunos cráteres hay un nido enorme con un capullo en medio. Acércate y despierta.
 - **Pistola de gravedad**, con el corazón de la reina: clic derecho para levantar bichos, objetos y bloques, e izquierdo para
   lanzarlos.
+- **Europa**, la luna de hielo de Júpiter (elige el destino en el cohete marciano, 20.000 mB). Por arriba, llanuras con largas
+  grietas rojizas, zonas de hielo roto y **géiseres** que te lanzan por los aires. Debajo de 30 bloques de hielo hay **un océano
+  entero a oscuras**, con bosques de algas que brillan, corales, cuevas y campos de fumarolas.
+- **La presión**: sin traje aguantas 10 bloques por debajo del hielo y con el traje espacial 45. Con el **visor abisal** (se monta
+  en el casco y deja ver a oscuras) o con el traje blindado, hasta el fondo.
+- **Batiscafo**: un submarino de dos plazas con aire dentro, focos, sónar en pantalla y arpón eléctrico (clic izquierdo). Funde el
+  hielo que tenga delante. **Saltar** sube y **correr** baja. Se carga en el Poste de carga o encima de una fumarola.
+- **Medusas** y **rapes abisales**. Y con una **Baliza de sónar** y un cristal abisal viene **el leviatán**, el jefe: embiste,
+  suelta descargas y abre remolinos. Avisa abriendo la boca, y ahí es donde más le duele. Deja su **tridente**, que te lanza
+  por el agua.
+- **Generador hidrotermal**: encima de una fumarola da 800 FE/t para siempre. En el barro hay **nódulos metálicos** con hierro,
+  cobre, oro, titanio y wolframio, y en la roca **cristales abisales**.
+- **Base abandonada de Europa**: una caseta sobre el hielo con un pozo que baja a una estación colgada en el agua.
 - **Minerales**: titanio (herramientas mejores que las de diamante y bloques para la base), hierro, litio, hielo en las cuevas y
   los cráteres, y geodas de **helio-3**. Un cristal en el **Generador de helio-3** da 3 millones de FE sin humo ni radiación.
 - **Lluvias de meteoritos** cada cierto tiempo: hacen un cráter y dejan una roca con minerales. No rompen lo que construyas.
@@ -133,7 +146,8 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 - **Bandera** que se tiñe con tintes, huellas en el polvo, logros y escenas de ayuda (tecla W).
 - La primera vez que abras un mundo con este mod, Minecraft avisa de que usa «ajustes experimentales»: sale con cualquier mod
   que añade una dimensión. Dale a **¡Sé lo que estoy haciendo!** y no vuelve a salir en ese mundo.
-- Para operadores: `/voltaje_espacio meteoritos` empieza una lluvia y `/voltaje_espacio tormenta` una tormenta en Marte.
+- Para operadores: `/voltaje_espacio meteoritos` empieza una lluvia y `/voltaje_espacio tormenta` una tormenta en Marte;
+  `/voltaje_espacio leviatan x y z` hace sonar una baliza sin gastar cristal.
 
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").

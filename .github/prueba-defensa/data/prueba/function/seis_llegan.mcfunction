@@ -4,8 +4,11 @@ execute if data block 14 -60 0 {Energy:100000} run say OK la llamada gasta 100.0
 execute unless data block 14 -60 0 {Energy:100000} run say FALLO la llamada gasta 100.000 FE
 execute if entity @e[type=voltaje_defensa:nave_nodriza] run say OK con la llamada viene la nave nodriza
 execute unless entity @e[type=voltaje_defensa:nave_nodriza] run say FALLO con la llamada viene la nave nodriza
-execute if entity @e[type=voltaje_defensa:ovni] run say OK con la llamada vienen ovnis
-execute unless entity @e[type=voltaje_defensa:ovni] run say FALLO con la llamada vienen ovnis
+# (en la oleada 1 vienen pocos y al azar: pueden ser todos marcianos de a pie)
+tag @e[type=voltaje_defensa:ovni] add seis_vienen
+tag @e[type=voltaje_defensa:marciano] add seis_vienen
+execute if entity @e[tag=seis_vienen] run say OK con la llamada vienen ovnis o marcianos
+execute unless entity @e[tag=seis_vienen] run say FALLO con la llamada vienen ovnis o marcianos
 data get block 0 -60 0
 function prueba:seis_mata
 schedule function prueba:seis_mata 3s append

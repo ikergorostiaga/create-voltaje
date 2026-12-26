@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -50,6 +50,10 @@ case $PARTE in
   # lo de Voltaje 0.22: los drones constructores y la campaña (con los tres mods); y su escena de Ponder
   v22) PRIMERA=296; LISTA="$(seq 296 303)" ;;
   ponder22) PRIMERA=305; LISTA=305 ;;
+  # lo de Espacio 0.6: Europa por encima y por debajo del hielo; el batiscafo, el leviatán y las armas; y sus escenas de Ponder
+  europa) PRIMERA=306; LISTA="$(seq 306 318)" ;;
+  batiscafo) PRIMERA=319; LISTA="$(seq 319 324)" ;;
+  ponder_europa) PRIMERA=325; LISTA=325 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -61,7 +65,7 @@ mkdir -p $RUN/saves && mv $RUN/world $RUN/saves/prueba
 # dónde está cada paisaje de Marte: lo dice el servidor y se pone en las escenas que van a verlo
 sed -nE 's/.*nearest voltaje_espacio:([a-z_]+).* is at \[(-?[0-9]+), [^,]+, (-?[0-9]+)\].*/\1 \2 \3/p' servidor.log | sort -u | while read -r B X Z; do
   echo "SITIO $B $X $Z"
-  sed -i -E "/^# sitio $B\$/{n;s/tp @a -?[0-9]+ 190 -?[0-9]+/tp @a $X 190 $Z/}" $RUN/saves/prueba/datapacks/$ESCENA/data/escena/function/e2*a.mcfunction
+  sed -i -E "/^# sitio $B\$/{n;s/tp @a -?[0-9]+ 190 -?[0-9]+/tp @a $X 190 $Z/}" $RUN/saves/prueba/datapacks/$ESCENA/data/escena/function/e[23]*a.mcfunction
 done
 # 2. el juego
 cat > $RUN/options.txt <<O
@@ -123,7 +127,7 @@ for n in $LISTA; do
   T=60; [ $n -eq 20 ] && T=240
   esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
-  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300) ;; *) sleep 3 ;; esac
+  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320) ;; *) sleep 3 ;; esac
   if [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara
     foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
@@ -265,6 +269,36 @@ for n in $LISTA; do
   elif [ $n -eq 305 ]; then
     inventario; xdotool mousemove 497 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
     for t in $(seq -w 1 34); do sleep 1.2; foto "305_ponder_$t"; done
+  elif [ $n -eq 306 ]; then
+    # recién llegado a Europa: hay que dejar que la cargue
+    sleep 10; foto "$N"
+  elif [ $n -eq 307 ] || [ $n -eq 308 ]; then
+    foto "$N"; for q in b c d; do sleep 2; foto "$N$q"; done
+  elif [ $n -eq 309 ]; then
+    rafaga 38 0.6
+  elif [ $n -ge 311 ] && [ $n -le 318 ]; then
+    sleep 2; foto "$N"; sleep 1.2; foto "${N}b"
+  elif [ $n -eq 319 ]; then
+    # dentro, andando, arpón, subir y bajar, desde fuera, y fundiendo el hielo de arriba
+    sleep 4; foto "$N"; xdotool keydown w; rafaga 5 0.6; xdotool mousedown 1; sleep 0.3; foto "${N}b"; xdotool mouseup 1; sleep 0.4; foto "${N}c"; xdotool keyup w
+    xdotool key F5; sleep 0.8; foto "${N}d"; xdotool keydown w; rafaga2 4 0.5; xdotool keyup w; xdotool key F5; sleep 0.8; foto "${N}e"; xdotool key F5; sleep 0.5
+    xdotool keydown Control_L; sleep 1.5; foto "${N}f"; xdotool keyup Control_L; xdotool keydown space; for q in 1 2 3 4 5; do sleep 1.2; foto "${N}_s$q"; done; xdotool keyup space
+  elif [ $n -eq 320 ]; then
+    foto "$N"; rafaga 12 0.7; xdotool key F5; rafaga2 34 0.7; xdotool key F5; sleep 0.3; xdotool key F5
+  elif [ $n -eq 321 ]; then
+    sleep 1; foto "$N"; sleep 2; foto "${N}b"
+  elif [ $n -eq 322 ]; then
+    sleep 5; foto "$N"; xdotool click 3; for q in 1 2 3 4; do sleep 0.12; foto "${N}_$q"; done; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool click 3; sleep 0.15; foto "${N}c"; xdotool key F5; sleep 0.7; foto "${N}d"; xdotool key F5; sleep 0.4
+    xdotool key 2; sleep 0.8; foto "${N}e"; xdotool click 3; sleep 0.15; foto "${N}f"; xdotool key F5; sleep 0.8; foto "${N}g"; xdotool key F5; sleep 0.7; foto "${N}h"; xdotool key F5; sleep 0.4
+  elif [ $n -eq 323 ]; then
+    inventario; for k in 0 1 2 3 4 5 6 7 8; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.7; foto "${N}_$k"; done; cerrar
+    # las misiones nuevas
+    xdotool key j; sleep 1.5; for q in 9 10 11; do xdotool mousemove 180 $((70 + q * 40)) click 1; sleep 0.8; foto "${N}_m$q"; done; xdotool key Escape; sleep 1
+  elif [ $n -eq 325 ]; then
+    for k in 0 1 2 3; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 26); do sleep 2; foto "325_ponder${k}_$t"; done
+    done
   elif [ $n -eq 81 ]; then
     # despega, dispara, y se ve desde fuera
     foto "$N"; xdotool keydown space; sleep 5; foto "${N}b"; xdotool keyup space
@@ -376,7 +410,7 @@ for n in $LISTA; do
   elif [ $n -eq 217 ]; then
     foto "$N"; xdotool key F5; sleep 0.7; foto "${N}b"; xdotool key F5; sleep 0.7; foto "${N}c"; xdotool key F5; sleep 0.4
     inventario; for k in 0 1 2 3 4 5 6; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
-  elif [ $n -eq 218 ] || [ $n -eq 258 ]; then
+  elif [ $n -eq 218 ] || [ $n -eq 258 ] || [ $n -eq 324 ]; then
     creativo; foto "$N"
     for h in 1 2; do
       xdotool mousemove 816 152 click 1; sleep 0.8

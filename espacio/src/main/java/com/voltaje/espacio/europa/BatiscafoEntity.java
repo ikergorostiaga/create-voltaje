@@ -459,9 +459,9 @@ public class BatiscafoEntity extends Entity implements IEnergyStorage {
                     v.setAirSupply(v.getMaxAirSupply());
                 if (getEnergia() > 0 && isInWater())
                     v.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false, false));
+                if (!(e instanceof Player j && j.isCreative()))
+                    gente++;
                 if (e instanceof ServerPlayer p) {
-                    if (!p.isCreative())
-                        gente++;
                     if (Europa.es(server) && getY() < Europa.HIELO - 6)
                         Logro.dar(p, "batiscafo");
                     if (Europa.es(server) && getY() < 24)
@@ -470,7 +470,7 @@ public class BatiscafoEntity extends Entity implements IEnergyStorage {
             }
         if (gente > 0 && getEnergia() <= 0 && getAire() > 0)
             setAire(getAire() - gente);
-        if (tickCount % 80 == 0 && gente + getPassengers().size() > 0 && isInWater() && gastar(150)) {
+        if (tickCount % 80 == 0 && !getPassengers().isEmpty() && isInWater() && gastar(150)) {
             // el sónar marca a los monstruos
             for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(SONAR), e -> e instanceof Enemy && e.isAlive() && e.isInWater()))
                 e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 60, 0, true, false));

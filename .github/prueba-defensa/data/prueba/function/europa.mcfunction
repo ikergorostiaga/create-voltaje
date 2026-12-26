@@ -147,7 +147,8 @@ execute in voltaje_espacio:europa run fill 27 251 7 29 252 9 glass
 execute in voltaje_espacio:europa run setblock 27 252 8 water
 execute in voltaje_espacio:europa run fill 38 95 38 61 107 61 glass hollow
 execute in voltaje_espacio:europa run fill 39 96 39 60 106 60 water
-execute in voltaje_espacio:europa run summon voltaje_espacio:batiscafo 50 100 50 {Tags:["luna","ebat"],Energia:400000,Casco:80,Aire:600,Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["luna","epas"]}]}
+execute in voltaje_espacio:europa run summon voltaje_espacio:batiscafo 50 100 50 {Tags:["luna","ebat"],Energia:400000,Casco:80,Aire:300,Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["luna","epas"]}]}
+execute in voltaje_espacio:europa run summon voltaje_espacio:batiscafo 44 103 50 {Tags:["luna","ebat2"],Energia:0,Casco:80,Aire:300,Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["luna","epas2"]}]}
 execute in voltaje_espacio:europa run summon voltaje_espacio:medusa_europa 42 100 42 {Tags:["luna","emed"]}
 execute in voltaje_espacio:europa run summon voltaje_espacio:rape_abisal 57 100 42 {Tags:["luna","erape"]}
 execute in voltaje_espacio:europa run summon pig 46.5 100 57.5 {NoAI:1b,NoGravity:1b,Tags:["luna","ediana"]}
