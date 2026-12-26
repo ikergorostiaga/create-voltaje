@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "QC",
+    "CQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "C": {
+      "item": "minecraft:cyan_terracotta"
+    }
+  },
+  "result": {
+    "id": "voltaje:baldosa_central",
+    "count": 8
+  }
+}

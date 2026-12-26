@@ -4,6 +4,9 @@
     "minecraft:wither",
     "voltaje:quimera",
     "voltaje:robot",
+    "voltaje:argos",
+    "voltaje:rodador",
+    "voltaje:dron_constructor",
     {
       "id": "#c:bosses",
       "required": false

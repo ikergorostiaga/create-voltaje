@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " R ",
+    "ACA",
+    " H "
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:iron_trapdoor"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "C": {
+      "item": "voltaje:congelador"
+    },
+    "H": {
+      "item": "minecraft:blue_ice"
+    }
+  },
+  "result": {
+    "id": "voltaje:valvula_refrigerante",
+    "count": 1
+  }
+}

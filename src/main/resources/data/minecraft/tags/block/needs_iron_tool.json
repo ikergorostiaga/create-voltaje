@@ -18,6 +18,10 @@
     "voltaje:mineral_uranio",
     "voltaje:mineral_uranio_profundo",
     "voltaje:reactor_fision",
-    "voltaje:carcasa_fision"
+    "voltaje:carcasa_fision",
+    "voltaje:hormigon_central",
+    "voltaje:hormigon_franjas",
+    "voltaje:corio",
+    "voltaje:consola_central"
   ]
 }

@@ -738,6 +738,10 @@ public class ArgosEntity extends Monster {
     @Override
     public void die(DamageSource source) {
         super.die(source);
+        if (level() instanceof ServerLevel s)
+            for (ServerPlayer p : s.players())
+                if (p.distanceToSqr(this) < 48 * 48)
+                    com.voltaje.Logros.dar(p, "argos");
         if (level() instanceof ServerLevel s && consola != null && s.getBlockEntity(consola) instanceof ConsolaCentralBlockEntity c)
             c.vencido();
     }
@@ -786,6 +790,7 @@ public class ArgosEntity extends Monster {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Despierto", getEstado() != DORMIDO);
         tag.putFloat("Calor", getCalor());
+        tag.putBoolean("Abierto", getEstado() == ABIERTO);
         tag.putBoolean("Final", protocoloFinal());
         if (consola != null)
             tag.putLong("Consola", consola.asLong());

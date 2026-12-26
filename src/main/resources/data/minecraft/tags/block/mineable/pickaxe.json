@@ -166,6 +166,22 @@
     "voltaje:base_constructora",
     "voltaje:trofeo",
     "voltaje:pieza_gigante",
-    "voltaje:laboratorio_genetico"
+    "voltaje:laboratorio_genetico",
+    "voltaje:hormigon_central",
+    "voltaje:hormigon_central_agrietado",
+    "voltaje:hormigon_franjas",
+    "voltaje:baldosa_central",
+    "voltaje:baldosa_central_rota",
+    "voltaje:plancha_oxidada",
+    "voltaje:rejilla_metal",
+    "voltaje:panel_control",
+    "voltaje:corio",
+    "voltaje:bidon_residuos",
+    "voltaje:valvula_refrigerante",
+    "voltaje:barrera_laser",
+    "voltaje:luz_emergencia",
+    "voltaje:consola_central",
+    "voltaje:puerta_tarjeta_amarilla",
+    "voltaje:puerta_tarjeta_roja"
   ]
 }

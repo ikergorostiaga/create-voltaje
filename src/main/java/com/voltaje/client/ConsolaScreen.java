@@ -123,7 +123,7 @@ public class ConsolaScreen extends Screen {
         g.fill(bx + 1, by + baja, bx + 115, by + 19 + baja, listo ? enBoton(mx, my) ? 0xFFF2422C : 0xFFC62A18 : 0xFF4B5258);
         g.fill(bx + 1, by + baja, bx + 115, by + 1 + baja, listo ? 0xFFFF8E78 : 0xFF737B82);
         g.drawCenteredString(font, estado == ConsolaCentralBlockEntity.VENCIDO ? "REACTOR APAGADO" : "ARRANCAR REACTOR", bx + 58, by + 6 + baja, listo ? 0xFFFFFFFF : 0xFF9AA2A9);
-        g.drawString(font, listo ? "Prepárate antes" : estado == ConsolaCentralBlockEntity.VENCIDO ? "Buen trabajo" : estado == ConsolaCentralBlockEntity.NADIE ? "Falta ARGOS" : "", x + 10, y + H - 27, listo ? AMBAR : FLOJO, false);
+        g.drawString(font, listo ? "Prepárate antes" : estado == ConsolaCentralBlockEntity.VENCIDO ? "Con su núcleo, otra vez" : estado == ConsolaCentralBlockEntity.NADIE ? "Falta ARGOS: usa su núcleo" : "", x + 10, y + H - 27, listo ? AMBAR : FLOJO, false);
         // las líneas de la pantalla y una franja que baja
         for (int l = 0; l < H; l += 2)
             g.fill(x, y + l, x + W, y + l + 1, 0x24000000);

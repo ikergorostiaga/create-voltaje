@@ -139,7 +139,7 @@ for f in glob.glob(os.path.join(RES, 'data', '**', '*.json'), recursive=True):
     for ident in re.findall(r'"voltaje:([a-z0-9_/]+)"', txt):
         if '/' in ident:
             continue
-        if ident not in todos and ident not in entidades and 'worldgen' not in f and 'biome_modifier' not in f and not ident.startswith('mineral_litio'):
+        if ident not in todos and ident not in entidades and ident != 'central_nuclear' and 'worldgen' not in f and 'biome_modifier' not in f and not ident.startswith('mineral_litio'):
             err(f'{os.path.relpath(f, RES)} nombra voltaje:{ident}, que no existe')
 
 # escenas Ponder: estructura y traducciones

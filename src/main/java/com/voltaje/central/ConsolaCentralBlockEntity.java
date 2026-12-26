@@ -6,7 +6,9 @@ import com.voltaje.sonido.VoltajeSonidos;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -57,6 +59,27 @@ public class ConsolaCentralBlockEntity extends BlockEntity {
             if (p.distanceToSqr(worldPosition.getCenter()) < ALCANCE * ALCANCE)
                 p.displayClientMessage(Component.literal("REACTOR 3 EN MARCHA. ARGOS EN MARCHA.").withStyle(ChatFormatting.DARK_RED), true);
         return true;
+    }
+
+    /** Vuelve a montar a Argos ocho bloques detrás de la consola. Devuelve lo que falla, o null si ha salido bien. */
+    @Nullable
+    public String montar(ServerLevel s, Direction d) {
+        if (argos(s) != null)
+            return "Ya hay un Argos aquí";
+        ArgosEntity a = CentralRegistro.ARGOS.get().create(s);
+        if (a == null)
+            return "No se puede montar";
+        BlockPos p = worldPosition.relative(d, 8);
+        a.moveTo(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, d.getOpposite().toYRot(), 0);
+        if (!s.noCollision(a, a.getBoundingBox().inflate(1.5, 0, 1.5).move(0, 0.1, 0)))
+            return "Hace falta más sitio detrás de la consola";
+        a.setPersistenceRequired();
+        s.addFreshEntity(a);
+        vencido = false;
+        setChanged();
+        s.playSound(null, p, VoltajeSonidos.SUPERORDENADOR.get(), SoundSource.BLOCKS, 1.5f, 0.6f);
+        s.sendParticles(ParticleTypes.ELECTRIC_SPARK, a.getX(), a.getY() + 2, a.getZ(), 80, 1.5, 1.5, 1.5, 0.4);
+        return null;
     }
 
     /** Al caer Argos se apagan las alarmas. */

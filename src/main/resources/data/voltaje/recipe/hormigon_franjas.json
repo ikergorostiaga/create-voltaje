@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HHH",
+    "YNY",
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "voltaje:hormigon_central"
+    },
+    "Y": {
+      "item": "minecraft:yellow_dye"
+    },
+    "N": {
+      "item": "minecraft:black_dye"
+    }
+  },
+  "result": {
+    "id": "voltaje:hormigon_franjas",
+    "count": 6
+  }
+}

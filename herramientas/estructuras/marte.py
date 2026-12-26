@@ -27,13 +27,18 @@ def azar(*k):
 
 class Estructura:
     def __init__(self, nombre, ancho, alto, largo):
-        self.nombre, self.tam, self.b = nombre, (ancho, alto, largo), {}
+        self.nombre, self.tam, self.b, self.seres = nombre, (ancho, alto, largo), {}, []
 
     def pon(self, x, y, z, bloque, datos=None, **p):
         self.b[(x, y, z)] = (bloque if ':' in bloque else 'minecraft:' + bloque, {k: str(v).lower() for k, v in p.items()}, datos)
 
     def barril(self, x, y, z, botin=None, cara='up'):
         self.pon(x, y, z, 'barrel', {'id': 'minecraft:barrel', **({'LootTable': mio('chests/' + botin)} if botin else {})}, facing=cara, open=False)
+
+    def ser(self, tipo, x, y, z, giro=0.0, **mas):
+        """Un bicho que ya está ahí cuando aparece la estructura."""
+        self.seres.append({'pos': ('list', 6, [('double', float(x)), ('double', float(y)), ('double', float(z))]), 'blockPos': ('list', 3, [('int', int(x)), ('int', int(y)), ('int', int(z))]),
+                           'nbt': {'id': mio(tipo), 'PersistenceRequired': ('byte', 1), 'Rotation': ('list', 5, [('float', float(giro)), ('float', 0.0)]), **mas}})
 
     def es(self, x, y, z):
         return self.b.get((x, y, z), (None,))[0]
@@ -53,7 +58,7 @@ class Estructura:
         sal = os.path.join(DATA, MOD, 'structure')
         os.makedirs(sal, exist_ok=True)
         nbt.save(os.path.join(sal, self.nombre + '.nbt'), {'DataVersion': ('int', 3955), 'size': ('list', 3, [('int', t) for t in self.tam]),
-                                                          'palette': ('list', 10, paleta), 'blocks': ('list', 10, bloques), 'entities': ('list', 10, [])})
+                                                          'palette': ('list', 10, paleta), 'blocks': ('list', 10, bloques), 'entities': ('list', 10, self.seres)})
         print(self.nombre, len(bloques), 'bloques,', len(paleta), 'distintos')
 
 

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "APA",
+    "ALA",
+    "APA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "P": {
+      "item": "minecraft:redstone"
+    },
+    "L": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje:barrera_laser",
+    "count": 2
+  }
+}

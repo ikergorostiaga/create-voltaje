@@ -2,12 +2,19 @@ package com.voltaje.central;
 
 import com.mojang.serialization.MapCodec;
 import com.voltaje.VoltajeBlockEntityTypes;
+import com.voltaje.VoltajeItems;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -58,6 +65,20 @@ public class ConsolaCentralBlock extends HorizontalDirectionalBlock implements E
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
+    }
+
+    /** Con un Núcleo de Argos en la mano, la consola vuelve a montar a Argos para otra pelea. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!stack.is(VoltajeItems.NUCLEO_ARGOS.get()))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (level instanceof ServerLevel s && s.getBlockEntity(pos) instanceof ConsolaCentralBlockEntity c) {
+            String fallo = c.montar(s, state.getValue(FACING).getOpposite());
+            if (fallo == null)
+                stack.consume(1, player);
+            player.displayClientMessage(fallo == null ? Component.literal("ARGOS montado. Se enciende desde la pantalla").withStyle(ChatFormatting.GREEN) : Component.literal(fallo).withStyle(ChatFormatting.RED), true);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AYA",
+    "ARA",
+    "AYA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "Y": {
+      "item": "minecraft:yellow_dye"
+    },
+    "R": {
+      "item": "voltaje:residuo_nuclear"
+    }
+  },
+  "result": {
+    "id": "voltaje:bidon_residuos",
+    "count": 2
+  }
+}
