@@ -83,7 +83,7 @@ public class ConstructoraScreen extends AbstractContainerScreen<ConstructoraMenu
                 "Los drones empiezan (o paran) la obra", "En creativo no gastan materiales");
         boton(g, x + 88, y + 43, 82, c.quita() ? "Desmontar" : "Construir", c.quita() ? NARANJA : CIAN, hay, ConstructoraBlockEntity.MODO, false, mx, my,
                 "Construir: ponen el edificio del plano", "Desmontar: quitan el que ya está puesto y guardan los bloques");
-        casilla(g, x + 7, y + 58, "Quitar lo que estorbe", c.limpia(), ConstructoraBlockEntity.LIMPIAR, mx, my, "Pican los bloques normales que haya en medio", "Nunca tocan cofres ni máquinas");
+        casilla(g, x + 7, y + 58, "Quitar estorbos", c.limpia(), ConstructoraBlockEntity.LIMPIAR, mx, my, "Pican los bloques normales que haya en medio", "Nunca tocan cofres ni máquinas");
         casilla(g, x + 118, y + 58, "Ver", c.conHolograma(), ConstructoraBlockEntity.HOLOGRAMA, mx, my, "Enseñar el holograma del edificio");
         String[] n = { "Del", "Atr", "Izq", "Der", "Sub", "Baj" };
         int[] que = { ConstructoraBlockEntity.ADELANTE, ConstructoraBlockEntity.ATRAS, ConstructoraBlockEntity.IZQUIERDA, ConstructoraBlockEntity.DERECHA, ConstructoraBlockEntity.ARRIBA,

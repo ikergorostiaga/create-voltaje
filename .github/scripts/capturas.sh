@@ -256,11 +256,11 @@ for n in $LISTA; do
     inventario; for k in 0 1 2 3 4; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.7; foto "${N}_$k"; done; cerrar
   elif [ $n -eq 302 ]; then
     # el aviso de misión completada y el libro: el capítulo, una misión y otros capítulos
-    foto "$N"; xdotool key j; sleep 1.5; foto "${N}b"; xdotool mousemove 564 380 click 1; sleep 0.8; foto "${N}c"
+    foto "$N"; xdotool key j; sleep 1.5; foto "${N}b"; xdotool mousemove 501 336 click 1; sleep 0.8; foto "${N}c"
     for q in 1 2 3 4 5 6 7 8 9; do xdotool mousemove 180 $((70 + q * 40)) click 1; sleep 0.8; foto "${N}_$q"; done
     xdotool key Escape; sleep 1; foto "${N}d"
   elif [ $n -eq 303 ]; then
-    foto "$N"; xdotool key j; sleep 1.5; foto "${N}b"; xdotool mousemove 564 380 click 1; sleep 0.8; foto "${N}c"
+    foto "$N"; xdotool key j; sleep 1.5; foto "${N}b"; xdotool mousemove 639 336 click 1; sleep 0.8; foto "${N}c"
     for q in 1 2 3 4 5 6 7 8 9; do xdotool mousemove 180 $((70 + q * 40)) click 1; sleep 0.7; foto "${N}_$q"; done; xdotool key Escape; sleep 1; foto "${N}d"
   elif [ $n -eq 305 ]; then
     inventario; xdotool mousemove 497 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
