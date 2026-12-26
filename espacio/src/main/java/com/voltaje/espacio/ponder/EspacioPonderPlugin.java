@@ -44,11 +44,11 @@ public class EspacioPonderPlugin implements PonderPlugin {
                 EspacioBlocks.GUSANO_TUBO, EspacioBlocks.CORAL, EspacioBlocks.ALGA).addStoryBoard("generador_hidrotermal", EspacioPonderScenes::hidrotermal);
         h.forComponents(EspacioBlocks.BALIZA_SONAR, EspacioItems.VISOR, EspacioItems.ARPON, EspacioItems.ESENCIA, EspacioItems.TRIDENTE, EspacioItems.ESCAMA, EspacioItems.CORAZON_LEVIATAN)
                 .addStoryBoard("oceano_europa", EspacioPonderScenes::oceano);
+        h.forComponents(EspacioItems.NAVE_MINERA)
+                .addStoryBoard("nave_minera", EspacioPonderScenes::naveMinera);
         h.forComponents(EspacioItems.NAVE_MINERA, EspacioBlocks.ROCA_ASTEROIDE, EspacioBlocks.REGOLITO_ASTEROIDE, EspacioBlocks.HIERRO_METEORICO, EspacioBlocks.HIELO_COMETA, EspacioBlocks.MENA_PLATINO,
                 EspacioBlocks.MENA_IRIDIO, EspacioItems.PLATINO_BRUTO, EspacioItems.LINGOTE_PLATINO, EspacioItems.IRIDIO_BRUTO, EspacioItems.LINGOTE_IRIDIO, EspacioItems.COHETE_MARCIANO)
                 .addStoryBoard("cinturon", EspacioPonderScenes::cinturon);
-        h.forComponents(EspacioItems.NAVE_MINERA)
-                .addStoryBoard("nave_minera", EspacioPonderScenes::naveMinera);
         h.forComponents(EspacioBlocks.TERRAFORMADOR)
                 .addStoryBoard("terraformador", EspacioPonderScenes::terraformador);
         h.forComponents(EspacioBlocks.PORTAL)

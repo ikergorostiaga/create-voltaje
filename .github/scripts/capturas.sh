@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -54,9 +54,16 @@ case $PARTE in
   europa) PRIMERA=306; LISTA="$(seq 306 318)" ;;
   batiscafo) PRIMERA=319; LISTA="$(seq 319 324)" ;;
   ponder_europa) PRIMERA=325; LISTA=325 ;;
+  # lo de Espacio 0.7: el cinturón con su nave y sus drones; Marte verde; el portal estelar; y sus escenas de Ponder
+  cinturon) PRIMERA=326; LISTA="$(seq 326 334)" ;;
+  terraformador) PRIMERA=337; LISTA="$(seq 337 342)" ;;
+  portal) PRIMERA=343; LISTA="$(seq 343 348)" ;;
+  ponder_cinturon) PRIMERA=350; LISTA=350 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
+# solo para sus fotos hace falta esperar a que el terraformador lo ponga todo verde
+[ $PARTE = terraformador ] || [ $ESCENA != escena-cinturon ] || sed -i 's/^tick sprint.*//; s/montado 28200t/montado 40t/' $RUN/world/datapacks/$ESCENA/data/escena/function/montar.mcfunction
 # 1. un servidor hace el mundo
 ./gradlew :$MODULO:runServer --no-daemon > servidor.log 2>&1 &
 for i in $(seq 1 120); do grep -q 'MONTADO' servidor.log && break; sleep 5; done
@@ -127,7 +134,7 @@ for n in $LISTA; do
   T=60; [ $n -eq 20 ] && T=240
   esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
-  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320) ;; *) sleep 3 ;; esac
+  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320|327|328|329|331|338|341|342|346|347) ;; *) sleep 3 ;; esac
   if [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara
     foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
@@ -179,6 +186,38 @@ for n in $LISTA; do
     for k in $(seq 0 8); do
       inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
       for t in 1 2 3 4 5 6 7 8; do sleep 3.2; foto "119_ponder${k}_$t"; done
+    done
+  elif [ $n -eq 326 ] || [ $n -eq 337 ]; then
+    sleep 13; foto "$N"
+  elif [ $n -eq 327 ] || [ $n -eq 338 ] || [ $n -eq 342 ]; then
+    rafaga 10 1.1
+  elif [ $n -eq 328 ] || [ $n -eq 329 ]; then
+    sleep 3; rafaga 9 1.2
+  elif [ $n -eq 330 ]; then
+    # la nave: por dentro, disparando, y por fuera
+    foto "$N"; xdotool keydown w; sleep 1.2; xdotool keyup w; sleep 1; foto "${N}b"; xdotool mousedown 1; rafaga 10 0.4; xdotool keydown w; sleep 1; xdotool keyup w; rafaga2 4 0.4
+    xdotool key F5; sleep 0.8; for q in 1 2 3 4; do sleep 0.35; foto "${N}_f$q"; done; xdotool mouseup 1; xdotool key F5; sleep 0.8; foto "${N}c"; xdotool key F5; sleep 0.5
+  elif [ $n -eq 331 ]; then
+    rafaga 16 0.5; xdotool key F5; sleep 0.6; for q in 1 2 3 4 5 6; do sleep 0.5; foto "${N}_f$q"; done; xdotool key F5; sleep 0.4; xdotool key F5
+  elif [ $n -eq 334 ]; then
+    inventario; for k in 0 1 2 3 4 5 6 7 8; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
+  elif [ $n -eq 339 ]; then
+    foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; cerrar
+  elif [ $n -eq 341 ]; then
+    sleep 3; rafaga 16 1.4
+  elif [ $n -eq 343 ]; then
+    # se elige Marte (el segundo de la lista) y se abre: los cierres, la ola y el agua
+    sleep 9; foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; xdotool mousemove 550 314; sleep 0.4; xdotool click 1; sleep 0.8; foto "${N}c"; xdotool mousemove 530 538; sleep 0.4; xdotool click 1; sleep 1; foto "${N}d"; cerrar
+  elif [ $n -eq 344 ]; then
+    foto "$N"; rafaga 60 0.2
+  elif [ $n -eq 346 ]; then
+    foto "$N"; xdotool keydown w; rafaga 12 0.35; xdotool keyup w; sleep 6; foto "${N}b"; for q in 1 2 3 4 5; do xdotool mousemove_relative 250 0; sleep 0.5; foto "${N}_g$q"; done
+  elif [ $n -eq 347 ]; then
+    rafaga 44 0.3
+  elif [ $n -eq 350 ]; then
+    for k in 0 1 2 3; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 32); do sleep 1.9; foto "350_ponder${k}_$t"; done
     done
   elif [ $n -eq 276 ]; then
     foto "$N"; rafaga 5 2.5
