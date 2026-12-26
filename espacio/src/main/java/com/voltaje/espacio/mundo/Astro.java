@@ -3,6 +3,7 @@ package com.voltaje.espacio.mundo;
 import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.clima.Ambiente;
+import com.voltaje.espacio.europa.Europa;
 import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.marte.Marte;
 import com.voltaje.espacio.marte.TormentaMarciana;
@@ -17,7 +18,8 @@ public enum Astro implements Ambiente.Mundo {
     TIERRA("la Tierra", Level.OVERWORLD, true, 1, 1, 0),
     LUNA("la Luna", Luna.MUNDO, false, 0.17, 1.3f, 5_000),
     MARTE("Marte", Marte.MUNDO, false, 0.38, 0.45f, 15_000),
-    ORBITA("la órbita", Orbita.MUNDO, false, 0, 1.25f, 2_500);
+    ORBITA("la órbita", Orbita.MUNDO, false, 0, 1.25f, 2_500),
+    EUROPA("Europa", Europa.MUNDO, false, 0.13, 0.12f, 20_000);
 
     public final String nombre;
     public final ResourceKey<Level> mundo;

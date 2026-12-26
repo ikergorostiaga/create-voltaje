@@ -2,6 +2,7 @@ package com.voltaje.espacio.client;
 
 import com.voltaje.espacio.AparatoBlockEntity;
 import com.voltaje.espacio.EspacioItems;
+import com.voltaje.espacio.europa.GeneradorHidrotermalBlockEntity;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
@@ -48,6 +49,7 @@ public class AparatoScreen extends PantallaEspacial {
             case GeneradorOxigenoBlockEntity o -> 158;
             case HuertoBlockEntity h -> 150;
             case GeneradorGravedadBlockEntity g -> 152;
+            case GeneradorHidrotermalBlockEntity h -> 104;
             case null, default -> 132;
         };
     }
@@ -75,6 +77,7 @@ public class AparatoScreen extends PantallaEspacial {
             case HuertoBlockEntity h -> huerto(g, x, y, h);
             case GeneradorGravedadBlockEntity v -> gravedad(g, x, y, v);
             case GeneradorHelioBlockEntity h -> helio(g, x, y, h);
+            case GeneradorHidrotermalBlockEntity h -> hidrotermal(g, x, y, h);
             default -> {
             }
         }
@@ -141,6 +144,13 @@ public class AparatoScreen extends PantallaEspacial {
         g.drawString(font, "Clic derecho con ellos, o una tolva", x + 32, y + 76, 0xFF6C7884, false);
         g.drawString(font, h.enMarcha() ? "Genera " + num(GeneradorHelioBlockEntity.FE) + " FE/t" : "Sin cristales, o la batería está llena", x + 8, y + 94, h.enMarcha() ? 0xFF6FE08A : 0xFFFFB84A, false);
         g.drawString(font, "Cada cristal: " + num(GeneradorHelioBlockEntity.FE * GeneradorHelioBlockEntity.DURA) + " FE", x + 8, y + 108, GRIS, false);
+    }
+
+    private void hidrotermal(GuiGraphics g, int x, int y, GeneradorHidrotermalBlockEntity h) {
+        boolean sitio = h.enFumarola(), agua = h.conAgua();
+        g.drawString(font, sitio ? "Encima de una fumarola" : "Tiene que ir encima de una fumarola", x + 8, y + 46, sitio ? VERDE : NARANJA, false);
+        g.drawString(font, agua ? "Rodeado de agua fría" : "En seco da la cuarta parte: ponle agua al lado", x + 8, y + 60, agua ? VERDE : NARANJA, false);
+        g.drawString(font, h.enMarcha() ? "Genera " + num(h.da()) + " FE/t" : sitio && !h.parada() ? "La batería está llena" : "No genera nada", x + 8, y + 80, h.enMarcha() ? 0xFFFFFFFF : GRIS, false);
     }
 
     private void huerto(GuiGraphics g, int x, int y, HuertoBlockEntity h) {

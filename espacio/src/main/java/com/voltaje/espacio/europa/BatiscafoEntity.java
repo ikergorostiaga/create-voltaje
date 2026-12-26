@@ -504,7 +504,7 @@ public class BatiscafoEntity extends Entity implements IEnergyStorage {
             return;
         }
         lado = -lado;
-        Vec3 mira = p.getLookAngle(), desde = position().add(new Vec3(1.15 * lado, 0.55, 1.1).yRot(-getYRot() * Mth.DEG_TO_RAD));
+        Vec3 mira = p.getLookAngle(), desde = position().add(new Vec3(1.2 * lado, 0.95, 1.4).yRot(-getYRot() * Mth.DEG_TO_RAD));
         // que se cruce con lo que mira, no que vaya en paralelo
         Vec3 fin = p.getEyePosition().add(mira.scale(40));
         ArponEntity a = new ArponEntity(EspacioRegistro.ARPON.get(), server);

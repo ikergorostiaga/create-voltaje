@@ -18,6 +18,14 @@ import com.voltaje.espacio.carga.RegistroCarga;
 import com.voltaje.espacio.carga.TorreCargaMenu;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.cohete.CoheteMarcianoEntity;
+import com.voltaje.espacio.europa.ArponEntity;
+import com.voltaje.espacio.europa.BatiscafoEntity;
+import com.voltaje.espacio.europa.FondoEuropaFeature;
+import com.voltaje.espacio.europa.GeiserFeature;
+import com.voltaje.espacio.europa.LeviatanEntity;
+import com.voltaje.espacio.europa.MedusaEntity;
+import com.voltaje.espacio.europa.RapeEntity;
+import com.voltaje.espacio.europa.SueloEuropa;
 import com.voltaje.espacio.luna.MeteoritoLunarEntity;
 import com.voltaje.espacio.luna.SueloLunar;
 import com.voltaje.espacio.marte.SueloMarciano;
@@ -34,6 +42,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.animal.Squid;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -70,6 +79,7 @@ public class EspacioRegistro {
     static {
         TERRENOS.register("suelo_lunar", () -> SueloLunar.MAPA);
         TERRENOS.register("suelo_marciano", () -> SueloMarciano.MAPA);
+        TERRENOS.register("suelo_europa", () -> SueloEuropa.MAPA);
     }
 
     // ---------------------------------------------------------------- componentes, armadura y partículas
@@ -88,6 +98,13 @@ public class EspacioRegistro {
     /** Si una pieza del traje va reforzada con wolframio. */
     public static final Supplier<DataComponentType<Boolean>> BLINDADO = COMPONENTES.registerComponentType("blindado",
             b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+
+    /** Si el casco lleva montado el visor abisal. */
+    public static final Supplier<DataComponentType<Boolean>> VISOR = COMPONENTES.registerComponentType("visor",
+            b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+    /** Lo que le falta al casco de un batiscafo guardado, de 0 (entero) a 100. */
+    public static final Supplier<DataComponentType<Integer>> CASCO_ROTO = COMPONENTES.registerComponentType("casco_roto",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> TRAJE = ARMADURAS.register("espacial", () -> {
         EnumMap<ArmorItem.Type, Integer> defensa = new EnumMap<>(ArmorItem.Type.class);
@@ -165,6 +182,26 @@ public class EspacioRegistro {
     public static final DeferredHolder<EntityType<?>, EntityType<AcidoEntity>> ACIDO = ENTIDADES.register("acido_selenita",
             () -> EntityType.Builder.<AcidoEntity>of(AcidoEntity::new, MobCategory.MISC).sized(0.4f, 0.4f).clientTrackingRange(6).updateInterval(2).build("acido_selenita"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<BatiscafoEntity>> BATISCAFO = ENTIDADES.register("batiscafo",
+            () -> EntityType.Builder.<BatiscafoEntity>of(BatiscafoEntity::new, MobCategory.MISC)
+                    .sized(2.6f, 2.5f)
+                    .clientTrackingRange(12)
+                    .updateInterval(2)
+                    .fireImmune()
+                    .build("batiscafo"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ArponEntity>> ARPON = ENTIDADES.register("arpon",
+            () -> EntityType.Builder.<ArponEntity>of(ArponEntity::new, MobCategory.MISC).sized(0.4f, 0.4f).clientTrackingRange(8).updateInterval(1).build("arpon"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MedusaEntity>> MEDUSA = ENTIDADES.register("medusa_europa",
+            () -> EntityType.Builder.<MedusaEntity>of(MedusaEntity::new, MobCategory.WATER_CREATURE).sized(1, 1.3f).eyeHeight(0.7f).clientTrackingRange(8).build("medusa_europa"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<RapeEntity>> RAPE = ENTIDADES.register("rape_abisal",
+            () -> EntityType.Builder.<RapeEntity>of(RapeEntity::new, MobCategory.MONSTER).sized(1.1f, 1.05f).eyeHeight(0.6f).clientTrackingRange(8).build("rape_abisal"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<LeviatanEntity>> LEVIATAN = ENTIDADES.register("leviatan",
+            () -> EntityType.Builder.<LeviatanEntity>of(LeviatanEntity::new, MobCategory.MONSTER).sized(2.4f, 2).eyeHeight(1.2f).clientTrackingRange(16).updateInterval(1).fireImmune().build("leviatan"));
+
     // ---------------------------------------------------------------- sonidos
 
     public static final Supplier<SoundEvent> SON_DESPEGUE = sonido("despegue");
@@ -187,6 +224,15 @@ public class EspacioRegistro {
     public static final Supplier<SoundEvent> SON_GRAVITON = sonido("rayo_gravedad");
     public static final Supplier<SoundEvent> SON_LANZAR = sonido("lanzar_gravedad");
 
+    public static final Supplier<SoundEvent> SON_GEISER = sonido("geiser");
+    public static final Supplier<SoundEvent> SON_BATISCAFO = sonido("batiscafo");
+    public static final Supplier<SoundEvent> SON_SONAR = sonido("sonar");
+    public static final Supplier<SoundEvent> SON_ARPON = sonido("arpon");
+    public static final Supplier<SoundEvent> SON_CALAMBRE = sonido("calambre");
+    public static final Supplier<SoundEvent> SON_RAPE = sonido("rape");
+    public static final Supplier<SoundEvent> SON_LEVIATAN = sonido("leviatan");
+    public static final Supplier<SoundEvent> SON_LEVIATAN_CARGA = sonido("leviatan_carga");
+
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre, () -> SoundEvent.createVariableRangeEvent(VoltajeEspacio.rl(nombre)));
     }
@@ -206,10 +252,15 @@ public class EspacioRegistro {
             e.put(LARVA.get(), LarvaEntity.atributos().build());
             e.put(SELENITA.get(), SelenitaEntity.atributos().build());
             e.put(REINA.get(), ReinaEntity.atributos().build());
+            e.put(MEDUSA.get(), Squid.createAttributes().build());
+            e.put(RAPE.get(), RapeEntity.atributos().build());
+            e.put(LEVIATAN.get(), LeviatanEntity.atributos().build());
         });
         bus.addListener((RegisterSpawnPlacementsEvent e) -> {
             e.register(LARVA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SelenitaEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
             e.register(SELENITA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SelenitaEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            e.register(MEDUSA.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MedusaEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            e.register(RAPE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RapeEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         });
         bus.addListener((RegisterTicketControllersEvent e) -> e.register(RegistroCarga.CONTROLADOR));
         bus.addListener(EspacioRegistro::capacidades);
@@ -217,6 +268,9 @@ public class EspacioRegistro {
 
     /** El nido de las cuevas de la Luna. */
     public static final Supplier<Feature<NoneFeatureConfiguration>> NIDO = RASGOS.register("nido_selenita", () -> new NidoFeature(NoneFeatureConfiguration.CODEC));
+    /** Los géiseres del hielo de Europa y la vida del fondo de su mar. */
+    public static final Supplier<Feature<NoneFeatureConfiguration>> GEISER = RASGOS.register("geiser", () -> new GeiserFeature(NoneFeatureConfiguration.CODEC));
+    public static final Supplier<Feature<NoneFeatureConfiguration>> FONDO = RASGOS.register("fondo_europa", () -> new FondoEuropaFeature(NoneFeatureConfiguration.CODEC));
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, tipo, (be, cara) -> be.getEnergyStorage());
@@ -228,6 +282,7 @@ public class EspacioRegistro {
         energia(event, EspacioBlockEntities.GENERADOR_GRAVEDAD.get());
         energia(event, EspacioBlockEntities.GENERADOR_HELIO.get());
         energia(event, EspacioBlockEntities.HUERTO.get());
+        energia(event, EspacioBlockEntities.GENERADOR_HIDROTERMAL.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.HUERTO.get(), (be, cara) -> be.objetos());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EspacioBlockEntities.GENERADOR_OXIGENO.get(), (be, cara) -> be.fluidos());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.GENERADOR_OXIGENO.get(), (be, cara) -> be.objetos());
@@ -239,6 +294,7 @@ public class EspacioRegistro {
         energia(event, EspacioBlockEntities.TORRE_CARGA.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.TORRE_CARGA.get(), (be, cara) -> be.objetos());
         event.registerEntity(Capabilities.EnergyStorage.ENTITY, ROVER.get(), (rover, lado) -> rover);
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, BATISCAFO.get(), (batiscafo, lado) -> batiscafo);
         // los objetos que se cargan: el rover guardado, y la mochila si lleva propulsores
         event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
                 EspacioItems.ROVER.get().getCapacidad(), EspacioItems.ROVER.get().getMaxTransferencia(), 0), EspacioItems.ROVER.get());
@@ -246,5 +302,9 @@ public class EspacioRegistro {
                 Propulsores.CAPACIDAD, Propulsores.ENTRADA, 0) : null, EspacioItems.PECHERA.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
                 EspacioItems.PISTOLA_GRAVEDAD.get().getCapacidad(), EspacioItems.PISTOLA_GRAVEDAD.get().getMaxTransferencia(), 0), EspacioItems.PISTOLA_GRAVEDAD.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
+                EspacioItems.BATISCAFO.get().getCapacidad(), EspacioItems.BATISCAFO.get().getMaxTransferencia(), 0), EspacioItems.BATISCAFO.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
+                EspacioItems.ARPON.get().getCapacidad(), EspacioItems.ARPON.get().getMaxTransferencia(), 0), EspacioItems.ARPON.get());
     }
 }

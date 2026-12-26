@@ -1,0 +1,17 @@
+{
+  "parent": "voltaje_espacio:block/gusano_tubo_punta",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    }
+  }
+}

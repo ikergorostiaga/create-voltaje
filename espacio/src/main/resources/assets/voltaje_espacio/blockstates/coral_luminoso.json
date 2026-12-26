@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/coral_luminoso"
+      },
+      {
+        "model": "voltaje_espacio:block/coral_luminoso",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/coral_luminoso_1"
+      },
+      {
+        "model": "voltaje_espacio:block/coral_luminoso_1",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/coral_luminoso_2"
+      },
+      {
+        "model": "voltaje_espacio:block/coral_luminoso_2",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/coral_luminoso_3"
+      },
+      {
+        "model": "voltaje_espacio:block/coral_luminoso_3",
+        "y": 90
+      }
+    ]
+  }
+}

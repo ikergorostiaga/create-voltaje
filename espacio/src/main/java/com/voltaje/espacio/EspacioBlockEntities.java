@@ -5,6 +5,8 @@ import com.voltaje.espacio.alien.CapulloBlockEntity;
 import com.voltaje.espacio.bandera.BanderaBlockEntity;
 import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.esclusa.CompuertaBlockEntity;
+import com.voltaje.espacio.europa.GeiserBlockEntity;
+import com.voltaje.espacio.europa.GeneradorHidrotermalBlockEntity;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
@@ -58,6 +60,17 @@ public class EspacioBlockEntities {
             .blockEntity("capullo_real", CapulloBlockEntity::new)
             .validBlocks(EspacioBlocks.CAPULLO)
             .renderer(() -> com.voltaje.espacio.client.CapulloRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<GeneradorHidrotermalBlockEntity> GENERADOR_HIDROTERMAL = VoltajeEspacio.REGISTRATE
+            .blockEntity("generador_hidrotermal", GeneradorHidrotermalBlockEntity::new)
+            .validBlocks(EspacioBlocks.GENERADOR_HIDROTERMAL)
+            .renderer(() -> com.voltaje.espacio.client.HidrotermalRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<GeiserBlockEntity> GEISER = VoltajeEspacio.REGISTRATE
+            .blockEntity("geiser", GeiserBlockEntity::new)
+            .validBlocks(EspacioBlocks.GEISER)
             .register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

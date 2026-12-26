@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "punta=true": [
+      {
+        "model": "voltaje_espacio:block/gusano_tubo_punta"
+      },
+      {
+        "model": "voltaje_espacio:block/gusano_tubo_punta",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/gusano_tubo_punta",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/gusano_tubo_punta",
+        "y": 270
+      }
+    ],
+    "punta=false": [
+      {
+        "model": "voltaje_espacio:block/gusano_tubo"
+      },
+      {
+        "model": "voltaje_espacio:block/gusano_tubo",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/gusano_tubo",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/gusano_tubo",
+        "y": 270
+      }
+    ]
+  }
+}

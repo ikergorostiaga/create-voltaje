@@ -1,0 +1,44 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/hielo_europeo",
+        "weight": 6
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_europeo",
+        "weight": 6,
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_europeo",
+        "weight": 6,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_europeo",
+        "weight": 6,
+        "y": 270
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_europeo_1",
+        "weight": 3
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_europeo_1",
+        "weight": 3,
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_europeo_1",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/hielo_europeo_1",
+        "weight": 3,
+        "y": 270
+      }
+    ]
+  }
+}

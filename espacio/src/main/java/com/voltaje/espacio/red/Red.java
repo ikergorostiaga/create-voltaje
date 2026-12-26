@@ -4,6 +4,7 @@ import com.voltaje.espacio.Ajustable;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
+import com.voltaje.espacio.europa.BatiscafoEntity;
 import com.voltaje.espacio.marte.TormentaMarciana;
 import com.voltaje.espacio.pistola.Agarre;
 
@@ -13,6 +14,8 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -90,10 +93,46 @@ public final class Red {
         }
     }
 
+    private static final StreamCodec<io.netty.buffer.ByteBuf, Vec3> VECTOR = ByteBufCodecs.VECTOR3F.map(Vec3::new, Vec3::toVector3f);
+
+    /** El piloto del batiscafo dispara o funde el hielo que le estorba. */
+    public record Batiscafo(int cual, int que, Vec3 hacia) implements CustomPacketPayload {
+        public static final Type<Batiscafo> TYPE = new Type<>(VoltajeEspacio.rl("batiscafo"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Batiscafo> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Batiscafo::cual, ByteBufCodecs.VAR_INT, Batiscafo::que, VECTOR, Batiscafo::hacia, Batiscafo::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Un empujón al vehículo que lleva este jugador: como lo mueve su juego, hay que mandárselo. */
+    public record Empuja(Vec3 hacia) implements CustomPacketPayload {
+        public static final Type<Empuja> TYPE = new Type<>(VoltajeEspacio.rl("empuja"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Empuja> CODEC = StreamCodec.composite(VECTOR, Empuja::hacia, Empuja::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public static void empujar(ServerPlayer p, Vec3 hacia) {
+        PacketDistributor.sendToPlayer(p, new Empuja(hacia));
+    }
+
     public static void registrar(RegisterPayloadHandlersEvent event) {
-        event.registrar("3").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar)
+        event.registrar("4").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar)
                 .playToServer(Despegue.TYPE, Despegue.CODEC, Red::despegar).playToServer(Nombre.TYPE, Nombre.CODEC, Red::nombrar)
                 .playToServer(Lanzar.TYPE, Lanzar.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> Agarre.lanzar((ServerPlayer) ctx.player())))
+                .playToServer(Batiscafo.TYPE, Batiscafo.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player().getVehicle() instanceof BatiscafoEntity b && b.getId() == msg.cual())
+                        b.pedir((ServerPlayer) ctx.player(), msg.que(), msg.hacia());
+                }))
+                .playToClient(Empuja.TYPE, Empuja.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player().getVehicle() != null)
+                        ctx.player().getVehicle().push(msg.hacia().x, msg.hacia().y, msg.hacia().z);
+                }))
                 .playToClient(Rayo.TYPE, Rayo.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> com.voltaje.espacio.client.RayoGravedad.ver(msg.jugador(), msg.cosa())))
                 .playToClient(Tormenta.TYPE, Tormenta.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> TormentaMarciana.ver(msg.fuerza(), msg.rumbo())));
     }

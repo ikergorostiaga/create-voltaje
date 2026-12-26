@@ -1,0 +1,44 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/escarcha_europea",
+        "weight": 5
+      },
+      {
+        "model": "voltaje_espacio:block/escarcha_europea",
+        "weight": 5,
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/escarcha_europea",
+        "weight": 5,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/escarcha_europea",
+        "weight": 5,
+        "y": 270
+      },
+      {
+        "model": "voltaje_espacio:block/escarcha_europea_1",
+        "weight": 4
+      },
+      {
+        "model": "voltaje_espacio:block/escarcha_europea_1",
+        "weight": 4,
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/escarcha_europea_1",
+        "weight": 4,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/escarcha_europea_1",
+        "weight": 4,
+        "y": 270
+      }
+    ]
+  }
+}

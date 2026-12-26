@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "punta=true": [
+      {
+        "model": "voltaje_espacio:block/alga_luminosa_punta"
+      },
+      {
+        "model": "voltaje_espacio:block/alga_luminosa_punta",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/alga_luminosa_punta",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/alga_luminosa_punta",
+        "y": 270
+      }
+    ],
+    "punta=false": [
+      {
+        "model": "voltaje_espacio:block/alga_luminosa"
+      },
+      {
+        "model": "voltaje_espacio:block/alga_luminosa",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/alga_luminosa",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/alga_luminosa",
+        "y": 270
+      }
+    ]
+  }
+}

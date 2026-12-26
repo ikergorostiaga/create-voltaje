@@ -2,11 +2,14 @@ package com.voltaje.espacio.europa;
 
 import com.voltaje.espacio.VoltajeEspacio;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 /** La dimensión de Europa: una luna de Júpiter con el suelo de hielo y, debajo, un océano a oscuras. */
 public final class Europa {
@@ -28,5 +31,24 @@ public final class Europa {
     /** Los bloques de océano que hay por encima, sin contar el hielo. Fuera del agua de Europa, 0. */
     public static double hondura(Level level, double y) {
         return es(level) ? Math.max(0, HIELO - y) : 0;
+    }
+
+    /** El hielo firme más cercano, para no dejar el cohete en una grieta ni en el agua. */
+    public static BlockPos posadero(ServerLevel europa, int x, int z) {
+        var gen = europa.getChunkSource().getGenerator();
+        var azar = europa.getChunkSource().randomState();
+        for (int anillo = 0; anillo <= 8; anillo++)
+            for (int i = 0; i < Math.max(1, anillo * 8); i++) {
+                double a = Math.PI * 2 * i / Math.max(1, anillo * 8);
+                int cx = x + (int) Math.round(Math.cos(a) * anillo * 12), cz = z + (int) Math.round(Math.sin(a) * anillo * 12), bajo = 999, alto = -999;
+                for (int[] d : new int[][] { { 0, 0 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 } }) {
+                    int h = gen.getBaseHeight(cx + d[0], cz + d[1], Heightmap.Types.OCEAN_FLOOR_WG, europa, azar);
+                    bajo = Math.min(bajo, h);
+                    alto = Math.max(alto, h);
+                }
+                if (bajo > MAR + 3 && alto - bajo <= 3)
+                    return new BlockPos(cx, bajo, cz);
+            }
+        return new BlockPos(x, MAR, z);
     }
 }

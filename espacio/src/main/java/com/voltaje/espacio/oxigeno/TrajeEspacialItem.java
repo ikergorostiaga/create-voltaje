@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.espacio.EspacioRegistro;
+import com.voltaje.espacio.europa.Presion;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.propulsores.Propulsores;
 import com.voltaje.item.ObjetoConEnergia;
@@ -97,7 +98,9 @@ public class TrajeEspacialItem extends ArmorItem {
             t.add(Component.literal("Propulsores: " + ObjetoConEnergia.energia(s) + " / " + Propulsores.CAPACIDAD + " FE").withStyle(ChatFormatting.GOLD));
         if (blindado(s))
             t.add(Component.literal("Blindado con wolframio: protege como la netherita").withStyle(ChatFormatting.LIGHT_PURPLE));
-        t.add(Component.literal("Con las cuatro piezas respiras en la Luna, en Marte y debajo del agua").withStyle(ChatFormatting.GRAY));
+        if (Presion.visor(s))
+            t.add(Component.literal("Visor abisal: ves debajo del agua y aguantas cualquier presión").withStyle(ChatFormatting.AQUA));
+        t.add(Component.literal("Con las cuatro piezas respiras en la Luna, en Marte, en Europa y debajo del agua").withStyle(ChatFormatting.GRAY));
         if (!blindado(s))
             t.add(Component.literal("Se blinda en una mesa de herrería con olivino y wolframio").withStyle(ChatFormatting.DARK_GRAY));
         if (mochila())

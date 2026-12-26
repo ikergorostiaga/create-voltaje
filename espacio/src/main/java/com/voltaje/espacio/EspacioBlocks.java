@@ -8,6 +8,11 @@ import com.voltaje.espacio.alien.HuevoBlock;
 import com.voltaje.espacio.bandera.BanderaBlock;
 import com.voltaje.espacio.carga.TorreCargaBlock;
 import com.voltaje.espacio.esclusa.CompuertaBlock;
+import com.voltaje.espacio.europa.BalizaSonarBlock;
+import com.voltaje.espacio.europa.FumarolaBlock;
+import com.voltaje.espacio.europa.GeiserBlock;
+import com.voltaje.espacio.europa.GeneradorHidrotermalBlockEntity;
+import com.voltaje.espacio.europa.PlantaAbisalBlock;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
@@ -69,7 +74,43 @@ public class EspacioBlocks {
             .properties(p -> p.mapColor(MapColor.SNOW).strength(0.7f).friction(0.97f).sound(SoundType.GLASS))
             .item().build().register();
 
+    // ---------------------------------------------------------------- el hielo, el mar y el fondo de Europa
+
+    public static final BlockEntry<Block> HIELO_EUROPEO = hielo("hielo_europeo", MapColor.ICE);
+    /** El de las grietas, manchado por las sales que suben del océano. */
+    public static final BlockEntry<Block> HIELO_ROJIZO = hielo("hielo_rojizo", MapColor.TERRACOTTA_PINK);
+    public static final BlockEntry<Block> ESCARCHA = VoltajeEspacio.REGISTRATE
+            .block("escarcha_europea", Block::new)
+            .properties(p -> p.mapColor(MapColor.SNOW).strength(0.4f).sound(SoundType.SNOW)).item().build().register();
+    public static final BlockEntry<GeiserBlock> GEISER = VoltajeEspacio.REGISTRATE
+            .block("geiser", GeiserBlock::new)
+            .properties(p -> p.mapColor(MapColor.ICE).strength(1.2f).sound(SoundType.GLASS)).item().build().register();
+    public static final BlockEntry<Block> ROCA_EUROPEA = piedra("roca_europea", MapColor.COLOR_GRAY, 1.8f, 6);
+    public static final BlockEntry<Block> LADRILLOS_EUROPEOS = piedra("ladrillos_europeos", MapColor.COLOR_GRAY, 2, 7);
+    public static final BlockEntry<StairBlock> ESCALERAS_EUROPEAS = VoltajeEspacio.REGISTRATE
+            .block("escaleras_ladrillos_europeos", p -> new StairBlock(LADRILLOS_EUROPEOS.getDefaultState(), p))
+            .properties(p -> roca(p, MapColor.COLOR_GRAY, 2, 7)).item().build().register();
+    public static final BlockEntry<SlabBlock> LOSA_EUROPEA = VoltajeEspacio.REGISTRATE
+            .block("losa_ladrillos_europeos", SlabBlock::new)
+            .properties(p -> roca(p, MapColor.COLOR_GRAY, 2, 7)).item().build().register();
+    public static final BlockEntry<Block> SEDIMENTO = VoltajeEspacio.REGISTRATE
+            .block("sedimento_abisal", Block::new)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).strength(0.6f).sound(SoundType.MUD)).item().build().register();
+    /** Las bolas de metal que crecen en el barro del fondo: al romperlas dan de todo. */
+    public static final BlockEntry<Block> NODULO = piedra("nodulo_metalico", MapColor.TERRACOTTA_BROWN, 2.5f, 5);
+    public static final BlockEntry<Block> ROCA_FUMAROLA = piedra("roca_fumarola", MapColor.COLOR_BROWN, 1.6f, 6);
+    public static final BlockEntry<FumarolaBlock> FUMAROLA = VoltajeEspacio.REGISTRATE
+            .block("fumarola", FumarolaBlock::new)
+            .properties(p -> roca(p, MapColor.COLOR_ORANGE, 2.5f, 9).lightLevel(st -> 11)).item().build().register();
+    public static final BlockEntry<PlantaAbisalBlock> GUSANO_TUBO = planta("gusano_tubo", MapColor.COLOR_RED, true, 0, 4);
+    public static final BlockEntry<PlantaAbisalBlock> CORAL = planta("coral_luminoso", MapColor.COLOR_PINK, false, 10, 10);
+    public static final BlockEntry<PlantaAbisalBlock> ALGA = planta("alga_luminosa", MapColor.COLOR_CYAN, true, 6, 12);
+
     // ---------------------------------------------------------------- minerales
+
+    public static final BlockEntry<Block> MENA_CRISTAL = VoltajeEspacio.REGISTRATE
+            .block("mena_cristal_abisal", Block::new)
+            .properties(p -> roca(p, MapColor.COLOR_GRAY, 3.5f, 6).lightLevel(st -> 6)).item().build().register();
 
     public static final BlockEntry<Block> MENA_TITANIO = piedra("mena_titanio", MapColor.STONE, 3.5f, 5);
     public static final BlockEntry<Block> MENA_HIERRO = piedra("mena_hierro_lunar", MapColor.STONE, 3, 4);
@@ -119,6 +160,15 @@ public class EspacioBlocks {
 
     public static final BlockEntry<AparatoBlock<HuertoBlockEntity>> HUERTO = aparato("huerto_espacial", HuertoBlockEntity.class,
             () -> EspacioBlockEntities.HUERTO.get(), 12);
+    public static final BlockEntry<AparatoBlock<GeneradorHidrotermalBlockEntity>> GENERADOR_HIDROTERMAL = aparato("generador_hidrotermal", GeneradorHidrotermalBlockEntity.class,
+            () -> EspacioBlockEntities.GENERADOR_HIDROTERMAL.get(), 10);
+    public static final BlockEntry<BalizaSonarBlock> BALIZA_SONAR = VoltajeEspacio.REGISTRATE
+            .block("baliza_sonar", BalizaSonarBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE).strength(3, 12).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()
+                    .lightLevel(st -> st.getValue(BalizaSonarBlock.PITIDOS) > 0 ? 14 : 6)).item().build().register();
+    public static final BlockEntry<Block> LAMPARA_ABISAL = VoltajeEspacio.REGISTRATE
+            .block("lampara_abisal", Block::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_CYAN).strength(1, 4).sound(SoundType.GLASS).lightLevel(st -> 15)).item().build().register();
     public static final BlockEntry<CompuertaBlock> COMPUERTA = VoltajeEspacio.REGISTRATE
             .block("compuerta_esclusa", p -> new CompuertaBlock(p, () -> EspacioBlockEntities.COMPUERTA.get()))
             .properties(p -> p.mapColor(MapColor.SNOW).strength(4, 16).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK)
@@ -168,6 +218,19 @@ public class EspacioBlocks {
     private static BlockEntry<Block> polvo(String nombre, MapColor color) {
         return VoltajeEspacio.REGISTRATE.block(nombre, Block::new)
                 .properties(p -> p.mapColor(color).strength(0.6f).sound(SoundType.SUSPICIOUS_SAND)).item().build().register();
+    }
+
+    private static BlockEntry<Block> hielo(String nombre, MapColor color) {
+        return VoltajeEspacio.REGISTRATE.block(nombre, Block::new)
+                .properties(p -> p.mapColor(color).strength(0.8f).friction(0.98f).sound(SoundType.GLASS)).item().build().register();
+    }
+
+    /** Lo que crece en el fondo del mar: la luz que da por el tallo y por la punta. */
+    private static BlockEntry<PlantaAbisalBlock> planta(String nombre, MapColor color, boolean alta, int tallo, int punta) {
+        return VoltajeEspacio.REGISTRATE.block(nombre, p -> new PlantaAbisalBlock(p, alta))
+                .properties(p -> p.mapColor(color).instabreak().noCollission().noOcclusion().sound(SoundType.WET_GRASS).offsetType(BlockBehaviour.OffsetType.XZ).dynamicShape()
+                        .lightLevel(st -> st.getValue(PlantaAbisalBlock.PUNTA) ? punta : tallo).pushReaction(PushReaction.DESTROY))
+                .item().build().register();
     }
 
     private static BlockEntry<Block> metal(String nombre, MapColor color, int luz) {

@@ -18,8 +18,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * Voltaje: Espacio. Un mod aparte para ir a la Luna y a Marte: el cohete, la poca gravedad, el traje con oxígeno y los minerales de
- * allí. Necesita Create: Voltaje (su energía, su gasolina y su plataforma de lanzamiento).
+ * Voltaje: Espacio. Un mod aparte para ir a la Luna, a Marte y a Europa: el cohete, la poca gravedad, el traje con oxígeno y los
+ * minerales de allí. Necesita Create: Voltaje (su energía, su gasolina y su plataforma de lanzamiento).
  */
 @Mod(VoltajeEspacio.MOD_ID)
 public class VoltajeEspacio {
@@ -36,11 +36,11 @@ public class VoltajeEspacio {
                     .title(Component.translatable("itemGroup.voltaje_espacio"))
                     .icon(() -> EspacioItems.COHETE.asStack())
                     .displayItems((params, output) -> {
-                        for (var i : java.util.List.of(EspacioItems.COHETE, EspacioItems.COHETE_MARCIANO, EspacioItems.COHETE_CARGA, EspacioItems.ROVER, EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES,
-                                EspacioItems.BOTAS, EspacioItems.PROPULSORES, EspacioItems.BOMBONA, EspacioItems.PISTOLA_GRAVEDAD, EspacioItems.MODULO_NUDO, EspacioItems.MODULO_VIVIENDA,
+                        for (var i : java.util.List.of(EspacioItems.COHETE, EspacioItems.COHETE_MARCIANO, EspacioItems.COHETE_CARGA, EspacioItems.ROVER, EspacioItems.BATISCAFO, EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES,
+                                EspacioItems.BOTAS, EspacioItems.PROPULSORES, EspacioItems.BOMBONA, EspacioItems.VISOR, EspacioItems.PISTOLA_GRAVEDAD, EspacioItems.ARPON, EspacioItems.TRIDENTE, EspacioItems.MODULO_NUDO, EspacioItems.MODULO_VIVIENDA,
                                 EspacioItems.MODULO_INVERNADERO, EspacioItems.MODULO_SOLAR, EspacioItems.MODULO_CUPULA, EspacioItems.MODULO_ATRAQUE))
                             output.accept(i.get());
-                        for (var b : java.util.List.of(EspacioBlocks.GENERADOR_OXIGENO, EspacioBlocks.HUERTO, EspacioBlocks.GENERADOR_GRAVEDAD, EspacioBlocks.GENERADOR_HELIO,
+                        for (var b : java.util.List.of(EspacioBlocks.GENERADOR_OXIGENO, EspacioBlocks.HUERTO, EspacioBlocks.GENERADOR_GRAVEDAD, EspacioBlocks.GENERADOR_HELIO, EspacioBlocks.GENERADOR_HIDROTERMAL, EspacioBlocks.BALIZA_SONAR,
                                 EspacioBlocks.COMPUERTA, EspacioBlocks.TORRE_CARGA, EspacioBlocks.BANDERA, EspacioBlocks.PANEL_BASE, EspacioBlocks.CRISTAL_BASE, EspacioBlocks.LUZ_BASE,
                                 EspacioBlocks.PUERTO, EspacioBlocks.CASCO_ESTACION, EspacioBlocks.LAMINA, EspacioBlocks.VIGA))
                             output.accept(b.get());
@@ -58,6 +58,11 @@ public class VoltajeEspacio {
                             output.accept(b.get());
                         for (var i : java.util.List.of(EspacioItems.QUITINA, EspacioItems.GELATINA, EspacioItems.CORAZON, EspacioBlocks.RESINA, EspacioBlocks.BIOLUZ, EspacioBlocks.BLOQUE_QUITINA,
                                 EspacioBlocks.HUEVO, EspacioBlocks.CAPULLO, EspacioItems.HUEVO_LARVA, EspacioItems.HUEVO_SELENITA, EspacioItems.HUEVO_REINA))
+                            output.accept(i.asStack());
+                        for (var i : java.util.List.of(EspacioBlocks.HIELO_EUROPEO, EspacioBlocks.HIELO_ROJIZO, EspacioBlocks.ESCARCHA, EspacioBlocks.GEISER, EspacioBlocks.ROCA_EUROPEA,
+                                EspacioBlocks.LADRILLOS_EUROPEOS, EspacioBlocks.ESCALERAS_EUROPEAS, EspacioBlocks.LOSA_EUROPEA, EspacioBlocks.SEDIMENTO, EspacioBlocks.NODULO, EspacioBlocks.ROCA_FUMAROLA,
+                                EspacioBlocks.FUMAROLA, EspacioBlocks.MENA_CRISTAL, EspacioBlocks.GUSANO_TUBO, EspacioBlocks.CORAL, EspacioBlocks.ALGA, EspacioBlocks.LAMPARA_ABISAL, EspacioItems.CRISTAL_ABISAL,
+                                EspacioItems.ESENCIA, EspacioItems.ESCAMA, EspacioItems.CORAZON_LEVIATAN, EspacioItems.HUEVO_MEDUSA, EspacioItems.HUEVO_RAPE, EspacioItems.HUEVO_LEVIATAN))
                             output.accept(i.asStack());
                     })
                     .build());

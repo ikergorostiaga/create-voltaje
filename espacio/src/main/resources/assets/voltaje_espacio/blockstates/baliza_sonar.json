@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "pitidos=0": {
+      "model": "voltaje_espacio:block/baliza_sonar"
+    },
+    "pitidos=1": {
+      "model": "voltaje_espacio:block/baliza_sonar_on"
+    },
+    "pitidos=2": {
+      "model": "voltaje_espacio:block/baliza_sonar"
+    },
+    "pitidos=3": {
+      "model": "voltaje_espacio:block/baliza_sonar_on"
+    },
+    "pitidos=4": {
+      "model": "voltaje_espacio:block/baliza_sonar"
+    },
+    "pitidos=5": {
+      "model": "voltaje_espacio:block/baliza_sonar_on"
+    }
+  }
+}

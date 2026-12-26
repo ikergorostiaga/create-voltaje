@@ -65,6 +65,12 @@ public class EspacioPartials {
     public static final PartialModel CAPULLO = parte("capullo");
     public static final PartialModel CAPULLO_VENAS = parte("capullo_venas");
 
+    /** El batiscafo sin la bola de cristal: el centro del modelo es (8, -8, 8), en el suelo, y mira hacia +z. */
+    public static final PartialModel BATISCAFO = parte("batiscafo");
+    public static final PartialModel BATISCAFO_HELICE = parte("batiscafo_helice");
+    public static final PartialModel ARPON = parte("arpon");
+    public static final PartialModel HIDROTERMAL_TURBINA = parte("generador_hidrotermal_turbina");
+
     private static PartialModel parte(String nombre) {
         return PartialModel.of(VoltajeEspacio.rl("block/" + nombre));
     }

@@ -5,6 +5,10 @@ import com.voltaje.espacio.carga.CoheteCargaEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.cohete.CoheteLunarItem;
 import com.voltaje.espacio.cohete.CoheteMarcianoEntity;
+import com.voltaje.espacio.europa.ArponItem;
+import com.voltaje.espacio.europa.BatiscafoItem;
+import com.voltaje.espacio.europa.TridenteLeviatanItem;
+import com.voltaje.espacio.europa.VisorItem;
 import com.voltaje.espacio.orbita.ModuloItem;
 import com.voltaje.espacio.oxigeno.BombonaItem;
 import com.voltaje.espacio.oxigeno.TrajeEspacialItem;
@@ -39,7 +43,7 @@ public class EspacioItems {
 
     public static final ItemEntry<CoheteLunarItem> COHETE_MARCIANO = VoltajeEspacio.REGISTRATE
             .item("cohete_marciano", p -> new CoheteLunarItem(p, EspacioRegistro.COHETE_MARCIANO, CoheteMarcianoEntity.CAPACIDAD,
-                    "Llega a Marte y a la Luna: dentro se elige con izquierda y derecha", "Marte, ida y vuelta: 30000 mB. Cuatro plazas y bodega", "Agachado + clic derecho: bodega · Golpéalo para recogerlo"))
+                    "Llega a la Luna, a Marte y a Europa: dentro se elige con izquierda y derecha", "Ida y vuelta: Marte, 30000 mB; Europa, 40000 mB. Cuatro plazas y bodega", "Agachado + clic derecho: bodega · Golpéalo para recogerlo"))
             .properties(p -> p.rarity(Rarity.EPIC))
             .register();
 
@@ -91,6 +95,28 @@ public class EspacioItems {
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_LARVA = huevo("larva_selenita", EspacioRegistro.LARVA, 0x6E7F9C, 0x7CF7C4);
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_SELENITA = huevo("selenita", EspacioRegistro.SELENITA, 0x3E4A66, 0x49E8C0);
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_REINA = huevo("reina_selenita", EspacioRegistro.REINA, 0x2C2F4C, 0xB06CFF);
+
+    // ---------------------------------------------------------------- lo de Europa
+
+    public static final ItemEntry<BatiscafoItem> BATISCAFO = VoltajeEspacio.REGISTRATE
+            .item("batiscafo", BatiscafoItem::new).properties(p -> p.rarity(Rarity.EPIC)).register();
+    public static final ItemEntry<VisorItem> VISOR = VoltajeEspacio.REGISTRATE
+            .item("visor_abisal", VisorItem::new).properties(p -> p.rarity(Rarity.UNCOMMON)).register();
+    public static final ItemEntry<ArponItem> ARPON = VoltajeEspacio.REGISTRATE
+            .item("arpon_electrico", ArponItem::new).properties(p -> p.rarity(Rarity.UNCOMMON)).register();
+    public static final ItemEntry<TridenteLeviatanItem> TRIDENTE = VoltajeEspacio.REGISTRATE
+            .item("tridente_leviatan", TridenteLeviatanItem::new).properties(p -> p.rarity(Rarity.EPIC).fireResistant()).register();
+    public static final ItemEntry<Item> CRISTAL_ABISAL = VoltajeEspacio.REGISTRATE.item("cristal_abisal", Item::new).register();
+    /** De las medusas: hace luz, y al comerla se respira debajo del agua un rato. */
+    public static final ItemEntry<Item> ESENCIA = VoltajeEspacio.REGISTRATE.item("esencia_luminosa", Item::new)
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3f).alwaysEdible().fast()
+                    .effect(() -> new MobEffectInstance(MobEffects.WATER_BREATHING, 1_200), 1).effect(() -> new MobEffectInstance(MobEffects.GLOWING, 200), 1).build()))
+            .register();
+    public static final ItemEntry<Item> ESCAMA = VoltajeEspacio.REGISTRATE.item("escama_abisal", Item::new).register();
+    public static final ItemEntry<Item> CORAZON_LEVIATAN = VoltajeEspacio.REGISTRATE.item("corazon_leviatan", Item::new).properties(p -> p.rarity(Rarity.EPIC).stacksTo(16).fireResistant()).register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_MEDUSA = huevo("medusa_europa", EspacioRegistro.MEDUSA, 0x9C6CE8, 0x7CF0FF);
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_RAPE = huevo("rape_abisal", EspacioRegistro.RAPE, 0x2A2230, 0xFFC75A);
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_LEVIATAN = huevo("leviatan", EspacioRegistro.LEVIATAN, 0x12304A, 0x2FE0E8);
 
     // ---------------------------------------------------------------- titanio y helio-3
 

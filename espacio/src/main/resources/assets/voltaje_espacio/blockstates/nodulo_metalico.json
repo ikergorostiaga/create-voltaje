@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/nodulo_metalico"
+      },
+      {
+        "model": "voltaje_espacio:block/nodulo_metalico",
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/nodulo_metalico",
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/nodulo_metalico",
+        "y": 270
+      }
+    ]
+  }
+}

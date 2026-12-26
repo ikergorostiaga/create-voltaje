@@ -5,6 +5,7 @@ import java.util.List;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
+import com.voltaje.espacio.europa.Europa;
 import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.marte.Marte;
 import com.voltaje.espacio.orbita.Orbita;
@@ -71,6 +72,11 @@ public final class EspacioClient {
             event.registerEntityRenderer(EspacioRegistro.SELENITA.get(), c -> new BichoRenderer<>(c, new SelenitaModel(c.bakeLayer(SelenitaModel.CAPA)), 0.5f, "selenita"));
             event.registerEntityRenderer(EspacioRegistro.REINA.get(), c -> new BichoRenderer<>(c, new ReinaModel(c.bakeLayer(ReinaModel.CAPA)), 1.7f, "reina_selenita"));
             event.registerEntityRenderer(EspacioRegistro.ACIDO.get(), AcidoRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.BATISCAFO.get(), BatiscafoRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.ARPON.get(), ArponRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.MEDUSA.get(), MedusaRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.RAPE.get(), c -> new BichoRenderer<>(c, new RapeModel(c.bakeLayer(RapeModel.CAPA)), 0.6f, "rape_abisal"));
+            event.registerEntityRenderer(EspacioRegistro.LEVIATAN.get(), LeviatanRenderer::new);
         }
 
         @SubscribeEvent
@@ -79,6 +85,11 @@ public final class EspacioClient {
             event.registerLayerDefinition(LarvaModel.CAPA, MallasAlien::larva);
             event.registerLayerDefinition(SelenitaModel.CAPA, MallasAlien::selenita);
             event.registerLayerDefinition(ReinaModel.CAPA, MallasAlien::reina);
+            event.registerLayerDefinition(MedusaModel.CAPA, MallasEuropa::medusa);
+            event.registerLayerDefinition(RapeModel.CAPA, MallasEuropa::rape);
+            event.registerLayerDefinition(LeviatanRenderer.CABEZA, MallasEuropa::cabeza);
+            event.registerLayerDefinition(LeviatanRenderer.CUERPO, MallasEuropa::cuerpo);
+            event.registerLayerDefinition(LeviatanRenderer.COLA, MallasEuropa::cola);
         }
 
         @SubscribeEvent
@@ -86,6 +97,7 @@ public final class EspacioClient {
             event.register(Luna.MUNDO.location(), new CieloLunar());
             event.register(Marte.MUNDO.location(), new CieloMarciano());
             event.register(Orbita.MUNDO.location(), new CieloOrbital());
+            event.register(Europa.MUNDO.location(), new CieloEuropa());
         }
 
         @SubscribeEvent
@@ -105,6 +117,7 @@ public final class EspacioClient {
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("aire"), OxigenoHud::dibujar);
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("cohete"), CoheteCliente::dibujar);
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("rover"), RoverCliente::dibujar);
+            event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("batiscafo"), BatiscafoCliente::dibujar);
         }
 
         /** Puesto, el traje se dibuja con su modelo 3D (menos los pantalones). */
