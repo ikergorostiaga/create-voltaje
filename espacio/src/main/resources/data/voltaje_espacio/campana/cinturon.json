@@ -1,0 +1,300 @@
+{
+ "orden": 97,
+ "titulo": "El borde del mapa",
+ "texto": "Rocas llenas de metales raros, un planeta que se vuelve verde y una puerta entre mundos.",
+ "icono": "voltaje_espacio:nave_minera",
+ "color": "E8B860",
+ "misiones": [
+  {
+   "id": "asteroides",
+   "titulo": "Entre piedras",
+   "texto": "Otro destino del cohete marciano: 12.000 mB. Te deja en un puesto minero que flota.",
+   "icono": "voltaje_espacio:roca_asteroide",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "marte"
+   ],
+   "tareas": [
+    {
+     "tipo": "viajar",
+     "id": "voltaje_espacio:asteroides",
+     "texto": "Llega al cinturón de asteroides"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:bombona_oxigeno",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje_espacio:panel_base",
+     "cantidad": 32
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "nave_minera",
+   "titulo": "Pico y propulsor",
+   "texto": "Con clic izquierdo abre túneles de 3x3, y todo va a su bodega.",
+   "icono": "voltaje_espacio:nave_minera",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "asteroides"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:nave_minera"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:nave_minera",
+     "texto": "Pica un asteroide con ella"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lingote_titanio",
+     "cantidad": 8
+    },
+    {
+     "id": "voltaje:poste_carga",
+     "cantidad": 1
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "drones_rebeldes",
+   "titulo": "Esta mina tiene dueño",
+   "texto": "Los drones mineros siguen trabajando solos. Si su ojo se pone rojo, muévete.",
+   "icono": "voltaje_espacio:hierro_meteorico",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "asteroides"
+   ],
+   "tareas": [
+    {
+     "tipo": "matar",
+     "id": "voltaje_espacio:dron_minero",
+     "cantidad": 5
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 16
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "pecio",
+   "titulo": "Turno 44",
+   "texto": "Un carguero partido en dos va a la deriva. El escáner de exploración lo encuentra.",
+   "icono": "voltaje_espacio:viga_estacion",
+   "x": 1.5,
+   "y": -1,
+   "requiere": [
+    "asteroides"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:pecio_minero",
+     "texto": "Encuentra el carguero perdido"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:platino_bruto",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 4
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "platino",
+   "titulo": "Más que oro",
+   "texto": "Busca los asteroides de metal. Las trituradoras de Create sacan más de cada mena.",
+   "icono": "voltaje_espacio:lingote_platino",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "nave_minera"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:lingote_platino",
+     "cantidad": 18
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lingote_platino",
+     "cantidad": 9
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "iridio",
+   "titulo": "El corazón de la roca",
+   "texto": "Está en el centro de los asteroides más grandes. Pide pico de diamante y un alto horno.",
+   "icono": "voltaje_espacio:lingote_iridio",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "platino"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:lingote_iridio",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lingote_iridio",
+     "cantidad": 2
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "terraformador",
+   "titulo": "Un respiro",
+   "texto": "Llévalo a Marte y dale energía, agua y plantas. La hierba sale sola.",
+   "icono": "voltaje_espacio:terraformador",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "platino"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_espacio:terraformador",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:terraformador",
+     "texto": "Respira en su zona verde"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:oak_sapling",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:bone_meal",
+     "cantidad": 64
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "marte_verde",
+   "titulo": "Planeta B",
+   "texto": "48 bloques a la redonda de bosque, lagos y animales. Con el cielo azul.",
+   "icono": "minecraft:grass_block",
+   "x": 6,
+   "y": -1,
+   "requiere": [
+    "terraformador"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:marte_verde",
+     "texto": "Lleva el terraformador hasta el final"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:saddle",
+     "cantidad": 1
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "portal_estelar",
+   "titulo": "La puerta",
+   "texto": "Pide el corazón de la reina y el del leviatán. La receta da dos: uno para cada lado.",
+   "icono": "voltaje_espacio:portal_estelar",
+   "x": 6,
+   "y": 1,
+   "requiere": [
+    "iridio",
+    "reina",
+    "leviatan"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:portal_estelar",
+     "cantidad": 2
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_litio",
+     "cantidad": 2
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "cruzar",
+   "titulo": "A un paso",
+   "texto": "Abrirlo cuesta 5 millones de FE. Y apártate, que sale una ola.",
+   "icono": "minecraft:ender_eye",
+   "x": 7.5,
+   "y": 1,
+   "requiere": [
+    "portal_estelar"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:portal_estelar",
+     "texto": "Cruza un portal a otro mundo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_espacio:portal_estelar",
+     "cantidad": 2
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  }
+ ]
+}

@@ -104,7 +104,7 @@ public class TerraformadorBlockEntity extends AparatoBlockEntity implements Piez
         }
     };
     private int bio = 0, avance = 0, tope = MAXIMO;
-    private boolean lagos = true, arboles = true, senal = false;
+    private boolean lagos = true, arboles = true, senal = false, demo = false;
     /** Los trozos de mundo a los que les falta cambiar el bioma, y el radio que llevaban la última vez. */
     private final Set<Long> porPintar = new HashSet<>();
     private int pintado = 0;
@@ -197,8 +197,14 @@ public class TerraformadorBlockEntity extends AparatoBlockEntity implements Piez
         return "Creciendo";
     }
 
+    /** Para las escenas de ayuda: va creciendo sin que le falte de nada. */
+    public void demoAvance(int n) {
+        avance = Math.clamp(n, 0, ORDEN.length);
+        demo = true;
+    }
+
     public boolean crece() {
-        return enMarcha() && !acabado() && fe() >= FE && agua() >= AGUA && bio >= BIO;
+        return demo ? enMarcha() : enMarcha() && !acabado() && fe() >= FE && agua() >= AGUA && bio >= BIO;
     }
 
     @Override

@@ -1,7 +1,14 @@
 package com.voltaje.espacio.ponder;
 
+import java.util.List;
+import java.util.Comparator;
+import java.util.ArrayList;
 import java.util.function.IntConsumer;
 
+import com.voltaje.espacio.portal.PortalEstelarBlockEntity.Fase;
+import com.voltaje.espacio.portal.PortalEstelarBlockEntity;
+import com.voltaje.espacio.marte.TerraformadorBlockEntity;
+import com.voltaje.espacio.asteroides.NaveMineraEntity;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.voltaje.cohete.PlataformaBlock;
 import com.voltaje.espacio.AparatoBlockEntity;
@@ -22,6 +29,7 @@ import com.voltaje.espacio.rover.RoverEntity;
 import com.voltaje.generador.BloqueConBE;
 import com.voltaje.multibloque.Parte;
 
+import net.minecraft.world.level.block.Blocks;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.element.ElementLink;
@@ -733,5 +741,141 @@ public class EspacioPonderScenes {
         texto(scene, "¡El leviatán! Embiste, suelta descargas y abre remolinos. Avisa abriendo la boca: ahí es donde más le duele", util.vector().of(1.5, 3, 0.8), true);
         texto(scene, "Suelta su corazón, sus escamas y un tridente que te lanza por el agua", util.vector().of(2.5, 2.6, 2), false);
         scene.world().modifyEntity(l, Entity::discard);
+    }
+
+    // ---------------------------------------------------------------- 0.7: el cinturón, el terraformador y el portal
+
+    public static void cinturon(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("cinturon", "El cinturón de asteroides");
+        mostrar(scene, util);
+        Vec3 sitio = util.vector().topOf(1, 0, 1);
+        var quien = astronauta(scene, sitio.add(0, 0.5, 0), 200);
+        textoMoviendo(scene, "Más allá de Marte hay miles de rocas flotando. El Cohete marciano te deja en un puesto minero por 12.000 mB. No hay aire ni gravedad", sitio.add(0, 2, 0),
+                i -> poner(scene, quien, sitio.add(0.25 * Math.sin(i * 0.06), 0.6 + 0.3 * Math.sin(i * 0.09), 0)));
+        scene.overlay().showOutlineWithText(util.select().fromTo(2, 1, 4, 4, 3, 4), 70).colored(PonderPalette.WHITE)
+                .text("Los hay de carbono, con diamantes; de metal, con hierro, oro y platino; y de hielo, con agua y helio-3").placeNearTarget().pointAt(util.vector().centerOf(3, 2, 4)).attachKeyFrame();
+        scene.idle(80);
+        for (BlockPos p : new BlockPos[] { util.grid().at(2, 1, 3), util.grid().at(3, 1, 3), util.grid().at(3, 2, 3) }) {
+            scene.world().destroyBlock(p);
+            scene.idle(6);
+        }
+        texto(scene, "En el centro de los más grandes está el iridio, el metal más raro de todos. Pide un pico de diamante", util.vector().centerOf(3, 1, 4), true);
+        scene.world().modifyEntity(quien, Entity::discard);
+        Vec3 aire = util.vector().of(1.4, 2.2, 1.4);
+        var dron = bicho(scene, EspacioRegistro.DRON_MINERO.get(), aire, 200);
+        textoMoviendo(scene, "Cuidado con los drones mineros: siguen trabajando y no quieren a nadie en su mina. Cuando su ojo se pone rojo, van a disparar", aire.add(0, 0.8, 0),
+                i -> poner(scene, dron, aire.add(0.2 * Math.sin(i * 0.07), 0.15 * Math.sin(i * 0.11), 0)));
+        texto(scene, "El escáner de exploración encuentra también un carguero partido, lleno de platino", util.vector().topOf(3, 3, 4), false);
+        scene.world().modifyEntity(dron, Entity::discard);
+    }
+
+    public static void naveMinera(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("nave_minera", "Picar asteroides con la nave minera");
+        scene.scaleSceneView(0.8f);
+        mostrar(scene, util);
+        Vec3 sitio = util.vector().of(1.1, 1.5, 2.5);
+        var nave = scene.world().createEntity(w -> {
+            NaveMineraEntity e = EspacioRegistro.NAVE_MINERA.get().create(w);
+            e.setPos(sitio);
+            e.setOldPosAndRot();
+            e.setYRot(-90);
+            e.yRotO = -90;
+            return e;
+        });
+        scene.idle(15);
+        texto(scene, "La Nave minera vuela hacia donde miras, y lleva su aire dentro. Saltar sube y correr baja", sitio.add(0, 1.6, 0), true);
+        scene.overlay().showControls(sitio.add(0, 2.2, 0), Pointing.DOWN, 60).leftClick();
+        scene.overlay().showText(70).text("Con clic izquierdo dispara dos láseres que abren un túnel de 3x3. Todo va directo a su bodega de 54 huecos").placeNearTarget()
+                .pointAt(util.vector().blockSurface(util.grid().at(3, 2, 2), Direction.WEST)).attachKeyFrame();
+        int n = 0;
+        for (int x = 3; x <= 4; x++)
+            for (int y = 1; y <= 3; y++)
+                for (int z = 1; z <= 3; z++) {
+                    BlockPos p = util.grid().at(x, y, z);
+                    particulas(scene, util.vector().blockSurface(p, Direction.WEST), ParticleTypes.ELECTRIC_SPARK, new Vec3(-0.1, 0.05, 0), 4, 2);
+                    scene.world().destroyBlock(p);
+                    scene.idle(n++ < 9 ? 5 : 3);
+                }
+        scene.idle(20);
+        texto(scene, "Su escáner marca los minerales que tiene cerca, aunque estén dentro de la roca", util.vector().centerOf(4, 1, 0), true);
+        texto(scene, "También funciona en la Tierra, pero lejos del espacio gasta más y sube despacio. Se carga en un Poste de carga", sitio.add(0, 1.2, 0), false);
+        clic(scene, sitio.add(0, 2, 0), EspacioItems.LINGOTE_TITANIO.asStack());
+        texto(scene, "Se arregla con lingotes de titanio, y con un golpe se guarda con todo lo que lleve", sitio.add(0, 1.4, 0), false);
+        scene.world().modifyEntity(nave, Entity::discard);
+    }
+
+    public static void terraformador(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.configureBasePlate(0, 0, 9);
+        scene.title("terraformador", "Volver verde Marte");
+        scene.scaleSceneView(0.62f);
+        scene.setSceneOffsetY(-2);
+        mostrar(scene, util);
+        BlockPos torre = util.grid().at(4, 1, 4);
+        Vec3 medio = util.vector().of(4.5, 4, 4.5);
+        texto(scene, "El Terraformador ocupa 3x3 y 7 de alto, y solo funciona en Marte. Se pone de una vez", medio, true);
+        clic(scene, util.vector().topOf(4, 3, 3), new ItemStack(Items.WATER_BUCKET));
+        texto(scene, "Pide energía, agua (o hielo) y plantas: hojas, semillas, comida o harina de hueso. Los cables, tuberías y tolvas valen por cualquier lado", medio.add(0, -1, -1.5), true);
+        marcha(scene, torre, true);
+        List<BlockPos> suelo = new ArrayList<>();
+        for (int x = 0; x < 9; x++)
+            for (int z = 0; z < 9; z++)
+                suelo.add(new BlockPos(x, 0, z));
+        suelo.sort(Comparator.comparingDouble(p -> p.distSqr(torre)));
+        scene.overlay().showText(90).text("Va cambiando el suelo de dentro afuera: sale hierba, flores, árboles y lagos, y llegan animales. Llega hasta 48 bloques a la redonda").placeNearTarget()
+                .pointAt(util.vector().topOf(1, 0, 2)).attachKeyFrame();
+        for (int i = 0; i < suelo.size(); i++) {
+            BlockPos p = suelo.get(i);
+            int n = i;
+            boolean agua = p.getX() >= 6 && p.getZ() <= 2;
+            scene.world().setBlock(p, (agua ? Blocks.WATER : Blocks.GRASS_BLOCK).defaultBlockState(), false);
+            if (!agua && i > 9 && (i * 7) % 5 == 0)
+                scene.world().setBlock(p.above(), (i % 4 == 0 ? Blocks.POPPY : i % 4 == 1 ? Blocks.CORNFLOWER : Blocks.SHORT_GRASS).defaultBlockState(), false);
+            if (i % 9 == 0)
+                scene.world().modifyBlockEntity(torre, TerraformadorBlockEntity.class, be -> be.demoAvance(n * 80));
+            scene.idle(1);
+        }
+        var vaca = bicho(scene, EntityType.SHEEP, util.vector().topOf(1, 0, 2), 200);
+        scene.idle(20);
+        texto(scene, "En la zona verde se respira sin traje mientras tenga energía: 500 FE/t. Si se para, lo verde se queda, pero el aire no", util.vector().topOf(1, 0, 2).add(0, 1.2, 0), true);
+        texto(scene, "En su pantalla eliges hasta dónde llega, y si quieres lagos y árboles. Tus casas ni las toca", medio, false);
+        scene.world().modifyEntity(vaca, Entity::discard);
+    }
+
+    public static void portal(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.configureBasePlate(0, 0, 9);
+        scene.title("portal_estelar", "De un mundo a otro andando");
+        scene.scaleSceneView(0.62f);
+        scene.setSceneOffsetY(-2);
+        mostrar(scene, util);
+        BlockPos p = util.grid().at(4, 1, 4);
+        Vec3 centro = util.vector().of(4.5, 4.5, 4.3), delante = util.vector().of(4.5, 1, 0.8);
+        texto(scene, "El Portal estelar une dos sitios, estén en el mundo que estén. Pon uno en cada lado: la receta da dos", centro, true);
+        texto(scene, "Ábrelo desde su pantalla: ponle nombre, elige el destino y dale a Abrir. También se abre y se cierra con redstone", util.vector().topOf(4, 1, 3), true);
+        String marte = "voltaje_espacio:marte";
+        scene.world().modifyBlock(p, st -> st.setValue(BloqueConBE.ACTIVA, true), false);
+        scene.world().modifyBlockEntity(p, PortalEstelarBlockEntity.class, be -> be.demo(Fase.MARCANDO, marte));
+        scene.overlay().showText(110).text("Abrirlo cuesta 5 millones de FE, y luego 5.000 FE/t. Lo paga todo el que llama: al otro no le hace falta energía").placeNearTarget().pointAt(centro.add(0, 3, 0)).attachKeyFrame();
+        scene.idle(PortalEstelarBlockEntity.MARCAR);
+        scene.world().modifyBlockEntity(p, PortalEstelarBlockEntity.class, be -> be.demo(Fase.OLA, marte));
+        scene.idle(PortalEstelarBlockEntity.OLA);
+        scene.world().modifyBlockEntity(p, PortalEstelarBlockEntity.class, be -> be.demo(Fase.ABIERTO, marte));
+        texto(scene, "Al abrirse sale una ola que hace mucho daño: no te pongas delante", centro.add(0, 0, -1.5), true);
+        var quien = astronauta(scene, delante, 0);
+        scene.idle(10);
+        textoMoviendo(scene, "Crúzalo andando, montado en algo o lanzando objetos: todo sale por delante del otro. El agua es del color del mundo que hay detrás", centro, i -> {
+            double z = Math.min(1, i / 45.0);
+            poner(scene, quien, delante.add(0, z < 0.45 ? 0 : z < 0.7 ? 0.5 : 1, 3.4 * z));
+            if (i == 46)
+                scene.world().modifyEntity(quien, Entity::discard);
+        });
+        scene.world().modifyBlockEntity(p, PortalEstelarBlockEntity.class, be -> be.demo(Fase.CERRANDO, marte));
+        scene.idle(PortalEstelarBlockEntity.CERRAR);
+        scene.world().modifyBlockEntity(p, PortalEstelarBlockEntity.class, be -> be.demo(Fase.CERRADO, ""));
+        scene.world().modifyBlock(p, st -> st.setValue(BloqueConBE.ACTIVA, false), false);
+        texto(scene, "Se cierra solo a los 45 segundos, o cuando tú quieras. Si llevas a alguien a un mundo sin aire, que se ponga el traje", centro, false);
     }
 }

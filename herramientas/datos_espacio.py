@@ -700,6 +700,31 @@ INGLES = {
         'Hold right-click to lift a creature, an item or a block, and carry it through the air',
         'Left-click launches it. Blocks too: they hit monsters really hard',
         'It uses energy while it holds something: charge it like any electric item']),
+    'cinturon': ('The asteroid belt', [
+        'Beyond Mars there are thousands of floating rocks. The Mars rocket takes you to a mining post for 12,000 mB. There is no air and no gravity',
+        'Some are carbon, with diamonds; some are metal, with iron, gold and platinum; and some are ice, with water and helium-3',
+        'At the centre of the biggest ones there is iridium, the rarest metal of all. It needs a diamond pickaxe',
+        'Beware of the mining drones: they are still working and want nobody in their mine. When their eye turns red, they are about to shoot',
+        'The exploration scanner also finds a broken freighter, full of platinum']),
+    'nave_minera': ('Mining asteroids with the mining ship', [
+        'The Mining ship flies where you look, and carries its own air. Jump goes up and sprint goes down',
+        'Left click fires two lasers that dig a 3x3 tunnel. Everything goes straight into its 54-slot hold',
+        'Its scanner marks nearby ores, even inside the rock',
+        'It works on Earth too, but away from space it uses more energy and climbs slowly. It charges at a Charging post',
+        'Fix it with titanium ingots, and hit it to pick it up with everything inside']),
+    'terraformador': ('Turning Mars green', [
+        'The Terraformer takes 3x3 blocks and is 7 tall, and it only works on Mars. It is placed all at once',
+        'It needs energy, water (or ice) and plants: leaves, seeds, food or bone meal. Cables, pipes and hoppers work on any side',
+        'It changes the ground from the inside out: grass, flowers, trees and lakes appear, and animals arrive. It reaches 48 blocks all around',
+        'In the green zone you can breathe without a suit while it has energy: 500 FE/t. If it stops, the green stays, but the air does not',
+        'On its screen you choose how far it goes, and whether you want lakes and trees. It never touches your buildings']),
+    'portal_estelar': ('Walking from world to world', [
+        'The Star Portal joins two places, whatever world they are in. Put one on each side: the recipe gives two',
+        'Open it from its screen: give it a name, choose the destination and press Open. Redstone opens and closes it too',
+        'Opening it costs 5 million FE, and then 5,000 FE/t. The caller pays for everything: the other one needs no energy',
+        'When it opens, a wave bursts out and hurts a lot: do not stand in front',
+        'Cross it walking, riding something or throwing items: everything comes out in front of the other one. The water has the colour of the world behind it',
+        'It closes by itself after 45 seconds, or whenever you want. If you take someone to a world without air, make them wear the suit']),
     'europa': ('Europa, the ice moon', [
         'Europa is a moon of Jupiter made of ice. The Mars rocket gets you there: it uses 20,000 mB, so leave with a full tank to be able to come back',
         'Next to the reddish cracks there are geysers. When they smoke, they are about to blow',

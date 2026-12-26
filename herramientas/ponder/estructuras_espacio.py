@@ -101,4 +101,17 @@ e10.build('generador_hidrotermal', 6, {**BARRO, (2, 1, 2): e('roca_fumarola'), (
                                       (0, 1, 2): planta('gusano_tubo', False), (0, 2, 2): planta('gusano_tubo'), (1, 1, 1): e('nodulo_metalico'), (4, 1, 3): e('mena_cristal_abisal'), (4, 1, 4): e('roca_europea'), (3, 1, 4): e('roca_europea'),
                                       (4, 2, 4): e('mena_cristal_abisal'), (0, 1, 4): planta('coral_luminoso'), **AIRE(6)})
 e10.build('oceano_europa', 6, {**BARRO, (0, 1, 4): planta('alga_luminosa', False), (0, 2, 4): planta('alga_luminosa', False), (0, 3, 4): planta('alga_luminosa'), (4, 1, 4): planta('coral_luminoso'), (4, 1, 2): planta('coral_luminoso'), **AIRE(6)})
+# el cinturón: una roca con sus tres clases de mineral; la pared que pica la nave; la explanada del terraformador y la del portal
+ROCA = {(x, 0, z): e('regolito_asteroide' if (x * 7 + z * 5) % 3 else 'roca_asteroide') for x in range(5) for z in range(5)}
+r = {(x, y, z): e('roca_asteroide') for x in range(2, 5) for y in (1, 2, 3) for z in (3, 4)}
+r.update({(2, 1, 4): e('mena_platino'), (3, 1, 4): e('mena_iridio'), (4, 1, 4): e('hierro_meteorico'), (2, 2, 4): e('mena_diamante_asteroide'), (3, 2, 4): e('mena_platino'), (4, 2, 4): e('hielo_cometa'), (2, 2, 3): e('mena_oro_asteroide'),
+          (4, 3, 4): e('hielo_cometa'), (4, 2, 3): e('hierro_meteorico'), (1, 1, 4): e('roca_asteroide'), (0, 1, 4): e('hielo_cometa')})
+del r[(2, 3, 3)], r[(3, 3, 3)]
+e10.build('cinturon', 6, {**ROCA, **r, **AIRE(6)})
+r = {(x, y, z): e('mena_platino' if (x, y, z) in ((3, 2, 1), (3, 3, 2), (4, 2, 3)) else 'hierro_meteorico' if (x * 5 + y * 3 + z * 7) % 6 == 0 else 'roca_asteroide') for x in (3, 4) for y in (1, 2, 3, 4) for z in range(5)}
+r[(4, 1, 0)] = e('mena_iridio')
+e10.build('nave_minera', 6, {**{(x, 0, z): e('casco_estacion' if (x + z) % 2 else 'panel_base') for x in range(5) for z in range(5)}, **r, **AIRE(6)})
+G = range(9)
+e10.build('terraformador', 10, {**{(x, 0, z): e('arena_marciana' if (x * 7 + z * 5) % 9 else 'arena_marciana_oscura') for x in G for z in G}, (4, 1, 4): e('terraformador', activa='false', facing='north'), (8, 9, 8): ('minecraft:air',)}, 9)
+e10.build('portal_estelar', 9, {**{(x, 0, z): e('panel_base' if (x + z) % 2 else 'ladrillos_lunares') for x in G for z in G}, (4, 1, 4): e('portal_estelar', activa='false', facing='north'), (8, 8, 8): ('minecraft:air',)}, 9)
 print('hecho')

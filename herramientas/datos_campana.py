@@ -354,3 +354,27 @@ capitulo('voltaje_espacio', 'europa', 95, 'Bajo el hielo', 'e.batiscafo', '58C8F
     m('leviatan', 'No estaba dormido', 'e.corazon_leviatan', 7.5, 0, 'visor', ['e.baliza_sonar', ('logro', 'e.leviatan', 'Vence al leviatán')], [('m.netherite_ingot', 3), ('m.trident', 1)], 500,
       'Dale un cristal abisal a la baliza en mar abierto. Cuando abra la boca, apunta ahí.', True),
 ])
+
+capitulo('voltaje_espacio', 'cinturon', 97, 'El borde del mapa', 'e.nave_minera', 'E8B860',
+         'Rocas llenas de metales raros, un planeta que se vuelve verde y una puerta entre mundos.', [
+    m('asteroides', 'Entre piedras', 'e.roca_asteroide', 0, 0, 'marte', [('viajar', 'e.asteroides', 'Llega al cinturón de asteroides')], [('e.bombona_oxigeno', 4), ('e.panel_base', 32)], 250,
+      'Otro destino del cohete marciano: 12.000 mB. Te deja en un puesto minero que flota.', True),
+    m('nave_minera', 'Pico y propulsor', 'e.nave_minera', 1.5, 0, 'asteroides', ['e.nave_minera', ('logro', 'e.nave_minera', 'Pica un asteroide con ella')], [('e.lingote_titanio', 8), ('v.poste_carga', 1)], 150,
+      'Con clic izquierdo abre túneles de 3x3, y todo va a su bodega.', True),
+    m('drones_rebeldes', 'Esta mina tiene dueño', 'e.hierro_meteorico', 1.5, 1, 'asteroides', [('matar', 'e.dron_minero', 5)], [('v.circuito', 16)], 100,
+      'Los drones mineros siguen trabajando solos. Si su ojo se pone rojo, muévete.'),
+    m('pecio', 'Turno 44', 'e.viga_estacion', 1.5, -1, 'asteroides', [('logro', 'e.pecio_minero', 'Encuentra el carguero perdido')], [('e.platino_bruto', 16), ('m.diamond', 4)], 150,
+      'Un carguero partido en dos va a la deriva. El escáner de exploración lo encuentra.'),
+    m('platino', 'Más que oro', 'e.lingote_platino', 3, 0, 'nave_minera', [('e.lingote_platino', 18)], [('e.lingote_platino', 9)], 100,
+      'Busca los asteroides de metal. Las trituradoras de Create sacan más de cada mena.'),
+    m('iridio', 'El corazón de la roca', 'e.lingote_iridio', 4.5, 1, 'platino', [('e.lingote_iridio', 4)], [('e.lingote_iridio', 2)], 150,
+      'Está en el centro de los asteroides más grandes. Pide pico de diamante y un alto horno.'),
+    m('terraformador', 'Un respiro', 'e.terraformador', 4.5, -1, 'platino', [('poner', 'e.terraformador'), ('logro', 'e.terraformador', 'Respira en su zona verde')], [('m.oak_sapling', 16), ('m.bone_meal', 64)], 250,
+      'Llévalo a Marte y dale energía, agua y plantas. La hierba sale sola.', True),
+    m('marte_verde', 'Planeta B', 'm.grass_block', 6, -1, 'terraformador', [('logro', 'e.marte_verde', 'Lleva el terraformador hasta el final')], [('m.golden_apple', 8), ('m.saddle', 1)], 500,
+      '48 bloques a la redonda de bosque, lagos y animales. Con el cielo azul.', True),
+    m('portal_estelar', 'La puerta', 'e.portal_estelar', 6, 1, ['iridio', 'reina', 'leviatan'], [('e.portal_estelar', 2)], [('v.bateria_litio', 2)], 300,
+      'Pide el corazón de la reina y el del leviatán. La receta da dos: uno para cada lado.', True),
+    m('cruzar', 'A un paso', 'm.ender_eye', 7.5, 1, 'portal_estelar', [('logro', 'e.portal_estelar', 'Cruza un portal a otro mundo')], [('m.netherite_ingot', 2), ('e.portal_estelar', 2)], 500,
+      'Abrirlo cuesta 5 millones de FE. Y apártate, que sale una ola.', True),
+])

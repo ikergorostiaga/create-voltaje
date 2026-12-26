@@ -139,6 +139,20 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 - **Generador hidrotermal**: encima de una fumarola da 800 FE/t para siempre. En el barro hay **nódulos metálicos** con hierro,
   cobre, oro, titanio y wolframio, y en la roca **cristales abisales**.
 - **Base abandonada de Europa**: una caseta sobre el hielo con un pozo que baja a una estación colgada en el agua.
+- **El cinturón de asteroides** (otro destino del cohete marciano, 12.000 mB): miles de rocas flotando en el vacío, sin aire ni
+  gravedad, y siempre de día. Los hay de carbono, con diamantes; de metal, con hierro meteórico, oro y **platino**; y de hielo, con
+  agua y helio-3. En el centro de los más grandes está el **iridio**, que pide un pico de diamante y un alto horno.
+- **Nave minera**: para uno, con su aire. Vuela hacia donde miras, y con **clic izquierdo** dispara dos láseres que abren un túnel de
+  3x3 y lo guardan todo en su bodega de 54 huecos. Su escáner marca los minerales a través de la roca. Se carga en el Poste de
+  carga, se arregla con lingotes de titanio y se recoge con un golpe, con todo dentro.
+- **Drones mineros rebeldes** en el cinturón: cuando el ojo se les pone rojo, van a disparar. Y a la deriva hay **cargueros
+  partidos** con buen botín (los encuentra el Escáner de exploración).
+- **Terraformador**: una torre de 3x3 y 7 de alto que solo funciona en Marte. Con energía, agua (o hielo) y plantas va cambiando el
+  suelo de dentro afuera, hasta 48 bloques a la redonda: hierba, flores, árboles, lagos y animales, con el cielo azul. Mientras le
+  llegue energía hay **aire en toda la zona**. En su pantalla se elige hasta dónde llega, y no toca lo que construyas.
+- **Portal estelar**: un aro de 7x7 que se une con otro, esté en el mundo que esté. Ponle nombre, elige el destino en su pantalla y
+  ábrelo (también con redstone): se marcan los siete cierres, sale una ola (¡apártate!) y se cruza andando, en un vehículo o
+  tirando objetos. Abrirlo cuesta **5 millones de FE** y luego 5.000 FE/t, y lo paga todo el que llama. La receta da dos.
 - **Minerales**: titanio (herramientas mejores que las de diamante y bloques para la base), hierro, litio, hielo en las cuevas y
   los cráteres, y geodas de **helio-3**. Un cristal en el **Generador de helio-3** da 3 millones de FE sin humo ni radiación.
 - **Lluvias de meteoritos** cada cierto tiempo: hacen un cráter y dejan una roca con minerales. No rompen lo que construyas.
