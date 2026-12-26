@@ -437,6 +437,12 @@ def sala(e):
         for pz in (26, 39):
             e.caja(px, F + 1, pz, px + 2, T - 1, pz + 2, lambda x, y, z: FRA if y in (F + 1, F + 2) else GRI if azar(x, y, z, 125) > 0.6 else HOR)
             e.alarma(px + 1, F + 8, pz - 1, 'north'); e.alarma(px + 1, F + 8, pz + 3, 'south')
+    # penumbra, pero que se vea venir a Argos: luz invisible repartida por el aire
+    for x in (5, 11, 16, 20, 26):
+        for z in (24, 30, 34, 38, 44):
+            for y, luz in ((F + 5, 9), (F + 10, 8)):
+                if e.es(x, y, z) == 'minecraft:air':
+                    e.pon(x, y, z, 'light', level=luz, waterlogged=False)
     # el balcón con sus dos escaleras
     for x in range(12, 20):
         for z in (21, 22, 23):

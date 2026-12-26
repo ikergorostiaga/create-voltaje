@@ -446,7 +446,7 @@ def build_objetos23b():
         E.append(vp((s * 5.4 - 0.8, 1.6, -4), (s * 5.4 + 0.8, 4.4, 1), '#cro'))
     disp = {'gui': {'rotation': [18, -48, 0], 'translation': [0.4, -1.2, 0], 'scale': [0.86, 0.86, 0.86]}, 'ground': {'translation': [0, 3, 0], 'scale': [0.5, 0.5, 0.5]}, 'fixed': {'rotation': [0, 180, 0], 'scale': [0.8, 0.8, 0.8]},
             'thirdperson_righthand': {'rotation': [68, 180, 0], 'translation': [0, 3.6, 0.6], 'scale': [0.62, 0.62, 0.62]}, 'thirdperson_lefthand': {'rotation': [68, 180, 0], 'translation': [0, 3.6, 0.6], 'scale': [0.62, 0.62, 0.62]},
-            'firstperson_righthand': {'rotation': [0, 184, 0], 'translation': [1.2, 3.4, -1.6], 'scale': [0.62, 0.62, 0.62]}, 'firstperson_lefthand': {'rotation': [0, 176, 0], 'translation': [1.2, 3.4, -1.6], 'scale': [0.62, 0.62, 0.62]}}
+            'firstperson_righthand': {'rotation': [0, 186, 0], 'translation': [1.6, 3.4, -3.6], 'scale': [0.42, 0.42, 0.42]}, 'firstperson_lefthand': {'rotation': [0, 174, 0], 'translation': [1.6, 3.4, -3.6], 'scale': [0.42, 0.42, 0.42]}}
     modelo('ojo_argos', ARG, E, display=disp); item_model('ojo_argos', {'parent': 'voltaje:block/ojo_argos'})
 
 
@@ -479,7 +479,7 @@ def build_zombi():
     def cuerpo(c, x, y, a, b):
         roto = h2(x // 2, y // 2, 8510) > 0.76
         if roto:
-            v = h2(x, y, 8512) > 0.55; return (R(CAR, 6), R(CAR, 6)) if v else (carne(x, y, 8511), None)
+            v = h2(x, y, 8512) > 0.8; return (R(CAR, 5), R(CAR, 5)) if v else (carne(x, y, 8511), None)
         col = mono(x, y, 8513)
         if c in ('frente', 'detras') and y in (6, 7):
             col = (206, 210, 204, 255) if y == 6 else (160, 166, 162, 255)
@@ -490,8 +490,8 @@ def build_zombi():
         def f(c, x, y, a, b):
             if y >= b - 4 and bota or c == 'abajo':
                 return R(ACE, 1 + (h2(x, y, 8520) > 0.7)), None
-            if h2(x // 2, y // 2, 8521 + bota) > 0.78 or not bota and y >= 8:
-                v = h2(x, y, 8523) > 0.7; return (R(CAR, 6), R(CAR, 6)) if v else (carne(x, y, 8522), None)
+            if h2(x // 2, y // 2, 8521 + bota) > 0.8 or not bota and y >= 8:
+                v = h2(x, y, 8523) > 0.86; return (R(CAR, 5), R(CAR, 4)) if v else (carne(x, y, 8522), None)
             return ((206, 210, 204, 255) if y == 5 else mono(x, y, 8524)), None
         return f
     caja(0, 0, 8, 8, 8, cabeza); caja(16, 16, 8, 12, 4, cuerpo); caja(40, 16, 4, 12, 4, miembro(0)); caja(0, 16, 4, 12, 4, miembro(1))

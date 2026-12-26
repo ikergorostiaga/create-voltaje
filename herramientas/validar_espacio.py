@@ -129,6 +129,18 @@ for n in sj:
         err(f'falta el sonido {n}.ogg')
 
 # datos: que todo lo que nombran exista
+# todos los modelos, también los que solo se nombran desde Java
+for f in glob.glob(os.path.join(A, 'models', '**', '*.json'), recursive=True):
+    for e in json.load(open(f)).get('elements', []):
+        r = e.get('rotation')
+        if min(e['from'] + e['to']) < -16 or max(e['from'] + e['to']) > 32 or r and r['angle'] not in (-45, -22.5, 0, 22.5, 45):
+            err(f'{f}: el juego no carga este elemento {e["from"]} {e["to"]}')
+            break
+for k in json.load(open(os.path.join(A, 'lang', 'es_es.json'))):
+    p = k.split('.')
+    if len(p) == 3 and p[0] == 'item' and p[1] == MOD and not os.path.exists(os.path.join(A, 'models', 'item', p[2] + '.json')):
+        err(f'falta el modelo del objeto {p[2]}')
+
 voltaje = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(ASSETS['voltaje'], 'models', 'item', '*.json'))}
 mundo = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(DATA, MOD, '**', '*.*'), recursive=True) if '/recipe/' not in p and '/advancement/' not in p}
 con_receta = set()

@@ -105,6 +105,15 @@ LABT = dict(lisa='lab_lisa', banda='lab_banda', panel='lab_panel', pant='lab_pan
 ENT = dict(uv=[0, 0, 16, 16])
 
 
+def bajar(e, s):
+    """El mismo elemento, s píxeles más abajo."""
+    e = dict(e, **{'from': [e['from'][0], e['from'][1] - s, e['from'][2]], 'to': [e['to'][0], e['to'][1] - s, e['to'][2]]})
+    if 'rotation' in e:
+        o = e['rotation']['origin']
+        e['rotation'] = dict(e['rotation'], origin=[o[0], o[1] - s, o[2]])
+    return e
+
+
 def build_laboratorio():
     for n in ('lisa', 'banda', 'panel'):
         save(lab_chapa(n), 'lab_' + n)
@@ -145,16 +154,22 @@ def build_laboratorio():
         a(bv((s * 9 - 1.5, 59, -1.5), (s * 9 + 1.5, 63, 1.5), '#cobre')); a(bv((s * 10 - 0.8, 62, 6), (s * 10 + 0.8, 64, 7.6), '#mora' if s < 0 else '#cian', brillo='todo'))
     # ------------------------------------------------ la consola, delante, baja para no tapar la cápsula
     a(bv((-9, 4, 18), (9, 12, 23.4), '#lisa')); a(bv((-9.6, 4, 22.6), (9.6, 6, 24), '#aviso'))
-    a(bv((-8, 11, 18.4), (8, 12.6, 25), '#osc', rot=('x', 22.5, (0, 12, 18.4)))); a(bv((-7, 12.6, 19), (1, 13, 24.4), '#osc', rot=('x', 22.5, (0, 12, 18.4)), up=fc('#pant', glow=True, **ENT)))
+    a(bv((-8, 11, 18.4), (8, 12.6, 24), '#osc', rot=('x', 22.5, (0, 12, 18.4)))); a(bv((-7, 12.6, 19), (1, 13, 23.9), '#osc', rot=('x', 22.5, (0, 12, 18.4)), up=fc('#pant', glow=True, **ENT)))
     for i in range(6):
         a(bv((2.4 + i % 3 * 1.9, 12.6, 19.8 + i // 3 * 2.4), (3.6 + i % 3 * 1.9, 13.1, 21.2 + i // 3 * 2.4), ('#cian', '#mora', '#verde')[(i * 2 + i // 3) % 3], rot=('x', 22.5, (0, 12, 18.4)), brillo='todo'))
     # las dos bandejas de las muestras
     for s in (-1, 1):
         a(bv((s * 13 - 3, 4, 17.6), (s * 13 + 3, 10, 22.6), '#panel')); a(bv((s * 13 - 2.4, 10, 18.2), (s * 13 + 2.4, 10.6, 22), '#osc')); a(bv((s * 13 - 0.8, 10.4, 19.2), (s * 13 + 0.8, 14.4, 20.8), '#mora' if s < 0 else '#cian', brillo='todo'))
         a(bv((s * 13 - 1, 14.4, 19), (s * 13 + 1, 15.2, 21), '#acero'))
-    modelo('laboratorio_base', LABT, E)
+    # un modelo solo puede ir de -16 a 32: la máquina mide 64 de alto, así que va en tres trozos, y los de arriba van bajados
+    trozos = {0: [], 12: [], 24: []}
+    for e in E:
+        cae = next(k for k in trozos if e['from'][1] - k >= -16 and e['to'][1] - k <= 32)
+        trozos[cae].append(bajar(e, cae))
+    for s, n in ((0, 'base'), (12, 'medio'), (24, 'alto')):
+        modelo('laboratorio_' + n, LABT, trozos[s])
     # el cristal: la cápsula y los dos tubos
-    E = oct_y(13.8, 8.6, 49.6, '#cristal', sin=('up', 'down'))
+    E = [bajar(e, 12) for e in oct_y(13.8, 8.6, 49.6, '#cristal', sin=('up', 'down'))]
     modelo('laboratorio_cristal', dict(cristal='lab_cristal', particle='lab_cristal'), E, rt='minecraft:translucent')
     modelo('laboratorio_tubo', dict(cristal='lab_cristal', particle='lab_cristal'), oct_y(5.2, 0, 34, '#cristal', sin=('up', 'down')), rt='minecraft:translucent')
     # el líquido, de un píxel de alto: se estira al dibujarlo
@@ -261,7 +276,7 @@ def build_piezas():
     L = lambda s, f, t, tex, **k: vp(*lados(s, f, t), tex, **k)
     # salto: patas de saltamontes
     quien('salto', ambos(lambda s: [L(s, (4.6, -5, 5), (7, 1, 9), '#qui'), L(s, (5, -1, 6), (7.4, 12, 9.4), '#qui', rot=('x', 45, (0, 0, 7.6))), L(s, (5.4, 0, 15), (7, 1.6, 17.6), '#ama'),
-                                    L(s, (5.6, -13, 14.6), (6.8, 8.4, 16), '#qui', rot=('x', -22.5, (0, 8, 15.4))), L(s, (5.2, -13, 21), (7.2, -11.4, 28.6), '#qui')]))
+                                    L(s, (5.6, -13, 14.6), (6.8, 8.4, 16), '#qui', rot=('x', -22.5, (0, 8, 15.4))), L(s, (5.2, -13, 16.4), (7.2, -11.4, 24), '#qui')]))
     # velocidad: una cresta echada hacia atrás y alerones
     quien('velocidad', [vp((-0.7, -1, z), (0.7, 5.6 - i * 0.7, z + 3.4), '#ama' if i % 2 == 0 else '#papel', rot=('x', -45, (0, 0, z + 1))) for i, z in enumerate((-4, 0, 4, 8, 12))]
           + ambos(lambda s: [L(s, (4.6, -4, 4), (5.6, -1, 14), '#ama'), L(s, (4.8, -3.4, 12), (5.8, 1.4, 17), '#ama', rot=('x', 22.5, (0, -2, 12))), L(s, (5, -7.4, 0), (5.7, -6, 12), '#papel')]))
@@ -341,11 +356,11 @@ def icono_de(m, nombre, yaw, pitch, esc, centro, tam=640, lado=32):
 
 def lab_montado(nivel=1.0):
     from iconos_vehiculos import colocar
-    D = 'voltaje:block/laboratorio_'; m = [colocar(D + 'base', (8, -8, 8), (0, 0, 0))]
+    D = 'voltaje:block/laboratorio_'; m = [colocar(D + n, (8, -8, 8), (0, s, 0)) for n, s in (('base', 0), ('medio', 12), ('alto', 24))]
     for s in (-1, 1):
         m.append(colocar(D + 'helice', (8, -8, 8), (s * 17, 12, -17)))
     m.append(colocar(D + 'anillo', (8, -8, 8), (0, 36, 0)))
-    m += [colocar(D + 'cristal', (8, -8, 8), (0, 0, 0))] + [colocar(D + 'tubo', (8, -8, 8), (s * 17, 12, -17)) for s in (-1, 1)]
+    m += [colocar(D + 'cristal', (8, -8, 8), (0, 12, 0))] + [colocar(D + 'tubo', (8, -8, 8), (s * 17, 12, -17)) for s in (-1, 1)]
     return m
 
 

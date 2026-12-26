@@ -93,6 +93,14 @@ def modelo(ref, de):
                 err(f'{ref}: cara {cara} usa {t} sin definir')
 
 
+# todos los modelos, también los que solo se nombran desde Java
+for f in glob.glob(os.path.join(A, 'models', '**', '*.json'), recursive=True):
+    for e in (cargar(f) or {}).get('elements', []):
+        r = e.get('rotation')
+        if min(e['from'] + e['to']) < -16 or max(e['from'] + e['to']) > 32 or r and r['angle'] not in (-45, -22.5, 0, 22.5, 45):
+            err(f'{f}: el juego no carga este elemento {e["from"]} {e["to"]}')
+            break
+
 for n in sorted(bloques):
     bs = os.path.join(A, 'blockstates', n + '.json')
     if not os.path.exists(bs):

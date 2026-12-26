@@ -1,9 +1,10 @@
 # al abrir el mundo para las fotos se vuelve a cargar todo: que no lo monte otra vez encima
 execute if data storage escena:estado montado run return 0
 data modify storage escena:estado montado set value 1b
-# la de fuera, con el patio a ras de suelo (lo de debajo no cabe en el mundo plano), y la de dentro, entera
-place template voltaje:central_nuclear 0 -83 0
-kill @e[type=voltaje:argos]
+# en el mundo plano no cabe bajo tierra: se pone encima y se rodea de tierra, con el patio a ras de la hierba
+gamerule commandModificationBlockLimit 2000000
+fill 76 -60 -24 152 -40 74 dirt
+fill 76 -39 -24 152 -39 74 grass_block
 place template voltaje:central_nuclear 100 -60 0
 fill 0 -61 100 47 -61 150 grass_block
 # el laboratorio, con una quimera a medias

@@ -25,7 +25,7 @@ import net.minecraft.world.phys.AABB;
 /** El laboratorio: las hélices girando en sus tubos, el líquido que sube, el anillo que repasa la cápsula y lo que crece dentro. */
 public class LaboratorioRenderer implements BlockEntityRenderer<LaboratorioBlockEntity> {
 
-    private static final PartialModel BASE = parte("base"), HELICE = parte("helice"), ANILLO = parte("anillo"), CRISTAL = parte("cristal"), TUBO = parte("tubo"), LIQUIDO = parte("liquido");
+    private static final PartialModel BASE = parte("base"), MEDIO = parte("medio"), ALTO = parte("alto"), HELICE = parte("helice"), ANILLO = parte("anillo"), CRISTAL = parte("cristal"), TUBO = parte("tubo"), LIQUIDO = parte("liquido");
 
     public LaboratorioRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -48,6 +48,8 @@ public class LaboratorioRenderer implements BlockEntityRenderer<LaboratorioBlock
         ms.translate(0.5, 0, 0.5);
         ms.mulPose(Axis.YP.rotationDegrees(-frente.toYRot()));
         poner(BASE, ms, buffer, Sheets.cutoutBlockSheet(), fuera);
+        subido(MEDIO, 12, ms, buffer, Sheets.cutoutBlockSheet(), fuera);
+        subido(ALTO, 24, ms, buffer, Sheets.cutoutBlockSheet(), fuera);
         for (int s = -1; s <= 1; s += 2) {
             ms.pushPose();
             ms.translate(s * 17 / 16f, 12 / 16f, -17 / 16f);
@@ -100,9 +102,17 @@ public class LaboratorioRenderer implements BlockEntityRenderer<LaboratorioBlock
             ms.translate(0, 49.6f / 16, 0);
             ms.scale(1, 1 - tapa, 1);
             ms.translate(0, -49.6f / 16, 0);
-            poner(CRISTAL, ms, buffer, Vidrio.CRISTAL, fuera);
+            subido(CRISTAL, 12, ms, buffer, Vidrio.CRISTAL, fuera);
             ms.popPose();
         }
+        ms.popPose();
+    }
+
+    /** Una pieza que no cabe entera en los límites de un modelo: está hecha más abajo, y aquí se sube a su sitio. */
+    private static void subido(PartialModel p, int pixeles, PoseStack ms, MultiBufferSource buffer, RenderType tipo, int luz) {
+        ms.pushPose();
+        ms.translate(0, pixeles / 16f, 0);
+        poner(p, ms, buffer, tipo, luz);
         ms.popPose();
     }
 

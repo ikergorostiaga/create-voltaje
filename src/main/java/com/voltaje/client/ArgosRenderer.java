@@ -65,6 +65,8 @@ public class ArgosRenderer extends EntityRenderer<ArgosEntity> {
         float baja = Mth.lerp(pt, e.bajaAntes, e.baja), abre = Mth.lerp(pt, e.abreAntes, e.abre), cuerpo = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot);
         boolean apagado = estado == ArgosEntity.DORMIDO || estado == ArgosEntity.DESPIERTA && tiempo < 16;
         boolean muere = e.deathTime > 0;
+        // sus propios focos lo alumbran un poco: que no sea una sombra en la penumbra
+        luz = LightTexture.pack(Math.max(apagado ? 5 : 10, LightTexture.block(luz)), LightTexture.sky(luz));
         // se levanta de manos despacio y las clava de golpe
         float sube = estado != ArgosEntity.ONDA ? 0 : tiempo < ArgosEntity.GOLPE ? suave(tiempo / (ArgosEntity.GOLPE - 4)) : Math.max(0, 1 - (tiempo - ArgosEntity.GOLPE) * 0.7f);
         float clava = estado == ArgosEntity.ONDA && tiempo >= ArgosEntity.GOLPE ? Math.max(0, 1 - (tiempo - ArgosEntity.GOLPE) / 12) : 0;
