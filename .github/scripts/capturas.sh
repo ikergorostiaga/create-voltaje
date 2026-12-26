@@ -206,8 +206,8 @@ for n in $LISTA; do
   elif [ $n -eq 341 ]; then
     sleep 3; rafaga 16 1.4
   elif [ $n -eq 343 ]; then
-    # se elige Marte (el segundo de la lista) y se abre: los cierres, la ola y el agua
-    sleep 9; foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; xdotool mousemove 550 314; sleep 0.4; xdotool click 1; sleep 0.8; foto "${N}c"; xdotool mousemove 530 538; sleep 0.4; xdotool click 1; sleep 1; foto "${N}d"; cerrar
+    # se elige Marte (el segundo de la lista); abrirlo, en la 344
+    sleep 9; foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; xdotool mousemove 550 314; sleep 0.4; xdotool click 1; sleep 0.8; foto "${N}c"; xdotool mousemove 530 538; sleep 0.8; foto "${N}d"; cerrar
   elif [ $n -eq 344 ]; then
     foto "$N"; rafaga 60 0.2
   elif [ $n -eq 346 ]; then

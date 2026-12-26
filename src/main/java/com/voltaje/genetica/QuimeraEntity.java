@@ -79,6 +79,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidType;
 
 /**
  * El resultado de mezclar dos bichos en el laboratorio: tiene el cuerpo del primero, y del segundo los colores y el gen con su
@@ -479,8 +480,8 @@ public class QuimeraEntity extends TamableAnimal implements PlayerRideableJumpin
     }
 
     @Override
-    public boolean canBreatheUnderwater() {
-        return tiene(Gen.ACUATICO);
+    public boolean canDrownInFluidType(FluidType liquido) {
+        return !tiene(Gen.ACUATICO) && super.canDrownInFluidType(liquido);
     }
 
     @Override

@@ -3,6 +3,6 @@ item replace entity @a armor.chest with voltaje_espacio:mochila_espacial[voltaje
 item replace entity @a armor.legs with voltaje_espacio:pantalones_espaciales
 item replace entity @a armor.feet with voltaje_espacio:botas_espaciales
 gamemode survival @a
-execute at @e[tag=casa] run tp @a ~0.5 ~ ~-5 0 -4
+execute at @e[tag=casa] run tp @a ~ ~ ~-5 0 -4
 say ESCENA 346
 schedule function escena:e347a 26s
