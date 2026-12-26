@@ -751,6 +751,29 @@ El mod tiene su propia pestaña de logros (tecla L), desde el primer cable hasta
   materiales que faltan. Cuatro drones lo levantan con lo que haya en los cofres de alrededor (8 bloques) o en la red de
   almacenamiento. También desmonta edificios y guarda los bloques. 60 FE por bloque.
 
+## Laboratorio genético (v0.23)
+- **Jeringuilla de ADN**: clic derecho en un animal o un monstruo para sacarle una muestra. Cada uno lleva uno de los 15 genes.
+- **Laboratorio genético**: con dos muestras, comida y energía cría una **quimera** domada: la primera muestra pone el cuerpo y
+  la segunda el gen. En su pantalla eliges **mascota** (te sigue y pelea) o **montura** (más grande, para subirte).
+- Cada gen da algo siempre y un poder con el clic izquierdo cuando vas montado: alas y vendaval, teletransporte, estallido,
+  llamarada, ventisca, estampido sónico, veneno, andanada de flechas, trepar y telaraña, nadar, gran salto, bodega de 27 huecos,
+  terremoto, embestida o hacer crecer las plantas.
+- **Silbato**: llama a todas tus quimeras; agachado, se quedan quietas o te siguen. La comida las cura.
+
+## Central nuclear abandonada (v0.23)
+- Aparece en llanuras, bosques, sabanas, desiertos y nieve. El **escáner de exploración** la busca. Lleva el traje
+  antirradiación. Las centrales solo salen en terreno nuevo, que no hayas visitado antes.
+- Arriba están la torre de refrigeración, el reactor reventado y la sala de control, con la escalera que baja al sótano. Abajo
+  hay barreras láser, zombis irradiados, rodadores y dos puertas de tarjeta: la **amarilla** está entre los residuos y la **roja**
+  en el laboratorio.
+- En el fondo duerme **Argos**, un robot de seis metros. Se despierta con el botón rojo de la **Consola del reactor**. Su blindaje
+  para casi todo, pero cada ataque lo calienta: al tope se cae y abre el núcleo. Las tres **válvulas de refrigerante** de las
+  paredes también lo tumban. A media vida empieza el protocolo final.
+- Deja el **Ojo de Argos** (láser de mano, y agachado marca a los bichos a través de las paredes) y su **Núcleo**, que en la
+  consola lo vuelve a montar para otra pelea.
+- Todo se puede fabricar para tu base: barrera láser, puertas y tarjetas, válvulas, luces de emergencia, armarios de control,
+  hormigón, baldosas, rejillas y bidones.
+
 ## Tumba
 Al morir, tus cosas se guardan en una **Tumba** donde caíste (el chat te dice las coordenadas). Clic derecho en ella te
 lo devuelve todo y te vuelve a poner la armadura. Nadie más puede romperla. Se puede quitar en la configuración.

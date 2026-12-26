@@ -2029,6 +2029,156 @@ public class VoltajePonderScenes {
         texto(scene, "Con Quitar estorbos pican los bloques que haya en medio, pero nunca los cofres ni las máquinas", util.vector().topOf(base), false);
     }
 
+    // ------------------------------------------------------------------ v0.23
+
+    public static void laboratorio(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("laboratorio_genetico", "Crear quimeras en el Laboratorio genético");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(0.8f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        BlockPos lab = util.grid().at(3, 1, 4);
+        var caballo = net.minecraft.world.entity.EntityType.HORSE;
+        var fantasma = net.minecraft.world.entity.EntityType.PHANTOM;
+        var bicho = scene.world().createEntity(w -> animal(w, caballo, util.vector().topOf(3, 0, 1), 110));
+        scene.idle(15);
+        scene.overlay().showControls(util.vector().of(3.5, 2.7, 1.5), Pointing.DOWN, 50).rightClick()
+                .withItem(new net.minecraft.world.item.ItemStack(com.voltaje.VoltajeItems.JERINGUILLA.get()));
+        texto(scene, "Con la Jeringuilla, clic derecho en un bicho y te llevas una muestra de su ADN. Vale casi cualquiera, monstruos también", util.vector().of(3.5, 2, 1.5), true);
+        scene.world().modifyEntity(bicho, net.minecraft.world.entity.Entity::discard);
+        scene.world().showSection(util.select().fromTo(0, 1, 3, 5, 4, 5), Direction.DOWN);
+        scene.idle(20);
+        scene.overlay().showControls(util.vector().of(3.5, 4.4, 4.5), Pointing.DOWN, 40).rightClick().withItem(com.voltaje.genetica.Adn.muestra(caballo));
+        scene.idle(10);
+        scene.world().modifyBlockEntity(lab, com.voltaje.genetica.LaboratorioBlockEntity.class, be -> be.demo(caballo, fantasma, true, 0, false));
+        texto(scene, "Mete dos muestras: la primera pone el cuerpo y la segunda su gen, que es el poder. Un caballo con ADN de fantasma sale con alas", util.vector().of(3.5, 3, 3), true);
+        for (int i = 1; i <= 12; i++) {
+            float cuanto = i / 14f;
+            scene.world().modifyBlockEntity(lab, com.voltaje.genetica.LaboratorioBlockEntity.class, be -> be.demo(caballo, fantasma, true, cuanto, false));
+            scene.idle(3);
+        }
+        texto(scene, "En su pantalla eliges Mascota, que te sigue y pelea por ti, o Montura, más grande y para subirte. Pide comida y energía", util.vector().of(3.5, 3, 3), true);
+        for (int i = 12; i <= 14; i++) {
+            float cuanto = i / 14f;
+            scene.world().modifyBlockEntity(lab, com.voltaje.genetica.LaboratorioBlockEntity.class, be -> be.demo(caballo, fantasma, true, cuanto, false));
+            scene.idle(4);
+        }
+        scene.world().modifyBlockEntity(lab, com.voltaje.genetica.LaboratorioBlockEntity.class, be -> be.demo(caballo, fantasma, true, 1, true));
+        scene.idle(25);
+        scene.world().createEntity(w -> {
+            com.voltaje.genetica.QuimeraEntity q = com.voltaje.genetica.GeneticaRegistro.QUIMERA.get().create(w);
+            q.mezclar(caballo, fantasma, true);
+            q.setPos(util.vector().topOf(3, 0, 1));
+            q.setYRot(150);
+            q.yRotO = q.yBodyRot = q.yBodyRotO = q.yHeadRot = q.yHeadRotO = 150;
+            return q;
+        });
+        scene.effects().indicateSuccess(util.grid().at(3, 1, 1));
+        scene.world().modifyBlockEntity(lab, com.voltaje.genetica.LaboratorioBlockEntity.class, be -> be.demo(null, null, true, 0, false));
+        scene.idle(10);
+        texto(scene, "La quimera nace domada. La comida la cura, y montado en ella el clic izquierdo usa su poder", util.vector().of(3.5, 2.4, 1.5), true);
+        texto(scene, "Con el Silbato vienen todas tus quimeras. Agachado + clic derecho y se quedan quietas o te siguen", util.vector().of(3.5, 2.4, 1.5), false);
+    }
+
+    public static void barreraLaser(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("barrera_laser", "Cortar el paso con la Barrera láser");
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        BlockPos abajo = util.grid().at(4, 1, 2), arriba = util.grid().at(4, 2, 2), luz = util.grid().at(4, 3, 2);
+        scene.world().showSection(util.select().fromTo(0, 1, 2, 0, 2, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 1, 4), Direction.DOWN);
+        scene.idle(15);
+        rayo(scene, abajo, true);
+        texto(scene, "La Barrera láser tira tres rayos hasta dar con una pared, a 12 bloques como mucho. Pide 12 FE por tick", util.vector().of(2.5, 1.5, 2.5), true);
+        var zombi = scene.world().createEntity(w -> animal(w, net.minecraft.world.entity.EntityType.ZOMBIE, util.vector().of(2.5, 1, 4.6), 180));
+        for (int i = 1; i <= 16; i++) {
+            Vec3 p = util.vector().of(2.5, 1, 4.6 - i * 0.12);
+            scene.world().modifyEntity(zombi, e -> e.setPos(p));
+            scene.idle(1);
+        }
+        scene.world().modifyEntity(zombi, e -> e.setRemainingFireTicks(200));
+        texto(scene, "Quema a todo lo que la cruza, a ti también. Con dos apiladas no se puede saltar por encima", util.vector().of(2.5, 2, 2.6), true);
+        scene.world().modifyEntity(zombi, net.minecraft.world.entity.Entity::discard);
+        scene.world().showSection(util.select().position(arriba), Direction.DOWN);
+        scene.idle(10);
+        rayo(scene, arriba, true);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(luz), Direction.DOWN);
+        scene.idle(10);
+        scene.world().modifyBlock(luz, st -> st.setValue(com.voltaje.central.LuzEmergenciaBlock.ENCENDIDA, true), false);
+        scene.effects().indicateRedstone(arriba);
+        texto(scene, "Cuando algo la toca da señal de redstone durante 3 segundos: ponle al lado una Luz de emergencia o una sirena", util.vector().centerOf(luz), true);
+        scene.world().modifyBlock(luz, st -> st.setValue(com.voltaje.central.LuzEmergenciaBlock.ENCENDIDA, false), false);
+        scene.overlay().showControls(util.vector().centerOf(arriba), Pointing.RIGHT, 60).rightClick();
+        for (int i = 0; i < 4; i++) {
+            rayo(scene, abajo, i % 2 != 0);
+            rayo(scene, arriba, i % 2 != 0);
+            scene.idle(20);
+        }
+        texto(scene, "Clic derecho y va a pulsos: 2 segundos encendida y 2 apagada. Con una señal de redstone se apaga del todo", util.vector().centerOf(arriba), true);
+    }
+
+    private static void rayo(CreateSceneBuilder scene, BlockPos p, boolean si) {
+        scene.world().modifyBlock(p, st -> st.setValue(com.voltaje.central.BarreraLaserBlock.ACTIVA, si), false);
+    }
+
+    public static void argos(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("argos", "Vencer a Argos en la central abandonada");
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(0.8f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(0, 1, 0, 6, 4, 6), Direction.DOWN);
+        scene.idle(10);
+        BlockPos consola = util.grid().at(1, 1, 1), valvula = util.grid().at(3, 2, 5);
+        Vec3 sitio = util.vector().of(3.5, 1, 3.3);
+        var a = scene.world().createEntity(w -> {
+            com.voltaje.central.ArgosEntity e = com.voltaje.central.CentralRegistro.ARGOS.get().create(w);
+            e.posar(0.4f, com.voltaje.central.ArgosEntity.DORMIDO, 0);
+            e.setPos(sitio);
+            e.setYRot(150);
+            e.yRotO = e.yBodyRot = e.yBodyRotO = e.yHeadRot = e.yHeadRotO = 150;
+            return e;
+        });
+        scene.idle(15);
+        scene.overlay().showControls(util.vector().topOf(consola), Pointing.DOWN, 60).rightClick();
+        texto(scene, "Debajo de la central abandonada duerme Argos. Dormido no le hace nada ningún golpe: se despierta con el botón rojo de la consola", util.vector().topOf(consola), true);
+        haz(scene, a, com.voltaje.central.ArgosEntity.DESPIERTA, 0);
+        scene.idle(95);
+        haz(scene, a, com.voltaje.central.ArgosEntity.ANDA, 25);
+        texto(scene, "Su blindaje lo para casi todo, pero cada ataque lo calienta: fíjate en la barra de la temperatura", sitio.add(0, 2, 0), true);
+        haz(scene, a, com.voltaje.central.ArgosEntity.ONDA, 45);
+        texto(scene, "Si levanta el cuerpo viene una onda por el suelo: sáltala justo cuando llegue", sitio.add(0, 0.3, -1), true);
+        haz(scene, a, com.voltaje.central.ArgosEntity.BARRIDO, 75);
+        texto(scene, "Si le brilla el ojo va a barrer con el láser: escóndete detrás de una columna", sitio.add(0, 2, 0), true);
+        haz(scene, a, com.voltaje.central.ArgosEntity.ABIERTO, 100);
+        texto(scene, "Al llegar al tope se cae y abre el núcleo durante unos segundos: es el momento de darle ahí", sitio.add(0, 1, 0), true);
+        haz(scene, a, com.voltaje.central.ArgosEntity.ANDA, 30);
+        scene.idle(20);
+        scene.overlay().showControls(util.vector().centerOf(valvula), Pointing.RIGHT, 40).rightClick();
+        scene.idle(10);
+        scene.world().modifyBlock(valvula, st -> st.setValue(com.voltaje.central.ValvulaBlock.LISTA, false), false);
+        for (int i = 0; i < 4; i++) {
+            scene.effects().emitParticles(util.vector().of(3.5, 2.5, 4.9), scene.effects().simpleParticleEmitter(net.minecraft.core.particles.ParticleTypes.CLOUD, new Vec3(0, 0, -0.14)), 5, 3);
+            scene.idle(3);
+        }
+        haz(scene, a, com.voltaje.central.ArgosEntity.ABIERTO, 100);
+        texto(scene, "¿No quieres esperar? Las válvulas de las paredes lo tumban al momento si lo tienen delante. Tardan 35 segundos en volver a llenarse", util.vector().centerOf(valvula), true);
+        texto(scene, "Al caer deja su Ojo, que es un arma, y su Núcleo: úsalo en la consola y podrás pelear otra vez", sitio.add(0, 1, 0), true);
+    }
+
+    private static void haz(CreateSceneBuilder scene, net.createmod.ponder.api.element.ElementLink<net.createmod.ponder.api.element.EntityElement> a, int estado, float calor) {
+        scene.world().modifyEntity(a, e -> {
+            if (e instanceof com.voltaje.central.ArgosEntity x)
+                x.posar(0.4f, estado, calor);
+        });
+    }
+
     /** Une los imanes del borde en un tubo, como hace el inyector al comprobar el anillo. */
     private static void anillo(CreateSceneBuilder scene, SceneBuildingUtil util) {
         for (int x = 0; x <= 4; x++)

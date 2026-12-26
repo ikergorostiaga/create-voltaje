@@ -16,4 +16,4 @@ execute if entity @e[type=item,nbt={Item:{id:"voltaje:tarjeta_amarilla"}}] if en
 execute unless entity @e[type=item,nbt={Item:{id:"voltaje:tarjeta_roja"}}] run say FALLO las tarjetas y el Ojo de Argos salen siempre
 kill @e[type=item,x=760,y=-40,z=800,dx=10,dy=20,dz=10]
 schedule function prueba:central_mirar 6s
-schedule function prueba:central_mundo 3s
+schedule function prueba:central_mundo 14s

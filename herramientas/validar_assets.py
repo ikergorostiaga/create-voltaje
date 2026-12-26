@@ -129,6 +129,8 @@ for n in sorted(objetos):
 # recetas y etiquetas que nombran cosas del mod
 for f in glob.glob(os.path.join(RES, 'data', '**', '*.json'), recursive=True):
     txt = open(f, encoding='utf-8').read()
+    if '/campana/' in f.replace(os.sep, '/'):
+        continue  # las misiones nombran logros y otras misiones: las revisa /voltaje_campana revisar
     if os.sep + 'advancement' + os.sep in f:
         logros = {os.path.splitext(x)[0] for x in os.listdir(os.path.dirname(f))}
         txt = re.sub(r'"parent"\s*:\s*"voltaje:([a-z0-9_]+)"', lambda m: '' if m.group(1) in logros else m.group(0), txt)

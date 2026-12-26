@@ -36,6 +36,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -374,7 +376,7 @@ public class ArgosEntity extends Monster {
     // ------------------------------------------------------------------ pensar
 
     private boolean vale(LivingEntity e) {
-        return e.isAlive() && e.level() == level() && e instanceof Player p && !p.isCreative() && !p.isSpectator();
+        return e.isAlive() && e.level() == level() && !(e instanceof Player p && (p.isCreative() || p.isSpectator()));
     }
 
     @Override
@@ -476,6 +478,13 @@ public class ArgosEntity extends Monster {
                     cerca = p.distanceToSqr(this);
                     blanco = p;
                 }
+            // sin jugadores a la vista, la toma con sus golems y sus mascotas
+            if (blanco == null)
+                for (LivingEntity e : s.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(20, 6, 20), x -> (x instanceof IronGolem || x instanceof OwnableEntity o && o.getOwnerUUID() != null) && vale(x)))
+                    if (e.distanceToSqr(this) < cerca) {
+                        cerca = e.distanceToSqr(this);
+                        blanco = e;
+                    }
         }
         // si se queda solo, se va reparando
         solo = blanco == null ? solo + 1 : 0;

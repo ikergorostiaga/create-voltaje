@@ -1,0 +1,147 @@
+{
+ "orden": 45,
+ "titulo": "Bichos a medida",
+ "texto": "Una jeringuilla, dos bichos y una idea muy mala. Aquí se crían quimeras.",
+ "icono": "voltaje:laboratorio_genetico",
+ "color": "7FE07A",
+ "misiones": [
+  {
+   "id": "jeringuilla",
+   "titulo": "Solo un pinchacito",
+   "texto": "Clic derecho en un animal o en un monstruo. Cada uno lleva un gen, y cada gen es un poder: míralo en la muestra.",
+   "icono": "voltaje:jeringuilla",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "cargador"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:jeringuilla"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje:muestra_adn",
+     "texto": "Saca una muestra de ADN"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:bread",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40,
+   "grande": true
+  },
+  {
+   "id": "laboratorio",
+   "titulo": "El doctor te recibe ahora",
+   "texto": "Deja sitio delante: lo que salga de ahí puede ser grande.",
+   "icono": "voltaje:laboratorio_genetico",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "jeringuilla"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:laboratorio_genetico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:cooked_beef",
+     "cantidad": 32
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "quimera",
+   "titulo": "¡Está vivo!",
+   "texto": "La primera muestra pone el cuerpo y la segunda el poder. Prueba con un lobo y un creeper.",
+   "icono": "voltaje:muestra_adn",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "laboratorio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje:quimera",
+     "texto": "Cría tu primera quimera"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:silbato",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:golden_carrot",
+     "cantidad": 16
+    }
+   ],
+   "xp": 120,
+   "grande": true
+  },
+  {
+   "id": "montura",
+   "titulo": "De la jaula a la silla",
+   "texto": "Elige Montura en la pantalla del laboratorio. Con el gen de las alas, vuela. El clic izquierdo usa su poder.",
+   "icono": "minecraft:saddle",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "quimera"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje:montura",
+     "texto": "Cría una quimera de montar"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 8
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "silbato",
+   "titulo": "Todas aquí",
+   "texto": "Un silbido y vienen todas, estén donde estén. Agachado, se quedan quietas.",
+   "icono": "voltaje:silbato",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "quimera"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:silbato"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:name_tag",
+     "cantidad": 2
+    },
+    {
+     "id": "minecraft:lead",
+     "cantidad": 2
+    }
+   ],
+   "xp": 40
+  }
+ ]
+}

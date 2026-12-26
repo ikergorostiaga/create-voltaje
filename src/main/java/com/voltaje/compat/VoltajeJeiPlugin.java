@@ -277,6 +277,21 @@ public class VoltajeJeiPlugin implements IModPlugin {
         info(registration, VoltajeBlocks.BASE_CONSTRUCTORA.get(), "Mete un plano escrito y cuatro drones levantan el edificio delante de ella. Un holograma enseña cómo va a quedar: lo que está en rojo es que hay algo en medio. En su pantalla lo mueves, lo giras, ves los materiales que faltan y puedes ponerla a desmontar. Coge los bloques de sus huecos, de los cofres que haya a 8 bloques y de la red de almacenamiento si tiene una terminal cerca. 60 FE por bloque. Con mejoras de velocidad va más deprisa y con las de área llega a cofres más lejanos. Con redstone se para.");
         info(registration, VoltajeItems.PLANO_CONSTRUCCION.get(), "En blanco copia un edificio de hasta 48 bloques de lado: clic derecho en una esquina, clic derecho en la contraria y agachado + clic derecho para copiarlo. Después mételo en una Base constructora. Agachado + clic derecho al aire lo borra. Lo que haya dentro de los cofres no se copia.");
         info(registration, VoltajeBlocks.TROFEO.get(), "No se puede fabricar: es el premio de la última misión de la campaña.");
+        // v0.23
+        info(registration, VoltajeBlocks.LABORATORIO_GENETICO.get(), "Mezcla el ADN de dos bichos y cría una quimera domada. La primera muestra pone el cuerpo y la segunda el gen, que es su poder. En su pantalla eliges mascota o montura. Necesita comida y energía, y sitio delante para que salga.");
+        info(registration, VoltajeItems.JERINGUILLA.get(), "Clic derecho en un bicho para sacarle una muestra de ADN. Solo le quita medio corazón. Los jefes y los robots no tienen.");
+        info(registration, VoltajeItems.MUESTRA_ADN.get(), "Se saca con la Jeringuilla. Métela en el Laboratorio genético: pasa el ratón por encima para ver qué cuerpo y qué poder daría.");
+        info(registration, VoltajeItems.SILBATO.get(), "Clic derecho y vienen todas tus quimeras. Agachado + clic derecho: se quedan donde están, o te vuelven a seguir.");
+        info(registration, VoltajeBlocks.BARRERA_LASER.get(), "Tres rayos que queman a todo lo que los cruza, hasta 12 bloques. 12 FE/t. Da señal de redstone cuando algo la toca y se apaga si la recibe. Clic derecho: fija o a pulsos.");
+        info(registration, VoltajeBlocks.VALVULA_REFRIGERANTE.get(), "Clic derecho o una señal de redstone y suelta un chorro helado que congela y empuja a los monstruos que tenga delante. A Argos lo tumba. Tarda 35 segundos en volver a tener presión.");
+        info(registration, VoltajeBlocks.LUZ_EMERGENCIA.get(), "Una luz roja que gira. Clic derecho para dejarla encendida, o ponle una señal de redstone.");
+        for (ItemLike q : new ItemLike[] { VoltajeBlocks.PUERTA_TARJETA_AMARILLA.get(), VoltajeBlocks.PUERTA_TARJETA_ROJA.get(), VoltajeItems.TARJETA_AMARILLA.get(), VoltajeItems.TARJETA_ROJA.get() })
+            info(registration, q, "La puerta solo se abre a quien lleve su tarjeta en el inventario. No se gasta, y la puerta se cierra sola a los 4 segundos. En la central abandonada las dos tarjetas están en el sótano.");
+        info(registration, VoltajeBlocks.CORIO.get(), "Lo que queda cuando un reactor se funde. Quema y da muchísima radiación: ni te acerques sin el traje antirradiación entero.");
+        info(registration, VoltajeBlocks.BIDON_RESIDUOS.get(), "Da un poco de radiación. Si le das un tiro o le llega una explosión revienta, deja una nube radiactiva y contagia a los de al lado.");
+        info(registration, VoltajeBlocks.CONSOLA_CENTRAL.get(), "Está en la sala más profunda de la central nuclear abandonada. Guarda el diario del último turno y el botón que despierta a Argos. Con un Núcleo de Argos en la mano lo vuelve a montar ocho bloques por detrás.");
+        info(registration, VoltajeItems.NUCLEO_ARGOS.get(), "Lo deja Argos al caer. Úsalo en la Consola del reactor para volver a pelear con él.");
+        info(registration, VoltajeItems.OJO_ARGOS.get(), "El arma que deja Argos: mantén el clic derecho y dispara su láser (250 FE/t). Agachado + clic derecho marca a los bichos cercanos a través de las paredes. Se recarga en el cargador.");
     }
 
     private static void info(IRecipeRegistration registration, ItemLike item, String text) {

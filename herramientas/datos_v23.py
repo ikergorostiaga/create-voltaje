@@ -168,6 +168,25 @@ for (lid, _, _, _, titulo, desc) in LOGROS:
 
 # Textos de Ponder: el español se lee del código; el inglés va aquí, en el mismo orden
 INGLES = {
+    'laboratorio_genetico': ('Creating chimeras in the Genetics Lab', [
+        'Right-click a creature with the DNA Syringe to take a sample of its DNA. Almost any will do, monsters too',
+        'Insert two samples: the first gives the body and the second its gene, which is the power. A horse with phantom DNA grows wings',
+        'On its screen choose Mascota (pet), which follows you and fights for you, or Montura (mount), bigger and rideable. It needs food and energy',
+        'The chimera is born tame. Food heals it, and while riding it left-click uses its power',
+        'The whistle calls all your chimeras. Sneak + right-click and they stay put or follow you']),
+    'barrera_laser': ('Blocking the way with the Laser Barrier', [
+        'The Laser Barrier fires three beams until they hit a wall, 12 blocks at most. It needs 12 FE per tick',
+        'It burns everything that crosses it, you included. Stack two and nobody can jump over them',
+        'When something touches it, it gives a redstone signal for 3 seconds: put an Emergency Light or a siren next to it',
+        'Right-click and it pulses: 2 seconds on and 2 off. A redstone signal turns it off completely']),
+    'argos': ('Defeating Argos in the abandoned plant', [
+        'Argos sleeps under the abandoned plant. No blow hurts it while it sleeps: the red button of the console wakes it up',
+        'Its armor stops almost everything, but every attack heats it up: watch the temperature bar',
+        'If it raises its body, a shockwave is coming along the floor: jump it just as it arrives',
+        'If its eye glows it is going to sweep with the laser: hide behind a column',
+        'When it reaches the limit it falls and opens its core for a few seconds: that is the time to hit it there',
+        'Do not want to wait? The valves on the walls knock it down at once if it is in front of them. They take 35 seconds to refill',
+        'When it falls it leaves its Eye, which is a weapon, and its Core: use it on the console and you can fight again']),
 }
 
 java = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'java', 'com', 'voltaje', 'ponder', 'VoltajePonderScenes.java'), encoding='utf-8').read()

@@ -176,7 +176,7 @@ capitulo('voltaje', 'equipo', 40, 'Equipo y vehículos', 'v.taladro_electrico', 
     m('avioneta', 'Permiso para despegar', 'v.avioneta_electrica', 6, 0, 'coche', [('logro', 'v.avioneta', 'Despega con la avioneta')], [('m.firework_rocket', 32)], 100,
       'Necesita unos 25 bloques en llano. Dale a la W, coge velocidad y mira hacia arriba.', True),
     m('escaner', 'El tesoro está ahí', 'v.escaner', 4.5, -1, 'varita', ['v.escaner'], [('m.ender_pearl', 8)], 60,
-      'Busca aldeas, mansiones, ciudades antiguas... y, si tienes los otros mods, bases enemigas y lunares.'),
+      'Busca aldeas, mansiones, ciudades antiguas, centrales nucleares abandonadas... y, con los otros mods, bases enemigas y lunares.'),
     m('baliza', 'Volver a casa', 'v.baliza_regreso', 6, -1, 'escaner', ['v.baliza_regreso'], [('m.ender_pearl', 16)], 80,
       'Guarda un sitio y vuelve a él desde donde estés, incluso desde otra dimensión.'),
     m('railgun', 'Cañón de riel', 'v.canon_riel', 4.5, 1, 'jetpack', ['v.canon_riel'], [('m.iron_ingot', 64)], 80,
@@ -211,9 +211,43 @@ capitulo('voltaje', 'gigantes', 50, 'Máquinas gigantes', 'v.reactor_controlador
       'Monta la plataforma, llénala de gasolina y lanza el cohete con un satélite solar. La antena recibe su energía desde el espacio.', True),
 ])
 
+capitulo('voltaje', 'genetica', 45, 'Bichos a medida', 'v.laboratorio_genetico', '7FE07A',
+         'Una jeringuilla, dos bichos y una idea muy mala. Aquí se crían quimeras.', [
+    m('jeringuilla', 'Solo un pinchacito', 'v.jeringuilla', 0, 0, 'cargador', ['v.jeringuilla', ('logro', 'v.muestra_adn', 'Saca una muestra de ADN')], [('m.bread', 16)], 40,
+      'Clic derecho en un animal o en un monstruo. Cada uno lleva un gen, y cada gen es un poder: míralo en la muestra.', True),
+    m('laboratorio', 'El doctor te recibe ahora', 'v.laboratorio_genetico', 1.5, 0, 'jeringuilla', ['v.laboratorio_genetico'], [('m.cooked_beef', 32)], 80,
+      'Deja sitio delante: lo que salga de ahí puede ser grande.'),
+    m('quimera', '¡Está vivo!', 'v.muestra_adn', 3, 0, 'laboratorio', [('logro', 'v.quimera', 'Cría tu primera quimera')], ['v.silbato', ('m.golden_carrot', 16)], 120,
+      'La primera muestra pone el cuerpo y la segunda el poder. Prueba con un lobo y un creeper.', True),
+    m('montura', 'De la jaula a la silla', 'm.saddle', 4.5, 0, 'quimera', [('logro', 'v.montura', 'Cría una quimera de montar')], [('m.golden_apple', 8)], 150,
+      'Elige Montura en la pantalla del laboratorio. Con el gen de las alas, vuela. El clic izquierdo usa su poder.', True),
+    m('silbato', 'Todas aquí', 'v.silbato', 3, 1, 'quimera', ['v.silbato'], [('m.name_tag', 2), ('m.lead', 2)], 40,
+      'Un silbido y vienen todas, estén donde estén. Agachado, se quedan quietas.'),
+])
+
+capitulo('voltaje', 'central', 55, 'Zona de exclusión', 'v.bidon_residuos', 'B8E03C',
+         'Cerró hace años y nadie apagó las luces. Dicen que abajo queda algo encendido.', [
+    m('central', 'Donde nadie quiere ir', 'v.escaner', 0, 0, ['escaner', 'radiacion'], [('logro', 'v.central', 'Entra en una central nuclear abandonada')], [('m.milk_bucket', 1), ('m.golden_apple', 2)], 80,
+      'El escáner de exploración la encuentra en llanuras, bosques, sabanas y desiertos. No vayas sin el traje antirradiación.', True),
+    m('zombis', 'El último turno', 'v.uranio_crudo', 1.5, 1, 'central', [('matar', 'v.zombi_irradiado', 8, 'Acaba con zombis irradiados')], [('m.cooked_beef', 16)], 60,
+      'Siguen fichando cada noche. Sus golpes dejan radiación, y al caer sueltan una nube verde: apártate.'),
+    m('rodadores', 'Bolas con mal genio', 'v.chatarra', 1.5, -1, 'central', [('matar', 'v.rodador', 5, 'Destruye rodadores')], [('v.circuito', 4), ('v.lingote_acero', 8)], 80,
+      'Mientras ruedan casi no les haces nada. Espera a que se abran para disparar.'),
+    m('amarilla', 'Acceso nivel 1', 'v.tarjeta_amarilla', 1.5, 0, 'central', ['v.tarjeta_amarilla'], ['v.contador_geiger', ('m.torch', 32)], 60,
+      'Está en el sótano, en el almacén de los residuos. Los láseres van a pulsos: cuenta y pasa.'),
+    m('roja', 'Acceso nivel 2', 'v.tarjeta_roja', 3, 0, 'amarilla', ['v.tarjeta_roja'], [('m.golden_apple', 4), ('m.arrow', 64)], 80,
+      'La guardan en el laboratorio, detrás de la puerta amarilla.'),
+    m('argos', 'Apagón', 'v.ojo_argos', 4.5, 0, ['roja', 'rodadores'], [('logro', 'v.argos', 'Derrota a Argos')], [('m.netherite_ingot', 1), ('m.diamond', 8)], 300,
+      'Cada ataque lo calienta. Cuando llegue al tope se cae y abre el núcleo: ahí es donde le duele. Las válvulas de la pared también lo tumban.', True),
+    m('ojo', 'Mirada que mata', 'v.ojo_argos', 6, 0, 'argos', ['v.ojo_argos'], [('v.lingote_uranio', 8)], 60,
+      'Su láser, en tu mano. Agachado marca a los bichos a través de las paredes.'),
+    m('trampas', 'Ahora mandas tú', 'v.barrera_laser', 3, 1, 'amarilla', [('v.barrera_laser', 4), 'v.valvula_refrigerante', 'v.puerta_tarjeta_roja'], [('v.luz_emergencia', 4), ('v.hormigon_franjas', 32)], 80,
+      'Todo lo que te ha hecho sufrir ahí abajo se puede fabricar para tu base.'),
+])
+
 capitulo('voltaje', 'leyenda', 1000, 'Leyenda', 'v.trofeo', 'FFD25A',
          'El final del camino. Aquí solo se llega habiéndolo hecho casi todo.', [
-    m('maestro', 'Maestro de la electricidad', 'v.bateria_creativa', 0, 0, ['antimateria', 'satelite', 'superordenador', 'red', 'avioneta', 'superconductor'],
+    m('maestro', 'Maestro de la electricidad', 'v.bateria_creativa', 0, 0, ['antimateria', 'satelite', 'superordenador', 'red', 'avioneta', 'superconductor', 'argos', 'montura'],
       [('leer', 'Has dominado Create: Voltaje entero')], [('m.netherite_ingot', 2), ('m.diamond_block', 2)], 300,
       'De una dínamo movida por una rueda de agua a la antimateria. No está nada mal.', True),
     m('leyenda', 'La leyenda', 'v.trofeo', 2, 0, ['maestro', D + 'nodriza', E + 'reina', E + 'wolframio'],

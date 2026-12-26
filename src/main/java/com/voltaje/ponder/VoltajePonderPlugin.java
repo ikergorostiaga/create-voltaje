@@ -276,5 +276,12 @@ public class VoltajePonderPlugin implements PonderPlugin {
         // v0.22
         h.forComponents(VoltajeBlocks.BASE_CONSTRUCTORA, VoltajeItems.PLANO_CONSTRUCCION)
                 .addStoryBoard("base_constructora", VoltajePonderScenes::constructora);
+        // v0.23
+        h.forComponents(VoltajeBlocks.LABORATORIO_GENETICO, VoltajeItems.JERINGUILLA, VoltajeItems.MUESTRA_ADN, VoltajeItems.SILBATO)
+                .addStoryBoard("laboratorio_genetico", VoltajePonderScenes::laboratorio);
+        h.forComponents(VoltajeBlocks.BARRERA_LASER, VoltajeBlocks.LUZ_EMERGENCIA)
+                .addStoryBoard("barrera_laser", VoltajePonderScenes::barreraLaser);
+        h.forComponents(VoltajeBlocks.CONSOLA_CENTRAL, VoltajeBlocks.VALVULA_REFRIGERANTE, VoltajeItems.NUCLEO_ARGOS, VoltajeItems.OJO_ARGOS)
+                .addStoryBoard("argos", VoltajePonderScenes::argos);
     }
 }

@@ -44,5 +44,5 @@ forceload add 700 700 735 735
 schedule function prueba:genetica 11s
 # lo de Voltaje 0.23: la central nuclear abandonada
 forceload add 752 752 815 815
-forceload add 928 928 1071 1071
+execute in voltaje_espacio:luna run forceload add 928 928 1071 1071
 schedule function prueba:central 14s

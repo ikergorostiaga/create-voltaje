@@ -1,0 +1,244 @@
+{
+ "orden": 55,
+ "titulo": "Zona de exclusión",
+ "texto": "Cerró hace años y nadie apagó las luces. Dicen que abajo queda algo encendido.",
+ "icono": "voltaje:bidon_residuos",
+ "color": "B8E03C",
+ "misiones": [
+  {
+   "id": "central",
+   "titulo": "Donde nadie quiere ir",
+   "texto": "El escáner de exploración la encuentra en llanuras, bosques, sabanas y desiertos. No vayas sin el traje antirradiación.",
+   "icono": "voltaje:escaner",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "escaner",
+    "radiacion"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje:central",
+     "texto": "Entra en una central nuclear abandonada"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:milk_bucket",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 80,
+   "grande": true
+  },
+  {
+   "id": "zombis",
+   "titulo": "El último turno",
+   "texto": "Siguen fichando cada noche. Sus golpes dejan radiación, y al caer sueltan una nube verde: apártate.",
+   "icono": "voltaje:uranio_crudo",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "central"
+   ],
+   "tareas": [
+    {
+     "tipo": "matar",
+     "id": "voltaje:zombi_irradiado",
+     "cantidad": 8,
+     "texto": "Acaba con zombis irradiados"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:cooked_beef",
+     "cantidad": 16
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "rodadores",
+   "titulo": "Bolas con mal genio",
+   "texto": "Mientras ruedan casi no les haces nada. Espera a que se abran para disparar.",
+   "icono": "voltaje:chatarra",
+   "x": 1.5,
+   "y": -1,
+   "requiere": [
+    "central"
+   ],
+   "tareas": [
+    {
+     "tipo": "matar",
+     "id": "voltaje:rodador",
+     "cantidad": 5,
+     "texto": "Destruye rodadores"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 8
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "amarilla",
+   "titulo": "Acceso nivel 1",
+   "texto": "Está en el sótano, en el almacén de los residuos. Los láseres van a pulsos: cuenta y pasa.",
+   "icono": "voltaje:tarjeta_amarilla",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "central"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:tarjeta_amarilla"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:contador_geiger",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:torch",
+     "cantidad": 32
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "roja",
+   "titulo": "Acceso nivel 2",
+   "texto": "La guardan en el laboratorio, detrás de la puerta amarilla.",
+   "icono": "voltaje:tarjeta_roja",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "amarilla"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:tarjeta_roja"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:arrow",
+     "cantidad": 64
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "argos",
+   "titulo": "Apagón",
+   "texto": "Cada ataque lo calienta. Cuando llegue al tope se cae y abre el núcleo: ahí es donde le duele. Las válvulas de la pared también lo tumban.",
+   "icono": "voltaje:ojo_argos",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "roja",
+    "rodadores"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje:argos",
+     "texto": "Derrota a Argos"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 8
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "ojo",
+   "titulo": "Mirada que mata",
+   "texto": "Su láser, en tu mano. Agachado marca a los bichos a través de las paredes.",
+   "icono": "voltaje:ojo_argos",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "argos"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:ojo_argos"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_uranio",
+     "cantidad": 8
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "trampas",
+   "titulo": "Ahora mandas tú",
+   "texto": "Todo lo que te ha hecho sufrir ahí abajo se puede fabricar para tu base.",
+   "icono": "voltaje:barrera_laser",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "amarilla"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje:barrera_laser",
+     "cantidad": 4
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:valvula_refrigerante"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje:puerta_tarjeta_roja"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:luz_emergencia",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje:hormigon_franjas",
+     "cantidad": 32
+    }
+   ],
+   "xp": 80
+  }
+ ]
+}
