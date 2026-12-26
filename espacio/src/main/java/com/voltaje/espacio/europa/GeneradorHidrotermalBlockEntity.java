@@ -2,10 +2,10 @@ package com.voltaje.espacio.europa;
 
 import java.util.List;
 
-import com.voltaje.VoltajeSonidos;
 import com.voltaje.espacio.AparatoBlockEntity;
 import com.voltaje.espacio.EspacioBlocks;
 import com.voltaje.espacio.EspacioRegistro;
+import com.voltaje.sonido.VoltajeSonidos;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
