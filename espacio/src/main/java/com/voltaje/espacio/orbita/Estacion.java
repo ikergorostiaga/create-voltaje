@@ -237,6 +237,17 @@ public final class Estacion {
         paneles(orbita, t.getBoundingBox(ajustes, origen));
     }
 
+    /** Pone una estructura en su sitio la primera vez que hace falta, y nunca más. */
+    public static void unaVez(ServerLevel level, String cual, BlockPos origen) {
+        Puesta p = level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Puesta::new, Puesta::leer), "voltaje_espacio_" + cual);
+        StructureTemplate t = p.puesta ? null : plantilla(level, cual);
+        if (t == null)
+            return;
+        p.puesta = true;
+        p.setDirty();
+        t.placeInWorld(level, origen, origen, new StructurePlaceSettings().setIgnoreEntities(true), level.random, Block.UPDATE_ALL);
+    }
+
     /** Si el núcleo ya se ha puesto en este mundo: así, si alguien lo desmonta, no vuelve a salir. */
     private static class Puesta extends SavedData {
         boolean puesta = false;

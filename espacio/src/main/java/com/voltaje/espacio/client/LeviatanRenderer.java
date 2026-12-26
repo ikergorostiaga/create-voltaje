@@ -88,7 +88,8 @@ public class LeviatanRenderer extends EntityRenderer<LeviatanEntity> {
             ms.translate(r.x, r.y + esc, r.z);
             girar(ms, d);
             ms.translate(bamboleo, 0, 0);
-            ms.scale(-k * esc, -k * esc, k * esc);
+            // los de atrás son más finos, pero igual de largos: así no queda hueco entre ellos
+            ms.scale(-k * esc, -k * esc, Math.max(k, 1.06f) * esc);
             int luzAqui = luzEn(e, p, luz);
             ModelPart parte = ultimo ? cola : cuerpo;
             if (ultimo) {

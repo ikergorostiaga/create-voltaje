@@ -64,7 +64,7 @@ public class CoheteMarcianoEntity extends CoheteLunarEntity implements HasCustom
 
     @Override
     protected List<Astro> alcance() {
-        return List.of(Astro.TIERRA, Astro.ORBITA, Astro.LUNA, Astro.MARTE, Astro.EUROPA);
+        return List.of(Astro.TIERRA, Astro.ORBITA, Astro.LUNA, Astro.MARTE, Astro.ASTEROIDES, Astro.EUROPA);
     }
 
     @Override

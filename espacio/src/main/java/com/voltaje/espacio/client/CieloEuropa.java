@@ -22,6 +22,7 @@ import net.minecraft.client.renderer.DimensionSpecialEffects;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.material.FogType;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -76,6 +77,9 @@ public class CieloEuropa extends DimensionSpecialEffects {
 
     @Override
     public boolean renderSky(ClientLevel level, int ticks, float pt, Matrix4f vista, Camera camara, Matrix4f proyeccion, boolean niebla, Runnable ponerNiebla) {
+        // debajo del agua hay treinta metros de hielo: no se ve
+        if (camara.getFluidInCamera() == FogType.WATER)
+            return true;
         PoseStack ms = new PoseStack();
         ms.mulPose(vista);
         float hora = level.getTimeOfDay(pt);

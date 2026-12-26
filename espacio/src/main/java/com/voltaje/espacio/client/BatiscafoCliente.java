@@ -14,6 +14,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -21,7 +22,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -153,7 +153,7 @@ public final class BatiscafoCliente {
         if (b == null || mc.options.hideGui)
             return;
         float pt = delta.getGameTimeDeltaPartialTick(false);
-        int w = 156, alto = 98, x = g.guiWidth() - w - 8, y = g.guiHeight() - alto - 8;
+        int w = 166, alto = 98, x = g.guiWidth() - w - 8, y = g.guiHeight() - alto - 8;
         g.fill(x - 1, y - 1, x + w + 1, y + alto + 1, 0xFFE8EEF2);
         g.fill(x, y, x + w, y + alto, 0xE00A1220);
         g.fill(x, y, x + w, y + 12, 0xFF1E78B4);
@@ -169,7 +169,7 @@ public final class BatiscafoCliente {
         g.drawString(mc.font, "Hondura", x + 5, y + 71, 0xFFB8C8D0, false);
         String h = Math.round(hondo) + " m";
         g.drawString(mc.font, h, x + w - 5 - mc.font.width(h), y + 71, 0xFFFFFFFF, false);
-        String t = "[" + mc.options.keyJump.getTranslatedKeyMessage().getString() + "] sube  [" + mc.options.keySprint.getTranslatedKeyMessage().getString() + "] baja";
+        String t = mc.options.keyJump.getTranslatedKeyMessage().getString() + ": sube   " + mc.options.keySprint.getTranslatedKeyMessage().getString() + ": baja";
         g.drawString(mc.font, mc.font.plainSubstrByWidth(t, w - 8), x + 5, y + 84, 0xFFB8C8D0, false);
         radar(g, mc, b, x + w - RADAR - 2, y - RADAR - 8, pt);
     }
@@ -204,7 +204,6 @@ public final class BatiscafoCliente {
             }
         }
         float rad = b.getYRot() * Mth.DEG_TO_RAD;
-        double suelo = b.level().getHeight(Heightmap.Types.OCEAN_FLOOR, b.getBlockX(), b.getBlockZ());
         for (var e : b.level().getEntities(b, b.getBoundingBox().inflate(BatiscafoEntity.SONAR), q -> q instanceof LivingEntity v && v.isAlive() && q.isInWater() && q.getVehicle() != b)) {
             Vec3 d = e.getPosition(pt).subtract(b.getPosition(pt));
             double lado = -(d.x * Mth.cos(rad) + d.z * Mth.sin(rad)), delante = -Mth.sin(rad) * d.x + Mth.cos(rad) * d.z, lejos = Math.sqrt(lado * lado + delante * delante);
@@ -220,10 +219,20 @@ public final class BatiscafoCliente {
                 g.fill(px - t, d.y > 0 ? py - t - 2 : py + t + 2, px + t + 1, d.y > 0 ? py - t - 1 : py + t + 3, color);
         }
         g.fill(cx - 1, cy - 2, cx + 2, cy + 2, 0xFFFFFFFF);
-        if (suelo < b.getY() && b.getY() - suelo < 200) {
-            String s = "Fondo a " + Math.round(b.getY() - suelo) + " m";
+        int f = fondo(b);
+        if (f >= 0) {
+            String s = "Fondo a " + f + " m";
             g.drawString(mc.font, s, cx - RADAR - 8 - mc.font.width(s), cy + RADAR - 8, 0xFF9CE8D0, true);
         }
+    }
+
+    /** Lo que hay hasta el fondo, en metros, o -1 si no se llega a ver. (El juego del jugador solo conoce la altura del hielo de arriba.) */
+    private static int fondo(BatiscafoEntity b) {
+        BlockPos.MutableBlockPos p = b.blockPosition().mutable();
+        for (int n = 0; n < 160 && p.getY() >= b.level().getMinBuildHeight(); n++, p.move(0, -1, 0))
+            if (b.level().getBlockState(p).blocksMotion())
+                return n;
+        return -1;
     }
 
     private static void disco(GuiGraphics g, int cx, int cy, int r, int color) {

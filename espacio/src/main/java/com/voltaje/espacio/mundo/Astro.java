@@ -3,6 +3,7 @@ package com.voltaje.espacio.mundo;
 import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.clima.Ambiente;
+import com.voltaje.espacio.asteroides.Asteroides;
 import com.voltaje.espacio.europa.Europa;
 import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.marte.Marte;
@@ -19,7 +20,8 @@ public enum Astro implements Ambiente.Mundo {
     LUNA("la Luna", Luna.MUNDO, false, 0.17, 1.3f, 5_000),
     MARTE("Marte", Marte.MUNDO, false, 0.38, 0.45f, 15_000),
     ORBITA("la órbita", Orbita.MUNDO, false, 0, 1.25f, 2_500),
-    EUROPA("Europa", Europa.MUNDO, false, 0.13, 0.12f, 20_000);
+    EUROPA("Europa", Europa.MUNDO, false, 0.13, 0.12f, 20_000),
+    ASTEROIDES("el cinturón de asteroides", Asteroides.MUNDO, false, 0, 0.35f, 12_000);
 
     public final String nombre;
     public final ResourceKey<Level> mundo;
@@ -64,9 +66,9 @@ public enum Astro implements Ambiente.Mundo {
         return this == TIERRA ? otro.viaje : otro == TIERRA ? viaje : Math.max(viaje, otro.viaje);
     }
 
-    /** "a la Luna", "a Marte". */
+    /** "a la Luna", "a Marte", "al cinturón de asteroides". */
     public String a() {
-        return "a " + nombre;
+        return ("a " + nombre).replace("a el ", "al ");
     }
 
     public static Astro numero(int n) {

@@ -12,6 +12,7 @@ import com.voltaje.cohete.PlataformaBlockEntity;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
+import com.voltaje.espacio.asteroides.Asteroides;
 import com.voltaje.espacio.europa.Europa;
 import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.orbita.Estacion;
@@ -375,11 +376,16 @@ public class CoheteLunarEntity extends Entity {
             if (b == null)
                 b = Orbita.ATRAQUE.above();
         }
+        if (va == Astro.ASTEROIDES) {
+            Asteroides.preparar(destino);
+            if (b == null)
+                b = Asteroides.PUESTO.above();
+        }
         if (va == Astro.EUROPA && b == null)
             b = Europa.posadero(destino, Mth.floor(getX()), Mth.floor(getZ()));
         double x = b == null ? getX() : b.getX() + 0.5, z = b == null ? getZ() : b.getZ() + 0.5;
         destino.getChunk(Mth.floor(x) >> 4, Mth.floor(z) >> 4);
-        double y = suelo(destino, x, z) + (va == Astro.ORBITA ? Orbita.LLEGADA : LLEGADA);
+        double y = suelo(destino, x, z) + (va.gravedad == 0 ? Orbita.LLEGADA : LLEGADA);
         setGasolina(getGasolina() - aqui.hasta(va));
         suelta = true;
         List<Entity> van = List.copyOf(getPassengers());
@@ -412,8 +418,8 @@ public class CoheteLunarEntity extends Entity {
         for (int dx = -1; dx <= 1; dx++)
             for (int dz = -1; dz <= 1; dz++)
                 alto = Math.max(alto, l.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x + dx), Mth.floor(z + dz)));
-        // en órbita, donde no hay nada debajo se queda a la altura de la estación
-        return alto <= l.getMinBuildHeight() && Orbita.es(l) ? Orbita.ATRAQUE.getY() + 1 : alto;
+        // en el vacío, donde no hay nada debajo se queda a la altura de la estación (o del puesto minero)
+        return alto > l.getMinBuildHeight() ? alto : Orbita.es(l) ? Orbita.ATRAQUE.getY() + 1 : Asteroides.es(l) ? Asteroides.PUESTO.getY() + 1 : alto;
     }
 
     // ------------------------------------------------------------------ bajar
@@ -467,7 +473,7 @@ public class CoheteLunarEntity extends Entity {
             if (p instanceof ServerPlayer sp) {
                 sp.displayClientMessage(Component.literal("Posado. Agáchate para salir").withStyle(ChatFormatting.GREEN), true);
                 Astro a = Astro.de(server);
-                Logro.dar(sp, a == Astro.LUNA ? "luna" : a == Astro.MARTE ? "marte" : a == Astro.ORBITA ? "orbita" : a == Astro.EUROPA ? "europa" : "vuelta");
+                Logro.dar(sp, a == Astro.LUNA ? "luna" : a == Astro.MARTE ? "marte" : a == Astro.ORBITA ? "orbita" : a == Astro.EUROPA ? "europa" : a == Astro.ASTEROIDES ? "asteroides" : "vuelta");
             }
     }
 

@@ -82,12 +82,14 @@ public class BatiscafoRenderer extends EntityRenderer<BatiscafoEntity> {
             ms.translate(f[0] / 16, f[1] / 16 - CENTRO, f[2] / 16 + 0.05f);
             Luz.cruz(vc, ms.last().pose(), 0.3f, 0.85f, 0.97f, 1, 0.9f);
             Matrix4f m = ms.last().pose();
-            for (int i = 1; i <= 12; i++) {
-                float z = i * 0.75f, t = 0.2f + i * 0.17f, a = 0.13f * (1 - i / 13f), baja = abajo ? 0.02f : 0.09f;
-                for (int cara = 0; cara < 2; cara++)
+            // el haz: tres hojas cruzadas que se abren y se apagan poco a poco, cortadas en tramos para que no se tuerza la textura
+            int tramos = 8;
+            for (int hoja = 0; hoja < 3; hoja++) {
+                float c = Mth.cos(hoja * 1.0472f), s = Mth.sin(hoja * 1.0472f);
+                for (int i = 0; i < tramos; i++)
                     for (int k = 0; k < 4; k++) {
-                        float u = k == 0 || k == 1 ? -1 : 1, v = k == 0 || k == 3 ? -1 : 1;
-                        vc.addVertex(m, u * t, (cara == 0 ? v * t : 0) - i * baja, z + (cara == 0 ? 0 : v * t)).setUv((u + 1) / 2, (v + 1) / 2).setColor(a * 0.75f, a * 0.95f, a, 1);
+                        float w = (i + (k == 1 || k == 2 ? 1 : 0)) / (float) tramos, u = k < 2 ? -1 : 1, t = 0.14f + w * 2.1f, a = 0.34f * (1 - w) * (1 - w);
+                        vc.addVertex(m, u * t * c, u * t * s - w * (abajo ? 0.3f : 1.3f), w * 10).setUv((u + 1) / 2, 0.5f).setColor(a * 0.75f, a * 0.95f, a, 1);
                     }
             }
             ms.popPose();
