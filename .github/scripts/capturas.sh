@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -47,6 +47,9 @@ case $PARTE in
   ovnis) PRIMERA=284; LISTA="$(seq 284 289)" ;;
   ovnis2) PRIMERA=290; LISTA="$(seq 290 294)" ;;
   ponder5) PRIMERA=295; LISTA=295 ;;
+  # lo de Voltaje 0.22: los drones constructores y la campaña (con los tres mods); y su escena de Ponder
+  v22) PRIMERA=296; LISTA="$(seq 296 303)" ;;
+  ponder22) PRIMERA=305; LISTA=305 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -120,7 +123,7 @@ for n in $LISTA; do
   T=60; [ $n -eq 20 ] && T=240
   esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
-  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291) ;; *) sleep 3 ;; esac
+  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300) ;; *) sleep 3 ;; esac
   if [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara
     foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
@@ -238,6 +241,30 @@ for n in $LISTA; do
       inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
       for t in $(seq -w 1 30); do sleep 1.5; foto "295_ponder${k}_$t"; done
     done
+  elif [ $n -eq 297 ]; then
+    foto "$N"; sleep 3; foto "${N}b"
+  elif [ $n -eq 298 ]; then
+    # la pantalla de la base, y moviendo el edificio, y la lista más abajo
+    foto "$N"; xdotool click 3; sleep 2; foto "${N}b"; xdotool mousemove 780 250; sleep 0.8; foto "${N}c"
+    for q in 1 2 3; do xdotool click 5; sleep 0.1; done; sleep 0.4; foto "${N}d"; xdotool mousemove 630 288 click 1; sleep 1.2; foto "${N}e"; xdotool click 1; sleep 0.3; xdotool click 1; sleep 0.3; xdotool click 1; sleep 0.6; cerrar; foto "${N}f"
+  elif [ $n -eq 299 ]; then
+    rafaga 60 0.5
+  elif [ $n -eq 300 ]; then
+    rafaga 20 0.5
+  elif [ $n -eq 301 ]; then
+    foto "$N"; xdotool key F5; sleep 0.6; foto "${N}b"; xdotool key F5; sleep 0.4; xdotool key F5; sleep 0.4
+    inventario; for k in 0 1 2 3 4; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.7; foto "${N}_$k"; done; cerrar
+  elif [ $n -eq 302 ]; then
+    # el aviso de misión completada y el libro: el capítulo, una misión y otros capítulos
+    foto "$N"; xdotool key j; sleep 1.5; foto "${N}b"; xdotool mousemove 564 380 click 1; sleep 0.8; foto "${N}c"
+    for q in 1 2 3 4 5 6 7 8 9; do xdotool mousemove 180 $((70 + q * 40)) click 1; sleep 0.8; foto "${N}_$q"; done
+    xdotool key Escape; sleep 1; foto "${N}d"
+  elif [ $n -eq 303 ]; then
+    foto "$N"; xdotool key j; sleep 1.5; foto "${N}b"; xdotool mousemove 564 380 click 1; sleep 0.8; foto "${N}c"
+    for q in 1 2 3 4 5 6 7 8 9; do xdotool mousemove 180 $((70 + q * 40)) click 1; sleep 0.7; foto "${N}_$q"; done; xdotool key Escape; sleep 1; foto "${N}d"
+  elif [ $n -eq 305 ]; then
+    inventario; xdotool mousemove 497 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+    for t in $(seq -w 1 34); do sleep 1.2; foto "305_ponder_$t"; done
   elif [ $n -eq 81 ]; then
     # despega, dispara, y se ve desde fuera
     foto "$N"; xdotool keydown space; sleep 5; foto "${N}b"; xdotool keyup space

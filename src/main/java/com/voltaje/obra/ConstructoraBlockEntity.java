@@ -468,12 +468,13 @@ public class ConstructoraBlockEntity extends MaquinaGranja {
         List<ItemStack> drops = Block.getDrops(s, server, p, level.getBlockEntity(p), null, new ItemStack(Items.DIAMOND_PICKAXE));
         level.destroyBlock(p, false);
         for (ItemStack d : drops) {
+            // primero a los cofres; en la base, solo lo que no quepa
             ItemStack resto = d;
-            for (IItemHandler h : depositos().values()) {
-                resto = ItemHandlerHelper.insertItemStacked(h, resto, false);
-                if (resto.isEmpty())
-                    break;
-            }
+            for (Map.Entry<BlockPos, IItemHandler> h : depositos().entrySet())
+                if (!h.getKey().equals(worldPosition) && !resto.isEmpty())
+                    resto = ItemHandlerHelper.insertItemStacked(h.getValue(), resto, false);
+            if (!resto.isEmpty())
+                resto = ItemHandlerHelper.insertItemStacked(depositos().get(worldPosition), resto, false);
             if (!resto.isEmpty())
                 Block.popResourceFromFace(level, worldPosition, Direction.UP, resto);
         }

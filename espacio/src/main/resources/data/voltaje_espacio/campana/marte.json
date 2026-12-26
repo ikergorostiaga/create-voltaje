@@ -90,7 +90,7 @@
    "id": "blindado",
    "titulo": "Armadura espacial",
    "texto": "En la mesa de herrería, con wolframio y olivino. Protege como la netherita y sigue dando aire.",
-   "icono": "voltaje_espacio:mochila_espacial_blindado",
+   "icono": "voltaje_espacio:mochila_espacial",
    "x": 4.5,
    "y": 0,
    "requiere": [

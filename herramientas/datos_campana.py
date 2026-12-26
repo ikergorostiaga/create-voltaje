@@ -315,7 +315,7 @@ capitulo('voltaje_espacio', 'marte', 90, 'Más allá', 'e.cohete_marciano', 'E06
       'Dunas, cañones, volcanes y puestas de sol azules. Cuidado con las tormentas de polvo.', True),
     m('wolframio', 'En lo más hondo', 'e.lingote_wolframio', 3, 0, 'marte', [('e.lingote_wolframio', 8)], [('e.lingote_wolframio', 8)], 100,
       'Está muy abajo y pide un pico de diamante o mejor.'),
-    m('blindado', 'Armadura espacial', 'e.mochila_espacial_blindado', 4.5, 0, 'wolframio', [('logro', 'e.blindado', 'Consigue el traje blindado')], [('e.olivino', 16)], 150,
+    m('blindado', 'Armadura espacial', 'e.mochila_espacial', 4.5, 0, 'wolframio', [('logro', 'e.blindado', 'Consigue el traje blindado')], [('e.olivino', 16)], 150,
       'En la mesa de herrería, con wolframio y olivino. Protege como la netherita y sigue dando aire.', True),
     m('colonia', 'Aquí vivía alguien', 'e.ladrillos_marcianos', 3, 1, 'marte', [('logro', 'e.colonia', 'Encuentra una colonia abandonada')], [('m.diamond', 8)], 120,
       'Hay colonias abandonadas y sondas estrelladas. Con botín.'),
