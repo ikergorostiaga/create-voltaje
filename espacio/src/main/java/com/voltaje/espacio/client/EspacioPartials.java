@@ -76,6 +76,13 @@ public class EspacioPartials {
     public static final PartialModel NAVE_MINERA_CRISTAL = parte("nave_minera_cristal");
     public static final PartialModel NAVE_MINERA_MOTOR = parte("nave_minera_motor");
     public static final PartialModel NAVE_MINERA_LASER = parte("nave_minera_laser");
+    public static final PartialModel TERRA_BASE = parte("terraformador_base");
+    public static final PartialModel TERRA_CUERPO = parte("terraformador_cuerpo");
+    public static final PartialModel TERRA_CRISTAL = parte("terraformador_cristal");
+    public static final PartialModel TERRA_ARBOL = parte("terraformador_arbol");
+    public static final PartialModel TERRA_ANILLO = parte("terraformador_anillo");
+    public static final PartialModel TERRA_COPA = parte("terraformador_copa");
+    public static final PartialModel TERRA_HELICE = parte("terraformador_helice");
     public static final PartialModel DRON_MINERO = parte("dron_minero");
     public static final PartialModel DRON_MINERO_BROCA = parte("dron_minero_broca");
 

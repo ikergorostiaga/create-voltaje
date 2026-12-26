@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:terraformador",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_sapling"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.marte_verde.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.marte_verde.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

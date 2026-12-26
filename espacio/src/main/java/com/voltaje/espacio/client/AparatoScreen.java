@@ -6,6 +6,7 @@ import com.voltaje.espacio.europa.GeneradorHidrotermalBlockEntity;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
+import com.voltaje.espacio.marte.TerraformadorBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 import com.voltaje.espacio.red.Red;
 
@@ -50,6 +51,7 @@ public class AparatoScreen extends PantallaEspacial {
             case HuertoBlockEntity h -> 150;
             case GeneradorGravedadBlockEntity g -> 152;
             case GeneradorHidrotermalBlockEntity h -> 104;
+            case TerraformadorBlockEntity t -> 184;
             case null, default -> 132;
         };
     }
@@ -78,6 +80,7 @@ public class AparatoScreen extends PantallaEspacial {
             case GeneradorGravedadBlockEntity v -> gravedad(g, x, y, v);
             case GeneradorHelioBlockEntity h -> helio(g, x, y, h);
             case GeneradorHidrotermalBlockEntity h -> hidrotermal(g, x, y, h);
+            case TerraformadorBlockEntity t -> terraformador(g, x, y, t);
             default -> {
             }
         }
@@ -151,6 +154,34 @@ public class AparatoScreen extends PantallaEspacial {
         g.drawString(font, sitio ? "Encima de una fumarola" : "Tiene que ir encima de una fumarola", x + 8, y + 46, sitio ? VERDE : NARANJA, false);
         g.drawString(font, agua ? "Rodeado de agua fría" : "En seco da la cuarta parte: ponle agua al lado", x + 8, y + 60, agua ? VERDE : NARANJA, false);
         g.drawString(font, h.enMarcha() ? "Genera " + num(h.da()) + " FE/t" : sitio && !h.parada() ? "La batería está llena" : "No genera nada", x + 8, y + 80, h.enMarcha() ? 0xFFFFFFFF : GRIS, false);
+    }
+
+    private void terraformador(GuiGraphics g, int x, int y, TerraformadorBlockEntity t) {
+        barra(g, x + 8, y + 42, W - 16, "Agua", num(t.agua()) + " mB", t.agua() / (float) TerraformadorBlockEntity.TANQUE, 0xFF3C8CE8);
+        barra(g, x + 8, y + 60, W - 16, "Plantas trituradas", num(t.bio()), t.bio() / (float) TerraformadorBlockEntity.BIOMASA, 0xFF8AC24A);
+        for (int i = 0; i < 3; i++)
+            hueco(g, x + 8 + i * 20, y + 80, t.espera(i));
+        g.drawString(font, "Hielo, hojas, semillas,", x + 72, y + 80, GRIS, false);
+        g.drawString(font, "comida... a mano o con tolva", x + 72, y + 90, 0xFF6C7884, false);
+        g.fill(x + 8, y + 103, x + W - 8, y + 104, 0xFF2C3846);
+        barra(g, x + 8, y + 109, W - 16, "Zona verde", t.radio() + " de " + t.tope() + " bloques", t.hecho(), 0xFF5FD25D);
+        boolean bien = t.crece() || t.acabado() && t.enMarcha();
+        g.drawString(font, t.que(), x + 8, y + 128, bien ? VERDE : NARANJA, false);
+        String gasta = num(TerraformadorBlockEntity.AIRE + (t.crece() ? TerraformadorBlockEntity.FE / 4 : 0)) + " FE/t";
+        if (bien)
+            g.drawString(font, gasta, x + W - 8 - font.width(gasta), y + 128, GRIS, false);
+        if (boton(g, x + 8, y + 142, 16, "-", false, CIAN))
+            mandar(0, t.tope() - 4);
+        g.fill(x + 26, y + 142, x + 90, y + 158, OSCURO);
+        String r = "Hasta " + t.tope();
+        g.drawString(font, r, x + 58 - font.width(r) / 2, y + 146, 0xFFFFFFFF, false);
+        if (boton(g, x + 92, y + 142, 16, "+", false, CIAN))
+            mandar(0, t.tope() + 4);
+        if (boton(g, x + 112, y + 142, 43, "Lagos", t.lagos(), 0xFF3C8CE8))
+            mandar(1, t.lagos() ? 0 : 1);
+        if (boton(g, x + 159, y + 142, 43, "Árboles", t.arboles(), VERDE))
+            mandar(2, t.arboles() ? 0 : 1);
+        g.drawString(font, "Dentro hay aire mientras tenga energía", x + 8, y + 166, GRIS, false);
     }
 
     private void huerto(GuiGraphics g, int x, int y, HuertoBlockEntity h) {

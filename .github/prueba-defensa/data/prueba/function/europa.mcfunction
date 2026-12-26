@@ -161,77 +161,77 @@ execute store success score #q prueba run execute in voltaje_espacio:europa run 
 execute if score #q prueba matches 1 run say OK se puede poner la base bajo el hielo
 execute unless score #q prueba matches 1 run say FALLO se puede poner la base bajo el hielo
 scoreboard players set #a prueba 0
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 90 -40 -9 121 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 90 -40 -9 121 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 122 -40 -9 153 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 122 -40 -9 153 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 154 -40 -9 185 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 154 -40 -9 185 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 186 -40 -9 217 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 186 -40 -9 217 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 90 -8 -9 121 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 90 -8 -9 121 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 122 -8 -9 153 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 122 -8 -9 153 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 154 -8 -9 185 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 154 -8 -9 185 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 186 -8 -9 217 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 186 -8 -9 217 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 90 24 -9 121 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 90 24 -9 121 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 122 24 -9 153 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 122 24 -9 153 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 154 24 -9 185 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 154 24 -9 185 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 186 24 -9 217 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -40 186 24 -9 217 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 90 -40 23 121 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 90 -40 23 121 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 122 -40 23 153 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 122 -40 23 153 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 154 -40 23 185 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 154 -40 23 185 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 186 -40 23 217 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 186 -40 23 217 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 90 -8 23 121 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 90 -8 23 121 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 122 -8 23 153 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 122 -8 23 153 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 154 -8 23 185 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 154 -8 23 185 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 186 -8 23 217 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 186 -8 23 217 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 90 24 23 121 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 90 24 23 121 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 122 24 23 153 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 122 24 23 153 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 154 24 23 185 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 154 24 23 185 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 186 24 23 217 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill -8 186 24 23 217 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 90 -40 55 121 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 90 -40 55 121 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 122 -40 55 153 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 122 -40 55 153 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 154 -40 55 185 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 154 -40 55 185 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 186 -40 55 217 -9 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 186 -40 55 217 -9 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 90 -8 55 121 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 90 -8 55 121 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 122 -8 55 153 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 122 -8 55 153 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 154 -8 55 185 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 154 -8 55 185 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 186 -8 55 217 23 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 186 -8 55 217 23 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 90 24 55 121 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 90 24 55 121 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 122 24 55 153 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 122 24 55 153 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 154 24 55 185 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 154 24 55 185 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
-execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 186 24 55 217 55 ladder[facing=north] replace ladder[waterlogged=false]
+execute store result score #q prueba run execute in voltaje_espacio:europa run fill 24 186 24 55 217 55 light_blue_stained_glass replace ladder[waterlogged=false]
 scoreboard players operation #a prueba += #q prueba
 execute store result storage prueba:europa pozo int 1 run scoreboard players get #a prueba
 function prueba:europa_pozo with storage prueba:europa

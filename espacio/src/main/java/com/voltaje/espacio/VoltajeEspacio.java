@@ -66,7 +66,7 @@ public class VoltajeEspacio {
                             output.accept(i.asStack());
                         for (var i : java.util.List.of(EspacioItems.NAVE_MINERA, EspacioBlocks.ROCA_ASTEROIDE, EspacioBlocks.REGOLITO_ASTEROIDE, EspacioBlocks.HIERRO_METEORICO, EspacioBlocks.HIELO_COMETA,
                                 EspacioBlocks.MENA_PLATINO, EspacioBlocks.MENA_IRIDIO, EspacioBlocks.MENA_DIAMANTE, EspacioBlocks.MENA_ORO, EspacioItems.PLATINO_BRUTO, EspacioItems.LINGOTE_PLATINO,
-                                EspacioBlocks.BLOQUE_PLATINO, EspacioItems.IRIDIO_BRUTO, EspacioItems.LINGOTE_IRIDIO, EspacioBlocks.BLOQUE_IRIDIO, EspacioItems.HUEVO_DRON))
+                                EspacioBlocks.BLOQUE_PLATINO, EspacioItems.IRIDIO_BRUTO, EspacioItems.LINGOTE_IRIDIO, EspacioBlocks.BLOQUE_IRIDIO, EspacioItems.HUEVO_DRON, EspacioBlocks.TERRAFORMADOR))
                             output.accept(i.asStack());
                     })
                     .build());

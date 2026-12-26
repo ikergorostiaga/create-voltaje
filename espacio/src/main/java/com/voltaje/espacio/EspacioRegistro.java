@@ -31,6 +31,7 @@ import com.voltaje.espacio.europa.MedusaEntity;
 import com.voltaje.espacio.europa.PenitentesFeature;
 import com.voltaje.espacio.europa.RapeEntity;
 import com.voltaje.espacio.europa.SueloEuropa;
+import com.voltaje.espacio.gigante.PiezaBlockEntity;
 import com.voltaje.espacio.luna.MeteoritoLunarEntity;
 import com.voltaje.espacio.luna.SueloLunar;
 import com.voltaje.espacio.marte.SueloMarciano;
@@ -311,6 +312,12 @@ public class EspacioRegistro {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, tipo, (be, cara) -> be.getEnergyStorage());
     }
 
+    private static <T extends BlockEntity & TieneEnergia & PiezaBlockEntity.Entradas> void gigante(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {
+        energia(event, tipo);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, tipo, (be, cara) -> be.objetos());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, tipo, (be, cara) -> be.fluidos());
+    }
+
     /** Los cables, tolvas y tuberías ven estos bloques por aquí. */
     private static void capacidades(RegisterCapabilitiesEvent event) {
         energia(event, EspacioBlockEntities.GENERADOR_OXIGENO.get());
@@ -318,6 +325,11 @@ public class EspacioRegistro {
         energia(event, EspacioBlockEntities.GENERADOR_HELIO.get());
         energia(event, EspacioBlockEntities.HUERTO.get());
         energia(event, EspacioBlockEntities.GENERADOR_HIDROTERMAL.get());
+        // las gigantes, por cualquiera de sus bloques
+        gigante(event, EspacioBlockEntities.TERRAFORMADOR.get());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, EspacioBlockEntities.PIEZA.get(), (be, cara) -> be.maquina() instanceof TieneEnergia t ? t.getEnergyStorage() : null);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.PIEZA.get(), (be, cara) -> be.maquina() instanceof PiezaBlockEntity.Entradas t ? t.objetos() : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EspacioBlockEntities.PIEZA.get(), (be, cara) -> be.maquina() instanceof PiezaBlockEntity.Entradas t ? t.fluidos() : null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.HUERTO.get(), (be, cara) -> be.objetos());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EspacioBlockEntities.GENERADOR_OXIGENO.get(), (be, cara) -> be.fluidos());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.GENERADOR_OXIGENO.get(), (be, cara) -> be.objetos());

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:marte",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:terraformador"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.terraformador.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.terraformador.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

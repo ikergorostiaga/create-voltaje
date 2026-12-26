@@ -35,6 +35,8 @@ public class CieloMarciano extends DimensionSpecialEffects {
     private static final float LEJOS = 100;
     private static final float[] CENIT = { 0.56f, 0.37f, 0.25f }, HORIZONTE = { 0.86f, 0.63f, 0.42f };
     private static final float[] NOCHE_CENIT = { 0.012f, 0.010f, 0.018f }, NOCHE = { 0.055f, 0.036f, 0.034f };
+    /** El de la zona terraformada: azul, como el de la Tierra. */
+    private static final float[] AZUL_CENIT = { 0.30f, 0.52f, 0.92f }, AZUL = { 0.70f, 0.83f, 0.98f };
     private VertexBuffer estrellas;
 
     public CieloMarciano() {
@@ -54,7 +56,9 @@ public class CieloMarciano extends DimensionSpecialEffects {
 
     @Override
     public Vec3 getBrightnessDependentFogColor(Vec3 color, float brillo) {
-        return new Vec3(Mth.lerp(brillo, NOCHE[0], HORIZONTE[0]), Mth.lerp(brillo, NOCHE[1], HORIZONTE[1]), Mth.lerp(brillo, NOCHE[2], HORIZONTE[2]));
+        float v = MarteCliente.verde(1);
+        return new Vec3(Mth.lerp(brillo, NOCHE[0], Mth.lerp(v, HORIZONTE[0], AZUL[0])), Mth.lerp(brillo, NOCHE[1], Mth.lerp(v, HORIZONTE[1], AZUL[1])),
+                Mth.lerp(brillo, NOCHE[2], Mth.lerp(v, HORIZONTE[2], AZUL[2])));
     }
 
     /** Sin el naranja de los atardeceres de la Tierra: el azul lo pone el dibujo del cielo. */
@@ -94,7 +98,7 @@ public class CieloMarciano extends DimensionSpecialEffects {
         RenderSystem.disableCull();
         RenderSystem.disableBlend();
         RenderSystem.setShaderColor(1, 1, 1, 1);
-        boveda(ms.last().pose(), sol, dia, polvo, rayo, tormenta(level, pt));
+        boveda(ms.last().pose(), sol, dia, polvo, rayo, tormenta(level, pt), MarteCliente.verde(pt));
 
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
@@ -165,7 +169,7 @@ public class CieloMarciano extends DimensionSpecialEffects {
     }
 
     /** El fondo: del horizonte al cenit, con el azul alrededor del sol cuando está bajo, y el polvo por encima de todo. */
-    private static void boveda(Matrix4f m, Vector3f sol, float dia, float polvo, float rayo, float[] tormenta) {
+    private static void boveda(Matrix4f m, Vector3f sol, float dia, float polvo, float rayo, float[] tormenta, float verde) {
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
         BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         float bajo = ocaso(sol.y);
@@ -182,7 +186,7 @@ public class CieloMarciano extends DimensionSpecialEffects {
                 float halo = bajo * (0.75f * (float) Math.pow(hacia, 9) + 0.25f * (float) Math.pow(hacia, 3)) * (1 - 0.6f * sube);
                 float[] c = new float[3];
                 for (int k = 0; k < 3; k++) {
-                    float deDia = Mth.lerp(sube, HORIZONTE[k], CENIT[k]), deNoche = Mth.lerp(sube, NOCHE[k], NOCHE_CENIT[k]);
+                    float deDia = Mth.lerp(verde, Mth.lerp(sube, HORIZONTE[k], CENIT[k]), Mth.lerp(sube, AZUL[k], AZUL_CENIT[k])), deNoche = Mth.lerp(sube, NOCHE[k], NOCHE_CENIT[k]);
                     c[k] = Mth.lerp(dia, deNoche, deDia);
                 }
                 c[0] = Mth.lerp(halo, c[0], 0.42f);

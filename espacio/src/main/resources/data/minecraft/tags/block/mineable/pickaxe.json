@@ -60,6 +60,8 @@
     "voltaje_espacio:mena_platino",
     "voltaje_espacio:mena_iridio",
     "voltaje_espacio:mena_diamante_asteroide",
-    "voltaje_espacio:mena_oro_asteroide"
+    "voltaje_espacio:mena_oro_asteroide",
+    "voltaje_espacio:terraformador",
+    "voltaje_espacio:pieza_gigante"
   ]
 }

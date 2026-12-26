@@ -8,6 +8,7 @@ import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.marte.Marte;
+import com.voltaje.espacio.marte.TerraformadorBlockEntity;
 import com.voltaje.espacio.marte.TormentaMarciana;
 
 import net.minecraft.client.Minecraft;
@@ -37,6 +38,8 @@ public final class MarteCliente {
 
     /** La tormenta poco a poco, y cuánto está uno a la intemperie (de 0 a 1). */
     private static float fuerza, fuerzaAntes, fuera, fueraAntes;
+    /** Cuánto está uno dentro de una zona terraformada (de 0 a 1): el cielo se vuelve azul y la tormenta casi no entra. */
+    private static float verde, verdeAntes;
     /** El fogonazo de un rayo seco dentro de la nube de polvo. */
     private static float rayo = 0, rayoAntes = 0;
     private static Viento viento;
@@ -57,6 +60,10 @@ public final class MarteCliente {
         return Mth.lerp(pt, fuerzaAntes, fuerza);
     }
 
+    static float verde(float pt) {
+        return Mth.lerp(pt, verdeAntes, verde);
+    }
+
     static float rayo(float pt) {
         return Mth.lerp(pt, rayoAntes, rayo);
     }
@@ -71,15 +78,17 @@ public final class MarteCliente {
         fuerzaAntes = fuerza;
         fueraAntes = fuera;
         rayoAntes = rayo;
+        verdeAntes = verde;
         rayo *= 0.72f;
         if (p == null || !Marte.es(l)) {
-            fuerza = fuera = 0;
+            fuerza = fuera = verde = verdeAntes = 0;
             REMOLINOS.clear();
             TormentaMarciana.ver(0, 0);
             return;
         }
-        fuerza += Mth.clamp(TormentaMarciana.fuerza(l) - fuerza, -0.02f, 0.02f);
         Vec3 ojos = mc.gameRenderer.getMainCamera().getPosition();
+        verde = Mth.clamp(verde + (l.getBiome(BlockPos.containing(ojos)).is(TerraformadorBlockEntity.VERDE) ? 0.02f : -0.02f), 0, 1);
+        fuerza += Mth.clamp(TormentaMarciana.fuerza(l) * (1 - 0.85f * verde) - fuerza, -0.02f, 0.02f);
         fuera = Mth.clamp(fuera + (l.canSeeSky(BlockPos.containing(ojos)) ? 0.06f : -0.06f), 0, 1);
         remolinos(l, p);
         if (fuerza < 0.02f)
@@ -118,7 +127,7 @@ public final class MarteCliente {
     /** Los remolinos de polvo: salen de día, con buen tiempo, y dan unas vueltas por el llano. */
     private static void remolinos(ClientLevel l, LocalPlayer p) {
         RandomSource r = l.random;
-        if (REMOLINOS.size() < 2 && fuerza < 0.1f && r.nextInt(700) == 0 && com.voltaje.clima.Ambiente.deDia(l)) {
+        if (REMOLINOS.size() < 2 && fuerza < 0.1f && verde < 0.1f && r.nextInt(700) == 0 && com.voltaje.clima.Ambiente.deDia(l)) {
             Remolino n = new Remolino();
             double a = r.nextDouble() * Math.PI * 2, d = 26 + r.nextDouble() * 34, b = r.nextDouble() * Math.PI * 2;
             n.x = p.getX() + Math.cos(a) * d;

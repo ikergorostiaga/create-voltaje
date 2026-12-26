@@ -13,10 +13,14 @@ import com.voltaje.espacio.europa.FumarolaBlock;
 import com.voltaje.espacio.europa.GeiserBlock;
 import com.voltaje.espacio.europa.GeneradorHidrotermalBlockEntity;
 import com.voltaje.espacio.europa.PlantaAbisalBlock;
+import com.voltaje.espacio.gigante.GiganteBlock;
+import com.voltaje.espacio.gigante.PiezaBlock;
+import com.voltaje.espacio.gigante.Plantas;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
 import com.voltaje.espacio.marte.HieloSecoBlock;
+import com.voltaje.espacio.marte.TerraformadorBlockEntity;
 import com.voltaje.espacio.orbita.PuertoBlock;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 import com.voltaje.generador.BloqueConBE;
@@ -197,6 +201,16 @@ public class EspacioBlocks {
                     .lightLevel(st -> st.getValue(TorreCargaBlock.PARTE) == TorreCargaBlock.ALTO - 1 ? 7 : 0).requiresCorrectToolForDrops())
             .item().build().register();
 
+    // ---------------------------------------------------------------- las gigantes
+
+    /** Los huecos invisibles de una máquina gigante. */
+    public static final BlockEntry<PiezaBlock> PIEZA = VoltajeEspacio.REGISTRATE
+            .block("pieza_gigante", PiezaBlock::new)
+            .properties(p -> gigante(p).noLootTable()).register();
+    public static final BlockEntry<GiganteBlock<TerraformadorBlockEntity>> TERRAFORMADOR = VoltajeEspacio.REGISTRATE
+            .block("terraformador", p -> new GiganteBlock<>(p, TerraformadorBlockEntity.class, () -> EspacioBlockEntities.TERRAFORMADOR.get(), Plantas.TORRE))
+            .properties(p -> gigante(p).lightLevel(st -> st.getValue(GiganteBlock.ACTIVA) ? 12 : 0)).item().build().register();
+
     // ---------------------------------------------------------------- la estación
 
     public static final BlockEntry<Block> CASCO_ESTACION = metal("casco_estacion", MapColor.SNOW, 0);
@@ -225,6 +239,11 @@ public class EspacioBlocks {
 
     private static BlockBehaviour.Properties roca(BlockBehaviour.Properties p, MapColor color, float dureza, float aguante) {
         return p.mapColor(color).strength(dureza, aguante).sound(SoundType.STONE).requiresCorrectToolForDrops();
+    }
+
+    private static BlockBehaviour.Properties gigante(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.METAL).strength(4, 16).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.BLOCK).requiresCorrectToolForDrops()
+                .isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false);
     }
 
     private static BlockEntry<Block> piedra(String nombre, MapColor color, float dureza, float aguante) {

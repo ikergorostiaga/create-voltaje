@@ -26,3 +26,4 @@ summon voltaje_espacio:cohete_carga 310.5 -59 310.5 {Tags:["luna","ccarga"]}
 schedule function prueba:marte_carga 8s
 schedule function prueba:marte_mirar 12s
 schedule function prueba:marte_llega 66s
+schedule function prueba:terraformador 1s

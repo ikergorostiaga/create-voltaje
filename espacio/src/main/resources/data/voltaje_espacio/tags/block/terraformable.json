@@ -1,0 +1,13 @@
+{
+  "values": [
+    "voltaje_espacio:arena_marciana",
+    "voltaje_espacio:arena_marciana_oscura",
+    "voltaje_espacio:roca_marciana",
+    "voltaje_espacio:roca_marciana_clara",
+    "voltaje_espacio:roca_marciana_oscura",
+    "voltaje_espacio:mena_hematites",
+    "voltaje_espacio:hielo_seco",
+    "minecraft:basalt",
+    "minecraft:packed_ice"
+  ]
+}

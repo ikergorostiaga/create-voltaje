@@ -7,9 +7,11 @@ import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.esclusa.CompuertaBlockEntity;
 import com.voltaje.espacio.europa.GeiserBlockEntity;
 import com.voltaje.espacio.europa.GeneradorHidrotermalBlockEntity;
+import com.voltaje.espacio.gigante.PiezaBlockEntity;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
+import com.voltaje.espacio.marte.TerraformadorBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 
 public class EspacioBlockEntities {
@@ -71,6 +73,17 @@ public class EspacioBlockEntities {
     public static final BlockEntityEntry<GeiserBlockEntity> GEISER = VoltajeEspacio.REGISTRATE
             .blockEntity("geiser", GeiserBlockEntity::new)
             .validBlocks(EspacioBlocks.GEISER)
+            .register();
+
+    public static final BlockEntityEntry<PiezaBlockEntity> PIEZA = VoltajeEspacio.REGISTRATE
+            .blockEntity("pieza_gigante", PiezaBlockEntity::new)
+            .validBlocks(EspacioBlocks.PIEZA)
+            .register();
+
+    public static final BlockEntityEntry<TerraformadorBlockEntity> TERRAFORMADOR = VoltajeEspacio.REGISTRATE
+            .blockEntity("terraformador", TerraformadorBlockEntity::new)
+            .validBlocks(EspacioBlocks.TERRAFORMADOR)
+            .renderer(() -> com.voltaje.espacio.client.TerraformadorRenderer::new)
             .register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

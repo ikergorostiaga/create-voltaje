@@ -47,7 +47,7 @@ veta('vetas_diamante', 'mena_diamante_asteroide', 6, 'carbono', 44)
 veta('vetas_oro', 'mena_oro_asteroide', 9, 'metal', 60)
 veta('vetas_platino', 'mena_platino', 7, 'metal', 60)
 veta('vetas_platino_raras', 'mena_platino', 5, 'todos', 22)
-veta('vetas_iridio', 'mena_iridio', 3, 'todos', 9)
+veta('vetas_iridio', 'mena_iridio', 3, 'todos', 20)
 veta('vetas_helio', 'roca_helio', 8, 'hielo', 40)
 escribir(f'{MOD}/worldgen/configured_feature/corazon_asteroide.json', {'type': P('corazon_asteroide'), 'config': {}})
 escribir(f'{MOD}/worldgen/placed_feature/corazon_asteroide.json', {'feature': P('corazon_asteroide'), 'placement': []})
@@ -71,9 +71,21 @@ escribir(f'{MOD}/worldgen/structure_set/pecio_minero.json', {'structures': [{'st
 etiqueta(f'{MOD}/tags/worldgen/biome/has_structure/pecio_minero.json', *M(CLASES))
 mas('voltaje/tags/worldgen/structure/escaner/base_lunar.json', PECIO)
 
+# ------------------------------------------------------------ lo que va dejando el terraformador
+bicho = lambda n, peso, a, b: {'type': f'minecraft:{n}', 'weight': peso, 'minCount': a, 'maxCount': b}
+escribir(f'{MOD}/worldgen/biome/marte_verde.json', {
+    'has_precipitation': False, 'temperature': 0.8, 'downfall': 0.6,
+    'effects': {'fog_color': 0xC0D8FF, 'sky_color': 0x6FA8FF, 'water_color': 0x3FA0E8, 'water_fog_color': 0x0B3A5C, 'grass_color': 0x6CC04A, 'foliage_color': 0x57B03A,
+                'mood_sound': {'sound': 'minecraft:ambient.cave', 'tick_delay': 6000, 'block_search_extent': 8, 'offset': 2.0}},
+    'carvers': {}, 'features': [], 'spawn_costs': {},
+    'spawners': {**VACIO, 'creature': [bicho('sheep', 12, 2, 4), bicho('cow', 8, 2, 4), bicho('chicken', 10, 2, 4), bicho('rabbit', 6, 1, 3)]}})
+etiqueta(f'{MOD}/tags/block/terraformable.json', *M(['arena_marciana', 'arena_marciana_oscura', 'roca_marciana', 'roca_marciana_clara', 'roca_marciana_oscura', 'mena_hematites', 'hielo_seco']),
+         'minecraft:basalt', 'minecraft:packed_ice')
+
 # ------------------------------------------------------------ botín
 MENAS = ['mena_platino', 'mena_iridio', 'mena_diamante_asteroide', 'mena_oro_asteroide']
-SUELTOS = ['roca_asteroide', 'regolito_asteroide', 'hielo_cometa', 'bloque_platino', 'bloque_iridio']
+GIGANTES = ['terraformador']
+SUELTOS = ['roca_asteroide', 'regolito_asteroide', 'hielo_cometa', 'bloque_platino', 'bloque_iridio'] + GIGANTES
 for n in SUELTOS:
     escribir(f'{MOD}/loot_table/blocks/{n}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [cosa(n)], 'conditions': SOBREVIVE}]})
 for n, da, veces in (('mena_platino', 'platino_bruto', [cuantos(1, 2)]), ('mena_iridio', 'iridio_bruto', []), ('mena_diamante_asteroide', 'minecraft:diamond', [cuantos(1, 2)]),
@@ -98,7 +110,7 @@ escribir(f'{MOD}/loot_table/chests/pecio_minero.json', {'type': 'minecraft:chest
 # ------------------------------------------------------------ etiquetas
 CON_PICO = ['roca_asteroide', 'hierro_meteorico', 'hielo_cometa', 'bloque_platino', 'bloque_iridio'] + MENAS
 etiqueta(f'{MOD}/tags/block/asteroide.json', *M(['roca_asteroide', 'regolito_asteroide', 'hierro_meteorico', 'hielo_cometa']), 'minecraft:blue_ice')
-mas('minecraft/tags/block/mineable/pickaxe.json', *M(CON_PICO))
+mas('minecraft/tags/block/mineable/pickaxe.json', *M(CON_PICO + GIGANTES + ['pieza_gigante']))
 mas('minecraft/tags/block/mineable/shovel.json', P('regolito_asteroide'))
 mas(f'{MOD}/tags/block/polvo_lunar.json', P('regolito_asteroide'))
 mas('minecraft/tags/block/needs_iron_tool.json', *M(['mena_platino', 'mena_diamante_asteroide', 'mena_oro_asteroide', 'bloque_platino']))
@@ -127,6 +139,7 @@ for metal, ingles in (('platino', 'platinum'), ('iridio', 'iridium')):
 # ------------------------------------------------------------ recetas
 PL, IR = '#c:ingots/platinum', '#c:ingots/iridium'
 forma('nave_minera', ['GOG', 'WSW', 'LBL'], {'G': 'cristal_base', 'O': 'bombona_oxigeno', 'W': 'bloque_titanio', 'S': 'voltaje:superordenador', 'L': 'voltaje:excavadora', 'B': 'voltaje:bateria_litio'})
+forma('terraformador', ['CHC', 'PSP', 'TKT'], {'C': 'cristal_base', 'H': 'huerto_espacial', 'P': 'bloque_platino', 'S': 'voltaje:superordenador', 'T': 'bloque_titanio', 'K': 'voltaje:controlador_clima'})
 for metal, ingles, clave in (('platino', 'platinum', PL), ('iridio', 'iridium', IR)):
     forma(f'bloque_{metal}', ['TTT', 'TTT', 'TTT'], {'T': clave}, 'building')
     receta(f'lingote_{metal}_desde_bloque', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I(f'bloque_{metal}')], 'result': {'id': P(f'lingote_{metal}'), 'count': 9}})
@@ -147,6 +160,8 @@ NUEVOS = [
     ('nave_minera', 'asteroides', 'nave_minera', 'goal', ('Pico y propulsor', 'Pick and Thruster'), ('Pica un asteroide con la nave minera', 'Mine an asteroid with the mining ship'), JUEGO),
     ('pecio_minero', 'asteroides', 'viga_estacion', 'goal', ('Turno 44', 'Shift 44'), ('Encuentra el carguero perdido', 'Find the lost freighter'), ESTAR(PECIO)),
     ('iridio', 'nave_minera', 'lingote_iridio', 'goal', ('El corazón de la roca', 'Heart of the Rock'), ('Consigue un lingote de iridio', 'Get an iridium ingot'), TENER('lingote_iridio')),
+    ('terraformador', 'marte', 'terraformador', 'goal', ('Un respiro', 'A Breath of Air'), ('Haz crecer una zona verde en Marte con el terraformador', 'Grow a green zone on Mars with the terraformer'), JUEGO),
+    ('marte_verde', 'terraformador', 'minecraft:oak_sapling', 'challenge', ('Planeta B', 'Planet B'), ('Lleva el terraformador hasta el final: 48 bloques a la redonda', 'Bring the terraformer to the very end: 48 blocks all around'), JUEGO),
 ]
 TEXTOS = {}
 
@@ -164,6 +179,7 @@ def logros(lista):
 
 # ------------------------------------------------------------ traducciones
 NOMBRES = {
+    'block.terraformador': ('Terraformador', 'Terraformer'), 'block.pieza_gigante': ('Pieza de una máquina gigante', 'Giant Machine Part'), 'biome.marte_verde': ('Marte verde', 'Green Mars'),
     'block.roca_asteroide': ('Roca de asteroide', 'Asteroid Rock'), 'block.regolito_asteroide': ('Polvo de asteroide', 'Asteroid Dust'), 'block.hierro_meteorico': ('Hierro meteórico', 'Meteoric Iron'),
     'block.hielo_cometa': ('Hielo de cometa', 'Comet Ice'), 'block.mena_platino': ('Mena de platino', 'Platinum Ore'), 'block.mena_iridio': ('Mena de iridio', 'Iridium Ore'),
     'block.mena_diamante_asteroide': ('Mena de diamante de asteroide', 'Asteroid Diamond Ore'), 'block.mena_oro_asteroide': ('Mena de oro de asteroide', 'Asteroid Gold Ore'),

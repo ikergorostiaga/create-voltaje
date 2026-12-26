@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CHC",
+    "PSP",
+    "TKT"
+  ],
+  "key": {
+    "C": {
+      "item": "voltaje_espacio:cristal_base"
+    },
+    "H": {
+      "item": "voltaje_espacio:huerto_espacial"
+    },
+    "P": {
+      "item": "voltaje_espacio:bloque_platino"
+    },
+    "S": {
+      "item": "voltaje:superordenador"
+    },
+    "T": {
+      "item": "voltaje_espacio:bloque_titanio"
+    },
+    "K": {
+      "item": "voltaje:controlador_clima"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:terraformador",
+    "count": 1
+  }
+}
