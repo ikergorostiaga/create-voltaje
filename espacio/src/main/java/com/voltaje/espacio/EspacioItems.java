@@ -1,6 +1,7 @@
 package com.voltaje.espacio;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
+import com.voltaje.espacio.asteroides.NaveMineraItem;
 import com.voltaje.espacio.carga.CoheteCargaEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.cohete.CoheteLunarItem;
