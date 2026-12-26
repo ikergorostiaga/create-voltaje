@@ -168,8 +168,8 @@ def build_nave():
         def f(x0, y0, z0, x1, y1, z1, tex, **k):
             p, q = x(x0, x1); a(bv((p, y0, z0), (q, y1, z1), tex, **k))
         # montantes de la cabina
-        f(8.8, 15, -5, 10.2, 26, -3.6, '#acero'); f(8.8, 15, 5.4, 10, 26, 6.6, '#acero'); f(9, 25, -4, 10.2, 26.2, 6.4, '#acero')
-        a(bv((s * 9.4 - 0.7, 14, 13), (s * 9.4 + 0.7, 27, 14.2), '#acero', rot=('x', -22.5, (0, 14, 13.6))))
+        f(8.8, 15, -5, 10.2, 30, -3.6, '#acero'); f(8.8, 15, 5.4, 10, 30, 6.6, '#acero'); f(9, 29, -4, 10.2, 30.2, 6.4, '#acero')
+        a(bv((s * 9.4 - 0.7, 14, 13), (s * 9.4 + 0.7, 31.4, 14.2), '#acero', rot=('x', -22.5, (0, 14, 13.6))))
         # los focos del morro
         f(5.4, 13.6, 15, 8.6, 16, 17.6, '#osc', south=fc('#faro', uv=[0, 0, 3, 3], glow=True))
         # las tomas de los lados, los depósitos y la raíz del ala
@@ -187,17 +187,16 @@ def build_nave():
         f(8.5, 3, -14, 9.5, 4.2, 6, '#acero')
         # luces de posición
         a(bv((s * 21.6 - 0.5, 16.6, -13.4), (s * 21.6 + 0.5, 18, -12), '#roja' if s < 0 else '#turq', brillo='todo'))
-    a(bv((-9.4, 26, -4.6), (9.4, 27.4, 6.6), '#ama')); a(bv((-9.4, 25.2, 5.6), (9.4, 26.6, 7.2), '#acero'))
+    a(bv((-9.4, 30, -4.6), (9.4, 31.4, 6.6), '#ama')); a(bv((-9.4, 29.4, 5.6), (9.4, 30.8, 7.2), '#acero'))
     # ---- dentro: el asiento, la palanca y el salpicadero
     a(bv((-4.4, 9.4, -3), (4.4, 11.6, 5), '#cuero')); a(bv((-4.4, 11.6, -4.6), (4.4, 24, -2.6), '#cuero')); a(bv((-2.6, 24, -4.4), (2.6, 25.4, -2.8), '#cuero'))
     a(bv((-8.4, 9.4, 9), (8.4, 14.6, 12.6), '#osc', north=fc('#mandos', uv=[0, 8, 16, 16], glow=True), up='#graf')); a(bv((-7.6, 14.2, 9.6), (7.6, 18, 10.8), '#graf', north=fc('#mandos', uv=[0, 0, 16, 8], glow=True)))
     a(bv((-7, 9.4, 2), (-6, 14, 3), '#acero')); a(bv((-7.4, 14, 1.4), (-5.6, 15.6, 3.6), '#nar')); a(bv((6, 9.4, 2), (7, 14, 3), '#acero')); a(bv((5.6, 14, 1.4), (7.4, 15.6, 3.6), '#nar'))
     # ---- la antena del escáner
-    a(bv((-0.6, 27, -2), (0.6, 32, -0.8), '#acero')); a(bv((-3.4, 31.4, -2.4), (3.4, 33, -0.4), '#nar')); a(bv((-2.6, 32, -0.4), (2.6, 32.6, 0), '#morada', brillo='todo'))
+    a(bv((-0.6, 31, -2), (0.6, 35, -0.8), '#acero')); a(bv((-3.4, 34.4, -2.4), (3.4, 36, -0.4), '#nar')); a(bv((-2.6, 35, -0.4), (2.6, 35.6, 0), '#morada', brillo='todo'))
     modelo('nave_minera', M, E)
     # el cristal de la cabina, aparte porque se dibuja al final
-    G = [bv((-8.8, 15, 13), (8.8, 27, 13.5), '#cristal', rot=('x', -22.5, (0, 14, 13.6))), bv((-9.8, 15, -3.6), (-9.4, 25, 12), '#cristal'), bv((9.4, 15, -3.6), (9.8, 25, 12), '#cristal'),
-         bv((-9, 26.2, 7), (9, 26.6, 8.6), '#cristal')]
+    G = [bv((-8.8, 15, 13), (8.8, 31, 13.5), '#cristal', rot=('x', -22.5, (0, 14, 13.6))), bv((-9.8, 15, -3.6), (-9.4, 29, 8), '#cristal'), bv((9.4, 15, -3.6), (9.8, 29, 8), '#cristal'), bv((-9.8, 15, 8), (-9.4, 23, 11), '#cristal'), bv((9.4, 15, 8), (9.8, 23, 11), '#cristal')]
     modelo('nave_minera_cristal', dict(cristal='cohete_cristal', particle='cohete_cristal'), G, rt='minecraft:translucent')
     # el motor: mira a +z, con la tobera hacia -z; (8, 8, 8) es por donde gira
     H = []

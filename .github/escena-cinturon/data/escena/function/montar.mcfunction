@@ -1,3 +1,6 @@
+# al abrir el mundo para las fotos se vuelve a cargar todo: que no lo monte otra vez encima
+execute if data storage escena:estado montado run return 0
+data modify storage escena:estado montado set value 1b
 execute in overworld positioned 20 0 20 positioned over motion_blocking run summon marker ~ ~ ~ {Tags:["portal","casa"]}
 execute at @e[tag=casa] run fill ~-6 ~-3 ~-6 ~6 ~-1 ~6 minecraft:smooth_stone
 execute at @e[tag=casa] run fill ~-6 ~ ~-6 ~6 ~11 ~6 air

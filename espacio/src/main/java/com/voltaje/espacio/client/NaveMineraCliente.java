@@ -267,7 +267,7 @@ public final class NaveMineraCliente {
         fila(g, mc, x, y + 34, w, "Casco", c > 0 ? c + " %" : "¡Roto!", c / (float) NaveMineraEntity.CASCO, c > 35 ? 0xFF6FD08A : 0xFFE04838);
         fila(g, mc, x, y + 52, w, "Aire", Oxigeno.reloj(a), (float) a / NaveMineraEntity.AIRE, a > 180 ? 0xFF59D8FF : 0xFFE04838);
         fila(g, mc, x, y + 70, w, "Bodega", b + " / " + NaveMineraEntity.HUECOS, (float) b / NaveMineraEntity.HUECOS, b < NaveMineraEntity.HUECOS - 4 ? 0xFFE8A050 : 0xFFE04838);
-        String t = mc.options.keyJump.getTranslatedKeyMessage().getString() + ": sube   " + mc.options.keySprint.getTranslatedKeyMessage().getString() + ": baja";
+        String t = "↑ " + mc.options.keyJump.getTranslatedKeyMessage().getString() + "   ↓ " + mc.options.keySprint.getTranslatedKeyMessage().getString();
         g.drawString(mc.font, mc.font.plainSubstrByWidth(t, w - 8), x + 5, y + 87, 0xFFB8C8D0, false);
         if (n.pesa())
             aviso(g, mc, "Demasiada gravedad: aquí no vuela");
@@ -297,10 +297,16 @@ public final class NaveMineraCliente {
             int[] q = l.get(i).getValue();
             int fy = y + 15 + i * 11;
             g.fill(x + 5, fy + 1, x + 11, fy + 7, 0xFF000000 | q[2]);
-            String m = q[1] + " m", s = l.get(i).getKey().getName().getString() + " ×" + q[0];
+            String m = q[1] + " m", s = corto(l.get(i).getKey().getName().getString()) + " ×" + q[0];
             g.drawString(mc.font, m, x + w - 5 - mc.font.width(m), fy, 0xFFFFFFFF, false);
             g.drawString(mc.font, mc.font.plainSubstrByWidth(s, w - 26 - mc.font.width(m)), x + 15, fy, 0xFFD8E4EA, false);
         }
+    }
+
+    /** "Mena de oro de asteroide" no cabe: "Oro". */
+    private static String corto(String s) {
+        s = s.replace("Mena de ", "").replace(" de asteroide", "");
+        return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
 
     private static void aviso(GuiGraphics g, Minecraft mc, String s) {
