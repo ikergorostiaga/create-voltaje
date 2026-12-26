@@ -1,0 +1,209 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "mem": "voltaje:block/quimera_membrana",
+    "gris": "voltaje:block/quimera_hueso_gris",
+    "aleta": "voltaje:block/quimera_aleta",
+    "qui": "voltaje:block/quimera_quitina",
+    "carne": "voltaje:block/quimera_carne",
+    "sculk": "voltaje:block/quimera_sculk",
+    "hueso": "voltaje:block/quimera_hueso",
+    "mad": "voltaje:block/quimera_madera",
+    "joya": "voltaje:block/quimera_joya",
+    "hielo": "voltaje:block/quimera_hielo",
+    "son": "voltaje:block/quimera_sonido",
+    "azul": "voltaje:block/quimera_azul",
+    "ama": "voltaje:block/quimera_amarilla",
+    "roja": "voltaje:block/quimera_roja",
+    "piedra": "voltaje:block/quimera_piedra",
+    "ascua": "voltaje:block/quimera_ascua",
+    "acero": "voltaje:block/avioneta_acero",
+    "osc": "voltaje:block/avioneta_oscura",
+    "cuero": "voltaje:block/avioneta_cuero",
+    "laton": "create:block/brass_block",
+    "fuego": "minecraft:block/fire_0",
+    "fuego1": "minecraft:block/fire_1",
+    "papel": "voltaje:block/avioneta_blanca",
+    "hierba": "minecraft:block/moss_block",
+    "particle": "voltaje:block/quimera_hueso"
+  },
+  "elements": [
+    {
+      "from": [
+        8,
+        7.2,
+        7
+      ],
+      "to": [
+        22,
+        8.6,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gris",
+          "uv": [
+            0,
+            0,
+            14,
+            1.4
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#gris",
+          "uv": [
+            0,
+            0,
+            14,
+            1.4
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#gris",
+          "uv": [
+            0,
+            0,
+            1.8,
+            1.4
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#gris",
+          "uv": [
+            0,
+            0,
+            1.8,
+            1.4
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#gris",
+          "uv": [
+            0,
+            0,
+            14,
+            1.8
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#gris",
+          "uv": [
+            0,
+            0,
+            14,
+            1.8
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        21.4,
+        7.4,
+        6
+      ],
+      "to": [
+        23,
+        8.4,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#hueso",
+          "uv": [
+            0,
+            0,
+            1.6,
+            1.0
+          ]
+        },
+        "south": {
+          "texture": "#hueso",
+          "uv": [
+            0,
+            0,
+            1.6,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#hueso",
+          "uv": [
+            0,
+            0,
+            2.4,
+            1.0
+          ]
+        },
+        "west": {
+          "texture": "#hueso",
+          "uv": [
+            0,
+            0,
+            2.4,
+            1.0
+          ]
+        },
+        "up": {
+          "texture": "#hueso",
+          "uv": [
+            0,
+            0,
+            1.6,
+            2.4
+          ]
+        },
+        "down": {
+          "texture": "#hueso",
+          "uv": [
+            0,
+            0,
+            1.6,
+            2.4
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        7.85,
+        8
+      ],
+      "to": [
+        22,
+        8.05,
+        23
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mem",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#mem",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "liq": "voltaje:block/lab_liquido",
+    "particle": "voltaje:block/lab_liquido"
+  },
+  "elements": [
+    {
+      "from": [
+        -5.2,
+        -8,
+        2.512
+      ],
+      "to": [
+        21.2,
+        8,
+        13.488
+      ],
+      "faces": {
+        "north": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            10.975
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2.512,
+        -8,
+        -5.2
+      ],
+      "to": [
+        13.488,
+        8,
+        21.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -5.2,
+        -8,
+        2.512
+      ],
+      "to": [
+        21.2,
+        8,
+        13.488
+      ],
+      "faces": {
+        "north": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            10.975
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          -8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        2.512,
+        -8,
+        -5.2
+      ],
+      "to": [
+        13.488,
+        8,
+        21.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#liq",
+          "uv": [
+            0,
+            0,
+            10.975,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          -8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    }
+  ]
+}

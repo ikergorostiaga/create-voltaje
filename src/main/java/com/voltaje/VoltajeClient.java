@@ -26,6 +26,7 @@ public class VoltajeClient {
         event.register(VoltajeMenus.RED.get(), com.voltaje.client.RedScreen::new);
         event.register(VoltajeMenus.TABLETA.get(), com.voltaje.client.TabletaScreen::new);
         event.register(VoltajeMenus.CONSTRUCTORA.get(), com.voltaje.client.ConstructoraScreen::new);
+        event.register(VoltajeMenus.LABORATORIO.get(), com.voltaje.client.LaboratorioScreen::new);
     }
 
     /** La tecla de la mochila. */
@@ -36,6 +37,8 @@ public class VoltajeClient {
                 com.voltaje.client.MinimapaHud::dibujar);
         event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR, com.voltaje.client.AvionetaCliente.ID,
                 com.voltaje.client.AvionetaCliente::dibujar);
+        event.registerAbove(net.neoforged.neoforge.client.gui.VanillaGuiLayers.HOTBAR, com.voltaje.client.QuimeraCliente.ID,
+                com.voltaje.client.QuimeraCliente::dibujar);
         event.registerBelow(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CHAT, com.voltaje.client.CampanaCliente.ID,
                 com.voltaje.client.CampanaCliente::dibujar);
     }
@@ -65,6 +68,19 @@ public class VoltajeClient {
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.AVIONETA.get(), com.voltaje.client.AvionetaRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.VIAJERO.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.ROBOT.get(), com.voltaje.client.RobotRenderer::new);
+        event.registerEntityRenderer(com.voltaje.genetica.GeneticaRegistro.QUIMERA.get(), com.voltaje.client.QuimeraRenderer::new);
+    }
+
+    /** El líquido de las muestras de ADN es del color del huevo de ese bicho. */
+    @SubscribeEvent
+    public static void onItemColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event) {
+        event.register((s, capa) -> {
+            var t = capa == 0 ? com.voltaje.genetica.Adn.bicho(s) : null;
+            if (t == null)
+                return capa == 0 ? 0xFF8A94A0 : 0xFFFFFFFF;
+            var huevo = net.minecraft.world.item.SpawnEggItem.byId(t);
+            return 0xFF000000 | (huevo == null ? com.voltaje.genetica.Gen.de(t).color : huevo.getColor(0));
+        }, VoltajeItems.MUESTRA_ADN.get());
     }
 
     /** Las piezas 3D del jetpack. */

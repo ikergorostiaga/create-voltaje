@@ -1,0 +1,90 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "lisa": "voltaje:block/lab_lisa",
+    "banda": "voltaje:block/lab_banda",
+    "panel": "voltaje:block/lab_panel",
+    "pant": "voltaje:block/lab_pantalla",
+    "osc": "voltaje:block/avioneta_oscura",
+    "acero": "voltaje:block/avioneta_acero",
+    "graf": "voltaje:block/avioneta_grafito",
+    "aviso": "voltaje:block/avioneta_naranja",
+    "cian": "voltaje:block/lab_luz_cian",
+    "mora": "voltaje:block/lab_luz",
+    "verde": "voltaje:block/lab_luz_verde",
+    "cobre": "voltaje:block/lab_cobre",
+    "laton": "create:block/brass_block",
+    "particle": "voltaje:block/lab_lisa"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lisa",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#lisa",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#lisa",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#lisa",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#lisa",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#lisa",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

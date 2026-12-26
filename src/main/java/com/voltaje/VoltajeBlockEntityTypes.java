@@ -692,6 +692,13 @@ public class VoltajeBlockEntityTypes {
             .validBlocks(VoltajeBlocks.PIEZA_GIGANTE)
             .register();
 
+    // v0.23
+    public static final BlockEntityEntry<com.voltaje.genetica.LaboratorioBlockEntity> LABORATORIO_GENETICO = Voltaje.REGISTRATE
+            .blockEntity("laboratorio_genetico", com.voltaje.genetica.LaboratorioBlockEntity::new)
+            .validBlocks(VoltajeBlocks.LABORATORIO_GENETICO)
+            .renderer(() -> com.voltaje.client.LaboratorioRenderer::new)
+            .register();
+
     public static void register() {
     }
 }

@@ -1245,6 +1245,22 @@ public class VoltajeBlocks {
                     .noLootTable())
             .register();
 
+    // v0.23
+    public static final BlockEntry<com.voltaje.genetica.LaboratorioBlock> LABORATORIO_GENETICO = Voltaje.REGISTRATE
+            .block("laboratorio_genetico", com.voltaje.genetica.LaboratorioBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_PURPLE)
+                    .strength(4.0f, 16.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(st -> 9)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .isViewBlocking((st, l, pos) -> false)
+                    .isSuffocating((st, l, pos) -> false)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
     public static final BlockEntry<com.voltaje.campana.TrofeoBlock> TROFEO = Voltaje.REGISTRATE
             .block("trofeo", com.voltaje.campana.TrofeoBlock::new)
             .properties(p -> p.mapColor(MapColor.GOLD)

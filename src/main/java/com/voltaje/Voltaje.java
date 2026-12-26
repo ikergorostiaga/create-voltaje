@@ -218,6 +218,10 @@ public class Voltaje {
                         output.accept(VoltajeItems.LIBRO_MISIONES.get());
                         output.accept(VoltajeBlocks.BASE_CONSTRUCTORA.get());
                         output.accept(VoltajeItems.PLANO_CONSTRUCCION.get());
+                        // v0.23
+                        output.accept(VoltajeBlocks.LABORATORIO_GENETICO.get());
+                        output.accept(VoltajeItems.JERINGUILLA.get());
+                        output.accept(VoltajeItems.SILBATO.get());
                     })
                     .build());
 
@@ -259,6 +263,7 @@ public class Voltaje {
         com.voltaje.dron.DronRegistro.register(modEventBus);
         com.voltaje.campana.Campana.register(modEventBus);
         com.voltaje.vehiculo.VehiculoRegistro.register(modEventBus);
+        com.voltaje.genetica.GeneticaRegistro.registrar(modEventBus);
     }
 
     private void commonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) {
@@ -605,6 +610,8 @@ public class Voltaje {
                             item.getCapacidad(), item.getMaxTransferencia(), 0), (net.minecraft.world.level.ItemLike) item);
         // v0.22
         registerEnergy(event, VoltajeBlockEntityTypes.BASE_CONSTRUCTORA.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.LABORATORIO_GENETICO.get());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.LABORATORIO_GENETICO.get(), (be, side) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.BASE_CONSTRUCTORA.get(), (be, side) -> be.getItemHandler());
         event.registerBlock(
                 Capabilities.EnergyStorage.BLOCK,

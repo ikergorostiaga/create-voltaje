@@ -61,5 +61,7 @@ public class VoltajePartials {
 
     /** Se llama al arrancar el juego para que los modelos se carguen a tiempo. */
     public static void init() {
+        QuimeraRenderer.preparar();
+        LaboratorioRenderer.preparar();
     }
 }

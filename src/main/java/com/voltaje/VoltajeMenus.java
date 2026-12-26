@@ -36,6 +36,9 @@ public class VoltajeMenus {
     public static final Supplier<MenuType<com.voltaje.obra.ConstructoraMenu>> CONSTRUCTORA = MENUS.register("base_constructora",
             () -> IMenuTypeExtension.create(com.voltaje.obra.ConstructoraMenu::deRed));
 
+    public static final Supplier<MenuType<com.voltaje.genetica.LaboratorioMenu>> LABORATORIO = MENUS.register("laboratorio_genetico",
+            () -> IMenuTypeExtension.create(com.voltaje.genetica.LaboratorioMenu::deRed));
+
     public static MenuType<VoltajeMenu> get(TipoGui tipo) {
         return TYPES.get(tipo).get();
     }

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:quimera",
+  "display": {
+    "icon": {
+      "id": "voltaje:silbato"
+    },
+    "title": {
+      "translate": "advancements.voltaje.montura.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.montura.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

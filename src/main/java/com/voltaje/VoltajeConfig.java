@@ -282,6 +282,8 @@ public class VoltajeConfig {
     public static final ModConfigSpec.IntValue CONSTRUCTORA_CAPACIDAD;
     public static final ModConfigSpec.IntValue CONSTRUCTORA_FE;
     public static final ModConfigSpec.IntValue CONSTRUCTORA_COFRES;
+    public static final ModConfigSpec.IntValue LABORATORIO_TICKS;
+    public static final ModConfigSpec.IntValue LABORATORIO_FE;
     public static final ModConfigSpec.IntValue ALQUIMISTA_FE;
     public static final ModConfigSpec.IntValue ALQUIMISTA_TICKS;
 
@@ -1019,6 +1021,11 @@ public class VoltajeConfig {
         CONSTRUCTORA_CAPACIDAD = b.comment("FE que guarda la Base constructora").defineInRange("capacidad", 400_000, 1_000, 100_000_000);
         CONSTRUCTORA_FE = b.comment("FE por cada bloque que ponen o quitan los drones").defineInRange("fePorBloque", 60, 0, 1_000_000);
         CONSTRUCTORA_COFRES = b.comment("A cuántos bloques busca cofres con materiales").defineInRange("radioCofres", 8, 1, 32);
+        b.pop();
+
+        b.push("laboratorio_genetico");
+        LABORATORIO_TICKS = b.comment("Lo que tarda en crecer una quimera, en ticks").defineInRange("ticks", 800, 20, 100_000);
+        LABORATORIO_FE = b.comment("FE que cuesta cada quimera").defineInRange("fe", 400_000, 0, 100_000_000);
         b.pop();
 
         b.push("campana");

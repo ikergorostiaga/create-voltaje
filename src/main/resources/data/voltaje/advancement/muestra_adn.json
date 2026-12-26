@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:root",
+  "display": {
+    "icon": {
+      "id": "voltaje:jeringuilla"
+    },
+    "title": {
+      "translate": "advancements.voltaje.muestra_adn.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.muestra_adn.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

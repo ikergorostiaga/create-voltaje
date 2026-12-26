@@ -39,3 +39,6 @@ schedule function prueba:asteroides 10s
 # el portal estelar: uno en la Tierra y otro en la Luna
 forceload add 540 540 571 571
 schedule function prueba:portal 12s
+# lo de Voltaje 0.23: el laboratorio genético
+forceload add 700 700 735 735
+schedule function prueba:genetica 11s

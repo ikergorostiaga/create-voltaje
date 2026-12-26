@@ -1,0 +1,64 @@
+{
+  "values": [
+    "minecraft:ender_dragon",
+    "minecraft:wither",
+    "voltaje:quimera",
+    "voltaje:robot",
+    {
+      "id": "#c:bosses",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:soldado_robot",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:coloso_asedio",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:titan",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:gusano_acero",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:dron_centinela",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:nave_nodriza",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:ovni",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:dirigible",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:mecha",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:taladrador",
+      "required": false
+    },
+    {
+      "id": "voltaje_espacio:dron_minero",
+      "required": false
+    },
+    {
+      "id": "voltaje_espacio:leviatan",
+      "required": false
+    },
+    {
+      "id": "voltaje_espacio:reina_selenita",
+      "required": false
+    }
+  ]
+}

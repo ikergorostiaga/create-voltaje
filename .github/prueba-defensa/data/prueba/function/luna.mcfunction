@@ -26,8 +26,15 @@ setblock 252 -60 252 voltaje:plataforma_lanzamiento
 data merge block 252 -60 252 {Gasolina:{Fluid:{id:"voltaje:gasolina",amount:14000}}}
 summon voltaje_espacio:cohete_lunar 252.5 -59 252.5 {Tags:["luna","cohete"],Passengers:[{id:"minecraft:villager",NoAI:1b,Tags:["luna","piloto"]}]}
 # el suelo de la Luna, antes de tocarlo
-execute in voltaje_espacio:luna positioned 40 0 40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_lunar run say OK el suelo de la Luna es de regolito
-execute in voltaje_espacio:luna positioned 40 0 40 positioned over motion_blocking unless block ~ ~-1 ~ #voltaje_espacio:suelo_lunar run say FALLO el suelo de la Luna es de regolito
+# el mundo es al azar y en un sitio suelto puede haber otra cosa encima (una base abandonada, un nido...): se mira en cinco y vale con tres
+scoreboard players set #regolito prueba 0
+execute in voltaje_espacio:luna positioned 40 0 40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_lunar run scoreboard players add #regolito prueba 1
+execute in voltaje_espacio:luna positioned 24 0 40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_lunar run scoreboard players add #regolito prueba 1
+execute in voltaje_espacio:luna positioned 40 0 24 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_lunar run scoreboard players add #regolito prueba 1
+execute in voltaje_espacio:luna positioned 8 0 40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_lunar run scoreboard players add #regolito prueba 1
+execute in voltaje_espacio:luna positioned 40 0 8 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_lunar run scoreboard players add #regolito prueba 1
+execute if score #regolito prueba matches 3.. run say OK el suelo de la Luna es de regolito
+execute unless score #regolito prueba matches 3.. run say FALLO el suelo de la Luna es de regolito
 # en un punto puede haber una cueva: vale con que haya roca en alguno de estos tres
 scoreboard players set #r prueba 0
 execute in voltaje_espacio:luna if block 40 20 40 #voltaje_espacio:suelo_lunar run scoreboard players set #r prueba 1

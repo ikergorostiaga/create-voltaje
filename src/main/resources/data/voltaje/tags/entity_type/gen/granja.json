@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:cow",
+    "minecraft:mooshroom",
+    "minecraft:sheep",
+    "minecraft:chicken",
+    "minecraft:pig",
+    "minecraft:sniffer",
+    "minecraft:armadillo",
+    "minecraft:villager",
+    "minecraft:wandering_trader"
+  ]
+}

@@ -310,6 +310,19 @@ public class VoltajeItems {
             .item("plano_construccion", com.voltaje.obra.PlanoItem::new)
             .register();
 
+    // v0.23
+    public static final ItemEntry<com.voltaje.genetica.JeringuillaItem> JERINGUILLA = Voltaje.REGISTRATE
+            .item("jeringuilla", com.voltaje.genetica.JeringuillaItem::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.genetica.JeringuillaItem.Muestra> MUESTRA_ADN = Voltaje.REGISTRATE
+            .item("muestra_adn", com.voltaje.genetica.JeringuillaItem.Muestra::new)
+            .register();
+
+    public static final ItemEntry<com.voltaje.genetica.JeringuillaItem.Silbato> SILBATO = Voltaje.REGISTRATE
+            .item("silbato", com.voltaje.genetica.JeringuillaItem.Silbato::new)
+            .register();
+
     public static void register() {
     }
 }

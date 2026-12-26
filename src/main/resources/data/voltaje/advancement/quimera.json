@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje:muestra_adn",
+  "display": {
+    "icon": {
+      "id": "voltaje:laboratorio_genetico"
+    },
+    "title": {
+      "translate": "advancements.voltaje.quimera.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje.quimera.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}
