@@ -5,8 +5,11 @@ execute unless entity @e[type=voltaje:quimera,x=702,y=-61,z=707,dx=9,dy=4,dz=9,n
 execute as @e[type=voltaje:quimera,x=702,y=-61,z=707,dx=9,dy=4,dz=9] store result score #q prueba run data get entity @s Health
 execute if score #q prueba matches 44 run say OK una montura tiene más vida
 execute unless score #q prueba matches 44 run say FALLO una montura tiene más vida
-execute if entity @e[tag=gfuego,y=-61,dy=3,nbt={Health:24.0f}] run say OK la de fuego pisa la lava sin quemarse
-execute unless entity @e[tag=gfuego,y=-61,dy=3,nbt={Health:24.0f}] run say FALLO la de fuego pisa la lava sin quemarse
+execute as @e[tag=gfuego] store result score #q prueba run data get entity @s Health
+execute as @e[tag=gfuego] store result score #q2 prueba run attribute @s minecraft:generic.max_health get
+execute if score #q prueba = #q2 prueba run tag @e[tag=gfuego] add gsana
+execute if entity @e[tag=gfuego,x=718,y=-61,z=702,dx=8,dy=3,dz=8,tag=gsana] run say OK la de fuego pisa la lava sin quemarse
+execute unless entity @e[tag=gfuego,x=718,y=-61,z=702,dx=8,dy=3,dz=8,tag=gsana] run say FALLO la de fuego pisa la lava sin quemarse
 execute if entity @e[tag=gpelea] run say OK la explosiva no se hace daño a sí misma
 execute unless entity @e[tag=gpelea] run say FALLO la explosiva no se hace daño a sí misma
 execute store result score #q prueba run data get entity @e[tag=gmalo,limit=1] Health

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "voltaje:block/rejilla_metal"
+  },
+  "render_type": "minecraft:cutout"
+}

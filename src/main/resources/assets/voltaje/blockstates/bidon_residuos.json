@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje:block/bidon_residuos"
+      },
+      {
+        "model": "voltaje:block/bidon_residuos",
+        "y": 90
+      },
+      {
+        "model": "voltaje:block/bidon_residuos",
+        "y": 180
+      },
+      {
+        "model": "voltaje:block/bidon_residuos",
+        "y": 270
+      }
+    ]
+  }
+}

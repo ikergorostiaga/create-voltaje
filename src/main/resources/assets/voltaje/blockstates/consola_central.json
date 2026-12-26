@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje:block/consola_central"
+    },
+    "facing=east": {
+      "model": "voltaje:block/consola_central",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje:block/consola_central",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje:block/consola_central",
+      "y": 270
+    }
+  }
+}

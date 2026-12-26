@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * La radiación: la sueltan el mineral de uranio, los residuos radiactivos, las barras de combustible de un reactor
+ * La radiación: la sueltan el mineral de uranio, los residuos radiactivos, el corio, las nubes verdes, las barras de combustible de un reactor
  * encendido y el uranio que lleves encima. Cuanto más cerca, más. El traje antirradiación quita un 25 % por pieza.
  * <p>
  * Niveles: menos de 0,3 no pasa nada; desde 0,3 da hambre; desde 1 envenena; desde 4 te va secando (wither).
@@ -35,6 +35,10 @@ public final class Radiacion {
             return 6f;
         if (st.is(VoltajeBlocks.BARRA_COMBUSTIBLE.get()))
             return st.getValue(BarraCombustibleBlock.ACTIVA) ? 3f : 0.15f;
+        if (st.is(VoltajeBlocks.CORIO.get()))
+            return 3f;
+        if (st.is(VoltajeBlocks.BIDON_RESIDUOS.get()))
+            return 0.5f;
         return 0;
     }
 
@@ -78,6 +82,8 @@ public final class Radiacion {
             return 0.08f * s.getCount();
         if (s.is(VoltajeBlocks.BLOQUE_RESIDUOS.get().asItem()))
             return 0.7f * s.getCount();
+        if (s.is(VoltajeBlocks.CORIO.get().asItem()) || s.is(VoltajeBlocks.BIDON_RESIDUOS.get().asItem()))
+            return 0.3f * s.getCount();
         if (s.is(VoltajeBlocks.MINERAL_URANIO.get().asItem()) || s.is(VoltajeBlocks.MINERAL_URANIO_PROFUNDO.get().asItem()))
             return 0.02f * s.getCount();
         return 0;
@@ -85,7 +91,7 @@ public final class Radiacion {
 
     /** La radiación que hay donde está el jugador (sin contar el traje). */
     public static float ambiente(Player player) {
-        return deBloques(player.level(), BlockPos.containing(player.getEyePosition())) + deInventario(player);
+        return deBloques(player.level(), BlockPos.containing(player.getEyePosition())) + deInventario(player) + com.voltaje.central.Central.deNubes(player.level(), player.position());
     }
 
     /** Cuántas piezas del traje antirradiación lleva puestas (0 a 4). */

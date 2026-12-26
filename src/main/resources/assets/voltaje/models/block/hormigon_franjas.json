@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "voltaje:block/hormigon_franjas",
+    "end": "voltaje:block/hormigon_central"
+  }
+}

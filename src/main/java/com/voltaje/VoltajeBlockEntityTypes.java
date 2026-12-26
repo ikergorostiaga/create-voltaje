@@ -699,6 +699,21 @@ public class VoltajeBlockEntityTypes {
             .renderer(() -> com.voltaje.client.LaboratorioRenderer::new)
             .register();
 
+    public static final BlockEntityEntry<com.voltaje.central.BarreraLaserBlockEntity> BARRERA_LASER = Voltaje.REGISTRATE
+            .blockEntity("barrera_laser", com.voltaje.central.BarreraLaserBlockEntity::new)
+            .validBlocks(VoltajeBlocks.BARRERA_LASER)
+            .renderer(() -> com.voltaje.client.BarreraLaserRenderer::new)
+            .register();
+    public static final BlockEntityEntry<com.voltaje.central.LuzEmergenciaBlockEntity> LUZ_EMERGENCIA = Voltaje.REGISTRATE
+            .blockEntity("luz_emergencia", com.voltaje.central.LuzEmergenciaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.LUZ_EMERGENCIA)
+            .renderer(() -> com.voltaje.client.LuzEmergenciaRenderer::new)
+            .register();
+    public static final BlockEntityEntry<com.voltaje.central.ConsolaCentralBlockEntity> CONSOLA_CENTRAL = Voltaje.REGISTRATE
+            .blockEntity("consola_central", com.voltaje.central.ConsolaCentralBlockEntity::new)
+            .validBlocks(VoltajeBlocks.CONSOLA_CENTRAL)
+            .register();
+
     public static void register() {
     }
 }

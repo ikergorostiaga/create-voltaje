@@ -256,6 +256,56 @@ def avioneta():
     return x[:n]
 
 
+def argos():
+    """El rugido de una máquina enorme: una bocina grave que se rompe, con engranajes que rozan."""
+    dur = 2.2
+    t = t_(dur)
+    f = 58 * (1 + 0.25 * np.exp(-((t - 0.5) / 0.3) ** 2)) * np.where(t > 1.3, 1 - 0.28 * (t - 1.3), 1)
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(fase * k + 0.7 * k) / k ** 0.8 for k in range(1, 14))
+    x *= 1 + 0.55 * np.sin(2 * np.pi * 23 * t) * np.clip(t * 2, 0, 1)
+    x = np.tanh(x * 0.9)
+    roce = paso_alto(ruido(len(t)), 20) * (np.sin(2 * np.pi * 9 * t) > 0.3) * 0.22
+    x += paso_bajo(roce, 3) + np.sin(2 * np.pi * 311 * t + 3 * np.sin(2 * np.pi * 41 * t)) * 0.12 * np.exp(-t * 1.2)
+    # un poco de sala: el eco de la nave del reactor
+    for d, g in ((0.09, 0.35), (0.17, 0.25), (0.29, 0.16)):
+        k = int(SR * d)
+        x[k:] += x[:-k] * g
+    return fundido(x, 0.12, 0.7)
+
+
+def argos_paso():
+    """Una pata de varias toneladas: el golpe, la chapa que resuena y el siseo del pistón."""
+    t = t_(0.7)
+    x = np.sin(2 * np.pi * (48 - 14 * np.clip(t * 5, 0, 1)) * t) * np.exp(-t * 11) * 1.4
+    x += sum(np.sin(2 * np.pi * q * t) * np.exp(-t * (13 + i * 5)) * 0.24 / (i + 1) for i, q in enumerate((233, 411, 677, 1130)))
+    x += paso_bajo(ruido(len(t)), 9) * np.exp(-t * 26) * 0.9
+    x += paso_alto(ruido(len(t)), 6) * np.exp(-((t - 0.34) / 0.09) ** 2) * 0.09
+    return fundido(np.tanh(x * 1.3), 0.002, 0.2)
+
+
+def argos_rayo():
+    """Segundo y medio cargando, cada vez más agudo, y luego el chorro."""
+    carga, chorro = 1.5, 2.9
+    t = t_(carga)
+    f = 90 * (9 ** (t / carga))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR + 1.6 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR)) * (0.12 + 0.6 * (t / carga) ** 2)
+    x *= 1 - 0.3 * (np.sin(2 * np.pi * (6 + 18 * t / carga) * t) > 0)
+    u = t_(chorro)
+    y = sum(np.sin(2 * np.pi * q * u + 2.2 * np.sin(2 * np.pi * q * 0.51 * u)) * g for q, g in ((74, 0.8), (111, 0.6), (222, 0.35), (890, 0.12)))
+    y += paso_alto(ruido(len(u)), 5) * 0.28 + marron(len(u)) * 0.5
+    y *= 1 + 0.2 * np.sin(2 * np.pi * 31 * u)
+    y = np.tanh(y * 1.3) * (1 + 0.8 * np.exp(-u * 14))
+    return fundido(np.concatenate((x, y)), 0.05, 0.3)
+
+
+def rodador():
+    t = t_(0.28)
+    f = 240 + 1900 * np.exp(-t * 17)
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5 + np.sin(2 * np.pi * np.cumsum(f * 0.5) / SR) * 0.6
+    return fundido(paso_bajo(x, 5) * np.exp(-t * 10) + paso_alto(ruido(len(t)), 8) * np.exp(-t * 60) * 0.5, 0.002, 0.06)
+
+
 LISTA = {
     # nombre: (función, subtítulo es, subtítulo en, distancia a la que se deja de oír)
     'motor_zumbido': (motor_zumbido, 'Motor eléctrico zumba', 'Electric motor hums', 16),
@@ -277,6 +327,10 @@ LISTA = {
     'tubo_llegada': (tubo_llegada, 'Alguien sale de un tubo', 'Travel tube arrives', 24),
     'tubo_viento': (tubo_viento, 'Viento en el tubo', 'Wind in the tube', 16),
     'avioneta': (avioneta, 'Avioneta eléctrica', 'Electric plane', 48),
+    'argos': (argos, 'Argos ruge', 'Argos roars', 64),
+    'argos_paso': (argos_paso, 'Argos camina', 'Argos stomps', 40),
+    'argos_rayo': (argos_rayo, 'Argos carga el láser', 'Argos charges its laser', 64),
+    'rodador': (rodador, 'Disparo láser', 'Laser shot', 24),
 }
 
 

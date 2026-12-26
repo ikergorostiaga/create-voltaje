@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "voltaje:block/panel_control",
+    "side": "voltaje:block/panel_control_lado",
+    "top": "voltaje:block/argos_oscura"
+  }
+}

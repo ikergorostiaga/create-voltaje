@@ -1273,6 +1273,144 @@ public class VoltajeBlocks {
             .build()
             .register();
 
+    // la central nuclear abandonada
+    public static final BlockEntry<net.minecraft.world.level.block.Block> HORMIGON_CENTRAL = Voltaje.REGISTRATE
+            .block("hormigon_central", net.minecraft.world.level.block.Block::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(6.0f, 24.0f)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<net.minecraft.world.level.block.Block> HORMIGON_CENTRAL_AGRIETADO = Voltaje.REGISTRATE
+            .block("hormigon_central_agrietado", net.minecraft.world.level.block.Block::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(5.0f, 18.0f)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<net.minecraft.world.level.block.Block> HORMIGON_FRANJAS = Voltaje.REGISTRATE
+            .block("hormigon_franjas", net.minecraft.world.level.block.Block::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_YELLOW)
+                    .strength(6.0f, 24.0f)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<net.minecraft.world.level.block.Block> BALDOSA_CENTRAL = Voltaje.REGISTRATE
+            .block("baldosa_central", net.minecraft.world.level.block.Block::new)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(4.0f, 12.0f)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<net.minecraft.world.level.block.Block> BALDOSA_CENTRAL_ROTA = Voltaje.REGISTRATE
+            .block("baldosa_central_rota", net.minecraft.world.level.block.Block::new)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(3.0f, 9.0f)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<net.minecraft.world.level.block.Block> PLANCHA_OXIDADA = Voltaje.REGISTRATE
+            .block("plancha_oxidada", net.minecraft.world.level.block.Block::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE)
+                    .strength(4.0f, 14.0f)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<net.minecraft.world.level.block.Block> REJILLA_METAL = Voltaje.REGISTRATE
+            .block("rejilla_metal", net.minecraft.world.level.block.Block::new)
+            .properties(p -> p.mapColor(MapColor.METAL)
+                    .strength(4.0f, 14.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .isViewBlocking((st, l, pos) -> false)
+                    .isSuffocating((st, l, pos) -> false)
+                    .isRedstoneConductor((st, l, pos) -> false)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<com.voltaje.central.PanelControlBlock> PANEL_CONTROL = Voltaje.REGISTRATE
+            .block("panel_control", com.voltaje.central.PanelControlBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
+                    .strength(4.0f, 14.0f)
+                    .sound(SoundType.METAL)
+                    .lightLevel(st -> 4)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<com.voltaje.central.CorioBlock> CORIO = Voltaje.REGISTRATE
+            .block("corio", com.voltaje.central.CorioBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE)
+                    .strength(8.0f, 40.0f)
+                    .sound(SoundType.STONE)
+                    .lightLevel(st -> 11)
+                    .requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<com.voltaje.central.BidonResiduosBlock> BIDON_RESIDUOS = Voltaje.REGISTRATE
+            .block("bidon_residuos", com.voltaje.central.BidonResiduosBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_YELLOW).strength(2.0f, 1.0f).sound(SoundType.METAL).noOcclusion())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<com.voltaje.central.PuertaTarjetaBlock> PUERTA_TARJETA_AMARILLA = Voltaje.REGISTRATE
+            .block("puerta_tarjeta_amarilla", p -> new com.voltaje.central.PuertaTarjetaBlock(p, () -> VoltajeItems.TARJETA_AMARILLA.get(), "amarilla"))
+            .properties(VoltajeBlocks::acorazada)
+            .item(net.minecraft.world.item.DoubleHighBlockItem::new)
+            .build()
+            .register();
+    public static final BlockEntry<com.voltaje.central.PuertaTarjetaBlock> PUERTA_TARJETA_ROJA = Voltaje.REGISTRATE
+            .block("puerta_tarjeta_roja", p -> new com.voltaje.central.PuertaTarjetaBlock(p, () -> VoltajeItems.TARJETA_ROJA.get(), "roja"))
+            .properties(VoltajeBlocks::acorazada)
+            .item(net.minecraft.world.item.DoubleHighBlockItem::new)
+            .build()
+            .register();
+    public static final BlockEntry<com.voltaje.central.ValvulaBlock> VALVULA_REFRIGERANTE = Voltaje.REGISTRATE
+            .block("valvula_refrigerante", com.voltaje.central.ValvulaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(4.0f, 1200f).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<com.voltaje.central.BarreraLaserBlock> BARRERA_LASER = Voltaje.REGISTRATE
+            .block("barrera_laser", com.voltaje.central.BarreraLaserBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_RED).strength(4.0f, 1200f).sound(SoundType.METAL).noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.central.BarreraLaserBlock.ACTIVA) ? 6 : 0).requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<com.voltaje.central.LuzEmergenciaBlock> LUZ_EMERGENCIA = Voltaje.REGISTRATE
+            .block("luz_emergencia", com.voltaje.central.LuzEmergenciaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_RED).strength(1.5f, 6f).sound(SoundType.GLASS).noOcclusion()
+                    .lightLevel(st -> st.getValue(com.voltaje.central.LuzEmergenciaBlock.ENCENDIDA) ? 9 : 0))
+            .item()
+            .build()
+            .register();
+    public static final BlockEntry<com.voltaje.central.ConsolaCentralBlock> CONSOLA_CENTRAL = Voltaje.REGISTRATE
+            .block("consola_central", com.voltaje.central.ConsolaCentralBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GRAY).strength(50.0f, 1200f).sound(SoundType.METAL).noOcclusion().lightLevel(st -> 6).requiresCorrectToolForDrops())
+            .item()
+            .build()
+            .register();
+
+    private static net.minecraft.world.level.block.state.BlockBehaviour.Properties acorazada(net.minecraft.world.level.block.state.BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.METAL).strength(30.0f, 1200f).sound(SoundType.METAL).noOcclusion()
+                .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).requiresCorrectToolForDrops();
+    }
+
     public static void register() {
     }
 }

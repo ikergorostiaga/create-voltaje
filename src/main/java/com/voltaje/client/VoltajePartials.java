@@ -63,5 +63,8 @@ public class VoltajePartials {
     public static void init() {
         QuimeraRenderer.preparar();
         LaboratorioRenderer.preparar();
+        ArgosRenderer.preparar();
+        RodadorRenderer.preparar();
+        MisilArgosRenderer.preparar();
     }
 }

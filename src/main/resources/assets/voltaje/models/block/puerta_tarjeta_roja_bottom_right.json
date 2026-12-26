@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "top": "voltaje:block/puerta_tarjeta_roja_arriba",
+    "bottom": "voltaje:block/puerta_tarjeta_roja_abajo"
+  }
+}

@@ -323,6 +323,33 @@ public class VoltajeItems {
             .item("silbato", com.voltaje.genetica.JeringuillaItem.Silbato::new)
             .register();
 
+    // la central nuclear abandonada
+    public static final ItemEntry<net.minecraft.world.item.Item> TARJETA_AMARILLA = Voltaje.REGISTRATE
+            .item("tarjeta_amarilla", net.minecraft.world.item.Item::new)
+            .properties(p -> p.stacksTo(1))
+            .register();
+    public static final ItemEntry<net.minecraft.world.item.Item> TARJETA_ROJA = Voltaje.REGISTRATE
+            .item("tarjeta_roja", net.minecraft.world.item.Item::new)
+            .properties(p -> p.stacksTo(1))
+            .register();
+    public static final ItemEntry<net.minecraft.world.item.Item> NUCLEO_ARGOS = Voltaje.REGISTRATE
+            .item("nucleo_argos", net.minecraft.world.item.Item::new)
+            .properties(p -> p.fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC))
+            .register();
+    public static final ItemEntry<com.voltaje.central.OjoArgosItem> OJO_ARGOS = Voltaje.REGISTRATE
+            .item("ojo_argos", com.voltaje.central.OjoArgosItem::new)
+            .properties(p -> p.fireResistant().rarity(net.minecraft.world.item.Rarity.EPIC))
+            .register();
+    public static final ItemEntry<net.neoforged.neoforge.common.DeferredSpawnEggItem> HUEVO_ARGOS = Voltaje.REGISTRATE
+            .item("argos_spawn_egg", p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(com.voltaje.central.CentralRegistro.ARGOS, 0x4A5058, 0xFF7A1E, p))
+            .register();
+    public static final ItemEntry<net.neoforged.neoforge.common.DeferredSpawnEggItem> HUEVO_RODADOR = Voltaje.REGISTRATE
+            .item("rodador_spawn_egg", p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(com.voltaje.central.CentralRegistro.RODADOR, 0xC9A227, 0xE0301E, p))
+            .register();
+    public static final ItemEntry<net.neoforged.neoforge.common.DeferredSpawnEggItem> HUEVO_ZOMBI_IRRADIADO = Voltaje.REGISTRATE
+            .item("zombi_irradiado_spawn_egg", p -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(com.voltaje.central.CentralRegistro.ZOMBI, 0xD9B92E, 0x7CFF4A, p))
+            .register();
+
     public static void register() {
     }
 }

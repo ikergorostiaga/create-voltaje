@@ -69,6 +69,10 @@ public class VoltajeClient {
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.VIAJERO.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(com.voltaje.vehiculo.VehiculoRegistro.ROBOT.get(), com.voltaje.client.RobotRenderer::new);
         event.registerEntityRenderer(com.voltaje.genetica.GeneticaRegistro.QUIMERA.get(), com.voltaje.client.QuimeraRenderer::new);
+        event.registerEntityRenderer(com.voltaje.central.CentralRegistro.ARGOS.get(), com.voltaje.client.ArgosRenderer::new);
+        event.registerEntityRenderer(com.voltaje.central.CentralRegistro.RODADOR.get(), com.voltaje.client.RodadorRenderer::new);
+        event.registerEntityRenderer(com.voltaje.central.CentralRegistro.ZOMBI.get(), com.voltaje.client.ZombiIrradiadoRenderer::new);
+        event.registerEntityRenderer(com.voltaje.central.CentralRegistro.MISIL.get(), com.voltaje.client.MisilArgosRenderer::new);
     }
 
     /** El líquido de las muestras de ADN es del color del huevo de ese bicho. */

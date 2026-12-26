@@ -1043,5 +1043,9 @@
   "voltaje.ponder.base_constructora.text_3": "On its screen you move it, rotate it and see the materials it needs. It takes them from the chests within 8 blocks",
   "voltaje.ponder.base_constructora.text_4": "Press Empezar and four drones come out and build it block by block. Each block uses 60 FE",
   "voltaje.ponder.base_constructora.text_5": "It also takes buildings down: switch the Construir button to Desmontar and it removes the building of the blueprint and stores the blocks in the chests",
-  "voltaje.ponder.base_constructora.text_6": "With \"Quitar estorbos\" they dig out the blocks in the way, but never chests or machines"
+  "voltaje.ponder.base_constructora.text_6": "With \"Quitar estorbos\" they dig out the blocks in the way, but never chests or machines",
+  "subtitles.voltaje.argos": "Argos roars",
+  "subtitles.voltaje.argos_paso": "Argos stomps",
+  "subtitles.voltaje.argos_rayo": "Argos charges its laser",
+  "subtitles.voltaje.rodador": "Laser shot"
 }

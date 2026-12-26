@@ -222,6 +222,17 @@ public class Voltaje {
                         output.accept(VoltajeBlocks.LABORATORIO_GENETICO.get());
                         output.accept(VoltajeItems.JERINGUILLA.get());
                         output.accept(VoltajeItems.SILBATO.get());
+                        for (var b : java.util.List.of(VoltajeBlocks.BARRERA_LASER, VoltajeBlocks.VALVULA_REFRIGERANTE, VoltajeBlocks.LUZ_EMERGENCIA, VoltajeBlocks.PUERTA_TARJETA_AMARILLA,
+                                VoltajeBlocks.PUERTA_TARJETA_ROJA, VoltajeBlocks.BIDON_RESIDUOS, VoltajeBlocks.PANEL_CONTROL, VoltajeBlocks.HORMIGON_CENTRAL, VoltajeBlocks.HORMIGON_CENTRAL_AGRIETADO,
+                                VoltajeBlocks.HORMIGON_FRANJAS, VoltajeBlocks.BALDOSA_CENTRAL, VoltajeBlocks.BALDOSA_CENTRAL_ROTA, VoltajeBlocks.PLANCHA_OXIDADA, VoltajeBlocks.REJILLA_METAL, VoltajeBlocks.CORIO,
+                                VoltajeBlocks.CONSOLA_CENTRAL))
+                            output.accept(b.get());
+                        for (var i : java.util.List.of(VoltajeItems.TARJETA_AMARILLA, VoltajeItems.TARJETA_ROJA, VoltajeItems.NUCLEO_ARGOS))
+                            output.accept(i.get());
+                        output.accept(VoltajeItems.OJO_ARGOS.get());
+                        output.accept(VoltajeItems.HUEVO_RODADOR.get());
+                        output.accept(VoltajeItems.HUEVO_ZOMBI_IRRADIADO.get());
+                        output.accept(VoltajeItems.HUEVO_ARGOS.get());
                     })
                     .build());
 
@@ -264,6 +275,7 @@ public class Voltaje {
         com.voltaje.campana.Campana.register(modEventBus);
         com.voltaje.vehiculo.VehiculoRegistro.register(modEventBus);
         com.voltaje.genetica.GeneticaRegistro.registrar(modEventBus);
+        com.voltaje.central.CentralRegistro.registrar(modEventBus);
     }
 
     private void commonSetup(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) {
@@ -539,7 +551,7 @@ public class Voltaje {
             event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, t, (be, side) -> be.getEnergyStorage());
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, t, (be, side) -> be.getItemHandler());
         }
-        for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.VARITA.get(), VoltajeItems.RAILGUN.get(),
+        for (var item : java.util.List.<com.voltaje.item.ObjetoConEnergia>of(VoltajeItems.VARITA.get(), VoltajeItems.OJO_ARGOS.get(), VoltajeItems.RAILGUN.get(),
                 VoltajeItems.COCHE.get(), VoltajeItems.AVIONETA.get()))
             event.registerItem(Capabilities.EnergyStorage.ITEM,
                     (stack, ctx) -> new ComponentEnergyStorage(stack, VoltajeComponents.ENERGIA.get(),
@@ -611,6 +623,7 @@ public class Voltaje {
         // v0.22
         registerEnergy(event, VoltajeBlockEntityTypes.BASE_CONSTRUCTORA.get());
         registerEnergy(event, VoltajeBlockEntityTypes.LABORATORIO_GENETICO.get());
+        registerEnergy(event, VoltajeBlockEntityTypes.BARRERA_LASER.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.LABORATORIO_GENETICO.get(), (be, side) -> be.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, VoltajeBlockEntityTypes.BASE_CONSTRUCTORA.get(), (be, side) -> be.getItemHandler());
         event.registerBlock(

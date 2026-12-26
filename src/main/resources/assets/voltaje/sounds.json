@@ -169,5 +169,41 @@
       }
     ],
     "subtitle": "subtitles.voltaje.avioneta"
+  },
+  "argos": {
+    "sounds": [
+      {
+        "name": "voltaje:argos",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje.argos"
+  },
+  "argos_paso": {
+    "sounds": [
+      {
+        "name": "voltaje:argos_paso",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje.argos_paso"
+  },
+  "argos_rayo": {
+    "sounds": [
+      {
+        "name": "voltaje:argos_rayo",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje.argos_rayo"
+  },
+  "rodador": {
+    "sounds": [
+      {
+        "name": "voltaje:rodador",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje.rodador"
   }
 }

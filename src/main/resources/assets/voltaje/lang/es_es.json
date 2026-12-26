@@ -1043,5 +1043,9 @@
   "voltaje.ponder.base_constructora.text_3": "En su pantalla lo mueves, lo giras y ves los materiales que hacen falta. Los coge de los cofres que haya a 8 bloques",
   "voltaje.ponder.base_constructora.text_4": "Dale a Empezar y salen cuatro drones, que lo levantan bloque a bloque. Cada bloque gasta 60 FE",
   "voltaje.ponder.base_constructora.text_5": "También desmonta: con el botón Construir en Desmontar, quita el edificio del plano y guarda los bloques en los cofres",
-  "voltaje.ponder.base_constructora.text_6": "Con Quitar estorbos pican los bloques que haya en medio, pero nunca los cofres ni las máquinas"
+  "voltaje.ponder.base_constructora.text_6": "Con Quitar estorbos pican los bloques que haya en medio, pero nunca los cofres ni las máquinas",
+  "subtitles.voltaje.argos": "Argos ruge",
+  "subtitles.voltaje.argos_paso": "Argos camina",
+  "subtitles.voltaje.argos_rayo": "Argos carga el láser",
+  "subtitles.voltaje.rodador": "Disparo láser"
 }

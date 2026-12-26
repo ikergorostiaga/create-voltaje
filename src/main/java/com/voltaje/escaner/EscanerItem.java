@@ -49,6 +49,7 @@ public class EscanerItem extends Item implements ObjetoConEnergia {
             new Modo("Cámara de pruebas", "camara_pruebas"),
             new Modo("Fortaleza del Nether", "fortaleza_nether"),
             new Modo("Bastión", "bastion"),
+            new Modo("Central nuclear abandonada", "central_nuclear"),
             new Modo("Chunks de slime", null),
     };
 

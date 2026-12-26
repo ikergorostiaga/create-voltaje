@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "voltaje:block/panel_control"
+    },
+    "facing=east": {
+      "model": "voltaje:block/panel_control",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "voltaje:block/panel_control",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "voltaje:block/panel_control",
+      "y": 270
+    }
+  }
+}
