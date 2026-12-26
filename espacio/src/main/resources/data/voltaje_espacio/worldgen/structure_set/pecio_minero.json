@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "voltaje_espacio:pecio_minero",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 9,
+    "salt": 1801010101
+  }
+}

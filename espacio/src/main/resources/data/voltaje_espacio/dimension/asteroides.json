@@ -1,0 +1,57 @@
+{
+  "type": "voltaje_espacio:asteroides",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "voltaje_espacio:asteroides",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "voltaje_espacio:asteroides_carbono",
+          "parameters": {
+            "temperature": [
+              -2,
+              -0.5
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:asteroides_metal",
+          "parameters": {
+            "temperature": [
+              -0.5,
+              0.5
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:asteroides_hielo",
+          "parameters": {
+            "temperature": [
+              0.5,
+              2
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

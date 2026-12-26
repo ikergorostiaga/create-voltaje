@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:asteroides",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:nave_minera"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.nave_minera.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.nave_minera.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

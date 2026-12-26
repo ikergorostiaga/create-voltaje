@@ -7,7 +7,6 @@ import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.cohete.CoheteMarcianoEntity;
 import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.mundo.Astro;
-import com.voltaje.espacio.orbita.Orbita;
 import com.voltaje.espacio.red.Red;
 
 import net.minecraft.client.CameraType;
@@ -124,7 +123,7 @@ public final class CoheteCliente {
         double x = c.getX(), y = c.getY(), z = c.getZ();
         if (deVerdad)
             TemblorCliente.sumar(c.position().add(0, 5, 0), (c.estado() == CoheteLunarEntity.BAJANDO ? 0.35f : c.ticks < 100 || c.estado() == CoheteLunarEntity.CUENTA ? 1.1f : 0.5f) * p, 6, 40);
-        boolean vacio = Luna.es(l) || Orbita.es(l), polvo = Astro.sinAire(l);
+        boolean vacio = Luna.es(l) || Astro.gravedad(l) == 0, polvo = Astro.sinAire(l);
         double v = c.rapidez(), gordo = c instanceof CoheteMarcianoEntity ? 1.6 : c instanceof CoheteCargaEntity ? 0.7 : 1;
         for (int i = 0; i < 7 * p * gordo; i++) {
             double f = r.nextDouble();
@@ -134,7 +133,7 @@ public final class CoheteCliente {
                 l.addParticle(r.nextInt(3) == 0 ? ParticleTypes.CAMPFIRE_COSY_SMOKE : ParticleTypes.LARGE_SMOKE, true, x + r.nextGaussian() * 0.5 * gordo, y - 3 + f * v, z + r.nextGaussian() * 0.5 * gordo,
                         r.nextGaussian() * 0.04, -0.1, r.nextGaussian() * 0.04);
         }
-        if (Orbita.es(l))
+        if (Astro.gravedad(l) == 0)
             return;
         int suelo = l.getHeight(Heightmap.Types.MOTION_BLOCKING, c.getBlockX(), c.getBlockZ());
         double alto = y - suelo;
@@ -183,7 +182,7 @@ public final class CoheteCliente {
             y = c.getY();
             z = c.getZ();
             float p = CoheteRenderer.potencia(c, c.ticks);
-            volume = 0.01f + p * (Luna.es(c.level()) || Orbita.es(c.level()) ? 1.1f : 2.6f);
+            volume = 0.01f + p * (Luna.es(c.level()) || Astro.gravedad(c.level()) == 0 ? 1.1f : 2.6f);
             pitch = 0.75f + 0.3f * p;
         }
     }

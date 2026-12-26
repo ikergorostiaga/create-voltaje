@@ -1,6 +1,8 @@
 {
   "values": [
     "voltaje_espacio:mena_wolframio",
-    "voltaje_espacio:bloque_wolframio"
+    "voltaje_espacio:bloque_wolframio",
+    "voltaje_espacio:mena_iridio",
+    "voltaje_espacio:bloque_iridio"
   ]
 }

@@ -33,3 +33,6 @@ schedule function prueba:veintidos 5s
 execute in voltaje_espacio:europa run forceload add -64 -64 63 63
 scoreboard players set #salto prueba 0
 schedule function prueba:europa 9s
+# el cinturón de asteroides
+execute in voltaje_espacio:asteroides run forceload add -64 -64 63 63
+schedule function prueba:asteroides 10s

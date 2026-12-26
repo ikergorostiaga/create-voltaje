@@ -43,7 +43,7 @@ public class EspacioItems {
 
     public static final ItemEntry<CoheteLunarItem> COHETE_MARCIANO = VoltajeEspacio.REGISTRATE
             .item("cohete_marciano", p -> new CoheteLunarItem(p, EspacioRegistro.COHETE_MARCIANO, CoheteMarcianoEntity.CAPACIDAD,
-                    "Llega a la Luna, a Marte y a Europa: dentro se elige con izquierda y derecha", "Ida y vuelta: Marte, 30000 mB; Europa, 40000 mB. Cuatro plazas y bodega", "Agachado + clic derecho: bodega · Golpéalo para recogerlo"))
+                    "Llega a la Luna, a Marte, a los asteroides y a Europa: dentro se elige con izquierda y derecha", "Ida y vuelta: Marte, 30000 mB; Europa, 40000 mB. Cuatro plazas y bodega", "Agachado + clic derecho: bodega · Golpéalo para recogerlo"))
             .properties(p -> p.rarity(Rarity.EPIC))
             .register();
 
@@ -117,6 +117,16 @@ public class EspacioItems {
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_MEDUSA = huevo("medusa_europa", EspacioRegistro.MEDUSA, 0x9C6CE8, 0x7CF0FF);
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_RAPE = huevo("rape_abisal", EspacioRegistro.RAPE, 0x2A2230, 0xFFC75A);
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_LEVIATAN = huevo("leviatan", EspacioRegistro.LEVIATAN, 0x12304A, 0x2FE0E8);
+
+    // ---------------------------------------------------------------- lo de los asteroides
+
+    public static final ItemEntry<NaveMineraItem> NAVE_MINERA = VoltajeEspacio.REGISTRATE
+            .item("nave_minera", NaveMineraItem::new).properties(p -> p.rarity(Rarity.EPIC)).register();
+    public static final ItemEntry<Item> PLATINO_BRUTO = VoltajeEspacio.REGISTRATE.item("platino_bruto", Item::new).register();
+    public static final ItemEntry<Item> LINGOTE_PLATINO = VoltajeEspacio.REGISTRATE.item("lingote_platino", Item::new).register();
+    public static final ItemEntry<Item> IRIDIO_BRUTO = VoltajeEspacio.REGISTRATE.item("iridio_bruto", Item::new).properties(p -> p.rarity(Rarity.UNCOMMON).fireResistant()).register();
+    public static final ItemEntry<Item> LINGOTE_IRIDIO = VoltajeEspacio.REGISTRATE.item("lingote_iridio", Item::new).properties(p -> p.rarity(Rarity.UNCOMMON).fireResistant()).register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_DRON = huevo("dron_minero", EspacioRegistro.DRON_MINERO, 0xD9A21E, 0xE2382A);
 
     // ---------------------------------------------------------------- titanio y helio-3
 

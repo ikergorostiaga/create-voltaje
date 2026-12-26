@@ -389,12 +389,142 @@ def leviatan_carga():
     return fundido(np.tanh(lejos(x, 0.3, 4) * 0.9), 0.01, 0.6)
 
 
+def nave_minera():
+    """Los propulsores de iones de la nave: un zumbido eléctrico limpio, con un batido lento."""
+    def f(t):
+        n = len(t)
+        x = sum(np.sin(2 * np.pi * h * t + h) * a for h, a in ((62, 0.5), (124.6, 0.32), (187, 0.14), (311, 0.07), (623, 0.03)))
+        return np.tanh(x * (1 + 0.12 * np.sin(2 * np.pi * 1.5 * t)) + marron(n) * 0.45 + paso_alto(ruido(n), 7) * 0.05)
+    return en_bucle(f, 3)
+
+
+def laser_nave():
+    """El láser de picar: un chorro agudo y rasposo que tiembla, con la piedra saltando."""
+    def f(t):
+        n = len(t)
+        fase = 2 * np.pi * np.cumsum(420 + 9 * np.sin(2 * np.pi * 31 * t)) / SR
+        x = np.sin(fase + 1.8 * np.sin(fase * 2.003)) * 0.32 + np.sign(np.sin(fase * 0.25)) * 0.12 + np.sin(2 * np.pi * 1260 * t) * 0.05
+        x *= 0.8 + 0.2 * np.sin(2 * np.pi * 47 * t)
+        crep = (s.rng.uniform(0, 1, n) > 0.9975) * ruido(n) * 2.4
+        return np.tanh(x + np.convolve(crep, np.exp(-np.arange(260) / 45), mode='same') * 0.7 + marron(n) * 0.4)
+    return en_bucle(f, 2)
+
+
+def dron_rebelde():
+    """Un zumbido averiado: sube y baja a trompicones, y se le escapa un pitido."""
+    t = t_(1.5)
+    n = len(t)
+    tono = 150 + 40 * np.sin(2 * np.pi * 2.2 * t) + 26 * np.sign(np.sin(2 * np.pi * 7.3 * t))
+    fase = 2 * np.pi * np.cumsum(tono) / SR
+    x = np.tanh(np.sin(fase) * 1.4 + 0.5 * np.sin(fase * 3.02)) * 0.4 + paso_alto(ruido(n), 8) * 0.06
+    pip = (np.sin(2 * np.pi * 1480 * t) * (t > 0.62) * (t < 0.7) + np.sin(2 * np.pi * 1110 * t) * (t > 0.76) * (t < 0.9)) * 0.22
+    return fundido(x * np.clip(t * 5, 0, 1) + pip, 0.03, 0.4)
+
+
+def dron_apunta():
+    """Un segundo de aviso: pitidos que se juntan y un tono que sube."""
+    t = t_(1.25)
+    pasos = np.floor((t / 1.25) ** 1.7 * 11)
+    pip = np.sin(2 * np.pi * (900 + 60 * pasos) * t) * ((((t / 1.25) ** 1.7 * 11) % 1) < 0.45) * 0.3
+    sube = np.sin(2 * np.pi * np.cumsum(180 + 620 * (t / 1.25) ** 2.4) / SR) * 0.3 * (t / 1.25) ** 1.5
+    return fundido(np.tanh(pip + sube), 0.01, 0.03)
+
+
+def dron_dispara():
+    """El disparo: un latigazo que cae y el eco del metal."""
+    t = t_(0.8)
+    n = len(t)
+    fase = 2 * np.pi * np.cumsum(220 + 2600 * np.exp(-t * 17)) / SR
+    x = np.tanh(np.sin(fase + np.sin(fase * 0.5)) * 2) * np.exp(-t * 8) + ruido(n) * np.exp(-t * 38) * 0.8 + np.sin(2 * np.pi * 62 * t) * np.exp(-t * 9) * 0.6
+    return fundido(np.tanh(x), 0.001, 0.2)
+
+
+def terraformador():
+    """Un soplido enorme y hondo, como un fuelle, con un acorde que respira por debajo."""
+    def f(t):
+        n = len(t)
+        sopla = 0.5 + 0.5 * np.sin(2 * np.pi * 0.5 * t - 1)
+        x = paso_bajo(ruido(n), 9) * (0.35 + 0.9 * sopla) + marron(n) * 0.6
+        x += sum(np.sin(2 * np.pi * h * t) * a for h, a in ((55, 0.34), (82.5, 0.2), (110, 0.18), (164.5, 0.1), (220.5, 0.05))) * (0.7 + 0.3 * sopla)
+        return np.tanh(x * 0.8)
+    return en_bucle(f, 4)
+
+
+def portal_giro():
+    """El anillo de dentro girando: piedra y metal, muy pesado."""
+    def f(t):
+        n = len(t)
+        x = marron(n) * 1.1 * (1 + 0.5 * np.sin(2 * np.pi * 13 * t)) + paso_bajo(ruido(n), 14) * 0.5
+        clac = np.zeros(n)
+        for k in np.arange(0, len(t) / SR, 0.25):
+            i = int(k * SR)
+            m = min(n - i, 2600)
+            clac[i:i + m] += np.sin(2 * np.pi * 240 * t[:m]) * np.exp(-t[:m] * 60) * 0.35
+        return np.tanh(x + clac + np.sin(2 * np.pi * 73 * t) * 0.24)
+    return en_bucle(f, 2)
+
+
+def portal_cierre():
+    """Un cierre que encaja: el cerrojo, el golpe y una nota que se queda sonando."""
+    t = t_(1.6)
+    n = len(t)
+    x = ruido(n) * np.exp(-t * 55) * 0.9 + np.sin(2 * np.pi * (58 * t + 3 * (1 - np.exp(-t * 20)))) * np.exp(-t * 7)
+    d = np.clip(t - 0.16, 0, 9)
+    x += (t > 0.16) * (np.sin(2 * np.pi * 392 * d) + 0.6 * np.sin(2 * np.pi * 587.5 * d) + 0.3 * np.sin(2 * np.pi * 1176 * d)) * np.exp(-d * 3.6) * 0.32
+    x += (t > 0.16) * ruido(n) * np.exp(-d * 80) * 0.7
+    return fundido(np.tanh(x), 0.001, 0.4)
+
+
+def portal_abrir():
+    """El estallido: todo se recoge hacia dentro, sale el chorro como una ola, y se calma."""
+    t = t_(4.6)
+    n = len(t)
+    traga = np.clip(t / 0.7, 0, 1) ** 3 * (t < 0.7)
+    x = traga * (paso_alto(ruido(n), 5) * 0.4 + np.sin(2 * np.pi * np.cumsum(90 + 700 * np.clip(t / 0.7, 0, 1) ** 2) / SR) * 0.4)
+    d = np.clip(t - 0.7, 0, 9)
+    ola = (t > 0.7) * (paso_bajo(ruido(n), 6) * 1.5 * np.exp(-d * 1.5) + marron(n) * 1.5 * np.exp(-d * 1.2) + np.sin(2 * np.pi * (42 * d + 5 * (1 - np.exp(-d * 5)))) * np.exp(-d * 1.8))
+    agua = (t > 0.7) * sum(np.sin(2 * np.pi * np.cumsum(f * (1 + 0.05 * np.sin(2 * np.pi * r * t + f))) / SR) * a for f, r, a in ((311, 3.1, 0.16), (466, 2.3, 0.12), (622, 4.2, 0.07))) * np.exp(-d * 0.8)
+    return fundido(np.tanh(x + ola + agua), 0.02, 1.2)
+
+
+def portal():
+    """El portal abierto: agua que brilla, un acorde quieto que ondula."""
+    def f(t):
+        n = len(t)
+        x = sum(np.sin(2 * np.pi * h * t + 1.6 * np.sin(2 * np.pi * r * t + h)) * a for h, r, a in ((78, 0.5, 0.4), (117, 0.75, 0.26), (234.5, 1, 0.12), (351, 1.25, 0.07), (702, 1.5, 0.03)))
+        return np.tanh(x + paso_bajo(ruido(n), 16) * 0.5 * (1 + 0.4 * np.sin(2 * np.pi * 0.75 * t)))
+    return en_bucle(f, 4)
+
+
+def portal_pasar():
+    """Cruzarlo: un chapuzón que se estira hasta desaparecer."""
+    t = t_(1.7)
+    n = len(t)
+    fase = 2 * np.pi * np.cumsum(160 + 1500 * (t / 1.7) ** 2) / SR
+    x = paso_bajo(ruido(n), 5) * np.exp(-t * 5) * 1.3 + np.sin(fase + 2 * np.sin(fase * 0.51)) * 0.34 * np.clip(t * 6, 0, 1) * np.clip((1.6 - t) * 1.6, 0, 1)
+    x += paso_alto(ruido(n), 6) * 0.16 * np.clip(t, 0, 1) * np.clip((1.7 - t) * 2, 0, 1)
+    return fundido(np.tanh(x), 0.004, 0.35)
+
+
+def portal_cerrar():
+    """Se apaga de golpe: el acorde se cae y chisporrotea lo que queda."""
+    t = t_(1.5)
+    n = len(t)
+    fase = 2 * np.pi * np.cumsum(300 * np.exp(-t * 2.6) + 34) / SR
+    crep = (s.rng.uniform(0, 1, n) > 0.996) * ruido(n) * 2 * np.exp(-t * 2.6)
+    x = np.sin(fase + np.sin(fase * 2.01)) * np.exp(-t * 2.8) * 0.8 + ruido(n) * np.exp(-t * 26) * 0.7 + np.convolve(crep, np.exp(-np.arange(300) / 50), mode='same') * 0.5
+    return fundido(np.tanh(x), 0.002, 0.3)
+
+
 LISTA = {'despegue': (despegue, 96), 'motor_cohete': (motor_cohete, 80), 'aterrizaje': (aterrizaje, 48), 'cuenta_cohete': (cuenta_cohete, 32), 'aire': (aire, 16), 'poco_aire': (poco_aire, 16),
          'gravedad': (gravedad, 16), 'helio': (helio, 16), 'meteorito': (meteorito, 24), 'compuerta': (compuerta, 20), 'propulsor': (propulsor, 20), 'rover': (rover, 32),
          'viento_marte': (viento_marte, 16), 'selenita': (selenita, 16), 'selenita_dano': (selenita_dano, 16), 'reina_rugido': (reina_rugido, 64), 'escupir': (escupir, 20),
          'rayo_gravedad': (rayo_gravedad, 16), 'lanzar_gravedad': (lanzar_gravedad, 32),
          'geiser': (geiser, 48), 'batiscafo': (batiscafo, 24), 'sonar': (sonar, 48), 'arpon': (arpon, 24), 'calambre': (calambre, 24), 'rape': (rape, 20),
-         'leviatan': (leviatan, 128), 'leviatan_carga': (leviatan_carga, 96)}
+         'leviatan': (leviatan, 128), 'leviatan_carga': (leviatan_carga, 96),
+         'nave_minera': (nave_minera, 32), 'laser_nave': (laser_nave, 40), 'dron_rebelde': (dron_rebelde, 16), 'dron_apunta': (dron_apunta, 32), 'dron_dispara': (dron_dispara, 40),
+         'terraformador': (terraformador, 48), 'portal_giro': (portal_giro, 48), 'portal_cierre': (portal_cierre, 64), 'portal_abrir': (portal_abrir, 96), 'portal': (portal, 32),
+         'portal_pasar': (portal_pasar, 32), 'portal_cerrar': (portal_cerrar, 48)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

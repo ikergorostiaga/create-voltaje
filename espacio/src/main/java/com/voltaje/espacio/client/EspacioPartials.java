@@ -71,6 +71,14 @@ public class EspacioPartials {
     public static final PartialModel ARPON = parte("arpon");
     public static final PartialModel HIDROTERMAL_TURBINA = parte("generador_hidrotermal_turbina");
 
+    /** La nave minera, como el batiscafo: (8, -8, 8) es el suelo. Los motores, los láseres y el dron giran por (8, 8, 8). */
+    public static final PartialModel NAVE_MINERA = parte("nave_minera");
+    public static final PartialModel NAVE_MINERA_CRISTAL = parte("nave_minera_cristal");
+    public static final PartialModel NAVE_MINERA_MOTOR = parte("nave_minera_motor");
+    public static final PartialModel NAVE_MINERA_LASER = parte("nave_minera_laser");
+    public static final PartialModel DRON_MINERO = parte("dron_minero");
+    public static final PartialModel DRON_MINERO_BROCA = parte("dron_minero_broca");
+
     private static PartialModel parte(String nombre) {
         return PartialModel.of(VoltajeEspacio.rl("block/" + nombre));
     }

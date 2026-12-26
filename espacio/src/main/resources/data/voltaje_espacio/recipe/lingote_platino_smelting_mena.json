@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.5,
+  "ingredient": {
+    "tag": "c:ores/platinum"
+  },
+  "result": {
+    "id": "voltaje_espacio:lingote_platino"
+  }
+}

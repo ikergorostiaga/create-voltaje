@@ -5,6 +5,7 @@ import java.util.List;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
+import com.voltaje.espacio.asteroides.Asteroides;
 import com.voltaje.espacio.europa.Europa;
 import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.marte.Marte;
@@ -73,6 +74,8 @@ public final class EspacioClient {
             event.registerEntityRenderer(EspacioRegistro.REINA.get(), c -> new BichoRenderer<>(c, new ReinaModel(c.bakeLayer(ReinaModel.CAPA)), 1.7f, "reina_selenita"));
             event.registerEntityRenderer(EspacioRegistro.ACIDO.get(), AcidoRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.BATISCAFO.get(), BatiscafoRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.NAVE_MINERA.get(), NaveMineraRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.DRON_MINERO.get(), DronMineroRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.ARPON.get(), ArponRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.MEDUSA.get(), MedusaRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.RAPE.get(), c -> new BichoRenderer<>(c, new RapeModel(c.bakeLayer(RapeModel.CAPA)), 0.6f, "rape_abisal"));
@@ -98,6 +101,7 @@ public final class EspacioClient {
             event.register(Marte.MUNDO.location(), new CieloMarciano());
             event.register(Orbita.MUNDO.location(), new CieloOrbital());
             event.register(Europa.MUNDO.location(), new CieloEuropa());
+            event.register(Asteroides.MUNDO.location(), new CieloAsteroides());
         }
 
         @SubscribeEvent
@@ -118,6 +122,7 @@ public final class EspacioClient {
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("cohete"), CoheteCliente::dibujar);
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("rover"), RoverCliente::dibujar);
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("batiscafo"), BatiscafoCliente::dibujar);
+            event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("nave_minera"), NaveMineraCliente::dibujar);
         }
 
         /** Puesto, el traje se dibuja con su modelo 3D (menos los pantalones). */

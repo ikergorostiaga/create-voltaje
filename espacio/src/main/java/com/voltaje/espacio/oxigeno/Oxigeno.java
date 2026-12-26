@@ -3,6 +3,7 @@ package com.voltaje.espacio.oxigeno;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.Zonas;
+import com.voltaje.espacio.asteroides.NaveMineraEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.europa.BatiscafoEntity;
 import com.voltaje.espacio.mundo.Astro;
@@ -48,7 +49,8 @@ public final class Oxigeno {
 
     /** Si ahí donde tiene la cabeza le hace falta el aire del traje. */
     public static boolean loNecesita(LivingEntity v) {
-        if (v.getRootVehicle() instanceof CoheteLunarEntity || v.getRootVehicle() instanceof RoverEntity r && r.conAire() || v.getRootVehicle() instanceof BatiscafoEntity b && b.conAire())
+        if (v.getRootVehicle() instanceof CoheteLunarEntity || v.getRootVehicle() instanceof RoverEntity r && r.conAire() || v.getRootVehicle() instanceof BatiscafoEntity b && b.conAire()
+                || v.getRootVehicle() instanceof NaveMineraEntity n && n.conAire())
             return false;
         return !hayAire(v.level(), v.getEyePosition()) || v.isEyeInFluid(FluidTags.WATER);
     }

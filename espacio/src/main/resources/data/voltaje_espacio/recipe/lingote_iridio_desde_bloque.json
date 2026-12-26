@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "voltaje_espacio:bloque_iridio"
+    }
+  ],
+  "result": {
+    "id": "voltaje_espacio:lingote_iridio",
+    "count": 9
+  }
+}

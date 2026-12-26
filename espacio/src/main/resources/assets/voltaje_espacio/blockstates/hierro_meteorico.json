@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/hierro_meteorico",
+        "weight": 3
+      },
+      {
+        "model": "voltaje_espacio:block/hierro_meteorico",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/hierro_meteorico_1",
+        "weight": 2
+      },
+      {
+        "model": "voltaje_espacio:block/hierro_meteorico_1",
+        "weight": 2,
+        "y": 180
+      }
+    ]
+  }
+}

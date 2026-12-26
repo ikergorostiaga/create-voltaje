@@ -106,6 +106,20 @@ public class EspacioBlocks {
     public static final BlockEntry<PlantaAbisalBlock> CORAL = planta("coral_luminoso", MapColor.COLOR_PINK, false, 10, 10);
     public static final BlockEntry<PlantaAbisalBlock> ALGA = planta("alga_luminosa", MapColor.COLOR_CYAN, true, 6, 12);
 
+    // ---------------------------------------------------------------- los asteroides
+
+    /** De qué están hechos: los de carbono son oscuros, los de metal tienen vetas de hierro que brilla, y los de hielo son cometas viejos. */
+    public static final BlockEntry<Block> ROCA_ASTEROIDE = piedra("roca_asteroide", MapColor.COLOR_GRAY, 1.7f, 6);
+    public static final BlockEntry<Block> REGOLITO_ASTEROIDE = polvo("regolito_asteroide", MapColor.TERRACOTTA_GRAY);
+    public static final BlockEntry<Block> HIERRO_METEORICO = metal("hierro_meteorico", MapColor.METAL, 0);
+    public static final BlockEntry<Block> HIELO_COMETA = hielo("hielo_cometa", MapColor.ICE);
+    public static final BlockEntry<Block> MENA_PLATINO = piedra("mena_platino", MapColor.COLOR_GRAY, 4, 6);
+    public static final BlockEntry<Block> MENA_IRIDIO = VoltajeEspacio.REGISTRATE
+            .block("mena_iridio", Block::new)
+            .properties(p -> roca(p, MapColor.COLOR_GRAY, 5.5f, 12).lightLevel(st -> 3)).item().build().register();
+    public static final BlockEntry<Block> MENA_DIAMANTE = piedra("mena_diamante_asteroide", MapColor.COLOR_GRAY, 3.5f, 5);
+    public static final BlockEntry<Block> MENA_ORO = piedra("mena_oro_asteroide", MapColor.COLOR_GRAY, 3, 4);
+
     // ---------------------------------------------------------------- minerales
 
     public static final BlockEntry<Block> MENA_CRISTAL = VoltajeEspacio.REGISTRATE
@@ -137,6 +151,8 @@ public class EspacioBlocks {
 
     public static final BlockEntry<Block> BLOQUE_TITANIO = metal("bloque_titanio", MapColor.METAL, 0);
     public static final BlockEntry<Block> BLOQUE_WOLFRAMIO = metal("bloque_wolframio", MapColor.COLOR_GRAY, 0);
+    public static final BlockEntry<Block> BLOQUE_PLATINO = metal("bloque_platino", MapColor.METAL, 0);
+    public static final BlockEntry<Block> BLOQUE_IRIDIO = metal("bloque_iridio", MapColor.COLOR_LIGHT_BLUE, 0);
     public static final BlockEntry<Block> PANEL_BASE = metal("panel_base", MapColor.SNOW, 0);
     public static final BlockEntry<Block> LUZ_BASE = metal("luz_base", MapColor.SNOW, 15);
     public static final BlockEntry<TransparentBlock> CRISTAL_BASE = VoltajeEspacio.REGISTRATE

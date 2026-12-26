@@ -1,0 +1,63 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_espacio:block/roca_asteroide",
+        "weight": 4
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide",
+        "weight": 4,
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide",
+        "weight": 4,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide",
+        "weight": 4,
+        "y": 270
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide_1",
+        "weight": 3
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide_1",
+        "weight": 3,
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide_1",
+        "weight": 3,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide_1",
+        "weight": 3,
+        "y": 270
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide_2",
+        "weight": 2
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide_2",
+        "weight": 2,
+        "y": 90
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide_2",
+        "weight": 2,
+        "y": 180
+      },
+      {
+        "model": "voltaje_espacio:block/roca_asteroide_2",
+        "weight": 2,
+        "y": 270
+      }
+    ]
+  }
+}

@@ -7,6 +7,10 @@
     "voltaje_espacio:mena_olivino",
     "voltaje_espacio:torre_carga",
     "voltaje_espacio:mena_cristal_abisal",
-    "voltaje_espacio:fumarola"
+    "voltaje_espacio:fumarola",
+    "voltaje_espacio:mena_platino",
+    "voltaje_espacio:mena_diamante_asteroide",
+    "voltaje_espacio:mena_oro_asteroide",
+    "voltaje_espacio:bloque_platino"
   ]
 }

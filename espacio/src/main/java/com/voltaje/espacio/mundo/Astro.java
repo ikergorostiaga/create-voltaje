@@ -83,6 +83,12 @@ public enum Astro implements Ambiente.Mundo {
         return sol * (1 - 0.92f * TormentaMarciana.fuerza(level));
     }
 
+    /** En mitad del cinturón nunca se hace de noche. */
+    @Override
+    public boolean siempreDeDia() {
+        return this == ASTEROIDES;
+    }
+
     /** En la Luna no hay. En Marte el aire es tan fino que apenas empuja, menos en una tormenta. */
     @Override
     public float viento(Level level) {

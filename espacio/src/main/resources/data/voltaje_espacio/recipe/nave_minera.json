@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GOG",
+    "WSW",
+    "LBL"
+  ],
+  "key": {
+    "G": {
+      "item": "voltaje_espacio:cristal_base"
+    },
+    "O": {
+      "item": "voltaje_espacio:bombona_oxigeno"
+    },
+    "W": {
+      "item": "voltaje_espacio:bloque_titanio"
+    },
+    "S": {
+      "item": "voltaje:superordenador"
+    },
+    "L": {
+      "item": "voltaje:excavadora"
+    },
+    "B": {
+      "item": "voltaje:bateria_litio"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:nave_minera",
+    "count": 1
+  }
+}

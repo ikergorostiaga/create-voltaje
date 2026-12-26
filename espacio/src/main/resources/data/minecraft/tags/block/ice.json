@@ -1,6 +1,7 @@
 {
   "values": [
     "voltaje_espacio:hielo_europeo",
-    "voltaje_espacio:hielo_rojizo"
+    "voltaje_espacio:hielo_rojizo",
+    "voltaje_espacio:hielo_cometa"
   ]
 }

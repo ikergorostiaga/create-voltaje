@@ -51,6 +51,15 @@
     "voltaje_espacio:geiser",
     "voltaje_espacio:generador_hidrotermal",
     "voltaje_espacio:baliza_sonar",
-    "voltaje_espacio:lampara_abisal"
+    "voltaje_espacio:lampara_abisal",
+    "voltaje_espacio:roca_asteroide",
+    "voltaje_espacio:hierro_meteorico",
+    "voltaje_espacio:hielo_cometa",
+    "voltaje_espacio:bloque_platino",
+    "voltaje_espacio:bloque_iridio",
+    "voltaje_espacio:mena_platino",
+    "voltaje_espacio:mena_iridio",
+    "voltaje_espacio:mena_diamante_asteroide",
+    "voltaje_espacio:mena_oro_asteroide"
   ]
 }

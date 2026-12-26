@@ -24,6 +24,11 @@ public final class Ambiente {
         default float aire(Level level) {
             return viento(level) > 0 ? 1 : 0;
         }
+
+        /** Donde nunca se pone el sol, como en mitad del espacio. */
+        default boolean siempreDeDia() {
+            return false;
+        }
     }
 
     private static final Map<ResourceKey<Level>, Mundo> MUNDOS = new HashMap<>();
@@ -37,6 +42,9 @@ public final class Ambiente {
 
     /** Si es de día. Vale también en el juego del jugador, donde Level.isDay siempre dice que sí. */
     public static boolean deDia(Level level) {
+        Mundo m = MUNDOS.get(level.dimension());
+        if (m != null && m.siempreDeDia())
+            return true;
         return !level.dimensionType().hasFixedTime() && Mth.cos(level.getTimeOfDay(1) * Mth.TWO_PI) > 0.068f;
     }
 

@@ -1,0 +1,23 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "voltaje_espacio:roca_asteroide"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "voltaje_espacio:regolito_asteroide"
+    },
+    {
+      "chance": 0.1,
+      "id": "minecraft:iron_nugget",
+      "count": 2
+    },
+    {
+      "chance": 0.01,
+      "id": "voltaje_espacio:platino_bruto"
+    }
+  ]
+}

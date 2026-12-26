@@ -1,0 +1,41 @@
+{
+  "parent": "voltaje_espacio:asteroides",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:viga_estacion"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.pecio_minero.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.pecio_minero.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "voltaje_espacio:pecio_minero"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

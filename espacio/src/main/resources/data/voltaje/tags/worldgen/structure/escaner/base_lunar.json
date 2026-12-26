@@ -2,6 +2,7 @@
   "values": [
     "voltaje_espacio:base_lunar",
     "voltaje_espacio:colonia_marciana",
-    "voltaje_espacio:base_europa"
+    "voltaje_espacio:base_europa",
+    "voltaje_espacio:pecio_minero"
   ]
 }

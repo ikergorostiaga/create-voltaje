@@ -1,0 +1,9 @@
+{
+  "values": [
+    "voltaje_espacio:roca_asteroide",
+    "voltaje_espacio:regolito_asteroide",
+    "voltaje_espacio:hierro_meteorico",
+    "voltaje_espacio:hielo_cometa",
+    "minecraft:blue_ice"
+  ]
+}

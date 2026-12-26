@@ -1,6 +1,8 @@
 {
   "values": [
     "voltaje_espacio:bloque_titanio",
-    "voltaje_espacio:bloque_wolframio"
+    "voltaje_espacio:bloque_wolframio",
+    "voltaje_espacio:bloque_platino",
+    "voltaje_espacio:bloque_iridio"
   ]
 }

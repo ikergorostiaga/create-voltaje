@@ -84,7 +84,7 @@ public class GeneradorOxigenoBlockEntity extends AparatoDeSala {
 
     /** Los mB de agua que da ese hielo al derretirse, o 0 si no es hielo. */
     public static int derretir(ItemStack s) {
-        if (s.is(EspacioBlocks.HIELO_LUNAR.asItem()) || s.is(Items.ICE) || s.is(EspacioBlocks.HIELO_EUROPEO.asItem()) || s.is(EspacioBlocks.HIELO_ROJIZO.asItem()))
+        if (s.is(EspacioBlocks.HIELO_LUNAR.asItem()) || s.is(Items.ICE) || s.is(EspacioBlocks.HIELO_EUROPEO.asItem()) || s.is(EspacioBlocks.HIELO_ROJIZO.asItem()) || s.is(EspacioBlocks.HIELO_COMETA.asItem()))
             return 1_000;
         return s.is(Items.PACKED_ICE) ? 4_000 : s.is(Items.SNOW_BLOCK) || s.is(EspacioBlocks.ESCARCHA.asItem()) ? 250 : 0;
     }

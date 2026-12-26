@@ -1,6 +1,8 @@
 {
   "values": [
     "#c:ingots/titanium",
-    "#c:ingots/tungsten"
+    "#c:ingots/tungsten",
+    "#c:ingots/platinum",
+    "#c:ingots/iridium"
   ]
 }

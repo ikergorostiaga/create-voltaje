@@ -151,12 +151,12 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     if '/campana/' in f.replace(os.sep, '/'):
         continue  # las misiones nombran logros y otras misiones: las revisa /voltaje_campana revisar
     for n in re.findall(rf'"#?{MOD}:([a-z0-9_/]+)"', txt):
-        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'oxigeno', 'gasolina', 'propulsores', 'blindado', 'textures', 'suelo_europa', 'suelo'} and not n.startswith('textures'):
+        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'oxigeno', 'gasolina', 'propulsores', 'blindado', 'textures', 'suelo_europa', 'suelo_asteroides', 'suelo'} and not n.startswith('textures'):
             err(f'{rel} nombra {MOD}:{n}, que no existe')
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-NATURALES = {'corazon_leviatan', 'escama_abisal', 'escarcha_europea', 'esencia_luminosa', 'fumarola', 'geiser', 'mena_cristal_abisal', 'nodulo_metalico', 'roca_fumarola', 'sedimento_abisal',
+NATURALES = {'hierro_meteorico', 'hielo_cometa', 'mena_platino', 'mena_iridio', 'mena_diamante_asteroide', 'mena_oro_asteroide', 'platino_bruto', 'iridio_bruto', 'corazon_leviatan', 'escama_abisal', 'escarcha_europea', 'esencia_luminosa', 'fumarola', 'geiser', 'mena_cristal_abisal', 'nodulo_metalico', 'roca_fumarola', 'sedimento_abisal',
               'tridente_leviatan', 'resina_alienigena', 'bioluz', 'huevo_alienigena', 'capullo_real', 'corazon_reina', 'gelatina_lunar', 'quitina', 'regolito', 'regolito_oscuro', 'hielo_lunar', 'mena_titanio', 'mena_hierro_lunar', 'mena_litio_lunar', 'roca_helio', 'cristal_helio', 'roca_meteorito', 'helio3', 'arena_marciana', 'arena_marciana_oscura',
              'roca_marciana_clara', 'hielo_seco', 'mena_hematites', 'mena_wolframio', 'mena_olivino', 'wolframio_bruto', 'olivino'}
 for n in sorted((bloques | objetos) - con_receta - NATURALES):

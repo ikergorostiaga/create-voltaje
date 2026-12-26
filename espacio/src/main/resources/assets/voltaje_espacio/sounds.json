@@ -241,5 +241,113 @@
       }
     ],
     "subtitle": "subtitles.voltaje_espacio.leviatan_carga"
+  },
+  "nave_minera": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:nave_minera",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.nave_minera"
+  },
+  "laser_nave": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:laser_nave",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.laser_nave"
+  },
+  "dron_rebelde": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:dron_rebelde",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.dron_rebelde"
+  },
+  "dron_apunta": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:dron_apunta",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.dron_apunta"
+  },
+  "dron_dispara": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:dron_dispara",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.dron_dispara"
+  },
+  "terraformador": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:terraformador",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.terraformador"
+  },
+  "portal_giro": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:portal_giro",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.portal_giro"
+  },
+  "portal_cierre": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:portal_cierre",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.portal_cierre"
+  },
+  "portal_abrir": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:portal_abrir",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.portal_abrir"
+  },
+  "portal": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:portal",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.portal"
+  },
+  "portal_pasar": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:portal_pasar",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.portal_pasar"
+  },
+  "portal_cerrar": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:portal_cerrar",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.portal_cerrar"
   }
 }

@@ -1,5 +1,6 @@
 package com.voltaje.espacio.red;
 
+import com.voltaje.espacio.asteroides.NaveMineraEntity;
 import com.voltaje.espacio.Ajustable;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.carga.TorreCargaBlockEntity;
@@ -106,6 +107,17 @@ public final class Red {
         }
     }
 
+    /** El piloto de la nave minera aprieta o suelta los láseres. */
+    public record Gatillo(int cual, boolean si) implements CustomPacketPayload {
+        public static final Type<Gatillo> TYPE = new Type<>(VoltajeEspacio.rl("gatillo"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Gatillo> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Gatillo::cual, ByteBufCodecs.BOOL, Gatillo::si, Gatillo::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** Un empujón al vehículo que lleva este jugador: como lo mueve su juego, hay que mandárselo. */
     public record Empuja(Vec3 hacia) implements CustomPacketPayload {
         public static final Type<Empuja> TYPE = new Type<>(VoltajeEspacio.rl("empuja"));
@@ -122,12 +134,16 @@ public final class Red {
     }
 
     public static void registrar(RegisterPayloadHandlersEvent event) {
-        event.registrar("4").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar)
+        event.registrar("5").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar)
                 .playToServer(Despegue.TYPE, Despegue.CODEC, Red::despegar).playToServer(Nombre.TYPE, Nombre.CODEC, Red::nombrar)
                 .playToServer(Lanzar.TYPE, Lanzar.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> Agarre.lanzar((ServerPlayer) ctx.player())))
                 .playToServer(Batiscafo.TYPE, Batiscafo.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player().getVehicle() instanceof BatiscafoEntity b && b.getId() == msg.cual())
                         b.pedir((ServerPlayer) ctx.player(), msg.que(), msg.hacia());
+                }))
+                .playToServer(Gatillo.TYPE, Gatillo.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player().getVehicle() instanceof NaveMineraEntity n && n.getId() == msg.cual())
+                        n.disparar((ServerPlayer) ctx.player(), msg.si());
                 }))
                 .playToClient(Empuja.TYPE, Empuja.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player().getVehicle() != null)

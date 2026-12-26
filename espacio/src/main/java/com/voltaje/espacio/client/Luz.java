@@ -1,5 +1,7 @@
 package com.voltaje.espacio.client;
 
+import java.util.OptionalDouble;
+
 import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -27,6 +29,17 @@ final class Luz extends RenderStateShard {
                     .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
                     .setLightmapState(LIGHTMAP)
                     .setOverlayState(OVERLAY)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false));
+
+    /** Líneas que se ven a través de la roca: las del escáner de la nave minera. */
+    static final RenderType LINEAS = RenderType.create("voltaje_espacio_lineas", DefaultVertexFormat.POSITION_COLOR_NORMAL, VertexFormat.Mode.LINES, 1536,
+            RenderType.CompositeState.builder()
+                    .setShaderState(RENDERTYPE_LINES_SHADER)
+                    .setLineState(new LineStateShard(OptionalDouble.of(2.5)))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setDepthTestState(NO_DEPTH_TEST)
+                    .setCullState(NO_CULL)
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false));
 
