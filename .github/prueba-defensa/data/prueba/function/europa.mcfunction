@@ -228,5 +228,6 @@ execute unless score #q prueba matches 1 run say FALLO la baliza llama
 schedule function prueba:europa_vigila 5t
 schedule function prueba:europa_mirar 14s
 schedule function prueba:europa_presa 11s
-schedule function prueba:europa_caza 32s
-schedule function prueba:europa_fin 38s
+scoreboard players set #caza prueba 0
+schedule function prueba:europa_caza 52s
+schedule function prueba:europa_fin 58s

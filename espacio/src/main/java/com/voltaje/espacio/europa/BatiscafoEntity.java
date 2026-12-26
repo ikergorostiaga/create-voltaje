@@ -138,7 +138,7 @@ public class BatiscafoEntity extends Entity implements IEnergyStorage {
     public void golpear(float n) {
         if (level().isClientSide || roto())
             return;
-        setVida(getVida() - Math.max(1, Math.round(n * 0.8f)));
+        setVida(getVida() - Math.max(1, Math.round(n * 0.5f)));
         entityData.set(GOLPE, entityData.get(GOLPE) + 1);
         level().playSound(null, getX(), getY(), getZ(), roto() ? SoundEvents.GLASS_BREAK : SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.NEUTRAL, 1.2f, 0.7f);
         if (roto())
