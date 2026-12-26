@@ -186,7 +186,7 @@ def empaquetar(partes, W, H):
 CARAS = lambda w, h, d: {'arriba': (d, 0, w, d), 'abajo': (d + w, 0, w, d), 'der': (0, d, d, h), 'frente': (d, d, w, h), 'izq': (d + w, d, d, h), 'atras': (2 * d + w, d, w, h)}
 
 
-def pintar(partes, sitios, W, H, c):
+def pintar(partes, sitios, W, H, c, cara=cara):
     img, glow = np.zeros((H, W, 4), np.uint8), np.zeros((H, W, 4), np.uint8)
     for n, _, _, _, cs in partes:
         for i, caja in enumerate(cs):
@@ -205,10 +205,10 @@ def pintar(partes, sitios, W, H, c):
 num = lambda v: (str(int(v)) if float(v).is_integer() else f'{v:g}f')
 
 
-def java():
+def java(BICHOS=BICHOS, clase='MallasAlien', doc='Las formas de los selenitas. Este archivo lo escribe herramientas/texturas/bichos.py: los cambios, allí.'):
     s = ['package com.voltaje.espacio.client;', '', 'import net.minecraft.client.model.geom.PartPose;', 'import net.minecraft.client.model.geom.builders.CubeListBuilder;',
          'import net.minecraft.client.model.geom.builders.LayerDefinition;', 'import net.minecraft.client.model.geom.builders.MeshDefinition;', 'import net.minecraft.client.model.geom.builders.PartDefinition;', '',
-         '/** Las formas de los selenitas. Este archivo lo escribe herramientas/texturas/bichos.py: los cambios, allí. */', 'final class MallasAlien {', '', '    private MallasAlien() {', '    }']
+         f'/** {doc} */', f'final class {clase} {{', '', f'    private {clase}() {{', '    }']
     for que, (_, partes, W, H) in BICHOS.items():
         sitios = empaquetar(partes, W, H)
         s += ['', f'    static LayerDefinition {que}() {{', '        MeshDefinition malla = new MeshDefinition();', '        PartDefinition raiz = malla.getRoot();']
@@ -221,7 +221,7 @@ def java():
             pose = f'PartPose.offset({", ".join(map(num, p))})' if not any(g) else f'PartPose.offsetAndRotation({", ".join(map(num, p + g))})'
             s.append(f'        {f"PartDefinition {n} = " if n in padres else ""}{padre or "raiz"}.addOrReplaceChild("{n}", {l}, {pose});')
         s += [f'        return LayerDefinition.create(malla, {W}, {H});', '    }']
-    open(os.path.join(ESP, 'java', 'com', 'voltaje', 'espacio', 'client', 'MallasAlien.java'), 'w').write('\n'.join(s + ['}', '']))
+    open(os.path.join(ESP, 'java', 'com', 'voltaje', 'espacio', 'client', clase + '.java'), 'w').write('\n'.join(s + ['}', '']))
 
 
 # ------------------------------------------------------------ verlos sin abrir el juego
