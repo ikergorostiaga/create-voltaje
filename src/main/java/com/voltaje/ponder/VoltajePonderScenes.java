@@ -2026,7 +2026,7 @@ public class VoltajePonderScenes {
         }
         scene.idle(15);
         texto(scene, "También desmonta: con el botón Construir en Desmontar, quita el edificio del plano y guarda los bloques en los cofres", util.vector().topOf(base), true);
-        texto(scene, "Con Quitar lo que estorbe pican los bloques que haya en medio, pero nunca los cofres ni las máquinas", util.vector().topOf(base), false);
+        texto(scene, "Con Quitar estorbos pican los bloques que haya en medio, pero nunca los cofres ni las máquinas", util.vector().topOf(base), false);
     }
 
     /** Une los imanes del borde en un tubo, como hace el inyector al comprobar el anillo. */

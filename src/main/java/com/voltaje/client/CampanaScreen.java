@@ -177,7 +177,10 @@ public class CampanaScreen extends Screen {
         int bx = x + 76, bw = Math.max(40, w - 76 - 118);
         barra(g, bx, y + 8, bw, 6, total == 0 ? 0 : hechas / (float) total, CIAN);
         String s = hechas + "/" + total;
-        g.drawString(font, s, bx + bw / 2 - font.width(s) / 2, y + 7, 0xFFFFFFFF, true);
+        // con su fondo, que encima de la barra llena no se leía
+        int sx = bx + bw / 2 - font.width(s) / 2;
+        g.fill(sx - 5, y + 5, sx + font.width(s) + 4, y + 17, 0xFF252D38);
+        g.drawString(font, s, sx, y + 7, 0xFFFFFFFF, false);
         if (premios > 0)
             boton(g, x + w - 108, y + 4, 104, 13, "Recoger todo (" + premios + ")", ORO, mouseX, mouseY, () -> {
                 CampanaCliente.pulsar(CampanaPayload.Que.COBRAR_TODO, "", 0);

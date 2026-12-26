@@ -68,7 +68,8 @@ public class DronConstructorRenderer extends EntityRenderer<DronConstructorEntit
         ms.popPose();
         BlockPos p = d.rayo().orElse(null);
         if (p != null) {
-            Vec3 yo = d.getPosition(pt);
+            // con xOld y no con getPosition: en Ponder solo se guarda esa
+            Vec3 yo = new Vec3(Mth.lerp(pt, d.xOld, d.getX()), Mth.lerp(pt, d.yOld, d.getY()), Mth.lerp(pt, d.zOld, d.getZ()));
             rayo(ms, buffer, new Vec3(p.getX() + 0.5 - yo.x, p.getY() + 0.5 - yo.y, p.getZ() + 0.5 - yo.z), d.quita() ? 0xFF9A3C : 0x66E0FF, 0.75f + 0.25f * Mth.sin(t * 2.3f));
         }
         super.render(d, yaw, pt, ms, buffer, light);

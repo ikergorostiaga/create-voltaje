@@ -18,7 +18,7 @@ execute store result score plano prueba run voltaje_plano 484 -60 484 488 -57 48
 execute if score plano prueba matches 80..90 run say OK el plano copia el edificio entero
 execute unless score plano prueba matches 80..90 run say FALLO el plano copia el edificio entero
 scoreboard players get plano prueba
-# un bloque en medio: con "Quitar lo que estorbe" lo pica
+# un bloque en medio: con "Quitar estorbos" lo pica
 setblock 498 -60 484 gold_block
 data merge block 500 -60 490 {Marcha:1b,Limpia:1b}
 # otra gratis y girada

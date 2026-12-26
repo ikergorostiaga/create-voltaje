@@ -51,7 +51,7 @@ INGLES = {
         'On its screen you move it, rotate it and see the materials it needs. It takes them from the chests within 8 blocks',
         'Press Empezar and four drones come out and build it block by block. Each block uses 60 FE',
         'It also takes buildings down: switch the Construir button to Desmontar and it removes the building of the blueprint and stores the blocks in the chests',
-        'With "Quitar lo que estorbe" they dig out the blocks in the way, but never chests or machines']),
+        'With "Quitar estorbos" they dig out the blocks in the way, but never chests or machines']),
 }
 
 java = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'java', 'com', 'voltaje', 'ponder',

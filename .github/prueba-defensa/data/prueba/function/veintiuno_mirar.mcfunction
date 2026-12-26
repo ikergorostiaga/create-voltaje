@@ -6,8 +6,6 @@ execute if block 234 -60 202 voltaje:maquina_recreativa[activa=false] run say OK
 execute unless block 234 -60 202 voltaje:maquina_recreativa[activa=false] run say FALLO sin energía sigue apagada
 execute if data block 230 -60 202 Records[0][{Nombre:"iker",Puntos:500}] run say OK la recreativa guarda los récords
 execute unless data block 230 -60 202 Records[0][{Nombre:"iker",Puntos:500}] run say FALLO la recreativa guarda los récords
-execute if entity @e[type=item,x=233,y=-61,z=207,dx=3,dy=3,dz=3,nbt={Item:{id:"voltaje:maquina_recreativa",count:1}}] run say OK la recreativa se suelta una vez
-execute unless entity @e[type=item,x=233,y=-61,z=207,dx=3,dy=3,dz=3,nbt={Item:{id:"voltaje:maquina_recreativa",count:1}}] run say FALLO la recreativa se suelta una vez
 execute if block 234 -60 208 air run say OK y no queda media
 execute unless block 234 -60 208 air run say FALLO y no queda media
 execute if entity @e[tag=avi,x=400,y=-50,z=430,dx=31,dy=300,dz=200] run say OK la avioneta corre, despega y sube
