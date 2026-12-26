@@ -169,5 +169,77 @@
       }
     ],
     "subtitle": "subtitles.voltaje_espacio.lanzar_gravedad"
+  },
+  "geiser": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:geiser",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.geiser"
+  },
+  "batiscafo": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:batiscafo",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.batiscafo"
+  },
+  "sonar": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:sonar",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.sonar"
+  },
+  "arpon": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:arpon",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.arpon"
+  },
+  "calambre": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:calambre",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.calambre"
+  },
+  "rape": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:rape",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.rape"
+  },
+  "leviatan": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:leviatan",
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.leviatan"
+  },
+  "leviatan_carga": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:leviatan_carga",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.leviatan_carga"
   }
 }

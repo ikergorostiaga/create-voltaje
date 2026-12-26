@@ -330,3 +330,27 @@ capitulo('voltaje_espacio', 'marte', 90, 'Más allá', 'e.cohete_marciano', 'E06
     m('salto', 'Sin ascensor', 'm.feather', 4.5, 2.2, 'modulo', [('logro', 'e.salto_orbital', 'Salta de la estación a la Tierra')], [('m.elytra', 1)], 200,
       'Aléjate hacia abajo y la Tierra tirará de ti. Lleva algo para frenar.'),
 ])
+
+capitulo('voltaje_espacio', 'europa', 95, 'Bajo el hielo', 'e.batiscafo', '58C8F0',
+         'Una luna helada, un océano a oscuras y algo muy grande que vive en él.', [
+    m('europa', 'La luna de hielo', 'e.hielo_rojizo', 0, 0, 'marte', [('viajar', 'e.europa', 'Pisa Europa')], [('e.panel_base', 32), ('e.cristal_base', 32)], 250,
+      'Se llega con el cohete marciano: 20.000 mB la ida y otros tantos la vuelta. Júpiter llena medio cielo.', True),
+    m('geiser', 'Sin escaleras', 'e.geiser', 1.5, 1, 'europa', [('logro', 'e.geiser', 'Deja que te lance un géiser')], [('m.firework_rocket', 16)], 60,
+      'Están junto a las grietas rojizas. Cuando echan humo, colócate encima.'),
+    m('base_europa', 'Aquí también vivía alguien', 'e.ladrillos_europeos', 1.5, -1, 'europa', [('logro', 'e.base_europa', 'Encuentra una base abandonada')], [('e.lampara_abisal', 8), ('m.diamond', 4)], 120,
+      'Busca una caseta sobre el hielo: su pozo baja hasta el agua. Lee el diario.'),
+    m('batiscafo', 'Veinte mil leguas', 'e.batiscafo', 1.5, 0, 'europa', ['e.batiscafo', ('logro', 'e.batiscafo', 'Baja al océano en él')], [('e.lingote_titanio', 8)], 150,
+      'Lleva a dos con aire dentro, aguanta la presión y funde el hielo que le estorbe.', True),
+    m('fondo', 'Hay luz ahí abajo', 'e.coral_luminoso', 3, 0, 'batiscafo', [('logro', 'e.fondo', 'Llega al fondo del océano')], [('e.esencia_luminosa', 8)], 120,
+      'Bosques de algas, jardines de coral y campos de fumarolas. Casi todo brilla.'),
+    m('nodulos', 'Bolas de metal', 'e.nodulo_metalico', 3, 1, 'batiscafo', [('m.raw_iron', 32), ('e.titanio_bruto', 8)], [('e.lingote_wolframio', 4)], 80,
+      'En las llanuras de barro hay nódulos: al picarlos sueltan de todo.'),
+    m('cristal_abisal', 'Brilla en la roca', 'e.cristal_abisal', 4.5, 0, 'fondo', [('e.cristal_abisal', 8)], [('e.cristal_abisal', 4)], 80,
+      'Está en la roca del fondo y en las cuevas. Pide un pico de hierro.'),
+    m('hidrotermal', 'Agua caliente gratis', 'e.generador_hidrotermal', 4.5, 1, 'fondo', ['e.generador_hidrotermal'], [('v.cable_oro', 32)], 120,
+      'Encima de una fumarola da 800 FE/t para siempre. La fumarola no se puede mover.'),
+    m('visor', 'Ver a oscuras', 'e.visor_abisal', 6, 0, 'cristal_abisal', ['e.visor_abisal', 'e.arpon_electrico'], [('e.bombona_oxigeno', 2)], 120,
+      'Se monta en el casco espacial: ves a oscuras y aguantas cualquier presión.'),
+    m('leviatan', 'No estaba dormido', 'e.corazon_leviatan', 7.5, 0, 'visor', ['e.baliza_sonar', ('logro', 'e.leviatan', 'Vence al leviatán')], [('m.netherite_ingot', 3), ('m.trident', 1)], 500,
+      'Dale un cristal abisal a la baliza en mar abierto. Cuando abra la boca, apunta ahí.', True),
+])

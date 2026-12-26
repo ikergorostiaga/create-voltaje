@@ -1,0 +1,289 @@
+{
+ "orden": 95,
+ "titulo": "Bajo el hielo",
+ "texto": "Una luna helada, un océano a oscuras y algo muy grande que vive en él.",
+ "icono": "voltaje_espacio:batiscafo",
+ "color": "58C8F0",
+ "misiones": [
+  {
+   "id": "europa",
+   "titulo": "La luna de hielo",
+   "texto": "Se llega con el cohete marciano: 20.000 mB la ida y otros tantos la vuelta. Júpiter llena medio cielo.",
+   "icono": "voltaje_espacio:hielo_rojizo",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "marte"
+   ],
+   "tareas": [
+    {
+     "tipo": "viajar",
+     "id": "voltaje_espacio:europa",
+     "texto": "Pisa Europa"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:panel_base",
+     "cantidad": 32
+    },
+    {
+     "id": "voltaje_espacio:cristal_base",
+     "cantidad": 32
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "geiser",
+   "titulo": "Sin escaleras",
+   "texto": "Están junto a las grietas rojizas. Cuando echan humo, colócate encima.",
+   "icono": "voltaje_espacio:geiser",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "europa"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:geiser",
+     "texto": "Deja que te lance un géiser"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:firework_rocket",
+     "cantidad": 16
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "base_europa",
+   "titulo": "Aquí también vivía alguien",
+   "texto": "Busca una caseta sobre el hielo: su pozo baja hasta el agua. Lee el diario.",
+   "icono": "voltaje_espacio:ladrillos_europeos",
+   "x": 1.5,
+   "y": -1,
+   "requiere": [
+    "europa"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:base_europa",
+     "texto": "Encuentra una base abandonada"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lampara_abisal",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 4
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "batiscafo",
+   "titulo": "Veinte mil leguas",
+   "texto": "Lleva a dos con aire dentro, aguanta la presión y funde el hielo que le estorbe.",
+   "icono": "voltaje_espacio:batiscafo",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "europa"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:batiscafo"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:batiscafo",
+     "texto": "Baja al océano en él"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lingote_titanio",
+     "cantidad": 8
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "fondo",
+   "titulo": "Hay luz ahí abajo",
+   "texto": "Bosques de algas, jardines de coral y campos de fumarolas. Casi todo brilla.",
+   "icono": "voltaje_espacio:coral_luminoso",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "batiscafo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:fondo",
+     "texto": "Llega al fondo del océano"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:esencia_luminosa",
+     "cantidad": 8
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "nodulos",
+   "titulo": "Bolas de metal",
+   "texto": "En las llanuras de barro hay nódulos: al picarlos sueltan de todo.",
+   "icono": "voltaje_espacio:nodulo_metalico",
+   "x": 3,
+   "y": 1,
+   "requiere": [
+    "batiscafo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "minecraft:raw_iron",
+     "cantidad": 32
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:titanio_bruto",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lingote_wolframio",
+     "cantidad": 4
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "cristal_abisal",
+   "titulo": "Brilla en la roca",
+   "texto": "Está en la roca del fondo y en las cuevas. Pide un pico de hierro.",
+   "icono": "voltaje_espacio:cristal_abisal",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "fondo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:cristal_abisal",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:cristal_abisal",
+     "cantidad": 4
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "hidrotermal",
+   "titulo": "Agua caliente gratis",
+   "texto": "Encima de una fumarola da 800 FE/t para siempre. La fumarola no se puede mover.",
+   "icono": "voltaje_espacio:generador_hidrotermal",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "fondo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:generador_hidrotermal"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:cable_oro",
+     "cantidad": 32
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "visor",
+   "titulo": "Ver a oscuras",
+   "texto": "Se monta en el casco espacial: ves a oscuras y aguantas cualquier presión.",
+   "icono": "voltaje_espacio:visor_abisal",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "cristal_abisal"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:visor_abisal"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:arpon_electrico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:bombona_oxigeno",
+     "cantidad": 2
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "leviatan",
+   "titulo": "No estaba dormido",
+   "texto": "Dale un cristal abisal a la baliza en mar abierto. Cuando abra la boca, apunta ahí.",
+   "icono": "voltaje_espacio:corazon_leviatan",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "visor"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:baliza_sonar"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:leviatan",
+     "texto": "Vence al leviatán"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 3
+    },
+    {
+     "id": "minecraft:trident",
+     "cantidad": 1
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  }
+ ]
+}

@@ -3,6 +3,7 @@
     "voltaje_espacio:mena_hierro_lunar",
     "voltaje_espacio:mena_litio_lunar",
     "voltaje_espacio:roca_helio",
-    "voltaje_espacio:mena_hematites"
+    "voltaje_espacio:mena_hematites",
+    "voltaje_espacio:nodulo_metalico"
   ]
 }

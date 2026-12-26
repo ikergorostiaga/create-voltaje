@@ -5,6 +5,8 @@
     "voltaje_espacio:bloque_titanio",
     "voltaje_espacio:cristal_helio",
     "voltaje_espacio:mena_olivino",
-    "voltaje_espacio:torre_carga"
+    "voltaje_espacio:torre_carga",
+    "voltaje_espacio:mena_cristal_abisal",
+    "voltaje_espacio:fumarola"
   ]
 }

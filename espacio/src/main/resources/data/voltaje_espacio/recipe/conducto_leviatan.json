@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EEE",
+    "ECE",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "voltaje_espacio:escama_abisal"
+    },
+    "C": {
+      "item": "voltaje_espacio:corazon_leviatan"
+    }
+  },
+  "result": {
+    "id": "minecraft:conduit",
+    "count": 1
+  }
+}

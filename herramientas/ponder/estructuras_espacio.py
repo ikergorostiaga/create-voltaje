@@ -89,4 +89,16 @@ e10.build('estacion', 10, b, 11)
 nido = {(x, 0, z): e('resina_alienigena' if (x * 7 + z * 5) % 11 else 'bioluz') for x in range(5) for z in range(5)}
 nido.update({(4, 1, 3): e('huevo_alienigena'), (3, 1, 4): e('huevo_alienigena'), (0, 1, 4): e('bloque_quitina'), (0, 2, 4): e('bloque_quitina'), (4, 1, 4): e('resina_alienigena'), (4, 2, 4): e('bioluz')})
 e10.build('selenitas', 7, {**nido, **AIRE(7)})
+# Europa: el hielo con su grieta y un géiser; el fondo para el batiscafo, la fumarola con lo que crece alrededor, y el barro para los bichos
+raja = {(0, 2), (1, 2), (2, 2), (2, 1), (3, 1), (4, 0), (4, 1)}
+HELADO = {(x, 0, z): e('hielo_rojizo' if (x, z) in raja else 'escarcha_europea' if (x * 7 + z * 5) % 9 < 6 else 'hielo_europeo') for x in range(5) for z in range(5)}
+planta = lambda n, punta=True: e(n, waterlogged='false', punta='true' if punta else 'false')
+e10.build('europa', 8, {**HELADO, (2, 1, 2): e('geiser'), (4, 1, 4): e('hielo_europeo'), (3, 1, 4): e('hielo_europeo'), (4, 2, 4): e('escarcha_europea'), (4, 1, 3): e('escarcha_europea'), (0, 1, 4): e('escarcha_europea'), **AIRE(8)})
+BARRO = {(x, 0, z): e('sedimento_abisal' if (x * 7 + z * 5) % 8 else 'roca_europea') for x in range(5) for z in range(5)}
+e10.build('batiscafo', 7, {**BARRO, (2, 1, 2): e('fumarola'), (0, 1, 4): planta('alga_luminosa', False), (0, 2, 4): planta('alga_luminosa', False), (0, 3, 4): planta('alga_luminosa'), (4, 1, 4): planta('coral_luminoso'),
+                          (4, 1, 0): planta('coral_luminoso'), (0, 1, 1): planta('gusano_tubo'), **AIRE(7)})
+e10.build('generador_hidrotermal', 6, {**BARRO, (2, 1, 2): e('roca_fumarola'), (2, 2, 2): e('fumarola'), (3, 1, 2): e('roca_fumarola'), (2, 1, 3): e('roca_fumarola'), (1, 1, 3): planta('gusano_tubo'), (3, 1, 1): planta('gusano_tubo'),
+                                      (0, 1, 2): planta('gusano_tubo', False), (0, 2, 2): planta('gusano_tubo'), (1, 1, 1): e('nodulo_metalico'), (4, 1, 3): e('mena_cristal_abisal'), (4, 1, 4): e('roca_europea'), (3, 1, 4): e('roca_europea'),
+                                      (4, 2, 4): e('mena_cristal_abisal'), (0, 1, 4): planta('coral_luminoso'), **AIRE(6)})
+e10.build('oceano_europa', 6, {**BARRO, (0, 1, 4): planta('alga_luminosa', False), (0, 2, 4): planta('alga_luminosa', False), (0, 3, 4): planta('alga_luminosa'), (4, 1, 4): planta('coral_luminoso'), (4, 1, 2): planta('coral_luminoso'), **AIRE(6)})
 print('hecho')

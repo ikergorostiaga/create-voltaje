@@ -36,6 +36,7 @@ public class FondoEuropaFeature extends Feature<NoneFeatureConfiguration> {
         int x0 = o.getX() & ~15, z0 = o.getZ() & ~15;
         double que = QUE.getValue(x0 * 0.0075, z0 * 0.0075);
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        barro(level, r, x0, z0, que < -0.45);
         // las fumarolas van por el lado más bajo del ruido, y siempre en grupo
         if (que < -0.45)
             for (int i = 0; i < 1 + r.nextInt(3); i++)
@@ -65,6 +66,30 @@ public class FondoEuropaFeature extends Feature<NoneFeatureConfiguration> {
                 pila(level, r, p, EspacioBlocks.CORAL.getDefaultState(), 1);
         }
         return true;
+    }
+
+    /** El barro del fondo: más hondo en lo llano, y nada en las cuestas, donde se ve la roca. En los campos de fumarolas hay piedra tostada. */
+    private static void barro(WorldGenLevel level, RandomSource r, int x0, int z0, boolean caliente) {
+        int[] alto = new int[256];
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < 256; i++)
+            alto[i] = suelo(level, p.set(x0 + (i >> 4), 0, z0 + (i & 15))) ? p.getY() - 1 : -1;
+        for (int i = 0; i < 256; i++) {
+            int x = i >> 4, z = i & 15, y = alto[i];
+            if (y < 0)
+                continue;
+            int cuesta = 0;
+            for (int j : new int[] { x > 0 ? i - 16 : i, x < 15 ? i + 16 : i, z > 0 ? i - 1 : i, z < 15 ? i + 1 : i })
+                if (alto[j] >= 0)
+                    cuesta = Math.max(cuesta, Math.abs(alto[j] - y));
+            double mancha = CLAROS.getValue((x0 + x) * 0.045 + 300, (z0 + z) * 0.045);
+            if (cuesta > 1 || cuesta == 1 && mancha > 0.35)
+                continue;
+            BlockState st = caliente && mancha > -0.1 ? EspacioBlocks.ROCA_FUMAROLA.getDefaultState() : EspacioBlocks.SEDIMENTO.getDefaultState();
+            for (int k = 0; k < 2 + (mancha < 0 ? 1 : 0); k++)
+                if (level.getBlockState(p.set(x0 + x, y - k, z0 + z)).is(EspacioBlocks.ROCA_EUROPEA.get()))
+                    level.setBlock(p, caliente && k == 0 && r.nextInt(38) == 0 ? Blocks.MAGMA_BLOCK.defaultBlockState() : st, 2);
+        }
     }
 
     /** Baja p hasta el primer hueco con agua encima del fondo. Dice si lo hay. */

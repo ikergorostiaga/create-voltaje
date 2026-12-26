@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CXC",
+    "CEC"
+  ],
+  "key": {
+    "C": {
+      "item": "voltaje_espacio:cristal_abisal"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "E": {
+      "item": "voltaje_espacio:esencia_luminosa"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:visor_abisal",
+    "count": 1
+  }
+}

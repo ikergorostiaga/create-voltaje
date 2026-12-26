@@ -267,10 +267,134 @@ def lanzar_gravedad():
     return fundido(np.tanh((carga + golpe + aire_ + cola) * 1.3), 0.004, 0.25)
 
 
+def burbujas(n, cuantas, a, b, vol=0.3):
+    """Burbujas que suben: cada una es una nota cortísima que se va hacia agudo."""
+    x = np.zeros(n)
+    for _ in range(cuantas):
+        c = t_(s.rng.uniform(0.03, 0.1))
+        i = int(s.rng.uniform(0, 1) * max(1, n - len(c) - 1))
+        f = s.rng.uniform(a, b)
+        x[i:i + len(c)] += np.sin(2 * np.pi * np.cumsum(f * (1 + c * 7)) / SR) * np.sin(np.pi * c / c[-1]) ** 2 * vol * s.rng.uniform(0.3, 1)
+    return x
+
+
+def geiser():
+    """El hielo que cruje, el reventón y la columna de vapor que se va apagando."""
+    t = t_(5.2)
+    n = len(t)
+    x = np.zeros(n)
+    for c, f, a in ((0.02, 900, 0.5), (0.2, 640, 0.6), (0.33, 1240, 0.4), (0.45, 520, 0.8)):
+        i = int(c * SR)
+        u = t[:n - i]
+        x[i:] += (paso_alto(ruido(n - i), 5) * np.exp(-u * 70) + np.sin(2 * np.pi * f * u * (1 - 0.3 * u)) * np.exp(-u * 26) * 0.4) * a
+    u = np.clip(t - 0.55, 0, 9)
+    e = (t > 0.55) * np.minimum(1, u * 9) * np.exp(-np.clip(u - 2.2, 0, 9) * 1.5)
+    x += np.sin(2 * np.pi * (36 * u + 2.6 * (1 - np.exp(-u * 9)))) * np.exp(-u * 3) * (t > 0.55) * 1.2
+    x += (paso_bajo(ruido(n), 5) * 0.8 + paso_alto(ruido(n), 7) * 0.5 + marron(n) * 0.7) * e * (0.85 + 0.15 * np.sin(2 * np.pi * 7 * t))
+    return fundido(np.tanh(x * 1.1), 0.002, 0.8)
+
+
+def batiscafo():
+    """Dentro del batiscafo, en bucle: los motores, el agua que corre por el casco y alguna burbuja."""
+    def f(t):
+        n = len(t)
+        x = sum(np.sin(2 * np.pi * g * t + 0.7 * np.sin(2 * np.pi * v * t)) * a for g, v, a in ((68, 0.5, 0.55), (136, 1, 0.26), (204.5, 0.5, 0.13), (408, 1.5, 0.05)))
+        agua = paso_bajo(ruido(n), 26) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.5 * t))
+        return np.tanh(x + agua * 0.9 + burbujas(n, int(9 * t[-1]), 260, 620, 0.12))
+    return en_bucle(f, 4, 1)
+
+
+def sonar():
+    """El «ping» de los submarinos, con el eco que vuelve del fondo."""
+    t = t_(3.2)
+    n = len(t)
+    f = 1046 - 14 * np.clip(t, 0, 0.3)
+    nota = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(2 * np.pi * np.cumsum(f * 2.004) / SR)) * np.minimum(1, t * 160) * np.exp(-t * 3.4) * 0.6
+    x = nota.copy()
+    for cuando, a, k in ((0.62, 0.3, 6), (1.18, 0.16, 12), (1.66, 0.09, 20)):
+        i = int(cuando * SR)
+        x[i:] += paso_bajo(nota[:n - i], k) * a * 2
+    return fundido(x + paso_bajo(ruido(n), 50) * 0.12 * np.exp(-t * 1.4), 0.002, 0.6)
+
+
+def arpon():
+    """El muelle que se suelta, el chorro de aire y el hierro que sale."""
+    t = t_(0.8)
+    n = len(t)
+    x = np.sin(2 * np.pi * np.cumsum(90 + 420 * np.exp(-t * 26)) / SR) * np.exp(-t * 11) * 0.9
+    x += paso_alto(ruido(n), 6) * 0.6 * np.exp(-t * 14) + paso_bajo(ruido(n), 5) * 0.6 * np.exp(-t * 8) * np.minimum(1, t * 60)
+    for f, a in ((1310, 0.18), (2090, 0.12), (3170, 0.07)):
+        x += np.sin(2 * np.pi * f * t) * np.exp(-t * 12) * a
+    return fundido(np.tanh(x * 1.2 + burbujas(n, 16, 380, 900, 0.16)), 0.001, 0.15)
+
+
+def calambre():
+    """La descarga del arpón: un latigazo eléctrico y las chispas que quedan."""
+    t = t_(0.9)
+    n = len(t)
+    red = np.sign(np.sin(2 * np.pi * 100 * t)) * 0.5 + np.sin(2 * np.pi * 50 * t)
+    roto = np.clip(paso_bajo(np.abs(ruido(n)), 90) * 2.6 - 0.6, 0, 1.4)
+    x = (red * 0.45 + paso_alto(ruido(n), 4) * 0.75) * roto * np.exp(-t * 4.6)
+    chisp = (s.rng.uniform(0, 1, n) > 0.9984) * ruido(n) * 2.2
+    x += np.convolve(chisp, np.exp(-np.arange(150) / 26), mode='same') * np.exp(-t * 2.2)
+    x += paso_alto(ruido(n), 5) * np.exp(-t * 60) * 0.9
+    return fundido(np.tanh(x * 1.3), 0.001, 0.2)
+
+
+def rape():
+    """Un gruñido de tripas bajo el agua, con burbujas."""
+    t = t_(1.3)
+    n = len(t)
+    f = 74 + 30 * np.sin(np.pi * np.clip(t / 1.1, 0, 1)) + 7 * np.sin(2 * np.pi * 17 * t)
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(fase + 2.8 * np.sin(fase * 0.5) + 0.7 * np.sin(fase * 3)) * np.sin(np.pi * np.clip(t / 1.25, 0, 1)) ** 0.8
+    x = paso_bajo(x, 12) * 1.2 + paso_bajo(ruido(n), 30) * 0.6 * np.sin(np.pi * np.clip(t / 1.2, 0, 1))
+    return fundido(np.tanh(x * 1.4) + burbujas(n, 14, 190, 480, 0.24), 0.02, 0.2)
+
+
+def lejos(x, cuanto=0.42, veces=5, apagado=9):
+    """El eco del océano: varias vueltas, cada una más apagada."""
+    n, y = len(x), x.copy()
+    for k in range(1, veces + 1):
+        i = int(cuanto * k * (1 + 0.07 * k) * SR)
+        if i < n:
+            y[i:] += paso_bajo(x[:n - i], apagado * k) * 0.62 ** k * 1.3
+    return y
+
+
+def leviatan():
+    """Un canto de ballena enorme y triste, que se retuerce al final."""
+    t = t_(6.4)
+    n = len(t)
+    e = np.minimum(1, t * 1.6) * np.clip((3.9 - t) / 1.3, 0, 1)
+    tono = 96 + 64 * np.sin(np.pi * np.clip(t / 2.1, 0, 1)) ** 2 - 38 * np.clip(t - 2, 0, 1.6) + 5 * np.sin(2 * np.pi * 4.6 * t)
+    fase = 2 * np.pi * np.cumsum(tono) / SR
+    x = np.sin(fase + 1.2 * np.sin(fase * 0.5)) * 0.75 + np.sin(fase * 2.01 + 0.8 * np.sin(fase)) * 0.3 + np.sin(fase * 4.98) * 0.07
+    x += np.sin(2 * np.pi * 31 * t + 2 * np.sin(2 * np.pi * 0.7 * t)) * 0.5
+    x += paso_bajo(ruido(n), 24) * 0.5
+    return fundido(np.tanh(lejos(x * e) * 0.95), 0.05, 0.9)
+
+
+def leviatan_carga():
+    """El rugido con el que embiste: corto, sucio y con toda el agua que empuja."""
+    t = t_(3)
+    n = len(t)
+    e = np.minimum(1, t * 9) * np.clip((2 - t) / 1.2, 0, 1) ** 1.1
+    x = np.zeros(n)
+    for f, a in ((47, 0.8), (71.5, 0.6), (118, 0.4), (236, 0.14)):
+        fase = 2 * np.pi * np.cumsum(f * (1.25 - 0.3 * np.clip(t, 0, 2)) * (1 + 0.03 * np.sin(2 * np.pi * 19 * t + f))) / SR
+        x += np.sin(fase + 2.4 * np.sin(fase * 0.5) * (0.6 + 0.4 * np.sin(2 * np.pi * 27 * t))) * a
+    x = np.tanh((x + marron(n) * 0.9) * 1.7) * e
+    x += paso_bajo(ruido(n), 7) * 1.1 * np.minimum(1, t * 2) * np.clip((2.4 - t) / 1.6, 0, 1)
+    return fundido(np.tanh(lejos(x, 0.3, 4) * 0.9), 0.01, 0.6)
+
+
 LISTA = {'despegue': (despegue, 96), 'motor_cohete': (motor_cohete, 80), 'aterrizaje': (aterrizaje, 48), 'cuenta_cohete': (cuenta_cohete, 32), 'aire': (aire, 16), 'poco_aire': (poco_aire, 16),
          'gravedad': (gravedad, 16), 'helio': (helio, 16), 'meteorito': (meteorito, 24), 'compuerta': (compuerta, 20), 'propulsor': (propulsor, 20), 'rover': (rover, 32),
          'viento_marte': (viento_marte, 16), 'selenita': (selenita, 16), 'selenita_dano': (selenita_dano, 16), 'reina_rugido': (reina_rugido, 64), 'escupir': (escupir, 20),
-         'rayo_gravedad': (rayo_gravedad, 16), 'lanzar_gravedad': (lanzar_gravedad, 32)}
+         'rayo_gravedad': (rayo_gravedad, 16), 'lanzar_gravedad': (lanzar_gravedad, 32),
+         'geiser': (geiser, 48), 'batiscafo': (batiscafo, 24), 'sonar': (sonar, 48), 'arpon': (arpon, 24), 'calambre': (calambre, 24), 'rape': (rape, 20),
+         'leviatan': (leviatan, 128), 'leviatan_carga': (leviatan_carga, 96)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

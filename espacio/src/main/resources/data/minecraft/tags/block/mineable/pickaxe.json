@@ -37,6 +37,20 @@
     "voltaje_espacio:puerto_acoplamiento",
     "voltaje_espacio:hielo_lunar",
     "voltaje_espacio:hielo_seco",
-    "voltaje_espacio:bloque_quitina"
+    "voltaje_espacio:bloque_quitina",
+    "voltaje_espacio:roca_europea",
+    "voltaje_espacio:ladrillos_europeos",
+    "voltaje_espacio:escaleras_ladrillos_europeos",
+    "voltaje_espacio:losa_ladrillos_europeos",
+    "voltaje_espacio:nodulo_metalico",
+    "voltaje_espacio:roca_fumarola",
+    "voltaje_espacio:fumarola",
+    "voltaje_espacio:mena_cristal_abisal",
+    "voltaje_espacio:hielo_europeo",
+    "voltaje_espacio:hielo_rojizo",
+    "voltaje_espacio:geiser",
+    "voltaje_espacio:generador_hidrotermal",
+    "voltaje_espacio:baliza_sonar",
+    "voltaje_espacio:lampara_abisal"
   ]
 }

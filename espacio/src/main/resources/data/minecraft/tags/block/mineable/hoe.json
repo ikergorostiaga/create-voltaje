@@ -3,6 +3,9 @@
     "voltaje_espacio:resina_alienigena",
     "voltaje_espacio:bioluz",
     "voltaje_espacio:huevo_alienigena",
-    "voltaje_espacio:capullo_real"
+    "voltaje_espacio:capullo_real",
+    "voltaje_espacio:gusano_tubo",
+    "voltaje_espacio:coral_luminoso",
+    "voltaje_espacio:alga_luminosa"
   ]
 }

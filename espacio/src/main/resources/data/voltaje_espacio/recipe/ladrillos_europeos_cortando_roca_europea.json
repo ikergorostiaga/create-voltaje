@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "voltaje_espacio:roca_europea"
+  },
+  "result": {
+    "id": "voltaje_espacio:ladrillos_europeos",
+    "count": 1
+  }
+}

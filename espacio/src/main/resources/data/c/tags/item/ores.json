@@ -5,6 +5,7 @@
     "voltaje_espacio:mena_litio_lunar",
     "voltaje_espacio:mena_hematites",
     "voltaje_espacio:mena_wolframio",
-    "voltaje_espacio:mena_olivino"
+    "voltaje_espacio:mena_olivino",
+    "voltaje_espacio:mena_cristal_abisal"
   ]
 }

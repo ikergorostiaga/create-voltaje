@@ -36,6 +36,14 @@ public class EspacioPonderPlugin implements PonderPlugin {
                 .addStoryBoard("selenitas", EspacioPonderScenes::selenitas);
         h.forComponents(EspacioItems.PISTOLA_GRAVEDAD, EspacioItems.CORAZON)
                 .addStoryBoard("traje_espacial", EspacioPonderScenes::pistola);
+        h.forComponents(EspacioItems.BATISCAFO, EspacioItems.COHETE_MARCIANO, EspacioBlocks.HIELO_EUROPEO, EspacioBlocks.HIELO_ROJIZO, EspacioBlocks.ESCARCHA, EspacioBlocks.GEISER)
+                .addStoryBoard("europa", EspacioPonderScenes::europa);
+        h.forComponents(EspacioItems.BATISCAFO)
+                .addStoryBoard("batiscafo", EspacioPonderScenes::batiscafo);
+        h.forComponents(EspacioBlocks.GENERADOR_HIDROTERMAL, EspacioBlocks.FUMAROLA, EspacioBlocks.ROCA_FUMAROLA, EspacioBlocks.NODULO, EspacioBlocks.MENA_CRISTAL, EspacioItems.CRISTAL_ABISAL, EspacioBlocks.SEDIMENTO,
+                EspacioBlocks.GUSANO_TUBO, EspacioBlocks.CORAL, EspacioBlocks.ALGA).addStoryBoard("generador_hidrotermal", EspacioPonderScenes::hidrotermal);
+        h.forComponents(EspacioBlocks.BALIZA_SONAR, EspacioItems.VISOR, EspacioItems.ARPON, EspacioItems.ESENCIA, EspacioItems.TRIDENTE, EspacioItems.ESCAMA, EspacioItems.CORAZON_LEVIATAN)
+                .addStoryBoard("oceano_europa", EspacioPonderScenes::oceano);
         h.forComponents(EspacioItems.ROVER)
                 .addStoryBoard("rover", EspacioPonderScenes::rover);
         h.forComponents(EspacioBlocks.COMPUERTA)

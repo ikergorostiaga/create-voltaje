@@ -29,3 +29,7 @@ schedule function prueba:veintiuno 4s
 # lo de Voltaje 0.22: la campaña y los drones constructores
 forceload add 480 480 527 527
 schedule function prueba:veintidos 5s
+# Europa
+execute in voltaje_espacio:europa run forceload add -64 -64 63 63
+scoreboard players set #salto prueba 0
+schedule function prueba:europa 9s

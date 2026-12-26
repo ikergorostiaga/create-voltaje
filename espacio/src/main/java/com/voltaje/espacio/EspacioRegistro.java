@@ -24,6 +24,7 @@ import com.voltaje.espacio.europa.FondoEuropaFeature;
 import com.voltaje.espacio.europa.GeiserFeature;
 import com.voltaje.espacio.europa.LeviatanEntity;
 import com.voltaje.espacio.europa.MedusaEntity;
+import com.voltaje.espacio.europa.PenitentesFeature;
 import com.voltaje.espacio.europa.RapeEntity;
 import com.voltaje.espacio.europa.SueloEuropa;
 import com.voltaje.espacio.luna.MeteoritoLunarEntity;
@@ -271,6 +272,7 @@ public class EspacioRegistro {
     /** Los géiseres del hielo de Europa y la vida del fondo de su mar. */
     public static final Supplier<Feature<NoneFeatureConfiguration>> GEISER = RASGOS.register("geiser", () -> new GeiserFeature(NoneFeatureConfiguration.CODEC));
     public static final Supplier<Feature<NoneFeatureConfiguration>> FONDO = RASGOS.register("fondo_europa", () -> new FondoEuropaFeature(NoneFeatureConfiguration.CODEC));
+    public static final Supplier<Feature<NoneFeatureConfiguration>> PENITENTES = RASGOS.register("penitentes", () -> new PenitentesFeature(NoneFeatureConfiguration.CODEC));
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, tipo, (be, cara) -> be.getEnergyStorage());

@@ -1,0 +1,27 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "voltaje_espacio:mena_cristal_abisal"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "voltaje_espacio:cristal_abisal",
+      "count": 2
+    },
+    {
+      "chance": 0.75,
+      "id": "voltaje_espacio:cristal_abisal"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "id": "voltaje_espacio:roca_europea"
+    }
+  ]
+}

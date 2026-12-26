@@ -1,6 +1,7 @@
 {
   "values": [
     "voltaje_espacio:lingote_titanio",
-    "voltaje_espacio:lingote_wolframio"
+    "voltaje_espacio:lingote_wolframio",
+    "voltaje_espacio:cristal_abisal"
   ]
 }

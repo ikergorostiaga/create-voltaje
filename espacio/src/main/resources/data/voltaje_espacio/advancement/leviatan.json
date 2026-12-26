@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:fondo",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:corazon_leviatan"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.leviatan.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.leviatan.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

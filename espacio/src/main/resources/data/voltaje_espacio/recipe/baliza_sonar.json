@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " L ",
+    "EXE",
+    "ABA"
+  ],
+  "key": {
+    "L": {
+      "item": "voltaje_espacio:lampara_abisal"
+    },
+    "E": {
+      "item": "voltaje_espacio:esencia_luminosa"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:baliza_sonar",
+    "count": 1
+  }
+}

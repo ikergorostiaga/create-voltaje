@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "EE",
+    "EE"
+  ],
+  "key": {
+    "E": {
+      "item": "voltaje_espacio:escarcha_europea"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:hielo_europeo",
+    "count": 1
+  }
+}

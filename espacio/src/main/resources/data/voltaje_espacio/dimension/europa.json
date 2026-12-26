@@ -1,0 +1,66 @@
+{
+  "type": "voltaje_espacio:europa",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "voltaje_espacio:europa",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "voltaje_espacio:llanuras_heladas",
+          "parameters": {
+            "temperature": [
+              -2,
+              0.5
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [
+              -2,
+              0.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:caos_europeo",
+          "parameters": {
+            "temperature": [
+              0.5,
+              2
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [
+              -2,
+              0.5
+            ],
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:oceano_europeo",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": 0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": [
+              0.5,
+              2
+            ],
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

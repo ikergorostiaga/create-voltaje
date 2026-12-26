@@ -2,6 +2,8 @@ package com.voltaje.espacio.europa;
 
 import com.voltaje.espacio.VoltajeEspacio;
 
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -10,8 +12,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /** La dimensión de Europa: una luna de Júpiter con el suelo de hielo y, debajo, un océano a oscuras. */
+@EventBusSubscriber(modid = VoltajeEspacio.MOD_ID)
 public final class Europa {
 
     public static final ResourceKey<Level> MUNDO = ResourceKey.create(Registries.DIMENSION, VoltajeEspacio.rl("europa"));
@@ -26,6 +32,18 @@ public final class Europa {
 
     public static boolean es(Level level) {
         return level != null && level.dimension() == MUNDO;
+    }
+
+    /** /voltaje_espacio leviatan x y z: hace sonar la baliza que haya ahí, sin gastar ningún cristal. */
+    @SubscribeEvent
+    public static void ordenes(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal(VoltajeEspacio.MOD_ID).requires(s -> s.hasPermission(2))
+                .then(Commands.literal("leviatan").then(Commands.argument("baliza", BlockPosArgument.blockPos()).executes(c -> {
+                    ServerLevel level = c.getSource().getLevel();
+                    BlockPos p = BlockPosArgument.getLoadedBlockPos(c, "baliza");
+                    var st = level.getBlockState(p);
+                    return st.getBlock() instanceof BalizaSonarBlock && BalizaSonarBlock.llamar(level, p, st) == null ? 1 : 0;
+                }))));
     }
 
     /** Los bloques de océano que hay por encima, sin contar el hielo. Fuera del agua de Europa, 0. */

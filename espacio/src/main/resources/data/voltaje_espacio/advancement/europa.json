@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:marte",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:hielo_rojizo"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.europa.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.europa.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

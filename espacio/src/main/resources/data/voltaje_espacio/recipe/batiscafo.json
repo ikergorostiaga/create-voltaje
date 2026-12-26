@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LGL",
+    "WOW",
+    "MBM"
+  ],
+  "key": {
+    "L": {
+      "item": "voltaje_espacio:luz_base"
+    },
+    "G": {
+      "item": "voltaje_espacio:cristal_base"
+    },
+    "W": {
+      "tag": "c:ingots/tungsten"
+    },
+    "O": {
+      "item": "voltaje_espacio:bombona_oxigeno"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:batiscafo",
+    "count": 1
+  }
+}

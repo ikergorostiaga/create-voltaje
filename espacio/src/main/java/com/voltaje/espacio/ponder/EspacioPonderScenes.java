@@ -11,6 +11,10 @@ import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.esclusa.CompuertaBlockEntity;
+import com.voltaje.espacio.europa.BalizaSonarBlock;
+import com.voltaje.espacio.europa.BatiscafoEntity;
+import com.voltaje.espacio.europa.GeiserBlockEntity;
+import com.voltaje.espacio.europa.LeviatanEntity;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
@@ -610,5 +614,124 @@ public class EspacioPonderScenes {
                 scene.world().modifyEntity(vaca, Entity::discard);
         });
         texto(scene, "Gasta energía mientras sujeta algo: cárgala como cualquier objeto eléctrico", yo.add(0, 1.2, 0), false);
+    }
+
+    public static void europa(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("europa", "Europa, la luna de hielo");
+        mostrar(scene, util);
+        BlockPos geiser = util.grid().at(2, 1, 2);
+        Vec3 boca = util.vector().topOf(geiser);
+        texto(scene, "Europa es una luna de Júpiter hecha de hielo. Se llega con el Cohete marciano: gasta 20.000 mB, así que llévalo lleno para poder volver", util.vector().topOf(3, 0, 1), true);
+        texto(scene, "Al lado de las grietas rojizas hay géiseres. Cuando echan humo, están a punto de reventar", boca, true);
+        var quien = astronauta(scene, boca.add(0, 0.02, 0), 200);
+        scene.world().modifyBlockEntity(geiser, GeiserBlockEntity.class, GeiserBlockEntity::saltar);
+        scene.idle(45);
+        textoMoviendo(scene, "Ponte encima y saldrás volando. Con tan poca gravedad, no te harás daño al caer", boca.add(0, 1.5, 0), i -> poner(scene, quien, boca.add(0, 4.5 * Math.sin(Math.PI * Math.min(1, i / 78.0)), 0)));
+        texto(scene, "El hielo tiene unos 30 bloques, y debajo hay un océano entero. Se entra por las grietas abiertas, fundiéndolo con el batiscafo o picando", util.vector().topOf(1, 0, 3), true);
+        texto(scene, "También hay bases abandonadas: una caseta con un pozo que baja hasta el agua. El escáner de exploración las encuentra", util.vector().topOf(4, 1, 4), false);
+    }
+
+    public static void batiscafo(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("batiscafo", "Bajar al océano en batiscafo");
+        scene.scaleSceneView(0.8f);
+        mostrar(scene, util);
+        Vec3 sitio = util.vector().of(2.5, 2.2, 3.1), delante = util.vector().of(2.5, 2.2, 1.9);
+        var b = scene.world().createEntity(w -> {
+            BatiscafoEntity e = EspacioRegistro.BATISCAFO.get().create(w);
+            e.setPos(sitio);
+            e.setOldPosAndRot();
+            e.setYRot(180);
+            e.yRotO = 180;
+            return e;
+        });
+        scene.idle(15);
+        texto(scene, "El Batiscafo lleva a dos personas con aire dentro, y aguanta cualquier presión", sitio.add(0, 1.6, 0), true);
+        textoMoviendo(scene, "Se conduce hacia donde miras. La tecla de saltar sube y la de correr baja", sitio.add(0, 1.2, -1), i -> {
+            double a = Math.sin(i * Math.PI / 80);
+            poner(scene, b, sitio.lerp(delante, a).add(0, 1.1 * Math.sin(i * Math.PI / 40), 0));
+        });
+        BlockPos hielo = util.grid().at(2, 3, 0);
+        scene.world().setBlock(hielo, EspacioBlocks.HIELO_EUROPEO.getDefaultState(), true);
+        scene.idle(15);
+        particulas(scene, util.vector().centerOf(hielo), ParticleTypes.CLOUD, Vec3.ZERO, 3, 30);
+        scene.idle(25);
+        scene.world().setBlock(hielo, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), true);
+        texto(scene, "Funde el hielo que tenga delante: así se atraviesa la corteza hasta el mar", util.vector().centerOf(hielo), true);
+        texto(scene, "Con clic izquierdo dispara un arpón eléctrico, y su sónar enseña lo que nada a 64 bloques", sitio.add(0, 1.4, -1), true);
+        BlockPos fumarola = util.grid().at(2, 1, 2);
+        particulas(scene, util.vector().topOf(fumarola), ParticleTypes.CAMPFIRE_COSY_SMOKE, new Vec3(0, 0.06, 0), 0.5f, 60);
+        texto(scene, "Se carga en un Poste de carga de Voltaje, o encima de una fumarola", util.vector().topOf(fumarola), true);
+        clic(scene, sitio.add(0, 2, 0), EspacioItems.LINGOTE_TITANIO.asStack());
+        texto(scene, "Si le muerden se le raja el casco: arréglalo con lingotes de titanio. Dale un golpe para guardarlo", sitio.add(0, 1.4, 0), false);
+    }
+
+    public static void hidrotermal(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("generador_hidrotermal", "Energía del fondo del mar");
+        mostrar(scene, util);
+        BlockPos boca = util.grid().at(2, 2, 2), gen = boca.above();
+        particulas(scene, util.vector().topOf(boca), ParticleTypes.CAMPFIRE_COSY_SMOKE, new Vec3(0, 0.07, 0), 0.6f, 80);
+        texto(scene, "En el fondo de Europa hay fumarolas: chimeneas de agua hirviendo, rodeadas de gusanos de tubo. Queman, y no se pueden llevar", util.vector().topOf(boca), true);
+        scene.world().setBlock(gen, EspacioBlocks.GENERADOR_HIDROTERMAL.getDefaultState(), true);
+        scene.idle(15);
+        marcha(scene, gen, true);
+        texto(scene, "Pon encima un Generador hidrotermal: con agua pegada da 800 FE/t para siempre, sin gastar nada. En seco, 200", util.vector().topOf(gen), true);
+        texto(scene, "La energía sale por los cables, y guarda un poco por si acaso", util.vector().blockSurface(gen, Direction.WEST), false);
+        texto(scene, "En el barro hay nódulos metálicos: al picarlos sueltan hierro, cobre, oro, titanio y hasta wolframio", util.vector().topOf(1, 1, 1), true);
+        texto(scene, "Y en la roca, cristales abisales. Se ven de lejos porque brillan", util.vector().topOf(4, 1, 3), false);
+    }
+
+    public static void oceano(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("oceano_europa", "Los peligros del océano de Europa");
+        scene.scaleSceneView(0.85f);
+        mostrar(scene, util);
+        Vec3 aqui = util.vector().topOf(1, 0, 1), alli = util.vector().topOf(3, 0, 3);
+        var quien = astronauta(scene, aqui, 200);
+        scene.idle(10);
+        texto(scene, "La presión aplasta. Sin traje aguantas 10 bloques por debajo del hielo, y con el traje espacial, 45", aqui.add(0, 1.6, 0), true);
+        clic(scene, aqui.add(0, 2.2, 0), EspacioItems.VISOR.asStack());
+        scene.idle(15);
+        scene.world().modifyEntity(quien, e -> ((ArmorStand) e).getItemBySlot(EquipmentSlot.HEAD).set(EspacioRegistro.VISOR.get(), true));
+        texto(scene, "Con el Visor abisal en el casco bajas hasta el fondo, y además ves a oscuras. El traje blindado también aguanta", aqui.add(0, 1.6, 0), true);
+        scene.world().modifyEntity(quien, Entity::discard);
+        var medusa = bicho(scene, EspacioRegistro.MEDUSA.get(), aqui.add(0, 1.2, 0), 160);
+        var rape = bicho(scene, EspacioRegistro.RAPE.get(), alli.add(0, 0.8, 0), 160);
+        scene.idle(10);
+        textoMoviendo(scene, "Las medusas sueltan esencia luminosa, pero pican si las tocas sin traje. El rape abisal muerde, y fuerte", aqui.add(0, 2, 0), i -> {
+            poner(scene, medusa, aqui.add(0, 1.2 + 0.3 * Math.sin(i * 0.1), 0));
+            poner(scene, rape, alli.add(0.2 * Math.sin(i * 0.08), 0.8, 0));
+        });
+        scene.world().modifyEntity(medusa, Entity::discard);
+        scene.world().modifyEntity(rape, Entity::discard);
+        BlockPos baliza = util.grid().at(3, 1, 1);
+        scene.world().setBlock(baliza, EspacioBlocks.BALIZA_SONAR.getDefaultState(), true);
+        scene.idle(10);
+        clic(scene, util.vector().topOf(baliza), EspacioItems.CRISTAL_ABISAL.asStack());
+        scene.idle(10);
+        for (int i = 1; i <= 5; i++) {
+            int n = i;
+            scene.world().modifyBlock(baliza, st -> st.setValue(BalizaSonarBlock.PITIDOS, n), false);
+            particulas(scene, util.vector().topOf(baliza), ParticleTypes.END_ROD, Vec3.ZERO, 5, 3);
+            scene.idle(10);
+        }
+        texto(scene, "En mar abierto, dale un cristal abisal a una Baliza de sónar. Al quinto pitido contesta el dueño del océano", util.vector().topOf(baliza), true);
+        scene.world().modifyBlock(baliza, st -> st.setValue(BalizaSonarBlock.PITIDOS, 0), false);
+        var l = scene.world().createEntity(w -> {
+            LeviatanEntity e = EspacioRegistro.LEVIATAN.get().create(w);
+            e.setEscala(0.3f);
+            e.setNoAi(true);
+            e.setPos(util.vector().of(1, 2.6, 0.4));
+            e.setOldPosAndRot();
+            e.setYRot(60);
+            e.yRotO = e.yBodyRot = e.yBodyRotO = e.yHeadRot = e.yHeadRotO = 60;
+            return e;
+        });
+        scene.idle(15);
+        texto(scene, "¡El leviatán! Embiste, suelta descargas y abre remolinos. Avisa abriendo la boca: ahí es donde más le duele", util.vector().of(1.5, 3, 0.8), true);
+        texto(scene, "Suelta su corazón, sus escamas y un tridente que te lanza por el agua", util.vector().of(2.5, 2.6, 2), false);
+        scene.world().modifyEntity(l, Entity::discard);
     }
 }

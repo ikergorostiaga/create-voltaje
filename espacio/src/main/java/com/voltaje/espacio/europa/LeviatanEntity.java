@@ -93,7 +93,13 @@ public class LeviatanEntity extends Monster {
 
         @Override
         public boolean hurt(DamageSource source, float n) {
-            return !isInvulnerableTo(source) && getParent().hurt(source, n * 0.7f);
+            LeviatanEntity l = getParent();
+            if (isInvulnerableTo(source))
+                return false;
+            l.alCuerpo = true;
+            boolean dado = l.hurt(source, n * 0.7f);
+            l.alCuerpo = false;
+            return dado;
         }
 
         @Override
@@ -113,6 +119,7 @@ public class LeviatanEntity extends Monster {
     }
 
     private final Trozo[] trozos = new Trozo[PARTES];
+    private boolean alCuerpo = false;
     private final ServerBossEvent barra = new ServerBossEvent(Component.translatable("entity.voltaje_espacio.leviatan"), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.NOTCHED_10);
     /** Por dónde ha pasado la cabeza, lo más nuevo primero: por ahí va el cuerpo. */
     private final Deque<Vec3> rastro = new ArrayDeque<>();
@@ -462,6 +469,16 @@ public class LeviatanEntity extends Monster {
     }
 
     // ------------------------------------------------------------------ daño y muerte
+
+    /** Con la boca abierta, lo que le da en la cabeza le duele casi el doble. */
+    @Override
+    public boolean hurt(DamageSource s, float n) {
+        boolean dado = super.hurt(s, !alCuerpo && getEstado() != NADA ? n * 1.8f : n);
+        // a los jugadores los busca él solo: esto es por los gólems y los robots
+        if (dado && s.getEntity() instanceof LivingEntity v && v != this && !(v instanceof Player))
+            setTarget(v);
+        return dado;
+    }
 
     @Override
     public boolean isInvulnerableTo(DamageSource s) {

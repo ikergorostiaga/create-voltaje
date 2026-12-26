@@ -1,0 +1,41 @@
+{
+  "parent": "voltaje_espacio:europa",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:ladrillos_europeos"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.base_europa.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.base_europa.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "voltaje_espacio:base_europa"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

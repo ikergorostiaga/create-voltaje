@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "voltaje_espacio:base_europa",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 17,
+    "separation": 7,
+    "salt": 1610010700
+  }
+}

@@ -700,6 +700,32 @@ INGLES = {
         'Hold right-click to lift a creature, an item or a block, and carry it through the air',
         'Left-click launches it. Blocks too: they hit monsters really hard',
         'It uses energy while it holds something: charge it like any electric item']),
+    'europa': ('Europa, the ice moon', [
+        'Europa is a moon of Jupiter made of ice. The Mars rocket gets you there: it uses 20,000 mB, so leave with a full tank to be able to come back',
+        'Next to the reddish cracks there are geysers. When they smoke, they are about to blow',
+        'Stand on top and you will be launched. With so little gravity, the fall will not hurt',
+        'The ice is about 30 blocks thick, and below it there is a whole ocean. Get in through the open cracks, melting it with the bathyscaphe, or digging',
+        'There are abandoned bases too: a hut with a shaft that goes down to the water. The exploration scanner finds them']),
+    'batiscafo': ('Diving into the ocean by bathyscaphe', [
+        'The Bathyscaphe carries two people with air inside, and withstands any pressure',
+        'It goes where you look. The jump key goes up and the sprint key goes down',
+        'It melts the ice in front of it: that is how you cross the crust down to the sea',
+        'Left-click fires an electric harpoon, and its sonar shows what swims within 64 blocks',
+        "Charge it at Voltaje's Charging Post, or on top of a hydrothermal vent",
+        'Bites crack its hull: repair it with titanium ingots. Hit it to pick it up']),
+    'generador_hidrotermal': ('Energy from the sea floor', [
+        "On Europa's sea floor there are vents: chimneys of boiling water surrounded by tube worms. They burn, and cannot be carried away",
+        'Place a Hydrothermal Generator on top: with water next to it, it gives 800 FE/t forever, using nothing. When dry, 200',
+        'The energy goes out through cables, and it stores a little just in case',
+        'In the mud there are metal nodules: mine them for iron, copper, gold, titanium and even tungsten',
+        'And in the rock, abyssal crystals. You can see them from afar because they glow']),
+    'oceano_europa': ("The dangers of Europa's ocean", [
+        'Pressure crushes you. Without a suit you withstand 10 blocks below the ice, and with the space suit, 45',
+        'With the Abyssal Visor on your helmet you can go all the way down, and see in the dark too. The plated suit also holds',
+        'Jellyfish drop glowing essence, but they sting if you touch them without a suit. The abyssal angler bites, and hard',
+        'In open water, give an abyssal crystal to a Sonar Beacon. At the fifth ping, the owner of the ocean answers',
+        'The Leviathan! It charges, releases shocks and opens whirlpools. It opens its mouth as a warning: that is where it hurts most',
+        'It drops its heart, its scales and a trident that launches you through the water']),
     'la_luna': ('What is on the Moon', [
         'Titanium is only found there. It makes tools better than diamond ones, and the parts of space machines',
         'There is iron and lithium too, much more than on Earth',

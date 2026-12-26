@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "TBT",
+    "CHC",
+    "TPT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:ingots/titanium"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "C": {
+      "item": "voltaje_espacio:cristal_abisal"
+    },
+    "H": {
+      "item": "create:propeller"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:generador_hidrotermal",
+    "count": 1
+  }
+}

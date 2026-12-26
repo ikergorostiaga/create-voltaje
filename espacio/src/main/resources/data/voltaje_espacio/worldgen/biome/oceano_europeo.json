@@ -1,0 +1,59 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 0,
+    "sky_color": 0,
+    "water_color": 2911390,
+    "water_fog_color": 268332
+  },
+  "carvers": {
+    "air": [
+      "voltaje_espacio:cueva_europea"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "voltaje_espacio:mena_cristal_abisal",
+      "voltaje_espacio:mena_cristal_honda"
+    ],
+    [],
+    [],
+    [
+      "voltaje_espacio:fondo_europa"
+    ],
+    []
+  ],
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "voltaje_espacio:rape_abisal",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": [
+      {
+        "type": "voltaje_espacio:medusa_europa",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ]
+  },
+  "spawn_costs": {}
+}

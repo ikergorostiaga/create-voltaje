@@ -1,0 +1,46 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 0,
+    "sky_color": 0,
+    "water_color": 4163253,
+    "water_fog_color": 734032
+  },
+  "carvers": {
+    "air": [
+      "voltaje_espacio:cueva_europea"
+    ]
+  },
+  "features": [
+    [],
+    [
+      "voltaje_espacio:hielo_suelto"
+    ],
+    [],
+    [],
+    [
+      "voltaje_espacio:geiser"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "voltaje_espacio:penitentes"
+    ],
+    []
+  ],
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {}
+}
