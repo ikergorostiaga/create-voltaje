@@ -458,7 +458,7 @@ public class ConstructoraBlockEntity extends MaquinaGranja {
         return !hay.canBeReplaced();
     }
 
-    /** Con "Quitar lo que estorbe": solo bloques normales, nunca cofres, máquinas ni lo irrompible. */
+    /** Con "Quitar estorbos": solo bloques normales, nunca cofres, máquinas ni lo irrompible. */
     private boolean puedeQuitar(BlockPos p) {
         return limpia && level.getBlockEntity(p) == null && level.getBlockState(p).getDestroySpeed(level, p) >= 0;
     }
