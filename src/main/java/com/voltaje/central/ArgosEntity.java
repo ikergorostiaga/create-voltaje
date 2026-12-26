@@ -811,6 +811,12 @@ public class ArgosEntity extends Monster {
         entityData.set(ESTADO, tag.getBoolean("Despierto") ? ANDA : DORMIDO);
         entityData.set(CALOR, tag.getFloat("Calor"));
         entityData.set(FINAL, tag.getBoolean("Final"));
+        // /data merge entity ... {Haz:5} le manda hacer un ataque (no se guarda)
+        if (tag.contains("Haz") && level() instanceof ServerLevel s) {
+            cambiar(Mth.clamp(tag.getInt("Haz"), DORMIDO, ABIERTO));
+            if (getEstado() == BARRIDO)
+                apuntar(s);
+        }
         consola = tag.contains("Consola") ? BlockPos.of(tag.getLong("Consola")) : null;
     }
 
