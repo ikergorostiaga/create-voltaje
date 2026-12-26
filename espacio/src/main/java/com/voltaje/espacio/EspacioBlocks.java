@@ -14,7 +14,6 @@ import com.voltaje.espacio.europa.GeiserBlock;
 import com.voltaje.espacio.europa.GeneradorHidrotermalBlockEntity;
 import com.voltaje.espacio.europa.PlantaAbisalBlock;
 import com.voltaje.espacio.gigante.GiganteBlock;
-import com.voltaje.espacio.gigante.PiezaBlock;
 import com.voltaje.espacio.gigante.Plantas;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
@@ -204,10 +203,7 @@ public class EspacioBlocks {
 
     // ---------------------------------------------------------------- las gigantes
 
-    /** Los huecos invisibles de una máquina gigante. */
-    public static final BlockEntry<PiezaBlock> PIEZA = VoltajeEspacio.REGISTRATE
-            .block("pieza_gigante", PiezaBlock::new)
-            .properties(p -> gigante(p).noLootTable()).register();
+    /** Las máquinas gigantes: se ponen de una vez, y sus huecos los llenan las piezas invisibles de Voltaje. */
     public static final BlockEntry<GiganteBlock<TerraformadorBlockEntity>> TERRAFORMADOR = VoltajeEspacio.REGISTRATE
             .block("terraformador", p -> new GiganteBlock<>(p, TerraformadorBlockEntity.class, () -> EspacioBlockEntities.TERRAFORMADOR.get(), Plantas.TORRE))
             .properties(p -> gigante(p).lightLevel(st -> st.getValue(GiganteBlock.ACTIVA) ? 12 : 0)).item().build().register();

@@ -13,7 +13,7 @@ import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.cohete.Logro;
 import com.voltaje.espacio.gigante.GiganteBlock;
-import com.voltaje.espacio.gigante.PiezaBlockEntity;
+import com.voltaje.gigante.PiezaBlockEntity;
 import com.voltaje.espacio.luna.SueloLunar;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 import com.voltaje.espacio.oxigeno.Oxigeno;

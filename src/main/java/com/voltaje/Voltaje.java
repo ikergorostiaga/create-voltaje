@@ -273,6 +273,11 @@ public class Voltaje {
 
     /** Dice a otros mods que el dínamo y el motor tienen una batería de FE. */
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        // las piezas de las máquinas gigantes (también las de los otros mods) son una puerta a la máquina entera
+        var pieza = VoltajeBlockEntityTypes.PIEZA_GIGANTE.get();
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, pieza, (be, cara) -> be.maquina() instanceof TieneEnergia t ? t.getEnergyStorage() : null);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, pieza, (be, cara) -> be.maquina() instanceof com.voltaje.gigante.PiezaBlockEntity.Entradas t ? t.objetos() : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, pieza, (be, cara) -> be.maquina() instanceof com.voltaje.gigante.PiezaBlockEntity.Entradas t ? t.fluidos() : null);
         event.registerBlockEntity(
                 Capabilities.EnergyStorage.BLOCK,
                 VoltajeBlockEntityTypes.DINAMO.get(),

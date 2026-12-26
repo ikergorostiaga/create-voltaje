@@ -1,4 +1,4 @@
-package com.voltaje.espacio.gigante;
+package com.voltaje.gigante;
 
 import org.jetbrains.annotations.Nullable;
 

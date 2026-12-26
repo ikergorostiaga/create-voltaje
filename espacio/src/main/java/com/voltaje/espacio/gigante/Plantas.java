@@ -3,6 +3,8 @@ package com.voltaje.espacio.gigante;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.voltaje.gigante.Planta;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
@@ -13,30 +15,10 @@ public final class Plantas {
     }
 
     /** El terraformador: 3x3 de base y 7 de alto, contando la copa. La base es el bloque del centro. */
-    public static final GiganteBlock.Planta TORRE = new GiganteBlock.Planta() {
-        private final List<BlockPos> piezas = new ArrayList<>();
-
-        {
-            for (int y = 0; y < 7; y++)
-                for (int x = -1; x <= 1; x++)
-                    for (int z = -1; z <= 1; z++)
-                        if (x != 0 || y != 0 || z != 0)
-                            piezas.add(new BlockPos(x, y, z));
-        }
-
-        @Override
-        public List<BlockPos> piezas(Direction frente) {
-            return piezas;
-        }
-
-        @Override
-        public String pide() {
-            return "El terraformador necesita un hueco de 3x3 y 7 de alto";
-        }
-    };
+    public static final Planta TORRE = Planta.caja(3, 7, "El terraformador necesita un hueco de 3x3 y 7 de alto");
 
     /** El portal estelar: un aro de pie de 7x7, con un escalón delante y otro detrás. El que manda es el del medio de abajo. */
-    public static final GiganteBlock.Planta ARO = new GiganteBlock.Planta() {
+    public static final Planta ARO = new Planta() {
         @Override
         public List<BlockPos> piezas(Direction frente) {
             List<BlockPos> l = new ArrayList<>();

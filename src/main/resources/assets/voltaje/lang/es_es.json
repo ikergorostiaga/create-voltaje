@@ -1025,6 +1025,7 @@
   "advancements.voltaje.leyenda.title": "Leyenda",
   "advancements.voltaje.leyenda.description": "Termina la campaña entera",
   "voltaje.ponder.base_constructora.header": "Copiar edificios con la Base constructora",
+  "block.voltaje.pieza_gigante": "Pieza de una máquina gigante",
   "voltaje.ponder.base_constructora.text_1": "El Plano de construcción copia edificios: clic derecho en una esquina, clic derecho en la contraria y agachado + clic derecho para copiarlo",
   "voltaje.ponder.base_constructora.text_2": "Mete el plano escrito en la Base constructora: un holograma enseña cómo va a quedar delante de ella",
   "voltaje.ponder.base_constructora.text_3": "En su pantalla lo mueves, lo giras y ves los materiales que hacen falta. Los coge de los cofres que haya a 8 bloques",

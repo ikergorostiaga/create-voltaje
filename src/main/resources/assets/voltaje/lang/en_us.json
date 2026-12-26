@@ -1025,6 +1025,7 @@
   "advancements.voltaje.leyenda.title": "Legend",
   "advancements.voltaje.leyenda.description": "Finish the whole campaign",
   "voltaje.ponder.base_constructora.header": "Copying buildings with the Construction Base",
+  "block.voltaje.pieza_gigante": "Giant Machine Part",
   "voltaje.ponder.base_constructora.text_1": "The Building Blueprint copies buildings: right-click one corner, right-click the opposite one, and sneak + right-click to copy it",
   "voltaje.ponder.base_constructora.text_2": "Put the written blueprint in the Construction Base: a hologram shows how it will look in front of it",
   "voltaje.ponder.base_constructora.text_3": "On its screen you move it, rotate it and see the materials it needs. It takes them from the chests within 8 blocks",

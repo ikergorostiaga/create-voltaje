@@ -1,10 +1,10 @@
-package com.voltaje.espacio.gigante;
+package com.voltaje.gigante;
 
 import org.jetbrains.annotations.Nullable;
 
 import com.simibubi.create.api.equipment.goggles.IProxyHoveringInformation;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
-import com.voltaje.espacio.EspacioBlockEntities;
+import com.voltaje.VoltajeBlockEntityTypes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -54,7 +54,7 @@ public class PiezaBlock extends Block implements EntityBlock, IWrenchable, IProx
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState st) {
-        return EspacioBlockEntities.PIEZA.create(pos, st);
+        return VoltajeBlockEntityTypes.PIEZA_GIGANTE.create(pos, st);
     }
 
     @Nullable
@@ -92,14 +92,14 @@ public class PiezaBlock extends Block implements EntityBlock, IWrenchable, IProx
     @Override
     protected ItemInteractionResult useItemOn(ItemStack s, BlockState st, Level level, BlockPos pos, Player p, InteractionHand mano, BlockHitResult hit) {
         BlockPos b = base(level, pos);
-        return GiganteBlock.en(level, b) == null ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+        return Gigante.en(level, b) == null ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
                 : level.getBlockState(b).useItemOn(s, level, p, mano, hit.withPosition(b));
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState st, Level level, BlockPos pos, Player p, BlockHitResult hit) {
         BlockPos b = base(level, pos);
-        return GiganteBlock.en(level, b) == null ? InteractionResult.PASS : level.getBlockState(b).useWithoutItem(level, p, hit.withPosition(b));
+        return Gigante.en(level, b) == null ? InteractionResult.PASS : level.getBlockState(b).useWithoutItem(level, p, hit.withPosition(b));
     }
 
     @Override
@@ -110,7 +110,7 @@ public class PiezaBlock extends Block implements EntityBlock, IWrenchable, IProx
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState st, Player p) {
         if (!level.isClientSide)
-            GiganteBlock.romper(level, base(level, pos), p);
+            Gigante.romper(level, base(level, pos), p);
         return super.playerWillDestroy(level, pos, st, p);
     }
 
@@ -119,12 +119,12 @@ public class PiezaBlock extends Block implements EntityBlock, IWrenchable, IProx
     protected void onRemove(BlockState st, Level level, BlockPos pos, BlockState nuevo, boolean movido) {
         BlockPos b = st.is(nuevo.getBlock()) || level.isClientSide ? null : base(level, pos);
         super.onRemove(st, level, pos, nuevo, movido);
-        GiganteBlock.romper(level, b, null);
+        Gigante.romper(level, b, null);
     }
 
     @Override
     public ItemStack getCloneItemStack(BlockState st, HitResult hit, LevelReader level, BlockPos pos, Player p) {
         BlockPos b = base(level, pos);
-        return b != null && level.getBlockState(b).getBlock() instanceof GiganteBlock<?> g ? new ItemStack(g) : ItemStack.EMPTY;
+        return b != null && level.getBlockState(b).getBlock() instanceof Gigante ? new ItemStack(level.getBlockState(b).getBlock()) : ItemStack.EMPTY;
     }
 }

@@ -108,7 +108,7 @@ for n in sorted(bloques):
                 ap = part['apply']
                 for m in (ap if isinstance(ap, list) else [ap]):
                     modelo(m['model'], bs)
-    if not os.path.exists(os.path.join(RES, 'data', 'voltaje', 'loot_table', 'blocks', n + '.json')):
+    if n != 'pieza_gigante' and not os.path.exists(os.path.join(RES, 'data', 'voltaje', 'loot_table', 'blocks', n + '.json')):
         err(f'falta botín de {n}')
     for f, d in lang.items():
         if d is not None and f'block.voltaje.{n}' not in d:

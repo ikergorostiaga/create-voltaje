@@ -1230,6 +1230,21 @@ public class VoltajeBlocks {
             .build()
             .register();
 
+    /** Los huecos de las máquinas gigantes: sin dibujo y sin objeto. */
+    public static final BlockEntry<com.voltaje.gigante.PiezaBlock> PIEZA_GIGANTE = Voltaje.REGISTRATE
+            .block("pieza_gigante", com.voltaje.gigante.PiezaBlock::new)
+            .properties(p -> p.mapColor(MapColor.METAL)
+                    .strength(4.0f, 16.0f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                    .isViewBlocking((st, l, pos) -> false)
+                    .isSuffocating((st, l, pos) -> false)
+                    .isRedstoneConductor((st, l, pos) -> false)
+                    .requiresCorrectToolForDrops()
+                    .noLootTable())
+            .register();
+
     public static final BlockEntry<com.voltaje.campana.TrofeoBlock> TROFEO = Voltaje.REGISTRATE
             .block("trofeo", com.voltaje.campana.TrofeoBlock::new)
             .properties(p -> p.mapColor(MapColor.GOLD)

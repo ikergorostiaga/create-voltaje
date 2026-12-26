@@ -96,10 +96,9 @@ for n in sorted(bloques):
     for m in v.values():
         for q in m if isinstance(m, list) else [m]:
             modelo(q['model'], n)
-    if n != 'pieza_gigante' and not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'blocks', n + '.json')):
+    if not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'blocks', n + '.json')):
         err(f'falta botín de {n}')
-# las piezas de las máquinas gigantes no son un objeto
-for n in sorted((bloques | objetos) - {'pieza_gigante'}):
+for n in sorted(bloques | objetos):
     modelo(f'{MOD}:item/{n}', 'objeto')
 biomas = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(DATA, MOD, 'worldgen', 'biome', '*.json'))}
 for clave in ([f'block.{MOD}.{n}' for n in bloques] + [f'item.{MOD}.{n}' for n in objetos] + [f'entity.{MOD}.{n}' for n in entidades] + [f'biome.{MOD}.{n}' for n in biomas]
@@ -157,7 +156,7 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-NATURALES = {'pieza_gigante', 'hierro_meteorico', 'hielo_cometa', 'mena_platino', 'mena_iridio', 'mena_diamante_asteroide', 'mena_oro_asteroide', 'platino_bruto', 'iridio_bruto', 'corazon_leviatan', 'escama_abisal', 'escarcha_europea', 'esencia_luminosa', 'fumarola', 'geiser', 'mena_cristal_abisal', 'nodulo_metalico', 'roca_fumarola', 'sedimento_abisal',
+NATURALES = {'hierro_meteorico', 'hielo_cometa', 'mena_platino', 'mena_iridio', 'mena_diamante_asteroide', 'mena_oro_asteroide', 'platino_bruto', 'iridio_bruto', 'corazon_leviatan', 'escama_abisal', 'escarcha_europea', 'esencia_luminosa', 'fumarola', 'geiser', 'mena_cristal_abisal', 'nodulo_metalico', 'roca_fumarola', 'sedimento_abisal',
               'tridente_leviatan', 'resina_alienigena', 'bioluz', 'huevo_alienigena', 'capullo_real', 'corazon_reina', 'gelatina_lunar', 'quitina', 'regolito', 'regolito_oscuro', 'hielo_lunar', 'mena_titanio', 'mena_hierro_lunar', 'mena_litio_lunar', 'roca_helio', 'cristal_helio', 'roca_meteorito', 'helio3', 'arena_marciana', 'arena_marciana_oscura',
              'roca_marciana_clara', 'hielo_seco', 'mena_hematites', 'mena_wolframio', 'mena_olivino', 'wolframio_bruto', 'olivino'}
 for n in sorted((bloques | objetos) - con_receta - NATURALES):

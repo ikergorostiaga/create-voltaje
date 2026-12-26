@@ -62,7 +62,6 @@
     "voltaje_espacio:mena_diamante_asteroide",
     "voltaje_espacio:mena_oro_asteroide",
     "voltaje_espacio:terraformador",
-    "voltaje_espacio:portal_estelar",
-    "voltaje_espacio:pieza_gigante"
+    "voltaje_espacio:portal_estelar"
   ]
 }

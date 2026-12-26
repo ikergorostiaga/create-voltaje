@@ -687,6 +687,11 @@ public class VoltajeBlockEntityTypes {
             .renderer(() -> com.voltaje.client.ConstructoraRenderer::new)
             .register();
 
+    public static final BlockEntityEntry<com.voltaje.gigante.PiezaBlockEntity> PIEZA_GIGANTE = Voltaje.REGISTRATE
+            .blockEntity("pieza_gigante", com.voltaje.gigante.PiezaBlockEntity::new)
+            .validBlocks(VoltajeBlocks.PIEZA_GIGANTE)
+            .register();
+
     public static void register() {
     }
 }

@@ -8,7 +8,7 @@ from datos_v12 import escribir, anadir_tag, sin_forma, LANG, forma, CIR, BOB, HI
 for b in ('base_constructora', 'trofeo'):
     escribir(f'voltaje/loot_table/blocks/{b}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'voltaje:{b}'}],
                                                                                           'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
-anadir_tag('minecraft/tags/block/mineable/pickaxe.json', ['voltaje:base_constructora', 'voltaje:trofeo'])
+anadir_tag('minecraft/tags/block/mineable/pickaxe.json', ['voltaje:base_constructora', 'voltaje:trofeo', 'voltaje:pieza_gigante'])
 
 # ------------------------------------------------------------ recetas
 sin_forma('libro_misiones', ['minecraft:book', 'voltaje:cable'])
@@ -33,6 +33,7 @@ for (lid, icono, marco, titulo, desc) in LOGROS:
 # ------------------------------------------------------------ traducciones
 NOMBRES = {
     'block.voltaje.base_constructora': ('Base constructora', 'Construction Base'),
+    'block.voltaje.pieza_gigante': ('Pieza de una máquina gigante', 'Giant Machine Part'),
     'block.voltaje.trofeo': ('Trofeo de la campaña', 'Campaign Trophy'),
     'item.voltaje.libro_misiones': ('Libro de misiones', 'Quest Book'),
     'item.voltaje.plano_construccion': ('Plano de construcción', 'Building Blueprint'),

@@ -170,7 +170,6 @@ def build_terraformador():
     modelo('terraformador_helice', M, E)
     modelo('terraformador', M, [pieza((0, 0, 0), (16, 16, 16), '#lisa')])      # de aquí salen las partículas al romperlo
     json.dump({'variants': {'': {'model': 'voltaje_espacio:block/terraformador'}}}, open(f'{px.OUT}/blockstates/terraformador.json', 'w'), indent=2)
-    json.dump({'variants': {'': {'model': 'voltaje_espacio:block/terraformador'}}}, open(f'{px.OUT}/blockstates/pieza_gigante.json', 'w'), indent=2)
 
 
 # ====================================================================== el portal estelar

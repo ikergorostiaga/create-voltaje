@@ -164,6 +164,7 @@
     "voltaje:nevera",
     "voltaje:maquina_recreativa",
     "voltaje:base_constructora",
-    "voltaje:trofeo"
+    "voltaje:trofeo",
+    "voltaje:pieza_gigante"
   ]
 }

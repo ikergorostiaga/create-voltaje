@@ -11,7 +11,7 @@ import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.Nombrable;
 import com.voltaje.espacio.cohete.Logro;
 import com.voltaje.espacio.gigante.GiganteBlock;
-import com.voltaje.espacio.gigante.PiezaBlockEntity;
+import com.voltaje.gigante.PiezaBlockEntity;
 import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.sonido.VoltajeSonidos;
 

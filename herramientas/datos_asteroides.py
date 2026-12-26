@@ -110,7 +110,7 @@ escribir(f'{MOD}/loot_table/chests/pecio_minero.json', {'type': 'minecraft:chest
 # ------------------------------------------------------------ etiquetas
 CON_PICO = ['roca_asteroide', 'hierro_meteorico', 'hielo_cometa', 'bloque_platino', 'bloque_iridio'] + MENAS
 etiqueta(f'{MOD}/tags/block/asteroide.json', *M(['roca_asteroide', 'regolito_asteroide', 'hierro_meteorico', 'hielo_cometa']), 'minecraft:blue_ice')
-mas('minecraft/tags/block/mineable/pickaxe.json', *M(CON_PICO + GIGANTES + ['pieza_gigante']))
+mas('minecraft/tags/block/mineable/pickaxe.json', *M(CON_PICO + GIGANTES))
 mas('minecraft/tags/block/mineable/shovel.json', P('regolito_asteroide'))
 mas(f'{MOD}/tags/block/polvo_lunar.json', P('regolito_asteroide'))
 mas('minecraft/tags/block/needs_iron_tool.json', *M(['mena_platino', 'mena_diamante_asteroide', 'mena_oro_asteroide', 'bloque_platino']))
@@ -182,7 +182,7 @@ def logros(lista):
 
 # ------------------------------------------------------------ traducciones
 NOMBRES = {
-    'block.terraformador': ('Terraformador', 'Terraformer'), 'block.pieza_gigante': ('Pieza de una máquina gigante', 'Giant Machine Part'), 'biome.marte_verde': ('Marte verde', 'Green Mars'),
+    'block.terraformador': ('Terraformador', 'Terraformer'), 'biome.marte_verde': ('Marte verde', 'Green Mars'),
     'block.portal_estelar': ('Portal estelar', 'Star Portal'),
     'block.roca_asteroide': ('Roca de asteroide', 'Asteroid Rock'), 'block.regolito_asteroide': ('Polvo de asteroide', 'Asteroid Dust'), 'block.hierro_meteorico': ('Hierro meteórico', 'Meteoric Iron'),
     'block.hielo_cometa': ('Hielo de cometa', 'Comet Ice'), 'block.mena_platino': ('Mena de platino', 'Platinum Ore'), 'block.mena_iridio': ('Mena de iridio', 'Iridium Ore'),
