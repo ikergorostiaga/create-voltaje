@@ -8,6 +8,7 @@ import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
 import com.voltaje.espacio.marte.TerraformadorBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
+import com.voltaje.espacio.portal.PortalEstelarBlockEntity;
 import com.voltaje.espacio.red.Red;
 
 import net.minecraft.client.Minecraft;
@@ -29,7 +30,9 @@ public class AparatoScreen extends PantallaEspacial {
 
     public static void abrir(BlockPos pos) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != null && mc.level.getBlockEntity(pos) instanceof AparatoBlockEntity a)
+        if (mc.level != null && mc.level.getBlockEntity(pos) instanceof PortalEstelarBlockEntity p)
+            mc.setScreen(new PortalScreen(pos, p));
+        else if (mc.level != null && mc.level.getBlockEntity(pos) instanceof AparatoBlockEntity a)
             mc.setScreen(new AparatoScreen(pos, Component.literal(a.nombre())));
     }
 

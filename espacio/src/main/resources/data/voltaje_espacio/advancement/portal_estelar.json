@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:iridio",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:portal_estelar"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.portal_estelar.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.portal_estelar.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

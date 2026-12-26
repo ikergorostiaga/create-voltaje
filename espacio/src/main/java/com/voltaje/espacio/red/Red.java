@@ -2,8 +2,8 @@ package com.voltaje.espacio.red;
 
 import com.voltaje.espacio.asteroides.NaveMineraEntity;
 import com.voltaje.espacio.Ajustable;
+import com.voltaje.espacio.Nombrable;
 import com.voltaje.espacio.VoltajeEspacio;
-import com.voltaje.espacio.carga.TorreCargaBlockEntity;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.europa.BatiscafoEntity;
 import com.voltaje.espacio.marte.TormentaMarciana;
@@ -174,8 +174,8 @@ public final class Red {
     private static void nombrar(Nombre msg, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
             var p = ctx.player();
-            if (p.level().isLoaded(msg.pos()) && p.distanceToSqr(msg.pos().getCenter()) < 100 && p.level().getBlockEntity(msg.pos()) instanceof TorreCargaBlockEntity t)
-                t.nombrar(msg.nombre());
+            if (p.level().isLoaded(msg.pos()) && p.distanceToSqr(msg.pos().getCenter()) < 100 && p.level().getBlockEntity(msg.pos()) instanceof Nombrable n)
+                n.nombrar(msg.nombre());
         });
     }
 }

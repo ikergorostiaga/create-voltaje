@@ -6,6 +6,7 @@ import java.util.UUID;
 import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.espacio.AparatoBlockEntity;
+import com.voltaje.espacio.Nombrable;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.cohete.Logro;
 import com.voltaje.espacio.mundo.Astro;
@@ -40,7 +41,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
  * La torre de carga: lo que se le mete va al cohete de la plataforma de al lado, y cuando está listo lo manda a otra torre, que lo
  * descarga y se lo deja a los cables y tuberías. Cuatro maneras de salir, y con un pulso de redstone sale en cualquiera de ellas.
  */
-public class TorreCargaBlockEntity extends AparatoBlockEntity implements MenuProvider {
+public class TorreCargaBlockEntity extends AparatoBlockEntity implements MenuProvider, Nombrable {
 
     /** Cuándo sale el cohete. */
     public enum Salida {
@@ -172,6 +173,7 @@ public class TorreCargaBlockEntity extends AparatoBlockEntity implements MenuPro
         mirarSenal();
     }
 
+    @Override
     public void nombrar(String n) {
         n = n.replaceAll("[\\p{Cntrl}§]", "").strip();
         torre = n.isEmpty() ? "Torre" : n.length() > MAX_NOMBRE ? n.substring(0, MAX_NOMBRE) : n;

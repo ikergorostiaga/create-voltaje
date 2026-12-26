@@ -36,3 +36,6 @@ schedule function prueba:europa 9s
 # el cinturón de asteroides
 execute in voltaje_espacio:asteroides run forceload add -64 -64 63 63
 schedule function prueba:asteroides 10s
+# el portal estelar: uno en la Tierra y otro en la Luna
+forceload add 540 540 571 571
+schedule function prueba:portal 12s

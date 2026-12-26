@@ -83,6 +83,13 @@ public class EspacioPartials {
     public static final PartialModel TERRA_ANILLO = parte("terraformador_anillo");
     public static final PartialModel TERRA_COPA = parte("terraformador_copa");
     public static final PartialModel TERRA_HELICE = parte("terraformador_helice");
+    /** El portal estelar: el aro y el anillo que gira van a trozos de 20 grados. */
+    public static final PartialModel PORTAL_BASE = parte("portal_base");
+    public static final PartialModel PORTAL_PIE = parte("portal_pie");
+    public static final PartialModel PORTAL_ARO = parte("portal_aro");
+    public static final PartialModel PORTAL_CIERRE = parte("portal_cierre");
+    public static final PartialModel PORTAL_CIERRE_LUZ = parte("portal_cierre_luz");
+    public static final PartialModel[] PORTAL_ANILLO = { parte("portal_anillo_0"), parte("portal_anillo_1"), parte("portal_anillo_2") };
     public static final PartialModel DRON_MINERO = parte("dron_minero");
     public static final PartialModel DRON_MINERO_BROCA = parte("dron_minero_broca");
 

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IRI",
+    "PSP",
+    "ILI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/iridium"
+    },
+    "R": {
+      "item": "voltaje_espacio:corazon_reina"
+    },
+    "P": {
+      "item": "voltaje_espacio:bloque_platino"
+    },
+    "S": {
+      "item": "voltaje:superordenador"
+    },
+    "L": {
+      "item": "voltaje_espacio:corazon_leviatan"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:portal_estelar",
+    "count": 2
+  }
+}

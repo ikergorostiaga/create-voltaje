@@ -12,6 +12,7 @@ import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
 import com.voltaje.espacio.helio.GeneradorHelioBlockEntity;
 import com.voltaje.espacio.huerto.HuertoBlockEntity;
 import com.voltaje.espacio.marte.TerraformadorBlockEntity;
+import com.voltaje.espacio.portal.PortalEstelarBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 
 public class EspacioBlockEntities {
@@ -84,6 +85,12 @@ public class EspacioBlockEntities {
             .blockEntity("terraformador", TerraformadorBlockEntity::new)
             .validBlocks(EspacioBlocks.TERRAFORMADOR)
             .renderer(() -> com.voltaje.espacio.client.TerraformadorRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<PortalEstelarBlockEntity> PORTAL = VoltajeEspacio.REGISTRATE
+            .blockEntity("portal_estelar", PortalEstelarBlockEntity::new)
+            .validBlocks(EspacioBlocks.PORTAL)
+            .renderer(() -> com.voltaje.espacio.client.PortalRenderer::new)
             .register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

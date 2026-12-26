@@ -84,7 +84,7 @@ etiqueta(f'{MOD}/tags/block/terraformable.json', *M(['arena_marciana', 'arena_ma
 
 # ------------------------------------------------------------ botín
 MENAS = ['mena_platino', 'mena_iridio', 'mena_diamante_asteroide', 'mena_oro_asteroide']
-GIGANTES = ['terraformador']
+GIGANTES = ['terraformador', 'portal_estelar']
 SUELTOS = ['roca_asteroide', 'regolito_asteroide', 'hielo_cometa', 'bloque_platino', 'bloque_iridio'] + GIGANTES
 for n in SUELTOS:
     escribir(f'{MOD}/loot_table/blocks/{n}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [cosa(n)], 'conditions': SOBREVIVE}]})
@@ -140,6 +140,8 @@ for metal, ingles in (('platino', 'platinum'), ('iridio', 'iridium')):
 PL, IR = '#c:ingots/platinum', '#c:ingots/iridium'
 forma('nave_minera', ['GOG', 'WSW', 'LBL'], {'G': 'cristal_base', 'O': 'bombona_oxigeno', 'W': 'bloque_titanio', 'S': 'voltaje:superordenador', 'L': 'voltaje:excavadora', 'B': 'voltaje:bateria_litio'})
 forma('terraformador', ['CHC', 'PSP', 'TKT'], {'C': 'cristal_base', 'H': 'huerto_espacial', 'P': 'bloque_platino', 'S': 'voltaje:superordenador', 'T': 'bloque_titanio', 'K': 'voltaje:controlador_clima'})
+# salen dos: uno solo no lleva a ninguna parte
+forma('portal_estelar', ['IRI', 'PSP', 'ILI'], {'I': IR, 'R': 'corazon_reina', 'P': 'bloque_platino', 'S': 'voltaje:superordenador', 'L': 'corazon_leviatan'}, n=2)
 for metal, ingles, clave in (('platino', 'platinum', PL), ('iridio', 'iridium', IR)):
     forma(f'bloque_{metal}', ['TTT', 'TTT', 'TTT'], {'T': clave}, 'building')
     receta(f'lingote_{metal}_desde_bloque', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I(f'bloque_{metal}')], 'result': {'id': P(f'lingote_{metal}'), 'count': 9}})
@@ -162,6 +164,7 @@ NUEVOS = [
     ('iridio', 'nave_minera', 'lingote_iridio', 'goal', ('El corazón de la roca', 'Heart of the Rock'), ('Consigue un lingote de iridio', 'Get an iridium ingot'), TENER('lingote_iridio')),
     ('terraformador', 'marte', 'terraformador', 'goal', ('Un respiro', 'A Breath of Air'), ('Haz crecer una zona verde en Marte con el terraformador', 'Grow a green zone on Mars with the terraformer'), JUEGO),
     ('marte_verde', 'terraformador', 'minecraft:oak_sapling', 'challenge', ('Planeta B', 'Planet B'), ('Lleva el terraformador hasta el final: 48 bloques a la redonda', 'Bring the terraformer to the very end: 48 blocks all around'), JUEGO),
+    ('portal_estelar', 'iridio', 'portal_estelar', 'challenge', ('A un paso', 'One Step Away'), ('Cruza un portal estelar a otro mundo', 'Walk through a star portal into another world'), JUEGO),
 ]
 TEXTOS = {}
 
@@ -180,6 +183,7 @@ def logros(lista):
 # ------------------------------------------------------------ traducciones
 NOMBRES = {
     'block.terraformador': ('Terraformador', 'Terraformer'), 'block.pieza_gigante': ('Pieza de una máquina gigante', 'Giant Machine Part'), 'biome.marte_verde': ('Marte verde', 'Green Mars'),
+    'block.portal_estelar': ('Portal estelar', 'Star Portal'),
     'block.roca_asteroide': ('Roca de asteroide', 'Asteroid Rock'), 'block.regolito_asteroide': ('Polvo de asteroide', 'Asteroid Dust'), 'block.hierro_meteorico': ('Hierro meteórico', 'Meteoric Iron'),
     'block.hielo_cometa': ('Hielo de cometa', 'Comet Ice'), 'block.mena_platino': ('Mena de platino', 'Platinum Ore'), 'block.mena_iridio': ('Mena de iridio', 'Iridium Ore'),
     'block.mena_diamante_asteroide': ('Mena de diamante de asteroide', 'Asteroid Diamond Ore'), 'block.mena_oro_asteroide': ('Mena de oro de asteroide', 'Asteroid Gold Ore'),

@@ -41,6 +41,11 @@ public class GiganteBlock<T extends BlockEntity> extends AparatoBlock<T> {
             return List.of();
         }
 
+        /** Las que solo llenan la mitad de abajo de su hueco. */
+        default boolean media(BlockPos pieza, Direction frente) {
+            return false;
+        }
+
         String pide();
     }
 
@@ -86,11 +91,12 @@ public class GiganteBlock<T extends BlockEntity> extends AparatoBlock<T> {
         super.onPlace(st, level, pos, antes, movido);
         if (level.isClientSide || antes.is(this))
             return;
-        for (BlockPos d : planta.piezas(st.getValue(FRENTE))) {
+        Direction f = st.getValue(FRENTE);
+        for (BlockPos d : planta.piezas(f)) {
             BlockPos q = pos.offset(d);
             if (!level.getBlockState(q).canBeReplaced())
                 continue;
-            level.setBlock(q, EspacioBlocks.PIEZA.getDefaultState(), Block.UPDATE_ALL);
+            level.setBlock(q, EspacioBlocks.PIEZA.getDefaultState().setValue(PiezaBlock.MEDIA, planta.media(d, f)), Block.UPDATE_ALL);
             if (level.getBlockEntity(q) instanceof PiezaBlockEntity e)
                 e.ponerBase(d);
         }

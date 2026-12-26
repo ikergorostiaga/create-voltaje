@@ -94,6 +94,11 @@ abstract class PantallaEspacial extends Screen {
         return sobre && clic;
     }
 
+    /** Si acaban de hacer clic, esté donde esté el ratón. */
+    protected boolean tocado() {
+        return clic;
+    }
+
     /** El ruido de un botón. */
     protected void pulsar() {
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));

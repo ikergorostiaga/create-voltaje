@@ -21,15 +21,35 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Un hueco de una máquina gigante: invisible, y todo lo que le hacen se lo hace a la máquina. */
 public class PiezaBlock extends Block implements EntityBlock, IWrenchable, IProxyHoveringInformation {
 
+    /** Si solo llena la mitad de abajo: los escalones. */
+    public static final BooleanProperty MEDIA = BooleanProperty.create("media");
+    private static final VoxelShape MITAD = Block.box(0, 0, 0, 16, 8, 16);
+
     public PiezaBlock(Properties properties) {
         super(properties);
+        registerDefaultState(defaultBlockState().setValue(MEDIA, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(MEDIA);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState st, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return st.getValue(MEDIA) ? MITAD : Shapes.block();
     }
 
     @Override

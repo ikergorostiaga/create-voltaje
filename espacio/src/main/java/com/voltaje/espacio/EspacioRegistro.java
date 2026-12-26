@@ -19,6 +19,7 @@ import com.voltaje.espacio.asteroides.NaveMineraEntity;
 import com.voltaje.espacio.asteroides.SueloAsteroides;
 import com.voltaje.espacio.carga.CoheteCargaEntity;
 import com.voltaje.espacio.carga.RegistroCarga;
+import com.voltaje.espacio.portal.RegistroPortales;
 import com.voltaje.espacio.carga.TorreCargaMenu;
 import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.cohete.CoheteMarcianoEntity;
@@ -295,7 +296,10 @@ public class EspacioRegistro {
             e.register(RAPE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RapeEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
             e.register(DRON_MINERO.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, DronMineroEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         });
-        bus.addListener((RegisterTicketControllersEvent e) -> e.register(RegistroCarga.CONTROLADOR));
+        bus.addListener((RegisterTicketControllersEvent e) -> {
+            e.register(RegistroCarga.CONTROLADOR);
+            e.register(RegistroPortales.CONTROLADOR);
+        });
         bus.addListener(EspacioRegistro::capacidades);
     }
 
@@ -327,6 +331,7 @@ public class EspacioRegistro {
         energia(event, EspacioBlockEntities.GENERADOR_HIDROTERMAL.get());
         // las gigantes, por cualquiera de sus bloques
         gigante(event, EspacioBlockEntities.TERRAFORMADOR.get());
+        energia(event, EspacioBlockEntities.PORTAL.get());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, EspacioBlockEntities.PIEZA.get(), (be, cara) -> be.maquina() instanceof TieneEnergia t ? t.getEnergyStorage() : null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.PIEZA.get(), (be, cara) -> be.maquina() instanceof PiezaBlockEntity.Entradas t ? t.objetos() : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EspacioBlockEntities.PIEZA.get(), (be, cara) -> be.maquina() instanceof PiezaBlockEntity.Entradas t ? t.fluidos() : null);

@@ -22,6 +22,7 @@ import com.voltaje.espacio.huerto.HuertoBlockEntity;
 import com.voltaje.espacio.marte.HieloSecoBlock;
 import com.voltaje.espacio.marte.TerraformadorBlockEntity;
 import com.voltaje.espacio.orbita.PuertoBlock;
+import com.voltaje.espacio.portal.PortalEstelarBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 import com.voltaje.generador.BloqueConBE;
 
@@ -210,6 +211,10 @@ public class EspacioBlocks {
     public static final BlockEntry<GiganteBlock<TerraformadorBlockEntity>> TERRAFORMADOR = VoltajeEspacio.REGISTRATE
             .block("terraformador", p -> new GiganteBlock<>(p, TerraformadorBlockEntity.class, () -> EspacioBlockEntities.TERRAFORMADOR.get(), Plantas.TORRE))
             .properties(p -> gigante(p).lightLevel(st -> st.getValue(GiganteBlock.ACTIVA) ? 12 : 0)).item().build().register();
+
+    public static final BlockEntry<GiganteBlock<PortalEstelarBlockEntity>> PORTAL = VoltajeEspacio.REGISTRATE
+            .block("portal_estelar", p -> new GiganteBlock<>(p, PortalEstelarBlockEntity.class, () -> EspacioBlockEntities.PORTAL.get(), Plantas.ARO))
+            .properties(p -> gigante(p).lightLevel(st -> st.getValue(GiganteBlock.ACTIVA) ? 13 : 0)).item().build().register();
 
     // ---------------------------------------------------------------- la estación
 

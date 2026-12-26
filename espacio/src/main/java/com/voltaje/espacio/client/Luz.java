@@ -21,6 +21,17 @@ final class Luz extends RenderStateShard {
     /** Un resplandor redondo, la llama de un cohete (la base arriba) y las rayas de una burbuja. */
     static final RenderType BRILLO = de("brillo"), LLAMA = de("llama"), BURBUJA = de("burbuja");
 
+    /** El agua del portal estelar: una capa que tapa lo de detrás y otra que solo suma brillo. */
+    static final RenderType AGUA = RenderType.create("voltaje_espacio_agua", DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 65536, false, false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new ShaderStateShard(GameRenderer::getPositionTexColorShader))
+                    .setTextureState(new TextureStateShard(textura("portal"), true, false))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_DEPTH_WRITE)
+                    .createCompositeState(false)), REFLEJO = de("portal");
+
     /** Los cristales de la cabina: como el cristal tintado, pero sin tapar lo que queda detrás. */
     static final RenderType CRISTAL = RenderType.create("voltaje_espacio_cristal", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false, true,
             RenderType.CompositeState.builder()
