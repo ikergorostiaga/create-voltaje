@@ -545,11 +545,6 @@ public class BarcoPirataEntity extends Mob implements Enemy, Estela.Barco {
     }
 
     @Override
-    public boolean canBreatheUnderwater() {
-        return true;
-    }
-
-    @Override
     protected boolean canRide(Entity e) {
         return false;
     }
