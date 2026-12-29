@@ -630,6 +630,7 @@ NOMBRES = {
     'subtitles.nave_nodriza': ('Llega la nave nodriza', 'Mothership arrives'),
     'subtitles.nodriza_rayo': ('La nave nodriza dispara su rayo', 'Mothership fires its beam'),
     'subtitles.transmisor': ('Un transmisor llama al espacio', 'Transmitter calls into space'),
+    'gui.voltaje_defensa.barco': ('Barco', 'Warship'),
     'item.barco_guerra': ('Barco de guerra', 'Warship'),
     'item.trabuco': ('Trabuco', 'Blunderbuss'),
     'item.bandera_pirata': ('Bandera pirata', 'Pirate Flag'),

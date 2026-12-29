@@ -147,7 +147,8 @@ public class VehiculoCliente {
         g.fill(x - 1, y - 1, x + w + 1, y + alto + 1, 0xFF3FD8E8);
         g.fill(x, y, x + w, y + alto, 0xE00C141C);
         g.fill(x, y, x + w, y + 12, 0xFF1A2832);
-        g.drawString(mc.font, v.getDisplayName(), x + 5, y + 2, 0xFFE8F4FF, false);
+        // el nombre entero del barco pisaría el puesto que lleva cada uno
+        g.drawString(mc.font, v instanceof BarcoGuerraEntity && !v.hasCustomName() ? net.minecraft.network.chat.Component.translatable("gui.voltaje_defensa.barco") : v.getDisplayName(), x + 5, y + 2, 0xFFE8F4FF, false);
         if (v instanceof TanqueEntity t && mc.player != null) {
             String s = t.artillero() != mc.player ? "Conductor" : v.getPassengers().size() > 1 ? "Artillero" : "";
             g.drawString(mc.font, s, x + w - 5 - mc.font.width(s), y + 2, 0xFF9FE8FF, false);

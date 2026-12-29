@@ -1,3 +1,8 @@
+# hasta que estén cargadas las cuatro esquinas, no
+execute unless loaded -124 -60 -124 run return run schedule function escena:montar2 2s
+execute unless loaded 123 -60 -124 run return run schedule function escena:montar2 2s
+execute unless loaded -124 -60 123 run return run schedule function escena:montar2 2s
+execute unless loaded 123 -60 123 run return run schedule function escena:montar2 2s
 fill -120 -61 -120 119 -61 119 sand
 fill -124 -60 -124 123 -55 123 sand
 fill -120 -60 -120 119 -55 119 air
