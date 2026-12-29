@@ -95,6 +95,9 @@ public final class ArmasCliente {
     // ------------------------------------------------------------------ las hojas
 
     static float fuera(LivingEntity e, float pt) {
+        // en los tutoriales no hay ticks: están fuera o dentro
+        if (e.level() != Minecraft.getInstance().level)
+            return Cuerpo.si(e) != null && Cuerpo.si(e).armas > 0 ? 1 : 0;
         float[] f = FUERA.get(e);
         return f == null ? 0 : Mth.lerp(pt, f[0], f[1]);
     }

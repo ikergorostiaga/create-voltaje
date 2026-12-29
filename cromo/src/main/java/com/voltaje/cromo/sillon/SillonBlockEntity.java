@@ -215,6 +215,8 @@ public class SillonBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         com.voltaje.cromo.LogrosCromo.dar(p, "primer_implante");
         if (puesto.calidad == Calidad.LEGENDARIO)
             com.voltaje.cromo.LogrosCromo.dar(p, "legendario");
+        if (puesto.implante.tipo == com.voltaje.cromo.cuerpo.Tipo.BRAZOS)
+            com.voltaje.cromo.LogrosCromo.dar(p, "brazos_nuevos");
         if (c.puestos().size() == Hueco.values().length)
             com.voltaje.cromo.LogrosCromo.dar(p, "todo_cromo");
         if (c.donde(Implante.OJO_NOCTURNO) != null && c.donde(Implante.OJO_TACTICO) != null)

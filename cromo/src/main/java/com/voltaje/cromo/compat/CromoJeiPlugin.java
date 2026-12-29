@@ -51,6 +51,7 @@ public class CromoJeiPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration r) {
         info(r, CromoBlocks.SILLON.get(), "Ocupa dos bloques y necesita energía: 10.000 FE por operación. Clic derecho para tumbarte: se abre la pantalla de tu cuerpo. Elige una parte y el implante que quieras ponerte. Mientras estás tumbado, llena la batería de tu cuerpo.");
         info(r, CromoItems.INYECTOR.get(), "Guarda 100.000 FE. Mantén clic derecho para pasarlos a la batería de tu cuerpo. Se carga en cualquier cargador.");
+        info(r, CromoItems.INHIBIDOR.get(), "Mantén clic derecho para pinchártelo: durante 20 minutos la ciberpsicosis no te afecta, lleves el cromo que lleves. Cada implante se lleva un poco de tu humanidad: por debajo de 50 ves cosas raras, por debajo de 25 se te escapan los brazos y por debajo de 8 pierdes el control.");
         info(r, CromoItems.LINGOTE_CROMO.get(), "Dos lingotes de acero y un cuarzo, en una mezcladora de Create con calor debajo.");
         info(r, CromoItems.FIRMWARE_RARO.get(), "En una mesa de herrería, con un implante común y una placa de cromo, lo vuelve raro. A veces sale en los cofres de mazmorras y ruinas.");
         info(r, CromoItems.FIRMWARE_LEGENDARIO.get(), "En una mesa de herrería, con un implante raro y una placa de cromo, lo vuelve legendario. Es muy difícil verlo en un cofre.");

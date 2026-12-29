@@ -222,16 +222,154 @@
    "grande": true
   },
   {
+   "id": "brazos",
+   "titulo": "Armado hasta los dientes",
+   "texto": "Cuchillas, puños de gorila o látigo: elige uno. Funcionan con la mano vacía, y el clic derecho tiene truco.",
+   "icono": "voltaje_cromo:cuchillas_mantis",
+   "x": 4.5,
+   "y": -2,
+   "requiere": [
+    "primer_implante"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:brazos_nuevos",
+     "texto": "Ponte un implante en los brazos"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:placa_cromo",
+     "cantidad": 6
+    },
+    {
+     "id": "voltaje_cromo:inhibidor",
+     "cantidad": 1
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "misiles",
+   "titulo": "Fuegos artificiales",
+   "texto": "Va en el antebrazo, y es compatible con cualquier arma. Mantén la G, apunta y suelta.",
+   "icono": "voltaje_cromo:lanzamisiles",
+   "x": 6,
+   "y": -2,
+   "requiere": [
+    "brazos"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:lanzamisiles"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:tnt",
+     "cantidad": 8
+    },
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 1
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "camara_lenta",
+   "titulo": "Más rápido que una bala",
+   "texto": "Con el Acelerador neural, pulsa la X con un arquero delante. Verás pasar la flecha.",
+   "icono": "voltaje_cromo:acelerador",
+   "x": 6,
+   "y": -1,
+   "requiere": [
+    "ojos"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:camara_lenta",
+     "texto": "Usa la cámara lenta"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:ender_pearl",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "hackeo",
+   "titulo": "Contraseña: 1234",
+   "texto": "Mira a un monstruo de un grupo y pulsa la H. Luego apártate y disfruta.",
+   "icono": "voltaje_cromo:cubierta_hackeo",
+   "x": 7.5,
+   "y": -1,
+   "requiere": [
+    "camara_lenta"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:hackeo",
+     "texto": "Hackea algo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:chip_neural",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "inhibidor",
+   "titulo": "Tómate la pastilla",
+   "texto": "Cuanto más cromo, menos humanidad. Si empiezas a ver cosas raras, pínchate un Inhibidor.",
+   "icono": "voltaje_cromo:inhibidor",
+   "x": 7.5,
+   "y": 1,
+   "requiere": [
+    "titanio"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:inhibidor"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:inhibidor",
+     "cantidad": 3
+    }
+   ],
+   "xp": 80
+  },
+  {
    "id": "todo_cromo",
    "titulo": "Más máquina que persona",
-   "texto": "Diez partes, diez implantes.",
+   "texto": "Son catorce huecos. Con implantes legendarios te quedará algo de humanidad. Muy poca.",
    "icono": "voltaje_cromo:bloque_cromo",
-   "x": 7.5,
+   "x": 9,
    "y": 0,
    "requiere": [
     "legendario",
-    "titanio",
-    "ojos"
+    "inhibidor",
+    "hackeo",
+    "misiles"
    ],
    "tareas": [
     {

@@ -24,9 +24,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -130,6 +137,49 @@ public class CromoPonderScenes {
         scene.world().modifyBlockEntity(pos, SillonBlockEntity.class, be -> be.demo(ticks, h, s));
     }
 
+    private static ElementLink<EntityElement> bicho(CreateSceneBuilder scene, EntityType<? extends Mob> tipo, Vec3 donde, float giro) {
+        return scene.world().createEntity(w -> {
+            Mob b = tipo.create(w);
+            b.setPos(donde);
+            b.setOldPosAndRot();
+            b.setYRot(giro);
+            b.yRotO = b.yBodyRot = b.yBodyRotO = b.yHeadRot = b.yHeadRotO = giro;
+            b.setNoGravity(true);
+            b.setNoAi(true);
+            return b;
+        });
+    }
+
+    /** Un golpe con el brazo. */
+    private static void golpe(CreateSceneBuilder scene, ElementLink<EntityElement> quien) {
+        scene.world().modifyEntity(quien, e -> {
+            if (e instanceof LivingEntity v) {
+                v.swinging = false;
+                v.swing(InteractionHand.MAIN_HAND);
+            }
+        });
+    }
+
+    private static void dolor(CreateSceneBuilder scene, ElementLink<EntityElement> quien) {
+        scene.world().modifyEntity(quien, e -> {
+            if (e instanceof LivingEntity v)
+                v.hurtTime = v.hurtDuration = 10;
+        });
+    }
+
+    private static void adios(CreateSceneBuilder scene, ElementLink<EntityElement> quien, Vec3 donde) {
+        scene.world().modifyEntity(quien, Entity::discard);
+        particulas(scene, donde.add(0, 0.9, 0), ParticleTypes.POOF, new Vec3(0, 0.03, 0), 8, 2);
+    }
+
+    /** Un arco de chispas delante de alguien que mira hacia el este. */
+    private static void arco(CreateSceneBuilder scene, Vec3 centro, double radio, ParticleOptions tipo) {
+        for (int i = -4; i <= 4; i++) {
+            double a = i * 0.24;
+            scene.effects().emitParticles(centro.add(Math.cos(a) * radio, 0, Math.sin(a) * radio), scene.effects().simpleParticleEmitter(tipo, Vec3.ZERO), 3, 1);
+        }
+    }
+
     private static void mover(CreateSceneBuilder scene, ElementLink<EntityElement> quien, Vec3 a) {
         scene.world().modifyEntity(quien, e -> {
             e.xo = e.xOld = e.getX();
@@ -153,7 +203,7 @@ public class CromoPonderScenes {
         scene.idle(12);
         paciente(scene, s, con(Hueco.PIERNAS, Implante.PIERNAS_RESORTE, Calidad.COMUN));
         sillon(scene, s, 0, null, ItemStack.EMPTY);
-        texto(scene, "Haz clic derecho para tumbarte. Se abre la pantalla con las diez partes de tu cuerpo", encima, true);
+        texto(scene, "Haz clic derecho para tumbarte. Se abre la pantalla con las partes de tu cuerpo", encima, true);
         sillon(scene, s, SillonBlockEntity.DURACION, Hueco.CORAZON, ImplanteItem.con(Implante.SEGUNDO_CORAZON, Calidad.LEGENDARIO));
         texto(scene, "Elige una parte y el implante que quieras de tu inventario. Los brazos robot hacen el resto", encima, true);
         particulas(scene, util.vector().of(2.5, 1.9, 2.2), ParticleTypes.ELECTRIC_SPARK, new Vec3(0, 0.12, 0), 5, 6);
@@ -252,6 +302,199 @@ public class CromoPonderScenes {
         clic(scene, encima, CromoItems.FIRMWARE_LEGENDARIO.asStack());
         texto(scene, "Con un Firmware legendario y el implante raro, sale el legendario: el mejor de todos", encima, true);
         texto(scene, "Pasa el ratón por encima de un implante para ver lo que hace con su calidad", encima, false);
+        scene.markAsFinished();
+    }
+
+    public static void brazos(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("armas_brazos", "Cuchillas, puños, látigo y misiles");
+        Vec3 yo = util.vector().of(1.2, 1, 2.5), uno = util.vector().of(2.9, 1, 2.0), dos = util.vector().of(2.9, 1, 3.2), pecho = yo.add(0, 1.3, 0);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        ElementLink<EntityElement> v = voluntario(scene, yo, -90, con(Hueco.BRAZOS, Implante.CUCHILLAS_MANTIS, Calidad.LEGENDARIO));
+        scene.idle(10);
+        texto(scene, "Las armas de los brazos se usan con la mano vacía. Pega con el clic izquierdo, como siempre", pecho, true);
+        ElementLink<EntityElement> a = bicho(scene, EntityType.ZOMBIE, uno, 90), b = bicho(scene, EntityType.ZOMBIE, dos, 90);
+        scene.idle(10);
+        cuerpo(scene, v, c -> c.armas = 200);
+        scene.idle(10);
+        golpe(scene, v);
+        arco(scene, pecho, 1.5, ParticleTypes.CRIT);
+        dolor(scene, a);
+        dolor(scene, b);
+        texto(scene, "Las Cuchillas mantis cortan a todos los de alrededor. Con el clic derecho saltas sobre tu presa", uno.add(0, 1.6, 0), true);
+        adios(scene, a, uno);
+        adios(scene, b, dos);
+        cuerpo(scene, v, c -> c.armas = 0);
+        scene.idle(15);
+        // los puños
+        cuerpo(scene, v, con(Hueco.BRAZOS, Implante.BRAZOS_GORILA, Calidad.RARO));
+        BlockPos piedra = util.grid().at(3, 1, 2);
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 2), Direction.DOWN);
+        scene.idle(20);
+        for (int i = 2; i >= 1; i--) {
+            golpe(scene, v);
+            scene.idle(3);
+            scene.world().destroyBlock(piedra.above(i - 1));
+            scene.idle(12);
+        }
+        texto(scene, "Los Brazos de gorila rompen la piedra a puñetazos y la recogen, sin pico", util.vector().centerOf(piedra), true);
+        ElementLink<EntityElement> z = bicho(scene, EntityType.ZOMBIE, yo.add(1.3, 0.35, 0), 90);
+        texto(scene, "Con el clic derecho agarras a un enemigo, y con otro lo lanzas contra los demás", yo.add(1.3, 1.6, 0), true);
+        golpe(scene, v);
+        for (int i = 1; i <= 16; i++) {
+            mover(scene, z, yo.add(1.3 + i * 0.42, 0.35 + i * 0.12 - i * i * 0.007, 0));
+            scene.idle(1);
+        }
+        adios(scene, z, yo.add(8, 0.4, 0));
+        particulas(scene, yo.add(0.5, 0.1, 0), ParticleTypes.CLOUD, new Vec3(0, 0.08, 0), 14, 2);
+        texto(scene, "Agachado, el clic derecho golpea el suelo y levanta por el aire a todos los de alrededor", yo, false);
+        // el látigo
+        cuerpo(scene, v, con(Hueco.BRAZOS, Implante.LATIGO_ENERGIA, Calidad.LEGENDARIO));
+        Vec3 l1 = util.vector().of(4.2, 1, 1.4), l2 = util.vector().of(4.4, 1, 2.6), l3 = util.vector().of(4.0, 1, 3.8);
+        var h1 = bicho(scene, EntityType.HUSK, l1, 90);
+        var h2 = bicho(scene, EntityType.HUSK, l2, 90);
+        var h3 = bicho(scene, EntityType.HUSK, l3, 90);
+        scene.idle(15);
+        golpe(scene, v);
+        arco(scene, pecho, 1.4, ParticleTypes.ELECTRIC_SPARK);
+        arco(scene, pecho, 2.2, ParticleTypes.ELECTRIC_SPARK);
+        arco(scene, pecho, 3.0, ParticleTypes.ELECTRIC_SPARK);
+        dolor(scene, h1);
+        dolor(scene, h2);
+        dolor(scene, h3);
+        texto(scene, "El Látigo de energía corta a todos los que tengas delante, hasta a 8 bloques. Con el clic derecho enganchas a uno y te lo traes", l2.add(0, 1.6, 0), true);
+        // los misiles
+        cuerpo(scene, v, con(Hueco.ANTEBRAZO, Implante.LANZAMISILES, Calidad.LEGENDARIO));
+        scene.idle(10);
+        texto(scene, "El Lanzamisiles va aparte, en el antebrazo. Mantén la G para apuntar y suéltala para disparar", pecho, true);
+        Vec3[] blancos = { l1, l2, l3 };
+        for (int i = 0; i <= 8; i++) {
+            double k = i / 8d;
+            for (Vec3 x : blancos) {
+                Vec3 q = pecho.lerp(x.add(0, 1, 0), k).add(0, Math.sin(k * Math.PI) * 0.8, 0);
+                particulas(scene, q, ParticleTypes.FLAME, Vec3.ZERO, 3, 1);
+                particulas(scene, q, ParticleTypes.SMOKE, Vec3.ZERO, 2, 1);
+            }
+            scene.idle(1);
+        }
+        for (Vec3 x : blancos)
+            particulas(scene, x.add(0, 1, 0), ParticleTypes.EXPLOSION, Vec3.ZERO, 1, 1);
+        adios(scene, h1, l1);
+        adios(scene, h2, l2);
+        adios(scene, h3, l3);
+        texto(scene, "Cada misil persigue a su blanco. Tarda unos segundos en volver a cargarse", l2.add(0, 1, 0), false);
+        scene.markAsFinished();
+    }
+
+    public static void cerebro(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("cerebro", "Implantes en el cerebro");
+        Vec3 yo = util.vector().of(1.0, 1, 1.2), pecho = yo.add(0, 1.4, 0);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        ElementLink<EntityElement> v = voluntario(scene, yo, -90, con(Hueco.CEREBRO, Implante.ACELERADOR, Calidad.LEGENDARIO, Hueco.PIERNAS, Implante.PIERNAS_TITANIO, Calidad.RARO));
+        scene.idle(10);
+        texto(scene, "En la cabeza te caben dos de estos tres: el Acelerador, el Berserker y la Cubierta de hackeo", yo.add(0, 1.8, 0), true);
+        ElementLink<EntityElement> flecha = scene.world().createEntity(w -> {
+            Arrow f = new Arrow(EntityType.ARROW, w);
+            f.setNoGravity(true);
+            f.setPos(4.6, 2.3, 1.2);
+            f.setOldPosAndRot();
+            f.setYRot(-90);
+            f.yRotO = -90;
+            return f;
+        });
+        scene.overlay().showText(110).text("Con el Acelerador, pulsa la X: cámara lenta. Los monstruos, las flechas y todo lo que cae se frena menos tú").placeNearTarget().pointAt(util.vector().of(3.4, 2.3, 1.2)).attachKeyFrame();
+        for (int i = 0; i <= 50; i++) {
+            double k = i / 50d;
+            mover(scene, flecha, util.vector().of(4.6 - 1.8 * k, 2.3, 1.2));
+            // él corre alrededor
+            double g = -Math.PI / 2 + k * Math.PI * 2;
+            Vec3 q = util.vector().of(2.4 + 1.4 * Math.cos(g + Math.PI / 2 + Math.PI), 1, 2.2 + 1.2 * Math.sin(g + Math.PI / 2 + Math.PI));
+            if (i > 8) {
+                mover(scene, v, i == 50 ? yo : q);
+                float giro = (float) Math.toDegrees(g + Math.PI / 2 + Math.PI);
+                scene.world().modifyEntity(v, e -> {
+                    e.setYRot(giro);
+                    e.setYHeadRot(giro);
+                    e.setYBodyRot(giro);
+                });
+                particulas(scene, q.add(0, 1, 0), i % 2 == 0 ? ParticleTypes.GLOW : ParticleTypes.END_ROD, Vec3.ZERO, 2, 1);
+            }
+            scene.idle(2);
+        }
+        scene.world().modifyEntity(flecha, Entity::discard);
+        scene.world().modifyEntity(v, e -> {
+            e.setYRot(-90);
+            e.setYHeadRot(-90);
+            e.setYBodyRot(-90);
+        });
+        scene.idle(15);
+        cuerpo(scene, v, con(Hueco.CEREBRO, Implante.BERSERKER, Calidad.LEGENDARIO));
+        particulas(scene, pecho, ParticleTypes.ANGRY_VILLAGER, new Vec3(0, 0.02, 0), 2, 4);
+        texto(scene, "Con el Berserker, pulsa la N: pegas y corres mucho más, y cada golpe te cura. Al acabarse te quedas flojo un rato", pecho, true);
+        cuerpo(scene, v, con(Hueco.CEREBRO, Implante.CUBIERTA_HACKEO, Calidad.LEGENDARIO));
+        Vec3 uno = util.vector().of(3.4, 1, 0.9), dos = util.vector().of(4.4, 1, 0.9);
+        ElementLink<EntityElement> a = bicho(scene, EntityType.ZOMBIE, uno, 90), b = bicho(scene, EntityType.ZOMBIE, dos, 90);
+        scene.idle(15);
+        scene.overlay().showText(110).text("Con la Cubierta de hackeo, mira a un monstruo y pulsa la H: se vuelve contra los suyos, y su virus puede contagiarse").placeNearTarget().pointAt(uno.add(0, 1.7, 0)).attachKeyFrame();
+        for (int i = 0; i <= 10; i++) {
+            particulas(scene, pecho.add(0, 0.2, 0).lerp(uno.add(0, 1.5, 0), i / 10d), ParticleTypes.COMPOSTER, Vec3.ZERO, 2, 1);
+            scene.idle(2);
+        }
+        particulas(scene, uno.add(0, 1.6, 0), ParticleTypes.ELECTRIC_SPARK, new Vec3(0, 0.05, 0), 6, 6);
+        scene.world().modifyEntity(a, e -> {
+            e.setYRot(-90);
+            e.setYHeadRot(-90);
+            e.setYBodyRot(-90);
+        });
+        for (int i = 0; i < 4; i++) {
+            scene.idle(12);
+            golpe(scene, a);
+            dolor(scene, b);
+        }
+        adios(scene, b, dos);
+        scene.idle(35);
+        adios(scene, a, uno);
+        scene.world().showSection(util.select().fromTo(0, 1, 4, 4, 3, 4), Direction.NORTH);
+        scene.idle(20);
+        BlockPos puerta = util.grid().at(2, 1, 4);
+        scene.world().modifyBlock(puerta, s -> s.setValue(DoorBlock.OPEN, true), false);
+        scene.world().modifyBlock(puerta.above(), s -> s.setValue(DoorBlock.OPEN, true), false);
+        particulas(scene, util.vector().of(2.5, 2, 3.9), ParticleTypes.ELECTRIC_SPARK, new Vec3(0, 0.05, 0), 6, 4);
+        texto(scene, "También abre las puertas de hierro y apaga un rato las torretas de otros", util.vector().of(2.5, 2.4, 4), true);
+        scene.markAsFinished();
+    }
+
+    public static void psicosis(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("ciberpsicosis", "Humanidad y ciberpsicosis");
+        Vec3 yo = util.vector().of(2.5, 1, 2.5), cabeza = yo.add(0, 1.8, 0);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        ElementLink<EntityElement> v = voluntario(scene, yo, 150, con(Hueco.PIERNAS, Implante.PIERNAS_TITANIO, Calidad.COMUN, Hueco.OJO_DERECHO, Implante.OJO_TACTICO, Calidad.COMUN));
+        scene.idle(10);
+        texto(scene, "Empiezas con 100 de humanidad, y cada implante se lleva un poco. La ves en la pantalla de tu cuerpo, con la K", cabeza, true);
+        cuerpo(scene, v, con(Hueco.BRAZOS, Implante.BRAZOS_GORILA, Calidad.COMUN, Hueco.PIEL_DENTRO, Implante.PIEL_BLINDADA, Calidad.COMUN, Hueco.CORAZON, Implante.SEGUNDO_CORAZON, Calidad.COMUN));
+        texto(scene, "Por debajo de 50 te vuelves inestable: ves y oyes cosas que no están ahí", cabeza, true);
+        cuerpo(scene, v, con(Hueco.CEREBRO, Implante.BERSERKER, Calidad.COMUN));
+        golpe(scene, v);
+        texto(scene, "Por debajo de 25 los brazos se te escapan, y pegan a quien tengas delante", cabeza, true);
+        cuerpo(scene, v, con(Hueco.ANTEBRAZO, Implante.LANZAMISILES, Calidad.COMUN, Hueco.COLUMNA, Implante.COLUMNA_BATERIA, Calidad.COMUN));
+        ElementLink<EntityElement> vaca = bicho(scene, EntityType.PIG, util.vector().of(3.6, 1, 1.6), 200);
+        scene.idle(5);
+        for (int i = 0; i < 3; i++) {
+            golpe(scene, v);
+            dolor(scene, vaca);
+            particulas(scene, cabeza, ParticleTypes.ANGRY_VILLAGER, new Vec3(0, 0.02, 0), 1, 1);
+            scene.idle(10);
+        }
+        texto(scene, "Y por debajo de 8 te dan ataques de ciberpsicosis: pierdes el control y vas a por el más cercano, sea quien sea", cabeza, true);
+        clic(scene, yo.add(0, 2.3, 0), CromoItems.INHIBIDOR.asStack());
+        particulas(scene, cabeza, ParticleTypes.HEART, new Vec3(0, 0.05, 0), 2, 3);
+        texto(scene, "Un Inhibidor te calma durante 20 minutos, lleves el cromo que lleves", cabeza, true);
+        texto(scene, "Los implantes raros y legendarios se llevan menos humanidad que los comunes", cabeza, false);
         scene.markAsFinished();
     }
 }

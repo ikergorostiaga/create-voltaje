@@ -17,4 +17,4 @@ execute unless entity @e[tag=c8b,nbt={Health:20.0f,DeathTime:0s}] run say OK cua
 execute if entity @e[tag=c8b,nbt={Health:20.0f,DeathTime:0s}] run say FALLO cuando se acaba el camuflaje, el gólem lo ataca
 fill -12 -60 -6 40 -40 14 air
 kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
-schedule function prueba:gusano 2s
+schedule function prueba:cromo_armas 1s

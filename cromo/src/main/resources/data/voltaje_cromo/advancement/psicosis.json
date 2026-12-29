@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:brazos_nuevos",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:inhibidor"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.psicosis.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.psicosis.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

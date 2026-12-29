@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DKD",
+    "ECE",
+    "IXI"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "K": {
+      "item": "minecraft:clock"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "I": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "voltaje_cromo:chasis_implante"
+    },
+    "X": {
+      "item": "voltaje_cromo:chip_neural"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:acelerador",
+    "count": 1
+  }
+}

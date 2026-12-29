@@ -22,7 +22,7 @@ if [ $ARRANCO = 0 ]; then
   parar; exit 1
 fi
 echo "El servidor arrancó bien."
-for i in $(seq 1 90); do
+for i in $(seq 1 120); do
   if grep -q 'PRUEBA TERMINADA' server.log; then break; fi
   if ! kill -0 $PID 2>/dev/null; then break; fi
   sleep 5

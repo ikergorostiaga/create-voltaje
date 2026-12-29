@@ -33,7 +33,7 @@ public final class Psicosis {
         return 20 * (minimo + r.nextInt(extra));
     }
 
-    static void tick(ServerLevel server, Player p, Cuerpo c) {
+    public static void tick(ServerLevel server, Player p, Cuerpo c) {
         int n = p.isCreative() || p.isSpectator() || p.isSleeping() || p.isPassenger() ? 0 : c.locura();
         if (c.psicosis > 0) {
             if (n < 3) {
@@ -65,6 +65,7 @@ public final class Psicosis {
         c.avisar();
         Armas.sonar(p, CromoRegistro.SON_PSICOSIS.get(), 1, 1);
         EfectoPayload.enviar(p, EfectoPayload.PSICOSIS, ticks);
+        com.voltaje.cromo.LogrosCromo.dar(p, "psicosis");
     }
 
     private static void acabar(Player p, Cuerpo c) {
@@ -98,7 +99,7 @@ public final class Psicosis {
     }
 
     /** Un brazo que se le dispara: pega a quien tenga delante, y si no hay nadie, se da a sí mismo. */
-    private static void espasmo(ServerLevel server, Player p) {
+    public static void espasmo(ServerLevel server, Player p) {
         Vec3 mira = p.getLookAngle();
         List<LivingEntity> l = server.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(2.8),
                 x -> presa(p, x) && x.position().subtract(p.position()).normalize().dot(mira) > 0.2 && p.hasLineOfSight(x));

@@ -15,6 +15,10 @@ public final class TorretasCompat {
         return level.getBlockEntity(pos) instanceof TorretaBase;
     }
 
+    public static boolean apagada(Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof TorretaBase t && t.saboteada();
+    }
+
     public static void apagar(Level level, BlockPos pos, int ticks) {
         if (level.getBlockEntity(pos) instanceof TorretaBase t)
             t.sabotear(ticks);

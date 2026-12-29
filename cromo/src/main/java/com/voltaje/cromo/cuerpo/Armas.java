@@ -103,7 +103,7 @@ public final class Armas {
 
     // ------------------------------------------------------------------ cada tick
 
-    static void atributos(LivingEntity e, Cuerpo c) {
+    public static void atributos(LivingEntity e, Cuerpo c) {
         Puesto p = arma(e);
         double dano = 0, ritmo = 0, empuja = 0, llega = 0;
         if (p != null)

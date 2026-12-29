@@ -47,7 +47,8 @@ def forma(nombre, patron, clave, cat='misc', n=1, archivo=None):
                                'result': {'id': R(nombre), 'count': n}})
 
 
-IMPLANTES = ('ojo_nocturno', 'ojo_tactico', 'branquias', 'segundo_corazon', 'digestor', 'nanobots', 'piel_blindada', 'camuflaje', 'columna_bateria', 'piernas_resorte', 'piernas_titanio')
+IMPLANTES = ('ojo_nocturno', 'ojo_tactico', 'branquias', 'segundo_corazon', 'digestor', 'nanobots', 'piel_blindada', 'camuflaje', 'columna_bateria', 'piernas_resorte', 'piernas_titanio',
+             'cuchillas_mantis', 'brazos_gorila', 'latigo_energia', 'lanzamisiles', 'acelerador', 'berserker', 'cubierta_hackeo')
 CIR, BOB, ACE, BAT, DIA = 'voltaje:circuito', 'voltaje:bobina_cobre', 'voltaje:lingote_acero', 'voltaje:bateria_portatil', 'minecraft:diamond'
 PL, CH, CP = 'placa_cromo', 'chasis_implante', 'chip_neural'
 CC = {'C': CH, 'X': CP}
@@ -71,6 +72,14 @@ forma('camuflaje', ['AEA', 'GCG', 'AXA'], {'A': 'minecraft:amethyst_shard', 'E':
 forma('columna_bateria', ['BPB', 'BCB', 'PXP'], {'B': BAT, 'P': PL, **CC}, 'equipment')
 forma('piernas_resorte', ['PCP', 'SXS', 'S S'], {'P': 'minecraft:piston', 'S': 'minecraft:slime_ball', **CC}, 'equipment')
 forma('piernas_titanio', ['DJD', 'PCP', 'PXP'], {'D': DIA, 'J': 'piernas_resorte', 'P': PL, **CC}, 'equipment')
+forma('cuchillas_mantis', ['S S', 'PCP', ' X '], {'S': 'minecraft:diamond_sword', 'P': PL, **CC}, 'equipment')
+forma('brazos_gorila', ['PAP', 'BCB', 'PXP'], {'P': PL, 'A': 'minecraft:anvil', 'B': 'minecraft:piston', **CC}, 'equipment')
+forma('latigo_energia', ['RLR', 'BCB', ' X '], {'R': 'minecraft:blaze_rod', 'L': 'minecraft:lead', 'B': BAT, **CC}, 'equipment')
+forma('lanzamisiles', ['TDT', 'PCP', 'IXI'], {'T': 'minecraft:tnt', 'D': 'minecraft:dispenser', 'P': PL, 'I': CIR, **CC}, 'equipment')
+forma('acelerador', ['DKD', 'ECE', 'IXI'], {'D': DIA, 'K': 'minecraft:clock', 'E': 'minecraft:ender_eye', 'I': CIR, **CC}, 'equipment')
+forma('berserker', ['ZNZ', 'RCR', 'IXI'], {'Z': 'minecraft:blaze_powder', 'N': 'minecraft:netherite_scrap', 'R': 'minecraft:redstone_block', 'I': CIR, **CC}, 'equipment')
+forma('cubierta_hackeo', ['EOE', 'ICI', 'IXI'], {'E': 'minecraft:ender_pearl', 'O': 'minecraft:observer', 'I': CIR, **CC}, 'equipment')
+forma('inhibidor', [' P ', 'GMG', ' N '], {'P': PL, 'G': 'minecraft:glass', 'M': 'minecraft:milk_bucket', 'N': 'minecraft:iron_nugget'}, 'equipment', n=4)
 forma('firmware_raro', ['LIL', 'IXI', 'LIL'], {'L': 'minecraft:lapis_lazuli', 'I': CIR, 'X': CP})
 forma('firmware_legendario', ['GDG', 'NFN', 'GDG'], {'G': 'minecraft:gold_ingot', 'D': DIA, 'N': 'minecraft:netherite_scrap', 'F': 'firmware_raro'})
 for i in IMPLANTES:
@@ -101,7 +110,7 @@ escribir(f'{MOD}/loot_table/blocks/sillon_operaciones.json', suelta('sillon_oper
 objeto = lambda n, peso, cuantos=None: {'type': 'minecraft:item', 'name': P(n), 'weight': peso, **({'functions': [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': cuantos[0], 'max': cuantos[1]}}]} if cuantos else {})}
 escribir(f'{MOD}/loot_table/chests/ruinas.json', {'type': 'minecraft:chest', 'random_sequence': P('chests/ruinas'), 'pools': [
     {'rolls': 1, 'conditions': [{'condition': 'minecraft:random_chance', 'chance': 0.4}], 'entries': [
-        objeto('chip_neural', 30, (1, 2)), objeto('placa_cromo', 30, (2, 5)), objeto('chasis_implante', 14), objeto('firmware_raro', 14), objeto('firmware_legendario', 3), objeto('inyector', 6),
+        objeto('chip_neural', 30, (1, 2)), objeto('placa_cromo', 30, (2, 5)), objeto('chasis_implante', 14), objeto('firmware_raro', 14), objeto('firmware_legendario', 3), objeto('inyector', 6), objeto('inhibidor', 14, (1, 2)),
         *[objeto(i, 1) for i in IMPLANTES]]}]})
 RUINAS = [f'minecraft:chests/{n}' for n in ('simple_dungeon', 'abandoned_mineshaft', 'stronghold_corridor', 'stronghold_library', 'ancient_city', 'end_city_treasure', 'bastion_treasure', 'pillager_outpost', 'woodland_mansion',
                                             'trial_chambers/reward', 'ruined_portal')]
@@ -122,6 +131,10 @@ LOGROS = [
     ('ojos_nuevos', 'primer_implante', 'ojo_nocturno', 'task', ('Unos ojos nuevos', 'New Pair of Eyes'), ('Lleva un ojo nocturno y otro táctico a la vez', 'Wear a night eye and a tactical eye at once'), JUEGO),
     ('firmware', 'primer_implante', 'firmware_raro', 'task', ('Actualización disponible', 'Update Available'), ('Consigue un Firmware raro', 'Get a Rare Firmware'), TENER('firmware_raro')),
     ('legendario', 'firmware', 'firmware_legendario', 'goal', ('Cromo de leyenda', 'Legendary Chrome'), ('Ponte un implante legendario', 'Install a legendary implant'), JUEGO),
+    ('brazos_nuevos', 'primer_implante', 'cuchillas_mantis', 'task', ('Armado hasta los dientes', 'Armed to the Teeth'), ('Ponte un implante en los brazos', 'Install an arm implant'), JUEGO),
+    ('camara_lenta', 'brazos_nuevos', 'acelerador', 'goal', ('Más rápido que una bala', 'Faster Than a Bullet'), ('Usa la cámara lenta del Acelerador neural', 'Use the slow motion of the Neural Accelerator'), JUEGO),
+    ('hackeo', 'brazos_nuevos', 'cubierta_hackeo', 'goal', ('Contraseña: 1234', 'Password: 1234'), ('Hackea algo con la Cubierta de hackeo', 'Hack something with the Hacking Deck'), JUEGO),
+    ('psicosis', 'brazos_nuevos', 'inhibidor', 'challenge', ('Se te ha ido la cabeza', "You've Lost It"), ('Sufre un ataque de ciberpsicosis', 'Suffer a cyberpsychosis attack'), JUEGO),
     ('todo_cromo', 'legendario', 'bloque_cromo', 'challenge', ('Más máquina que persona', 'More Machine Than Human'), ('Llena de cromo todas las partes de tu cuerpo', 'Fill every part of your body with chrome'), JUEGO),
 ]
 NOMBRES = {}
@@ -147,9 +160,21 @@ for k, v in {
     'item.piernas_resorte': ('Piernas de resorte', 'Spring Legs'), 'item.piernas_titanio': ('Piernas de titanio', 'Titanium Legs'), 'item.inyector': ('Inyector de energía', 'Energy Injector'),
     'item.lingote_cromo': ('Lingote de cromo', 'Chrome Ingot'), 'item.placa_cromo': ('Placa de cromo', 'Chrome Plate'), 'item.chasis_implante': ('Chasis de implante', 'Implant Chassis'),
     'item.chip_neural': ('Chip neural', 'Neural Chip'), 'item.firmware_raro': ('Firmware raro', 'Rare Firmware'), 'item.firmware_legendario': ('Firmware legendario', 'Legendary Firmware'),
+    'item.cuchillas_mantis': ('Cuchillas mantis', 'Mantis Blades'), 'item.brazos_gorila': ('Brazos de gorila', 'Gorilla Arms'), 'item.latigo_energia': ('Látigo de energía', 'Energy Whip'),
+    'item.lanzamisiles': ('Lanzamisiles de antebrazo', 'Forearm Missile Launcher'), 'item.acelerador': ('Acelerador neural', 'Neural Accelerator'), 'item.berserker': ('Módulo berserker', 'Berserker Module'),
+    'item.cubierta_hackeo': ('Cubierta de hackeo', 'Hacking Deck'), 'item.inhibidor': ('Inhibidor', 'Inhibitor'), 'entity.micromisil': ('Micromisil', 'Micro Missile'),
     'entity.asiento_sillon': ('Sillón de operaciones', 'Operating Chair'), 'entity.voluntario': ('Voluntario', 'Volunteer'),
     'key.categories.voltaje_cromo': ('Voltaje: Cromo', 'Voltaje: Chrome'), 'key.voltaje_cromo.panel': ('Ver tu cuerpo', 'Open body panel'), 'key.voltaje_cromo.zoom': ('Zoom del ojo táctico', 'Tactical eye zoom'),
     'key.voltaje_cromo.camuflaje': ('Camuflaje óptico', 'Optical camouflage'),
+    'key.voltaje_cromo.misiles': ('Apuntar y disparar misiles', 'Aim and fire missiles'), 'key.voltaje_cromo.lento': ('Cámara lenta', 'Slow motion'), 'key.voltaje_cromo.furia': ('Modo berserker', 'Berserker mode'),
+    'key.voltaje_cromo.hackeo': ('Hackear', 'Hack'),
+    'subtitles.voltaje_cromo.cuchillas': ('Cuchillas cortan', 'Blades slash'), 'subtitles.voltaje_cromo.cuchillas_salir': ('Arma sale del brazo', 'Arm weapon unfolds'), 'subtitles.voltaje_cromo.gorila': ('Puño de gorila golpea', 'Gorilla fist hits'),
+    'subtitles.voltaje_cromo.gorila_suelo': ('Puños sacuden el suelo', 'Fists shake the ground'), 'subtitles.voltaje_cromo.latigo': ('Látigo de energía restalla', 'Energy whip cracks'),
+    'subtitles.voltaje_cromo.misil_brazo': ('Micromisil sale disparado', 'Micro missile launches'), 'subtitles.voltaje_cromo.misil_brazo_estalla': ('Micromisil explota', 'Micro missile explodes'),
+    'subtitles.voltaje_cromo.camara_lenta': ('Tiempo se frena', 'Time slows down'), 'subtitles.voltaje_cromo.camara_lenta_fin': ('Tiempo vuelve a correr', 'Time speeds back up'),
+    'subtitles.voltaje_cromo.berserker': ('Alguien entra en furia', 'Someone goes berserk'), 'subtitles.voltaje_cromo.hackeo': ('Virus sube', 'Virus uploads'), 'subtitles.voltaje_cromo.hackeado': ('Hackeo completado', 'Hack completed'),
+    'subtitles.voltaje_cromo.hackeo_fallo': ('Hackeo cortado', 'Hack interrupted'), 'subtitles.voltaje_cromo.psicosis': ('Ataque de ciberpsicosis', 'Cyberpsychosis attack'),
+    'subtitles.voltaje_cromo.glitch': ('Cromo falla', 'Chrome glitches'), 'subtitles.voltaje_cromo.susurro': ('¿Quién anda ahí?', "Who's there?"), 'subtitles.voltaje_cromo.inhibidor': ('Inhibidor calma', 'Inhibitor soothes'),
     'tag.item.c.ingots.chromium': ('Lingotes de cromo', 'Chrome Ingots'), 'tag.item.c.plates.chromium': ('Placas de cromo', 'Chrome Plates'), 'tag.item.c.storage_blocks.chromium': ('Bloques de cromo', 'Chrome Blocks'),
     'subtitles.voltaje_cromo.operacion': ('Brazos robot operan', 'Robot arms operate'), 'subtitles.voltaje_cromo.implante_encender': ('Implante se enciende', 'Implant turns on'),
     'subtitles.voltaje_cromo.implante_apagar': ('Implante se apaga', 'Implant turns off'), 'subtitles.voltaje_cromo.arranque': ('Cromo arranca', 'Chrome boots up'),
@@ -166,7 +191,7 @@ INGLES = {
     'sillon_operaciones': ('Getting chromed in the Operating Chair', [
         'The Operating Chair takes two blocks: the feet go where you click, and the head goes behind',
         'It needs energy: 10,000 FE per operation. Cables connect to either of the two blocks',
-        'Right-click it to lie down. The screen with the ten parts of your body opens',
+        'Right-click it to lie down. The screen with the parts of your body opens',
         'Choose a part and the implant you want from your inventory. The robot arms do the rest',
         'The implant shows on your body: silver if common, blue if rare and gold if legendary',
         'To remove it or swap it, do the same: the old one goes back to your inventory',
@@ -184,6 +209,28 @@ INGLES = {
         'Landing does not hurt: the legs absorb it with energy, and if you fall from very high you push away whoever is near',
         'Run along a wall and you will climb onto it. Jump to push off, and look up to climb',
         'Spring Legs are simpler: you always jump one to three blocks higher']),
+    'armas_brazos': ('Blades, fists, whip and missiles', [
+        'Arm weapons are used with an empty hand. Hit with left click, as always',
+        'The Mantis Blades cut everyone around. Right-click to leap onto your prey',
+        'The Gorilla Arms punch through stone and collect it, no pickaxe needed',
+        'Right-click to grab an enemy, and again to throw it at the others',
+        'While sneaking, right-click pounds the ground and sends everyone around into the air',
+        'The Energy Whip cuts everyone in front of you, up to 8 blocks away. Right-click to hook one and pull it to you',
+        'The Missile Launcher goes separately, on the forearm. Hold G to aim and release it to fire',
+        'Each missile chases its target. It takes a few seconds to reload']),
+    'cerebro': ('Brain implants', [
+        'Your head has room for two of these three: the Accelerator, the Berserker and the Hacking Deck',
+        'With the Accelerator, press X: slow motion. Monsters, arrows and everything that falls slow down except you',
+        'With the Berserker, press N: you hit and run much harder, and every hit heals you. When it ends you are weak for a while',
+        'With the Hacking Deck, look at a monster and press H: it turns on its own kind, and its virus can spread',
+        'It also opens iron doors, and turns off the turrets of others for a while']),
+    'ciberpsicosis': ('Humanity and cyberpsychosis', [
+        'You start with 100 humanity, and each implant takes some of it. You can see it on your body screen, with K',
+        'Below 50 you become unstable: you see and hear things that are not there',
+        'Below 25 your arms act on their own, and hit whoever is in front of you',
+        'And below 8 you suffer cyberpsychosis attacks: you lose control and go for the nearest one, whoever it is',
+        'An Inhibitor calms you for 20 minutes, no matter how much chrome you have',
+        'Rare and legendary implants take less humanity than common ones']),
     'calidades': ('Rare and legendary implants', [
         'All implants are crafted common. There are three qualities, and each one improves their numbers',
         'At a smithing table, combine a Rare Firmware, the implant and a chrome plate: out comes the rare implant',

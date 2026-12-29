@@ -63,6 +63,21 @@
         },
         {
           "type": "minecraft:item",
+          "name": "voltaje_cromo:inhibidor",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "voltaje_cromo:ojo_nocturno",
           "weight": 1
         },
@@ -114,6 +129,41 @@
         {
           "type": "minecraft:item",
           "name": "voltaje_cromo:piernas_titanio",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:cuchillas_mantis",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:brazos_gorila",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:latigo_energia",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:lanzamisiles",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:acelerador",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:berserker",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:cubierta_hackeo",
           "weight": 1
         }
       ]

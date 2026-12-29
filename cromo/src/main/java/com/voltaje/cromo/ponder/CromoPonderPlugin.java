@@ -30,10 +30,18 @@ public class CromoPonderPlugin implements PonderPlugin {
                 .addStoryBoard("sillon_operaciones", CromoPonderScenes::sillon);
         h.forComponents(CromoItems.IMPLANTES.get(Implante.PIERNAS_TITANIO), CromoItems.IMPLANTES.get(Implante.PIERNAS_RESORTE))
                 .addStoryBoard("piernas_titanio", CromoPonderScenes::piernas);
+        h.forComponents(CromoItems.IMPLANTES.get(Implante.CUCHILLAS_MANTIS), CromoItems.IMPLANTES.get(Implante.BRAZOS_GORILA), CromoItems.IMPLANTES.get(Implante.LATIGO_ENERGIA),
+                CromoItems.IMPLANTES.get(Implante.LANZAMISILES))
+                .addStoryBoard("armas_brazos", CromoPonderScenes::brazos);
+        h.forComponents(CromoItems.IMPLANTES.get(Implante.ACELERADOR), CromoItems.IMPLANTES.get(Implante.BERSERKER), CromoItems.IMPLANTES.get(Implante.CUBIERTA_HACKEO))
+                .addStoryBoard("cerebro", CromoPonderScenes::cerebro);
+        h.forComponents(CromoItems.INHIBIDOR)
+                .addStoryBoard("vivir_con_cromo", CromoPonderScenes::psicosis);
         h.forComponents(implantes)
                 .addStoryBoard("sillon_operaciones", CromoPonderScenes::sillon)
                 .addStoryBoard("vivir_con_cromo", CromoPonderScenes::cuerpo)
-                .addStoryBoard("calidades", CromoPonderScenes::calidades);
+                .addStoryBoard("calidades", CromoPonderScenes::calidades)
+                .addStoryBoard("vivir_con_cromo", CromoPonderScenes::psicosis);
         h.forComponents(CromoItems.INYECTOR)
                 .addStoryBoard("vivir_con_cromo", CromoPonderScenes::cuerpo);
         h.forComponents(CromoItems.FIRMWARE_RARO, CromoItems.FIRMWARE_LEGENDARIO)

@@ -11,12 +11,16 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.voltaje.cromo.cuerpo.Armas;
 import com.voltaje.cromo.cuerpo.Calidad;
+import com.voltaje.cromo.cuerpo.Cerebro;
 import com.voltaje.cromo.cuerpo.Cuerpo;
 import com.voltaje.cromo.cuerpo.CuerpoEventos;
 import com.voltaje.cromo.cuerpo.Hueco;
 import com.voltaje.cromo.cuerpo.Implante;
+import com.voltaje.cromo.cuerpo.Psicosis;
 import com.voltaje.cromo.item.ImplanteItem;
+import com.voltaje.cromo.item.InhibidorItem;
 import com.voltaje.cromo.sillon.SillonBlockEntity;
 
 import net.minecraft.commands.CommandSourceStack;
@@ -26,7 +30,11 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
@@ -35,13 +43,16 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * Para operadores: /voltaje_cromo poner quien implante [calidad], quitar quien (todo), energia quien [cantidad], camuflar quien,
- * tumbar sillón quien, operar sillón quien implante calidad, y revisar. Valen también con un
+ * tumbar sillón quien, operar sillón quien implante calidad, usar quien arma [a quién], humanidad quien, revisar y probar. Valen también con un
  * monstruo.
  */
 @EventBusSubscriber(modid = VoltajeCromo.MOD_ID)
@@ -74,6 +85,14 @@ public final class ComandoCromo {
                             Implante i = Implante.de(StringArgumentType.getString(c, "implante"));
                             return s != null && i != null && s.operar(e, hueco(Cuerpo.de(e), i), ImplanteItem.con(i, calidad(StringArgumentType.getString(c, "calidad")))) ? 1 : 0;
                         }))))))
+                .then(Commands.literal("usar").then(Commands.argument("quien", EntityArgument.entity()).then(Commands.argument("que", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(USOS, b))
+                        .executes(c -> usar(vivo(c), StringArgumentType.getString(c, "que"), null))
+                        .then(Commands.argument("a", EntityArgument.entity()).executes(c -> usar(vivo(c), StringArgumentType.getString(c, "que"), EntityArgument.getEntity(c, "a")))))))
+                .then(Commands.literal("humanidad").then(Commands.argument("quien", EntityArgument.entity()).executes(c -> Cuerpo.de(vivo(c)).humanidad())))
+                .then(Commands.literal("torreta").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> net.neoforged.fml.ModList.get().isLoaded("voltaje_defensa")
+                        && com.voltaje.cromo.compat.TorretasCompat.apagada(c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "pos")) ? 1 : 0)))
+                .then(Commands.literal("probar").executes(ComandoCromo::probar))
                 .then(Commands.literal("revisar").executes(ComandoCromo::revisar))
                 .then(Commands.literal("quitar").then(Commands.argument("quien", EntityArgument.entity()).executes(ComandoCromo::quitar)))
                 .then(Commands.literal("camuflar").then(Commands.argument("quien", EntityArgument.entity())
@@ -86,6 +105,144 @@ public final class ComandoCromo {
                             x.avisar();
                             return x.energia();
                         })))));
+    }
+
+    private static final List<String> USOS = List.of("aire", "especial", "suelo", "misiles", "lento", "furia", "hackeo", "psicosis", "espasmo", "inhibidor");
+
+    /** Lo mismo que hacen las teclas y los clics. */
+    private static int usar(LivingEntity e, String que, @Nullable Entity a) {
+        switch (que) {
+            case "aire" -> Armas.alAire(e);
+            case "especial" -> Armas.especial(e, a == null ? -1 : a.getId());
+            case "suelo" -> {
+                e.setShiftKeyDown(true);
+                Armas.especial(e, -1);
+                e.setShiftKeyDown(false);
+            }
+            case "misiles" -> {
+                return Armas.misiles(e) ? 1 : 0;
+            }
+            case "lento" -> {
+                return Cerebro.acelerar(e) ? 1 : 0;
+            }
+            case "furia" -> {
+                return Cerebro.enfurecer(e) ? 1 : 0;
+            }
+            case "hackeo" -> {
+                return Cerebro.hackear(e) ? 1 : 0;
+            }
+            case "psicosis" -> Psicosis.estallar(e, Cuerpo.de(e), 160);
+            case "espasmo" -> {
+                if (!(e instanceof Player p) || !(e.level() instanceof ServerLevel server))
+                    return 0;
+                Psicosis.espasmo(server, p);
+            }
+            case "inhibidor" -> InhibidorItem.inyectar(e);
+            default -> {
+                return 0;
+            }
+        }
+        return 1;
+    }
+
+    /** Prueba con un jugador de mentira lo que solo hacen los jugadores: pegar con las armas, romper piedra a puñetazos y los ataques de ciberpsicosis. */
+    private static int probar(CommandContext<CommandSourceStack> c) {
+        ServerLevel server = c.getSource().getLevel();
+        Vec3 aqui = c.getSource().getPosition();
+        List<String> fallos = new ArrayList<>();
+        FakePlayer p = FakePlayerFactory.get(server, new com.mojang.authlib.GameProfile(java.util.UUID.fromString("5f0c7b6e-3a51-4a1e-9b0e-2f6d3c1a7e55"), "[Cromo]"));
+        p.setPos(aqui);
+        p.setYRot(0);
+        p.setXRot(0);
+        p.getInventory().clearContent();
+        Cuerpo x = Cuerpo.de(p);
+        List<Entity> sobran = new ArrayList<>();
+        java.util.function.BiFunction<Double, Double, Mob> husk = (dx, dz) -> {
+            Mob m = EntityType.HUSK.create(server);
+            m.setPos(aqui.add(dx, 0, dz));
+            m.setNoAi(true);
+            server.addFreshEntity(m);
+            sobran.add(m);
+            return m;
+        };
+        java.util.function.Consumer<Implante> llevar = i -> {
+            for (Hueco h : Hueco.values())
+                x.poner(h, null);
+            if (i != null)
+                x.poner(hueco(x, i), new Cuerpo.Puesto(i, Calidad.LEGENDARIO));
+            x.ponerEnergia(x.capacidad());
+            x.cansado = 0;
+            CuerpoEventos.repasar(p, x);
+            Armas.atributos(p, x);
+        };
+        // las cuchillas cortan también al de al lado
+        llevar.accept(Implante.CUCHILLAS_MANTIS);
+        Mob a = husk.apply(0.0, 1.5), b = husk.apply(1.2, 1.7);
+        p.attack(a);
+        if (a.getHealth() >= 20)
+            fallos.add("las cuchillas no hacen daño");
+        if (b.getHealth() >= 20)
+            fallos.add("las cuchillas no cortan al de al lado");
+        if (x.energia() >= x.capacidad())
+            fallos.add("las cuchillas no gastan energía");
+        // con algo en la mano, no
+        p.getInventory().setItem(p.getInventory().selected, new ItemStack(net.minecraft.world.item.Items.STICK));
+        if (Armas.arma(p) != null)
+            fallos.add("las armas funcionan con algo en la mano");
+        p.getInventory().clearContent();
+        // los puños rompen la piedra y la recogen, y la obsidiana solo los legendarios
+        var piedra = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        llevar.accept(null);
+        float antes = p.getDigSpeed(piedra, net.minecraft.core.BlockPos.containing(aqui));
+        llevar.accept(Implante.BRAZOS_GORILA);
+        if (p.getDigSpeed(piedra, net.minecraft.core.BlockPos.containing(aqui)) < antes * 8)
+            fallos.add("los puños no rompen deprisa la piedra");
+        if (!p.hasCorrectToolForDrops(piedra, server, net.minecraft.core.BlockPos.containing(aqui)))
+            fallos.add("los puños no recogen la piedra");
+        // el látigo llega a los de lejos
+        llevar.accept(Implante.LATIGO_ENERGIA);
+        Mob l1 = husk.apply(-2.0, 5.5), l2 = husk.apply(2.0, 6.0), detras = husk.apply(0.0, -4.0);
+        p.attack(l1);
+        if (l1.getHealth() >= 20 || l2.getHealth() >= 20)
+            fallos.add("el látigo no corta a todos los de delante");
+        if (detras.getHealth() < 20)
+            fallos.add("el látigo corta a los de detrás");
+        sobran.forEach(Entity::discard);
+        sobran.clear();
+        // la cabeza
+        llevar.accept(null);
+        for (Implante i : Implante.values())
+            if (x.donde(i) == null) {
+                Hueco h = hueco(x, i);
+                if (x.en(h) == null)
+                    x.poner(h, new Cuerpo.Puesto(i, Calidad.COMUN));
+            }
+        if (x.puestos().size() != Hueco.values().length || x.locura() != 3)
+            fallos.add("con todo el cromo común no hay ciberpsicosis: humanidad " + x.humanidad());
+        Mob cerdo = EntityType.PIG.create(server);
+        cerdo.setPos(aqui.add(0.8, 0, 0.8));
+        cerdo.setNoAi(true);
+        server.addFreshEntity(cerdo);
+        sobran.add(cerdo);
+        Psicosis.estallar(p, x, 60);
+        for (int i = 0; i < 60; i++) {
+            if (x.psicosis > 0)
+                x.psicosis--;
+            Psicosis.tick(server, p, x);
+        }
+        if (cerdo.getHealth() >= cerdo.getMaxHealth())
+            fallos.add("en pleno ataque no pega al más cercano");
+        InhibidorItem.inyectar(p);
+        if (x.locura() != 0)
+            fallos.add("el inhibidor no calma");
+        x.inhibidor = 0;
+        llevar.accept(null);
+        sobran.forEach(Entity::discard);
+        p.discard();
+        for (String f : fallos)
+            c.getSource().sendFailure(Component.literal(f));
+        c.getSource().sendSuccess(() -> Component.literal(fallos.isEmpty() ? "Armas de cromo: todo bien" : "Armas de cromo: " + String.join("; ", fallos)), true);
+        return fallos.size();
     }
 
     private static LivingEntity vivo(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

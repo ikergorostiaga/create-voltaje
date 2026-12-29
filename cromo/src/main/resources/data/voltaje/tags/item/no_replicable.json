@@ -11,6 +11,13 @@
     "voltaje_cromo:columna_bateria",
     "voltaje_cromo:piernas_resorte",
     "voltaje_cromo:piernas_titanio",
+    "voltaje_cromo:cuchillas_mantis",
+    "voltaje_cromo:brazos_gorila",
+    "voltaje_cromo:latigo_energia",
+    "voltaje_cromo:lanzamisiles",
+    "voltaje_cromo:acelerador",
+    "voltaje_cromo:berserker",
+    "voltaje_cromo:cubierta_hackeo",
     "voltaje_cromo:firmware_raro",
     "voltaje_cromo:firmware_legendario"
   ]

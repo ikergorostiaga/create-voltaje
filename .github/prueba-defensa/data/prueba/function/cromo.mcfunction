@@ -2,8 +2,8 @@
 kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
 fill -12 -60 -6 40 -40 14 air
 execute store result score cr prueba run voltaje_cromo revisar
-execute if score cr prueba matches 0 run say OK los once implantes se fabrican, se mejoran en la mesa de herrería y hay cromo en las mazmorras
-execute unless score cr prueba matches 0 run say FALLO los once implantes se fabrican, se mejoran en la mesa de herrería y hay cromo en las mazmorras
+execute if score cr prueba matches 0 run say OK todos los implantes se fabrican, se mejoran en la mesa de herrería y hay cromo en las mazmorras
+execute unless score cr prueba matches 0 run say FALLO todos los implantes se fabrican, se mejoran en la mesa de herrería y hay cromo en las mazmorras
 summon voltaje_cromo:voluntario -9.5 -60 0.5 {Tags:["c1"],PersistenceRequired:1b}
 summon voltaje_cromo:voluntario -5.5 -60 0.5 {Tags:["c2"],PersistenceRequired:1b}
 summon voltaje_cromo:voluntario -1.5 -60 0.5 {Tags:["c3"],PersistenceRequired:1b}

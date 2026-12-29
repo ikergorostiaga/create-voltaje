@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "voltaje_cromo:firmware_legendario"
+  },
+  "base": {
+    "type": "neoforge:components",
+    "items": "voltaje_cromo:cubierta_hackeo",
+    "components": {
+      "voltaje_cromo:calidad": "raro"
+    }
+  },
+  "addition": {
+    "item": "voltaje_cromo:placa_cromo"
+  },
+  "result": {
+    "id": "voltaje_cromo:cubierta_hackeo",
+    "count": 1,
+    "components": {
+      "voltaje_cromo:calidad": "legendario"
+    }
+  }
+}

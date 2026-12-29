@@ -130,6 +130,7 @@ public final class Cerebro {
         c.avisar();
         Armas.sonar(e, CromoRegistro.SON_LENTO.get(), 1, 1);
         EfectoPayload.enviar(e, EfectoPayload.LENTO, 1);
+        com.voltaje.cromo.LogrosCromo.dar(e, "camara_lenta");
         return true;
     }
 
@@ -292,6 +293,7 @@ public final class Cerebro {
             return;
         c.subidaTotal = 0;
         c.avisar();
+        com.voltaje.cromo.LogrosCromo.dar(e, "hackeo");
         int dura = Math.round(p.valor(1) * 20);
         Armas.sonar(e, CromoRegistro.SON_HACKEADO.get(), 0.9f, 1);
         if (x instanceof Player otro)
@@ -356,12 +358,13 @@ public final class Cerebro {
             return;
         LivingEntity ya = m.getTarget();
         if (ya == null || !ya.isAlive() || ya instanceof Player || ya.distanceTo(m) > 24) {
-            LivingEntity x = server.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(18, 6, 18), o -> o != m && o.isAlive() && o instanceof Enemy && !hackeado(o)).stream()
-                    .min(Comparator.comparingDouble(m::distanceToSqr)).orElse(null);
+            LivingEntity x = server.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(18, 6, 18), o -> o != m && o.isAlive() && o instanceof Enemy).stream()
+                    // antes a los que siguen bien; si están todos hackeados, entre ellos
+                    .min(Comparator.comparingDouble(o -> m.distanceToSqr(o) + (hackeado(o) ? 1000 : 0))).orElse(null);
             if (x != null) {
                 m.setTarget(x);
                 m.getBrain().setMemoryWithExpiry(MemoryModuleType.ATTACK_TARGET, x, 200);
-                if (x instanceof Mob otro && !(otro.getTarget() instanceof Player)) {
+                if (x instanceof Mob otro && (hackeado(otro) || !(otro.getTarget() instanceof Player))) {
                     otro.setTarget(m);
                     otro.setLastHurtByMob(m);
                 }

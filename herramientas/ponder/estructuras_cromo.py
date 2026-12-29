@@ -20,3 +20,8 @@ build('vivir_con_cromo', 4, {(4, 3, 4): ('minecraft:air',)})
 b = {(x, y, 4): ('minecraft:cyan_concrete',) if y == 3 else ('minecraft:polished_deepslate',) if y in (1, 4) else ('minecraft:deepslate_tiles',) for x in range(5) for y in range(1, 5)}
 build('piernas_titanio', 6, b)
 build('calidades', 4, {(2, 1, 2): ('minecraft:smithing_table',), (3, 1, 3): ('voltaje_cromo:bloque_cromo',), (4, 1, 4): ('voltaje_cromo:bloque_cromo',), (4, 2, 4): ('voltaje_cromo:bloque_cromo',), (4, 1, 3): ('voltaje_cromo:bloque_cromo',)})
+build('armas_brazos', 4, {(3, 1, 2): ('minecraft:stone',), (3, 2, 2): ('minecraft:stone',), (4, 3, 4): ('minecraft:air',)})
+pared = {(x, y, 4): ('minecraft:cyan_concrete',) if y == 3 else ('minecraft:polished_deepslate',) for x in range(5) for y in range(1, 4)}
+for y, mitad in ((1, 'lower'), (2, 'upper')):
+    pared[(2, y, 4)] = ('minecraft:iron_door', {'facing': 'south', 'half': mitad, 'hinge': 'left', 'open': 'false', 'powered': 'false'})
+build('cerebro', 4, pared)

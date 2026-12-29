@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "voltaje_cromo:firmware_raro"
+  },
+  "base": {
+    "type": "neoforge:components",
+    "items": "voltaje_cromo:latigo_energia",
+    "components": {
+      "voltaje_cromo:calidad": "comun"
+    }
+  },
+  "addition": {
+    "item": "voltaje_cromo:placa_cromo"
+  },
+  "result": {
+    "id": "voltaje_cromo:latigo_energia",
+    "count": 1,
+    "components": {
+      "voltaje_cromo:calidad": "raro"
+    }
+  }
+}
