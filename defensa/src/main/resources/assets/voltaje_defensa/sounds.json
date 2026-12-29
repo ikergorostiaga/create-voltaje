@@ -556,5 +556,77 @@
       }
     ],
     "subtitle": "subtitles.voltaje_defensa.transmisor"
+  },
+  "barco": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:barco",
+        "attenuation_distance": 56
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.barco"
+  },
+  "bocina": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:bocina",
+        "attenuation_distance": 240
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.bocina"
+  },
+  "canon_pirata": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:canon_pirata",
+        "attenuation_distance": 140
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.canon_pirata"
+  },
+  "trabuco": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:trabuco",
+        "attenuation_distance": 72
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.trabuco"
+  },
+  "pirata": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:pirata",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.pirata"
+  },
+  "campana": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:campana",
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.campana"
+  },
+  "hundirse": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:hundirse",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.hundirse"
+  },
+  "guerra": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:guerra",
+        "attenuation_distance": 200
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.guerra"
   }
 }

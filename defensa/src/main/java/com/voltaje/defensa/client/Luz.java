@@ -33,6 +33,17 @@ final class Luz extends RenderStateShard {
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false));
 
+    /** La espuma de los barcos, encima del agua. */
+    static final RenderType ESPUMA = RenderType.create("voltaje_defensa_espuma", DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 65536, false, false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new ShaderStateShard(GameRenderer::getPositionTexColorShader))
+                    .setTextureState(new TextureStateShard(textura("espuma"), false, false))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false));
+
     /** El disco borroso de un rotor: gris y medio transparente. */
     static final RenderType DISCO = RenderType.create("voltaje_defensa_disco", DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 1536, false, true,
             RenderType.CompositeState.builder()

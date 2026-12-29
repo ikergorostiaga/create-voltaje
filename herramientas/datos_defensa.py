@@ -245,6 +245,9 @@ forma('transmisor', [' N ', 'XEX', 'ABA'], {'N': 'voltaje:antena', 'X': CIR, 'E'
 forma('fusil_plasma', ['LAA', 'CNX', ' C '], {'L': 'minecraft:spyglass', 'A': ALE, 'C': CUE, 'N': NUP, 'X': PREC}, 'equipment')
 forma('platillo', ['AGA', 'NCN', 'ABA'], {'A': ALE, 'G': f'{MOD}:cristal_blindado', 'N': NUP, 'C': f'{MOD}:cerebro_nodriza', 'B': 'voltaje:bateria_litio'}, 'equipment')
 
+# 0.6.0
+forma('barco_guerra', ['GTG', 'AXA', 'ABA'], {'G': f'{MOD}:canon_pesado', 'T': f'{MOD}:torreta_antiaerea', 'A': 'voltaje:bloque_acero', 'X': 'create:propeller', 'B': 'voltaje:bateria_litio'}, 'equipment')
+
 # ------------------------------------------------------------ logros
 TIENE = 'tiene'
 LOGROS = [
@@ -355,6 +358,9 @@ LOGROS = [
      ('Fabrica un fusil de plasma', 'Craft a plasma rifle'), ['fusil_plasma']),
     ('platillo', 'nodriza', 'platillo', 'challenge', ('Ahora el marciano soy yo', "I'm the Alien Now"),
      ('Fabrica tu propio platillo volante', 'Craft your own flying saucer'), ['platillo']),
+    # 0.6.0
+    ('barco_guerra', 'submarino', 'barco_guerra', 'goal', ('¡Capitán en el puente!', 'Captain on the Bridge!'),
+     ('Fabrica un barco de guerra', 'Craft a warship'), ['barco_guerra']),
 ]
 
 
@@ -596,6 +602,16 @@ NOMBRES = {
     'subtitles.nave_nodriza': ('Llega la nave nodriza', 'Mothership arrives'),
     'subtitles.nodriza_rayo': ('La nave nodriza dispara su rayo', 'Mothership fires its beam'),
     'subtitles.transmisor': ('Un transmisor llama al espacio', 'Transmitter calls into space'),
+    'item.barco_guerra': ('Barco de guerra', 'Warship'),
+    'entity.barco_guerra': ('Barco de guerra', 'Warship'),
+    'subtitles.barco': ('Un barco navega', 'Ship engine rumbles'),
+    'subtitles.bocina': ('Suena la bocina de un barco', "Ship's horn blares"),
+    'subtitles.canon_pirata': ('Un cañón pirata dispara', 'Pirate cannon fires'),
+    'subtitles.trabuco': ('Un trabuco dispara', 'Blunderbuss fires'),
+    'subtitles.pirata': ('Un pirata gruñe', 'Pirate growls'),
+    'subtitles.campana': ("Suena la campana de un barco", "Ship's bell rings"),
+    'subtitles.hundirse': ('Un barco se hunde', 'Ship sinks'),
+    'subtitles.guerra': ('Suenan trompetas de guerra', 'War horns sound'),
     'death.attack.disparo': ('%1$s recibió un disparo', '%1$s was shot'),
     'death.attack.disparo.player': ('%1$s recibió un disparo de %2$s', '%1$s was shot by %2$s'),
     'death.attack.torreta': ('%1$s se acercó demasiado a una torreta', '%1$s got too close to a turret'),

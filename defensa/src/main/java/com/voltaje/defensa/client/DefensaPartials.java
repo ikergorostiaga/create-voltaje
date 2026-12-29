@@ -128,6 +128,25 @@ public class DefensaPartials {
     public static final PartialModel PLATILLO_CANON = parte("platillo_canon");
     public static final PartialModel TRANSMISOR_PLATO = parte("transmisor_plato");
 
+    public static final PartialModel BARCO_CASETA = parte("barco_caseta");
+    public static final PartialModel BARCO_PUENTE = parte("barco_puente");
+    public static final PartialModel BARCO_POPA_CASETA = parte("barco_popa_caseta");
+    public static final PartialModel BARCO_CHIMENEA = parte("barco_chimenea");
+    public static final PartialModel BARCO_MASTIL = parte("barco_mastil");
+    public static final PartialModel BARCO_MASTIL_ALTO = parte("barco_mastil_alto");
+    public static final PartialModel BARCO_RADAR = parte("barco_radar");
+    public static final PartialModel BARCO_BARBETA = parte("barco_barbeta");
+    public static final PartialModel BARCO_TORRE = parte("barco_torre");
+    public static final PartialModel BARCO_TUBO = parte("barco_tubo");
+    public static final PartialModel BARCO_POPA = parte("barco_popa");
+    public static final PartialModel BARCO_POPA_TUBOS = parte("barco_popa_tubos");
+    public static final PartialModel BARCO_TINA = parte("barco_tina");
+    public static final PartialModel BARCO_AA = parte("barco_aa");
+    public static final PartialModel BARCO_AA_TUBOS = parte("barco_aa_tubos");
+    public static final PartialModel BARCO_ANCLA = parte("barco_ancla");
+    public static final PartialModel BARCO_PROA = parte("barco_proa");
+    public static final PartialModel BARCO_BOTE = parte("barco_bote");
+
     private static PartialModel parte(String nombre) {
         return PartialModel.of(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "block/" + nombre));
     }

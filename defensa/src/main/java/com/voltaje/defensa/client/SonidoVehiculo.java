@@ -5,6 +5,7 @@ import java.util.WeakHashMap;
 
 import com.voltaje.defensa.DefensaRegistro;
 import com.voltaje.defensa.VoltajeDefensa;
+import com.voltaje.defensa.mar.BarcoGuerraEntity;
 import com.voltaje.defensa.ovni.PlatilloEntity;
 import com.voltaje.defensa.vehiculo.HelicopteroEntity;
 import com.voltaje.defensa.vehiculo.SubmarinoEntity;
@@ -27,7 +28,7 @@ public class SonidoVehiculo extends AbstractTickableSoundInstance {
     private final VehiculoBlindado v;
 
     private SonidoVehiculo(VehiculoBlindado v) {
-        super((v instanceof HelicopteroEntity ? DefensaRegistro.SON_HELICOPTERO : v instanceof PlatilloEntity ? DefensaRegistro.SON_PLATILLO : DefensaRegistro.SON_SUBMARINO).get(), SoundSource.PLAYERS, SoundInstance.createUnseededRandom());
+        super((v instanceof HelicopteroEntity ? DefensaRegistro.SON_HELICOPTERO : v instanceof PlatilloEntity ? DefensaRegistro.SON_PLATILLO : v instanceof BarcoGuerraEntity ? DefensaRegistro.SON_BARCO : DefensaRegistro.SON_SUBMARINO).get(), SoundSource.PLAYERS, SoundInstance.createUnseededRandom());
         this.v = v;
         looping = true;
         delay = 0;
@@ -43,6 +44,8 @@ public class SonidoVehiculo extends AbstractTickableSoundInstance {
             return h.potencia;
         if (v instanceof PlatilloEntity p)
             return p.isVehicle() && p.getEnergia() > 0 ? 0.55f + 0.45f * Math.min(1, (Math.abs(p.inclinaX) + Math.abs(p.inclinaZ)) / 18) : 0;
+        if (v instanceof BarcoGuerraEntity b)
+            return b.isVehicle() && b.getEnergia() > 0 && !b.averiado() ? Math.min(1, 0.4f + b.estela.rapidez * 1.3f) : Math.min(1, b.estela.rapidez * 1.5f);
         if (v instanceof SubmarinoEntity s)
             return s.isVehicle() && s.getEnergia() > 0 && s.isInWater() ? Math.min(1, 0.35f + Math.abs(s.helice - s.heliceAntes) / 60) : 0;
         return 0;
@@ -64,7 +67,7 @@ public class SonidoVehiculo extends AbstractTickableSoundInstance {
         y = v.getY();
         z = v.getZ();
         boolean heli = v instanceof HelicopteroEntity;
-        volume += ((heli ? 2.6f : v instanceof PlatilloEntity ? 0.9f : 0.7f) * f - volume) * 0.2f;
+        volume += ((heli ? 2.6f : v instanceof PlatilloEntity ? 0.9f : v instanceof BarcoGuerraEntity ? 1.8f : 0.7f) * f - volume) * 0.2f;
         pitch = heli ? Mth.lerp(f, 0.45f, 1f) : 0.7f + 0.5f * f;
     }
 

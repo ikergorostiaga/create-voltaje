@@ -2,6 +2,8 @@ package com.voltaje.defensa.client;
 
 import com.voltaje.defensa.DefensaItems;
 import com.voltaje.defensa.VoltajeDefensa;
+import com.voltaje.defensa.mar.BarcoGuerraEntity;
+import com.voltaje.defensa.mar.BocinaPayload;
 import com.voltaje.defensa.ovni.PlatilloEntity;
 import com.voltaje.defensa.vehiculo.GatilloPayload;
 import com.voltaje.defensa.vehiculo.HelicopteroEntity;
@@ -36,6 +38,7 @@ public class VehiculoCliente {
     private static boolean listo = false;
     /** Un clic muy corto puede empezar y acabar entre tick y tick: se apunta aquí para que también cuente. */
     private static boolean clicIzq = false, clicDer = false;
+    private static boolean bocina = false;
 
     private static VehiculoBlindado vehiculo() {
         Player p = Minecraft.getInstance().player;
@@ -65,6 +68,15 @@ public class VehiculoCliente {
             return;
         Minecraft mc = Minecraft.getInstance();
         boolean manda = mc.screen == null && v.getControllingPassenger() == mc.player;
+        if (manda && v instanceof BarcoGuerraEntity) {
+            // el barco no sube ni baja: el salto es la bocina
+            boolean salto = mc.options.keyJump.isDown();
+            if (salto && !bocina)
+                PacketDistributor.sendToServer(new BocinaPayload());
+            bocina = salto;
+            v.subir = 0;
+            return;
+        }
         v.subir = !manda ? 0 : (mc.options.keyJump.isDown() ? 1 : 0) - (Teclas.BAJAR.isDown() ? 1 : 0);
     }
 
@@ -98,7 +110,7 @@ public class VehiculoCliente {
     public static void lejos(CalculateDetachedCameraDistanceEvent event) {
         VehiculoBlindado v = vehiculo();
         if (v != null)
-            event.setDistance(Math.max(event.getDistance(), v instanceof HelicopteroEntity ? 10 : v instanceof PlatilloEntity ? 9 : v instanceof SubmarinoEntity ? 8 : 6.5f));
+            event.setDistance(Math.max(event.getDistance(), v instanceof BarcoGuerraEntity ? 18 : v instanceof HelicopteroEntity ? 10 : v instanceof PlatilloEntity ? 9 : v instanceof SubmarinoEntity ? 8 : 6.5f));
     }
 
     /** El artillero del tanque va dentro y no se le ve; al que asoma por la escotilla no se le ven las piernas, ni aunque se gire. */
@@ -140,6 +152,11 @@ public class VehiculoCliente {
             String s = t.artillero() != mc.player ? "Conductor" : v.getPassengers().size() > 1 ? "Artillero" : "";
             g.drawString(mc.font, s, x + w - 5 - mc.font.width(s), y + 2, 0xFF9FE8FF, false);
         }
+        if (v instanceof BarcoGuerraEntity && mc.player != null) {
+            int i = v.getPassengers().indexOf(mc.player);
+            String s = i == 0 ? "Capitán" : i == 1 ? "Artillero" : "Pasajero";
+            g.drawString(mc.font, s, x + w - 5 - mc.font.width(s), y + 2, 0xFF9FE8FF, false);
+        }
         if (datos != null) {
             g.drawString(mc.font, datos, x + 5, y + 15, 0xFF9FE8FF, false);
             y += 12;
@@ -170,6 +187,14 @@ public class VehiculoCliente {
         }
         if (v instanceof PlatilloEntity p)
             return !p.enElAire() ? "Salto para despegar" : "Altura: " + Math.max(0, Math.round(p.getY() - p.level().getHeight(Heightmap.Types.WORLD_SURFACE, p.getBlockX(), p.getBlockZ()))) + " m";
+        if (v instanceof BarcoGuerraEntity b) {
+            if (b.averiado())
+                return "Averiado";
+            if (!b.flota())
+                return "Encallado en seco";
+            // en nudos: un bloque por segundo es casi dos
+            return "Velocidad: " + Math.round(Math.abs(b.estela.rapidez) * 20 * 1.944f) + " nudos";
+        }
         if (v instanceof SubmarinoEntity s) {
             if (!s.isInWater())
                 return "Fuera del agua";

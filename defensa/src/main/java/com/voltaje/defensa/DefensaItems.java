@@ -111,6 +111,15 @@ public class DefensaItems {
                     "Agachado y clic derecho para recogerlo").acuatico())
             .properties(p -> p.rarity(Rarity.RARE).fireResistant())
             .register();
+    public static final ItemEntry<VehiculoItem> BARCO_GUERRA = VoltajeDefensa.REGISTRATE
+            .item("barco_guerra", p -> new VehiculoItem(p, () -> DefensaRegistro.BARCO_GUERRA.get(), 1_500_000,
+                    "Clic derecho en el agua para ponerlo: necesita sitio, mide 19 bloques",
+                    "Caben 6: el capitán, el artillero de popa y cuatro en cubierta",
+                    "Capitán: clic izquierdo, ametralladora (balas); clic derecho, salva de 4 cañones (obuses)",
+                    "Los antiaéreos de los lados disparan solos, y Salto toca la bocina",
+                    "Agachado y clic derecho para recogerlo").acuatico())
+            .properties(p -> p.rarity(Rarity.EPIC).fireResistant())
+            .register();
     public static final ItemEntry<ItemConTexto> TORPEDO = texto("torpedo", "Munición del submarino",
             "Persigue a los monstruos del agua y estalla");
 

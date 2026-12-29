@@ -28,6 +28,7 @@ import com.voltaje.defensa.client.ProyectilRenderer;
 import com.voltaje.defensa.client.RayoOrbitalRenderer;
 import com.voltaje.defensa.client.SaboteadorRenderer;
 import com.voltaje.defensa.client.SoldadoRenderer;
+import com.voltaje.defensa.client.BarcoGuerraRenderer;
 import com.voltaje.defensa.client.SubmarinoRenderer;
 import com.voltaje.defensa.client.TaladradorModel;
 import com.voltaje.defensa.client.TaladradorRenderer;
@@ -83,6 +84,7 @@ public class DefensaClient {
         event.registerEntityRenderer(DefensaRegistro.TANQUE.get(), TanqueRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.HELICOPTERO.get(), HelicopteroRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.SUBMARINO.get(), SubmarinoRenderer::new);
+        event.registerEntityRenderer(DefensaRegistro.BARCO_GUERRA.get(), BarcoGuerraRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.TORPEDO.get(), c -> new ProyectilRenderer<>(c, DefensaPartials.TORPEDO));
         event.registerEntityRenderer(DefensaRegistro.CAPSULA.get(), CapsulaRenderer::new);
         event.registerEntityRenderer(DefensaRegistro.SOLDADO.get(), SoldadoRenderer::new);

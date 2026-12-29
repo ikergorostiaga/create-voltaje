@@ -25,7 +25,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 public class EstacionBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, TieneEnergia {
 
     private static final int CARGA = 2_000, FE_POR_VIDA = 400;
-    private static final String[] NOMBRES = { "", "Mecha", "Tanque", "Helicóptero", "Submarino", "Platillo" };
+    private static final String[] NOMBRES = { "", "Mecha", "Tanque", "Helicóptero", "Submarino", "Platillo", "Barco de guerra" };
 
     private final MotorEnergyStorage energy = new MotorEnergyStorage(200_000, 10_000);
     /** Para las gafas y el dibujo: qué hay (0 nada; si no, {@link VehiculoBlindado#tipo}) y cómo está. */
@@ -102,7 +102,7 @@ public class EstacionBlockEntity extends SmartBlockEntity implements IHaveGoggle
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean agachado) {
         tooltip.add(Component.literal("    Estación de carga blindada").withStyle(ChatFormatting.WHITE));
         if (hay == 0)
-            tooltip.add(Component.literal("    Pon encima (o pegado) un mecha, tanque, helicóptero o submarino").withStyle(ChatFormatting.GOLD));
+            tooltip.add(Component.literal("    Pon encima (o pegado) un mecha, tanque, helicóptero, submarino o barco").withStyle(ChatFormatting.GOLD));
         else {
             tooltip.add(Component.literal("    " + NOMBRES[hay] + ": batería " + bateria + "%").withStyle(ChatFormatting.GREEN));
             tooltip.add(Component.literal("    Blindaje: " + blindaje + "%").withStyle(ChatFormatting.GREEN));

@@ -61,7 +61,7 @@ public class VoltajeDefensa {
                                 DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD, DefensaItems.PISTOLA, DefensaItems.FUSIL, DefensaItems.ESCOPETA, DefensaItems.LANZACOHETES, DefensaItems.FUSIL_PLASMA,
                                 DefensaItems.CAMUFLAJE_CAPUCHA, DefensaItems.CAMUFLAJE_CHAQUETA, DefensaItems.CAMUFLAJE_PANTALONES, DefensaItems.CAMUFLAJE_BOTAS,
                                 DefensaItems.ESCUDO_ELECTRICO, DefensaItems.CAPSULA_BUNKER, DefensaItems.MECHA,
-                                DefensaItems.TANQUE, DefensaItems.HELICOPTERO, DefensaItems.SUBMARINO, DefensaItems.PLATILLO, DefensaItems.MANDO_ORBITAL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS,
+                                DefensaItems.TANQUE, DefensaItems.HELICOPTERO, DefensaItems.SUBMARINO, DefensaItems.BARCO_GUERRA, DefensaItems.PLATILLO, DefensaItems.MANDO_ORBITAL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS,
                                 DefensaItems.PLACA_NUCLEO, DefensaItems.MEJORA_DANO, DefensaItems.CHATARRA_ASEDIO, DefensaItems.MEDALLA_DEFENSOR, DefensaItems.CORAZON_TITAN,
                                 DefensaItems.ALEACION, DefensaItems.NUCLEO_PLASMA, DefensaItems.CEREBRO_NODRIZA,
                                 DefensaItems.HUEVO_TALADRADOR, DefensaItems.HUEVO_ESCUDERO, DefensaItems.HUEVO_MEDICO, DefensaItems.HUEVO_SABOTEADOR,

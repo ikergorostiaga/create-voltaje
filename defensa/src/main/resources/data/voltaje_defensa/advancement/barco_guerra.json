@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:submarino",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:barco_guerra"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.barco_guerra.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.barco_guerra.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "barco_guerra": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:barco_guerra"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "barco_guerra"
+    ]
+  ]
+}

@@ -5,6 +5,7 @@ import com.voltaje.defensa.arma.ArmaPayload;
 import com.voltaje.defensa.arma.ImpactoPayload;
 import com.voltaje.defensa.arma.OndaPayload;
 import com.voltaje.defensa.arma.TiroPayload;
+import com.voltaje.defensa.mar.BocinaPayload;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.ovni.TransmisorBlockEntity;
 import com.voltaje.defensa.silo.SiloBlockEntity;
@@ -46,6 +47,7 @@ public record MandoPayload(BlockPos pos, BlockPos torreta, int accion) implement
         event.registrar("1").playToServer(TYPE, STREAM_CODEC, MandoPayload::manejar)
                 .playToServer(DisparoPayload.TYPE, DisparoPayload.STREAM_CODEC, DisparoPayload::manejar)
                 .playToServer(GatilloPayload.TYPE, GatilloPayload.STREAM_CODEC, GatilloPayload::manejar)
+                .playToServer(BocinaPayload.TYPE, BocinaPayload.STREAM_CODEC, BocinaPayload::manejar)
                 .playToServer(ArmaPayload.TYPE, ArmaPayload.STREAM_CODEC, ArmaPayload::manejar)
                 .playToClient(TiroPayload.TYPE, TiroPayload.STREAM_CODEC, TiroPayload::manejar)
                 .playToClient(ImpactoPayload.TYPE, ImpactoPayload.STREAM_CODEC, ImpactoPayload::manejar)

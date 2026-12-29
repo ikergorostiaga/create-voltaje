@@ -57,7 +57,7 @@ public class VehiculoItem extends Item implements ObjetoConEnergia {
         return 10_000;
     }
 
-    /** Mirando al agua: solo se pone el submarino. */
+    /** Mirando al agua: solo se ponen el submarino y el barco. */
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand mano) {
         ItemStack s = p.getItemInHand(mano);
@@ -84,14 +84,11 @@ public class VehiculoItem extends Item implements ObjetoConEnergia {
         if (v == null)
             return InteractionResult.FAIL;
         v.moveTo(c.x, c.y + 0.02, c.z, giro, 0);
-        // si no cabe justo ahí, un poco más arriba (por si hay hierba o un escalón al lado)
-        if (!level.noCollision(v)) {
-            v.setPos(c.x, c.y + 1.02, c.z);
-            if (!level.noCollision(v)) {
-                if (p != null)
-                    p.displayClientMessage(Component.literal("Aquí no cabe: necesita más sitio").withStyle(ChatFormatting.RED), true);
-                return InteractionResult.FAIL;
-            }
+        if (!v.acomodar(p)) {
+            if (p != null)
+                p.displayClientMessage(Component.literal(v.tipo() == VehiculoBlindado.BARCO ? "Aquí no cabe: necesita agua y mucho sitio" : "Aquí no cabe: necesita más sitio")
+                        .withStyle(ChatFormatting.RED), true);
+            return InteractionResult.FAIL;
         }
         v.desdeObjeto(s);
         level.addFreshEntity(v);

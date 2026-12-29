@@ -743,6 +743,117 @@ def transmisor():
     return fundido(np.tanh(x * 1.2), 0.01, 0.4)
 
 
+# ====================================================================== 0.6.0: barcos, piratas y guerra
+def _eco(x, *golpes):
+    for d, g in golpes:
+        k = int(d * SR)
+        x[k:] += x[:-k] * g
+    return x
+
+
+def barco():
+    """Los motores de un barco grande: un latido grave y el agua que pasa por el casco."""
+    t = t_(2.12)
+    p = (t * 6) % 1
+    x = np.sin(2 * np.pi * (36 * p / 6 + 0.7 * (1 - np.exp(-p * 6)))) * np.exp(-p * 5) * np.minimum(1, p * 25) * 0.9
+    x += sum(np.sin(2 * np.pi * f * t + f) * g for f, g in ((42, 0.4), (84, 0.3), (126, 0.16), (252, 0.05)))
+    agua = paso_bajo(ruido(len(t)), 7) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.5 * t))
+    x += agua * 0.55 + paso_bajo(marron(len(t)), 30) * 0.5
+    return _bucle(np.tanh(x * 0.8))
+
+
+def bocina():
+    """La sirena de niebla: tres tonos graves a la vez, muy larga y con eco de puerto."""
+    t = t_(4.4)
+    e = np.clip(t * 7, 0, 1) * np.clip((2.5 - t) * 6, 0, 1)
+    x = np.zeros(len(t))
+    for f, g in ((92.5, 1), (116.5, 0.8), (139, 0.55)):
+        v = f * t + 0.05 * np.sin(2 * np.pi * 4 * t)
+        x += sum(np.sin(2 * np.pi * k * v + k) / k ** 1.25 for k in range(1, 12)) * g
+    x = np.tanh(x * 0.55 + paso_bajo(ruido(len(t)), 9) * 0.35) * e
+    return fundido(np.tanh(_eco(x, (0.31, 0.4), (0.67, 0.26), (1.13, 0.17)) * 0.9), 0.01, 0.8)
+
+
+def canon_pirata():
+    """Un cañón de pólvora: fogonazo sordo, trueno que rueda y chisporroteo."""
+    t = t_(2.6)
+    x = np.sin(2 * np.pi * (34 * t + 4.5 * (1 - np.exp(-t * 16)))) * np.exp(-t * 6) * 1.6
+    x += paso_bajo(ruido(len(t)), 22) * np.exp(-t * 8) * 2.6 + paso_alto(ruido(len(t)), 4) * np.exp(-t * 40) * 0.7
+    x += paso_bajo(marron(len(t)), 60) * np.exp(-t * 1.7) * 1.7
+    return fundido(np.tanh(_eco(x, (0.27, 0.22), (0.58, 0.12)) * 1.2), 0, 1)
+
+
+def trabuco():
+    """Un trabuco: la chispa de la llave y, un instante después, un escopetazo ronco y largo."""
+    t = t_(1.3)
+    x = paso_alto(ruido(len(t)), 7) * np.exp(-t * 70) * 0.5
+    c = np.maximum(0, t - 0.035)
+    on = c > 0
+    x += on * (paso_bajo(ruido(len(t)), 9) * np.exp(-c * 15) * 2 + paso_alto(ruido(len(t)), 4) * np.exp(-c * 32) + np.sin(2 * np.pi * (52 * c + 2.6 * (1 - np.exp(-c * 26)))) * np.exp(-c * 10) * 1.4)
+    x += on * paso_bajo(ruido(len(t)), 30) * np.exp(-c * 3.4) * 0.6
+    return fundido(np.tanh(x * 1.4), 0, 0.5)
+
+
+def pirata():
+    """Un "¡arrr!": garganta rasposa con tres formantes que se cierran."""
+    t = t_(0.95)
+    f = 118 - 26 * t + 5 * np.sin(2 * np.pi * 7 * t)
+    fase = np.cumsum(f) / SR
+    # la fuente: pulsos de garganta, con la aspereza de la erre
+    y = ((fase % 1) - 0.5) * (1 + 0.55 * np.sign(np.sin(2 * np.pi * 27 * t)) * np.clip((t - 0.25) * 6, 0, 1)) + ruido(len(t)) * 0.12
+    out = np.zeros(len(t))
+    for f0, f1, b, g in ((760, 470, 90, 1.0), (1180, 1290, 120, 0.7), (2500, 1650, 180, 0.35)):
+        fr = np.linspace(f0, f1, len(t)); r = np.exp(-np.pi * b / SR)
+        a = b_ = 0.0
+        co = 2 * r * np.cos(2 * np.pi * fr / SR); s_ = np.empty(len(t))
+        for i in range(len(t)):
+            z = y[i] + co[i] * a - r * r * b_
+            b_ = a; a = z; s_[i] = z
+        out += s_ / np.abs(s_).max() * g
+    return fundido(np.tanh(out * 1.6) * np.minimum(1, t * 14) * np.clip((0.95 - t) * 4, 0, 1), 0.01, 0.1)
+
+
+def campana():
+    """La campana de un barco: tres toques."""
+    x = np.zeros(int(3.6 * SR))
+    for k in (0, 0.42, 1.1):
+        c = t_(2.4); i = int(k * SR)
+        y = sum(np.sin(2 * np.pi * 760 * m * c) * np.exp(-c * d) * g for m, d, g in ((1, 1.7, 0.7), (2.01, 2.6, 0.42), (2.76, 3.4, 0.36), (4.07, 5, 0.2), (5.4, 8, 0.14), (0.5, 1.3, 0.3)))
+        x[i:i + len(c)] += (y + paso_alto(ruido(len(c)), 5) * np.exp(-c * 200) * 0.4)[:len(x) - i]
+    return fundido(np.tanh(x * 0.8), 0, 0.5)
+
+
+def hundirse():
+    """Un barco de madera que se va a pique: crujidos, tablas que parten y mucha agua."""
+    t = t_(4.8)
+    x = paso_bajo(marron(len(t)), 25) * 1.1 * np.clip(t * 1.5, 0, 1) + paso_bajo(ruido(len(t)), 10) * 0.7 * np.clip((t - 0.8) * 0.6, 0, 1)
+    for k in range(9):
+        i = int((0.1 + k * 0.42 + s.rng.uniform(-0.12, 0.12)) * SR); d = s.rng.uniform(0.25, 0.6); c = t_(d)
+        f = np.linspace(s.rng.uniform(150, 260), s.rng.uniform(90, 150), len(c)) * (1 + 0.1 * np.sin(2 * np.pi * 11 * c))
+        cr = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (paso_bajo(np.abs(ruido(len(c))), 40)) * np.sin(np.pi * c / d)
+        n = min(len(c), len(x) - i); x[i:i + n] += paso_bajo(cr, 6)[:n] * 1.3
+        if k % 2:
+            x[i:i + n] += (paso_alto(ruido(len(c)), 3) * np.exp(-c * 40))[:n] * 0.8
+    for _ in range(40):
+        i = int(s.rng.uniform(1.6, 4.4) * SR); c = t_(0.12); f = s.rng.uniform(140, 480)
+        x[i:i + len(c)] += np.sin(2 * np.pi * (f * c + 900 * c * c)) * np.exp(-c * 26) * 0.24
+    return fundido(np.tanh(x * 1.05), 0.02, 0.9)
+
+
+def guerra():
+    """Trompetas y un tambor: empieza la guerra de bases."""
+    x = np.zeros(int(4.6 * SR))
+    for k, f, d in ((0, 196, 0.22), (0.26, 196, 0.22), (0.52, 261.6, 0.5), (1.1, 329.6, 0.24), (1.38, 392, 1.5)):
+        t = t_(d + 0.25); e = np.minimum(1, t * 30) * np.clip((d + 0.2 - t) * 7, 0, 1); i = int(k * SR)
+        for q, g in ((1, 1), (1.4983, 0.6), (0.5, 0.7)):
+            v = f * q * t + 0.1 * np.sin(2 * np.pi * 5.5 * t) * np.minimum(1, t * 2)
+            x[i:i + len(t)] += sum(np.sin(2 * np.pi * n * v) / n ** (1.7 - 0.6 * np.minimum(1, t * 9)) for n in range(1, 11)) * e * g * 0.42
+    for k in (0, 0.26, 0.52, 1.1, 1.38, 1.9, 2.4, 2.65, 2.9):
+        c = t_(0.6); i = int(k * SR)
+        x[i:i + len(c)] += np.sin(2 * np.pi * (58 * c + 1.6 * (1 - np.exp(-c * 30)))) * np.exp(-c * 9) * 1.5 + paso_bajo(ruido(len(c)), 12) * np.exp(-c * 22) * 0.8
+    return fundido(np.tanh(_eco(x, (0.21, 0.24), (0.43, 0.14)) * 0.8), 0.005, 0.8)
+
+
 LISTA = {'ametralladora': (ametralladora, 40), 'criogenica': (criogenica, 24), 'lanzallamas': (lanzallamas, 24), 'mortero': (mortero, 64),
          'misil': (misil, 64), 'cuerno_oleada': (cuerno_oleada, 96), 'nucleo_golpe': (nucleo_golpe, 48), 'calambre': (calambre, 20),
          'mina_humo': (mina_humo, 24),
@@ -761,7 +872,10 @@ LISTA = {'ametralladora': (ametralladora, 40), 'criogenica': (criogenica, 24), '
          'titan_paso': (titan_paso, 72), 'titan_rayo': (titan_rayo, 128), 'torreta_enemiga': (torreta_enemiga, 48),
          # 0.5.0
          'plasma': (plasma, 48), 'plasma_golpe': (plasma_golpe, 24), 'ovni': (ovni, 64), 'ovni_cae': (ovni_cae, 96), 'platillo': (platillo, 32), 'rayo_tractor': (rayo_tractor, 48),
-         'abducido': (abducido, 48), 'marciano': (marciano, 24), 'nave_nodriza': (nave_nodriza, 200), 'nodriza_rayo': (nodriza_rayo, 160), 'transmisor': (transmisor, 64)}
+         'abducido': (abducido, 48), 'marciano': (marciano, 24), 'nave_nodriza': (nave_nodriza, 200), 'nodriza_rayo': (nodriza_rayo, 160), 'transmisor': (transmisor, 64),
+         # 0.6.0
+         'barco': (barco, 56), 'bocina': (bocina, 240), 'canon_pirata': (canon_pirata, 140), 'trabuco': (trabuco, 72), 'pirata': (pirata, 24), 'campana': (campana, 160),
+         'hundirse': (hundirse, 96), 'guerra': (guerra, 200)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

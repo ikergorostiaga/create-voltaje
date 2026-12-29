@@ -45,7 +45,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.PartEntity;
 
 /**
- * Lo común a los vehículos (mecha, tanque, helicóptero y submarino): batería, blindaje, dos armas con su munición, y que protegen al que va dentro. Si se
+ * Lo común a los vehículos (mecha, tanque, helicóptero, submarino, platillo y barco): batería, blindaje, dos armas con su munición, y que protegen al que va dentro. Si se
  * quedan sin blindaje no desaparecen: se averían, y hay que repararlos con acero o en la estación.
  */
 public abstract class VehiculoBlindado extends Entity {
@@ -62,7 +62,7 @@ public abstract class VehiculoBlindado extends Entity {
     private static final int POR_CAJA = 10, POR_LINGOTE = 30;
 
     /** Los de la estación de carga, en el orden de sus nombres. */
-    public static final int MECHA = 1, TANQUE = 2, HELICOPTERO = 3, SUBMARINO = 4, PLATILLO = 5;
+    public static final int MECHA = 1, TANQUE = 2, HELICOPTERO = 3, SUBMARINO = 4, PLATILLO = 5, BARCO = 6;
 
     protected float velocidad = 0;
     /** 1 si el que conduce quiere subir, -1 si quiere bajar (solo en su juego). */
@@ -324,6 +324,14 @@ public abstract class VehiculoBlindado extends Entity {
         discard();
     }
 
+    /** Si cabe donde lo han puesto (o un poco más arriba, por si hay hierba o un escalón al lado). */
+    public boolean acomodar(@Nullable Player p) {
+        if (level().noCollision(this))
+            return true;
+        setPos(getX(), getY() + 1, getZ());
+        return level().noCollision(this);
+    }
+
     /** Al ponerlo desde el objeto. */
     void desdeObjeto(ItemStack s) {
         setEnergia(ObjetoConEnergia.energia(s));
@@ -505,6 +513,7 @@ public abstract class VehiculoBlindado extends Entity {
         Vec3 ojo = p.getEyePosition();
         EntityHitResult dado = ProjectileUtil.getEntityHitResult(level(), p, ojo, fin, new AABB(ojo, fin).inflate(1),
                 e -> (e instanceof LivingEntity || e instanceof PartEntity<?>) && e.isAlive() && e != p && e.isPickable() && !hasPassenger(e)
+                        && !(e instanceof PartEntity<?> trozo && trozo.getParent() == this)
                         && !(e instanceof Player o && !p.canHarmPlayer(o)), 0.35f);
         // de los que tienen varias partes (el Gusano, el Titán, el dragón), el entero
         Entity e = dado == null ? null : dado.getEntity() instanceof PartEntity<?> parte ? parte.getParent() : dado.getEntity();

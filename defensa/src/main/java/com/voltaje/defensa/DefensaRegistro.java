@@ -18,6 +18,7 @@ import com.voltaje.defensa.dron.DronCentinelaEntity;
 import com.voltaje.defensa.granada.GranadaEntity;
 import com.voltaje.defensa.granada.PozoGravedadEntity;
 import com.voltaje.defensa.gui.DefensaMenu;
+import com.voltaje.defensa.mar.BarcoGuerraEntity;
 import com.voltaje.defensa.nucleo.ColosoEntity;
 import com.voltaje.defensa.nucleo.DirigibleEntity;
 import com.voltaje.defensa.nucleo.EscuderoEntity;
@@ -254,6 +255,14 @@ public class DefensaRegistro {
                     .fireImmune()
                     .build("submarino"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<BarcoGuerraEntity>> BARCO_GUERRA = ENTIDADES.register("barco_guerra",
+            () -> EntityType.Builder.<BarcoGuerraEntity>of(BarcoGuerraEntity::new, MobCategory.MISC)
+                    .sized(4.4f, 3)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .build("barco_guerra"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<TorpedoEntity>> TORPEDO = ENTIDADES.register("torpedo",
             () -> EntityType.Builder.<TorpedoEntity>of(TorpedoEntity::new, MobCategory.MISC)
                     .sized(0.35f, 0.35f)
@@ -461,6 +470,15 @@ public class DefensaRegistro {
     public static final Supplier<SoundEvent> SON_NODRIZA_RAYO = sonido("nodriza_rayo");
     public static final Supplier<SoundEvent> SON_TRANSMISOR = sonido("transmisor");
 
+    public static final Supplier<SoundEvent> SON_BARCO = sonido("barco");
+    public static final Supplier<SoundEvent> SON_BOCINA = sonido("bocina");
+    public static final Supplier<SoundEvent> SON_CANON_PIRATA = sonido("canon_pirata");
+    public static final Supplier<SoundEvent> SON_TRABUCO = sonido("trabuco");
+    public static final Supplier<SoundEvent> SON_PIRATA = sonido("pirata");
+    public static final Supplier<SoundEvent> SON_CAMPANA = sonido("campana");
+    public static final Supplier<SoundEvent> SON_HUNDIRSE = sonido("hundirse");
+    public static final Supplier<SoundEvent> SON_GUERRA = sonido("guerra");
+
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre,
                 () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, nombre)));
@@ -560,6 +578,7 @@ public class DefensaRegistro {
         bateria(event, DefensaItems.TANQUE.get());
         bateria(event, DefensaItems.HELICOPTERO.get());
         bateria(event, DefensaItems.SUBMARINO.get());
+        bateria(event, DefensaItems.BARCO_GUERRA.get());
         bateria(event, DefensaItems.PLATILLO.get());
         bateria(event, DefensaItems.FUSIL_PLASMA.get());
         bateria(event, DefensaItems.CAMUFLAJE_CHAQUETA.get());
