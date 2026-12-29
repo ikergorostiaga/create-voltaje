@@ -24,6 +24,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ChunkPos;
@@ -264,9 +266,12 @@ class Fuerte {
                 level.random, SUAVE);
         Danos.particulas(level, ParticleTypes.POOF, new Vec3(centro.getX() + 0.5, y + 0.5, centro.getZ() + 0.5), 30, 6, 0.02);
         // que nadie se quede dentro de la tierra
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(caja.minX(), y - 1, caja.minZ(), caja.maxX() + 1, y + 1, caja.maxZ() + 1)))
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(caja.minX(), y - 1, caja.minZ(), caja.maxX() + 1, y + 1, caja.maxZ() + 1))) {
+            // y que nadie se mate al quedarse sin suelo
+            e.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 50, 0, false, false));
             if (!level.noCollision(e))
                 e.teleportTo(e.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, e.getBlockX(), e.getBlockZ()), e.getZ());
+        }
     }
 
     // ------------------------------------------------------------------ guardar
