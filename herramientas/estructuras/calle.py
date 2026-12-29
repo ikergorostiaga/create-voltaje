@@ -89,7 +89,7 @@ def clinica():
                 e.pon(x, yy, z, AIRE)
     e.raya(5, 6, 5, 11, 6, 5, 'M')
     # el recibidor de abajo, con la entrada al quirófano, y el almacén de detrás
-    e.raya(5, 2, 9, 5, 5, 9, 'C'); e.raya(1, 4, 9, 1, 4, 13, 'C')
+    e.raya(5, 2, 9, 5, 5, 9, 'C'); e.raya(1, 4, 12, 1, 4, 13, 'C')
     for x, z in ((3, 3), (3, 12), (8, 10), (12, 10), (12, 13), (10, 3)):
         e.pon(x, 7, z, 'sea_lantern')
     e.caja(5, 2, 2, 5, 6, 4, 'deepslate_tiles'); e.pon(5, 2, 3, AIRE); e.pon(5, 3, 3, AIRE)
