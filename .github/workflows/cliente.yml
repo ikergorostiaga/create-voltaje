@@ -17,6 +17,7 @@ on:
       - '.github/escena-cinturon/**'
       - '.github/escena-v23/**'
       - '.github/escena-mar/**'
+      - '.github/escena-guerra/**'
 
 permissions:
   contents: write
