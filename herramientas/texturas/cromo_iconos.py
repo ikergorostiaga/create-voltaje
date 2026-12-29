@@ -472,7 +472,28 @@ def inhibidor():
     return dict(formas=[(girada(g, 2, -34), m) for g, m in f], yaw=10, pitch=10, zoom=0.98)
 
 
-PIEZAS = {'cuchillas_mantis': mantis, 'brazos_gorila': gorila, 'latigo_energia': latigo, 'lanzamisiles': misiles, 'acelerador': acelerador, 'berserker': berserker, 'cubierta_hackeo': cubierta, 'inhibidor': inhibidor,
+def contacto():
+    """Un teléfono desechable: la antena, la pantalla rota con un punto que late y el chip pirata pegado detrás."""
+    f = [(caja((0, -0.1, 0), (0.42, 0.78, 0.13), 0.09), D), (caja((0, 0.1, 0.1), (0.33, 0.46, 0.06), 0.03), '!0c2a34'), (tubo((0.3, 0.62, 0), (0.3, 1.08, 0), 0.055), C), (bola((0.3, 1.1, 0), 0.09), ROSA),
+         (bola((0.1, 0.24, 0.16), 0.075), ROSA), (aro((0.1, 0.24, 0.16), 0.17, 0.028, 2), ROSA), (tubo((-0.24, -0.16, 0.17), (0.02, 0.06, 0.17), 0.028), CIAN), (tubo((0.02, 0.06, 0.17), (0.1, 0.2, 0.17), 0.028), CIAN),
+         (tubo((-0.24, -0.16, 0.17), (0.24, -0.24, 0.17), 0.018), CIAN)]
+    for x in (-0.22, 0, 0.22):
+        for y in (-0.52, -0.7):
+            f.append((caja((x, y, 0.13), (0.075, 0.055, 0.04), 0.02), C))
+    return dict(formas=[(girada(g, 2, -14), m) for g, m in f], yaw=-24, pitch=14, zoom=0.86)
+
+
+def contrato():
+    """Una placa de datos con la foto del que se busca y el precio."""
+    f = [(caja((0, 0, 0), (0.66, 0.86, 0.05), 0.05), D), (caja((0, 0, 0.03), (0.58, 0.78, 0.04), 0.03), '!2a0c1e'), (caja((0, 0.8, 0.02), (0.68, 0.09, 0.09), 0.03), C), (caja((0, -0.8, 0.02), (0.68, 0.09, 0.09), 0.03), C),
+         (bola((0, 0.36, 0.05), 0.19), ROSA), (caja((0, 0.03, 0.06), (0.29, 0.12, 0.04), 0.03), ROSA), (caja((0.08, 0.38, 0.22), (0.05, 0.05, 0.03), 0.01), '#05070b'), (caja((-0.09, 0.38, 0.22), (0.05, 0.05, 0.03), 0.01), '!ff3040')]
+    for i, w in enumerate((0.44, 0.34)):
+        f.append((caja((-0.44 + w, -0.28 - i * 0.16, 0.07), (w, 0.04, 0.03), 0.01), CIAN))
+    f.append((caja((0.24, -0.6, 0.07), (0.2, 0.055, 0.03), 0.01), AMBAR))
+    return dict(formas=[(girada(g, 2, 10), m) for g, m in f], yaw=20, pitch=10, zoom=0.98)
+
+
+PIEZAS = {'contacto': contacto, 'contrato': contrato, 'cuchillas_mantis': mantis, 'brazos_gorila': gorila, 'latigo_energia': latigo, 'lanzamisiles': misiles, 'acelerador': acelerador, 'berserker': berserker, 'cubierta_hackeo': cubierta, 'inhibidor': inhibidor,
           'ojo_nocturno': nocturno, 'ojo_tactico': tactico, 'branquias': branquias, 'segundo_corazon': corazon, 'digestor': digestor, 'nanobots': nanobots, 'piel_blindada': piel, 'camuflaje': camuflaje,
           'columna_bateria': columna, 'piernas_resorte': resortes, 'piernas_titanio': titanio, 'inyector': inyector, 'lingote_cromo': lingote, 'placa_cromo': placa, 'chasis_implante': chasis, 'chip_neural': chip,
           'firmware_raro': lambda: firmware('!3c9cff', C), 'firmware_legendario': lambda: firmware('!ffc030', O)}

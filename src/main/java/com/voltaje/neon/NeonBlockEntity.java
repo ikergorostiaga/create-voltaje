@@ -23,6 +23,8 @@ public class NeonBlockEntity extends SmartBlockEntity implements TieneEnergia {
     private int timer = 0;
     /** Ticks seguidos sin energía (se apaga a los 10, para que no parpadee). */
     private int sinEnergia = 100;
+    /** Los de las ruinas están pinchados en alguna red: alumbran siempre y no gastan. Al romperlos, se acabó. */
+    private boolean pinchado = false;
 
     public NeonBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -43,15 +45,16 @@ public class NeonBlockEntity extends SmartBlockEntity implements TieneEnergia {
         if (level == null || level.isClientSide)
             return;
         int fe = VoltajeConfig.get(VoltajeConfig.NEON_FE_PER_TICK);
-        boolean luz = energy.getEnergyStored() >= fe;
+        boolean luz = pinchado || energy.getEnergyStored() >= fe;
         if (luz) {
-            energy.consume(fe);
+            if (!pinchado)
+                energy.consume(fe);
             sinEnergia = 0;
         } else if (sinEnergia < 100)
             sinEnergia++;
         boolean encendido = sinEnergia < 10;
         // Reparte con los tubos de neón vecinos, para que un letrero entero se encienda con un solo cable
-        if (++timer >= 2) {
+        if (++timer >= 2 && !pinchado) {
             timer = 0;
             for (Direction d : Direction.values()) {
                 if (level.getBlockEntity(worldPosition.relative(d)) instanceof NeonBlockEntity otro) {
@@ -73,11 +76,14 @@ public class NeonBlockEntity extends SmartBlockEntity implements TieneEnergia {
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.putInt("Energia", energy.getEnergyStored());
+        if (pinchado)
+            tag.putBoolean("Pinchado", true);
     }
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
         energy.setEnergy(tag.getInt("Energia"));
+        pinchado = tag.getBoolean("Pinchado");
     }
 }
