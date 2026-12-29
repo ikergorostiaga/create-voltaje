@@ -45,7 +45,7 @@ public abstract class Cromado extends Monster {
 
     /** La barra de arriba, si es un jefe. */
     @Nullable
-    private ServerBossEvent barra;
+    protected ServerBossEvent barra;
     private boolean equipado = false;
     /** Los ticks hasta su próximo ataque especial, y si va por el aire para caer de puños. */
     protected int espera = 40;

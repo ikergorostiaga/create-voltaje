@@ -13,6 +13,8 @@ marte.DATA = os.path.abspath(os.path.join(marte.AQUI, '..', '..', 'cromo', 'src'
 v = lambda n: 'voltaje:' + n
 NEON = {'C': 'neon_cian', 'M': 'neon_magenta', 'Y': 'neon_amarillo', 'R': 'neon_rojo', 'O': 'neon_naranja', 'W': 'neon_blanco', 'V': 'neon_verde', 'P': 'neon_rosa', 'A': 'neon_azul'}
 
+LISO = {'C': 'cyan_concrete', 'M': 'magenta_concrete', 'Y': 'yellow_concrete', 'O': 'orange_concrete'}
+
 
 class Calle(Estructura):
     def caja(self, x0, y0, z0, x1, y1, z1, f, *a, **k):
@@ -34,11 +36,14 @@ class Calle(Estructura):
                 for z in range(z0, z1 + 1):
                     self.neon(x, y, z, color, eje)
 
-    def cartel(self, x0, y1, z, filas, vertical=''):
+    def cartel(self, x0, y1, z, filas, vertical='', fondo=True):
         """Un letrero mirando al sur. La primera fila, arriba. Los colores de «vertical» van de pie."""
         for j, f in enumerate(filas):
             for i, c in enumerate(f):
                 if c != '.':
+                    # detrás, la pared del mismo color, para que de lejos se lea el dibujo
+                    if fondo and c.upper() in LISO:
+                        self.pon(x0 + i, y1 - j, z - 1, LISO[c.upper()])
                     self.neon(x0 + i, y1 - j, z, c.upper(), 'y' if c.islower() or c in vertical else 'x')
 
     def puerta(self, x, y, z, cara, tipo='iron_door', bisagra='left'):
@@ -104,6 +109,7 @@ def clinica():
     for y in (2, 3, 4):
         for x, z in ((2, 10), (3, 10), (2, 11), (3, 11)):
             e.pon(x, y, z, 'light_blue_stained_glass' if (x, z) != (2, 10) else 'water')
+        e.pon(2, y, 9, 'light_blue_stained_glass'); e.pon(3, y, 9, 'light_blue_stained_glass')
     e.pon(2, 2, 10, 'sea_lantern'); e.pon(2, 5, 10, 'iron_block'); e.pon(3, 5, 10, 'smooth_stone_slab', type='bottom', waterlogged=False); e.pon(2, 5, 11, 'smooth_stone_slab', type='bottom', waterlogged=False); e.pon(3, 5, 11, 'smooth_stone_slab', type='bottom', waterlogged=False)
     for x, z in ((8, 11), (6, 12), (10, 13), (12, 11)):
         e.pon(x, 2, z, 'redstone_wire', power=0, north='none', south='none', east='none', west='none')
@@ -143,7 +149,7 @@ def clinica():
     for x in range(2, 15):
         e.pon(x, G + 4, 14, 'red_wool' if x % 2 else 'white_wool'); e.pon(x, G + 3, 15, 'red_carpet' if False else ('crimson_slab' if x % 2 else 'smooth_quartz_slab'), type='top', waterlogged=False)
     for x in (3, 7, 11):
-        e.pon(x, G + 2, 15 if x == 3 or x == 11 else 14, 'lantern', hanging=True, waterlogged=False) if x != 7 else None
+        e.pon(x, G + 3, 14, 'lantern', hanging=True, waterlogged=False)
     # el letrero: un tazón de fideos humeando
     e.caja(2, G + 6, 12, 14, G + 13, 12, lambda x, y, z: 'black_concrete' if 2 < x < 14 else v('celosia_acero'))
     for x in (4, 12):

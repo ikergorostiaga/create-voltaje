@@ -1,5 +1,8 @@
 package com.voltaje.cromo.gente;
 
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal;
 import com.voltaje.cromo.CromoItems;
 import com.voltaje.cromo.arma.BalaEntity;
 import com.voltaje.cromo.cuerpo.Calidad;
@@ -37,6 +40,10 @@ public class PandilleroEntity extends Cromado implements RangedAttackMob {
 
     private static final EntityDataAccessor<Integer> BANDA = SynchedEntityData.defineId(PandilleroEntity.class, EntityDataSerializers.INT);
     private int clase = -1;
+
+    /** Los de una guarida, y el portero, no se alejan de su sitio (salvo que vayan a por alguien). */
+    @Nullable
+    private BlockPos casa;
 
     public PandilleroEntity(EntityType<? extends PandilleroEntity> type, Level level) {
         super(type, level);
@@ -79,6 +86,7 @@ public class PandilleroEntity extends Cromado implements RangedAttackMob {
                 return clase != PISTOLA && super.canUse();
             }
         });
+        goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 0.9));
         targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, x -> getBanda() != PORTERO));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 20, true, false,
@@ -109,6 +117,20 @@ public class PandilleroEntity extends Cromado implements RangedAttackMob {
         setDropChance(EquipmentSlot.MAINHAND, 0.06f);
     }
 
+    /** Cuánto se aleja de su sitio cuando no pasa nada. */
+    protected int paseo() {
+        return getBanda() == PORTERO ? 2 : 9;
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (casa == null && isPersistenceRequired())
+            casa = blockPosition();
+        if (casa != null && tickCount % 10 == 0)
+            restrictTo(casa, getTarget() != null ? 48 : paseo());
+    }
+
     @Override
     public void performRangedAttack(LivingEntity x, float fuerza) {
         BalaEntity.disparar(this, x, 4);
@@ -137,6 +159,8 @@ public class PandilleroEntity extends Cromado implements RangedAttackMob {
         super.addAdditionalSaveData(tag);
         tag.putInt("Banda", getBanda());
         tag.putInt("Clase", clase);
+        if (casa != null)
+            tag.putLong("Casa", casa.asLong());
     }
 
     @Override
@@ -144,6 +168,8 @@ public class PandilleroEntity extends Cromado implements RangedAttackMob {
         super.readAdditionalSaveData(tag);
         entityData.set(BANDA, Math.clamp(tag.getInt("Banda"), 0, 2));
         clase = tag.contains("Clase") ? tag.getInt("Clase") : -1;
+        if (tag.contains("Casa"))
+            casa = BlockPos.of(tag.getLong("Casa"));
     }
 
     @Override

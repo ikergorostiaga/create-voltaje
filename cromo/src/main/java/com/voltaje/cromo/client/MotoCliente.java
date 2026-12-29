@@ -62,6 +62,13 @@ public final class MotoCliente {
         return si;
     }
 
+    /** El brazo está en el manillar: solo se ve la mano si lleva algo. */
+    @SubscribeEvent
+    public static void mano(net.neoforged.neoforge.client.event.RenderHandEvent event) {
+        if (mia() != null && event.getItemStack().isEmpty())
+            event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public static void lejos(CalculateDetachedCameraDistanceEvent event) {
         MotoEntity m = mia();

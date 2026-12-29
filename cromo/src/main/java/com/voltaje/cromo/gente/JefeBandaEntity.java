@@ -48,6 +48,18 @@ public class JefeBandaEntity extends PandilleroEntity {
     }
 
     @Override
+    protected int paseo() {
+        return 3;
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (barra != null)
+            barra.setColor(getBanda() == OXIDADOS ? BossEvent.BossBarColor.YELLOW : BossEvent.BossBarColor.BLUE);
+    }
+
+    @Override
     protected void pelear(ServerLevel server, Cuerpo c, LivingEntity x) {
         super.pelear(server, c, x);
         // a media vida llama a los suyos
