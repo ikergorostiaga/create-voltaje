@@ -175,8 +175,165 @@ def inyector():
     return fundido(np.tanh(x + metal(t, 0.72, 2100, 26) * 0.5 + golpe(t, 0.72, 150, 30) * 0.3), 0.002, 0.08)
 
 
+def silba(t, t0, dur, f0, f1, res=0.6):
+    """Aire que se corta: ruido con un tono dentro que sube y baja."""
+    u = np.clip((t - t0) / dur, 0, 1)
+    env = np.sin(np.pi * u) ** 1.5 * (t > t0) * (t < t0 + dur)
+    return (paso_alto(paso_bajo(ruido(len(t)), 3), 5) * 0.9 + fm(f0 + (f1 - f0) * u, t, 1.01, 1.5) * res * 0.4) * env
+
+
+def chispa(t, prob, cae):
+    n = len(t)
+    c = (s.rng.uniform(0, 1, n) > prob) * ruido(n) * 2.2
+    return np.convolve(c, np.exp(-np.arange(200) / 40), mode='same') * np.exp(-t * cae)
+
+
+def cuchillas():
+    """Un tajo: el aire que se abre y la hoja que canta."""
+    t = t_(0.55)
+    x = silba(t, 0, 0.2, 2600, 900, 0.8) * 1.1 + metal(t, 0.06, 3300, 11) * 0.35 + metal(t, 0.07, 4700, 15) * 0.18
+    return fundido(np.tanh(x * 1.2), 0.001, 0.12)
+
+
+def cuchillas_salir():
+    """Las hojas que se despliegan: motor, dos chasquidos y el filo."""
+    t = t_(0.8)
+    x = servo(t, 0, 0.16, 300, 900) * 0.45 + metal(t, 0.12, 1900, 18) * 0.6 + metal(t, 0.2, 2800, 9) * 0.5 + golpe(t, 0.12, 180, 30) * 0.4 + silba(t, 0.12, 0.2, 1400, 4200, 1) * 0.6
+    return fundido(np.tanh(x), 0.002, 0.2)
+
+
+def gorila():
+    """Un puñetazo de media tonelada."""
+    t = t_(0.8)
+    x = golpe(t, 0, 58, 11, 1.1) * 1.3 + metal(t, 0, 480, 12) * 0.5 + paso_alto(ruido(len(t)), 5) * 0.3 * np.clip((t - 0.1) * 20, 0, 1) * np.exp(-desde(t, 0.1) * 9)
+    return fundido(np.tanh(x * 1.3), 0.001, 0.2)
+
+
+def gorila_suelo():
+    t = t_(1.8)
+    n = len(t)
+    x = golpe(t, 0, 38, 4.5, 1.2) * 1.4 + golpe(t, 0.03, 62, 7, 0.8) * 0.7 + paso_bajo(marron(n), 2) * 1.6 * np.exp(-t * 2.6) + metal(t, 0, 330, 7) * 0.4
+    for i in range(12):
+        x += golpe(t, 0.15 + i * 0.08 + s.rng.uniform(0, 0.05), 190 + 90 * s.rng.uniform(), 40, 0.9) * 0.24 * (1 - i / 14)
+    return fundido(np.tanh(x * 1.2), 0.001, 0.4)
+
+
+def latigo():
+    """El zumbido del hilo que se enrosca y el chasquido de la punta."""
+    t = t_(0.75)
+    n = len(t)
+    x = silba(t, 0, 0.24, 300, 1900, 1.2) * 0.8 + (t > 0.2) * (ruido(n) * np.exp(-desde(t, 0.2) * 60) * 1.3 + fm(2300 * np.exp(-desde(t, 0.2) * 14) + 120, t, 1.41, 3) * np.exp(-desde(t, 0.2) * 9) * 0.6)
+    return fundido(np.tanh(x + chispa(t, 0.99, 4) * 0.5 + fm(110, t, 3.01, 2) * 0.12 * np.exp(-t * 4)), 0.003, 0.15)
+
+
+def misil_brazo():
+    t = t_(0.9)
+    n = len(t)
+    x = golpe(t, 0, 120, 20, 0.9) * 0.7 + paso_bajo(paso_alto(ruido(n), 4), 3) * np.clip(t * 30, 0, 1) * np.exp(-t * 4.5) * 1.3 + fm(700 * np.exp(-t * 3) + 160, t, 1.5, 2) * np.exp(-t * 6) * 0.25
+    return fundido(np.tanh(x * 1.1), 0.001, 0.25)
+
+
+def misil_brazo_estalla():
+    t = t_(1.2)
+    n = len(t)
+    x = golpe(t, 0, 66, 7, 1.4) * 1.2 + paso_bajo(ruido(n), 6) * np.exp(-t * 6) * 1.5 + paso_bajo(marron(n), 2) * np.exp(-t * 3.4) * 1.1 + chispa(t, 0.996, 3) * 0.3
+    return fundido(np.tanh(x * 1.3), 0.001, 0.35)
+
+
+def camara_lenta():
+    """El mundo se frena: todo se hunde de tono y queda un latido grave."""
+    t = t_(2.2)
+    n = len(t)
+    f = 60 + 1500 * np.exp(-t * 3.4)
+    x = fm(f, t, 0.5, 2.2) * 0.4 * np.exp(-t * 1.1) + fm(f * 1.5, t, 1.01, 1) * 0.2 * np.exp(-t * 2) + paso_alto(ruido(n), 5) * 0.4 * np.exp(-t * 7) + metal(t, 0, 2400, 5) * 0.25
+    for t0 in (0.75, 1.35):
+        x += golpe(t, t0, 44, 9, 0.08) * 0.9 + golpe(t, t0 + 0.17, 40, 11, 0.05) * 0.6
+    return fundido(np.tanh(x * 1.1), 0.004, 0.5)
+
+
+def camara_lenta_fin():
+    t = t_(1.0)
+    k = np.clip(t / 0.7, 0, 1)
+    x = fm(70 + 1500 * k ** 2.4, t, 0.5, 2.2) * 0.4 * np.clip(t * 6, 0, 1) * np.clip((0.75 - t) * 9, 0, 1) + paso_alto(ruido(len(t)), 5) * 0.35 * k ** 4 * np.clip((0.75 - t) * 14, 0, 1) + golpe(t, 0.72, 70, 14, 0.3) * 0.6
+    return fundido(np.tanh(x * 1.1), 0.01, 0.15)
+
+
+def berserker():
+    """Un rugido con motor dentro."""
+    t = t_(1.9)
+    n = len(t)
+    f = 78 + 46 * np.sin(np.pi * np.clip(t / 1.4, 0, 1)) + 5 * np.sin(2 * np.pi * 23 * t)
+    env = np.clip(t * 9, 0, 1) * np.clip((1.7 - t) * 2.2, 0, 1)
+    x = (fm(f, t, 1.0, 4) * 0.5 + fm(f * 2.02, t, 1.5, 3) * 0.3 + paso_bajo(ruido(n), 4) * 0.7 * (0.6 + 0.4 * np.sin(2 * np.pi * 27 * t))) * env
+    return fundido(np.tanh(x * 1.7 + golpe(t, 0, 52, 6, 0.6) + golpe(t, 1.2, 46, 9, 0.1) * 0.7), 0.004, 0.25)
+
+
+def hackeo():
+    """Datos que suben: pitidos rápidos sin orden, cada vez más agudos."""
+    t = t_(1.3)
+    x = fm(170, t, 2.01, 1.5) * 0.1 * np.clip((1.2 - t) * 6, 0, 1)
+    for i in range(26):
+        x += np.sign(pitido(t, i * 0.046, 500 + i * 38 + 700 * s.rng.uniform(), 0.034)) * 0.13
+    return fundido(np.tanh(x), 0.004, 0.08)
+
+
+def hackeado():
+    t = t_(0.95)
+    x = sum(pitido(t, i * 0.075, f, 0.07) for i, f in enumerate((1046, 1568, 2093))) * 0.3 + (t > 0.24) * (fm(1300 * np.exp(-desde(t, 0.24) * 7) + 90, t, 1.41, 4) * np.exp(-desde(t, 0.24) * 6) * 0.6)
+    return fundido(np.tanh(x + chispa(t, 0.992, 3) * 0.5 * (t > 0.24)), 0.003, 0.15)
+
+
+def hackeo_fallo():
+    t = t_(0.6)
+    x = np.sign(pitido(t, 0, 320, 0.13)) * 0.3 + np.sign(pitido(t, 0.18, 210, 0.24)) * 0.32 + chispa(t, 0.994, 5) * 0.4
+    return fundido(np.tanh(x), 0.003, 0.1)
+
+
+def psicosis():
+    """Todo a la vez: el grito, las interferencias y un corazón desbocado."""
+    t = t_(2.4)
+    n = len(t)
+    rota = np.repeat(s.rng.uniform(0, 1, n // 900 + 1), 900)[:n]
+    x = fm(320 + 900 * rota, t, 1.41, 5) * 0.32 * (rota > 0.35) + paso_alto(ruido(n), 4) * 0.4 * (rota > 0.6) + fm(66, t, 1.0, 5) * 0.35
+    x *= np.clip(t * 12, 0, 1) * np.clip((2.3 - t) * 1.4, 0, 1)
+    for i in range(6):
+        x += golpe(t, 0.1 + i * 0.36, 48, 11, 0.1) * 0.8
+    return fundido(np.tanh(x * 1.2), 0.002, 0.3)
+
+
+def glitch():
+    t = t_(0.5)
+    n = len(t)
+    rota = np.repeat(s.rng.uniform(0, 1, n // 700 + 1), 700)[:n]
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(200 + 2400 * rota) / SR)) * 0.3 * (rota > 0.4) + paso_alto(ruido(n), 4) * 0.5 * (rota < 0.25)
+    return fundido(np.tanh(x * np.exp(-t * 3)), 0.002, 0.08)
+
+
+def susurro():
+    """Una voz que no dice nada, del revés."""
+    t = t_(1.7)
+    n = len(t)
+    silabas = sum(np.exp(-((t - c) / a) ** 2) for c, a in ((0.2, 0.09), (0.42, 0.07), (0.62, 0.11), (0.95, 0.08), (1.12, 0.06), (1.35, 0.12)))
+    r = ruido(n)
+    x = (paso_alto(paso_bajo(r, 3), 6) + 0.6 * paso_alto(paso_bajo(r, 7), 12) * np.sin(2 * np.pi * 5 * t)) * silabas * 1.3
+    x = x + 0.4 * np.roll(x, int(0.13 * SR)) + fm(52, t, 1.01, 2) * 0.12 * np.clip((1.6 - t) * 2, 0, 1)
+    return fundido(np.tanh(x[::-1]), 0.05, 0.3)
+
+
+def inhibidor():
+    """El pinchazo, un suspiro y un acorde tranquilo."""
+    t = t_(1.8)
+    n = len(t)
+    x = paso_alto(ruido(n), 6) * np.exp(-t * 26) * 0.8 + paso_bajo(ruido(n), 6) * 0.5 * np.exp(-((t - 0.45) / 0.2) ** 2)
+    x += sum(np.sin(2 * np.pi * f * t) * a for f, a in ((196, 0.2), (246.9, 0.16), (293.7, 0.14), (392, 0.1))) * np.clip((t - 0.3) * 2, 0, 1) * np.exp(-desde(t, 0.8) * 2.4)
+    return fundido(np.tanh(x), 0.002, 0.4)
+
+
+NUEVOS = {'cuchillas': (cuchillas, 20), 'cuchillas_salir': (cuchillas_salir, 16), 'gorila': (gorila, 24), 'gorila_suelo': (gorila_suelo, 40), 'latigo': (latigo, 24), 'misil_brazo': (misil_brazo, 32), 'misil_brazo_estalla': (misil_brazo_estalla, 40),
+          'camara_lenta': (camara_lenta, 24), 'camara_lenta_fin': (camara_lenta_fin, 24), 'berserker': (berserker, 32), 'hackeo': (hackeo, 16), 'hackeado': (hackeado, 16), 'hackeo_fallo': (hackeo_fallo, 12),
+          'psicosis': (psicosis, 24), 'glitch': (glitch, 12), 'susurro': (susurro, 8), 'inhibidor': (inhibidor, 12)}
 LISTA = {'operacion': (operacion, 24), 'implante_encender': (implante_encender, 12), 'implante_apagar': (implante_apagar, 12), 'arranque': (arranque, 20), 'camuflaje': (camuflaje, 16), 'camuflaje_fin': (camuflaje_fin, 16),
-         'supersalto': (supersalto, 32), 'caida_titanio': (caida_titanio, 32), 'segundo_corazon': (segundo_corazon, 32), 'golpe_placa': (golpe_placa, 20), 'zoom': (zoom, 8), 'digestor': (digestor, 12), 'inyector': (inyector, 12)}
+         'supersalto': (supersalto, 32), 'caida_titanio': (caida_titanio, 32), 'segundo_corazon': (segundo_corazon, 32), 'golpe_placa': (golpe_placa, 20), 'zoom': (zoom, 8), 'digestor': (digestor, 12), 'inyector': (inyector, 12), **NUEVOS}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

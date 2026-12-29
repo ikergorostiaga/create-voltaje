@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "voltaje_cromo:item/lanzamisiles",
+    "layer1": "voltaje_cromo:item/lanzamisiles_luz"
+  }
+}

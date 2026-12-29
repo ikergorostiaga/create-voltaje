@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "voltaje_cromo:item/cubierta_hackeo",
+    "layer1": "voltaje_cromo:item/cubierta_hackeo_luz"
+  }
+}

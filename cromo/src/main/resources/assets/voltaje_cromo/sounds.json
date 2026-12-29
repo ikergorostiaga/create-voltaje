@@ -115,5 +115,158 @@
       }
     ],
     "subtitle": "subtitles.voltaje_cromo.inyector"
+  },
+  "cuchillas": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:cuchillas",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.cuchillas"
+  },
+  "cuchillas_salir": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:cuchillas_salir",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.cuchillas_salir"
+  },
+  "gorila": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:gorila",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.gorila"
+  },
+  "gorila_suelo": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:gorila_suelo",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.gorila_suelo"
+  },
+  "latigo": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:latigo",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.latigo"
+  },
+  "misil_brazo": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:misil_brazo",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.misil_brazo"
+  },
+  "misil_brazo_estalla": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:misil_brazo_estalla",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.misil_brazo_estalla"
+  },
+  "camara_lenta": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:camara_lenta",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.camara_lenta"
+  },
+  "camara_lenta_fin": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:camara_lenta_fin",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.camara_lenta_fin"
+  },
+  "berserker": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:berserker",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.berserker"
+  },
+  "hackeo": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:hackeo",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.hackeo"
+  },
+  "hackeado": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:hackeado",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.hackeado"
+  },
+  "hackeo_fallo": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:hackeo_fallo",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.hackeo_fallo"
+  },
+  "psicosis": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:psicosis",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.psicosis"
+  },
+  "glitch": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:glitch",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.glitch"
+  },
+  "susurro": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:susurro",
+        "attenuation_distance": 8
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.susurro"
+  },
+  "inhibidor": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:inhibidor",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.inhibidor"
   }
 }

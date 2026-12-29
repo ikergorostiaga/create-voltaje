@@ -356,7 +356,7 @@ public final class Cerebro {
             return;
         LivingEntity ya = m.getTarget();
         if (ya == null || !ya.isAlive() || ya instanceof Player || ya.distanceTo(m) > 24) {
-            LivingEntity x = server.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(18, 6, 18), x -> x != m && x.isAlive() && x instanceof Enemy && !hackeado(x)).stream()
+            LivingEntity x = server.getEntitiesOfClass(LivingEntity.class, m.getBoundingBox().inflate(18, 6, 18), o -> o != m && o.isAlive() && o instanceof Enemy && !hackeado(o)).stream()
                     .min(Comparator.comparingDouble(m::distanceToSqr)).orElse(null);
             if (x != null) {
                 m.setTarget(x);

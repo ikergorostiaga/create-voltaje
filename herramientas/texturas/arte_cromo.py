@@ -407,6 +407,49 @@ def vistas():
     al = np.maximum(np.maximum(osc, aro), (v % 3 == 0) * 14)
     t = np.clip(aro / 200, 0, 1)
     guardar(np.dstack([4 + 52 * t, 10 + 222 * t, 16 + 239 * t, al]), 'gui/ojo_vista')
+    # la cámara lenta: rayas que huyen del centro, cian por un lado y rosa por el otro
+    x, y = (u - 127.5) / 128, (v - 71.5) / 72
+    r, ang = np.hypot(x, y), np.arctan2(y, x)
+    rng = np.random.default_rng(77)
+    n = 220
+    fila = ((ang + np.pi) / (2 * np.pi) * n).astype(int) % n
+    raya = (rng.uniform(0, 1, n) > 0.62)[fila] * np.clip((r - (0.62 + 0.4 * rng.uniform(0, 1, n))[fila]) / 0.25, 0, 1) * (0.4 + 0.6 * rng.uniform(0, 1, n))[fila]
+    borde = np.clip((r - 0.6) / 0.75, 0, 1) ** 1.6
+    k = np.clip(0.5 + 0.5 * np.sin(ang * 1.0 + 0.6), 0, 1)[..., None]
+    col = np.array((40, 255, 214)) * k + np.array((255, 52, 180)) * (1 - k)
+    al = np.clip(borde * 150 + raya * 150, 0, 235)
+    guardar(np.dstack([col + 60 * raya[..., None], al]), 'gui/lento_vista')
+    # la furia: el borde rojo con venas que entran
+    al, luz = np.clip((r - 0.55) / 0.7, 0, 1) ** 1.3 * 210, np.zeros_like(r)
+    for i in range(34):
+        a = rng.uniform(0, 2 * np.pi)
+        px_, py_ = 127.5 + 175 * np.cos(a), 71.5 + 104 * np.sin(a)
+        px_, py_ = np.clip(px_, -1, 256), np.clip(py_, -1, 144)
+        g = 2.0
+        d_ = a + np.pi
+        for _ in range(int(rng.integers(16, 40))):
+            d_ += rng.normal(0, 0.32)
+            px_ += np.cos(d_) * 1.6; py_ += np.sin(d_) * 1.2
+            g *= 0.955
+            luz = np.maximum(luz, np.clip(1.3 - np.hypot(u - px_, v - py_) / g, 0, 1))
+    al = np.maximum(al, luz * 205)
+    guardar(np.dstack([150 + 105 * luz, 6 + 34 * luz, 12 + 30 * luz, al]), 'gui/furia_vista')
+
+
+def estela():
+    """La piel de los fantasmas de la cámara lenta: blanca, con rayas de pantalla."""
+    u, v = rejilla(64, 64)
+    guardar(np.dstack([np.full_like(u, 255)] * 3 + [np.where(v % 2 == 0, 255, 120)]), 'entity/estela')
+
+
+def micromisil():
+    """Apunta al sur y su centro es el del bloque."""
+    o = (8, 8, 8)
+    els = [pieza((6.6, 6.6, 3), (9.4, 9.4, 11), '#cromo'), pieza((6.9, 6.9, 11), (9.1, 9.1, 12.4), '#rosa', brillo='todo'), pieza((7.3, 7.3, 12.4), (8.7, 8.7, 13.6), '#chapa'), pieza((6.4, 6.4, 9), (9.6, 9.6, 9.6), '#chapa'),
+           pieza((6.4, 6.4, 4.4), (9.6, 9.6, 5), '#chapa'), pieza((7.1, 7.1, 2.2), (8.9, 8.9, 3), '#chapa')]
+    for a in (45, -45):
+        els += [pieza((4.4, 7.75, 2.4), (11.6, 8.25, 5), '#chapa', rot=giro('z', a, o))]
+    modelo('micromisil', T, els)
 
 
 # ====================================================================== la pantalla del cuerpo
@@ -453,7 +496,7 @@ def pantalla():
 
 
 def build():
-    build_sillon(); luces(); camuflaje(); vistas(); pantalla()
+    build_sillon(); luces(); camuflaje(); vistas(); estela(); micromisil(); pantalla()
 
 
 if __name__ == '__main__':

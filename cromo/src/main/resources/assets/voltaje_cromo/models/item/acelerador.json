@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "voltaje_cromo:item/acelerador",
+    "layer1": "voltaje_cromo:item/acelerador_luz"
+  }
+}
