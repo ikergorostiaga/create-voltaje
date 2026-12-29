@@ -121,7 +121,7 @@ public final class LentoCliente {
             if (c == null || c.lento <= 0 || reloj % 2 != 0 || p.isInvisible())
                 continue;
             ArrayDeque<Fantasma> l = ESTELAS.computeIfAbsent(p, k -> new ArrayDeque<>());
-            if (l.isEmpty() || l.peekLast().pos.distanceToSqr(p.position()) > 0.09)
+            if (l.isEmpty() || l.peekLast().pos.distanceToSqr(p.position()) > 0.3)
                 l.add(new Fantasma(p.position(), p.yBodyRot, p.yHeadRot, p.getXRot(), p.walkAnimation.position(), p.walkAnimation.speed(), p.isCrouching(), reloj));
         }
         for (Iterator<ArrayDeque<Fantasma>> i = ESTELAS.values().iterator(); i.hasNext();) {
@@ -156,7 +156,11 @@ public final class LentoCliente {
                 // en primera persona, los que tienes encima no se dibujan
                 if (edad >= 1 || mia && f.pos.distanceToSqr(p.position()) < 2.2)
                     continue;
-                float luz = (1 - edad) * 0.55f, k = edad * (COLORES.length - 1);
+                // los que quedan entre la cámara y tú deslumbran: se apagan al acercarse
+                double lejos = f.pos.add(0, 1, 0).distanceTo(cam);
+                float luz = (1 - edad) * 0.42f * (float) Mth.clamp((lejos - 1.6) / 3, 0, 1), k = edad * (COLORES.length - 1);
+                if (luz < 0.01f)
+                    continue;
                 int i = Math.min(COLORES.length - 2, (int) k);
                 float[] a = COLORES[i], b = COLORES[i + 1];
                 float q = k - i;

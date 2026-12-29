@@ -1,3 +1,4 @@
+voltaje_cromo ritmo 20
 kill @e[type=!player]
 clear @a
 voltaje_cromo quitar @a[limit=1]
@@ -18,4 +19,4 @@ summon villager -3.5 -60 8.5 {PersistenceRequired:1b,NoAI:1b,Rotation:[180f,0f]}
 tp @a 0.5 -60 1.5 0 0
 schedule function escena:e439b 5s
 say ESCENA 439
-schedule function escena:e440 16s
+schedule function escena:e440 24s

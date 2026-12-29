@@ -1,3 +1,4 @@
+voltaje_cromo ritmo 20
 gamemode survival @a
 kill @e[type=!player]
 clear @a
@@ -16,4 +17,4 @@ item replace entity @a hotbar.6 with voltaje_cromo:cubierta_hackeo[voltaje_cromo
 item replace entity @a hotbar.7 with voltaje_cromo:inhibidor
 gamemode survival @a
 say ESCENA 441
-schedule function escena:e442 14s
+schedule function escena:e442 18s

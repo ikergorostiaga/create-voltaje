@@ -1,3 +1,4 @@
+voltaje_cromo ritmo 20
 gamemode creative @a
 kill @e[type=!player]
 clear @a
@@ -20,4 +21,4 @@ voltaje_cromo poner @a[limit=1] camuflaje legendario
 voltaje_cromo poner @a[limit=1] ojo_nocturno legendario
 tp @a 0.5 -60 4.5 180 5
 say ESCENA 440
-schedule function escena:e441 14s
+schedule function escena:e441 22s

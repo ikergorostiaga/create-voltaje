@@ -1,3 +1,4 @@
+voltaje_cromo ritmo 20
 kill @e[type=!player]
 clear @a
 voltaje_cromo quitar @a[limit=1]
@@ -12,4 +13,4 @@ summon husk 0.5 -60 15.5 {PersistenceRequired:1b,Rotation:[180f,0f],Health:60f,a
 effect give @e[type=!player] slowness 6 6 true
 tp @a 0.5 -60 0.5 0 0
 say ESCENA 438
-schedule function escena:e439 20s
+schedule function escena:e439 30s

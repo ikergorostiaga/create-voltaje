@@ -1,3 +1,4 @@
+voltaje_cromo ritmo 20
 time set 13400
 gamemode survival @a
 kill @e[type=!player]
@@ -13,4 +14,4 @@ summon skeleton 3.5 -60 12.5 {PersistenceRequired:1b,Rotation:[180f,0f],Health:2
 tp @a 0.5 -60 0.5 0 0
 schedule function escena:e435b 6s
 say ESCENA 435
-schedule function escena:e436 16s
+schedule function escena:e436 22s

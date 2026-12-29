@@ -92,6 +92,11 @@ public final class ComandoCromo {
                 .then(Commands.literal("humanidad").then(Commands.argument("quien", EntityArgument.entity()).executes(c -> Cuerpo.de(vivo(c)).humanidad())))
                 .then(Commands.literal("torreta").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> net.neoforged.fml.ModList.get().isLoaded("voltaje_defensa")
                         && com.voltaje.cromo.compat.TorretasCompat.apagada(c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "pos")) ? 1 : 0)))
+                // lo mismo que /tick rate, para las funciones de un mundo de un jugador (que no lo dejan usar)
+                .then(Commands.literal("ritmo").then(Commands.argument("ticks", IntegerArgumentType.integer(1, 100)).executes(c -> {
+                    c.getSource().getServer().tickRateManager().setTickRate(IntegerArgumentType.getInteger(c, "ticks"));
+                    return 1;
+                })))
                 .then(Commands.literal("probar").executes(ComandoCromo::probar))
                 .then(Commands.literal("revisar").executes(ComandoCromo::revisar))
                 .then(Commands.literal("quitar").then(Commands.argument("quien", EntityArgument.entity()).executes(ComandoCromo::quitar)))

@@ -390,23 +390,23 @@ for n in $LISTA; do
   elif [ $n -eq 426 ]; then
     rafaga 24 0.35
   elif [ $n -eq 427 ]; then
-    sleep 0.8; foto "$N"; xdotool click 1; rafaga 9 0.05; sleep 0.8; xdotool click 1; rafaga2 9 0.05; xdotool key F5; sleep 0.8; xdotool click 1; for q in 1 2 3 4 5 6; do foto "${N}_t$q"; sleep 0.05; done; xdotool key F5; sleep 0.8; xdotool click 1; for q in 1 2 3 4 5 6; do foto "${N}_u$q"; sleep 0.05; done; xdotool key F5
+    sleep 1.5; foto "$N"; xdotool click 1; rafaga 10 0.05; sleep 2; xdotool key F5; sleep 0.8; xdotool click 1; rafaga2 9 0.05; sleep 1; xdotool key F5; sleep 0.8; xdotool click 1; for q in 1 2 3 4 5 6 7 8; do foto "${N}_u$q"; sleep 0.05; done; xdotool key F5
   elif [ $n -eq 428 ]; then
-    sleep 0.6; xdotool key F5; sleep 0.8; foto "$N"; xdotool click 3; rafaga 14 0.06; xdotool key F5; sleep 0.4; xdotool key F5
+    sleep 1.2; xdotool key F5; sleep 0.8; foto "$N"; xdotool click 3; rafaga 16 0.03; xdotool key F5; sleep 0.4; xdotool key F5
   elif [ $n -eq 429 ]; then
-    sleep 0.8; foto "$N"; xdotool click 3; sleep 1.2; foto "${N}b"; xdotool key F5; sleep 0.6; foto "${N}c"; xdotool key F5; sleep 0.2; xdotool key F5; sleep 0.5; xdotool click 3; rafaga 9 0.08; sleep 0.8; xdotool key F5; sleep 0.4; xdotool keydown shift; sleep 0.4; xdotool click 3; rafaga2 9 0.05; xdotool keyup shift; xdotool key F5; sleep 0.2; xdotool key F5
+    sleep 1.5; foto "$N"; xdotool click 3; sleep 2; foto "${N}b"; xdotool key F5; sleep 0.8; foto "${N}c"; xdotool click 3; rafaga 12 0.04; sleep 2; xdotool keydown shift; sleep 1; xdotool click 3; rafaga2 12 0.04; xdotool keyup shift; xdotool key F5; sleep 0.2; xdotool key F5
   elif [ $n -eq 430 ]; then
     sleep 0.6; xdotool mousedown 1; rafaga 16 0.15; xdotool mouseup 1
   elif [ $n -eq 431 ]; then
-    sleep 0.8; foto "$N"; xdotool click 1; rafaga 8 0.04; sleep 0.8; xdotool click 1; rafaga2 8 0.04; xdotool key F5; sleep 0.8; xdotool click 1; for q in 1 2 3 4 5 6 7; do foto "${N}_t$q"; sleep 0.04; done; xdotool key F5; sleep 0.4; xdotool key F5
+    sleep 1.5; foto "$N"; xdotool click 1; rafaga 9 0.04; sleep 2.2; xdotool click 1; rafaga2 9 0.04; xdotool key F5; sleep 2.2; xdotool click 1; for q in 1 2 3 4 5 6 7 8; do foto "${N}_t$q"; sleep 0.04; done; xdotool key F5; sleep 0.4; xdotool key F5
   elif [ $n -eq 432 ]; then
-    sleep 0.6; foto "$N"; xdotool click 3; rafaga 14 0.06
+    sleep 1.5; foto "$N"; xdotool click 3; rafaga 14 0.04
   elif [ $n -eq 433 ]; then
     sleep 0.8; foto "$N"; xdotool keydown g; sleep 0.6; foto "${N}b"; sleep 0.8; foto "${N}c"; xdotool keyup g; rafaga 24 0.08; xdotool key F5; sleep 0.5; foto "${N}d"; xdotool key F5; sleep 0.2; xdotool key F5
   elif [ $n -eq 435 ]; then
     sleep 4.6; xdotool key x; rafaga 34 0.12
   elif [ $n -eq 436 ]; then
-    sleep 0.6; xdotool key x; sleep 0.4; xdotool key F5; xdotool keydown Control_L; xdotool keydown w; rafaga 10 0.1; xdotool key F5; rafaga2 14 0.08; xdotool keyup w; xdotool keyup Control_L; xdotool key F5
+    sleep 1; xdotool key F5; sleep 0.5; xdotool key F5; sleep 0.8; xdotool key x; sleep 0.5; foto "$N"; xdotool keydown Control_L; xdotool keydown w; rafaga 14 0.02; xdotool keyup w; xdotool keyup Control_L; xdotool key F5; sleep 0.6; xdotool keydown s; rafaga2 8 0.05; xdotool keyup s
   elif [ $n -eq 437 ]; then
     sleep 0.6; foto "$N"; xdotool key n; sleep 0.4; rafaga 6 0.2; xdotool click 1; rafaga2 8 0.06; xdotool key F5; sleep 0.3; xdotool key F5; sleep 0.6; foto "${N}c"; xdotool key F5
   elif [ $n -eq 438 ]; then
@@ -418,7 +418,7 @@ for n in $LISTA; do
   elif [ $n -eq 441 ]; then
     inventario; for k in 0 1 2 3 4 5 6 7; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
   elif [ $n -eq 442 ]; then
-    xdotool key j; sleep 1.5; xdotool mousemove 180 230 click 1; sleep 0.8; foto "${N}b"; xdotool key Escape; sleep 1
+    xdotool key j; sleep 1.5; xdotool mousemove 180 277 click 1; sleep 0.8; foto "${N}b"; xdotool key Escape; sleep 1
   elif [ $n -eq 443 ]; then
     for k in 0 1 2; do
       inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w

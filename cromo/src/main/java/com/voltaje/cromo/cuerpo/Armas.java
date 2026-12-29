@@ -305,8 +305,11 @@ public final class Armas {
             case BRAZOS_GORILA -> {
                 Entity x = server.getEntity(entidad);
                 if (x instanceof LivingEntity v && vale(e, v) && !(v instanceof Player) && e.distanceTo(v) < 6) {
-                    if (v.getBbWidth() > 2.2f || v.getBbHeight() > 3.2f || v.getMaxHealth() > 120)
+                    if (v.getBbWidth() > 2.2f || v.getBbHeight() > 3.2f || v.getMaxHealth() > 120) {
+                        if (e instanceof Player p)
+                            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Pesa demasiado para levantarlo").withStyle(net.minecraft.ChatFormatting.AQUA), true);
                         return;
+                    }
                     sacar(e, c);
                     v.stopRiding();
                     c.agarrado = v.getId();

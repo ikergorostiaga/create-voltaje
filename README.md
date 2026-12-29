@@ -175,9 +175,11 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 Implantes al estilo cyberpunk: te cambias trozos del cuerpo por otros de metal. Necesita Voltaje y Create. Todo lo suyo está en su propia pestaña del creativo.
 
 - **Cromo:** dos lingotes de acero y un cuarzo en una mezcladora de Create con calor. Prensado sale la placa, y de ahí el chasis de los implantes.
-- **Sillón de operaciones:** dos bloques, 500.000 FE dentro y 10.000 por operación. Clic derecho para tumbarte: se abre tu cuerpo con sus diez huecos. Eliges un implante de tu inventario y los dos brazos robot te lo ponen. Tumbado, además, se llena la batería de tu cuerpo.
+- **Sillón de operaciones:** dos bloques, 500.000 FE dentro y 10.000 por operación. Clic derecho para tumbarte: se abre tu cuerpo con sus catorce huecos. Eliges un implante de tu inventario y los dos brazos robot te lo ponen. Tumbado, además, se llena la batería de tu cuerpo.
 - **La batería del cuerpo:** 25.000 FE, y muchos más con la Columna de baterías. Se recarga en el sillón, al lado de un Poste de carga o con el Inyector de energía.
-- **Teclas:** K, tu cuerpo (para mirar y apagar implantes). Z, el zoom del Ojo táctico. V, el camuflaje. Se cambian en Opciones > Controles.
+- **Teclas:** K, tu cuerpo (para mirar y apagar implantes). Z, el zoom del Ojo táctico. V, el camuflaje. G, los misiles (mantener y soltar). X, la cámara lenta. N, la furia. H, el hackeo. Se cambian en Opciones > Controles.
+- **Armas de los brazos:** funcionan con la mano vacía. El clic izquierdo pega, y el derecho hace lo especial de cada una.
+- **Humanidad y ciberpsicosis:** empiezas con 100 y cada implante se lleva un poco (menos cuanto mejor sea su calidad). Por debajo de 50 ves y oyes cosas que no están, por debajo de 25 se te escapan los brazos y por debajo de 8 te dan ataques en los que pierdes el control. El **Inhibidor** lo calma 20 minutos.
 - **Calidades:** todos se fabrican comunes. En una mesa de herrería, con un Firmware raro (y luego uno legendario) y una placa de cromo, suben de calidad.
 - Los implantes se ven en tu cuerpo en 3D, no ocupan los huecos de la armadura y no se pierden al morir.
 
@@ -194,8 +196,15 @@ Implantes al estilo cyberpunk: te cambias trozos del cuerpo por otros de metal. 
 | Columna de baterías | Columna | 100.000 / 250.000 / 600.000 FE, y se recarga un poco al andar |
 | Piernas de resorte | Piernas | Saltas 1 / 2 / 3 bloques más |
 | Piernas de titanio | Piernas | Supersalto de 8 / 13 / 20 bloques, no te haces daño al caer y corres por las paredes |
+| Cuchillas mantis | Brazos | 9 / 13 / 18 de daño, y cortan también a los de alrededor. Clic derecho: saltas sobre tu presa |
+| Brazos de gorila | Brazos | 10 / 15 / 21 de daño. Rompen la piedra sin pico. Clic derecho: agarras a un enemigo y lo lanzas; agachado, golpeas el suelo |
+| Látigo de energía | Brazos | 7 / 10 / 14 de daño a todos los que tengas delante, a 5 / 6,5 / 8 bloques. Clic derecho: enganchas a uno y te lo traes |
+| Lanzamisiles de antebrazo | Antebrazo | 2 / 4 / 6 misiles que persiguen a sus blancos |
+| Acelerador neural | Cabeza | Cámara lenta 4 / 7 / 10 segundos: monstruos, flechas y todo lo que cae van cuatro veces más despacio |
+| Módulo berserker | Cabeza | 8 / 12 / 16 segundos de furia: pegas un 50 / 80 / 120 % más, corres más y cada golpe te cura |
+| Cubierta de hackeo | Cabeza | A 16 / 24 / 32 bloques: los monstruos se pelean entre ellos, las torretas se apagan y las puertas de hierro se abren |
 
-Para operadores: `/voltaje_cromo poner <quién> <implante> [comun|raro|legendario]`, `quitar`, `energia` y `camuflar`.
+Para operadores: `/voltaje_cromo poner <quién> <implante> [comun|raro|legendario]`, `quitar`, `energia`, `camuflar`, `humanidad` y `usar <quién> <arma>`.
 
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").

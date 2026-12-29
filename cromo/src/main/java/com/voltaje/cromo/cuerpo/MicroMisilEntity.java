@@ -105,11 +105,12 @@ public class MicroMisilEntity extends Projectile {
         }
         setPos(position().add(getDeltaMovement()));
         girar();
-        if (level().isClientSide) {
+        // la estela empieza un poco más allá, para no tapar la vista al disparar
+        if (level().isClientSide && tickCount > 3) {
             Vec3 paso = getDeltaMovement();
             for (int i = 0; i < 2; i++) {
                 Vec3 cola = position().subtract(paso.scale(0.3 + i * 0.5));
-                level().addParticle(i == 0 ? ParticleTypes.FLAME : ParticleTypes.SMOKE, cola.x, cola.y, cola.z, 0, 0, 0);
+                level().addParticle(i == 0 ? ParticleTypes.SMALL_FLAME : ParticleTypes.SMOKE, cola.x, cola.y, cola.z, 0, 0, 0);
             }
         }
     }

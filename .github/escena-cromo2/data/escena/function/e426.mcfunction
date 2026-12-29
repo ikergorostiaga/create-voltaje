@@ -1,4 +1,6 @@
+voltaje_cromo ritmo 20
 time set 13400
+clear @a
 kill @e[type=!player]
 summon voltaje_cromo:voluntario -2.6 -60 6.5 {Tags:["a1"],PersistenceRequired:1b,NoAI:1b,Rotation:[165f,0f]}
 voltaje_cromo poner @e[tag=a1,limit=1] cuchillas_mantis legendario
@@ -12,4 +14,4 @@ voltaje_cromo poner @e[tag=a1,limit=1] acelerador raro
 tp @a 0.5 -60 2.6 facing 0.5 -60.52 6.5
 schedule function escena:e426r 2s
 say ESCENA 426
-schedule function escena:e427 13s
+schedule function escena:e427 14s

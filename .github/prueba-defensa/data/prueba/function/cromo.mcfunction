@@ -7,7 +7,7 @@ execute unless score cr prueba matches 0 run say FALLO todos los implantes se fa
 summon voltaje_cromo:voluntario -9.5 -60 0.5 {Tags:["c1"],PersistenceRequired:1b}
 summon voltaje_cromo:voluntario -5.5 -60 0.5 {Tags:["c2"],PersistenceRequired:1b}
 summon voltaje_cromo:voluntario -1.5 -60 0.5 {Tags:["c3"],PersistenceRequired:1b}
-summon voltaje_cromo:voluntario 2.5 -60 0.5 {Tags:["c4"],PersistenceRequired:1b}
+summon voltaje_cromo:voluntario 2.5 -60 0.5 {Tags:["c4"],PersistenceRequired:1b,NoAI:1b,Air:100s}
 summon voltaje_cromo:voluntario 6.5 -60 0.5 {Tags:["c5"],PersistenceRequired:1b}
 summon voltaje_cromo:voluntario 10.5 -60 0.5 {Tags:["c6"],PersistenceRequired:1b}
 summon voltaje_cromo:voluntario 14.5 -60 0.5 {Tags:["c7"],PersistenceRequired:1b}

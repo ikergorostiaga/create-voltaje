@@ -1,3 +1,4 @@
+voltaje_cromo ritmo 8
 kill @e[type=!player]
 clear @a
 voltaje_cromo quitar @a[limit=1]
@@ -13,4 +14,4 @@ summon husk 4.5 -60 18.5 {PersistenceRequired:1b,Rotation:[180f,0f],Health:200f,
 summon husk 6.5 -60 17.0 {PersistenceRequired:1b,Rotation:[180f,0f],Health:200f,attributes:[{id:"minecraft:generic.max_health",base:200.0d},{id:"minecraft:generic.movement_speed",base:0.0d},{id:"minecraft:generic.attack_damage",base:0.0d}]}
 tp @a 0.5 -60 -4.5 0 -2
 say ESCENA 433
-schedule function escena:e434 16s
+schedule function escena:e434 10s
