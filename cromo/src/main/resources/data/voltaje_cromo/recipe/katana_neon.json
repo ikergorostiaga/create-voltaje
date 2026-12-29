@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " PN",
+    " PN",
+    "XB "
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje_cromo:placa_cromo"
+    },
+    "N": {
+      "item": "voltaje:neon_cian"
+    },
+    "X": {
+      "item": "voltaje_cromo:chip_neural"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:katana_neon",
+    "count": 1
+  }
+}

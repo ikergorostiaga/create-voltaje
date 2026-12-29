@@ -181,6 +181,12 @@ Implantes al estilo cyberpunk: te cambias trozos del cuerpo por otros de metal. 
 - **Armas de los brazos:** funcionan con la mano vacía. El clic izquierdo pega, y el derecho hace lo especial de cada una.
 - **Humanidad y ciberpsicosis:** empiezas con 100 y cada implante se lleva un poco (menos cuanto mejor sea su calidad). Por debajo de 50 ves y oyes cosas que no están, por debajo de 25 se te escapan los brazos y por debajo de 8 te dan ataques en los que pierdes el control. El **Inhibidor** lo calma 20 minutos.
 - **Calidades:** todos se fabrican comunes. En una mesa de herrería, con un Firmware raro (y luego uno legendario) y una placa de cromo, suben de calidad.
+- **La calle:** un Contacto (brújula, chip neural y papel) te guía hasta la clínica clandestina más cercana o hasta la guarida de una banda. Solo salen en terreno nuevo.
+  - **Clínica:** un puesto de fideos con un quirófano en el sótano. El cirujano compra piezas y vende implantes, y cada tres días cambia de mercancía.
+  - **Bandas:** los Neones (un club) y los Oxidados (un desguace). Se odian entre ellos y te disparan a ti. Cada una tiene un jefe con segundo corazón que suelta implantes.
+  - **Ciberpsicópatas:** firma un Contrato y viene uno a por ti. Lo que lleve puesto es tu premio. Si ya tienes cromo, algunas noches vienen solos, o te cruzas con una patrulla.
+- **Moto de neón:** dos plazas, 300.000 FE. Con el espacio, turbo, y deja un muro de luz que corta a los monstruos. Se pinta con tintes y se recarga junto a un Poste de carga.
+- **Pistola inteligente y Katana de neón:** las balas de la pistola persiguen al blanco. Con el clic derecho, la katana atraviesa a los que tengas delante.
 - Los implantes se ven en tu cuerpo en 3D, no ocupan los huecos de la armadura y no se pierden al morir.
 
 | Implante | Hueco | Qué hace (común / raro / legendario) |
@@ -204,7 +210,7 @@ Implantes al estilo cyberpunk: te cambias trozos del cuerpo por otros de metal. 
 | Módulo berserker | Cabeza | 8 / 12 / 16 segundos de furia: pegas un 50 / 80 / 120 % más, corres más y cada golpe te cura |
 | Cubierta de hackeo | Cabeza | A 16 / 24 / 32 bloques: los monstruos se pelean entre ellos, las torretas se apagan y las puertas de hierro se abren |
 
-Para operadores: `/voltaje_cromo poner <quién> <implante> [comun|raro|legendario]`, `quitar`, `energia`, `camuflar`, `humanidad` y `usar <quién> <arma>`.
+Para operadores: `/voltaje_cromo poner <quién> <implante> [comun|raro|legendario]`, `quitar`, `energia`, `camuflar`, `humanidad`, `usar <quién> <arma>` y `calle patrulla|psicopata <quién>`.
 
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").

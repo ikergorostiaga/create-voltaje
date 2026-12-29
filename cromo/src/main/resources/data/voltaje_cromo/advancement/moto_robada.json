@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:moto",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:moto_neon"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.moto_robada.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.moto_robada.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,5 +1,10 @@
 package com.voltaje.cromo.ponder;
 
+import com.voltaje.cromo.gente.CirujanoEntity;
+import com.voltaje.cromo.gente.PandilleroEntity;
+import com.voltaje.cromo.moto.MotoEntity;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.DyeColor;
 import java.util.function.Consumer;
 
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
@@ -495,6 +500,182 @@ public class CromoPonderScenes {
         particulas(scene, cabeza, ParticleTypes.HEART, new Vec3(0, 0.05, 0), 2, 3);
         texto(scene, "Un Inhibidor te calma durante 20 minutos, lleves el cromo que lleves", cabeza, true);
         texto(scene, "Los implantes raros y legendarios se llevan menos humanidad que los comunes", cabeza, false);
+        scene.markAsFinished();
+    }
+
+    /** La moto, con alguien encima. */
+    private static ElementLink<EntityElement> moto(CreateSceneBuilder scene, Vec3 donde, float giro, boolean conPiloto) {
+        return scene.world().createEntity(w -> {
+            MotoEntity m = CromoRegistro.MOTO.get().create(w);
+            m.setPos(donde);
+            m.setYRot(giro);
+            m.setOldPosAndRot();
+            m.setEnergia(MotoEntity.CAPACIDAD);
+            m.setColor(DyeColor.MAGENTA);
+            if (conPiloto) {
+                VoluntarioEntity b = CromoRegistro.VOLUNTARIO.get().create(w);
+                b.setNoGravity(true);
+                b.setNoAi(true);
+                b.setPos(donde);
+                b.setYRot(giro);
+                b.setOldPosAndRot();
+                b.yBodyRot = b.yBodyRotO = b.yHeadRot = b.yHeadRotO = giro;
+                con(Hueco.OJO_DERECHO, Implante.OJO_TACTICO, Calidad.RARO).accept(Cuerpo.de(b));
+                w.addFreshEntity(b);
+                b.startRiding(m, true);
+                m.positionRider(b);
+            }
+            return m;
+        });
+    }
+
+    /** Un paso de la moto, con su piloto. */
+    private static void rodar(CreateSceneBuilder scene, ElementLink<EntityElement> moto, Vec3 a, float giro, boolean turbo) {
+        scene.world().modifyEntity(moto, e -> {
+            if (!(e instanceof MotoEntity m))
+                return;
+            m.xo = m.xOld = m.getX();
+            m.yo = m.yOld = m.getY();
+            m.zo = m.zOld = m.getZ();
+            m.yRotO = m.getYRot();
+            m.setPos(a);
+            m.setYRot(m.yRotO + Mth.wrapDegrees(giro - m.yRotO));
+            m.pedirTurbo(turbo);
+            for (Entity p : m.getPassengers()) {
+                p.xo = p.xOld = p.getX();
+                p.yo = p.yOld = p.getY();
+                p.zo = p.zOld = p.getZ();
+                p.yRotO = p.getYRot();
+                m.positionRider(p);
+                p.setYRot(m.getYRot());
+                p.setYHeadRot(m.getYRot());
+            }
+        });
+    }
+
+    /** Vueltas a la pista. Devuelve por dónde va, en radianes. */
+    private static double vueltas(CreateSceneBuilder scene, ElementLink<EntityElement> moto, Vec3 centro, double radio, double g, double hasta, double paso, boolean turbo) {
+        for (; g < hasta; g += paso) {
+            rodar(scene, moto, centro.add(Math.cos(g) * radio, 0, Math.sin(g) * radio), (float) Math.toDegrees(g), turbo);
+            scene.idle(1);
+        }
+        return g;
+    }
+
+    public static void motoNeon(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(0.8f);
+        scene.title("moto_neon", "La moto de neón");
+        Vec3 centro = util.vector().of(4.5, 1, 4.5);
+        double r = 3.1;
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        ElementLink<EntityElement> m = moto(scene, centro.add(r, 0, 0), 0, false);
+        scene.idle(15);
+        texto(scene, "Ponla en el suelo y móntate con clic derecho. Detrás cabe otra persona", centro.add(r, 1, 0), true);
+        clic(scene, centro.add(r, 1.4, 0), new ItemStack(Items.CYAN_DYE));
+        scene.idle(10);
+        scene.world().modifyEntity(m, e -> {
+            if (e instanceof MotoEntity x)
+                x.setColor(DyeColor.CYAN);
+        });
+        texto(scene, "Con un tinte cambias el color de la pintura y de los neones", centro.add(r, 1, 0), true);
+        scene.world().modifyEntity(m, Entity::discard);
+        m = moto(scene, centro.add(r, 0, 0), 0, true);
+        scene.world().modifyEntity(m, e -> {
+            if (e instanceof MotoEntity x)
+                x.setColor(DyeColor.CYAN);
+        });
+        scene.idle(10);
+        scene.overlay().showText(80).text("Se conduce con las teclas de moverte. Corre mucho, y sube sola los escalones de un bloque").placeNearTarget().pointAt(centro).attachKeyFrame();
+        double g = vueltas(scene, m, centro, r, 0, Math.PI * 4, 0.13, false);
+        ElementLink<EntityElement> z1 = bicho(scene, EntityType.ZOMBIE, centro.add(0.5, 0, -0.6), 60), z2 = bicho(scene, EntityType.ZOMBIE, centro.add(-0.6, 0, 0.5), 200);
+        scene.overlay().showText(90).text("Mantén el espacio: turbo. Va dejando un muro de luz detrás").placeNearTarget().pointAt(centro.add(0, 1, 0)).attachKeyFrame();
+        g = vueltas(scene, m, centro, r, g, Math.PI * 8.7, 0.165, true);
+        scene.overlay().showText(80).text("El muro dura unos segundos y corta a los monstruos que lo tocan").placeNearTarget().pointAt(centro.add(0, 1, 0)).attachKeyFrame();
+        // uno se acerca demasiado
+        for (int i = 0; i < 26; i++) {
+            double k = i / 25d;
+            mover(scene, z1, centro.add(0.5 + 1.95 * k, 0, -0.6 - 1.1 * k));
+            g = vueltas(scene, m, centro, r, g, g + 0.16, 0.165, true);
+        }
+        Vec3 pared = centro.add(2.45, 0, -1.7);
+        dolor(scene, z1);
+        particulas(scene, pared.add(0, 0.8, 0), ParticleTypes.ELECTRIC_SPARK, new Vec3(0, 0.08, 0), 12, 4);
+        g = vueltas(scene, m, centro, r, g, g + 1.2, 0.165, true);
+        adios(scene, z1, pared);
+        g = vueltas(scene, m, centro, r, g, g + 5, 0.165, true);
+        for (int i = 0; i < 30; i++) {
+            g += 0.165 * (1 - i / 30d);
+            rodar(scene, m, centro.add(Math.cos(g) * r, 0, Math.sin(g) * r), (float) Math.toDegrees(g), false);
+            scene.idle(1);
+        }
+        scene.idle(10);
+        texto(scene, "También puedes atropellarlos: cuanto más deprisa vayas, más lejos salen", centro.add(-0.6, 1.5, 0.5), true);
+        texto(scene, "Se recarga junto a un Poste de carga. Para recogerla, pégale un golpe", centro, false);
+        scene.markAsFinished();
+    }
+
+    private static ElementLink<EntityElement> pandillero(CreateSceneBuilder scene, Vec3 donde, float giro, int banda, int clase) {
+        return scene.world().createEntity(w -> {
+            PandilleroEntity b = CromoRegistro.PANDILLERO.get().create(w);
+            b.setPos(donde);
+            b.setYRot(giro);
+            b.setOldPosAndRot();
+            b.yBodyRot = b.yBodyRotO = b.yHeadRot = b.yHeadRotO = giro;
+            b.setNoGravity(true);
+            b.setNoAi(true);
+            b.de(banda, clase);
+            b.setItemSlot(EquipmentSlot.MAINHAND, clase == PandilleroEntity.PISTOLA ? CromoItems.PISTOLA.asStack() : clase == PandilleroEntity.KATANA ? CromoItems.KATANA.asStack() : ItemStack.EMPTY);
+            return b;
+        });
+    }
+
+    public static void calle(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("calle", "La calle: clínica, bandas y ciberpsicópatas");
+        Vec3 yo = util.vector().of(1.0, 1, 2.5), cabeza = yo.add(0, 1.8, 0), otro = util.vector().of(3.8, 1, 2.5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        ElementLink<EntityElement> v = voluntario(scene, yo, -90, con(Hueco.OJO_DERECHO, Implante.OJO_TACTICO, Calidad.RARO));
+        scene.idle(10);
+        clic(scene, yo.add(0, 2.3, 0), CromoItems.CONTACTO.asStack());
+        texto(scene, "Un Contacto te dice dónde está la clínica clandestina más cercana. Agachado cambias la pregunta: también sabe dónde se esconden las bandas", cabeza, true);
+        ElementLink<EntityElement> medico = scene.world().createEntity(w -> {
+            CirujanoEntity b = CromoRegistro.CIRUJANO.get().create(w);
+            b.setPos(otro);
+            b.setYRot(90);
+            b.setOldPosAndRot();
+            b.yBodyRot = b.yBodyRotO = b.yHeadRot = b.yHeadRotO = 90;
+            b.setNoGravity(true);
+            b.setNoAi(true);
+            return b;
+        });
+        scene.idle(10);
+        texto(scene, "Debajo de un puesto de fideos hay un cirujano. Compra piezas y vende implantes por esmeraldas, y cada tres días trae otros", otro.add(0, 1.8, 0), true);
+        scene.world().modifyEntity(medico, Entity::discard);
+        ElementLink<EntityElement> a = pandillero(scene, otro.add(0, 0, -1.2), 90, PandilleroEntity.NEONES, PandilleroEntity.KATANA), b = pandillero(scene, otro.add(0.4, 0, 1.2), 90, PandilleroEntity.OXIDADOS, PandilleroEntity.PISTOLA);
+        scene.idle(10);
+        texto(scene, "Los Neones y los Oxidados se odian entre ellos, y a ti también. Cada banda tiene su guarida, con un jefe que suelta implantes raros", otro.add(0, 1.8, 0), true);
+        scene.world().modifyEntity(a, Entity::discard);
+        scene.world().modifyEntity(b, Entity::discard);
+        clic(scene, yo.add(0, 2.3, 0), CromoItems.CONTRATO.asStack());
+        scene.idle(20);
+        ElementLink<EntityElement> loco = bicho(scene, CromoRegistro.CIBERPSICOPATA.get(), otro, 90);
+        cuerpo(scene, v, con(Hueco.BRAZOS, Implante.CUCHILLAS_MANTIS, Calidad.RARO));
+        particulas(scene, otro.add(0, 1.8, 0), ParticleTypes.ANGRY_VILLAGER, new Vec3(0, 0.02, 0), 2, 3);
+        texto(scene, "Con un Contrato, un ciberpsicópata viene a por ti. Si le ganas, te quedas con el cromo que lleve puesto", otro.add(0, 2.2, 0), true);
+        for (int i = 0; i < 4; i++) {
+            golpe(scene, v);
+            dolor(scene, loco);
+            golpe(scene, loco);
+            scene.idle(9);
+        }
+        adios(scene, loco, otro);
+        ElementLink<EntityElement> premio = scene.world().createItemEntity(otro.add(0, 0.6, 0), new Vec3(0, 0.12, 0), ImplanteItem.con(Implante.BRAZOS_GORILA, Calidad.LEGENDARIO));
+        scene.idle(25);
+        texto(scene, "Si ya llevas cromo, algunas noches vienen solos: un ciberpsicópata, o una patrulla con un motorista", cabeza, false);
         scene.markAsFinished();
     }
 }

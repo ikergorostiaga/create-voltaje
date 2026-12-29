@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Nullable;
 import com.voltaje.cromo.CromoRegistro;
 import com.voltaje.cromo.VoltajeCromo;
 import com.voltaje.cromo.cuerpo.Cuerpo;
+import com.voltaje.cromo.moto.MotoEntity;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -16,6 +17,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -94,6 +96,19 @@ public final class Calle {
             e.de(banda, i % 3);
             e.setTarget(p);
             server.addFreshEntity(e);
+        }
+        // y uno viene en moto, disparando
+        PandilleroEntity motorista = CromoRegistro.PANDILLERO.get().create(server);
+        MotoEntity moto = CromoRegistro.MOTO.get().create(server);
+        if (motorista != null && moto != null && sitio(server, sitio, 3, 9, motorista) != null) {
+            moto.moveTo(motorista.getX(), motorista.getY(), motorista.getZ(), motorista.getYRot(), 0);
+            moto.deBanda(banda == 0 ? DyeColor.CYAN : DyeColor.ORANGE, true);
+            motorista.de(banda, PandilleroEntity.PISTOLA);
+            motorista.setTarget(p);
+            server.addFreshEntity(moto);
+            server.addFreshEntity(motorista);
+            motorista.startRiding(moto, true);
+            server.playSound(null, moto.getX(), moto.getY(), moto.getZ(), CromoRegistro.SON_MOTO_ARRANCA.get(), SoundSource.HOSTILE, 3, 1);
         }
         p.sendSystemMessage(Component.literal("Se oyen motores: una patrulla de " + PandilleroEntity.BANDAS[banda] + " anda cerca").withStyle(banda == 0 ? ChatFormatting.AQUA : ChatFormatting.GOLD));
         return true;

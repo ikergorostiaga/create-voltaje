@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:clinica",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:katana_neon"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.jefe_banda.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.jefe_banda.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

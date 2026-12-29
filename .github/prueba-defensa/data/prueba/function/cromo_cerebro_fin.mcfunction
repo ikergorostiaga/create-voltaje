@@ -4,4 +4,4 @@ execute if score cr prueba matches ..1 run say OK los zombis hackeados se pelean
 execute unless score cr prueba matches ..1 run say FALLO los zombis hackeados se pelean entre ellos
 kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
 fill -20 -60 -8 80 -56 40 air
-schedule function prueba:gusano 2s
+schedule function prueba:cromo_calle 2s

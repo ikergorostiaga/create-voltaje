@@ -54,7 +54,7 @@ class Calle(Estructura):
         self.ser('pandillero', x, y, z, giro, Banda=('int', banda), Clase=('int', clase))
 
     def moto(self, x, y, z, color, giro):
-        self.ser('moto_neon', x, y, z, giro, Energia=('int', 60000 + 1000 * int(100 * azar(int(x), int(z), 7))), Color=('int', color))
+        self.ser('moto_neon', x, y, z, giro, Energia=('int', 60000 + 1000 * int(100 * azar(int(x), int(z), 7))), Color=('int', color), Aparcada=('byte', 1))
 
 
 AIRE = 'air'

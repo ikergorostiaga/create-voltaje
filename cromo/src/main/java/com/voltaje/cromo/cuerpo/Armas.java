@@ -516,8 +516,8 @@ public final class Armas {
 
     /** Los que tiene delante, del más centrado al menos. Vale en los dos lados. */
     public static List<LivingEntity> blancos(LivingEntity e, int cuantos) {
-        // un monstruo solo tiene uno: al que persigue
-        if (e instanceof net.minecraft.world.entity.Mob m)
+        // los de las bandas solo tienen uno: al que persiguen
+        if (e instanceof com.voltaje.cromo.gente.Cromado m)
             return m.getTarget() == null ? List.of() : List.of(m.getTarget());
         Vec3 ojo = e.getEyePosition(), mira = e.getLookAngle();
         List<LivingEntity> l = new ArrayList<>(e.level().getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(48), x -> {

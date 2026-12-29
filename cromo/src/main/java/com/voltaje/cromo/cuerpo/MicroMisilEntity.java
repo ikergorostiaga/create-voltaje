@@ -75,7 +75,7 @@ public class MicroMisilEntity extends Projectile {
         super.tick();
         Entity t = level().getEntity(entityData.get(BLANCO));
         if ((t == null || !t.isAlive()) && level() instanceof ServerLevel server && getOwner() instanceof LivingEntity e && tickCount % 4 == 0) {
-            t = server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(14), x -> (e instanceof net.minecraft.world.entity.Mob m ? x == m.getTarget() : x instanceof Enemy) && Armas.vale(e, x)).stream()
+            t = server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(14), x -> (e instanceof com.voltaje.cromo.gente.Cromado m ? x == m.getTarget() : x instanceof Enemy) && Armas.vale(e, x)).stream()
                     .min(Comparator.comparingDouble(this::distanceToSqr)).orElse(null);
             if (t != null)
                 entityData.set(BLANCO, t.getId());

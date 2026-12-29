@@ -37,6 +37,10 @@ public class CromoPonderPlugin implements PonderPlugin {
                 .addStoryBoard("cerebro", CromoPonderScenes::cerebro);
         h.forComponents(CromoItems.INHIBIDOR)
                 .addStoryBoard("vivir_con_cromo", CromoPonderScenes::psicosis);
+        h.forComponents(CromoItems.MOTO)
+                .addStoryBoard("moto_neon", CromoPonderScenes::motoNeon);
+        h.forComponents(CromoItems.CONTACTO, CromoItems.CONTRATO, CromoItems.PISTOLA, CromoItems.KATANA)
+                .addStoryBoard("vivir_con_cromo", CromoPonderScenes::calle);
         h.forComponents(implantes)
                 .addStoryBoard("sillon_operaciones", CromoPonderScenes::sillon)
                 .addStoryBoard("vivir_con_cromo", CromoPonderScenes::cuerpo)

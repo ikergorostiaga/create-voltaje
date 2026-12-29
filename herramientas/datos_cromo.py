@@ -82,6 +82,12 @@ forma('cubierta_hackeo', ['EOE', 'ICI', 'IXI'], {'E': 'minecraft:ender_pearl', '
 forma('inhibidor', [' P ', 'GMG', ' N '], {'P': PL, 'G': 'minecraft:glass', 'M': 'minecraft:milk_bucket', 'N': 'minecraft:iron_nugget'}, 'equipment', n=4)
 forma('firmware_raro', ['LIL', 'IXI', 'LIL'], {'L': 'minecraft:lapis_lazuli', 'I': CIR, 'X': CP})
 forma('firmware_legendario', ['GDG', 'NFN', 'GDG'], {'G': 'minecraft:gold_ingot', 'D': DIA, 'N': 'minecraft:netherite_scrap', 'F': 'firmware_raro'})
+forma('moto_neon', ['LNP', 'MAP', 'RBR'], {'L': 'minecraft:redstone_lamp', 'N': 'voltaje:neon_magenta', 'P': 'bloque_cromo', 'M': 'voltaje:motor_potente', 'A': 'minecraft:saddle', 'R': 'create:belt_connector', 'B': BAT}, 'equipment')
+forma('pistola_inteligente', ['PPE', 'IXB', '  P'], {'P': PL, 'E': 'minecraft:ender_eye', 'I': CIR, 'X': CP, 'B': BAT}, 'equipment')
+forma('katana_neon', [' PN', ' PN', 'XB '], {'P': PL, 'N': 'voltaje:neon_cian', 'X': CP, 'B': BAT}, 'equipment')
+sueltos = lambda n, *que: receta(n, {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I(x) for x in que], 'result': {'id': P(n), 'count': 1}})
+sueltos('contacto', 'minecraft:compass', CP, 'minecraft:paper')
+sueltos('contrato', 'minecraft:paper', CP, 'minecraft:red_dye', 'minecraft:iron_sword')
 for i in IMPLANTES:
     for de, a in (('comun', 'raro'), ('raro', 'legendario')):
         receta(f'{i}_{a}', {'type': 'minecraft:smithing_transform', 'template': I(f'firmware_{a}'),
@@ -98,8 +104,9 @@ etiqueta('c/tags/item/plates.json', '#c:plates/chromium')
 for t in ('item', 'block'):
     etiqueta(f'c/tags/{t}/storage_blocks/chromium.json', P('bloque_cromo'))
     etiqueta(f'c/tags/{t}/storage_blocks.json', '#c:storage_blocks/chromium')
-etiqueta('voltaje/tags/item/no_replicable.json', *[P(i) for i in IMPLANTES], P('firmware_raro'), P('firmware_legendario'))
-etiqueta('voltaje/tags/entity_type/no_atrapable.json', P('voluntario'))
+etiqueta('voltaje/tags/item/no_replicable.json', *[P(i) for i in IMPLANTES], P('firmware_raro'), P('firmware_legendario'), P('contrato'))
+etiqueta('voltaje/tags/entity_type/no_atrapable.json', *[P(x) for x in ('voluntario', 'ciberpsicopata', 'jefe_banda', 'cirujano')])
+etiqueta('c/tags/entity_type/bosses.json', P('ciberpsicopata'), P('jefe_banda'))
 
 suelta = lambda n, *cond: {'type': 'minecraft:block', 'random_sequence': P(f'blocks/{n}'), 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': P(n)}],
                                                                                                     'conditions': [{'condition': 'minecraft:survives_explosion'}, *cond]}]}
@@ -119,6 +126,42 @@ escribir(f'{MOD}/loot_modifiers/ruinas.json', {'type': 'neoforge:add_table', 'ta
                                                'conditions': [{'condition': 'minecraft:any_of', 'terms': [{'condition': 'neoforge:loot_table_id', 'loot_table_id': r} for r in RUINAS]}]})
 escribir('neoforge/loot_modifiers/global_loot_modifiers.json', {'replace': False, 'entries': [P('ruinas')]})
 
+# en la clínica y en las guaridas
+M = lambda n, peso, cuantos=None: {**objeto('x', peso, cuantos), 'name': n}
+nada = lambda peso: {'type': 'minecraft:empty', 'weight': peso}
+
+
+def cofre(n, *tandas):
+    escribir(f'{MOD}/loot_table/chests/{n}.json', {'type': 'minecraft:chest', 'random_sequence': P(f'chests/{n}'), 'pools': [
+        {'rolls': t[0] if isinstance(t[0], int) else {'type': 'minecraft:uniform', 'min': t[0][0], 'max': t[0][1]}, 'entries': list(t[1])} for t in tandas]})
+
+
+cofre('fideos', ((4, 7), [M('minecraft:wheat', 20, (2, 6)), M('minecraft:dried_kelp', 20, (2, 8)), M('minecraft:egg', 14, (1, 4)), M('minecraft:cooked_porkchop', 14, (1, 3)), M('minecraft:mushroom_stew', 8), M('minecraft:bowl', 14, (1, 4)),
+                             M('minecraft:cooked_cod', 12, (1, 3)), M('minecraft:emerald', 8, (1, 3))]))
+cofre('clinica', ((3, 5), [objeto('chip_neural', 20, (1, 2)), objeto('placa_cromo', 24, (2, 6)), objeto('chasis_implante', 14), objeto('inhibidor', 16, (1, 2)), M('voltaje:circuito', 16, (1, 4)), M('minecraft:emerald', 14, (2, 6)),
+                              M('minecraft:golden_apple', 5), M('minecraft:rotten_flesh', 10, (1, 4)), objeto('inyector', 5)]),
+      (1, [nada(60), objeto('firmware_raro', 20), *[objeto(i, 1) for i in IMPLANTES]]))
+cofre('guarida', ((4, 6), [objeto('placa_cromo', 22, (2, 5)), objeto('chip_neural', 14, (1, 2)), M('minecraft:emerald', 16, (3, 9)), M('voltaje:lingote_acero', 16, (2, 6)), M('voltaje:circuito', 14, (1, 4)), M('minecraft:gold_ingot', 12, (2, 6)),
+                              M('minecraft:gunpowder', 10, (2, 6)), M('voltaje:bateria_portatil', 5), objeto('inhibidor', 10), M('minecraft:cooked_beef', 12, (2, 5)), M('minecraft:music_disc_cat', 3), objeto('contacto', 4)]),
+      (1, [nada(55), objeto('firmware_raro', 16), objeto('pistola_inteligente', 6), *[objeto(i, 1) for i in IMPLANTES]]))
+CALIDAD = lambda i, q: {**objeto(i, 1), 'functions': [{'function': 'minecraft:set_components', 'components': {P('calidad'): q}}]}
+cofre('guarida_jefe', (1, [CALIDAD(i, 'raro') for i in IMPLANTES]), (1, [objeto('firmware_raro', 60, (1, 2)), objeto('firmware_legendario', 40)]), (1, [objeto('pistola_inteligente', 1), objeto('contrato', 1, (1, 2)), objeto('katana_neon', 1)]),
+      ((3, 5), [M('minecraft:emerald', 20, (8, 20)), M('minecraft:diamond', 14, (2, 5)), objeto('bloque_cromo', 14, (1, 3)), M('minecraft:netherite_scrap', 6, (1, 2)), objeto('chip_neural', 14, (2, 4)), M('minecraft:golden_apple', 10, (1, 3))]))
+
+# ------------------------------------------------------------ la clínica y las guaridas por el mundo
+COMUNES = 'plains sunflower_plains savanna savanna_plateau desert snowy_plains meadow forest flower_forest birch_forest taiga'
+for n, hondo, conjunto, separa, junto, sal, biomas in (('clinica', 8, 'clinicas', 26, 9, 2077012901, COMUNES + ' cherry_grove snowy_taiga'), ('guarida_neon', 2, 'guaridas_neones', 32, 12, 2077012917, 'plains sunflower_plains snowy_plains meadow forest flower_forest birch_forest taiga cherry_grove'),
+                                                        ('guarida_oxido', 2, 'guaridas_oxidados', 32, 12, 2077012933, 'plains savanna savanna_plateau desert badlands sunflower_plains taiga')):
+    escribir(f'{MOD}/worldgen/template_pool/{n}.json', {'fallback': 'minecraft:empty', 'elements': [{'weight': 1, 'element': {
+        'element_type': 'minecraft:single_pool_element', 'location': P(n), 'processors': 'minecraft:empty', 'projection': 'rigid'}}]})
+    escribir(f'{MOD}/worldgen/structure/{n}.json', {
+        'type': 'minecraft:jigsaw', 'biomes': f'#{MOD}:has_structure/{n}', 'step': 'surface_structures', 'spawn_overrides': {}, 'terrain_adaptation': 'none', 'start_pool': P(n), 'size': 1,
+        'start_height': {'absolute': -hondo}, 'project_start_to_heightmap': 'WORLD_SURFACE_WG', 'max_distance_from_center': 80, 'use_expansion_hack': False})
+    escribir(f'{MOD}/worldgen/structure_set/{conjunto}.json', {'structures': [{'structure': P(n), 'weight': 1}], 'placement': {'type': 'minecraft:random_spread', 'spacing': separa, 'separation': junto, 'salt': sal}})
+    etiqueta(f'{MOD}/tags/worldgen/biome/has_structure/{n}.json', *['minecraft:' + b for b in biomas.split()])
+etiqueta(f'{MOD}/tags/worldgen/structure/clinica.json', P('clinica'))
+etiqueta(f'{MOD}/tags/worldgen/structure/guarida.json', P('guarida_neon'), P('guarida_oxido'))
+
 # ------------------------------------------------------------ logros
 TENER = lambda *n: {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': R(i)} for i in n]}}
 JUEGO = {'trigger': 'minecraft:impossible'}
@@ -135,6 +178,11 @@ LOGROS = [
     ('camara_lenta', 'brazos_nuevos', 'acelerador', 'goal', ('Más rápido que una bala', 'Faster Than a Bullet'), ('Usa la cámara lenta del Acelerador neural', 'Use the slow motion of the Neural Accelerator'), JUEGO),
     ('hackeo', 'brazos_nuevos', 'cubierta_hackeo', 'goal', ('Contraseña: 1234', 'Password: 1234'), ('Hackea algo con la Cubierta de hackeo', 'Hack something with the Hacking Deck'), JUEGO),
     ('psicosis', 'brazos_nuevos', 'inhibidor', 'challenge', ('Se te ha ido la cabeza', "You've Lost It"), ('Sufre un ataque de ciberpsicosis', 'Suffer a cyberpsychosis attack'), JUEGO),
+    ('psicopata', 'brazos_nuevos', 'contrato', 'goal', ('Se busca', 'Wanted'), ('Vence a un ciberpsicópata', 'Defeat a cyberpsycho'), JUEGO),
+    ('clinica', 'sillon', 'contacto', 'task', ('Unos fideos, por favor', 'Some Noodles, Please'), ('Habla con el cirujano de una clínica clandestina', 'Talk to the surgeon of a hidden clinic'), JUEGO),
+    ('jefe_banda', 'clinica', 'katana_neon', 'challenge', ('La calle es tuya', 'The Street Is Yours'), ('Vence al jefe de una banda', 'Defeat a gang boss'), JUEGO),
+    ('moto', 'cromo', 'moto_neon', 'goal', ('Nacido para correr', 'Born to Ride'), ('Súbete a una moto de neón', 'Get on a neon motorbike'), JUEGO),
+    ('moto_robada', 'moto', 'moto_neon', 'goal', ('Tomada prestada', 'Borrowed'), ('Llévate la moto de una banda', 'Take a motorbike from a gang'), JUEGO),
     ('todo_cromo', 'legendario', 'bloque_cromo', 'challenge', ('Más máquina que persona', 'More Machine Than Human'), ('Llena de cromo todas las partes de tu cuerpo', 'Fill every part of your body with chrome'), JUEGO),
 ]
 NOMBRES = {}
@@ -163,6 +211,12 @@ for k, v in {
     'item.cuchillas_mantis': ('Cuchillas mantis', 'Mantis Blades'), 'item.brazos_gorila': ('Brazos de gorila', 'Gorilla Arms'), 'item.latigo_energia': ('Látigo de energía', 'Energy Whip'),
     'item.lanzamisiles': ('Lanzamisiles de antebrazo', 'Forearm Missile Launcher'), 'item.acelerador': ('Acelerador neural', 'Neural Accelerator'), 'item.berserker': ('Módulo berserker', 'Berserker Module'),
     'item.cubierta_hackeo': ('Cubierta de hackeo', 'Hacking Deck'), 'item.inhibidor': ('Inhibidor', 'Inhibitor'), 'entity.micromisil': ('Micromisil', 'Micro Missile'),
+    'item.moto_neon': ('Moto de neón', 'Neon Motorbike'), 'item.pistola_inteligente': ('Pistola inteligente', 'Smart Pistol'), 'item.katana_neon': ('Katana de neón', 'Neon Katana'),
+    'item.contacto': ('Contacto de la calle', 'Street Contact'), 'item.contrato': ('Contrato', 'Contract'),
+    'entity.ciberpsicopata': ('Ciberpsicópata', 'Cyberpsycho'), 'entity.pandillero': ('Pandillero', 'Gang Member'), 'entity.jefe_banda': ('Jefe de banda', 'Gang Boss'), 'entity.cirujano': ('Cirujano clandestino', 'Black Market Surgeon'),
+    'entity.bala_inteligente': ('Bala inteligente', 'Smart Bullet'), 'entity.moto_neon': ('Moto de neón', 'Neon Motorbike'),
+    'subtitles.voltaje_cromo.pistola_inteligente': ('Pistola inteligente dispara', 'Smart pistol fires'), 'subtitles.voltaje_cromo.katana': ('Katana corta', 'Katana slashes'),
+    'subtitles.voltaje_cromo.moto_arranca': ('Moto arranca', 'Motorbike starts'), 'subtitles.voltaje_cromo.moto_motor': ('Moto ruge', 'Motorbike roars'), 'subtitles.voltaje_cromo.moto_turbo': ('Turbo de la moto', 'Motorbike boost'),
     'entity.asiento_sillon': ('Sillón de operaciones', 'Operating Chair'), 'entity.voluntario': ('Voluntario', 'Volunteer'),
     'key.categories.voltaje_cromo': ('Voltaje: Cromo', 'Voltaje: Chrome'), 'key.voltaje_cromo.panel': ('Ver tu cuerpo', 'Open body panel'), 'key.voltaje_cromo.zoom': ('Zoom del ojo táctico', 'Tactical eye zoom'),
     'key.voltaje_cromo.camuflaje': ('Camuflaje óptico', 'Optical camouflage'),
@@ -231,6 +285,20 @@ INGLES = {
         'And below 8 you suffer cyberpsychosis attacks: you lose control and go for the nearest one, whoever it is',
         'An Inhibitor calms you for 20 minutes, no matter how much chrome you have',
         'Rare and legendary implants take less humanity than common ones']),
+    'moto_neon': ('The Neon Motorbike', [
+        'Place it on the ground and right-click to ride. There is room for someone else behind you',
+        'Use a dye to change the color of the paint and the neon lights',
+        'Drive it with your movement keys. It is very fast, and climbs one-block steps by itself',
+        'Hold the space bar: boost. It leaves a wall of light behind',
+        'The wall lasts a few seconds and cuts the monsters that touch it',
+        'You can also run them over: the faster you go, the further they fly',
+        'It recharges next to a Charging Post. To pick it up, hit it once']),
+    'calle': ('The street: clinic, gangs and cyberpsychos', [
+        'A Street Contact tells you where the nearest hidden clinic is. Sneak to change the question: it also knows where the gangs hide',
+        'Under a noodle stand there is a surgeon. They buy parts and sell implants for emeralds, and bring new ones every three days',
+        'The Neones and the Oxidados hate each other, and you too. Each gang has its hideout, with a boss who drops rare implants',
+        'With a Contract, a cyberpsycho comes after you. If you win, you keep the chrome they were wearing',
+        'If you already have chrome, some nights they come on their own: a cyberpsycho, or a patrol with a biker']),
     'calidades': ('Rare and legendary implants', [
         'All implants are crafted common. There are three qualities, and each one improves their numbers',
         'At a smithing table, combine a Rare Firmware, the implant and a chrome plate: out comes the rare implant',

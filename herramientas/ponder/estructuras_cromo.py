@@ -25,3 +25,4 @@ pared = {(x, y, 4): ('minecraft:cyan_concrete',) if y == 3 else ('minecraft:poli
 for y, mitad in ((1, 'lower'), (2, 'upper')):
     pared[(2, y, 4)] = ('minecraft:iron_door', {'facing': 'south', 'half': mitad, 'hinge': 'left', 'open': 'false', 'powered': 'false'})
 build('cerebro', 4, pared)
+build('moto_neon', 4, {(x, 0, z): ('minecraft:black_concrete',) if 5 < (x - 4) ** 2 + (z - 4) ** 2 < 18 else ('minecraft:gray_concrete',) for x in range(9) for z in range(9)}, lado=9)

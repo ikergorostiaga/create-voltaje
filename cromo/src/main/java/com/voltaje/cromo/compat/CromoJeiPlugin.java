@@ -55,6 +55,11 @@ public class CromoJeiPlugin implements IModPlugin {
         info(r, CromoItems.LINGOTE_CROMO.get(), "Dos lingotes de acero y un cuarzo, en una mezcladora de Create con calor debajo.");
         info(r, CromoItems.FIRMWARE_RARO.get(), "En una mesa de herrería, con un implante común y una placa de cromo, lo vuelve raro. A veces sale en los cofres de mazmorras y ruinas.");
         info(r, CromoItems.FIRMWARE_LEGENDARIO.get(), "En una mesa de herrería, con un implante raro y una placa de cromo, lo vuelve legendario. Es muy difícil verlo en un cofre.");
+        info(r, CromoItems.MOTO.get(), "Ponla en el suelo y móntate con clic derecho: caben dos. Se conduce con las teclas de moverte, y con el espacio sale el turbo, que deja detrás un muro de luz que corta a los monstruos. Con un tinte cambia de color. Se recarga junto a un Poste de carga. Para recogerla, pégale un golpe.");
+        info(r, CromoItems.PISTOLA.get(), "Guarda 60.000 FE. Mantén clic derecho: dispara en ráfaga y las balas persiguen solas al enemigo que tengas más cerca de la mira. Se carga en cualquier cargador.");
+        info(r, CromoItems.KATANA.get(), "Clic derecho: un tajo hacia delante que corta a todos los que pilles de camino. Eso gasta batería de tu cuerpo.");
+        info(r, CromoItems.CONTACTO.get(), "Clic derecho: te dice dónde está la clínica clandestina más cercana y te guía. Agachado cambias la pregunta: también busca guaridas de bandas. Solo salen en terreno nuevo.");
+        info(r, CromoItems.CONTRATO.get(), "Fírmalo al aire libre con clic derecho: aparece cerca un ciberpsicópata y viene a por ti. Si le ganas, te quedas con implantes de los que llevaba. Se fabrica o se le compra al cirujano.");
         for (var x : CromoItems.IMPLANTES.entrySet()) {
             Implante i = x.getKey();
             List<ItemStack> l = List.of(ImplanteItem.con(i, Calidad.COMUN), ImplanteItem.con(i, Calidad.RARO), ImplanteItem.con(i, Calidad.LEGENDARIO));

@@ -73,6 +73,8 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
     private double lerpX, lerpY, lerpZ, lerpYaw;
     /** De una banda: mientras nadie se la robe, desaparece con ellos. */
     private boolean deBanda = false;
+    /** Aparcada en una guarida: no desaparece, pero sigue siendo robarla. */
+    private boolean aparcada = false;
     private int pasada = 0, atasco = 0;
     @Nullable
     private LivingEntity ultimo;
@@ -259,8 +261,8 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
             boolean solo = !isVehicle();
             p.setYRot(getYRot());
             p.startRiding(this);
-            LogrosCromo.dar(p, deBanda ? "moto_robada" : "moto");
-            deBanda = false;
+            LogrosCromo.dar(p, deBanda || aparcada ? "moto_robada" : "moto");
+            deBanda = aparcada = false;
             level().playSound(null, blockPosition(), CromoRegistro.SON_MOTO_ARRANCA.get(), SoundSource.NEUTRAL, 0.8f, 1);
             if (getEnergia() <= 0 && solo)
                 p.displayClientMessage(Component.literal("Sin batería: acércala a un Poste de carga").withStyle(ChatFormatting.GOLD), true);
@@ -616,6 +618,7 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
         tag.putInt("Energia", getEnergia());
         tag.putInt("Color", entityData.get(COLOR));
         tag.putBoolean("DeBanda", deBanda);
+        tag.putBoolean("Aparcada", aparcada);
     }
 
     @Override
@@ -624,6 +627,7 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
         if (tag.contains("Color"))
             setColor(DyeColor.byId(tag.getInt("Color")));
         deBanda = tag.getBoolean("DeBanda");
+        aparcada = tag.getBoolean("Aparcada");
     }
 
     /** Un sitio donde dejarla: el bloque de encima del suelo. */

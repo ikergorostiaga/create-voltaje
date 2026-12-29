@@ -98,6 +98,11 @@ public final class ComandoCromo {
                     return 1;
                 })))
                 .then(Commands.literal("probar").executes(ComandoCromo::probar))
+                .then(Commands.literal("calle").executes(ComandoCromo::calle)
+                        .then(Commands.literal("patrulla").then(Commands.argument("quien", EntityArgument.player()).executes(c -> com.voltaje.cromo.gente.Calle.patrulla(c.getSource().getLevel(), EntityArgument.getPlayer(c, "quien"),
+                                c.getSource().getLevel().random.nextInt(2)) ? 1 : 0)))
+                        .then(Commands.literal("psicopata").then(Commands.argument("quien", EntityArgument.player()).executes(c -> com.voltaje.cromo.gente.Calle.psicopata(c.getSource().getLevel(),
+                                EntityArgument.getPlayer(c, "quien")) ? 1 : 0))))
                 .then(Commands.literal("revisar").executes(ComandoCromo::revisar))
                 .then(Commands.literal("quitar").then(Commands.argument("quien", EntityArgument.entity()).executes(ComandoCromo::quitar)))
                 .then(Commands.literal("camuflar").then(Commands.argument("quien", EntityArgument.entity())
@@ -148,6 +153,101 @@ public final class ComandoCromo {
             }
         }
         return 1;
+    }
+
+    /** Prueba con un jugador de mentira la pistola, la katana, la moto, el contrato y la patrulla. */
+    private static int calle(CommandContext<CommandSourceStack> c) {
+        ServerLevel server = c.getSource().getLevel();
+        Vec3 aqui = c.getSource().getPosition();
+        List<String> fallos = new ArrayList<>();
+        FakePlayer p = FakePlayerFactory.get(server, new com.mojang.authlib.GameProfile(java.util.UUID.fromString("5f0c7b6e-3a51-4a1e-9b0e-2f6d3c1a7e56"), "[Calle]"));
+        p.setPos(aqui);
+        p.setYRot(0);
+        p.setXRot(0);
+        p.getInventory().clearContent();
+        java.util.function.BiFunction<Double, String, Mob> husk = (dz, tag) -> {
+            Mob m = EntityType.HUSK.create(server);
+            m.setPos(aqui.add(0, 0, dz));
+            m.setNoAi(true);
+            m.setPersistenceRequired();
+            m.addTag(tag);
+            server.addFreshEntity(m);
+            return m;
+        };
+        var mano = net.minecraft.world.InteractionHand.MAIN_HAND;
+        // la katana: sin cromo no hay estocada
+        ItemStack katana = CromoItems.KATANA.asStack();
+        p.setItemInHand(mano, katana);
+        Cuerpo x = Cuerpo.de(p);
+        for (Hueco h : Hueco.values())
+            x.poner(h, null);
+        if (katana.use(server, p, mano).getResult().consumesAction())
+            fallos.add("la katana da la estocada sin cromo");
+        x.poner(Hueco.COLUMNA, new Cuerpo.Puesto(Implante.COLUMNA_BATERIA, Calidad.COMUN));
+        x.ponerEnergia(x.capacidad());
+        Mob cerca = husk.apply(2.5, "c3k"), lejos = husk.apply(5.0, "c3k");
+        katana.use(server, p, mano);
+        if (cerca.getHealth() >= 20 || lejos.getHealth() >= 20)
+            fallos.add("la estocada no atraviesa a los dos");
+        if (x.energia() >= x.capacidad())
+            fallos.add("la estocada no gasta batería");
+        cerca.discard();
+        lejos.discard();
+        // la pistola: sin energía no dispara, y con ella sale la bala
+        ItemStack vacia = CromoItems.PISTOLA.asStack(), pistola = CromoItems.pistolaLlena();
+        p.setItemInHand(mano, vacia);
+        if (vacia.use(server, p, mano).getResult().consumesAction())
+            fallos.add("la pistola dispara sin energía");
+        p.stopUsingItem();
+        p.setItemInHand(mano, pistola);
+        husk.apply(14.0, "c3bala");
+        int antes = com.voltaje.item.ObjetoConEnergia.energia(pistola);
+        if (!pistola.use(server, p, mano).getResult().consumesAction())
+            fallos.add("la pistola llena no dispara");
+        pistola.getItem().onUseTick(server, p, pistola, pistola.getUseDuration(p) - 4);
+        p.stopUsingItem();
+        if (com.voltaje.item.ObjetoConEnergia.energia(pistola) >= antes)
+            fallos.add("la pistola no gasta");
+        // la moto: se monta, no se puede recoger con él encima, y al recogerla guarda la batería y el color
+        p.getInventory().clearContent();
+        var moto = com.voltaje.cromo.moto.MotoEntity.poner(server, net.minecraft.core.BlockPos.containing(aqui.add(4, 0, 0)), 0);
+        if (moto == null)
+            fallos.add("la moto no se puede poner");
+        else {
+            moto.setEnergia(123_000);
+            moto.setColor(net.minecraft.world.item.DyeColor.LIME);
+            if (!moto.isAddedToLevel())
+                server.addFreshEntity(moto);
+            moto.interact(p, mano);
+            if (p.getVehicle() != moto || moto.getControllingPassenger() != p)
+                fallos.add("no se puede montar en la moto");
+            p.stopRiding();
+            moto.hurt(server.damageSources().playerAttack(p), 1);
+            ItemStack s = p.getInventory().items.stream().filter(i -> i.is(CromoItems.MOTO.get())).findFirst().orElse(ItemStack.EMPTY);
+            if (s.isEmpty() || !moto.isRemoved() || com.voltaje.item.ObjetoConEnergia.energia(s) != 123_000 || s.get(net.minecraft.core.component.DataComponents.BASE_COLOR) != net.minecraft.world.item.DyeColor.LIME)
+                fallos.add("la moto no se recoge con su batería y su color");
+        }
+        // el contrato trae a uno, y la patrulla viene con un motorista
+        p.setPos(aqui);
+        ItemStack contrato = CromoItems.CONTRATO.asStack(2);
+        p.setItemInHand(mano, contrato);
+        contrato.use(server, p, mano);
+        var caja = p.getBoundingBox().inflate(60);
+        if (contrato.getCount() != 1 || server.getEntitiesOfClass(com.voltaje.cromo.gente.CiberpsicopataEntity.class, caja).isEmpty())
+            fallos.add("el contrato no trae a nadie");
+        server.getEntitiesOfClass(com.voltaje.cromo.gente.CiberpsicopataEntity.class, caja).forEach(Entity::discard);
+        if (!com.voltaje.cromo.gente.Calle.patrulla(server, p, 1))
+            fallos.add("no viene la patrulla");
+        var motos = server.getEntitiesOfClass(com.voltaje.cromo.moto.MotoEntity.class, caja);
+        if (server.getEntitiesOfClass(com.voltaje.cromo.gente.PandilleroEntity.class, caja).size() < 4 || motos.size() != 1 || !(motos.getFirst().getControllingPassenger() instanceof com.voltaje.cromo.gente.PandilleroEntity))
+            fallos.add("la patrulla no trae a su motorista");
+        motos.forEach(Entity::discard);
+        server.getEntitiesOfClass(com.voltaje.cromo.gente.PandilleroEntity.class, caja).forEach(Entity::discard);
+        p.getInventory().clearContent();
+        for (Hueco h : Hueco.values())
+            x.poner(h, null);
+        c.getSource().sendSuccess(() -> Component.literal(fallos.isEmpty() ? "Calle: todo bien" : "Calle: " + String.join("; ", fallos)), true);
+        return fallos.size();
     }
 
     /** Prueba con un jugador de mentira lo que solo hacen los jugadores: pegar con las armas, romper piedra a puñetazos y los ataques de ciberpsicosis. */
@@ -303,6 +403,13 @@ public final class ComandoCromo {
             for (ItemStack s : cofre.getRandomItems(new LootParams.Builder(server).withParameter(LootContextParams.ORIGIN, c.getSource().getPosition()).create(LootContextParamSets.CHEST)))
                 if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals(VoltajeCromo.MOD_ID))
                     piezas++;
+        // la clínica y las guaridas, con biomas donde salir
+        var estructuras = c.getSource().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+        for (String n : new String[] { "clinica", "guarida_neon", "guarida_oxido" }) {
+            var e = estructuras.get(VoltajeCromo.rl(n));
+            if (e == null || e.biomes().size() < 6 || c.getSource().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET).stream().noneMatch(q -> q.structures().stream().anyMatch(w -> w.structure().value() == e)))
+                fallos.add("la estructura " + n + " no puede salir en el mundo");
+        }
         if (piezas == 0 || piezas > 80)
             fallos.add("en 80 cofres de mazmorra salen " + piezas + " piezas de cromo");
         for (String f : fallos)

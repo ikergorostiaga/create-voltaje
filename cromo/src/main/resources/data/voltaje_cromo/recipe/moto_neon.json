@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LNP",
+    "MAP",
+    "RBR"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "N": {
+      "item": "voltaje:neon_magenta"
+    },
+    "P": {
+      "item": "voltaje_cromo:bloque_cromo"
+    },
+    "M": {
+      "item": "voltaje:motor_potente"
+    },
+    "A": {
+      "item": "minecraft:saddle"
+    },
+    "R": {
+      "item": "create:belt_connector"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:moto_neon",
+    "count": 1
+  }
+}

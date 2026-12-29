@@ -359,6 +359,177 @@
    "xp": 80
   },
   {
+   "id": "moto",
+   "titulo": "Nacido para correr",
+   "texto": "Mantén el espacio para el turbo. Lo que dejas detrás corta, así que no lo pises. O róbale una a una banda.",
+   "icono": "voltaje_cromo:moto_neon",
+   "x": 1.5,
+   "y": -1.5,
+   "requiere": [
+    "cromo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:moto",
+     "texto": "Súbete a una moto de neón"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:cyan_dye",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 1
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "contacto",
+   "titulo": "Conozco a alguien",
+   "texto": "Una brújula, un chip neural y un papel. Clic derecho, y sigue la flecha.",
+   "icono": "voltaje_cromo:contacto",
+   "x": 4.5,
+   "y": 2.2,
+   "requiere": [
+    "primer_implante"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:contacto"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 8
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "clinica",
+   "titulo": "Unos fideos, por favor",
+   "texto": "La puerta de hierro del fondo se abre con un botón. Al portero no le toques las narices.",
+   "icono": "minecraft:emerald",
+   "x": 6,
+   "y": 2.2,
+   "requiere": [
+    "contacto"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:clinica",
+     "texto": "Habla con el cirujano clandestino"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:contrato",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_cromo:placa_cromo",
+     "cantidad": 8
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "psicopata",
+   "titulo": "Se busca",
+   "texto": "Firma el Contrato al aire libre y prepárate: lleva tanto cromo como tú. O más.",
+   "icono": "voltaje_cromo:contrato",
+   "x": 7.5,
+   "y": 2.2,
+   "requiere": [
+    "clinica"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:psicopata",
+     "texto": "Vence a un ciberpsicópata"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:firmware_raro",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_cromo:inhibidor",
+     "cantidad": 2
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "jefe_banda",
+   "titulo": "La calle es tuya",
+   "texto": "Agachado, el Contacto busca guaridas. El jefe tiene un segundo corazón: hay que tumbarlo dos veces.",
+   "icono": "voltaje_cromo:katana_neon",
+   "x": 9,
+   "y": 2.2,
+   "requiere": [
+    "psicopata"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:jefe_banda",
+     "texto": "Vence al jefe de una banda"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:firmware_legendario",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 6
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "pistola",
+   "titulo": "Sin apuntar",
+   "texto": "Mantén el clic derecho: las balas ya saben a dónde van.",
+   "icono": "voltaje_cromo:pistola_inteligente",
+   "x": 7.5,
+   "y": -2,
+   "requiere": [
+    "misiles"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:pistola_inteligente"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_cromo:chip_neural",
+     "cantidad": 2
+    }
+   ],
+   "xp": 150
+  },
+  {
    "id": "todo_cromo",
    "titulo": "Más máquina que persona",
    "texto": "Son catorce huecos. Con implantes legendarios te quedará algo de humanidad. Muy poca.",

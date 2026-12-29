@@ -1,0 +1,264 @@
+{
+  "type": "minecraft:chest",
+  "random_sequence": "voltaje_cromo:chests/guarida",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 4,
+        "max": 6
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:placa_cromo",
+          "weight": 22,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:chip_neural",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 16,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 9
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje:lingote_acero",
+          "weight": 16,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje:circuito",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje:bateria_portatil",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:inhibidor",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cooked_beef",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_cat",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:contacto",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 55
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:firmware_raro",
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:pistola_inteligente",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:ojo_nocturno",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:ojo_tactico",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:branquias",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:segundo_corazon",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:digestor",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:nanobots",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:piel_blindada",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:camuflaje",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:columna_bateria",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:piernas_resorte",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:piernas_titanio",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:cuchillas_mantis",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:brazos_gorila",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:latigo_energia",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:lanzamisiles",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:acelerador",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:berserker",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:cubierta_hackeo",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}
