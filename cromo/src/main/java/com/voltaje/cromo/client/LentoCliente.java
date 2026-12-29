@@ -158,7 +158,8 @@ public final class LentoCliente {
                     continue;
                 // los que quedan entre la cámara y tú deslumbran: se apagan al acercarse
                 double lejos = f.pos.add(0, 1, 0).distanceTo(cam);
-                float luz = (1 - edad) * 0.42f * (float) Mth.clamp((lejos - 1.6) / 3, 0, 1), k = edad * (COLORES.length - 1);
+                // y los que aún te rozan te taparían: la estela empieza a un paso de ti
+                float luz = (1 - edad) * 0.42f * (float) (Mth.clamp((lejos - 1.6) / 3, 0, 1) * Mth.clamp((f.pos.distanceTo(p.getPosition(pt)) - 0.6) / 1.4, 0, 1)), k = edad * (COLORES.length - 1);
                 if (luz < 0.01f)
                     continue;
                 int i = Math.min(COLORES.length - 2, (int) k);
