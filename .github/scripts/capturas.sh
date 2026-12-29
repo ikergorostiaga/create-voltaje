@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -64,6 +64,9 @@ case $PARTE in
   argos) PRIMERA=361; LISTA="$(seq 361 369)" ;;
   genetica) PRIMERA=373; LISTA="$(seq 373 378)" ;;
   ponder23) PRIMERA=383; LISTA=383 ;;
+  # lo de Defensa 0.6: el barco de guerra; los piratas y sus barcos
+  mar) PRIMERA=384; LISTA="$(seq 384 389)" ;;
+  piratas) PRIMERA=390; LISTA="$(seq 390 398)" ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -139,7 +142,7 @@ for n in $LISTA; do
   T=60; [ $n -eq 20 ] && T=240
   esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
-  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320|327|328|329|331|338|341|342|346|347|363|364|365|366|367|368) ;; *) sleep 3 ;; esac
+  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320|327|328|329|331|338|341|342|346|347|363|364|365|366|367|368|387|388|389|393|395|396|397) ;; *) sleep 3 ;; esac
   if [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara
     foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
@@ -219,6 +222,19 @@ for n in $LISTA; do
     foto "$N"; xdotool keydown w; rafaga 12 0.35; xdotool keyup w; sleep 6; foto "${N}b"; for q in 1 2 3 4 5; do xdotool mousemove_relative 250 0; sleep 0.5; foto "${N}_g$q"; done
   elif [ $n -eq 347 ]; then
     rafaga 44 0.3
+  elif [ $n -eq 387 ]; then
+    rafaga 14 0.7
+  elif [ $n -eq 388 ] || [ $n -eq 393 ] || [ $n -eq 396 ]; then
+    sleep 1; foto "$N"; sleep 1; rafaga 24 0.35
+  elif [ $n -eq 389 ]; then
+    sleep 3; foto "$N"; xdotool keydown w; sleep 3; foto "${N}b"; xdotool click 3; sleep 0.6; foto "${N}c"; sleep 0.4; foto "${N}d"
+    xdotool key F5; sleep 1; foto "${N}e"; xdotool keydown a; sleep 3; foto "${N}f"; xdotool keyup a; xdotool keyup w; xdotool key F5; sleep 0.3; xdotool key F5
+  elif [ $n -eq 395 ] || [ $n -eq 397 ]; then
+    rafaga 26 0.8
+  elif [ $n -eq 398 ]; then
+    foto "$N"; xdotool click 3; sleep 0.2; foto "${N}b"; sleep 1.5
+    inventario; for k in 0 1 2 3 4 5 6; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
+    for k in 3 4 2; do xdotool key $k; sleep 0.8; foto "${N}m$k"; done
   elif [ $n -eq 362 ]; then
     # la consola: el diario, el botón rojo y Argos levantándose
     xdotool click 3; sleep 4; foto "$N"; xdotool mousemove 420 292 click 1; sleep 4; foto "${N}b"; xdotool mousemove 800 498; sleep 0.5; foto "${N}c"; xdotool click 1; rafaga 16 0.4

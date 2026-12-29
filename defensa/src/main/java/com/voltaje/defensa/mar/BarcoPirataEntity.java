@@ -594,6 +594,9 @@ public class BarcoPirataEntity extends Mob implements Enemy, Estela.Barco {
         if (tag.contains("Tripulacion"))
             tripulacion = tag.getInt("Tripulacion");
         capitan = tag.getBoolean("Capitan");
+        // para las fotos y las pruebas
+        if (tag.getBoolean("Andanada"))
+            demoAndanada(getYRot() > 0);
         rumbo = getYRot();
     }
 
