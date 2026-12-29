@@ -17,3 +17,6 @@ include 'defensa'
 
 // El tercer mod: Voltaje: Espacio (necesita Voltaje, pero no Defensa)
 include 'espacio'
+
+// El cuarto mod: Voltaje: Cromo (necesita Voltaje, pero no los otros dos)
+include 'cromo'

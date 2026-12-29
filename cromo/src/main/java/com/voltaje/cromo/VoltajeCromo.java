@@ -1,0 +1,69 @@
+package com.voltaje.cromo;
+
+import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.voltaje.cromo.cuerpo.Calidad;
+import com.voltaje.cromo.cuerpo.Implante;
+import com.voltaje.cromo.item.ImplanteItem;
+import com.voltaje.cromo.red.Red;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Voltaje: Cromo. Un mod aparte para cambiarse el cuerpo por piezas: el sillón de operaciones, los implantes con sus tres calidades y la
+ * batería que llevas dentro. Necesita Create: Voltaje (su energía y sus piezas).
+ */
+@Mod(VoltajeCromo.MOD_ID)
+public class VoltajeCromo {
+
+    public static final String MOD_ID = "voltaje_cromo";
+
+    public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MOD_ID)
+            .defaultCreativeTab((ResourceKey<CreativeModeTab>) null);
+
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register("cromo",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.voltaje_cromo"))
+                    .icon(() -> ImplanteItem.con(Implante.OJO_TACTICO, Calidad.LEGENDARIO))
+                    .displayItems((params, output) -> {
+                        output.accept(CromoBlocks.SILLON.asStack());
+                        output.accept(CromoItems.INYECTOR.asStack());
+                        output.accept(CromoItems.inyectorLleno());
+                        // cada implante, en sus tres calidades
+                        for (Implante i : Implante.values())
+                            for (Calidad c : Calidad.values())
+                                output.accept(ImplanteItem.con(i, c));
+                        for (var i : java.util.List.of(CromoItems.LINGOTE_CROMO, CromoItems.PLACA_CROMO, CromoItems.CHASIS, CromoItems.CHIP_NEURAL,
+                                CromoItems.FIRMWARE_RARO, CromoItems.FIRMWARE_LEGENDARIO))
+                            output.accept(i.asStack());
+                        output.accept(CromoBlocks.BLOQUE_CROMO.asStack());
+                    })
+                    .build());
+
+    public VoltajeCromo(IEventBus modEventBus, ModContainer modContainer) {
+        REGISTRATE.registerEventListeners(modEventBus);
+        CromoBlocks.register();
+        CromoItems.register();
+        CromoBlockEntities.register();
+        CromoRegistro.register(modEventBus);
+        modEventBus.addListener(Red::registrar);
+        if (FMLEnvironment.dist.isClient())
+            com.voltaje.cromo.client.CromoPartials.init();
+        CREATIVE_TABS.register(modEventBus);
+    }
+
+    public static ResourceLocation rl(String ruta) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, ruta);
+    }
+}
