@@ -59,7 +59,7 @@ public class CromoJeiPlugin implements IModPlugin {
             List<ItemStack> l = List.of(ImplanteItem.con(i, Calidad.COMUN), ImplanteItem.con(i, Calidad.RARO), ImplanteItem.con(i, Calidad.LEGENDARIO));
             StringBuilder t = new StringBuilder(i.resumen);
             for (Calidad c : Calidad.values())
-                t.append("\n\n").append(c.nombre).append(": ").append(String.join(". ", i.datos(c)).replaceAll("%[zv]", "su tecla"));
+                t.append("\n\n").append(c.nombre).append(": ").append(String.join(". ", i.datos(c)).replaceAll("%[zvgxnh]", "su tecla"));
             t.append("\n\nSe pone en un Sillón de operaciones.");
             r.addIngredientInfo(l, VanillaTypes.ITEM_STACK, Component.literal(t.toString()));
         }

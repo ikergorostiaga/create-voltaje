@@ -34,6 +34,21 @@ def brazo(fino):
         ('piel_blindada_antebrazo' + s + '_d', 'brazo_d', (0, 0, 0), (0, 0, 0), [('placa', x - 0.5, 4.5, -2, 1, 4.5, 4, 0.2), ('luz:ambar', x - 0.5, 6, -0.5, 0.5, 1.5, 1, 0.24), ('filo', x, 4, -2, w, 0.5, 4, 0.34)]),
         ('nanobots_brazo' + s + '_d', 'brazo_d', (0, 0, 0), (0, 0, 0), [('vena:azul', x, -2, -2, w, 12, 4, 0.31)]),
         ('camuflaje_brazo' + s + '_d', 'brazo_d', (0, 0, 0), (0, 0, 0), [('negro', x - 0.5, 1.5, -1, 1, 2, 2, 0.1), ('luz:rosa', x - 1, 2, -0.5, 0.5, 1, 1, 0)]),
+        # las cuchillas: la funda del antebrazo, con su ranura, y la hoja que sale de ella (el juego la estira y la gira)
+        ('cuchillas_mantis' + s + '_d', 'brazo_d', (0, 0, 0), (0, 0, 0), [('cromo', x, 3.5, -2, w, 1, 4, 0.36), ('titanio', x - 0.5, 4, -2, 1.5, 5, 1.5, 0.22), ('titanio', x - 0.5, 4, 0.5, 1.5, 5, 1.5, 0.22), ('negro', x - 0.5, 4, -0.5, 1, 5, 1, 0.1),
+                                                                          ('cromo', x - 1, 3, -1, 1.5, 1.5, 2, 0.1), ('luz:rosa', x - 0.5, 5, -2.5, 1, 3, 0.5, 0), ('filo', x, 9, -2, w, 0.5, 4, 0.34)]),
+        ('cuchillas_mantis_hoja' + s + '_d', 'brazo_d', (x - 0.8, 4, 0), (0, 0, 0), [('cromo', -0.35, 0, -0.8, 0.7, 9, 1.6, 0), ('cromo', -0.25, 8.6, -1.6, 0.5, 6, 1.8, 0), ('cromo', -0.2, 14, -2.6, 0.4, 5, 1.6, 0),
+                                                                                    ('luz:rosa', -0.12, 1, -1.2, 0.24, 8, 0.4, 0), ('luz:rosa', -0.12, 8.6, -2, 0.24, 6, 0.4, 0), ('luz:rosa', -0.12, 14, -3, 0.24, 5.4, 0.4, 0)]),
+        # los brazos de gorila: el puño enorme, los nudillos y los pistones
+        ('brazos_gorila' + s + '_d', 'brazo_d', (0, 0, 0), (0, 0, 0), [('titanio', x, 5, -2, w, 5.5, 4, 0.75), ('cromo', x, 9, -2, w, 2, 4, 1.0), ('cromo', x - 0.5, 10.5, -2.5, 1.4, 1.6, 2, 0.2), ('cromo', x + w - 1, 10.5, -2.5, 1.4, 1.6, 2, 0.2),
+                                                                      ('negro', x, 2.5, -2, w, 2, 4, 0.3), ('cromo', x - 1, 0, -1.5, 0.7, 5, 0.7, 0), ('cromo', x - 1, 0, 0.8, 0.7, 5, 0.7, 0), ('titanio', x - 0.5, -2.5, -2, 2, 3, 4, 0.55),
+                                                                      ('luz:ambar', x, 7, -3, w, 0.6, 0.4, 0.1), ('luz:ambar', x - 1, 6, -1.5, 0.4, 3, 0.6, 0), ('luz:ambar', x - 1, 6, 0.9, 0.4, 3, 0.6, 0)]),
+        # el látigo: el emisor de la muñeca y la bobina
+        ('latigo_energia' + s + '_d', 'brazo_d', (0, 0, 0), (0, 0, 0), [('cromo', x, 7.5, -2, w, 1.5, 4, 0.4), ('rejilla:cian', x, 4, -2, w, 3, 4, 0.3), ('negro', x, 3, -2, w, 1, 4, 0.38), ('cromo', x - 1, 5, -1, 1, 4.5, 2, 0),
+                                                                       ('lente:cian', x - 1, 9.5, -1, 1, 1, 2, 0.05), ('filo', x, 9, -2, w, 0.4, 4, 0.36)]),
+        # el lanzamisiles va solo en el izquierdo: la caja con sus seis tubos
+        ('lanzamisiles' + s, 'brazo_i', (0, 0, 0), (0, 0, 0), [('titanio', x + w + 2 - (1 if fino else 0) - 1, 2, -2, 2.2, 6, 4, 0.1), ('negro', -1, 3, -2, w, 1, 4, 0.3), ('negro', -1, 6.5, -2, w, 1, 4, 0.3), ('filo', x + w + 2 - (1 if fino else 0) - 1, 1.5, -1.5, 2, 0.5, 3, 0.1)]
+         + [('luz:rojo', x + w + 1.2 - (1 if fino else 0) + 0.9 * a, 8, -1.7 + 1.25 * b, 0.7, 0.5, 0.8, 0) for a in range(2) for b in range(3)] + [('luz:rojo', x + w + 3.2 - (1 if fino else 0), 3, -0.5, 0.3, 3, 1, 0)]),
     ]
 
 
@@ -73,6 +88,16 @@ PIEZAS = [
     ('piernas_titanio_d', 'pierna_d', (0, 0, 0), (0, 0, 0), [('titanio', -2, 0, -2, 4, 6, 4, 0.33), ('negro', -2, 5.5, -2, 4, 2, 4, 0.2), ('titanio', -2, 7, -2, 4, 4, 4, 0.36), ('cromo', -1.5, 4.5, -3.5, 3, 3, 1, 0), ('titanio', -1, 7.5, -4, 2, 4, 1.5, 0),
                                                              ('luz:cian', -2.5, 1, -0.5, 0.5, 4, 0.5, 0.1), ('luz:cian', -2.5, 7.5, -0.5, 0.5, 3, 0.5, 0.12), ('luz:cian', -0.5, 5.5, -4, 1, 1, 0.5, 0), ('cromo', -2, 11, -4, 4, 1, 6.5, 0.36),
                                                              ('filo', -1, 6.5, 2.5, 2, 5, 1, 0), ('cromo', -0.5, 2.5, 2.5, 1, 4, 0.5, 0.1)]),
+    # el acelerador: el módulo de la nuca, con sus aletas
+    ('acelerador', 'cuerpo', (0, 0, 0), (0, 0, 0), [('titanio', -2.5, -1, 2.1, 5, 2.5, 1.6, 0.1), ('luz:cian', -2, -0.5, 3.7, 1, 1.5, 0.4, 0), ('luz:cian', 1, -0.5, 3.7, 1, 1.5, 0.4, 0), ('filo', -4, -0.6, 2.4, 1.4, 0.4, 1, 0), ('filo', 2.6, -0.6, 2.4, 1.4, 0.4, 1, 0),
+                                                    ('filo', -4, 0.6, 2.4, 1.4, 0.4, 1, 0), ('filo', 2.6, 0.6, 2.4, 1.4, 0.4, 1, 0)]),
+    ('acelerador_nuca', 'cabeza', (0, 0, 0), (0, 0, 0), [('negro', -2, -4, 4, 4, 3, 0.6, 0.05), ('luz:cian', -1.5, -3.5, 4.6, 0.6, 2, 0.3, 0), ('luz:cian', -0.3, -3.5, 4.6, 0.6, 2, 0.3, 0), ('luz:cian', 0.9, -3.5, 4.6, 0.6, 2, 0.3, 0)]),
+    # el berserker: la visera de la frente y la mandíbula con dientes
+    ('berserker', 'cabeza', (0, 0, 0), (0, 0, 0), [('titanio', -4, -8, -4, 8, 1.6, 5, 0.35), ('filo', -1, -9.2, -4.6, 2, 2.4, 1.4, 0), ('luz:rojo', -3.5, -7.6, -4.7, 2.2, 0.5, 0.4, 0), ('luz:rojo', 1.3, -7.6, -4.7, 2.2, 0.5, 0.4, 0),
+                                                   ('cromo', -2.5, -1.4, -4.7, 5, 1.4, 0.8, 0.05), ('muelle', -2, -2, -4.6, 4, 0.7, 0.5, 0)]),
+    # la cubierta de hackeo: el puerto de la sien izquierda y los cables que bajan al cuello
+    ('cubierta_hackeo', 'cabeza', (0, 0, 0), (0, 0, 0), [('negro', 4, -5, -1.5, 0.8, 3.5, 4, 0.05), ('luz:verde', 4.8, -4.5, -1, 0.3, 0.5, 3, 0), ('luz:verde', 4.8, -3.3, -1, 0.3, 0.5, 2, 0), ('cromo', 4.2, -8.5, 1, 0.6, 3.6, 0.6, 0), ('luz:verde', 4.2, -9.1, 1, 0.6, 0.6, 0.6, 0.02),
+                                                         ('goma', 4, -1.8, 0, 0.7, 2.2, 0.7, 0), ('goma', 4, -1.8, 1.4, 0.7, 2.2, 0.7, 0)]),
 ] + brazo(False) + brazo(True)
 
 # ------------------------------------------------------------ los materiales
@@ -330,7 +355,7 @@ if __name__ == '__main__':
         sal = sys.argv[2]
         todo = ['ojo_nocturno', 'ojo_tactico', 'branquias', 'segundo_corazon', 'digestor', 'columna', 'piernas_titanio']
         otro = ['ojo_tactico', 'piel_blindada', 'nanobots', 'segundo_corazon', 'columna', 'camuflaje', 'piernas_resorte']
-        vistas = [('comun', todo, 25), ('raro', otro, -25), ('legendario', todo, -30), ('legendario', otro, 155), ('comun', todo, 200)]
+        vistas = [('comun', todo, 25), ('raro', otro, -25), ('legendario', todo, -30), ('legendario', otro, 155), ('comun', todo, 200), ('raro', ['cuchillas_mantis', 'berserker', 'lanzamisiles', 'acelerador', 'piel_blindada'], 30), ('legendario', ['brazos_gorila', 'cubierta_hackeo', 'acelerador', 'piernas_titanio'], -35), ('comun', ['latigo_energia', 'cubierta_hackeo', 'lanzamisiles', 'nanobots'], 35)]
         hoja = Image.new('RGB', (420 * len(vistas), 560))
         for i, (q, ps, yaw) in enumerate(vistas):
             hoja.paste(dibujar(sitios, *hechas[q], ps, yaw, escala=15, TT=(420, 560)), (420 * i, 0))

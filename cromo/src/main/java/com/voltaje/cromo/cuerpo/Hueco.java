@@ -9,7 +9,9 @@ public enum Hueco {
     PULMONES(Tipo.PULMONES, "Pulmones"), CORAZON(Tipo.CORAZON, "Corazón"),
     ESTOMAGO(Tipo.ESTOMAGO, "Estómago"), SANGRE(Tipo.SANGRE, "Sangre"),
     PIEL_DENTRO(Tipo.PIEL, "Piel, por dentro"), PIEL_FUERA(Tipo.PIEL, "Piel, por fuera"),
-    COLUMNA(Tipo.COLUMNA, "Columna"), PIERNAS(Tipo.PIERNAS, "Piernas");
+    COLUMNA(Tipo.COLUMNA, "Columna"), PIERNAS(Tipo.PIERNAS, "Piernas"),
+    CEREBRO(Tipo.CEREBRO, "Cerebro"), NERVIOS(Tipo.CEREBRO, "Sistema nervioso"),
+    BRAZOS(Tipo.BRAZOS, "Brazos"), ANTEBRAZO(Tipo.ANTEBRAZO, "Antebrazo izquierdo");
 
     public final Tipo tipo;
     public final String nombre;

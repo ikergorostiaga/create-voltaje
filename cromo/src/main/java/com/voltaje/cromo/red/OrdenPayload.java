@@ -2,6 +2,8 @@ package com.voltaje.cromo.red;
 
 import com.voltaje.cromo.VoltajeCromo;
 import com.voltaje.cromo.CromoRegistro;
+import com.voltaje.cromo.cuerpo.Armas;
+import com.voltaje.cromo.cuerpo.Cerebro;
 import com.voltaje.cromo.cuerpo.Cuerpo;
 import com.voltaje.cromo.cuerpo.CuerpoEventos;
 import com.voltaje.cromo.cuerpo.Hueco;
@@ -22,10 +24,12 @@ public record OrdenPayload(int accion, int a, int b) implements CustomPacketPayl
 
     /** INSTALAR: hueco del cuerpo y casilla del inventario. QUITAR e INTERRUPTOR: hueco. PARED: el lado, o 0 al soltarse. */
     public static final int INSTALAR = 0, QUITAR = 1, INTERRUPTOR = 2, CAMUFLAJE = 3, SUPERSALTO = 4, PARED = 5, LEVANTARSE = 6;
+    /** Los brazos y el cerebro. ESPECIAL: el clic derecho, con el número de a quién mira (o -1). */
+    public static final int AL_AIRE = 7, ESPECIAL = 8, MISILES = 9, LENTO = 10, FURIA = 11, HACKEO = 12;
 
     public static final Type<OrdenPayload> TYPE = new Type<>(VoltajeCromo.rl("orden"));
     public static final StreamCodec<RegistryFriendlyByteBuf, OrdenPayload> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, OrdenPayload::accion, ByteBufCodecs.VAR_INT, OrdenPayload::a, ByteBufCodecs.VAR_INT, OrdenPayload::b, OrdenPayload::new);
+            ByteBufCodecs.VAR_INT, OrdenPayload::accion, ByteBufCodecs.INT, OrdenPayload::a, ByteBufCodecs.VAR_INT, OrdenPayload::b, OrdenPayload::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {
@@ -65,6 +69,12 @@ public record OrdenPayload(int accion, int a, int b) implements CustomPacketPayl
                         c.avisar();
                     }
                 }
+                case AL_AIRE -> Armas.alAire(p);
+                case ESPECIAL -> Armas.especial(p, msg.a());
+                case MISILES -> Armas.misiles(p);
+                case LENTO -> Cerebro.acelerar(p);
+                case FURIA -> Cerebro.enfurecer(p);
+                case HACKEO -> Cerebro.hackear(p);
                 case LEVANTARSE -> {
                     if (sillon != null)
                         p.stopRiding();

@@ -46,6 +46,24 @@ public class Cuerpo {
     private int energia = 0;
     /** Los ticks que le quedan de invisible. */
     public int camuflaje = 0;
+    /** Los ticks que le quedan de cámara lenta y de furia. */
+    public int lento = 0, furia = 0;
+    /** Los ticks que le quedan con las armas de los brazos fuera, y los que lleva saltando sobre su presa. */
+    public int armas = 0, caza = 0;
+    /** Lo que le falta para poder dar otro golpe especial con los brazos. */
+    public int cansado = 0;
+    /** A quién lleva agarrado (su número), o -1. */
+    public int agarrado = -1;
+    /** Los misiles que quedan por salir de la salva, y a por quién van. */
+    int salva = 0;
+    int[] blancos = {};
+    /** Hackeado: los ticks que le quedan con todo el cromo apagado. */
+    public int frito = 0;
+    /** Los ticks que le quedan de inhibidor, los de un ataque de ciberpsicosis y los que faltan para el siguiente. */
+    public int inhibidor = 0, psicosis = 0, proximo = 0;
+    /** El hackeo que está subiendo: lo que lleva y lo que tarda; el blanco es una entidad, o un bloque si es -1. */
+    int subida = 0, subidaTotal = 0, subidaA = -1;
+    net.minecraft.core.BlockPos subidaBloque = net.minecraft.core.BlockPos.ZERO;
     /** Por qué lado está corriendo por la pared. */
     public int pared = PARED_NO;
     /** Lo que ha cambiado y aún no saben los clientes: todo, o solo la batería. */
@@ -107,7 +125,7 @@ public class Cuerpo {
     @Nullable
     public Puesto activo(Implante i) {
         Puesto p = puesto(i);
-        return p != null && p.encendido && energia >= i.gasto(p.calidad) ? p : null;
+        return p != null && p.encendido && frito <= 0 && energia >= i.gasto(p.calidad) ? p : null;
     }
 
     /** Si ahí se puede meter: es su parte del cuerpo y no lo lleva ya en el otro hueco. */
@@ -121,8 +139,19 @@ public class Cuerpo {
     public Puesto poner(Hueco h, @Nullable Puesto nuevo) {
         Puesto antes = nuevo == null ? puestos.remove(h) : puestos.put(h, nuevo);
         energia = Math.min(energia, capacidad());
-        if (nuevo == null && antes != null && antes.implante == Implante.CAMUFLAJE)
-            camuflaje = 0;
+        // lo que estuviera usando del que sale se acaba
+        if (antes != null && (nuevo == null || nuevo.implante != antes.implante))
+            switch (antes.implante) {
+                case CAMUFLAJE -> camuflaje = 0;
+                case ACELERADOR -> lento = 0;
+                case BERSERKER -> furia = 0;
+                case CUCHILLAS_MANTIS, BRAZOS_GORILA, LATIGO_ENERGIA -> {
+                    armas = caza = 0;
+                    agarrado = -1;
+                }
+                default -> {
+                }
+            }
         cambiado = true;
         return antes;
     }
@@ -213,6 +242,40 @@ public class Cuerpo {
                 p.recarga--;
         if (camuflaje > 0)
             camuflaje--;
+        if (lento > 0)
+            lento--;
+        if (furia > 0)
+            furia--;
+        if (armas > 0)
+            armas--;
+        if (caza > 0)
+            caza--;
+        if (cansado > 0)
+            cansado--;
+        if (frito > 0)
+            frito--;
+        if (inhibidor > 0)
+            inhibidor--;
+        if (psicosis > 0)
+            psicosis--;
+    }
+
+    // ------------------------------------------------------------------ la humanidad
+
+    /** De 100, si no lleva nada, hacia abajo; puede bajar de cero. */
+    public int humanidad() {
+        int h = 100;
+        for (Puesto p : puestos.values())
+            h -= p.implante.coste(p.calidad);
+        return h;
+    }
+
+    public static final String[] ESTADOS = { "Estable", "Inestable", "Al límite", "Ciberpsicosis" };
+
+    /** Lo mal que está de la cabeza: 0 bien, 1 ve cosas raras, 2 se le escapan los brazos y 3 pierde el control. El inhibidor lo tapa todo. */
+    public int locura() {
+        int h = humanidad();
+        return inhibidor > 0 ? 0 : h >= 50 ? 0 : h >= 25 ? 1 : h >= 8 ? 2 : 3;
     }
 
     public CompoundTag guardar() {
@@ -232,6 +295,14 @@ public class Cuerpo {
             t.putInt("Camuflaje", camuflaje);
         if (pared != PARED_NO)
             t.putInt("Pared", pared);
+        numero(t, "Lento", lento);
+        numero(t, "Furia", furia);
+        numero(t, "Armas", armas);
+        numero(t, "Caza", caza);
+        numero(t, "Agarrado", agarrado + 1);
+        numero(t, "Frito", frito);
+        numero(t, "Inhibidor", inhibidor);
+        numero(t, "Psicosis", psicosis);
         return t;
     }
 
@@ -253,6 +324,19 @@ public class Cuerpo {
         energia = t.getInt("Energia");
         camuflaje = t.getInt("Camuflaje");
         pared = t.getInt("Pared");
+        lento = t.getInt("Lento");
+        furia = t.getInt("Furia");
+        armas = t.getInt("Armas");
+        caza = t.getInt("Caza");
+        agarrado = t.getInt("Agarrado") - 1;
+        frito = t.getInt("Frito");
+        inhibidor = t.getInt("Inhibidor");
+        psicosis = t.getInt("Psicosis");
+    }
+
+    private static void numero(CompoundTag t, String nombre, int v) {
+        if (v > 0)
+            t.putInt(nombre, v);
     }
 
     public static final IAttachmentSerializer<CompoundTag, Cuerpo> GUARDAR = new IAttachmentSerializer<>() {

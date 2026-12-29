@@ -1,5 +1,7 @@
 package com.voltaje.cromo.client;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.voltaje.cromo.VoltajeCromo;
 import com.voltaje.cromo.cuerpo.Cuerpo;
@@ -69,11 +71,11 @@ public final class CromoHud {
             g.pose().popPose();
             g.pose().pushPose();
             g.pose().translate(0, 0, 200);
-            boolean apagado = !q.encendido || c.energia() < q.implante.gasto(q.calidad);
+            boolean apagado = !q.encendido || c.frito > 0 || c.energia() < q.implante.gasto(q.calidad);
             if (apagado)
                 g.fill(ix, iy, ix + 11, iy + 11, 0xB0080C14);
             else if (q.recarga > 0) {
-                float total = q.implante == Implante.SEGUNDO_CORAZON ? q.valor(1) * 20 : (q.valor(0) + q.valor(1)) * 20;
+                float total = Math.max(1, q.implante.recarga(q.calidad) * 20);
                 g.fill(ix, iy + Math.round(11 * (1 - Math.min(1, q.recarga / total))), ix + 11, iy + 11, 0xB0202C40);
             }
             g.pose().popPose();
@@ -99,6 +101,7 @@ public final class CromoHud {
         Cuerpo c = Cuerpo.si(p);
         if (c != null && c.camuflaje > 0)
             camuflaje(g, mc.font, c, w, h, p.tickCount + pt);
+        cerebro(g, mc, p, c, w, h, pt);
         if (OjoCliente.aumento(pt) > 1.02f)
             mira(g, mc, p, w, h, pt);
         if (PiernasCliente.carga > 0 && mc.options.getCameraType().isFirstPerson())
@@ -116,6 +119,61 @@ public final class CromoHud {
         g.blit(textura, 0, 0, w, h, 0, 0, 256, 144, 256, 144);
         g.setColor(1, 1, 1, 1);
         RenderSystem.disableBlend();
+    }
+
+    // ------------------------------------------------------------------ la cámara lenta, la furia, el hackeo y la cabeza
+
+    private static final ResourceLocation LENTO = VoltajeCromo.rl("textures/gui/lento_vista.png"), FURIA = VoltajeCromo.rl("textures/gui/furia_vista.png");
+
+    /** Una barra con su nombre, debajo de la mira. */
+    private static void reloj(GuiGraphics g, Font f, String nombre, int quedan, float total, int w, int y, int color) {
+        int x = w / 2 - 45;
+        g.fill(x, y, x + 90, y + 3, 0xA0101824);
+        g.fill(x, y, x + Math.round(90 * Mth.clamp(quedan / total, 0, 1)), y + 3, color);
+        String s = nombre + " " + (quedan + 19) / 20 + " s";
+        g.drawString(f, s, w / 2 - f.width(s) / 2, y - 10, color, false);
+    }
+
+    private static void cerebro(GuiGraphics g, Minecraft mc, LocalPlayer p, @Nullable Cuerpo c, int w, int h, float pt) {
+        float t = p.tickCount + pt, dentro = Mth.lerp(pt, LentoCliente.dentroAntes, LentoCliente.dentro);
+        int y = h - 62 - (c != null && c.camuflaje > 0 ? 18 : 0);
+        if (dentro > 0.01f) {
+            entera(g, LENTO, w, h, 1, 1, 1, dentro * (0.85f + 0.15f * Mth.sin(t * 0.25f)));
+            Cuerpo.Puesto x = c == null ? null : c.puesto(Implante.ACELERADOR);
+            if (x != null && c.lento > 0) {
+                reloj(g, mc.font, "CÁMARA LENTA", c.lento, x.valor(0) * 20, w, y, 0xFF4AFFC8);
+                y -= 18;
+            }
+        }
+        if (c == null)
+            return;
+        if (c.furia > 0) {
+            // late, como el corazón
+            float late = (float) Math.pow(Math.max(0, Mth.sin(t * 0.5f)), 4);
+            entera(g, FURIA, w, h, 1, 1, 1, 0.7f + 0.3f * late);
+            Cuerpo.Puesto x = c.puesto(Implante.BERSERKER);
+            if (x != null)
+                reloj(g, mc.font, "BERSERKER", c.furia, x.valor(0) * 20, w, y, 0xFFFF2A3A);
+            y -= 18;
+        }
+        if (c.frito > 0) {
+            String s = "CROMO HACKEADO. REINICIANDO... " + (c.frito + 19) / 20 + " s";
+            if (p.tickCount / 5 % 3 != 0)
+                g.drawString(mc.font, s, w / 2 - mc.font.width(s) / 2, h / 2 + 28, ROSA, true);
+        }
+        HackeoCliente.barra(g, mc.font, w, h, pt);
+        PsicosisCliente.pantalla(g, mc.font, c, w, h, t);
+        // lo que le queda de persona, solo si ya va mal
+        int real = c.humanidad() >= 50 ? 0 : c.humanidad() >= 25 ? 1 : c.humanidad() >= 8 ? 2 : 3;
+        if (real > 0) {
+            boolean tapado = c.inhibidor > 0;
+            String s = tapado ? "Inhibidor " + (c.inhibidor + 1199) / 1200 + " min" : "Humanidad " + Math.max(0, c.humanidad()) + " %";
+            g.pose().pushPose();
+            g.pose().translate(5, h - 41, 0);
+            g.pose().scale(0.75f, 0.75f, 1);
+            g.drawString(mc.font, s, 0, 0, tapado ? 0xFF5AA0FF : real == 1 ? 0xFFFFC84A : real == 2 ? 0xFFFF7A3A : ROJO, true);
+            g.pose().popPose();
+        }
     }
 
     private static void camuflaje(GuiGraphics g, Font f, Cuerpo c, int w, int h, float t) {

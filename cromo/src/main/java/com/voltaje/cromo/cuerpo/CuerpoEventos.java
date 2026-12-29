@@ -30,6 +30,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.player.Player;
@@ -93,12 +94,19 @@ public final class CuerpoEventos {
             Cuerpo c = Cuerpo.si(e);
             if (c != null)
                 tick(e, c);
+            if (e.level() instanceof ServerLevel server) {
+                Armas.volar(server, e);
+                if (e instanceof Mob m)
+                    Cerebro.enloquecer(server, m);
+            }
         }
     }
 
     private static void tick(LivingEntity e, Cuerpo c) {
         boolean escondido = c.camuflaje > 0;
+        int lento = c.lento, furia = c.furia, frito = c.frito;
         c.contar();
+        Cerebro.apuntar(e, c);
         if (!(e.level() instanceof ServerLevel server) || !e.isAlive())
             return;
         if (escondido && c.camuflaje == 0)
@@ -111,6 +119,12 @@ public final class CuerpoEventos {
         if (e.tickCount % 20 == 0)
             cadaSegundo(server, e, c);
         curar(server, e, c);
+        Armas.tick(server, e, c);
+        Cerebro.tick(server, e, c, lento, furia);
+        if (e instanceof Player p)
+            Psicosis.tick(server, p, c);
+        if (frito > 0 && c.frito == 0)
+            c.avisar();
         if (c.pared != Cuerpo.PARED_NO) {
             e.resetFallDistance();
             if (!c.gastar(FE_PARED) || c.activo(Implante.PIERNAS_TITANIO) == null || e.onGround()) {
@@ -187,15 +201,15 @@ public final class CuerpoEventos {
             resorte = null;
         if (c.energia() < FE_GOLPE)
             piel = null;
-        atributo(e, Attributes.JUMP_STRENGTH, "salto", resorte != null ? IMPULSO[resorte.calidad.ordinal()] : titanio != null ? IMPULSO[0] : 0, false);
-        atributo(e, Attributes.SAFE_FALL_DISTANCE, "caida", resorte != null ? resorte.valor(1) : 0, false);
-        atributo(e, Attributes.ARMOR, "piel", piel != null ? piel.valor(0) : 0, false);
-        atributo(e, Attributes.ARMOR_TOUGHNESS, "piel", piel != null ? piel.valor(1) : 0, false);
-        atributo(e, Attributes.KNOCKBACK_RESISTANCE, "piel", piel != null ? piel.valor(2) : 0, false);
-        atributo(e, NeoForgeMod.SWIM_SPEED, "branquias", pulmones != null ? pulmones.valor(0) : 0, true);
+        atributo(e, Attributes.JUMP_STRENGTH, "salto", resorte != null ? IMPULSO[resorte.calidad.ordinal()] : titanio != null ? IMPULSO[0] : 0, Operation.ADD_VALUE);
+        atributo(e, Attributes.SAFE_FALL_DISTANCE, "caida", resorte != null ? resorte.valor(1) : 0, Operation.ADD_VALUE);
+        atributo(e, Attributes.ARMOR, "piel", piel != null ? piel.valor(0) : 0, Operation.ADD_VALUE);
+        atributo(e, Attributes.ARMOR_TOUGHNESS, "piel", piel != null ? piel.valor(1) : 0, Operation.ADD_VALUE);
+        atributo(e, Attributes.KNOCKBACK_RESISTANCE, "piel", piel != null ? piel.valor(2) : 0, Operation.ADD_VALUE);
+        atributo(e, NeoForgeMod.SWIM_SPEED, "branquias", pulmones != null ? pulmones.valor(0) : 0, Operation.ADD_MULTIPLIED_BASE);
     }
 
-    private static void atributo(LivingEntity e, Holder<Attribute> cual, String nombre, double cuanto, boolean porcentaje) {
+    static void atributo(LivingEntity e, Holder<Attribute> cual, String nombre, double cuanto, Operation como) {
         AttributeInstance a = e.getAttribute(cual);
         if (a == null)
             return;
@@ -205,13 +219,13 @@ public final class CuerpoEventos {
             if (ya != null)
                 a.removeModifier(id);
         } else if (ya == null || ya.amount() != cuanto)
-            a.addOrUpdateTransientModifier(new AttributeModifier(id, cuanto,
-                    porcentaje ? AttributeModifier.Operation.ADD_MULTIPLIED_BASE : AttributeModifier.Operation.ADD_VALUE));
+            a.addOrUpdateTransientModifier(new AttributeModifier(id, cuanto, como));
     }
 
     /** Al quitar un implante o quedarse sin nada: que no le quede puesto lo que daba. */
     public static void repasar(LivingEntity e, Cuerpo c) {
         atributos(e, c);
+        Armas.atributos(e, c);
         if (c.activo(Implante.OJO_NOCTURNO) == null)
             apagarVision(e);
         c.avisar();
@@ -482,6 +496,8 @@ public final class CuerpoEventos {
         if (c != null) {
             c.camuflaje = 0;
             c.pared = Cuerpo.PARED_NO;
+            c.lento = c.furia = c.caza = c.salva = c.psicosis = c.frito = c.subidaTotal = 0;
+            c.agarrado = -1;
         }
         avisar(event.getEntity());
     }

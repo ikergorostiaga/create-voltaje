@@ -62,6 +62,71 @@ public final class EfectosCliente {
                 OndaCliente.nueva(e.position().add(0, 0.9, 0), 4.5f, 12, 1, 0.25f, 0.3f);
                 Temblor.sumar(e.position(), 1.2f, 10, 10);
             }
+            case EfectoPayload.CORTE -> ArmasCliente.corte(e, dato);
+            case EfectoPayload.LATIGO -> ArmasCliente.latigazo(e, dato);
+            case EfectoPayload.ENGANCHE -> ArmasCliente.enganche(e, dato);
+            case EfectoPayload.PUNETAZO -> {
+                ArmasCliente.golpear(e, false);
+                var x = e.level().getEntity(dato);
+                if (x != null) {
+                    // la onda, donde ha dado
+                    Vec3 v = x.position().add(0, x.getBbHeight() * 0.55, 0);
+                    OndaCliente.nueva(v, 1.6f, 6, 1, 0.7f, 0.25f);
+                    for (int i = 0; i < 6; i++)
+                        e.level().addParticle(ParticleTypes.CLOUD, v.x, v.y, v.z, (r.nextDouble() - 0.5) * 0.4, r.nextDouble() * 0.2, (r.nextDouble() - 0.5) * 0.4);
+                    if (yo)
+                        Temblor.sumar(e.position(), 0.6f, 5, 8);
+                }
+            }
+            case EfectoPayload.SUELO -> {
+                float f = dato / 10f;
+                OndaCliente.nueva(e.position(), f, 9, 1, 0.7f, 0.25f);
+                OndaCliente.nueva(e.position(), f * 1.25f, 14, 1, 0.45f, 0.1f);
+                Temblor.sumar(e.position(), 2.2f, 12, 18);
+                ArmasCliente.golpear(e, true);
+                for (int i = 0; i < 26; i++) {
+                    double a = r.nextDouble() * Math.PI * 2;
+                    e.level().addParticle(ParticleTypes.CLOUD, e.getX() + Math.cos(a) * 0.8, e.getY() + 0.1, e.getZ() + Math.sin(a) * 0.8, Math.cos(a) * 0.4, 0.05, Math.sin(a) * 0.4);
+                }
+            }
+            case EfectoPayload.SALVA -> {
+                if (yo)
+                    Temblor.sumar(e.position(), 0.5f, 4 + dato * 3, 6);
+            }
+            case EfectoPayload.LENTO -> {
+                OndaCliente.nueva(e.position().add(0, 0.9, 0), dato == 1 ? 9 : 4, 12, 0.3f, 1, 0.8f);
+                nube(e, 20, 0.2);
+            }
+            case EfectoPayload.FURIA -> {
+                OndaCliente.nueva(e.position().add(0, 0.9, 0), dato == 1 ? 5 : 2, 10, 1, 0.15f, 0.2f);
+                if (dato == 1)
+                    Temblor.sumar(e.position(), 1.4f, 12, 10);
+            }
+            case EfectoPayload.SUBIENDO -> HackeoCliente.subir(e, dato);
+            case EfectoPayload.HACKEADO -> HackeoCliente.hackeado(e, dato);
+            case EfectoPayload.FRITO -> {
+                HackeoCliente.hackeado(e, dato);
+                if (yo)
+                    PsicosisCliente.glitch(30, 1);
+            }
+            case EfectoPayload.PSICOSIS -> {
+                if (yo)
+                    PsicosisCliente.glitch(dato > 0 ? 20 : 12, 1);
+                if (dato > 0)
+                    OndaCliente.nueva(e.position().add(0, 0.9, 0), 4, 12, 1, 0.1f, 0.35f);
+            }
+            case EfectoPayload.ESPASMO -> {
+                nube(e, 16, 0.3);
+                if (yo) {
+                    PsicosisCliente.glitch(10, 0.8f);
+                    Temblor.sumar(e.position(), 0.8f, 6, 6);
+                }
+            }
+            case EfectoPayload.INHIBIDOR -> {
+                OndaCliente.nueva(e.position().add(0, 0.9, 0), 3, 14, 0.3f, 0.6f, 1);
+                if (yo)
+                    PsicosisCliente.calmar();
+            }
             default -> {
             }
         }

@@ -40,6 +40,7 @@ public class VoltajeCromo {
                         output.accept(CromoBlocks.SILLON.asStack());
                         output.accept(CromoItems.INYECTOR.asStack());
                         output.accept(CromoItems.inyectorLleno());
+                        output.accept(CromoItems.INHIBIDOR.asStack());
                         // cada implante, en sus tres calidades
                         for (Implante i : Implante.values())
                             for (Calidad c : Calidad.values())

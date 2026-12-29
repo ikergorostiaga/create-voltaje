@@ -43,6 +43,10 @@ public class SillonRenderer extends SafeBlockEntityRenderer<SillonBlockEntity> {
             case PIEL_FUERA -> new double[] { 1.28, 0.33 };
             case COLUMNA -> new double[] { 1.05, -0.24 };
             case PIERNAS -> new double[] { 0.4, 0.12 };
+            case CEREBRO -> new double[] { 1.74, 0.06 };
+            case NERVIOS -> new double[] { 1.5, -0.08 };
+            case BRAZOS -> new double[] { 0.92, 0.36 };
+            case ANTEBRAZO -> new double[] { 0.95, -0.36 };
         };
     }
 

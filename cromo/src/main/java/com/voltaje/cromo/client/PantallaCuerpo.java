@@ -16,6 +16,7 @@ import com.voltaje.cromo.item.ImplanteItem;
 import com.voltaje.cromo.red.OrdenPayload;
 import com.voltaje.cromo.sillon.SillonBlockEntity;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -38,8 +39,10 @@ public class PantallaCuerpo extends Screen {
     private static final int CIAN = 0xFF38E8FF, ROSA = 0xFFFF3CBE, CLARO = 0xFFDCEBF5, GRIS = 0xFF7F93A6;
     private static final float ESCALA = 71;
     /** A la izquierda de la pantalla, el lado derecho del cuerpo. */
-    private static final Hueco[] IZQUIERDA = { Hueco.OJO_DERECHO, Hueco.PULMONES, Hueco.ESTOMAGO, Hueco.PIEL_DENTRO, Hueco.PIERNAS },
-            DERECHA = { Hueco.OJO_IZQUIERDO, Hueco.CORAZON, Hueco.SANGRE, Hueco.PIEL_FUERA, Hueco.COLUMNA };
+    private static final Hueco[] IZQUIERDA = { Hueco.OJO_DERECHO, Hueco.CEREBRO, Hueco.PULMONES, Hueco.ESTOMAGO, Hueco.PIEL_DENTRO, Hueco.BRAZOS, Hueco.PIERNAS },
+            DERECHA = { Hueco.OJO_IZQUIERDO, Hueco.NERVIOS, Hueco.CORAZON, Hueco.SANGRE, Hueco.PIEL_FUERA, Hueco.ANTEBRAZO, Hueco.COLUMNA };
+    /** Los huecos de cada lado: cuántos, dónde empieza el primero, lo que hay de uno a otro y lo que miden. */
+    private static final int FILAS = 7, ARRIBA = 24, PASO = 21, LADO = 20;
 
     /** El sillón en el que está tumbado; null si solo está mirando. */
     @Nullable
@@ -166,12 +169,12 @@ public class PantallaCuerpo extends Screen {
 
     @Nullable
     private Hueco huecoEn(double mx, double my) {
-        for (int i = 0; i < 5; i++) {
-            int y = y0 + 25 + i * 29;
-            if (my >= y && my < y + 22) {
-                if (mx >= x0 + 9 && mx < x0 + 31)
+        for (int i = 0; i < FILAS; i++) {
+            int y = y0 + ARRIBA + i * PASO;
+            if (my >= y && my < y + LADO) {
+                if (mx >= x0 + 10 && mx < x0 + 10 + LADO)
                     return IZQUIERDA[i];
-                if (mx >= x0 + 137 && mx < x0 + 159)
+                if (mx >= x0 + 138 && mx < x0 + 138 + LADO)
                     return DERECHA[i];
             }
         }
@@ -256,11 +259,12 @@ public class PantallaCuerpo extends Screen {
         g.drawString(font, sillon != null ? "SILLÓN DE OPERACIONES" : "TU CUERPO", x0 + 10, y0 + 7, CIAN, false);
         String cuantos = c.puestos().size() + "/" + Hueco.values().length;
         g.drawString(font, cuantos, x0 + W - 10 - font.width(cuantos), y0 + 7, ROSA, false);
+        humanidad(g, c);
         cables(g, c);
         muneca(g, pt);
-        for (int i = 0; i < 5; i++) {
-            hueco(g, c, IZQUIERDA[i], x0 + 9, y0 + 25 + i * 29, mx, my);
-            hueco(g, c, DERECHA[i], x0 + 137, y0 + 25 + i * 29, mx, my);
+        for (int i = 0; i < FILAS; i++) {
+            hueco(g, c, IZQUIERDA[i], x0 + 10, y0 + ARRIBA + i * PASO, mx, my);
+            hueco(g, c, DERECHA[i], x0 + 138, y0 + ARRIBA + i * PASO, mx, my);
         }
         baterias(g, c);
         ficha(g, c, mx, my);
@@ -270,6 +274,10 @@ public class PantallaCuerpo extends Screen {
             g.renderTooltip(font, yo().getInventory().getItem(cual), mx, my);
         else if (h != null)
             g.renderTooltip(font, Component.literal(h.nombre), mx, my);
+        else if (mx >= x0 + PX && mx < x0 + PX + 84 && my >= y0 + 4 && my < y0 + 19)
+            g.renderComponentTooltip(font, List.of(Component.literal("Humanidad"), Component.literal("Cada implante te quita un poco; los buenos, menos").withStyle(ChatFormatting.GRAY),
+                    Component.literal("Menos de 50 %: ves cosas que no están").withStyle(ChatFormatting.YELLOW), Component.literal("Menos de 25 %: se te escapan los brazos").withStyle(ChatFormatting.GOLD),
+                    Component.literal("Menos de 8 %: pierdes el control").withStyle(ChatFormatting.RED), Component.literal("Un Inhibidor neural lo calma 20 minutos").withStyle(ChatFormatting.AQUA)), mx, my);
     }
 
     /** El punto del cuerpo de cada hueco, en la pantalla. */
@@ -285,19 +293,23 @@ public class PantallaCuerpo extends Screen {
             case PIEL_FUERA -> new int[] { CX + 14, PIES - 50 };
             case COLUMNA -> new int[] { CX + 5, PIES - 45 };
             case PIERNAS -> new int[] { CX - 9, PIES - 26 };
+            case CEREBRO -> new int[] { CX - 5, PIES - 116 };
+            case NERVIOS -> new int[] { CX + 6, PIES - 115 };
+            case BRAZOS -> new int[] { CX - 26, PIES - 58 };
+            case ANTEBRAZO -> new int[] { CX + 26, PIES - 60 };
         };
     }
 
     /** De cada hueco sale un cable a su sitio del cuerpo. */
     private void cables(GuiGraphics g, Cuerpo c) {
-        for (int i = 0; i < 10; i++) {
-            boolean izq = i < 5;
-            Hueco h = izq ? IZQUIERDA[i] : DERECHA[i - 5];
+        for (int i = 0; i < 2 * FILAS; i++) {
+            boolean izq = i < FILAS;
+            Hueco h = izq ? IZQUIERDA[i] : DERECHA[i - FILAS];
             Cuerpo.Puesto p = c.en(h);
             int color = p != null ? 0xFF000000 | p.calidad.color : h == elegido ? 0xFF5A7088 : 0xFF2A3644;
             int[] s = sitio(h);
-            int xa = x0 + (izq ? 31 : 136), y = y0 + 25 + i % 5 * 29 + 11, xb = x0 + s[0], yb = y0 + s[1];
-            int codo = izq ? Math.min(xb, xa + 6 + (i % 5) % 2 * 3) : Math.max(xb, xa - 6 - (i % 5) % 2 * 3);
+            int xa = x0 + (izq ? 30 : 137), y = y0 + ARRIBA + i % FILAS * PASO + LADO / 2, xb = x0 + s[0], yb = y0 + s[1];
+            int codo = izq ? Math.min(xb, xa + 5 + i % FILAS % 3 * 3) : Math.max(xb, xa - 5 - i % FILAS % 3 * 3);
             g.fill(Math.min(xa, codo), y, Math.max(xa, codo) + 1, y + 1, color);
             g.fill(codo, Math.min(y, yb), codo + 1, Math.max(y, yb) + 1, color);
             g.fill(Math.min(codo, xb), yb, Math.max(codo, xb) + 1, yb + 1, color);
@@ -354,31 +366,46 @@ public class PantallaCuerpo extends Screen {
 
     private void hueco(GuiGraphics g, Cuerpo c, Hueco h, int x, int y, int mx, int my) {
         Cuerpo.Puesto p = c.en(h);
-        boolean sel = h == elegido, encima = mx >= x && mx < x + 22 && my >= y && my < y + 22;
+        boolean sel = h == elegido, encima = mx >= x && mx < x + LADO && my >= y && my < y + LADO;
         int color = p != null ? 0xFF000000 | p.calidad.color : sel ? 0xFF5A7088 : 0xFF2A3644;
-        g.fill(x, y, x + 22, y + 22, color);
-        g.fill(x + 1, y + 1, x + 21, y + 21, encima ? 0xFF1C2836 : 0xFF0C121C);
+        g.fill(x, y, x + LADO, y + LADO, color);
+        g.fill(x + 1, y + 1, x + LADO - 1, y + LADO - 1, encima ? 0xFF1C2836 : 0xFF0C121C);
         if (sel) {
             int k = ticks / 6 % 2;
             for (int i = 0; i < 4; i++) {
-                int ex = i % 2 == 0 ? x - 2 - k : x + 20 + k, ey = i < 2 ? y - 2 - k : y + 20 + k;
+                int ex = i % 2 == 0 ? x - 2 - k : x + LADO - 2 + k, ey = i < 2 ? y - 2 - k : y + LADO - 2 + k;
                 g.fill(ex, i < 2 ? ey : ey + 3, ex + 4, (i < 2 ? ey : ey + 3) + 1, ROSA);
                 g.fill(i % 2 == 0 ? ex : ex + 3, ey, (i % 2 == 0 ? ex : ex + 3) + 1, ey + 4, ROSA);
             }
         }
         if (p != null) {
-            g.renderItem(ImplanteItem.con(p), x + 3, y + 3);
+            g.renderItem(ImplanteItem.con(p), x + 2, y + 2);
             g.pose().pushPose();
             g.pose().translate(0, 0, 200);
             if (p.recarga > 0) {
                 // tapado según lo que le falta
-                float total = p.implante == Implante.SEGUNDO_CORAZON ? p.valor(1) * 20 : (p.valor(0) + p.valor(1)) * 20;
-                g.fill(x + 1, y + 1 + Math.round(20 * (1 - Math.min(1, p.recarga / total))), x + 21, y + 21, 0xA0101828);
+                float total = Math.max(1, p.implante.recarga(p.calidad) * 20);
+                g.fill(x + 1, y + 1 + Math.round(18 * (1 - Math.min(1, p.recarga / total))), x + LADO - 1, y + LADO - 1, 0xA0101828);
             }
-            g.fill(x + 17, y + 17, x + 20, y + 20, !p.encendido ? 0xFF5A6470 : c.energia() < p.implante.gasto(p.calidad) ? 0xFFFF4A3A : 0xFF4AFF9A);
+            g.fill(x + LADO - 5, y + LADO - 5, x + LADO - 2, y + LADO - 2, c.frito > 0 ? 0xFFFF3CBE : !p.encendido ? 0xFF5A6470 : c.energia() < p.implante.gasto(p.calidad) ? 0xFFFF4A3A : 0xFF4AFF9A);
             g.pose().popPose();
         } else
-            g.drawCenteredString(font, "+", x + 11, y + 7, sel ? CLARO : 0xFF3A4A5C);
+            g.drawCenteredString(font, "+", x + LADO / 2, y + LADO / 2 - 4, sel ? CLARO : 0xFF3A4A5C);
+    }
+
+    private static final int[] ANIMO = { 0xFF4AFF9A, 0xFFFFC84A, 0xFFFF7A3A, 0xFFFF2A4A };
+
+    /** Arriba, lo que le queda de persona. Con un inhibidor puesto se ve en azul. */
+    private void humanidad(GuiGraphics g, Cuerpo c) {
+        int h = c.humanidad(), real = h >= 50 ? 0 : h >= 25 ? 1 : h >= 8 ? 2 : 3, color = c.inhibidor > 0 ? 0xFF5AA0FF : ANIMO[real], x = x0 + PX, w = 84;
+        g.fill(x, y0 + 14, x + w, y0 + 17, 0xFF1A2430);
+        g.fill(x, y0 + 14, x + Math.round(w * Mth.clamp(h / 100f, 0, 1)), y0 + 17, color);
+        // las rayas donde cambia de estado
+        for (int q : new int[] { 8, 25, 50 })
+            g.fill(x + w * q / 100, y0 + 13, x + w * q / 100 + 1, y0 + 18, 0xFF0A0F16);
+        String s = Math.max(0, h) + " %";
+        pequeno(g, c.inhibidor > 0 ? "Inhibidor " + (c.inhibidor + 1199) / 1200 + " min" : real == 0 ? "Humanidad" : Cuerpo.ESTADOS[real], x, y0 + 6, color);
+        pequeno(g, s, x + w - Math.round(font.width(s) * 0.75f), y0 + 6, CLARO);
     }
 
     private void barra(GuiGraphics g, int x, int y, int w, float parte, int color) {
@@ -450,6 +477,8 @@ public class PantallaCuerpo extends Screen {
             g.drawString(font, font.plainSubstrByWidth(nombre, PW), x, y, 0xFF000000 | q.color, false);
             y += 11;
             pequeno(g, q.nombre, x, y, 0xFF000000 | q.color);
+            String coste = "-" + i.coste(q) + " humanidad";
+            pequeno(g, coste, x + PW - Math.round(font.width(coste) * 0.75f), y, 0xFFB08AD8);
             y = parrafo(g, i.resumen, x, y + 9, PW, CLARO) + 1;
             for (String d : i.datos(q)) {
                 g.fill(x, y + 2, x + 2, y + 4, CIAN);
@@ -474,8 +503,10 @@ public class PantallaCuerpo extends Screen {
         }
     }
 
-    /** Cambia %z y %v por las teclas que tenga puestas. */
-    static String teclas(String s) {
-        return s.replace("%z", CromoTeclas.ZOOM.getTranslatedKeyMessage().getString()).replace("%v", CromoTeclas.CAMUFLAJE.getTranslatedKeyMessage().getString());
+    /** Cambia %z, %v y las demás por las teclas que tenga puestas. */
+    public static String teclas(String s) {
+        return s.replace("%z", CromoTeclas.ZOOM.getTranslatedKeyMessage().getString()).replace("%v", CromoTeclas.CAMUFLAJE.getTranslatedKeyMessage().getString())
+                .replace("%g", CromoTeclas.MISILES.getTranslatedKeyMessage().getString()).replace("%x", CromoTeclas.LENTO.getTranslatedKeyMessage().getString())
+                .replace("%n", CromoTeclas.FURIA.getTranslatedKeyMessage().getString()).replace("%h", CromoTeclas.HACKEO.getTranslatedKeyMessage().getString());
     }
 }

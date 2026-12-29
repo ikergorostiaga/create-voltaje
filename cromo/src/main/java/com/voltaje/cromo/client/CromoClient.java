@@ -40,6 +40,7 @@ public final class CromoClient {
     @SubscribeEvent
     public static void entidades(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(CromoRegistro.ASIENTO.get(), NoopRenderer::new);
+        event.registerEntityRenderer(CromoRegistro.MICROMISIL.get(), MicroMisilRenderer::new);
         event.registerEntityRenderer(CromoRegistro.VOLUNTARIO.get(), c -> new GenteRenderer<>(c, "voluntario"));
     }
 
@@ -71,6 +72,10 @@ public final class CromoClient {
         event.register(CromoTeclas.PANEL);
         event.register(CromoTeclas.ZOOM);
         event.register(CromoTeclas.CAMUFLAJE);
+        event.register(CromoTeclas.MISILES);
+        event.register(CromoTeclas.LENTO);
+        event.register(CromoTeclas.FURIA);
+        event.register(CromoTeclas.HACKEO);
     }
 
     @SubscribeEvent

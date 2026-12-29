@@ -15,10 +15,14 @@ public record EfectoPayload(int entidad, int que, int dato) implements CustomPac
 
     /** ARRANQUE: el dato es el número del implante recién puesto. CAMUFLAJE: 1 al encenderlo y 0 al apagarlo. CAIDA: los bloques. */
     public static final int ARRANQUE = 0, SUPERSALTO = 1, CAIDA = 2, CAMUFLAJE = 3, CORAZON = 4;
+    /** CORTE: por dónde va (4 es el tajo doble). PUNETAZO y ENGANCHE: a quién. LATIGO: de qué lado sale. SUELO: el radio, por diez. SALVA: cuántos. */
+    public static final int CORTE = 5, PUNETAZO = 6, LATIGO = 7, ENGANCHE = 8, SUELO = 9, SALVA = 10;
+    /** LENTO y FURIA: 1 al empezar y 0 al acabar. SUBIENDO: a quién (-1, se ha cortado). HACKEADO, FRITO y PSICOSIS: los ticks. */
+    public static final int LENTO = 11, FURIA = 12, SUBIENDO = 13, HACKEADO = 14, FRITO = 15, PSICOSIS = 16, ESPASMO = 17, INHIBIDOR = 18;
 
     public static final Type<EfectoPayload> TYPE = new Type<>(VoltajeCromo.rl("efecto"));
     public static final StreamCodec<RegistryFriendlyByteBuf, EfectoPayload> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, EfectoPayload::entidad, ByteBufCodecs.VAR_INT, EfectoPayload::que, ByteBufCodecs.VAR_INT, EfectoPayload::dato, EfectoPayload::new);
+            ByteBufCodecs.VAR_INT, EfectoPayload::entidad, ByteBufCodecs.VAR_INT, EfectoPayload::que, ByteBufCodecs.INT, EfectoPayload::dato, EfectoPayload::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

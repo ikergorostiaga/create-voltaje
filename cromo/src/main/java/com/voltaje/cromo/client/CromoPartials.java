@@ -8,7 +8,7 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 public class CromoPartials {
 
     public static final PartialModel TORRETA = parte("sillon_torreta"), BRAZO_A = parte("sillon_brazo_a"), BRAZO_B = parte("sillon_brazo_b"),
-            PINZA = parte("sillon_pinza"), LASER = parte("sillon_laser"), LAMPARA = parte("sillon_lampara"), LAMPARA_LUZ = parte("sillon_lampara_luz");
+            PINZA = parte("sillon_pinza"), LASER = parte("sillon_laser"), LAMPARA = parte("sillon_lampara"), LAMPARA_LUZ = parte("sillon_lampara_luz"), MICROMISIL = parte("micromisil");
 
     private CromoPartials() {
     }

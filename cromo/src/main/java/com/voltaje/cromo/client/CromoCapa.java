@@ -138,6 +138,15 @@ public class CromoCapa<T extends LivingEntity, M extends HumanoidModel<T>> exten
                 // debajo de la armadura no asoma, menos los ojos
                 if (solo == null && h.tipo != com.voltaje.cromo.cuerpo.Tipo.OJOS && e.getItemBySlot(x.miembro.tapa).getItem() instanceof ArmorItem)
                     continue;
+                boolean hoja = x.nombre.contains("_hoja");
+                if (hoja) {
+                    // las cuchillas salen de su funda: se estiran y se enderezan
+                    float k = ArmasCliente.fuera(e, pt);
+                    if (k <= 0.02f)
+                        continue;
+                    x.parte.yScale = k;
+                    x.parte.xRot = (1 - k) * -0.7f;
+                }
                 ms.pushPose();
                 x.miembro.de(m).translateAndRotate(ms);
                 x.parte.render(ms, vc, capa == 0 ? luz : 0xF000F0, capa == 0 ? tinte : OverlayTexture.NO_OVERLAY, color);
@@ -149,14 +158,25 @@ public class CromoCapa<T extends LivingEntity, M extends HumanoidModel<T>> exten
     /** Lo que le brilla ahora: el corazón late, la batería se apaga al gastarse y lo que está apagado no luce. */
     private static float brillo(LivingEntity e, Cuerpo.Puesto p, float pt) {
         float t = Reloj.de(e.level()) + pt;
+        Cuerpo c = Cuerpo.si(e);
         if (!p.encendido)
             return 0;
+        // hackeado, todo parpadea
+        if (c != null && c.frito > 0)
+            return c.frito / 3 % 4 == 0 ? 0.7f : 0;
         return switch (p.implante) {
             case SEGUNDO_CORAZON -> p.recarga > 0 ? 0.12f : 0.45f + 0.55f * (float) Math.pow(Math.max(0, Mth.sin(t * 0.32f)), 6);
             case CAMUFLAJE -> p.recarga > 0 ? 0.2f : 0.7f + 0.2f * Mth.sin(t * 0.1f);
+            case ACELERADOR, BERSERKER -> p.recarga > 0 && !usando(e, p.implante) ? 0.25f : usando(e, p.implante) ? 0.75f + 0.25f * Mth.sin(t * 0.9f) : 0.8f;
+            case LANZAMISILES, CUBIERTA_HACKEO -> p.recarga > 0 ? 0.25f : 1;
             case NANOBOTS -> 0.65f + 0.35f * Mth.sin(t * 0.17f);
             default -> 1;
         };
+    }
+
+    private static boolean usando(LivingEntity e, Implante i) {
+        Cuerpo c = Cuerpo.si(e);
+        return c != null && (i == Implante.ACELERADOR ? c.lento : c.furia) > 0;
     }
 
     /** El brazo de la primera persona: su modelo ya viene colocado. */

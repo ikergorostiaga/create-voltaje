@@ -7,6 +7,7 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 import com.voltaje.cromo.cuerpo.Implante;
 import com.voltaje.cromo.item.FirmwareItem;
 import com.voltaje.cromo.item.ImplanteItem;
+import com.voltaje.cromo.item.InhibidorItem;
 import com.voltaje.cromo.item.InyectorItem;
 import com.voltaje.item.ObjetoConEnergia;
 
@@ -25,6 +26,9 @@ public class CromoItems {
     }
 
     public static final ItemEntry<InyectorItem> INYECTOR = VoltajeCromo.REGISTRATE.item("inyector", InyectorItem::new).register();
+
+    /** Lo que calma la ciberpsicosis un rato. */
+    public static final ItemEntry<InhibidorItem> INHIBIDOR = VoltajeCromo.REGISTRATE.item("inhibidor", InhibidorItem::new).register();
 
     public static final ItemEntry<Item> LINGOTE_CROMO = pieza("lingote_cromo");
     public static final ItemEntry<Item> PLACA_CROMO = pieza("placa_cromo");

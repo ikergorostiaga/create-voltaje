@@ -6,6 +6,7 @@ import com.voltaje.TieneEnergia;
 import com.voltaje.VoltajeComponents;
 import com.voltaje.cromo.cuerpo.Calidad;
 import com.voltaje.cromo.cuerpo.Cuerpo;
+import com.voltaje.cromo.cuerpo.MicroMisilEntity;
 import com.voltaje.cromo.gente.VoluntarioEntity;
 import com.voltaje.cromo.sillon.AsientoSillonEntity;
 import com.voltaje.cromo.sillon.SillonBlock;
@@ -48,6 +49,9 @@ public class CromoRegistro {
     public static final DeferredHolder<EntityType<?>, EntityType<VoluntarioEntity>> VOLUNTARIO = ENTIDADES.register("voluntario",
             () -> EntityType.Builder.<VoluntarioEntity>of(VoluntarioEntity::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("voluntario"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<MicroMisilEntity>> MICROMISIL = ENTIDADES.register("micromisil",
+            () -> EntityType.Builder.<MicroMisilEntity>of(MicroMisilEntity::new, MobCategory.MISC).sized(0.2f, 0.2f).clientTrackingRange(8).updateInterval(2).fireImmune().build("micromisil"));
+
     // ---------------------------------------------------------------- sonidos
 
     public static final Supplier<SoundEvent> SON_OPERACION = sonido("operacion");
@@ -63,6 +67,23 @@ public class CromoRegistro {
     public static final Supplier<SoundEvent> SON_ZOOM = sonido("zoom");
     public static final Supplier<SoundEvent> SON_DIGESTOR = sonido("digestor");
     public static final Supplier<SoundEvent> SON_INYECTOR = sonido("inyector");
+    public static final Supplier<SoundEvent> SON_CUCHILLAS = sonido("cuchillas");
+    public static final Supplier<SoundEvent> SON_CUCHILLAS_SALIR = sonido("cuchillas_salir");
+    public static final Supplier<SoundEvent> SON_GORILA = sonido("gorila");
+    public static final Supplier<SoundEvent> SON_GORILA_SUELO = sonido("gorila_suelo");
+    public static final Supplier<SoundEvent> SON_LATIGO = sonido("latigo");
+    public static final Supplier<SoundEvent> SON_MISIL = sonido("misil_brazo");
+    public static final Supplier<SoundEvent> SON_MISIL_ESTALLA = sonido("misil_brazo_estalla");
+    public static final Supplier<SoundEvent> SON_LENTO = sonido("camara_lenta");
+    public static final Supplier<SoundEvent> SON_LENTO_FIN = sonido("camara_lenta_fin");
+    public static final Supplier<SoundEvent> SON_FURIA = sonido("berserker");
+    public static final Supplier<SoundEvent> SON_HACKEO = sonido("hackeo");
+    public static final Supplier<SoundEvent> SON_HACKEADO = sonido("hackeado");
+    public static final Supplier<SoundEvent> SON_HACKEO_FALLO = sonido("hackeo_fallo");
+    public static final Supplier<SoundEvent> SON_PSICOSIS = sonido("psicosis");
+    public static final Supplier<SoundEvent> SON_GLITCH = sonido("glitch");
+    public static final Supplier<SoundEvent> SON_SUSURRO = sonido("susurro");
+    public static final Supplier<SoundEvent> SON_INHIBIDOR = sonido("inhibidor");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre, () -> SoundEvent.createVariableRangeEvent(VoltajeCromo.rl(nombre)));

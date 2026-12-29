@@ -71,6 +71,7 @@ neoForge {
 
 dependencies {
     implementation project(':')
+    compileOnly project(':defensa')
     runtimeOnly project(':defensa')
     runtimeOnly project(':espacio')
 
