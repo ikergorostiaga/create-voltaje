@@ -11,4 +11,4 @@ kill @e[tag=cbarrera]
 # y ahora se despierta, con un golem delante
 summon iron_golem 784.5 -57 794.5 {Health:900f,Tags:["luna","cgolem"],PersistenceRequired:1b,attributes:[{id:"minecraft:generic.max_health",base:900}]}
 data merge entity @e[tag=cargos,limit=1] {Despierto:1b}
-schedule function prueba:central_pelea 9s
+schedule function prueba:central_pelea 14s
