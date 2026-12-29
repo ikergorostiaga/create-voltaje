@@ -15,6 +15,11 @@ import com.voltaje.defensa.capsula.PlanoBunker;
 import com.voltaje.defensa.granada.GranadaEntity;
 import com.voltaje.defensa.granada.PozoGravedadEntity;
 import com.voltaje.defensa.granada.TipoGranada;
+import com.voltaje.defensa.guerra.ColorEquipo;
+import com.voltaje.defensa.guerra.NucleoGuerraBlockEntity;
+import com.voltaje.defensa.mar.BarcoGuerraEntity;
+import com.voltaje.defensa.mar.BarcoPirataEntity;
+import com.voltaje.defensa.mar.PirataEntity;
 import com.voltaje.defensa.nucleo.GusanoEntity;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.orbital.RayoOrbitalEntity;
@@ -1544,5 +1549,221 @@ public class DefensaPonderScenes {
         scene.world().modifyEntity(p, e -> ((PlatilloEntity) e).demoRayo(false));
         scene.world().modifyEntity(vaca, e -> e.setPos(debajo));
         texto(scene, "Se carga y se arregla en la Estación blindada, como los demás vehículos. Agachado y clic derecho lo recoge", aire.add(0, 0.6, 0), true);
+    }
+
+    // ------------------------------------------------------------------ 0.6.0: el mar y la guerra de bases
+
+    /** Lo alto que va un barco en el agua de la base: su superficie, menos lo que se hunde. */
+    private static final double FLOTA = 1 + 8 / 9.0 - BarcoGuerraEntity.CALADO;
+
+    /** Varios disparos en parábola, uno cada tantos ticks: salen de una lista de bocas y estallan en una de blancos. */
+    private static void andanada(CreateSceneBuilder scene, EntityType<? extends Entity> tipo, java.util.List<Vec3> bocas, java.util.List<Vec3> blancos, int cada, int ticks,
+            double alto, java.util.function.IntConsumer sale) {
+        int n = bocas.size();
+        var balas = new java.util.ArrayList<ElementLink<EntityElement>>();
+        for (int i = 0; i <= (n - 1) * cada + ticks; i++) {
+            for (int j = 0; j < n; j++) {
+                int k = i - j * cada;
+                Vec3 de = bocas.get(j), a = blancos.get(j);
+                if (k == 0) {
+                    balas.add(bicho(scene, tipo, de, 0));
+                    sale.accept(j);
+                    particulas(scene, de, ParticleTypes.LARGE_SMOKE, Vec3.ZERO, 5, 2);
+                    particulas(scene, de, ParticleTypes.FLAME, Vec3.ZERO, 4, 1);
+                } else if (k > 0 && k < ticks) {
+                    Vec3 q = arco(de, a, k / (double) ticks, alto), v = q.subtract(arco(de, a, (k - 1) / (double) ticks, alto));
+                    scene.world().modifyEntity(balas.get(j), e -> {
+                        e.setPos(q);
+                        e.setDeltaMovement(v);
+                    });
+                } else if (k == ticks) {
+                    scene.world().modifyEntity(balas.get(j), Entity::discard);
+                    particulas(scene, a, ParticleTypes.EXPLOSION, Vec3.ZERO, 2, 2);
+                }
+            }
+            scene.idle(1);
+        }
+    }
+
+    private static Vec3 arco(Vec3 de, Vec3 a, double f, double alto) {
+        return de.lerp(a, f).add(0, alto * 4 * f * (1 - f), 0);
+    }
+
+    /** Un barco pirata que se va al fondo. */
+    private static void hundir(CreateSceneBuilder scene, ElementLink<EntityElement> barco, Vec3 donde, double hondo) {
+        scene.world().modifyEntity(barco, e -> ((net.minecraft.world.entity.LivingEntity) e).setHealth(0));
+        for (int i = 1; i <= 70; i++) {
+            double baja = hondo * i * i / 4900;
+            scene.world().modifyEntity(barco, e -> e.setPos(donde.add(0, -baja, 0)));
+            if (i % 14 == 5)
+                particulas(scene, donde.add((i % 5 - 2) * 1.6, 2, 0), ParticleTypes.EXPLOSION, Vec3.ZERO, 2, 2);
+            if (i > 20 && i % 4 == 0)
+                particulas(scene, donde.add((i % 7 - 3) * 1.2, 1.1, 0), ParticleTypes.CLOUD, Vec3.ZERO, 3, 2);
+            scene.idle(1);
+        }
+        scene.world().modifyEntity(barco, Entity::discard);
+    }
+
+    public static void barcoGuerra(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.configureBasePlate(0, 0, 21);
+        scene.title("barco_guerra", "El barco de guerra");
+        scene.scaleSceneView(0.38f);
+        mostrar(scene, util);
+        Vec3 sitio = util.vector().of(11.5, FLOTA, 14), cubierta = sitio.add(-4, 3.4, 0);
+        clic(scene, sitio.add(0, 1.2, 0), DefensaItems.BARCO_GUERRA.get());
+        scene.idle(20);
+        var barco = bicho(scene, DefensaRegistro.BARCO_GUERRA.get(), sitio.add(0, 5, 0), 90);
+        for (int i = 1; i <= 18; i++) {
+            Vec3 q = sitio.add(0, 5 - 5 * i * i / 324.0, 0);
+            scene.world().modifyEntity(barco, e -> e.setPos(q));
+            scene.idle(1);
+        }
+        for (int i = -7; i <= 7; i += 2)
+            particulas(scene, sitio.add(i, 1.1, -2), ParticleTypes.CLOUD, new Vec3(0, 0.1, -0.1), 4, 2);
+        texto(scene, "Clic derecho en el agua, con sitio, para botar el barco de guerra: mide 19 bloques y lleva a 6 personas", sitio.add(2, 5, 0), true);
+
+        Vec3 lejos = util.vector().of(24, FLOTA, 4), cerca = util.vector().of(7, FLOTA, 4);
+        var balandra = bicho(scene, DefensaRegistro.BALANDRA.get(), lejos, 90);
+        textoMoviendo(scene, "El capitán gobierna y dispara: con clic izquierdo, la ametralladora; con clic derecho, una salva de los cuatro cañones de proa", cubierta, i -> {
+            scene.world().modifyEntity(balandra, e -> e.setPos(lejos.lerp(cerca, Math.min(1, i / 70.0))));
+            if (i == 30)
+                scene.world().modifyEntity(barco, e -> ((BarcoGuerraEntity) e).demoMira[0] = ((BarcoGuerraEntity) e).demoMira[1] = new float[] { 90, 3 });
+        });
+        var bocas = new java.util.ArrayList<Vec3>();
+        var blancos = new java.util.ArrayList<Vec3>();
+        for (int i = 0; i < 4; i++) {
+            double[] torre = BarcoGuerraEntity.TORRES[i / 2];
+            bocas.add(sitio.add(-torre[1] + (i % 2 == 0 ? 0.4 : -0.4), torre[0] + 0.75, -3));
+            blancos.add(cerca.add(i * 1.6 - 2.4, 2, 0.8));
+        }
+        andanada(scene, DefensaRegistro.OBUS.get(), bocas, blancos, 5, 7, 0.4, j -> scene.world().modifyEntity(barco, e -> ((BarcoGuerraEntity) e).demoTiro()));
+        hundir(scene, balandra, cerca, 9);
+        scene.world().modifyEntity(barco, e -> ((BarcoGuerraEntity) e).demoMira[0] = ((BarcoGuerraEntity) e).demoMira[1] = null);
+
+        clic(scene, cubierta, DefensaItems.OBUS.get());
+        texto(scene, "Cada salva gasta 4 obuses. Se meten con clic derecho, igual que las balas, y la batería se carga como la de los otros vehículos", cubierta, true);
+
+        Vec3 cielo = sitio.add(0, 10, -3);
+        var uno = bicho(scene, EntityType.PHANTOM, cielo, 90);
+        var dos = bicho(scene, EntityType.PHANTOM, cielo, 90);
+        scene.world().modifyEntity(barco, e -> {
+            ((BarcoGuerraEntity) e).demoMira[2] = new float[] { -60, 40 };
+            ((BarcoGuerraEntity) e).demoMira[3] = new float[] { 40, 55 };
+            ((BarcoGuerraEntity) e).demoMira[4] = new float[] { -40, 55 };
+        });
+        textoMoviendo(scene, "El segundo maneja el cañón de popa. Y los dos antiaéreos disparan solos a todo lo que vuele", sitio.add(1, 4.4, 0), i -> {
+            for (int j = 0; j < 2; j++) {
+                double a = i * 0.07 + j * Math.PI;
+                Vec3 q = cielo.add(Math.cos(a) * 5, j, Math.sin(a) * 3);
+                scene.world().modifyEntity(j == 0 ? uno : dos, e -> {
+                    e.setPos(q);
+                    e.setYRot((float) Math.toDegrees(a));
+                });
+                if (i > 24 && i % 6 == j * 3)
+                    particulas(scene, q, ParticleTypes.CRIT, Vec3.ZERO, 5, 2);
+                if (i == 50 + j * 16)
+                    caer(scene, j == 0 ? uno : dos, q);
+            }
+        });
+    }
+
+    public static void piratas(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.configureBasePlate(0, 0, 21);
+        scene.title("piratas", "La noche pirata");
+        scene.scaleSceneView(0.38f);
+        mostrar(scene, util);
+        BlockPos nucleo = util.grid().at(4, 2, 17);
+        texto(scene, "Si tu base está junto al mar, desde la oleada 4 alguna noche especial será una noche pirata", util.vector().topOf(nucleo), true);
+        clic(scene, util.vector().topOf(nucleo), DefensaItems.BANDERA_PIRATA.get());
+        texto(scene, "O los llamas tú: clic derecho en el núcleo con la bandera pirata, y en la próxima oleada vendrán con su galeón", util.vector().topOf(nucleo), true);
+
+        Vec3 lejos = util.vector().of(32, FLOTA, 5), sitio = util.vector().of(12, FLOTA, 5);
+        var galeon = bicho(scene, DefensaRegistro.GALEON.get(), lejos, 90);
+        textoMoviendo(scene, "Los barcos dan vueltas alrededor de tu base y sueltan andanadas: agrietan los muros y dejan atontadas las torretas", sitio.add(0, 4, 2), i ->
+                scene.world().modifyEntity(galeon, e -> e.setPos(lejos.lerp(sitio, Math.min(1, i / 76.0)))));
+        var bocas = new java.util.ArrayList<Vec3>();
+        var blancos = new java.util.ArrayList<Vec3>();
+        for (int i = 0; i < 6; i++) {
+            bocas.add(sitio.add(-BarcoPirataEntity.GALEON.canones()[i], 2.55, 3.28));
+            blancos.add(util.vector().of(7.5 - i * 1.1, 2.6, 14 + i % 3));
+        }
+        andanada(scene, DefensaRegistro.BOLA_CANON.get(), bocas, blancos, 3, 14, 2.4, j -> scene.world().modifyEntity(galeon, e -> ((BarcoPirataEntity) e).demoTiro(j, true)));
+        scene.idle(10);
+
+        Vec3 borda = sitio.add(-2, 3.4, 1);
+        var caen = java.util.List.of(util.vector().of(6.5, 2, 18.5), util.vector().of(2.5, 2, 15.5), util.vector().of(7.5, 2, 16));
+        var gente = new java.util.ArrayList<ElementLink<EntityElement>>();
+        for (int j = 0; j < 3; j++) {
+            int v = j;
+            gente.add(bicho(scene, DefensaRegistro.PIRATA.get(), borda.add(-j, 0, 0), 0));
+            scene.world().modifyEntity(gente.get(j), e -> ((PirataEntity) e).setVariante(v % 2));
+        }
+        textoMoviendo(scene, "También lanzan piratas por los aires, que bajan en paracaídas. Y con el galeón malherido salta el capitán", util.vector().of(5, 6, 15), i -> {
+            for (int j = 0; j < 3; j++) {
+                int k = i - j * 10;
+                if (k < 0 || k > 50)
+                    continue;
+                Vec3 de = borda.add(-j, 0, 0), q = arco(de, caen.get(j), k / 50.0, 6), v = q.subtract(arco(de, caen.get(j), (k - 1) / 50.0, 6));
+                scene.world().modifyEntity(gente.get(j), e -> {
+                    ((PirataEntity) e).demoVuelo(k < 50);
+                    e.setPos(q);
+                    e.setDeltaMovement(k < 50 ? v : Vec3.ZERO);
+                });
+            }
+        });
+        for (int j = 0; j < 3; j++) {
+            particulas(scene, caen.get(j).add(0, 1, 0), ParticleTypes.CRIT, Vec3.ZERO, 6, 2);
+            scene.idle(5);
+            caer(scene, gente.get(j), caen.get(j));
+        }
+        texto(scene, "Hunde los barcos con cañones pesados, obuses, misiles o tu propio barco de guerra", sitio.add(0, 4, 0), true);
+        hundir(scene, galeon, sitio, 16);
+        clic(scene, util.vector().of(6.5, 2.4, 13), DefensaItems.COFRE_PIRATA.get());
+        texto(scene, "Al hundirse sueltan cofres piratas. El galeón es el que lleva el mejor botín", util.vector().of(6.5, 2, 13), true);
+    }
+
+    private static void guerra(CreateSceneBuilder scene, BlockPos nucleo, int fase, float parte, ColorEquipo color) {
+        scene.world().modifyBlockEntity(nucleo, NucleoGuerraBlockEntity.class, n -> n.demo(fase, parte, color.ordinal()));
+    }
+
+    public static void nucleoGuerra(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.configureBasePlate(0, 0, 11);
+        scene.title("nucleo_guerra", "Guerra de bases");
+        scene.scaleSceneView(0.6f);
+        BlockPos tuyo = util.grid().at(2, 1, 8), suyo = util.grid().at(8, 1, 2);
+        mostrar(scene, util);
+        guerra(scene, tuyo, 0, 1, ColorEquipo.AZUL);
+        guerra(scene, suyo, 0, 1, ColorEquipo.ROJO);
+        Vec3 a = util.vector().topOf(tuyo).add(0, 1, 0), b = util.vector().topOf(suyo).add(0, 1, 0);
+        scene.overlay().showControls(util.vector().topOf(tuyo), Pointing.DOWN, 60).rightClick();
+        texto(scene, "El núcleo de guerra es el corazón de tu equipo. En su pantalla te unes, eliges el color y dejas entrar a tus amigos", a, true);
+        for (ColorEquipo c : new ColorEquipo[] { ColorEquipo.VERDE, ColorEquipo.AMARILLO, ColorEquipo.AZUL }) {
+            guerra(scene, tuyo, 0, 1, c);
+            scene.idle(12);
+        }
+        texto(scene, "Desde ahí retas a otro núcleo que esté a más de 32 bloques, o a la Máquina, que levanta un fuerte enemigo cerca", b, true);
+        guerra(scene, tuyo, 2, 1, ColorEquipo.AZUL);
+        guerra(scene, suyo, 2, 1, ColorEquipo.ROJO);
+        texto(scene, "Al empezar la batalla se enciende su escudo, que para los golpes. La energía lo recarga: 500 FE por punto", a, true);
+        for (int i = 0; i < 4; i++) {
+            int k = i;
+            andanada(scene, DefensaRegistro.OBUS.get(), java.util.List.of(a.add(1.5, 0.5, -1.5)), java.util.List.of(b.add(-0.8, -0.6, 0.8)), 1, 9, 0.8, j -> {
+            });
+            guerra(scene, suyo, 2, i == 0 ? 1 : 1 - i * 0.24f, ColorEquipo.ROJO);
+            scene.world().modifyBlockEntity(suyo, NucleoGuerraBlockEntity.class, n -> n.demoGolpe(k == 0));
+            scene.idle(8);
+        }
+        texto(scene, "Sin escudo, cada golpe le quita vida. Valen los tiros, los explosivos, los vehículos y hasta pegarle con la mano", b, true);
+        guerra(scene, suyo, 3, 0.01f, ColorEquipo.ROJO);
+        particulas(scene, b.add(0, -0.5, 0), ParticleTypes.EXPLOSION, Vec3.ZERO, 6, 5);
+        particulas(scene, b, ParticleTypes.LARGE_SMOKE, new Vec3(0, 0.1, 0), 5, 20);
+        guerra(scene, tuyo, 3, 1, ColorEquipo.AZUL);
+        texto(scene, "Gana quien tira el núcleo del otro antes de 10 minutos. El núcleo vencido no se rompe: vale para la revancha", b, true);
+        guerra(scene, tuyo, 0, 1, ColorEquipo.AZUL);
+        guerra(scene, suyo, 0, 1, ColorEquipo.ROJO);
+        texto(scene, "Quien cae en la batalla reaparece en su núcleo con todo lo que llevaba. Y el fuerte de la Máquina se va al acabar y deja el terreno como estaba", a, true);
     }
 }

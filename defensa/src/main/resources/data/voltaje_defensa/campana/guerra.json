@@ -369,6 +369,186 @@
     }
    ],
    "xp": 200
+  },
+  {
+   "id": "barco",
+   "titulo": "Capitán en el puente",
+   "texto": "Diecinueve bloques de acero con cuatro cañones a proa. Clic derecho en el agua, con sitio de sobra.",
+   "icono": "voltaje_defensa:barco_guerra",
+   "x": 6,
+   "y": 1,
+   "requiere": [
+    "helicoptero"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:barco_guerra"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:obus",
+     "cantidad": 16
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:obus",
+     "cantidad": 32
+    },
+    {
+     "id": "voltaje_defensa:balas",
+     "cantidad": 64
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "piratas",
+   "titulo": "Noche pirata",
+   "texto": "Con el núcleo cerca del mar, clavarle la bandera llama a los piratas para la próxima oleada. También vienen sin que los llames.",
+   "icono": "voltaje_defensa:bandera_pirata",
+   "x": 7.5,
+   "y": 1,
+   "requiere": [
+    "barco"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:bandera_pirata"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:noche_pirata",
+     "texto": "Supera una noche pirata"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:cofre_pirata",
+     "cantidad": 1
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "galeon",
+   "titulo": "Tocado y hundido",
+   "texto": "Seis cañones por banda. Mejor no te quedes de costado, y ojo con el capitán cuando salte.",
+   "icono": "voltaje_defensa:cofre_pirata",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "piratas"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:galeon",
+     "texto": "Hunde el galeón pirata"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:gold_block",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje_defensa:mejora_dano",
+     "cantidad": 2
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "nucleo_guerra",
+   "titulo": "Declaración de guerra",
+   "texto": "El corazón de tu equipo. En su pantalla eliges el color y dejas entrar a tus amigos.",
+   "icono": "voltaje_defensa:nucleo_guerra",
+   "x": 4.5,
+   "y": 2,
+   "requiere": [
+    "base_enemiga"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_defensa:nucleo_guerra"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:balas",
+     "cantidad": 64
+    },
+    {
+     "id": "voltaje_defensa:muro_blindado",
+     "cantidad": 32
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "guerra_maquina",
+   "titulo": "Hombre contra máquina",
+   "texto": "Levanta un fuerte a la vista del tuyo. Tienes un minuto para prepararte y diez para tirar su núcleo.",
+   "icono": "voltaje_defensa:nucleo_enemigo",
+   "x": 6,
+   "y": 2,
+   "requiere": [
+    "nucleo_guerra"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:guerra_maquina",
+     "texto": "Gana una guerra contra la Máquina"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_defensa:chatarra_asedio",
+     "cantidad": 32
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 4
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "guerra_dificil",
+   "titulo": "Desenchufada",
+   "texto": "Más torretas, más guarnición, y a mitad de la batalla sale un Coloso. Ve con blindados.",
+   "icono": "voltaje_defensa:corazon_titan",
+   "x": 7.5,
+   "y": 2,
+   "requiere": [
+    "guerra_maquina"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_defensa:guerra_dificil",
+     "texto": "Gánale en difícil o en pesadilla"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_defensa:mejora_dano",
+     "cantidad": 4
+    }
+   ],
+   "xp": 500
   }
  ]
 }

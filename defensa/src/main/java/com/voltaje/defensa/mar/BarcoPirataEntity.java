@@ -390,6 +390,11 @@ public class BarcoPirataEntity extends Mob implements Enemy, Estela.Barco {
         Danos.particulas(server, ParticleTypes.FLAME, boca, 5, 0.1, 0.05);
     }
 
+    /** Para Ponder: el retroceso de ese cañón. */
+    public void demoTiro(int canon, boolean izquierda) {
+        entityData.set(CANONAZOS, (entityData.get(CANONAZOS) >> 4) + 1 << 4 | canon * 2 + (izquierda ? 1 : 0));
+    }
+
     /** Una andanada por esa banda sin apuntar a nadie, para las fotos y las pruebas. */
     public void demoAndanada(boolean izquierda) {
         if (!(level() instanceof ServerLevel server))

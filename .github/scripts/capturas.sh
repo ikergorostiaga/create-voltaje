@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -69,6 +69,7 @@ case $PARTE in
   piratas) PRIMERA=390; LISTA="$(seq 390 398)" ;;
   # la guerra de bases contra la Máquina, y entre dos núcleos
   guerra) PRIMERA=399; LISTA="$(seq 399 410)" ;;
+  ponder6) PRIMERA=411; LISTA=411 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -343,6 +344,11 @@ for n in $LISTA; do
     xdotool key F5; sleep 0.7; xdotool mousedown 1; sleep 0.3; foto "${N}c"; xdotool mouseup 1; xdotool key F5; sleep 0.7; foto "${N}d"; xdotool key F5; sleep 0.4
   elif [ $n -eq 294 ]; then
     inventario; for k in 0 1 2 3 4 5 6 7 8; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
+  elif [ $n -eq 411 ]; then
+    for k in 0 1 2; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 34); do sleep 1.3; foto "411_ponder${k}_$t"; done
+    done
   elif [ $n -eq 295 ]; then
     for k in 0 1; do
       inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w

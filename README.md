@@ -70,12 +70,19 @@ Create: Voltaje, usa su misma energía y tiene su propia pestaña del creativo.
   disparan plasma, los abductores se llevan a los animales y a quien pillen con su rayo, y sueltan marcianos. Desde la oleada 8
   puede venir la **Nave nodriza**: rómpele los cuatro generadores del escudo y aprovecha cuando abra la compuerta.
 - Con lo que sueltan se hacen el **Fusil de plasma** y tu propio **Platillo**, que vuela, dispara y levanta cosas con el rayo.
+- **Barco de guerra**: 19 bloques de acero para 6 personas. El capitán gobierna, dispara la ametralladora y suelta salvas con los
+  cuatro cañones de proa; el segundo maneja el cañón de popa, y los dos antiaéreos disparan solos.
+- **Noche pirata**: si tu núcleo tiene mar cerca, desde la oleada 4 (o con la **Bandera pirata**) vienen balandras y un galeón que
+  sueltan andanadas y lanzan piratas en paracaídas. Al hundirse dejan **cofres piratas**. El **Trabuco** también es suyo.
+- **Guerra de bases**: con el **Núcleo de guerra** haces equipo con tus amigos, eliges color y retas a otro núcleo, o a la Máquina,
+  que levanta un fuerte cerca y al acabar deja el terreno como estaba. Gana quien tira el núcleo del otro antes de 10 minutos. Si
+  caes, reapareces en el tuyo con todo lo que llevabas.
 - **Radar de base** y **Centro de mando** para verlo y manejarlo todo.
 
 El código está en `defensa/src/main/java/com/voltaje/defensa/`. Las texturas, sonidos y datos se hacen con
-`herramientas/texturas/arte_defensa.py`, `arte_defensa_v2.py` a `arte_defensa_v9.py`, `naves.py`, `iconos_vehiculos.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
+`herramientas/texturas/arte_defensa.py`, `arte_defensa_v2.py` a `arte_defensa_v10.py`, `arte_guerra.py`, `barcos.py`, `naves.py`, `iconos_vehiculos.py`, `gui_defensa.py`, `herramientas/sonidos/sonidos_defensa.py`,
 `herramientas/datos_defensa.py` y `herramientas/ponder/estructuras_defensa.py`; `herramientas/validar_defensa.py` revisa que no
-falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`), y abre el juego para hacer fotos (`.github/escena-defensa`).
+falte nada. GitHub arranca un servidor y prueba las torretas y las oleadas solo (`.github/prueba-defensa`), y abre el juego para hacer fotos (`.github/escena-defensa`, `escena-mar` y `escena-guerra`).
 
 ## Voltaje: Espacio (el tercer mod)
 Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita Create: Voltaje **0.20.2** o más nuevo.

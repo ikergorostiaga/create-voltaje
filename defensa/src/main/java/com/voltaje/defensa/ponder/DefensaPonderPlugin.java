@@ -118,5 +118,12 @@ public class DefensaPonderPlugin implements PonderPlugin {
                 .addStoryBoard("ovnis", DefensaPonderScenes::ovnis);
         h.forComponents(DefensaItems.PLATILLO, DefensaItems.CEREBRO_NODRIZA)
                 .addStoryBoard("platillo", DefensaPonderScenes::platillo);
+        // 0.6.0
+        h.forComponents(DefensaItems.BARCO_GUERRA)
+                .addStoryBoard("barco_guerra", DefensaPonderScenes::barcoGuerra);
+        h.forComponents(DefensaItems.BANDERA_PIRATA, DefensaBlocks.NUCLEO, DefensaItems.COFRE_PIRATA, DefensaItems.TRABUCO)
+                .addStoryBoard("piratas", DefensaPonderScenes::piratas);
+        h.forComponents(DefensaBlocks.NUCLEO_GUERRA)
+                .addStoryBoard("nucleo_guerra", DefensaPonderScenes::nucleoGuerra);
     }
 }

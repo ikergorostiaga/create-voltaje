@@ -462,7 +462,10 @@ public class BarcoGuerraEntity extends VehiculoBlindado implements Estela.Barco 
             alzaAntes[i] = alza[i];
             float centro = getYRot() + descanso(i), quiere = centro, sube = 0, corre = 4;
             LivingEntity quien = i < 2 ? capitan : i == 2 && popa instanceof LivingEntity l ? l : null;
-            if (quien != null) {
+            if (demoMira[i] != null) {
+                quiere = centro + demoMira[i][0];
+                sube = demoMira[i][1];
+            } else if (quien != null) {
                 quiere = quien.getYHeadRot();
                 sube = Mth.clamp(-quien.getXRot(), i == 2 ? -12 : -2, i == 2 ? 70 : 40);
                 corre = i == 2 ? 12 : 5;
@@ -577,6 +580,14 @@ public class BarcoGuerraEntity extends VehiculoBlindado implements Estela.Barco 
     /** Una salva sin nadie al mando, para las pruebas y las fotos. */
     public void demoSalva() {
         salva = SALVA * 3;
+    }
+
+    /** Para Ponder, que no tiene tripulación: hacia dónde miran sus armas (grados desde su sitio) y cuánto suben. */
+    public final float[][] demoMira = new float[5][];
+
+    /** Para Ponder: el retroceso del siguiente cañón de proa. */
+    public void demoTiro() {
+        entityData.set(CANONAZOS, entityData.get(CANONAZOS) + 1);
     }
 
     private void salva(ServerLevel server) {

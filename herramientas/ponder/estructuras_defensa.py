@@ -145,4 +145,34 @@ e10.build('titan', 9, {})
 # ------------------------------------------------------------ 0.5.0
 e10.build('ovnis', 9, {(3, 1, 3): bat('north'), (3, 1, 2): d('transmisor'), (1, 1, 3): d('nucleo_base'), (1, 1, 1): d('torreta_ametralladora')})
 e10.build('platillo', 7, {})
+
+# ------------------------------------------------------------ 0.6.0
+def mar(tierra=lambda x, z: False):
+    b = {}
+    for x in range(21):
+        for z in range(21):
+            b[(x, 0, z)] = ('minecraft:sand',)
+            b[(x, 1, z)] = ('minecraft:grass_block', {'snowy': 'false'}) if tierra(x, z) == 2 else ('minecraft:sand',) if tierra(x, z) else agua
+    return b
+e10.build('barco_guerra', 16, mar(), 21)
+# una isla en la esquina, con su núcleo, sus muros y dos torretas
+def isla(x, z):
+    d = ((x - 3.5) / 7) ** 2 + ((z - 17) / 5) ** 2
+    return 2 if d < 0.72 else 1 if d < 1.15 else 0
+b = mar(isla)
+b[(4, 2, 17)] = d('nucleo_base')
+for x in range(1, 8):
+    if x != 4:
+        b[(x, 2, 14)] = d('muro_blindado')
+        if x % 2: b[(x, 3, 14)] = d('muro_blindado')
+b[(1, 2, 16)] = d('torreta_antiaerea'); b[(7, 2, 17)] = d('canon_pesado')
+e10.build('piratas', 18, b, 21)
+b = {(2, 1, 8): d('nucleo_guerra'), (8, 1, 2): d('nucleo_guerra')}
+for x, z in ((1, 10), (2, 10), (3, 10), (0, 7), (0, 8), (0, 9)):
+    b[(x, 1, z)] = d('muro_blindado')
+for x, z in ((7, 0), (8, 0), (9, 0), (10, 1), (10, 2), (10, 3)):
+    b[(x, 1, z)] = d('muro_blindado')
+b[(0, 1, 10)] = b[(10, 1, 0)] = d('muro_blindado')
+b[(0, 2, 10)] = b[(10, 2, 0)] = d('torreta_ametralladora')
+e10.build('nucleo_guerra', 6, b, 11)
 print('ok', len(os.listdir(SALIDA)))

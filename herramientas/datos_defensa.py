@@ -885,6 +885,25 @@ INGLES = {
         'Left click fires plasma. It needs no ammo: everything comes from its 1,000,000 FE battery',
         'Right click turns on the tractor beam: it lifts animals, monsters and items, and they come with you',
         'It is charged and repaired in the Armored station, like the other vehicles. Sneak and right-click to pick it up']),
+    'barco_guerra': ('The warship', [
+        'Right-click water, with enough room, to launch the warship: it is 19 blocks long and carries 6 people',
+        'The captain steers and shoots: left click for the machine gun, right click for a salvo from the four bow guns',
+        'Each salvo uses 4 shells. Load them with right click, like the bullets. The battery is charged like that of the other vehicles',
+        'The second one handles the stern gun. And both anti-aircraft guns shoot by themselves at anything that flies']),
+    'piratas': ('Pirate night', [
+        'If your base is by the sea, from wave 4 on some special night will be a pirate night',
+        'Or call them yourself: right-click the core with the pirate flag, and in the next wave they will come with their galleon',
+        'The ships circle around your base and fire broadsides: they crack the walls and stun the turrets',
+        'They also launch pirates through the air, who come down with parachutes. And when the galleon is badly hurt, the captain jumps',
+        'Sink the ships with heavy cannons, shells, missiles or your own warship',
+        'When they sink they drop pirate chests. The galleon carries the best loot']),
+    'nucleo_guerra': ('Base war', [
+        "The war core is the heart of your team. On its screen you join, choose the color and let your friends in",
+        'From there you challenge another core more than 32 blocks away, or the Machine, which raises an enemy fort nearby',
+        'When the battle starts its shield turns on and stops the hits. Energy recharges it: 500 FE per point',
+        'Without a shield, every hit takes health. Shots, explosives, vehicles and even hitting it by hand all count',
+        "Whoever takes down the other core within 10 minutes wins. The beaten core does not break: it is ready for a rematch",
+        'Whoever falls in battle comes back at their core with everything they had. And when it ends, the Machine fort leaves and the land stays as it was']),
 }
 java = open(os.path.join(JAVA, 'ponder', 'DefensaPonderScenes.java'), encoding='utf-8').read()
 escenas = re.findall(r'scene\.title\("([a-z0-9_]+)", "([^"]*)"\);(.*?)\n    }\n', java, re.S)
