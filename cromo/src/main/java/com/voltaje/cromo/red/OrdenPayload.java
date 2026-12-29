@@ -26,6 +26,8 @@ public record OrdenPayload(int accion, int a, int b) implements CustomPacketPayl
     public static final int INSTALAR = 0, QUITAR = 1, INTERRUPTOR = 2, CAMUFLAJE = 3, SUPERSALTO = 4, PARED = 5, LEVANTARSE = 6;
     /** Los brazos y el cerebro. ESPECIAL: el clic derecho, con el número de a quién mira (o -1). */
     public static final int AL_AIRE = 7, ESPECIAL = 8, MISILES = 9, LENTO = 10, FURIA = 11, HACKEO = 12;
+    /** El que conduce la moto de neón pulsa (1) o suelta (0) el turbo. */
+    public static final int TURBO = 13;
 
     public static final Type<OrdenPayload> TYPE = new Type<>(VoltajeCromo.rl("orden"));
     public static final StreamCodec<RegistryFriendlyByteBuf, OrdenPayload> STREAM_CODEC = StreamCodec.composite(
@@ -75,6 +77,10 @@ public record OrdenPayload(int accion, int a, int b) implements CustomPacketPayl
                 case LENTO -> Cerebro.acelerar(p);
                 case FURIA -> Cerebro.enfurecer(p);
                 case HACKEO -> Cerebro.hackear(p);
+                case TURBO -> {
+                    if (p.getVehicle() instanceof com.voltaje.cromo.moto.MotoEntity m && m.getControllingPassenger() == p)
+                        m.pedirTurbo(msg.a() == 1);
+                }
                 case LEVANTARSE -> {
                     if (sillon != null)
                         p.stopRiding();

@@ -222,6 +222,28 @@ public final class Armas {
         }
     }
 
+    /** Lo que añade el arma de un monstruo a cada uno de sus golpes. */
+    public static void golpeDeMonstruo(ServerLevel server, LivingEntity e, Entity x) {
+        Puesto a = arma(e);
+        Cuerpo c = Cuerpo.si(e);
+        if (a == null || c == null)
+            return;
+        sacar(e, c);
+        if (a.implante == Implante.CUCHILLAS_MANTIS) {
+            cortar(server, e, x, a.valor(0) * 0.4f);
+            sonar(e, CromoRegistro.SON_CUCHILLAS.get(), 0.8f, 0.8f + e.getRandom().nextFloat() * 0.2f);
+            EfectoPayload.enviar(e, EfectoPayload.CORTE, e.getRandom().nextInt(4));
+        } else if (a.implante == Implante.BRAZOS_GORILA) {
+            if (x instanceof LivingEntity v) {
+                polvo(server, v, 12);
+                v.push(0, 0.25 * (1 - Mth.clamp(v.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0, 1)), 0);
+                v.hurtMarked = true;
+            }
+            sonar(e, CromoRegistro.SON_GORILA.get(), 0.9f, 0.9f);
+            EfectoPayload.enviar(e, EfectoPayload.PUNETAZO, x.getId());
+        }
+    }
+
     private static void cortar(ServerLevel server, LivingEntity e, Entity centro, float dano) {
         for (LivingEntity x : server.getEntitiesOfClass(LivingEntity.class, centro.getBoundingBox().inflate(1.5, 0.5, 1.5), x -> x != centro && vale(e, x)))
             x.hurt(golpe(e), dano);
@@ -494,6 +516,9 @@ public final class Armas {
 
     /** Los que tiene delante, del más centrado al menos. Vale en los dos lados. */
     public static List<LivingEntity> blancos(LivingEntity e, int cuantos) {
+        // un monstruo solo tiene uno: al que persigue
+        if (e instanceof net.minecraft.world.entity.Mob m)
+            return m.getTarget() == null ? List.of() : List.of(m.getTarget());
         Vec3 ojo = e.getEyePosition(), mira = e.getLookAngle();
         List<LivingEntity> l = new ArrayList<>(e.level().getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(48), x -> {
             if (!(x instanceof Enemy) && !(x instanceof net.minecraft.world.entity.Mob m && m.getTarget() == e) && !(x instanceof Player) || !vale(e, x) || Cerebro.hackeado(x))

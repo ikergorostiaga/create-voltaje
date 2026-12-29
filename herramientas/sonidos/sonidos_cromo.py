@@ -329,9 +329,53 @@ def inhibidor():
     return fundido(np.tanh(x), 0.002, 0.4)
 
 
+def pistola_inteligente():
+    """Un disparo de energía: chasquido seco, un silbido que cae y la bobina que se recarga."""
+    t = t_(0.42)
+    n = len(t)
+    x = golpe(t, 0, 150, 26, 1) * 0.9 + fm(2600 * np.exp(-t * 22) + 260, t, 1.5, 3) * np.exp(-t * 13) * 0.8 + paso_alto(ruido(n), 5) * np.exp(-t * 34) * 0.7
+    x += fm(500 + 1500 * t, t, 2, 0.8) * 0.09 * np.clip((t - 0.1) * 20, 0, 1) * np.exp(-desde(t, 0.25) * 18)
+    return fundido(np.tanh(x * 1.2), 0.001, 0.08)
+
+
+def katana():
+    """La estocada: el aire que se parte en dos y el acero que se queda cantando."""
+    t = t_(1.1)
+    x = silba(t, 0, 0.3, 900, 3800, 1.1) * 1.2 + metal(t, 0.12, 4100, 5) * 0.4 + metal(t, 0.13, 5230, 7) * 0.2 + fm(180, t, 2.01, 2) * 0.18 * np.exp(-t * 6)
+    return fundido(np.tanh(x * 1.1), 0.001, 0.3)
+
+
+def moto_arranca():
+    """Se enciende: un golpe grave, los condensadores que suben y el ronroneo."""
+    t = t_(1.5)
+    f = 70 + 260 * (1 - np.exp(-t * 3)) + 60 * np.exp(-((t - 0.5) / 0.15) ** 2)
+    x = golpe(t, 0, 60, 12, 0.6) * 0.7 + fm(f, t, 2, 1.6) * 0.45 * np.clip(t * 6, 0, 1) * np.exp(-desde(t, 0.7) * 2.2) + fm(f * 6, t, 1.5, 0.6) * 0.1 * np.clip(t * 4, 0, 1) * np.exp(-desde(t, 0.6) * 3) + pitido(t, 0.1, 1250, 0.05) * 0.2 + pitido(t, 0.2, 1870, 0.08) * 0.2
+    return fundido(np.tanh(x), 0.002, 0.35)
+
+
+def moto_motor():
+    """El motor en bucle: solo tonos que dan vueltas enteras en dos segundos, para que no se note el corte."""
+    t = t_(2.0)
+    x = np.zeros(len(t))
+    for f, a in ((82, 0.42), (164, 0.3), (246.5, 0.2), (328, 0.16), (656.5, 0.1), (985, 0.06), (1312.5, 0.05), (1970, 0.03)):
+        x += a * np.sin(2 * np.pi * f * t + 0.8 * np.sin(2 * np.pi * 41 * t) + 0.5 * np.sin(2 * np.pi * 3 * t))
+    x *= 1 + 0.16 * np.sin(2 * np.pi * 12.5 * t)
+    return np.tanh(x * 1.3) * 0.75
+
+
+def moto_turbo():
+    """El turbo: una succión y el empujón."""
+    t = t_(1.6)
+    n = len(t)
+    x = paso_alto(paso_bajo(ruido(n), 4), 4) * np.clip(t * 5, 0, 1) ** 2 * np.exp(-desde(t, 0.2) * 2.6) * 1.1 + golpe(t, 0.2, 48, 5, 0.8) * 1.1
+    x += fm(200 + 1100 * (1 - np.exp(-desde(t, 0.15) * 4)), t, 1.5, 2) * 0.32 * np.clip(t * 6, 0, 1) * np.exp(-desde(t, 0.3) * 2.8) + chispa(t, 0.994, 2) * 0.3
+    return fundido(np.tanh(x * 1.1), 0.004, 0.4)
+
+
 NUEVOS = {'cuchillas': (cuchillas, 20), 'cuchillas_salir': (cuchillas_salir, 16), 'gorila': (gorila, 24), 'gorila_suelo': (gorila_suelo, 40), 'latigo': (latigo, 24), 'misil_brazo': (misil_brazo, 32), 'misil_brazo_estalla': (misil_brazo_estalla, 40),
           'camara_lenta': (camara_lenta, 24), 'camara_lenta_fin': (camara_lenta_fin, 24), 'berserker': (berserker, 32), 'hackeo': (hackeo, 16), 'hackeado': (hackeado, 16), 'hackeo_fallo': (hackeo_fallo, 12),
-          'psicosis': (psicosis, 24), 'glitch': (glitch, 12), 'susurro': (susurro, 8), 'inhibidor': (inhibidor, 12)}
+          'psicosis': (psicosis, 24), 'glitch': (glitch, 12), 'susurro': (susurro, 8), 'inhibidor': (inhibidor, 12),
+          'pistola_inteligente': (pistola_inteligente, 32), 'katana': (katana, 24), 'moto_arranca': (moto_arranca, 24), 'moto_motor': (moto_motor, 40), 'moto_turbo': (moto_turbo, 48)}
 LISTA = {'operacion': (operacion, 24), 'implante_encender': (implante_encender, 12), 'implante_apagar': (implante_apagar, 12), 'arranque': (arranque, 20), 'camuflaje': (camuflaje, 16), 'camuflaje_fin': (camuflaje_fin, 16),
          'supersalto': (supersalto, 32), 'caida_titanio': (caida_titanio, 32), 'segundo_corazon': (segundo_corazon, 32), 'golpe_placa': (golpe_placa, 20), 'zoom': (zoom, 8), 'digestor': (digestor, 12), 'inyector': (inyector, 12), **NUEVOS}
 

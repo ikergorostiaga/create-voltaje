@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "VOLTAJE_CROMO_MOTO",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/voltaje/cromo/client/PosesCromo",
+        "field": "MOTO"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "VOLTAJE_CROMO_DETRAS",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/voltaje/cromo/client/PosesCromo",
+        "field": "DETRAS"
+      }
+    }
+  ]
+}

@@ -256,7 +256,9 @@ public final class ArmasCliente {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES)
             return;
         Minecraft mc = Minecraft.getInstance();
-        List<LivingEntity> miras = CromoTeclas.apuntando() ? miras(mc.player) : List.of();
+        boolean misiles = CromoTeclas.apuntando();
+        LivingEntity pistola = misiles ? null : PistolaCliente.blanco(mc);
+        List<LivingEntity> miras = misiles ? miras(mc.player) : pistola == null ? List.of() : List.of(pistola);
         if (TAJOS.isEmpty() && miras.isEmpty())
             return;
         Vec3 cam = event.getCamera().getPosition();
@@ -290,8 +292,8 @@ public final class ArmasCliente {
                 Matrix4f mm = ms.last().pose();
                 for (int i = -1; i <= 1; i += 2)
                     for (int j = -1; j <= 1; j += 2) {
-                        LuzCromo.caja(v2, mm, new AABB(i * r, j * r - g, 0, i * r * 0.45, j * r + g, 0.001), 1, 0.25f, 0.3f, 0.95f);
-                        LuzCromo.caja(v2, mm, new AABB(i * r - g, j * r, 0, i * r + g, j * r * 0.45, 0.001), 1, 0.25f, 0.3f, 0.95f);
+                        LuzCromo.caja(v2, mm, new AABB(i * r, j * r - g, 0, i * r * 0.45, j * r + g, 0.001), 1, misiles ? 0.25f : 0.24f, misiles ? 0.3f : 0.75f, 0.95f);
+                        LuzCromo.caja(v2, mm, new AABB(i * r - g, j * r, 0, i * r + g, j * r * 0.45, 0.001), 1, misiles ? 0.25f : 0.24f, misiles ? 0.3f : 0.75f, 0.95f);
                     }
                 ms.popPose();
             }

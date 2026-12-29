@@ -268,5 +268,50 @@
       }
     ],
     "subtitle": "subtitles.voltaje_cromo.inhibidor"
+  },
+  "pistola_inteligente": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:pistola_inteligente",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.pistola_inteligente"
+  },
+  "katana": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:katana",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.katana"
+  },
+  "moto_arranca": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:moto_arranca",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.moto_arranca"
+  },
+  "moto_motor": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:moto_motor",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.moto_motor"
+  },
+  "moto_turbo": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:moto_turbo",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.moto_turbo"
   }
 }

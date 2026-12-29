@@ -4,10 +4,18 @@ import java.util.function.Supplier;
 
 import com.voltaje.TieneEnergia;
 import com.voltaje.VoltajeComponents;
+import com.voltaje.item.ObjetoConEnergia;
 import com.voltaje.cromo.cuerpo.Calidad;
 import com.voltaje.cromo.cuerpo.Cuerpo;
 import com.voltaje.cromo.cuerpo.MicroMisilEntity;
+import com.voltaje.cromo.arma.BalaEntity;
+import com.voltaje.cromo.gente.CiberpsicopataEntity;
+import com.voltaje.cromo.gente.CirujanoEntity;
+import com.voltaje.cromo.gente.Cromado;
+import com.voltaje.cromo.gente.JefeBandaEntity;
+import com.voltaje.cromo.gente.PandilleroEntity;
 import com.voltaje.cromo.gente.VoluntarioEntity;
+import com.voltaje.cromo.moto.MotoEntity;
 import com.voltaje.cromo.sillon.AsientoSillonEntity;
 import com.voltaje.cromo.sillon.SillonBlock;
 
@@ -16,6 +24,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -52,6 +62,24 @@ public class CromoRegistro {
     public static final DeferredHolder<EntityType<?>, EntityType<MicroMisilEntity>> MICROMISIL = ENTIDADES.register("micromisil",
             () -> EntityType.Builder.<MicroMisilEntity>of(MicroMisilEntity::new, MobCategory.MISC).sized(0.2f, 0.2f).clientTrackingRange(8).updateInterval(2).fireImmune().build("micromisil"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<CiberpsicopataEntity>> CIBERPSICOPATA = ENTIDADES.register("ciberpsicopata",
+            () -> EntityType.Builder.<CiberpsicopataEntity>of(CiberpsicopataEntity::new, MobCategory.MONSTER).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("ciberpsicopata"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PandilleroEntity>> PANDILLERO = ENTIDADES.register("pandillero",
+            () -> EntityType.Builder.<PandilleroEntity>of(PandilleroEntity::new, MobCategory.MONSTER).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("pandillero"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<JefeBandaEntity>> JEFE_BANDA = ENTIDADES.register("jefe_banda",
+            () -> EntityType.Builder.<JefeBandaEntity>of(JefeBandaEntity::new, MobCategory.MONSTER).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("jefe_banda"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CirujanoEntity>> CIRUJANO = ENTIDADES.register("cirujano",
+            () -> EntityType.Builder.<CirujanoEntity>of(CirujanoEntity::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("cirujano"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BalaEntity>> BALA = ENTIDADES.register("bala_inteligente",
+            () -> EntityType.Builder.<BalaEntity>of(BalaEntity::new, MobCategory.MISC).sized(0.15f, 0.15f).clientTrackingRange(6).updateInterval(1).fireImmune().noSave().build("bala_inteligente"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MotoEntity>> MOTO = ENTIDADES.register("moto_neon",
+            () -> EntityType.Builder.<MotoEntity>of(MotoEntity::new, MobCategory.MISC).sized(1, 1.05f).clientTrackingRange(10).updateInterval(2).fireImmune().build("moto_neon"));
+
     // ---------------------------------------------------------------- sonidos
 
     public static final Supplier<SoundEvent> SON_OPERACION = sonido("operacion");
@@ -84,6 +112,11 @@ public class CromoRegistro {
     public static final Supplier<SoundEvent> SON_GLITCH = sonido("glitch");
     public static final Supplier<SoundEvent> SON_SUSURRO = sonido("susurro");
     public static final Supplier<SoundEvent> SON_INHIBIDOR = sonido("inhibidor");
+    public static final Supplier<SoundEvent> SON_PISTOLA = sonido("pistola_inteligente");
+    public static final Supplier<SoundEvent> SON_KATANA = sonido("katana");
+    public static final Supplier<SoundEvent> SON_MOTO_ARRANCA = sonido("moto_arranca");
+    public static final Supplier<SoundEvent> SON_MOTO_MOTOR = sonido("moto_motor");
+    public static final Supplier<SoundEvent> SON_MOTO_TURBO = sonido("moto_turbo");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre, () -> SoundEvent.createVariableRangeEvent(VoltajeCromo.rl(nombre)));
@@ -97,7 +130,13 @@ public class CromoRegistro {
         COMPONENTES.register(bus);
         PEGADOS.register(bus);
         bus.addListener(CromoRegistro::capacidades);
-        bus.addListener((EntityAttributeCreationEvent e) -> e.put(VOLUNTARIO.get(), VoluntarioEntity.atributos().build()));
+        bus.addListener((EntityAttributeCreationEvent e) -> {
+            e.put(VOLUNTARIO.get(), VoluntarioEntity.atributos().build());
+            e.put(CIBERPSICOPATA.get(), Cromado.atributos(170, 0.31, 9).add(Attributes.ARMOR, 6).add(Attributes.KNOCKBACK_RESISTANCE, 0.5).build());
+            e.put(PANDILLERO.get(), Cromado.atributos(28, 0.3, 4).add(Attributes.ARMOR, 3).build());
+            e.put(JEFE_BANDA.get(), Cromado.atributos(240, 0.3, 11).add(Attributes.ARMOR, 8).add(Attributes.KNOCKBACK_RESISTANCE, 0.7).add(Attributes.SCALE, 1.15).build());
+            e.put(CIRUJANO.get(), CirujanoEntity.atributos().build());
+        });
     }
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {
@@ -116,7 +155,15 @@ public class CromoRegistro {
             Cuerpo c = Cuerpo.si(p);
             return c == null || c.vacio() ? null : c.enchufe();
         });
+        // la moto se carga en el poste de carga
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, MOTO.get(), (m, lado) -> m);
+        objeto(event, CromoItems.PISTOLA.get());
+        objeto(event, CromoItems.MOTO.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
                 CromoItems.INYECTOR.get().getCapacidad(), CromoItems.INYECTOR.get().getMaxTransferencia(), 0), CromoItems.INYECTOR.get());
+    }
+
+    private static <T extends Item & ObjetoConEnergia> void objeto(RegisterCapabilitiesEvent event, T i) {
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(), i.getCapacidad(), i.getMaxTransferencia(), 0), i);
     }
 }

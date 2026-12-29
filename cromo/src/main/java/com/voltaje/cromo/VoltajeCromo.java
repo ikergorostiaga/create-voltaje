@@ -41,6 +41,11 @@ public class VoltajeCromo {
                         output.accept(CromoItems.INYECTOR.asStack());
                         output.accept(CromoItems.inyectorLleno());
                         output.accept(CromoItems.INHIBIDOR.asStack());
+                        output.accept(CromoItems.motoLlena());
+                        output.accept(CromoItems.pistolaLlena());
+                        output.accept(CromoItems.KATANA.asStack());
+                        output.accept(CromoItems.CONTACTO.asStack());
+                        output.accept(CromoItems.CONTRATO.asStack());
                         // cada implante, en sus tres calidades
                         for (Implante i : Implante.values())
                             for (Calidad c : Calidad.values())

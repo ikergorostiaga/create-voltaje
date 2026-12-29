@@ -3,7 +3,10 @@ package com.voltaje.cromo.client;
 import com.voltaje.cromo.CromoItems;
 import com.voltaje.cromo.CromoRegistro;
 import com.voltaje.cromo.VoltajeCromo;
+import com.voltaje.cromo.gente.Cromado;
 import com.voltaje.cromo.item.ImplanteItem;
+import com.voltaje.cromo.moto.MotoEntity;
+import com.voltaje.cromo.moto.MotoItem;
 import com.voltaje.cromo.ponder.CromoPonderPlugin;
 
 import net.createmod.ponder.foundation.PonderIndex;
@@ -23,6 +26,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 /** Lo que se apunta al arrancar el juego: dibujos, teclas y lo que sale en pantalla. */
@@ -41,7 +45,13 @@ public final class CromoClient {
     public static void entidades(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(CromoRegistro.ASIENTO.get(), NoopRenderer::new);
         event.registerEntityRenderer(CromoRegistro.MICROMISIL.get(), MicroMisilRenderer::new);
-        event.registerEntityRenderer(CromoRegistro.VOLUNTARIO.get(), c -> new GenteRenderer<>(c, "voluntario"));
+        event.registerEntityRenderer(CromoRegistro.VOLUNTARIO.get(), c -> new GenteRenderer<>(c, e -> "voluntario"));
+        event.registerEntityRenderer(CromoRegistro.CIBERPSICOPATA.get(), c -> new GenteRenderer<>(c, Cromado::piel));
+        event.registerEntityRenderer(CromoRegistro.PANDILLERO.get(), c -> new GenteRenderer<>(c, Cromado::piel));
+        event.registerEntityRenderer(CromoRegistro.JEFE_BANDA.get(), c -> new GenteRenderer<>(c, Cromado::piel));
+        event.registerEntityRenderer(CromoRegistro.CIRUJANO.get(), c -> new GenteRenderer<>(c, e -> "cirujano"));
+        event.registerEntityRenderer(CromoRegistro.BALA.get(), BalaRenderer::new);
+        event.registerEntityRenderer(CromoRegistro.MOTO.get(), MotoRenderer::new);
     }
 
     @SubscribeEvent
@@ -82,6 +92,12 @@ public final class CromoClient {
     public static void pantalla(RegisterGuiLayersEvent event) {
         event.registerBelow(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("vista"), CromoHud::vista);
         event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("cuerpo"), CromoHud::cuerpo);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("moto"), MotoCliente::dibujar);
+    }
+
+    @SubscribeEvent
+    public static void manos(RegisterClientExtensionsEvent event) {
+        event.registerItem(new PistolaCliente(), CromoItems.PISTOLA.get());
     }
 
     /** La marca de cada implante, del color de su calidad. */
@@ -89,5 +105,7 @@ public final class CromoClient {
     public static void colores(RegisterColorHandlersEvent.Item event) {
         event.register((s, capa) -> capa == 1 ? 0xFF000000 | ImplanteItem.calidad(s).color : -1,
                 CromoItems.IMPLANTES.values().stream().map(i -> (ItemLike) i.get()).toArray(ItemLike[]::new));
+        // los neones de la moto guardada, de su color
+        event.register((s, capa) -> capa == 1 ? 0xFF000000 | MotoEntity.neon(MotoItem.color(s)) : capa == 2 ? 0xFF000000 | MotoEntity.pintura(MotoItem.color(s)) : -1, CromoItems.MOTO.get());
     }
 }

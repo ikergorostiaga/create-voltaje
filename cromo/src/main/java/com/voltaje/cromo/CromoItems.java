@@ -4,11 +4,16 @@ import java.util.EnumMap;
 import java.util.Map;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
+import com.voltaje.cromo.arma.KatanaItem;
+import com.voltaje.cromo.arma.PistolaItem;
 import com.voltaje.cromo.cuerpo.Implante;
+import com.voltaje.cromo.item.ContactoItem;
+import com.voltaje.cromo.item.ContratoItem;
 import com.voltaje.cromo.item.FirmwareItem;
 import com.voltaje.cromo.item.ImplanteItem;
 import com.voltaje.cromo.item.InhibidorItem;
 import com.voltaje.cromo.item.InyectorItem;
+import com.voltaje.cromo.moto.MotoItem;
 import com.voltaje.item.ObjetoConEnergia;
 
 import net.minecraft.world.item.Item;
@@ -30,6 +35,13 @@ public class CromoItems {
     /** Lo que calma la ciberpsicosis un rato. */
     public static final ItemEntry<InhibidorItem> INHIBIDOR = VoltajeCromo.REGISTRATE.item("inhibidor", InhibidorItem::new).register();
 
+    public static final ItemEntry<MotoItem> MOTO = VoltajeCromo.REGISTRATE.item("moto_neon", MotoItem::new).register();
+    public static final ItemEntry<PistolaItem> PISTOLA = VoltajeCromo.REGISTRATE.item("pistola_inteligente", PistolaItem::new).register();
+    public static final ItemEntry<KatanaItem> KATANA = VoltajeCromo.REGISTRATE.item("katana_neon", KatanaItem::new).register();
+    /** Dónde están la clínica y las guaridas, y el encargo que trae a un ciberpsicópata. */
+    public static final ItemEntry<ContactoItem> CONTACTO = VoltajeCromo.REGISTRATE.item("contacto", ContactoItem::new).register();
+    public static final ItemEntry<ContratoItem> CONTRATO = VoltajeCromo.REGISTRATE.item("contrato", ContratoItem::new).register();
+
     public static final ItemEntry<Item> LINGOTE_CROMO = pieza("lingote_cromo");
     public static final ItemEntry<Item> PLACA_CROMO = pieza("placa_cromo");
     /** El esqueleto de metal del que sale cualquier implante. */
@@ -45,10 +57,22 @@ public class CromoItems {
         return VoltajeCromo.REGISTRATE.item(nombre, Item::new).register();
     }
 
-    public static ItemStack inyectorLleno() {
-        ItemStack s = INYECTOR.asStack();
-        ObjetoConEnergia.setEnergia(s, INYECTOR.get().getCapacidad());
+    private static <T extends Item & ObjetoConEnergia> ItemStack lleno(T i) {
+        ItemStack s = new ItemStack(i);
+        ObjetoConEnergia.setEnergia(s, i.getCapacidad());
         return s;
+    }
+
+    public static ItemStack inyectorLleno() {
+        return lleno(INYECTOR.get());
+    }
+
+    public static ItemStack pistolaLlena() {
+        return lleno(PISTOLA.get());
+    }
+
+    public static ItemStack motoLlena() {
+        return lleno(MOTO.get());
     }
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */
