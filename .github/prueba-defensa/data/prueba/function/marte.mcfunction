@@ -1,6 +1,13 @@
 # --- Voltaje: Espacio 0.4: Marte y el cohete de carga, que va solo de la Tierra a Marte y vuelve
-execute in voltaje_espacio:marte positioned 40 0 40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_marciano run say OK el suelo de Marte es rojo
-execute in voltaje_espacio:marte positioned 40 0 40 positioned over motion_blocking unless block ~ ~-1 ~ #voltaje_espacio:suelo_marciano run say FALLO el suelo de Marte es rojo
+scoreboard players set #rojo prueba 0
+execute in voltaje_espacio:marte positioned 40 0 40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_marciano run scoreboard players add #rojo prueba 1
+execute in voltaje_espacio:marte positioned -40 0 40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_marciano run scoreboard players add #rojo prueba 1
+execute in voltaje_espacio:marte positioned 40 0 -40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_marciano run scoreboard players add #rojo prueba 1
+execute in voltaje_espacio:marte positioned -40 0 -40 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_marciano run scoreboard players add #rojo prueba 1
+execute in voltaje_espacio:marte positioned 0 0 0 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_marciano run scoreboard players add #rojo prueba 1
+execute in voltaje_espacio:marte positioned 20 0 -10 positioned over motion_blocking if block ~ ~-1 ~ #voltaje_espacio:suelo_marciano run scoreboard players add #rojo prueba 1
+execute if score #rojo prueba matches 1.. run say OK el suelo de Marte es rojo
+execute unless score #rojo prueba matches 1.. run say FALLO el suelo de Marte es rojo
 execute in voltaje_espacio:marte if block 40 0 40 bedrock run say OK Marte tiene fondo
 execute in voltaje_espacio:marte unless block 40 0 40 bedrock run say FALLO Marte tiene fondo
 execute in voltaje_espacio:marte if biome 40 60 40 #voltaje_espacio:has_structure/sonda_marciana run say OK Marte tiene sus biomas

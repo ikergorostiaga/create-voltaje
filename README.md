@@ -170,6 +170,33 @@ Otro `.jar` aparte (`voltaje_espacio-….jar`), con su propia pestaña. Necesita
 - Para operadores: `/voltaje_espacio meteoritos` empieza una lluvia y `/voltaje_espacio tormenta` una tormenta en Marte;
   `/voltaje_espacio leviatan x y z` hace sonar una baliza sin gastar cristal.
 
+## Voltaje: Cromo (el cuarto mod)
+
+Implantes al estilo cyberpunk: te cambias trozos del cuerpo por otros de metal. Necesita Voltaje y Create. Todo lo suyo está en su propia pestaña del creativo.
+
+- **Cromo:** dos lingotes de acero y un cuarzo en una mezcladora de Create con calor. Prensado sale la placa, y de ahí el chasis de los implantes.
+- **Sillón de operaciones:** dos bloques, 500.000 FE dentro y 10.000 por operación. Clic derecho para tumbarte: se abre tu cuerpo con sus diez huecos. Eliges un implante de tu inventario y los dos brazos robot te lo ponen. Tumbado, además, se llena la batería de tu cuerpo.
+- **La batería del cuerpo:** 25.000 FE, y muchos más con la Columna de baterías. Se recarga en el sillón, al lado de un Poste de carga o con el Inyector de energía.
+- **Teclas:** K, tu cuerpo (para mirar y apagar implantes). Z, el zoom del Ojo táctico. V, el camuflaje. Se cambian en Opciones > Controles.
+- **Calidades:** todos se fabrican comunes. En una mesa de herrería, con un Firmware raro (y luego uno legendario) y una placa de cromo, suben de calidad.
+- Los implantes se ven en tu cuerpo en 3D, no ocupan los huecos de la armadura y no se pierden al morir.
+
+| Implante | Hueco | Qué hace (común / raro / legendario) |
+|---|---|---|
+| Ojo nocturno | Ojo | Visión nocturna. El raro quita la ceguera, y el legendario también la oscuridad del warden |
+| Ojo táctico | Ojo | Zoom x4 / x8 / x16, y ves monstruos y cofres a través de las paredes a 24 / 40 / 64 bloques |
+| Pulmones sintéticos | Pulmones | Respiras bajo el agua y donde no hay aire, como en la Luna |
+| Segundo corazón | Corazón | Si mueres, revives ahí mismo con el 30 / 60 / 100 % de la vida. Se recarga en 10 / 7 / 4 minutos |
+| Digestor automático | Estómago | Come solo de tu inventario, empezando por lo peor |
+| Nanobots | Sangre | Te curan medio corazón cada 4 / 2,5 / 1,25 segundos |
+| Piel blindada | Piel | Armadura +4 / +7 / +10, y te empujan menos |
+| Camuflaje óptico | Piel | Invisible 6 / 10 / 15 segundos: los monstruos te pierden de vista |
+| Columna de baterías | Columna | 100.000 / 250.000 / 600.000 FE, y se recarga un poco al andar |
+| Piernas de resorte | Piernas | Saltas 1 / 2 / 3 bloques más |
+| Piernas de titanio | Piernas | Supersalto de 8 / 13 / 20 bloques, no te haces daño al caer y corres por las paredes |
+
+Para operadores: `/voltaje_cromo poner <quién> <implante> [comun|raro|legendario]`, `quitar`, `energia` y `camuflar`.
+
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").
 2. **IntelliJ IDEA Community**: https://www.jetbrains.com/idea/download

@@ -392,7 +392,7 @@ public class PantallaCuerpo extends Screen {
 
     private void baterias(GuiGraphics g, Cuerpo c) {
         int cap = c.capacidad();
-        pequeno(g, "Batería del cuerpo", x0 + 11, y0 + 177, GRIS);
+        pequeno(g, "Batería", x0 + 11, y0 + 177, GRIS);
         String s = cap == 0 ? "sin implantes" : Implante.miles(c.energia()) + " / " + Implante.miles(cap) + " FE";
         pequeno(g, s, x0 + 158 - Math.round(font.width(s) * 0.75f), y0 + 177, CLARO);
         barra(g, x0 + 11, y0 + 184, 147, cap == 0 ? 0 : c.energia() / (float) cap, c.energia() < cap / 5 ? 0xFFFF4A5A : CIAN);
@@ -403,7 +403,7 @@ public class PantallaCuerpo extends Screen {
             pequeno(g, s, x0 + 158 - Math.round(font.width(s) * 0.75f), y0 + 193, CLARO);
             barra(g, x0 + 11, y0 + 200, 147, e.fe() / (float) SillonBlockEntity.CAPACIDAD, ROSA);
         } else
-            pequeno(g, "Se recarga en el sillón, con un inyector", x0 + 11, y0 + 194, GRIS);
+            pequeno(g, "Recarga: sillón o inyector", x0 + 11, y0 + 194, GRIS);
     }
 
     private void pequeno(GuiGraphics g, String s, int x, int y, int color) {

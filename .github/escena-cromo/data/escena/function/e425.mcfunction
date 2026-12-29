@@ -1,3 +1,4 @@
+gamemode survival @a
 clear @a
 tp @a 0.5 -60 20.5 facing 0.5 -60.62 50
 item replace entity @a hotbar.0 with voltaje_cromo:sillon_operaciones

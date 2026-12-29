@@ -427,7 +427,7 @@ capitulo('voltaje_espacio', 'cinturon', 97, 'El borde del mapa', 'e.nave_minera'
 
 capitulo('voltaje_cromo', 'cromo', 42, 'Carne y cromo', 'k.ojo_tactico', 'FF3CBE',
          'Cámbiate trozos del cuerpo por otros mejores. Los implantes no ocupan los huecos de la armadura.', [
-    m('cromo', 'Como un espejo', 'k.lingote_cromo', 0, 0, 'bateria', [('k.lingote_cromo', 4)], [('v.lingote_acero', 8), ('m.quartz', 8)], 40,
+    m('cromo', 'Como un espejo', 'k.lingote_cromo', 0, 0, 'voltaje:bateria', [('k.lingote_cromo', 4)], [('v.lingote_acero', 8), ('m.quartz', 8)], 40,
       'Acero y cuarzo en una mezcladora de Create, con un quemador de blaze debajo.'),
     m('sillon', 'Quirófano', 'k.sillon_operaciones', 1.5, 0, 'cromo', [('poner', 'k.sillon_operaciones')], [('k.chip_neural', 2), ('k.chasis_implante', 1)], 80,
       'Ocupa dos bloques. Dale energía por un cable, y clic derecho para tumbarte.', True),

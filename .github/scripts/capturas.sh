@@ -368,9 +368,9 @@ for n in $LISTA; do
   elif [ $n -eq 419 ]; then
     xdotool key F5; sleep 0.6; foto "$N"; xdotool key v; rafaga 10 0.25; xdotool key F5; sleep 0.6; foto "${N}b"; xdotool key F5; sleep 0.6; foto "${N}c"
   elif [ $n -eq 420 ]; then
-    xdotool key F5; sleep 0.5; xdotool keydown shift; sleep 0.7; foto "$N"; sleep 0.8; foto "${N}b"; xdotool key space; rafaga 22 0.12; xdotool keyup shift; rafaga2 6 0.15; xdotool key F5; sleep 0.3; xdotool key F5
+    xdotool key F5; sleep 0.5; xdotool keydown shift; sleep 0.7; foto "$N"; sleep 0.8; foto "${N}b"; xdotool keydown space; sleep 0.25; xdotool keyup space; rafaga 14 0.08; xdotool keyup shift; xdotool key F5; sleep 0.3; xdotool key F5
   elif [ $n -eq 421 ]; then
-    xdotool key F5; sleep 0.5; xdotool keydown Control_L; xdotool keydown w; sleep 0.5; xdotool keydown space; sleep 0.1; xdotool keyup space; rafaga 20 0.15; xdotool keyup w; xdotool keyup Control_L; xdotool key F5; sleep 0.3; xdotool key F5
+    xdotool key F5; sleep 0.5; xdotool keydown Control_L; xdotool keydown w; sleep 0.5; xdotool keydown space; sleep 0.1; xdotool keyup space; rafaga 10 0.05; xdotool keyup w; xdotool keyup Control_L; xdotool key F5; sleep 0.3; xdotool key F5
   elif [ $n -eq 422 ]; then
     inventario; for k in 0 1 2 3 4 5 6 7 8; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
   elif [ $n -eq 423 ]; then
