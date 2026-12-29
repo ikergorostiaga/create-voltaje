@@ -133,7 +133,7 @@ public class ArmaItem extends Item {
                 dados.merge(e, tipo.dano * k * (cabeza ? 1.6f : 1), Float::sum);
             } else if (b.getType() != HitResult.Type.MISS) {
                 BlockState st = server.getBlockState(BlockPos.containing(b.getBlockPos().getCenter()));
-                Danos.enBloque(server, fin, d, tipo.dano);
+                Danos.enBloque(server, fin, d, tipo.dano, p.getUUID());
                 server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), fin.x, fin.y, fin.z, 3, 0.03, 0.03, 0.03, 0.05);
             }
             fines.add(fin);

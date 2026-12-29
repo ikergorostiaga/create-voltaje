@@ -7,4 +7,4 @@ setblock 0 -60 0 air
 fill -75 -60 25 0 -57 95 air
 fill 1 -60 25 75 -57 95 air
 kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
-schedule function prueba:gusano 2s
+schedule function prueba:ocho 2s

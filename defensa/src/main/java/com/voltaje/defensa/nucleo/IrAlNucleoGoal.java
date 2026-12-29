@@ -32,8 +32,8 @@ public class IrAlNucleoGoal extends Goal {
         return (t == null || !t.isAlive()) && nucleoBE() != null;
     }
 
-    private NucleoBlockEntity nucleoBE() {
-        return mob.level().isLoaded(nucleo) && mob.level().getBlockEntity(nucleo) instanceof NucleoBlockEntity n && n.enCurso() ? n : null;
+    private Asediable nucleoBE() {
+        return mob.level().isLoaded(nucleo) && mob.level().getBlockEntity(nucleo) instanceof Asediable n && n.enCurso() ? n : null;
     }
 
     @Override
@@ -55,7 +55,7 @@ public class IrAlNucleoGoal extends Goal {
 
     @Override
     public void tick() {
-        NucleoBlockEntity n = nucleoBE();
+        Asediable n = nucleoBE();
         if (n == null)
             return;
         Vec3 c = nucleo.getCenter();

@@ -43,7 +43,7 @@ NUEVAS3 = ['torreta_tren', 'cuartel_robots', 'silo_misiles', 'carcasa_silo', 'co
 BUNKER = ['cristal_blindado', 'aspillera', 'rejilla_blindada', 'trampilla_blindada']
 GRANADAS = ['granada_explosiva', 'granada_congelante', 'granada_electrica', 'granada_gravedad']
 MAQUINAS = ['nucleo_base', 'radar_base', 'centro_mando', 'fabrica_municion', 'hangar_dron', 'senuelo', 'poste_energia', 'pinchos_electricos', 'base_canon'] + TORRETAS + NUEVAS
-NUEVAS4 = ['boton_panico', 'suelo_falso', 'prensa_trampa', 'puente_levadizo', 'torreta_enemiga', 'transmisor']
+NUEVAS4 = ['boton_panico', 'suelo_falso', 'prensa_trampa', 'puente_levadizo', 'torreta_enemiga', 'transmisor', 'nucleo_guerra']
 NORMALES = MAQUINAS + NUEVAS4 + ['muro_blindado', 'alambrada_electrica', 'porton_blindado'] + MINAS + NUEVAS3 + BUNKER
 SOBREVIVE = [{'condition': 'minecraft:survives_explosion'}]
 
@@ -258,6 +258,7 @@ forma('platillo', ['AGA', 'NCN', 'ABA'], {'A': ALE, 'G': f'{MOD}:cristal_blindad
 # 0.6.0
 forma('barco_guerra', ['GTG', 'AXA', 'ABA'], {'G': f'{MOD}:canon_pesado', 'T': f'{MOD}:torreta_antiaerea', 'A': 'voltaje:bloque_acero', 'X': 'create:propeller', 'B': 'voltaje:bateria_litio'}, 'equipment')
 
+forma('nucleo_guerra', ['DND', 'AXA', 'BAB'], {'D': 'minecraft:diamond', 'N': f'{MOD}:nucleo_base', 'A': BAT, 'X': PREC, 'B': 'voltaje:bloque_acero'})
 forma('bandera_pirata', ['SBB', 'SHB', 'S  '], {'S': 'minecraft:stick', 'B': 'minecraft:black_wool', 'H': 'minecraft:bone_block'}, 'misc')
 forma('trabuco', ['AAO', 'TXG', ' T '], {'A': ACE, 'O': 'minecraft:gold_ingot', 'T': '#minecraft:planks', 'X': 'minecraft:flint_and_steel', 'G': POL}, 'equipment')
 
@@ -380,6 +381,14 @@ LOGROS = [
      ('Hunde un galeón pirata', 'Sink a pirate galleon'), None),
     ('trabuco', 'noche_pirata', 'trabuco', 'task', ('Pólvora vieja', 'Old Gunpowder'),
      ('Consigue un trabuco', 'Get a blunderbuss'), ['trabuco']),
+    ('nucleo_guerra', 'root', 'nucleo_guerra', 'task', ('Declaración de guerra', 'Declaration of War'),
+     ('Fabrica un núcleo de guerra', 'Craft a war core'), ['nucleo_guerra']),
+    ('guerra_maquina', 'nucleo_guerra', 'torreta_enemiga', 'goal', ('Hombre contra máquina', 'Man Versus Machine'),
+     ('Gana una guerra de bases contra la Máquina', 'Win a base war against the Machine'), None),
+    ('guerra_dificil', 'guerra_maquina', 'corazon_titan', 'challenge', ('Desenchufada', 'Unplugged'),
+     ('Gana a la Máquina en difícil o en pesadilla', 'Beat the Machine on hard or nightmare'), None),
+    ('guerra_rival', 'nucleo_guerra', 'nucleo_guerra', 'challenge', ('Vecinos ruidosos', 'Noisy Neighbours'),
+     ('Gana una guerra de bases contra otros jugadores', 'Win a base war against other players'), None),
 ]
 
 
@@ -640,6 +649,8 @@ NOMBRES = {
     'subtitles.pirata': ('Un pirata gruñe', 'Pirate growls'),
     'subtitles.campana': ("Suena la campana de un barco", "Ship's bell rings"),
     'subtitles.hundirse': ('Un barco se hunde', 'Ship sinks'),
+    'block.nucleo_guerra': ('Núcleo de guerra', 'War Core'),
+    'subtitles.escudo_guerra': ('Un escudo para un golpe', 'Shield absorbs a hit'),
     'subtitles.guerra': ('Suenan trompetas de guerra', 'War horns sound'),
     'death.attack.disparo': ('%1$s recibió un disparo', '%1$s was shot'),
     'death.attack.disparo.player': ('%1$s recibió un disparo de %2$s', '%1$s was shot by %2$s'),

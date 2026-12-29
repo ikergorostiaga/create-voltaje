@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "DND",
+    "AXA",
+    "BAB"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "N": {
+      "item": "voltaje_defensa:nucleo_base"
+    },
+    "A": {
+      "item": "voltaje:bateria"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    },
+    "B": {
+      "item": "voltaje:bloque_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:nucleo_guerra",
+    "count": 1
+  }
+}

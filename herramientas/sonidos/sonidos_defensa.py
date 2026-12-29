@@ -854,6 +854,15 @@ def guerra():
     return fundido(np.tanh(_eco(x, (0.21, 0.24), (0.43, 0.14)) * 0.8), 0.005, 0.8)
 
 
+def escudo_guerra():
+    """Un golpe contra un campo de energía: un pum corto y un tintineo que tiembla."""
+    t = t_(0.7)
+    x = np.sin(2 * np.pi * (90 * t + 3 * (1 - np.exp(-t * 28)))) * np.exp(-t * 16) * 0.9 + paso_bajo(ruido(len(t)), 5) * np.exp(-t * 45) * 0.5
+    for f, g, k in ((620, 0.5, 7), (931, 0.36, 9), (1493, 0.24, 12), (2210, 0.13, 15)):
+        x += np.sin(2 * np.pi * f * t + 2.2 * np.sin(2 * np.pi * 37 * t)) * np.exp(-t * k) * g
+    return fundido(np.tanh(_eco(x, (0.07, 0.3), (0.15, 0.16)) * 0.9), 0.003, 0.2)
+
+
 LISTA = {'ametralladora': (ametralladora, 40), 'criogenica': (criogenica, 24), 'lanzallamas': (lanzallamas, 24), 'mortero': (mortero, 64),
          'misil': (misil, 64), 'cuerno_oleada': (cuerno_oleada, 96), 'nucleo_golpe': (nucleo_golpe, 48), 'calambre': (calambre, 20),
          'mina_humo': (mina_humo, 24),
@@ -875,7 +884,7 @@ LISTA = {'ametralladora': (ametralladora, 40), 'criogenica': (criogenica, 24), '
          'abducido': (abducido, 48), 'marciano': (marciano, 24), 'nave_nodriza': (nave_nodriza, 200), 'nodriza_rayo': (nodriza_rayo, 160), 'transmisor': (transmisor, 64),
          # 0.6.0
          'barco': (barco, 56), 'bocina': (bocina, 240), 'canon_pirata': (canon_pirata, 140), 'trabuco': (trabuco, 72), 'pirata': (pirata, 24), 'campana': (campana, 160),
-         'hundirse': (hundirse, 96), 'guerra': (guerra, 200)}
+         'hundirse': (hundirse, 96), 'guerra': (guerra, 200), 'escudo_guerra': (escudo_guerra, 64)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

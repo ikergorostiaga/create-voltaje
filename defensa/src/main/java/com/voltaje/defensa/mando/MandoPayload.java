@@ -5,6 +5,7 @@ import com.voltaje.defensa.arma.ArmaPayload;
 import com.voltaje.defensa.arma.ImpactoPayload;
 import com.voltaje.defensa.arma.OndaPayload;
 import com.voltaje.defensa.arma.TiroPayload;
+import com.voltaje.defensa.guerra.NucleoGuerraBlockEntity;
 import com.voltaje.defensa.mar.BocinaPayload;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
 import com.voltaje.defensa.ovni.TransmisorBlockEntity;
@@ -66,6 +67,8 @@ public record MandoPayload(BlockPos pos, BlockPos torreta, int accion) implement
                 c.orden(msg.torreta().equals(msg.pos()) ? null : msg.torreta(), msg.accion());
             else if (be instanceof SiloBlockEntity s)
                 s.orden(sp, msg.torreta(), msg.accion());
+            else if (be instanceof NucleoGuerraBlockEntity g)
+                g.boton(sp, msg.torreta(), msg.accion());
             else if (be instanceof TransmisorBlockEntity t)
                 t.boton(sp);
         });

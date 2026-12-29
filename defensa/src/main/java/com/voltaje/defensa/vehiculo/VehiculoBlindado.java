@@ -530,7 +530,7 @@ public abstract class VehiculoBlindado extends Entity {
             server.sendParticles(ParticleTypes.CRIT, c.x, c.y, c.z, 4, 0.15, 0.2, 0.15, 0.1);
         } else {
             server.sendParticles(ParticleTypes.SMOKE, fin.x, fin.y, fin.z, 2, 0.05, 0.05, 0.05, 0.01);
-            Danos.enBloque(server, fin, p.getViewVector(1), dano);
+            Danos.enBloque(server, fin, p.getViewVector(1), dano, p.getUUID());
         }
     }
 

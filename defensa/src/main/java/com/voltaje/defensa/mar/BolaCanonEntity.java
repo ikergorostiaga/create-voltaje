@@ -116,7 +116,7 @@ public class BolaCanonEntity extends Projectile {
         }
         NucleoBlockEntity n = NucleoBlockEntity.cercano(server, p, 3);
         if (n != null)
-            n.danar(5);
+            n.danar(3);
     }
 
     private void herir(ServerLevel server, Vec3 c, Entity dado, float k) {

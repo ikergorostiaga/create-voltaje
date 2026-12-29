@@ -31,6 +31,7 @@ import com.voltaje.defensa.fabrica.FabricaBlock;
 import com.voltaje.defensa.gui.TipoDefensa;
 import com.voltaje.defensa.mando.CentroMandoBlockEntity;
 import com.voltaje.defensa.nucleo.NucleoBlock;
+import com.voltaje.defensa.guerra.NucleoGuerraBlock;
 import com.voltaje.defensa.ovni.TransmisorBlock;
 import com.voltaje.defensa.panico.BotonPanicoBlock;
 import com.voltaje.defensa.porton.PortonBlock;
@@ -328,6 +329,14 @@ public class DefensaBlocks {
             .block("transmisor", p -> new TransmisorBlock(p, () -> DefensaBlockEntities.TRANSMISOR.get()))
             .properties(p -> p.mapColor(MapColor.COLOR_GREEN).strength(4f, 1200f).sound(SoundType.METAL).noOcclusion()
                     .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 13 : 3).requiresCorrectToolForDrops())
+            .item().build()
+            .register();
+
+    /** El de la guerra de bases. No hay explosión que lo rompa: solo se le quita vida en la guerra. */
+    public static final BlockEntry<NucleoGuerraBlock> NUCLEO_GUERRA = VoltajeDefensa.REGISTRATE
+            .block("nucleo_guerra", p -> new NucleoGuerraBlock(p, () -> DefensaBlockEntities.NUCLEO_GUERRA.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(6f, 3_600_000f).sound(SoundType.NETHERITE_BLOCK).noOcclusion()
+                    .pushReaction(PushReaction.BLOCK).lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 15 : 10).requiresCorrectToolForDrops())
             .item().build()
             .register();
 

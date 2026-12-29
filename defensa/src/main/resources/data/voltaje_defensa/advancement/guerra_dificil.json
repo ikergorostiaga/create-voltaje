@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:guerra_maquina",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:corazon_titan"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.guerra_dificil.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.guerra_dificil.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

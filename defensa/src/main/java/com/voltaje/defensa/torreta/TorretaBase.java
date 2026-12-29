@@ -9,6 +9,7 @@ import org.jetbrains.annotations.Nullable;
 import com.voltaje.VoltajeConfig;
 import com.voltaje.defensa.Danos;
 import com.voltaje.defensa.DefensaItems;
+import com.voltaje.defensa.guerra.Guerras;
 import com.voltaje.defensa.nucleo.GusanoEntity;
 import com.voltaje.defensa.nucleo.Noche;
 import com.voltaje.defensa.nucleo.NucleoBlockEntity;
@@ -198,7 +199,9 @@ public abstract class TorretaBase extends MaquinaGranja {
         if (e instanceof SaboteadorEntity && e.distanceToSqr(pivote()) > SaboteadorEntity.SIGILO * SaboteadorEntity.SIGILO)
             return false;
         if (e instanceof Player p) {
-            if (modo != EXTRANOS || p.isCreative() || p.getUUID().equals(dueno))
+            // en plena guerra de bases dispara a los del otro equipo aunque esté puesta para monstruos, y nunca a los suyos
+            if (p.isCreative() || p.getUUID().equals(dueno) || Guerras.companeros(level, dueno, p.getUUID())
+                    || modo != EXTRANOS && !Guerras.rivales(level, dueno, p.getUUID()))
                 return false;
             Player jefe = dueno == null || level == null ? null : level.getPlayerByUUID(dueno);
             if (jefe != null && jefe.isAlliedTo(p))

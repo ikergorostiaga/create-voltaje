@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.defensa.Danos;
 import com.voltaje.defensa.DefensaRegistro;
+import com.voltaje.defensa.guerra.NucleoGuerraBlockEntity;
 import com.voltaje.defensa.Destrozos;
 
 import net.minecraft.core.BlockPos;
@@ -133,6 +134,10 @@ public class RayoOrbitalEntity extends Entity {
             Danos.golpear(server, e, lejos(e) < RADIO / 2 ? DANO : DANO_BORDE, dueno);
             e.igniteForSeconds(6);
         }
+        // un tiro directo también derrite el núcleo del rival, en la guerra de bases
+        for (NucleoGuerraBlockEntity n : NucleoGuerraBlockEntity.cerca(server, position(), 30))
+            if (n.getBlockPos().getCenter().subtract(position()).horizontalDistance() <= RADIO)
+                n.golpe(server, 6, dueno);
     }
 
     private double lejos(LivingEntity e) {

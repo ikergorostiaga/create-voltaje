@@ -204,10 +204,20 @@ def transmisor():
     im.save(SAL + 'transmisor.png')
 
 
+def nucleo_guerra():
+    im = panel(236, 204, 6)
+    hueco(im, 8, 20, 107, 117, (18, 24, 32, 255), rayas=True)       # tu equipo
+    hueco(im, 8, 122, 107, 171, (22, 26, 32, 255))                   # vida, escudo y energía
+    hueco(im, 112, 20, 227, 171, (18, 24, 32, 255), rayas=True)      # los rivales, o la batalla
+    for y in (125, 140, 155):
+        hueco(im, 12, y + 9, 103, y + 14)
+    im.save(SAL + 'nucleo_guerra.png')
+
+
 if __name__ == '__main__':
     torreta('torreta_ametralladora', (170, 160, 120, 255)); torreta('torreta_mortero', (140, 155, 110, 255))
     torreta('torreta_antiaerea', (175, 130, 130, 255)); torreta('torreta_lanzallamas', tanque=True); torreta('torreta_criogenica')
     torreta('torreta_francotiradora', (200, 175, 120, 255)); torreta('torreta_sonica'); torreta('torreta_reparadora')
     torreta('torreta_tripulada', (170, 160, 120, 255)); torreta('canon_pesado', (190, 130, 110, 255))
-    fabrica(); nucleo(); radar(); mando(); cuartel(); tienda(); silo(); transmisor()
+    fabrica(); nucleo(); radar(); mando(); cuartel(); tienda(); silo(); transmisor(); nucleo_guerra()
     print('ok')

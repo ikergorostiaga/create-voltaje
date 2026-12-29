@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:nucleo_guerra",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:nucleo_guerra"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.guerra_rival.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.guerra_rival.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

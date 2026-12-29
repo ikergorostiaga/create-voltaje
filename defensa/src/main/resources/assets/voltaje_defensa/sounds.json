@@ -628,5 +628,14 @@
       }
     ],
     "subtitle": "subtitles.voltaje_defensa.guerra"
+  },
+  "escudo_guerra": {
+    "sounds": [
+      {
+        "name": "voltaje_defensa:escudo_guerra",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_defensa.escudo_guerra"
   }
 }

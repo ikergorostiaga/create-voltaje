@@ -14,6 +14,8 @@ summon zombie -30 -55 50 {NoAI:1b,PersistenceRequired:1b,Tags:["siete_zombi"],Ar
 summon voltaje_defensa:balandra_pirata 20 -57 60 {PersistenceRequired:1b,Tags:["siete_balandra"]}
 setblock 40 -57 60 stone
 summon voltaje_defensa:soldado_robot 40.5 -56 60.5 {NoAI:1b,Tags:["siete_robot"]}
-# un galeón malherido: sale su capitán
+# un galeón malherido, con otro robot a tiro: sale su capitán
+setblock 14 -57 92 stone
+summon voltaje_defensa:soldado_robot 14.5 -56 92.5 {NoAI:1b,Tags:["siete_blanco"]}
 summon voltaje_defensa:galeon_pirata -10 -57 80 {PersistenceRequired:1b,Health:200f,Tags:["siete_galeon"]}
 schedule function prueba:siete_mirar 16s

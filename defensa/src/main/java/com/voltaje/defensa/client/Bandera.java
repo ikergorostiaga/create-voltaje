@@ -13,7 +13,7 @@ import net.minecraft.util.Mth;
 /** Telas que se mueven con el viento: las banderas y las velas. */
 final class Bandera {
 
-    static final ResourceLocation VOLTAJE = tela("bandera"), PIRATA = tela("bandera_pirata"), VELA = tela("vela"), VELA_CALAVERA = tela("vela_calavera"), ASTA = tela("asta"), JARCIA = tela("jarcia");
+    static final ResourceLocation VOLTAJE = tela("bandera"), PIRATA = tela("bandera_pirata"), VELA = tela("vela"), VELA_CALAVERA = tela("vela_calavera"), ASTA = tela("asta"), JARCIA = tela("jarcia"), EQUIPO = tela("bandera_equipo");
 
     private Bandera() {
     }
@@ -23,7 +23,11 @@ final class Bandera {
     }
 
     private static void punto(PoseStack.Pose p, VertexConsumer vc, float x, float y, float z, float u, float v, float nx, float ny, float nz, int luz) {
-        vc.addVertex(p, x, y, z).setColor(-1).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(luz).setNormal(p, nx, ny, nz);
+        punto(p, vc, x, y, z, u, v, nx, ny, nz, luz, -1);
+    }
+
+    private static void punto(PoseStack.Pose p, VertexConsumer vc, float x, float y, float z, float u, float v, float nx, float ny, float nz, int luz, int color) {
+        vc.addVertex(p, x, y, z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(luz).setNormal(p, nx, ny, nz);
     }
 
     /** Un palo cuadrado desde el origen hacia arriba. */
@@ -43,6 +47,11 @@ final class Bandera {
 
     /** Una bandera colgada del origen (su esquina de arriba) que ondea hacia +z. viento: de 0, caída, a 1, bien tiesa. */
     static void dibujar(PoseStack ms, MultiBufferSource buffer, int luz, ResourceLocation tela, float t, float ancho, float alto, float viento) {
+        dibujar(ms, buffer, luz, tela, t, ancho, alto, viento, -1);
+    }
+
+    /** Teñida de ese color. */
+    static void dibujar(PoseStack ms, MultiBufferSource buffer, int luz, ResourceLocation tela, float t, float ancho, float alto, float viento, int color) {
         VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(tela));
         PoseStack.Pose p = ms.last();
         int n = 8;
@@ -53,10 +62,10 @@ final class Bandera {
             float xa = onda(a, t, viento) * ancho, xb = onda(b, t, viento) * ancho, ya = -cae * a * a * ancho, yb = -cae * b * b * ancho;
             float za = a * ancho * (1 - cae * 0.4f), zb = b * ancho * (1 - cae * 0.4f), l = Mth.sqrt((xb - xa) * (xb - xa) + (zb - za) * (zb - za));
             float nx = (zb - za) / l, nz = -(xb - xa) / l;
-            punto(p, vc, xa, ya, za, a, 0, nx, 0, nz, luz);
-            punto(p, vc, xb, yb, zb, b, 0, nx, 0, nz, luz);
-            punto(p, vc, xb, yb - alto, zb, b, 1, nx, 0, nz, luz);
-            punto(p, vc, xa, ya - alto, za, a, 1, nx, 0, nz, luz);
+            punto(p, vc, xa, ya, za, a, 0, nx, 0, nz, luz, color);
+            punto(p, vc, xb, yb, zb, b, 0, nx, 0, nz, luz, color);
+            punto(p, vc, xb, yb - alto, zb, b, 1, nx, 0, nz, luz, color);
+            punto(p, vc, xa, ya - alto, za, a, 1, nx, 0, nz, luz, color);
         }
     }
 

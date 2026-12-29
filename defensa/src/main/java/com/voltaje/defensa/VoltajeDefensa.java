@@ -49,7 +49,7 @@ public class VoltajeDefensa {
                                 DefensaBlocks.CRIOGENICA, DefensaBlocks.ANTIAEREA, DefensaBlocks.FRANCOTIRADORA, DefensaBlocks.SONICA,
                                 DefensaBlocks.REPARADORA, DefensaBlocks.TRIPULADA, DefensaBlocks.TORRETA_TREN, DefensaBlocks.CANON_PESADO, DefensaBlocks.BASE_CANON,
                                 DefensaBlocks.SILO, DefensaBlocks.CARCASA_SILO, DefensaBlocks.COMPUERTA_SILO, DefensaBlocks.CUARTEL,
-                                DefensaBlocks.HANGAR_DRON, DefensaBlocks.SENUELO, DefensaBlocks.TRANSMISOR, DefensaBlocks.CAMARA, DefensaBlocks.MONITOR, DefensaBlocks.ESTACION,
+                                DefensaBlocks.HANGAR_DRON, DefensaBlocks.SENUELO, DefensaBlocks.TRANSMISOR, DefensaBlocks.NUCLEO_GUERRA, DefensaBlocks.CAMARA, DefensaBlocks.MONITOR, DefensaBlocks.ESTACION,
                                 DefensaBlocks.FABRICA, DefensaBlocks.MURO, DefensaBlocks.CRISTAL, DefensaBlocks.ASPILLERA, DefensaBlocks.REJILLA,
                                 DefensaBlocks.TRAMPILLA, DefensaBlocks.PUERTA, DefensaBlocks.PORTON, DefensaBlocks.POSTE_ENERGIA, DefensaBlocks.ALAMBRADA,
                                 DefensaBlocks.PINCHOS, DefensaBlocks.SUELO_FALSO, DefensaBlocks.PRENSA, DefensaBlocks.PUENTE, DefensaBlocks.BOTON_PANICO, DefensaBlocks.MINA_EXPLOSIVA,

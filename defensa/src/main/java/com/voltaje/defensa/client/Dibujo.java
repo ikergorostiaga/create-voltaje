@@ -24,6 +24,12 @@ final class Dibujo {
                 null, modelo.get(), 1f, 1f, 1f, light, OverlayTexture.NO_OVERLAY);
     }
 
+    /** Lo mismo, con las caras que se pueden teñir de ese color. */
+    static void tenido(PartialModel modelo, PoseStack ms, MultiBufferSource buffer, int light, float r, float g, float b) {
+        Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ms.last(), buffer.getBuffer(RenderType.cutout()),
+                null, modelo.get(), r, g, b, light, OverlayTexture.NO_OVERLAY);
+    }
+
     /** Lo mismo para los cristales: se ve lo que hay detrás. */
     static void cristal(PartialModel modelo, PoseStack ms, MultiBufferSource buffer, int light) {
         Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ms.last(), buffer.getBuffer(Luz.CRISTAL),

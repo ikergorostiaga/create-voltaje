@@ -169,6 +169,9 @@ public class DefensaPartials {
     public static final PartialModel PIRATA_BRAZOS_TRABUCO = parte("pirata_brazos_trabuco");
     public static final PartialModel PIRATA_BRAZOS_CAPITAN = parte("pirata_brazos_capitan");
     public static final PartialModel BOLA_CANON = parte("bola_canon");
+    public static final PartialModel NUCLEO_GUERRA_LUCES = parte("nucleo_guerra_luces");
+    public static final PartialModel NUCLEO_GUERRA_CRISTAL = parte("nucleo_guerra_cristal");
+    public static final PartialModel NUCLEO_GUERRA_ARO = parte("nucleo_guerra_aro");
 
     private static PartialModel parte(String nombre) {
         return PartialModel.of(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "block/" + nombre));

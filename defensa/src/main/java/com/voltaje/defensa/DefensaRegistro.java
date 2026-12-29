@@ -516,6 +516,7 @@ public class DefensaRegistro {
     public static final Supplier<SoundEvent> SON_CAMPANA = sonido("campana");
     public static final Supplier<SoundEvent> SON_HUNDIRSE = sonido("hundirse");
     public static final Supplier<SoundEvent> SON_GUERRA = sonido("guerra");
+    public static final Supplier<SoundEvent> SON_ESCUDO_GUERRA = sonido("escudo_guerra");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre,
@@ -586,6 +587,7 @@ public class DefensaRegistro {
         energia(event, DefensaBlockEntities.HANGAR_DRON.get());
         energia(event, DefensaBlockEntities.SENUELO.get());
         energia(event, DefensaBlockEntities.TRANSMISOR.get());
+        energia(event, DefensaBlockEntities.NUCLEO_GUERRA.get());
         energia(event, DefensaBlockEntities.ESTACION.get());
         energia(event, DefensaBlockEntities.MONITOR.get());
         maquina(event, DefensaBlockEntities.FRANCOTIRADORA.get());

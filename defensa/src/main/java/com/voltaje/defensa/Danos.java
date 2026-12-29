@@ -4,6 +4,8 @@ import java.util.UUID;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.voltaje.defensa.guerra.Guerras;
+import com.voltaje.defensa.guerra.NucleoGuerraBlockEntity;
 import com.voltaje.defensa.mar.BarcoPirataEntity;
 import com.voltaje.defensa.basenemiga.TorretaEnemigaBlockEntity;
 
@@ -24,6 +26,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.PartEntity;
@@ -96,10 +99,10 @@ public final class Danos {
         return Math.sqrt(d);
     }
 
-    /** Una explosión que solo hiere a los enemigos: ni rompe bloques ni hace daño a jugadores o animales. */
+    /** Una explosión que solo hiere a los enemigos (y a los del otro equipo, en una guerra de bases): ni rompe bloques ni hace daño a nadie más. */
     public static void explosion(ServerLevel level, Vec3 c, float radio, float dano, @Nullable UUID dueno) {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(c, radio * 2, radio * 2, radio * 2),
-                x -> x instanceof Enemy && x.isAlive() && !(x instanceof BarcoPirataEntity))) {
+                x -> (x instanceof Enemy || x instanceof Player p && Guerras.rivales(level, dueno, p.getUUID())) && x.isAlive() && !(x instanceof BarcoPirataEntity))) {
             double d = e.getBoundingBox().getCenter().distanceTo(c);
             if (d > radio + e.getBbWidth() / 2)
                 continue;
@@ -113,12 +116,17 @@ public final class Danos {
         }
         for (TorretaEnemigaBlockEntity t : TorretaEnemigaBlockEntity.cerca(level, c, radio + 0.7))
             t.golpe(level, dano);
+        for (NucleoGuerraBlockEntity n : NucleoGuerraBlockEntity.cerca(level, c, radio + 0.9))
+            n.golpe(level, dano, dueno);
     }
 
-    /** Una bala que ha dado en un bloque, viniendo hacia ahí: si es una torreta enemiga, la daña. */
-    public static void enBloque(ServerLevel level, Vec3 c, Vec3 direccion, float dano) {
-        if (level.getBlockEntity(BlockPos.containing(c.add(direccion.normalize().scale(0.05)))) instanceof TorretaEnemigaBlockEntity t)
+    /** Una bala de alguien que ha dado en un bloque, viniendo hacia ahí: daña las torretas enemigas y el núcleo de guerra del rival. */
+    public static void enBloque(ServerLevel level, Vec3 c, Vec3 direccion, float dano, @Nullable UUID quien) {
+        BlockEntity be = level.getBlockEntity(BlockPos.containing(c.add(direccion.normalize().scale(0.05))));
+        if (be instanceof TorretaEnemigaBlockEntity t)
             t.golpe(level, dano);
+        else if (be instanceof NucleoGuerraBlockEntity n)
+            n.golpe(level, dano, quien);
     }
 
     /** Fogonazo, humo y ruido de una explosión (sin daño), visible también desde lejos. */

@@ -60,7 +60,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
  */
 public class NucleoBlockEntity extends SmartBlockEntity
         implements IHaveGoggleInformation, TieneEnergia, BloqueDefensa.ConPantalla, BloqueDefensa.ConDueno, BloqueDefensa.AlRomper,
-        BloqueDefensa.ConComparador {
+        BloqueDefensa.ConComparador, Asediable {
 
     public static final int VIDA_MAX = 200;
     public static final int CAPACIDAD = 100_000;
@@ -493,6 +493,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
     }
 
     /** Un enemigo lo golpea, o algo estalla a su lado. */
+    @Override
     public void danar(int cuanto) {
         if (!enCurso || !(level instanceof ServerLevel server))
             return;
@@ -613,6 +614,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
 
     // ------------------------------------------------------------------ datos
 
+    @Override
     public boolean enCurso() {
         return enCurso;
     }
