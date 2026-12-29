@@ -195,13 +195,13 @@ def guarida_neon():
         e.pon(3, G + 1, z, 'barrel', facing='east', open=False)
         if z % 2:
             e.pon(7, G + 1, z, 'warped_fence', north=False, south=False, east=False, west=False, waterlogged=False); e.pon(7, G + 2, z, 'light_weighted_pressure_plate', power=0)
-        e.pon(3, G + 3, z, 'dark_oak_slab', type='bottom', waterlogged=False)
+        e.pon(3, G + 3, z, 'dark_oak_slab', type='top', waterlogged=False)
         e.pon(3, G + 4, z, ('brewing_stand' if z % 3 == 0 else 'potted_crimson_fungus' if z % 3 == 1 else 'candle'), **({'has_bottle_0': True, 'has_bottle_1': True, 'has_bottle_2': True} if z % 3 == 0 else {} if z % 3 == 1 else {'candles': 3, 'lit': True, 'waterlogged': False}))
     e.barril(3, G + 1, 8, 'guarida', 'east'); e.barril(3, G + 1, 12, 'guarida', 'east')
     e.raya(3, G + 6, 5, 3, G + 6, 15, 'M'); e.raya(23, G + 6, 5, 23, G + 6, 15, 'C')
     for z in (6, 10, 14):
         e.caja(22, G + 1, z, 23, G + 1, z, 'purple_wool'); e.caja(23, G + 2, z, 23, G + 2, z, 'purple_wool'); e.caja(20, G + 1, z, 20, G + 1, z, 'warped_fence', north=False, south=False, east=False, west=False, waterlogged=False)
-        e.pon(20, G + 2, z, 'polished_blackstone_slab', type='bottom', waterlogged=False); e.pon(20, G + 3, z, 'candle', candles=2, lit=True, waterlogged=False)
+        e.pon(20, G + 2, z, 'polished_blackstone_slab', type='top', waterlogged=False); e.pon(20, G + 3, z, 'candle', candles=2, lit=True, waterlogged=False)
         if z < 14:
             e.caja(21, G + 1, z + 2, 23, G + 3, z + 2, 'tinted_glass')
     # la pasarela de arriba: desde ahí disparan
@@ -215,7 +215,7 @@ def guarida_neon():
     # detrás del escenario, lo bueno
     e.caja(20, G + 1, 3, 20, G + 4, 5, 'tinted_glass'); e.caja(21, G + 1, 5, 23, G + 4, 5, 'polished_blackstone_bricks'); e.puerta(22, G + 1, 5, 'north'); e.pon(21, G + 2, 6, AIRE)
     e.pon(21, G + 2, 4, 'polished_blackstone_button', face='wall', facing='north', powered=False)
-    e.barril(23, G + 1, 3, 'guarida_jefe', 'west'); e.barril(23, G + 2, 3, 'guarida', 'west'); e.pon(21, G + 1, 3, 'voltaje_cromo:bloque_cromo'); e.pon(22, G + 4, 4, 'soul_lantern', hanging=True, waterlogged=False)
+    e.barril(23, G + 1, 3, 'guarida_jefe', 'west'); e.barril(23, G + 2, 3, 'guarida', 'west'); e.pon(21, G + 1, 3, 'voltaje_cromo:bloque_cromo'); e.pon(22, G + 7, 4, 'soul_lantern', hanging=True, waterlogged=False)
     e.pon(23, G + 2, 6, 'polished_blackstone_button', face='wall', facing='south', powered=False)
     # la fachada: la puerta, las rayas y el rayo
     e.caja(11, G + 1, Z1, 15, G + 4, Z1, AIRE)
