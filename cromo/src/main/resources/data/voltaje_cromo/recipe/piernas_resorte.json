@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PCP",
+    "SXS",
+    "S S"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "C": {
+      "item": "voltaje_cromo:chasis_implante"
+    },
+    "X": {
+      "item": "voltaje_cromo:chip_neural"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:piernas_resorte",
+    "count": 1
+  }
+}

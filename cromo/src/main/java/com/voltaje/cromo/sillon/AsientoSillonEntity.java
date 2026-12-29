@@ -38,7 +38,7 @@ public class AsientoSillonEntity extends Entity {
     @Nullable
     public SillonBlockEntity sillon() {
         BlockPos p = entityData.get(SILLON);
-        return level().isLoaded(p) && level().getBlockEntity(p) instanceof SillonBlockEntity s ? s : null;
+        return (level().isClientSide || level().isLoaded(p)) && level().getBlockEntity(p) instanceof SillonBlockEntity s ? s : null;
     }
 
     @Override

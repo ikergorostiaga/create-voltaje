@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "voltaje_cromo:blocks/sillon_operaciones",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:sillon_operaciones"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "voltaje_cromo:sillon_operaciones",
+          "properties": {
+            "parte": "pies"
+          }
+        }
+      ]
+    }
+  ]
+}

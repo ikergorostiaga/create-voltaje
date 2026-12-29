@@ -1,0 +1,122 @@
+{
+  "type": "minecraft:chest",
+  "random_sequence": "voltaje_cromo:chests/ruinas",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.4
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:chip_neural",
+          "weight": 30,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:placa_cromo",
+          "weight": 30,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:chasis_implante",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:firmware_raro",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:firmware_legendario",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:inyector",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:ojo_nocturno",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:ojo_tactico",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:branquias",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:segundo_corazon",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:digestor",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:nanobots",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:piel_blindada",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:camuflaje",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:columna_bateria",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:piernas_resorte",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:piernas_titanio",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

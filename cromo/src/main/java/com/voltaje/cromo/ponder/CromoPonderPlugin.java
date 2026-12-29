@@ -1,6 +1,14 @@
 package com.voltaje.cromo.ponder;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.tterrag.registrate.util.entry.ItemProviderEntry;
+import com.tterrag.registrate.util.entry.RegistryEntry;
+import com.voltaje.cromo.CromoBlocks;
+import com.voltaje.cromo.CromoItems;
 import com.voltaje.cromo.VoltajeCromo;
+import com.voltaje.cromo.cuerpo.Implante;
 
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
@@ -16,5 +24,19 @@ public class CromoPonderPlugin implements PonderPlugin {
 
     @Override
     public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        PonderSceneRegistrationHelper<ItemProviderEntry<?, ?>> h = helper.withKeyFunction(RegistryEntry::getId);
+        List<ItemProviderEntry<?, ?>> implantes = new ArrayList<>(CromoItems.IMPLANTES.values());
+        h.forComponents(CromoBlocks.SILLON)
+                .addStoryBoard("sillon_operaciones", CromoPonderScenes::sillon);
+        h.forComponents(CromoItems.IMPLANTES.get(Implante.PIERNAS_TITANIO), CromoItems.IMPLANTES.get(Implante.PIERNAS_RESORTE))
+                .addStoryBoard("piernas_titanio", CromoPonderScenes::piernas);
+        h.forComponents(implantes)
+                .addStoryBoard("sillon_operaciones", CromoPonderScenes::sillon)
+                .addStoryBoard("vivir_con_cromo", CromoPonderScenes::cuerpo)
+                .addStoryBoard("calidades", CromoPonderScenes::calidades);
+        h.forComponents(CromoItems.INYECTOR)
+                .addStoryBoard("vivir_con_cromo", CromoPonderScenes::cuerpo);
+        h.forComponents(CromoItems.FIRMWARE_RARO, CromoItems.FIRMWARE_LEGENDARIO)
+                .addStoryBoard("calidades", CromoPonderScenes::calidades);
     }
 }

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:firmware",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:firmware_legendario"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.legendario.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.legendario.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

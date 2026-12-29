@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "voltaje_cromo:item/piernas_titanio",
+    "layer1": "voltaje_cromo:item/piernas_titanio_luz"
+  }
+}

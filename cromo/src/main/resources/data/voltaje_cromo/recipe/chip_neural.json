@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OXO",
+    "RAR",
+    "OXO"
+  ],
+  "key": {
+    "O": {
+      "tag": "c:nuggets/gold"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:chip_neural",
+    "count": 2
+  }
+}

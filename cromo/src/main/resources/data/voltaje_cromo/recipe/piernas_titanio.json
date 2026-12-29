@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DJD",
+    "PCP",
+    "PXP"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "J": {
+      "item": "voltaje_cromo:piernas_resorte"
+    },
+    "P": {
+      "item": "voltaje_cromo:placa_cromo"
+    },
+    "C": {
+      "item": "voltaje_cromo:chasis_implante"
+    },
+    "X": {
+      "item": "voltaje_cromo:chip_neural"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:piernas_titanio",
+    "count": 1
+  }
+}

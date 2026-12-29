@@ -6,6 +6,7 @@ import com.voltaje.TieneEnergia;
 import com.voltaje.VoltajeComponents;
 import com.voltaje.cromo.cuerpo.Calidad;
 import com.voltaje.cromo.cuerpo.Cuerpo;
+import com.voltaje.cromo.gente.VoluntarioEntity;
 import com.voltaje.cromo.sillon.AsientoSillonEntity;
 import com.voltaje.cromo.sillon.SillonBlock;
 
@@ -21,6 +22,7 @@ import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.energy.ComponentEnergyStorage;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -42,6 +44,9 @@ public class CromoRegistro {
     public static final DeferredHolder<EntityType<?>, EntityType<AsientoSillonEntity>> ASIENTO = ENTIDADES.register("asiento_sillon",
             () -> EntityType.Builder.<AsientoSillonEntity>of(AsientoSillonEntity::new, MobCategory.MISC)
                     .sized(0.1f, 0.1f).clientTrackingRange(8).updateInterval(20).fireImmune().noSummon().build("asiento_sillon"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<VoluntarioEntity>> VOLUNTARIO = ENTIDADES.register("voluntario",
+            () -> EntityType.Builder.<VoluntarioEntity>of(VoluntarioEntity::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("voluntario"));
 
     // ---------------------------------------------------------------- sonidos
 
@@ -71,6 +76,7 @@ public class CromoRegistro {
         COMPONENTES.register(bus);
         PEGADOS.register(bus);
         bus.addListener(CromoRegistro::capacidades);
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(VOLUNTARIO.get(), VoluntarioEntity.atributos().build()));
     }
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {

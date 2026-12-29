@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "voltaje_cromo:item/ojo_tactico",
+    "layer1": "voltaje_cromo:item/ojo_tactico_luz"
+  }
+}

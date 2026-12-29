@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_cromo:primer_implante",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:firmware_raro"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.firmware.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.firmware.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_cromo:firmware_raro"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

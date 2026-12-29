@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:legendario",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:bloque_cromo"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.todo_cromo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.todo_cromo.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

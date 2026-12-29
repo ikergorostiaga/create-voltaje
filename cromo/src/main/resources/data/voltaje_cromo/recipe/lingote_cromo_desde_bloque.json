@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "voltaje_cromo:bloque_cromo"
+    }
+  ],
+  "result": {
+    "id": "voltaje_cromo:lingote_cromo",
+    "count": 9
+  }
+}

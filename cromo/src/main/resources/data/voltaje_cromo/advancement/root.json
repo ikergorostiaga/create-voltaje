@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:ojo_tactico"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "voltaje_cromo:textures/block/chapa_negra.png"
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

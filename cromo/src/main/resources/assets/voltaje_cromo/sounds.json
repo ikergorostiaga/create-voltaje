@@ -1,0 +1,119 @@
+{
+  "operacion": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:operacion",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.operacion"
+  },
+  "implante_encender": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:implante_encender",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.implante_encender"
+  },
+  "implante_apagar": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:implante_apagar",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.implante_apagar"
+  },
+  "arranque": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:arranque",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.arranque"
+  },
+  "camuflaje": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:camuflaje",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.camuflaje"
+  },
+  "camuflaje_fin": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:camuflaje_fin",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.camuflaje_fin"
+  },
+  "supersalto": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:supersalto",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.supersalto"
+  },
+  "caida_titanio": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:caida_titanio",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.caida_titanio"
+  },
+  "segundo_corazon": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:segundo_corazon",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.segundo_corazon"
+  },
+  "golpe_placa": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:golpe_placa",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.golpe_placa"
+  },
+  "zoom": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:zoom",
+        "attenuation_distance": 8
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.zoom"
+  },
+  "digestor": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:digestor",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.digestor"
+  },
+  "inyector": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:inyector",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.inyector"
+  }
+}

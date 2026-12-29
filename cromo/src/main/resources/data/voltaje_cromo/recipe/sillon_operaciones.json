@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "LPB",
+    "WWA",
+    "PXP"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "P": {
+      "item": "voltaje_cromo:placa_cromo"
+    },
+    "B": {
+      "item": "create:mechanical_arm"
+    },
+    "W": {
+      "item": "minecraft:black_wool"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:sillon_operaciones",
+    "count": 1
+  }
+}

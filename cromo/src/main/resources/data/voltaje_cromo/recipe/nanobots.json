@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SIS",
+    "ICI",
+    " X "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    "I": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "voltaje_cromo:chasis_implante"
+    },
+    "X": {
+      "item": "voltaje_cromo:chip_neural"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:nanobots",
+    "count": 1
+  }
+}

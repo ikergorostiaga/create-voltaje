@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LLL",
+    "LLL",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:ingots/chromium"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:bloque_cromo",
+    "count": 1
+  }
+}

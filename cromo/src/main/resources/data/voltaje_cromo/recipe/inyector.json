@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "P  ",
+    "GBG",
+    " N "
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje_cromo:placa_cromo"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:inyector",
+    "count": 1
+  }
+}

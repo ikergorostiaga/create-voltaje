@@ -1,0 +1,21 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "voltaje:lingote_acero"
+    },
+    {
+      "item": "voltaje:lingote_acero"
+    },
+    {
+      "item": "minecraft:quartz"
+    }
+  ],
+  "results": [
+    {
+      "id": "voltaje_cromo:lingote_cromo",
+      "count": 2
+    }
+  ]
+}

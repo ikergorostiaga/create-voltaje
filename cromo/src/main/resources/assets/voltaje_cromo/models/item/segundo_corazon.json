@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "voltaje_cromo:item/segundo_corazon",
+    "layer1": "voltaje_cromo:item/segundo_corazon_luz"
+  }
+}

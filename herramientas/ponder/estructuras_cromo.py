@@ -1,0 +1,22 @@
+"""Estructuras de las escenas Ponder de Voltaje: Cromo.  python3 herramientas/ponder/estructuras_cromo.py
+(al importar estructuras_v10 se vuelven a escribir las de Voltaje v0.10: luego hay que dejarlas como estaban con git checkout)"""
+import os
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+if len(sys.argv) < 2:
+    sys.argv.append(os.path.join(AQUI, '..', '..', 'src', 'main', 'resources', 'assets', 'voltaje', 'ponder'))
+import estructuras_v10 as e10  # noqa: E402
+from estructuras_v10 import I, bat, build  # noqa: E402
+
+e10.out = os.path.abspath(os.path.join(AQUI, '..', '..', 'cromo', 'src', 'main', 'resources', 'assets', 'voltaje_cromo', 'ponder'))
+os.makedirs(e10.out, exist_ok=True)
+
+sillon = lambda parte: ('voltaje_cromo:sillon_operaciones', {'facing': 'south', 'parte': parte}, {'id': 'voltaje_cromo:sillon_operaciones', 'Energia': I(400000)})
+CABLE = ('voltaje:cable', {})
+build('sillon_operaciones', 4, {(2, 1, 1): sillon('pies'), (2, 1, 2): ('voltaje_cromo:sillon_operaciones', {'facing': 'south', 'parte': 'cabecera'}), (3, 1, 2): CABLE, (4, 1, 2): CABLE, (4, 1, 3): bat('north')})
+build('vivir_con_cromo', 4, {(4, 3, 4): ('minecraft:air',)})
+b = {(x, y, 4): ('minecraft:cyan_concrete',) if y == 3 else ('minecraft:polished_deepslate',) if y in (1, 4) else ('minecraft:deepslate_tiles',) for x in range(5) for y in range(1, 5)}
+build('piernas_titanio', 6, b)
+build('calidades', 4, {(2, 1, 2): ('minecraft:smithing_table',), (3, 1, 3): ('voltaje_cromo:bloque_cromo',), (4, 1, 4): ('voltaje_cromo:bloque_cromo',), (4, 2, 4): ('voltaje_cromo:bloque_cromo',), (4, 1, 3): ('voltaje_cromo:bloque_cromo',)})

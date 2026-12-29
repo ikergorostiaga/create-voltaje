@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LIL",
+    "IXI",
+    "LIL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "I": {
+      "item": "voltaje:circuito"
+    },
+    "X": {
+      "item": "voltaje_cromo:chip_neural"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:firmware_raro",
+    "count": 1
+  }
+}

@@ -16,7 +16,7 @@ for _d in ('textures/block', 'textures/item', 'textures/entity', 'textures/gui',
     os.makedirs(os.path.join(px.OUT, _d), exist_ok=True)
 from px import Tex, R, h2, lerpc, ramp, save
 from geo import block_model, fc
-from piezas import giro, pieza
+from piezas import giro, pieza as _pieza
 
 NEGRO = ramp('#07090d', '#0c0f15', '#12161e', '#191e28', '#212733', '#2a3140', '#353d4e', '#434d60', '#566176', '#6e7a90')
 CROMO = ramp('#151a22', '#2a323d', '#434d5a', '#5f6b79', '#7e8b99', '#9ba7b4', '#b7c2cd', '#d0d9e1', '#e6ecf1', '#ffffff')
@@ -36,6 +36,19 @@ def modelo(nombre, tex, els, rt='minecraft:cutout', parent='minecraft:block/bloc
         for lado in ('from', 'to'):
             assert all(-16 <= v <= 32 for v in e[lado]), (nombre, e['from'], e['to'])
     json.dump(block_model({k: v if ':' in v else B(v) for k, v in tex.items()}, els, parent=parent, render_type=rt, display=display), open(f'{px.OUT}/models/block/{nombre}.json', 'w'))
+
+
+def pieza(f, t, tex, **k):
+    """Como la de piezas.py, pero en el cromo el reflejo entero cabe en el lado corto de cada cara."""
+    e = _pieza(f, t, tex, **k)
+    if tex in ('#cromo', '#cromo_v'):
+        for c in e['faces'].values():
+            u0, v0, u1, v1 = c['uv']
+            if u1 - u0 > v1 - v0:
+                c.update(texture='#cromo', uv=[u0, 0, u1, 16])
+            else:
+                c.update(texture='#cromo_v', uv=[0, v0, 16, v1])
+    return e
 
 
 def blockstate(nombre, data):
@@ -64,7 +77,7 @@ def chapa():
                 k -= 1.6
             t.px(x, y, R(NEGRO, int(k + 0.5)))
     for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
-        t.px(x, y, R(CROMO, 7)); t.px(x + 1, y + 1, R(NEGRO, 1))
+        t.px(x, y, R(CROMO, 3)); t.px(x + 1, y + 1, R(NEGRO, 1))
     return t
 
 
@@ -259,7 +272,7 @@ def build_sillon():
     # el objeto: con los brazos colgando y la lámpara puesta
     extra = mover(lampara(False) + lampara(True), (8, 30.6, -5))
     for x, punta in ((-1.5, pinza()), (17.5, laser())):
-        extra += mover(torreta(), (x, 20, -14.5)) + mover(volcar(brazo_b(), 13), (x, 9.6, -11.4)) + mover(volcar(punta, 0), (x, 9.6, -11.4)) + [pieza((x - 0.8, 21, -14.6), (x + 0.8, 23, -10.6), '#cromo')]
+        extra += mover(torreta(), (x, 20.4, -13.6)) + mover(volcar(brazo_b(), 13), (x, 9.6, -11.4)) + mover(volcar(punta, 0), (x, 9.6, -11.4)) + [pieza((x - 0.8, 21, -13.8), (x + 0.8, 23, -10.6), '#cromo')]
     modelo('sillon_item', T, sillon() + extra, display={
         'gui': {'rotation': [30, 45, 0], 'translation': [0.6, -1.6, 0], 'scale': [0.37, 0.37, 0.37]}, 'ground': {'translation': [0, 2, 0], 'scale': [0.2, 0.2, 0.2]},
         'fixed': {'rotation': [0, 90, 0], 'translation': [0, -1, 0], 'scale': [0.34, 0.34, 0.34]}, 'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.24, 0.24, 0.24]},

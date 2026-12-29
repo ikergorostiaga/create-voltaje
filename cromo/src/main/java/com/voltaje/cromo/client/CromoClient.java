@@ -40,6 +40,7 @@ public final class CromoClient {
     @SubscribeEvent
     public static void entidades(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(CromoRegistro.ASIENTO.get(), NoopRenderer::new);
+        event.registerEntityRenderer(CromoRegistro.VOLUNTARIO.get(), c -> new GenteRenderer<>(c, "voluntario"));
     }
 
     @SubscribeEvent

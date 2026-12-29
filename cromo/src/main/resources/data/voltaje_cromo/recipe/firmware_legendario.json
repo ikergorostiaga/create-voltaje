@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GDG",
+    "NFN",
+    "GDG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "F": {
+      "item": "voltaje_cromo:firmware_raro"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:firmware_legendario",
+    "count": 1
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "type": "neoforge:add_table",
+  "table": "voltaje_cromo:chests/ruinas",
+  "conditions": [
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/simple_dungeon"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/abandoned_mineshaft"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/stronghold_corridor"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/stronghold_library"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/ancient_city"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/end_city_treasure"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/bastion_treasure"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/pillager_outpost"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/woodland_mansion"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/trial_chambers/reward"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "minecraft:chests/ruined_portal"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "voltaje:chests/central_amarilla"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "voltaje:chests/central_roja"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "voltaje:chests/central_argos"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "voltaje_espacio:chests/base_lunar"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "voltaje_espacio:chests/colonia_marciana"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "voltaje_espacio:chests/estacion"
+        },
+        {
+          "condition": "neoforge:loot_table_id",
+          "loot_table_id": "voltaje_espacio:chests/pecio_minero"
+        }
+      ]
+    }
+  ]
+}
