@@ -1,0 +1,71 @@
+package com.voltaje.cromo.compat;
+
+import java.util.List;
+
+import com.voltaje.cromo.CromoBlocks;
+import com.voltaje.cromo.CromoItems;
+import com.voltaje.cromo.VoltajeCromo;
+import com.voltaje.cromo.cuerpo.Calidad;
+import com.voltaje.cromo.cuerpo.Implante;
+import com.voltaje.cromo.item.ImplanteItem;
+
+import mezz.jei.api.IModPlugin;
+import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
+import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+
+/** Una página de información en JEI para cada cosa de Cromo (solo se carga si JEI está instalado). */
+@JeiPlugin
+public class CromoJeiPlugin implements IModPlugin {
+
+    @Override
+    public ResourceLocation getPluginUid() {
+        return VoltajeCromo.rl("jei");
+    }
+
+    /** Cada calidad cuenta como un objeto distinto. */
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration r) {
+        for (var i : CromoItems.IMPLANTES.values())
+            r.registerSubtypeInterpreter(i.get(), new ISubtypeInterpreter<ItemStack>() {
+                @Override
+                public Object getSubtypeData(ItemStack s, UidContext contexto) {
+                    return ImplanteItem.calidad(s);
+                }
+
+                @Override
+                public String getLegacyStringSubtypeInfo(ItemStack s, UidContext contexto) {
+                    return ImplanteItem.calidad(s).id;
+                }
+            });
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration r) {
+        info(r, CromoBlocks.SILLON.get(), "Ocupa dos bloques y necesita energía: 10.000 FE por operación. Clic derecho para tumbarte: se abre la pantalla de tu cuerpo. Elige una parte y el implante que quieras ponerte. Mientras estás tumbado, llena la batería de tu cuerpo.");
+        info(r, CromoItems.INYECTOR.get(), "Guarda 100.000 FE. Mantén clic derecho para pasarlos a la batería de tu cuerpo. Se carga en cualquier cargador.");
+        info(r, CromoItems.LINGOTE_CROMO.get(), "Dos lingotes de acero y un cuarzo, en una mezcladora de Create con calor debajo.");
+        info(r, CromoItems.FIRMWARE_RARO.get(), "En una mesa de herrería, con un implante común y una placa de cromo, lo vuelve raro. A veces sale en los cofres de mazmorras y ruinas.");
+        info(r, CromoItems.FIRMWARE_LEGENDARIO.get(), "En una mesa de herrería, con un implante raro y una placa de cromo, lo vuelve legendario. Es muy difícil verlo en un cofre.");
+        for (var x : CromoItems.IMPLANTES.entrySet()) {
+            Implante i = x.getKey();
+            List<ItemStack> l = List.of(ImplanteItem.con(i, Calidad.COMUN), ImplanteItem.con(i, Calidad.RARO), ImplanteItem.con(i, Calidad.LEGENDARIO));
+            StringBuilder t = new StringBuilder(i.resumen);
+            for (Calidad c : Calidad.values())
+                t.append("\n\n").append(c.nombre).append(": ").append(String.join(". ", i.datos(c)).replaceAll("%[zv]", "su tecla"));
+            t.append("\n\nSe pone en un Sillón de operaciones.");
+            r.addIngredientInfo(l, VanillaTypes.ITEM_STACK, Component.literal(t.toString()));
+        }
+    }
+
+    private static void info(IRecipeRegistration r, ItemLike item, String texto) {
+        r.addIngredientInfo(new ItemStack(item), VanillaTypes.ITEM_STACK, Component.literal(texto));
+    }
+}

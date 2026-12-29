@@ -9,9 +9,9 @@ nombre delante (voltaje_defensa:nodriza); si ese mod no está, no cuenta.
 import json, os
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src'}
-V, D, E, M, C = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:'
-LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C}
+CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src'}
+V, D, E, M, C, K = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:'
+LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K}
 
 
 def nombre(s):
@@ -423,4 +423,26 @@ capitulo('voltaje_espacio', 'cinturon', 97, 'El borde del mapa', 'e.nave_minera'
       'Pide el corazón de la reina y el del leviatán. La receta da dos: uno para cada lado.', True),
     m('cruzar', 'A un paso', 'm.ender_eye', 7.5, 1, 'portal_estelar', [('logro', 'e.portal_estelar', 'Cruza un portal a otro mundo')], [('m.netherite_ingot', 2), ('e.portal_estelar', 2)], 500,
       'Abrirlo cuesta 5 millones de FE. Y apártate, que sale una ola.', True),
+])
+
+capitulo('voltaje_cromo', 'cromo', 42, 'Carne y cromo', 'k.ojo_tactico', 'FF3CBE',
+         'Cámbiate trozos del cuerpo por otros mejores. Los implantes no ocupan los huecos de la armadura.', [
+    m('cromo', 'Como un espejo', 'k.lingote_cromo', 0, 0, 'bateria', [('k.lingote_cromo', 4)], [('v.lingote_acero', 8), ('m.quartz', 8)], 40,
+      'Acero y cuarzo en una mezcladora de Create, con un quemador de blaze debajo.'),
+    m('sillon', 'Quirófano', 'k.sillon_operaciones', 1.5, 0, 'cromo', [('poner', 'k.sillon_operaciones')], [('k.chip_neural', 2), ('k.chasis_implante', 1)], 80,
+      'Ocupa dos bloques. Dale energía por un cable, y clic derecho para tumbarte.', True),
+    m('primer_implante', 'La primera vez no duele', 'k.piernas_resorte', 3, 0, 'sillon', [('logro', 'k.primer_implante', 'Ponte un implante')], [('k.inyector', 1), ('k.placa_cromo', 4)], 120,
+      'El Ojo nocturno, el Digestor y las Piernas de resorte son buenos para empezar. Con la K ves tu cuerpo.', True),
+    m('columna', 'Pilas incluidas', 'k.columna_bateria', 4.5, 1, 'primer_implante', ['k.columna_bateria'], [('v.bateria_portatil', 2)], 80,
+      'La batería del cuerpo es pequeña. Con la Columna cabe mucho más, y se recarga un poco al andar.'),
+    m('ojos', 'Mírame a los ojos', 'k.ojo_tactico', 4.5, -1, 'primer_implante', [('logro', 'k.ojos_nuevos', 'Lleva un ojo nocturno y otro táctico')], [('m.golden_carrot', 8)], 120,
+      'Tienes dos ojos: cada uno puede ser distinto.'),
+    m('firmware', 'Actualización disponible', 'k.firmware_raro', 4.5, 0, 'primer_implante', ['k.firmware_raro'], [('k.placa_cromo', 4), ('m.lapis_lazuli', 16)], 100,
+      'En una mesa de herrería: el firmware, el implante y una placa de cromo.'),
+    m('titanio', 'De un salto', 'k.piernas_titanio', 6, 1, 'columna', ['k.piernas_titanio'], [('m.golden_apple', 2)], 120,
+      'Agáchate un segundo y salta. Corre pegado a una pared para subirte a ella.'),
+    m('legendario', 'Cromo de leyenda', 'k.firmware_legendario', 6, 0, 'firmware', [('logro', 'k.legendario', 'Ponte un implante legendario')], [('m.diamond', 4)], 250,
+      'El Firmware legendario pide restos de netherita. A veces hay alguno en las ruinas.', True),
+    m('todo_cromo', 'Más máquina que persona', 'k.bloque_cromo', 7.5, 0, ['legendario', 'titanio', 'ojos'], [('logro', 'k.todo_cromo', 'Llena todas las partes de tu cuerpo')], [('k.firmware_legendario', 1), ('m.netherite_ingot', 1)], 500,
+      'Diez partes, diez implantes.', True),
 ])

@@ -1,0 +1,257 @@
+{
+ "orden": 42,
+ "titulo": "Carne y cromo",
+ "texto": "Cámbiate trozos del cuerpo por otros mejores. Los implantes no ocupan los huecos de la armadura.",
+ "icono": "voltaje_cromo:ojo_tactico",
+ "color": "FF3CBE",
+ "misiones": [
+  {
+   "id": "cromo",
+   "titulo": "Como un espejo",
+   "texto": "Acero y cuarzo en una mezcladora de Create, con un quemador de blaze debajo.",
+   "icono": "voltaje_cromo:lingote_cromo",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "bateria"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:lingote_cromo",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:quartz",
+     "cantidad": 8
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "sillon",
+   "titulo": "Quirófano",
+   "texto": "Ocupa dos bloques. Dale energía por un cable, y clic derecho para tumbarte.",
+   "icono": "voltaje_cromo:sillon_operaciones",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "cromo"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_cromo:sillon_operaciones",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:chip_neural",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_cromo:chasis_implante",
+     "cantidad": 1
+    }
+   ],
+   "xp": 80,
+   "grande": true
+  },
+  {
+   "id": "primer_implante",
+   "titulo": "La primera vez no duele",
+   "texto": "El Ojo nocturno, el Digestor y las Piernas de resorte son buenos para empezar. Con la K ves tu cuerpo.",
+   "icono": "voltaje_cromo:piernas_resorte",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "sillon"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:primer_implante",
+     "texto": "Ponte un implante"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:inyector",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_cromo:placa_cromo",
+     "cantidad": 4
+    }
+   ],
+   "xp": 120,
+   "grande": true
+  },
+  {
+   "id": "columna",
+   "titulo": "Pilas incluidas",
+   "texto": "La batería del cuerpo es pequeña. Con la Columna cabe mucho más, y se recarga un poco al andar.",
+   "icono": "voltaje_cromo:columna_bateria",
+   "x": 4.5,
+   "y": 1,
+   "requiere": [
+    "primer_implante"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:columna_bateria"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 2
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "ojos",
+   "titulo": "Mírame a los ojos",
+   "texto": "Tienes dos ojos: cada uno puede ser distinto.",
+   "icono": "voltaje_cromo:ojo_tactico",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "primer_implante"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:ojos_nuevos",
+     "texto": "Lleva un ojo nocturno y otro táctico"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_carrot",
+     "cantidad": 8
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "firmware",
+   "titulo": "Actualización disponible",
+   "texto": "En una mesa de herrería: el firmware, el implante y una placa de cromo.",
+   "icono": "voltaje_cromo:firmware_raro",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "primer_implante"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:firmware_raro"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:placa_cromo",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:lapis_lazuli",
+     "cantidad": 16
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "titanio",
+   "titulo": "De un salto",
+   "texto": "Agáchate un segundo y salta. Corre pegado a una pared para subirte a ella.",
+   "icono": "voltaje_cromo:piernas_titanio",
+   "x": 6,
+   "y": 1,
+   "requiere": [
+    "columna"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:piernas_titanio"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "legendario",
+   "titulo": "Cromo de leyenda",
+   "texto": "El Firmware legendario pide restos de netherita. A veces hay alguno en las ruinas.",
+   "icono": "voltaje_cromo:firmware_legendario",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "firmware"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:legendario",
+     "texto": "Ponte un implante legendario"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 4
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "todo_cromo",
+   "titulo": "Más máquina que persona",
+   "texto": "Diez partes, diez implantes.",
+   "icono": "voltaje_cromo:bloque_cromo",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "legendario",
+    "titanio",
+    "ojos"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:todo_cromo",
+     "texto": "Llena todas las partes de tu cuerpo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:firmware_legendario",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  }
+ ]
+}

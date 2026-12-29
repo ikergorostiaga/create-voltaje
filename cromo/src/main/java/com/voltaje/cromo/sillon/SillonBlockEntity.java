@@ -173,7 +173,16 @@ public class SillonBlockEntity extends SmartBlockEntity implements IHaveGoggleIn
         empezar(p, h);
     }
 
-    private void empezar(Player p, Hueco h) {
+    /** Lo mismo sin pantalla, para la orden de los operadores: a quien ya esté tumbado. */
+    public boolean operar(LivingEntity e, Hueco h, ItemStack s) {
+        if (opera > 0 || energia.getEnergyStored() < FE_OPERACION || paciente() != e || !(s.getItem() instanceof ImplanteItem x) || !Cuerpo.de(e).cabe(h, x.implante))
+            return false;
+        pieza = s;
+        empezar(e, h);
+        return true;
+    }
+
+    private void empezar(LivingEntity p, Hueco h) {
         energia.consume(FE_OPERACION);
         hueco = h;
         opera = DURACION;

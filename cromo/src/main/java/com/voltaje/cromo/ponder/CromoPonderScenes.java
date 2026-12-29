@@ -111,6 +111,13 @@ public class CromoPonderScenes {
         });
     }
 
+    private static void pecho(CreateSceneBuilder scene, ElementLink<EntityElement> quien, ItemStack s) {
+        scene.world().modifyEntity(quien, e -> {
+            if (e instanceof VoluntarioEntity v)
+                v.setItemSlot(EquipmentSlot.CHEST, s);
+        });
+    }
+
     private static Consumer<Cuerpo> con(Object... huecos) {
         return c -> {
             for (int i = 0; i < huecos.length; i += 3)
@@ -174,9 +181,9 @@ public class CromoPonderScenes {
         texto(scene, "Se recarga en el sillón, al lado de un Poste de carga, o donde estés con un Inyector de energía", pecho, true);
         texto(scene, "Con la tecla K ves tu cuerpo y su batería, y puedes apagar lo que no estés usando", pecho, true);
         texto(scene, "Con un Ojo táctico, mantén la Z: ves de cerca, y a los enemigos y los cofres a través de las paredes", util.vector().of(2.5, 2.7, 2.5), true);
-        scene.world().modifyEntity(v, e -> e.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE)));
+        pecho(scene, v, new ItemStack(Items.IRON_CHESTPLATE));
         texto(scene, "Los implantes no ocupan los huecos de la armadura: puedes llevar las dos cosas", pecho, true);
-        scene.world().modifyEntity(v, e -> e.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY));
+        pecho(scene, v, ItemStack.EMPTY);
         cuerpo(scene, v, con(Hueco.PIEL_FUERA, Implante.CAMUFLAJE, Calidad.RARO));
         particulas(scene, pecho, ParticleTypes.END_ROD, new Vec3(0, 0.05, 0), 4, 8);
         scene.idle(6);
