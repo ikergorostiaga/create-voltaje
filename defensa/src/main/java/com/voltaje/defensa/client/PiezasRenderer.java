@@ -45,8 +45,14 @@ public class PiezasRenderer<T extends Mob> extends EntityRenderer<T> {
         shadowRadius = 0.45f;
     }
 
+    /** Las suyas, si no todos los de su clase van iguales. */
+    protected Piezas piezas(T e) {
+        return piezas;
+    }
+
     @Override
     public void render(T e, float yaw, float pt, PoseStack ms, MultiBufferSource buffer, int luz) {
+        Piezas piezas = piezas(e);
         int golpe = LivingEntityRenderer.getOverlayCoords(e, 0);
         float cuerpo = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot);
         float cabeza = Mth.clamp(Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - cuerpo), -75, 75), mira = Mth.lerp(pt, e.xRotO, e.getXRot());
@@ -86,7 +92,7 @@ public class PiezasRenderer<T extends Mob> extends EntityRenderer<T> {
 
         ms.pushPose();
         VehiculoRenderer.ir(ms, 0, HOMBRO, 0);
-        ms.mulPose(Axis.YP.rotationDegrees(-cabeza * alza));
+        ms.mulPose(Axis.YP.rotationDegrees(-cabeza * Mth.clamp(alza, 0, 1)));
         ms.mulPose(Axis.XP.rotationDegrees(Mth.lerp(alza, 38 + 6 * paso + 1.5f * Mth.sin(t * 0.07f), mira - 4)));
         pieza(piezas.brazos, ms, buffer, luz, golpe);
         arma(e, pt, ms, buffer);

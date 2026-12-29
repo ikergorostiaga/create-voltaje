@@ -57,7 +57,7 @@ public class TorpedoEntity extends Projectile {
 
     @Override
     protected boolean canHitEntity(Entity e) {
-        return e instanceof Enemy && e.isAlive();
+        return Danos.enemigo(e) && e.isAlive();
     }
 
     @Override

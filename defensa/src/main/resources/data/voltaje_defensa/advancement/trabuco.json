@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_defensa:noche_pirata",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:trabuco"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.trabuco.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.trabuco.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trabuco": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_defensa:trabuco"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trabuco"
+    ]
+  ]
+}

@@ -140,10 +140,18 @@ public class ArmaItem extends Item {
         }
         dados.forEach((e, dano) -> {
             Danos.disparo(server, e, dano, p);
-            if (tipo == TipoArma.ESCOPETA)
-                e.knockback(0.7, p.getX() - e.getX(), p.getZ() - e.getZ());
+            if (tipo == TipoArma.ESCOPETA || tipo == TipoArma.TRABUCO)
+                e.knockback(tipo == TipoArma.TRABUCO ? 1.6 : 0.7, p.getX() - e.getX(), p.getZ() - e.getZ());
             PacketDistributor.sendToPlayer(p, new ImpactoPayload(!e.isAlive()));
         });
+        if (tipo == TipoArma.TRABUCO) {
+            Vec3 d = p.getViewVector(1), b = ojo.add(d.scale(1.3)).add(0, -0.2, 0);
+            server.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, b.x, b.y, b.z, 4, 0.12, 0.1, 0.12, 0.015);
+            server.sendParticles(ParticleTypes.LARGE_SMOKE, b.x, b.y, b.z, 12, 0.2, 0.15, 0.2, 0.05);
+            // el culatazo empuja al que dispara
+            p.push(-d.x * 0.35, 0.06, -d.z * 0.35);
+            p.hurtMarked = true;
+        }
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new TiroPayload(p.getId(), fines, tipo.ordinal()));
     }
 

@@ -74,7 +74,7 @@ public class AsaltoRenderer<T extends AsaltoEntity> extends PiezasRenderer<T> {
     }
 
     /** cae: de 0 (abierta encima de él) a 1 (en el suelo). */
-    private static void lona(PoseStack ms, MultiBufferSource buffer, int luz, float cae, float tam) {
+    static void lona(PoseStack ms, MultiBufferSource buffer, int luz, float cae, float tam) {
         ms.pushPose();
         ms.translate(0, Mth.lerp(cae, 4.4f, 0.15f), -2.4 * cae);
         ms.scale(ESCALA_LONA * tam, ESCALA_LONA * tam * (1 - 0.88f * cae), ESCALA_LONA * tam);

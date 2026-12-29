@@ -3,6 +3,9 @@ package com.voltaje.defensa.nucleo;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.voltaje.defensa.mar.PirataEntity;
+import com.voltaje.defensa.mar.Mar;
+import com.voltaje.defensa.mar.BarcoPirataEntity;
 import com.voltaje.defensa.DefensaRegistro;
 import com.voltaje.defensa.VoltajeDefensa;
 import com.voltaje.defensa.asalto.AsaltoEntity;
@@ -30,6 +33,7 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 
@@ -43,11 +47,13 @@ public final class Oleadas {
     private static final int MAXIMO = 40;
 
     /** Los jefes. Cada uno es un bit, porque en las oleadas altas vienen varios juntos. */
-    public static final int COLOSO = 1, DIRIGIBLE = 2, GUSANO = 4, TITAN = 8, NODRIZA = 16;
+    public static final int COLOSO = 1, DIRIGIBLE = 2, GUSANO = 4, TITAN = 8, NODRIZA = 16, GALEON = 32;
     /** Desde qué oleada viene la nave nodriza en las invasiones ovni. */
-    public static final int DESDE_NODRIZA = 8;
+    public static final int DESDE_NODRIZA = 8, DESDE_GALEON = 8;
+    /** A qué distancia del núcleo aparecen los barcos: si no hay mar por ahí, no hay noche pirata. */
+    public static final double MAR_CERCA = 24, MAR_LEJOS = 66;
 
-    /** Los tipos de enemigo: desde qué oleada salen y cuánto salen (cuanto más peso, más). Los tres últimos, solo en la invasión ovni. */
+    /** Los tipos de enemigo: desde qué oleada salen y cuánto salen (cuanto más peso, más). Los últimos, solo en la invasión ovni y en la noche pirata. */
     public enum Enemigo {
         ZOMBI("Zombis", 1, 10),
         ESQUELETO("Arqueros", 2, 6),
@@ -63,7 +69,10 @@ public final class Oleadas {
         ESCUDERO("Escuderos (su burbuja para los disparos)", 9, 1),
         MARCIANO("Marcianos (bajan por un rayo y disparan plasma)", 1, 7),
         CAZA_OVNI("Cazas (platillos muy rápidos: su plasma apaga las torretas)", 1, 4),
-        ABDUCTOR("Abductores (bajan marcianos y se llevan a los animales)", 3, 2);
+        ABDUCTOR("Abductores (bajan marcianos y se llevan a los animales)", 3, 2),
+        PIRATA_SABLE("Piratas (los lanzan desde los barcos)", 1, 6),
+        PIRATA_TRABUCO("Piratas con trabuco (de cerca, mucho cuidado)", 1, 4),
+        BALANDRA("Balandras (barcos rápidos con tres cañones por banda)", 1, 1);
 
         public final String nombre;
         public final int desde, peso;
@@ -74,8 +83,9 @@ public final class Oleadas {
             this.peso = peso;
         }
 
-        boolean esOvni() {
-            return ordinal() >= MARCIANO.ordinal();
+        /** En qué noche salen: en la normal valen para todas las que no tienen enemigos propios. */
+        Noche noche() {
+            return ordinal() >= PIRATA_SABLE.ordinal() ? Noche.PIRATAS : ordinal() >= MARCIANO.ordinal() ? Noche.OVNIS : Noche.NORMAL;
         }
 
         EntityType<? extends Mob> tipo() {
@@ -94,6 +104,8 @@ public final class Oleadas {
                 case PARACAIDISTA -> DefensaRegistro.ASALTO.get();
                 case MARCIANO -> DefensaRegistro.MARCIANO.get();
                 case CAZA_OVNI, ABDUCTOR -> DefensaRegistro.OVNI.get();
+                case PIRATA_SABLE, PIRATA_TRABUCO -> DefensaRegistro.PIRATA.get();
+                case BALANDRA -> DefensaRegistro.BALANDRA.get();
             };
         }
     }
@@ -117,6 +129,8 @@ public final class Oleadas {
         // en la invasión ovni manda la nave nodriza: los demás jefes se quedan en casa
         if (noche == Noche.OVNIS)
             return oleada >= DESDE_NODRIZA ? NODRIZA : 0;
+        if (noche == Noche.PIRATAS)
+            return oleada >= DESDE_GALEON ? GALEON : 0;
         if (!hayJefe(oleada))
             return 0;
         return switch (oleada / CADA_JEFE) {
@@ -137,7 +151,7 @@ public final class Oleadas {
 
     /** Si es uno de los jefes: a esos no se les congela ni se les arrastra. */
     public static boolean esJefe(LivingEntity e) {
-        return e instanceof ColosoEntity || e instanceof DirigibleEntity || e instanceof GusanoEntity || e instanceof TitanEntity || e instanceof NaveNodrizaEntity;
+        return e instanceof ColosoEntity || e instanceof DirigibleEntity || e instanceof GusanoEntity || e instanceof TitanEntity || e instanceof NaveNodrizaEntity || e instanceof BarcoPirataEntity;
     }
 
     public static String nombreJefes(int jefes) {
@@ -152,6 +166,8 @@ public final class Oleadas {
             l.add("el TITÁN");
         if ((jefes & NODRIZA) != 0)
             l.add("la NAVE NODRIZA");
+        if ((jefes & GALEON) != 0)
+            l.add("el GALEÓN PIRATA");
         return l.size() < 2 ? String.join("", l) : String.join(", ", l.subList(0, l.size() - 1)) + " y " + l.get(l.size() - 1);
     }
 
@@ -159,7 +175,7 @@ public final class Oleadas {
     public static List<Enemigo> tipos(int oleada, Noche noche) {
         List<Enemigo> l = new ArrayList<>();
         for (Enemigo e : Enemigo.values())
-            if (oleada >= e.desde && e.esOvni() == (noche == Noche.OVNIS))
+            if (oleada >= e.desde && e.noche() == (noche.propia() ? noche : Noche.NORMAL))
                 l.add(e);
         return l;
     }
@@ -179,6 +195,8 @@ public final class Oleadas {
     /** Crea un enemigo de esa oleada en ese sitio y lo manda contra el núcleo. */
     @Nullable
     public static Mob crear(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, Dificultad dificultad, Noche noche) {
+        if (noche == Noche.PIRATAS)
+            return crearPirata(level, nucleo, oleada, dificultad);
         Enemigo tipo = elegir(oleada, noche, level.random);
         Mob m = tipo.tipo().create(level);
         if (m == null)
@@ -200,8 +218,52 @@ public final class Oleadas {
         return m;
     }
 
+    /** El mar más cercano por donde pueden llegar los barcos, o null. */
+    @Nullable
+    public static Vec3 mar(ServerLevel level, BlockPos nucleo) {
+        return Mar.entrada(level, nucleo.getCenter(), MAR_CERCA, MAR_LEJOS);
+    }
+
+    /** Primero llegan los barcos, y ellos van lanzando a los piratas. Si los hundes, vienen más. */
+    @Nullable
+    private static Mob crearPirata(ServerLevel level, BlockPos nucleo, int oleada, Dificultad dificultad) {
+        List<BarcoPirataEntity> barcos = level.getEntitiesOfClass(BarcoPirataEntity.class, AABB.ofSize(nucleo.getCenter(), 200, 120, 200),
+                b -> b.isAlive() && b.getPersistentData().contains(ETIQUETA) && b.getPersistentData().getLong(ETIQUETA) == nucleo.asLong());
+        long balandras = barcos.stream().filter(b -> !b.clase().galeon()).count();
+        if (barcos.isEmpty() || balandras < Math.min(3, 1 + oleada / 6) && level.random.nextInt(3) == 0) {
+            Vec3 p = mar(level, nucleo);
+            BarcoPirataEntity b = p == null ? null : DefensaRegistro.BALANDRA.get().create(level);
+            return b == null ? null : soltarBarco(level, b, nucleo, p, oleada, dificultad);
+        }
+        PirataEntity m = DefensaRegistro.PIRATA.get().create(level);
+        if (m == null)
+            return null;
+        m.setVariante(level.random.nextInt(5) < 2 ? PirataEntity.TRABUCO : PirataEntity.SABLE);
+        fortalecer(m, oleada, dificultad.vida);
+        m.setPersistenceRequired();
+        m.setCanPickUpLoot(false);
+        m.getPersistentData().putLong(ETIQUETA, nucleo.asLong());
+        return barcos.get(level.random.nextInt(barcos.size())).lanzar(level, m, nucleo.getCenter()) ? m : null;
+    }
+
+    @Nullable
+    private static Mob soltarBarco(ServerLevel level, BarcoPirataEntity b, BlockPos nucleo, Vec3 p, int oleada, Dificultad dificultad) {
+        Mob m = soltar(level, b, nucleo, BlockPos.containing(p), oleada, dificultad);
+        if (m != null) {
+            Vec3 d = nucleo.getCenter().subtract(p);
+            m.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+            level.playSound(null, p.x, p.y + 4, p.z, DefensaRegistro.SON_CAMPANA.get(), net.minecraft.sounds.SoundSource.HOSTILE, 5, 1);
+        }
+        return m;
+    }
+
     @Nullable
     public static Mob crearJefe(ServerLevel level, BlockPos nucleo, BlockPos sitio, int oleada, Dificultad dificultad, int cual) {
+        if (cual == GALEON) {
+            Vec3 p = mar(level, nucleo);
+            BarcoPirataEntity b = p == null ? null : DefensaRegistro.GALEON.get().create(level);
+            return b == null ? null : soltarBarco(level, b, nucleo, p, oleada, dificultad);
+        }
         Mob m = (cual == DIRIGIBLE ? DefensaRegistro.DIRIGIBLE : cual == GUSANO ? DefensaRegistro.GUSANO : cual == TITAN ? DefensaRegistro.TITAN
                 : cual == NODRIZA ? DefensaRegistro.NAVE_NODRIZA : DefensaRegistro.COLOSO).get().create(level);
         // el dirigible llega por el aire, el gusano por debajo del suelo y la nodriza baja del cielo, justo encima

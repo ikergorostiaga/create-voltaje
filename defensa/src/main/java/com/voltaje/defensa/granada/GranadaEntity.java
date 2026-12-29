@@ -78,7 +78,7 @@ public class GranadaEntity extends ThrowableProjectile {
     @Override
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
-        if (hit.getEntity() instanceof Enemy && level() instanceof ServerLevel server)
+        if (Danos.enemigo(hit.getEntity()) && level() instanceof ServerLevel server)
             estallar(server);
         else
             setDeltaMovement(getDeltaMovement().scale(-0.2));

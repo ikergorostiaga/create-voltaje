@@ -13,7 +13,7 @@ import net.minecraft.util.Mth;
 /** Telas que se mueven con el viento: las banderas y las velas. */
 final class Bandera {
 
-    static final ResourceLocation VOLTAJE = tela("bandera"), PIRATA = tela("bandera_pirata"), VELA = tela("vela"), VELA_CALAVERA = tela("vela_calavera"), ASTA = tela("asta");
+    static final ResourceLocation VOLTAJE = tela("bandera"), PIRATA = tela("bandera_pirata"), VELA = tela("vela"), VELA_CALAVERA = tela("vela_calavera"), ASTA = tela("asta"), JARCIA = tela("jarcia");
 
     private Bandera() {
     }
@@ -99,6 +99,18 @@ final class Bandera {
             // dos tiras, con la barriga en medio
             tira(p, vc, q[0], q[1], mg, mf, f, g, 0, 0.5f, luz);
             tira(p, vc, mf, mg, q[2], q[3], f, g, 0.5f, 1, luz);
+        }
+    }
+
+    /** Las escalas de cuerda, de lo alto del palo a las dos bordas. */
+    static void jarcia(PoseStack ms, MultiBufferSource buffer, int luz, float z, float x, float y, float ancho, float arriba) {
+        VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(JARCIA));
+        PoseStack.Pose p = ms.last();
+        for (int s = -1; s <= 1; s += 2) {
+            punto(p, vc, s * 0.2f, arriba, z - 0.15f, 0.4f, 0, s, 0.2f, 0, luz);
+            punto(p, vc, s * 0.2f, arriba, z + 0.15f, 0.6f, 0, s, 0.2f, 0, luz);
+            punto(p, vc, s * x, y, z + ancho, 1, 1, s, 0.2f, 0, luz);
+            punto(p, vc, s * x, y, z - ancho, 0, 1, s, 0.2f, 0, luz);
         }
     }
 

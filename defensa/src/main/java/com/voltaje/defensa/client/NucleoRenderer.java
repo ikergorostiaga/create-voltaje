@@ -42,6 +42,18 @@ public class NucleoRenderer implements BlockEntityRenderer<NucleoBlockEntity> {
         Dibujo.modelo(DefensaPartials.ANILLO, ms, buffer, light);
         ms.popPose();
 
+        // la bandera pirata, izada hasta que se van
+        if (be.getNoche() == com.voltaje.defensa.nucleo.Noche.PIRATAS) {
+            int luzArriba = be.getLevel() == null ? light : net.minecraft.client.renderer.LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos().above());
+            ms.pushPose();
+            ms.translate(0.12, 0.95, 0.12);
+            Bandera.asta(ms, buffer, luzArriba, 2.3f);
+            ms.translate(0, 2.25, 0);
+            ms.mulPose(Axis.YP.rotationDegrees(55));
+            Bandera.dibujar(ms, buffer, luzArriba, Bandera.PIRATA, t, 1.3f, 0.85f, 0.75f);
+            ms.popPose();
+        }
+
         // durante la oleada, una columna de luz para encontrarlo desde lejos
         if (guerra) {
             VertexConsumer vc = buffer.getBuffer(RenderType.lightning());

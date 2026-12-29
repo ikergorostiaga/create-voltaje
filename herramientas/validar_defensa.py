@@ -174,7 +174,7 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio', 'baliza_refuerzos', 'placa_nucleo', 'medalla_defensor', 'corazon_titan', 'torreta_enemiga', 'aleacion_alienigena', 'nucleo_plasma', 'cerebro_nodriza'} - SIN_OBJETO):
+for n in sorted((bloques | objetos) - con_receta - {'chatarra_asedio', 'baliza_refuerzos', 'placa_nucleo', 'medalla_defensor', 'corazon_titan', 'torreta_enemiga', 'aleacion_alienigena', 'nucleo_plasma', 'cerebro_nodriza', 'cofre_pirata'} - SIN_OBJETO):
     if not n.endswith('_spawn_egg'):
         err(f'{n} no tiene receta')
 for n in re.findall(r'DefensaLogros\.dar\(\w+, "([a-z0-9_]+)"', todo):

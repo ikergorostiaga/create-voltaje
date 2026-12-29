@@ -27,6 +27,11 @@ public class NucleoBlock extends BloqueDefensa<NucleoBlockEntity> {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
+        if (stack.is(DefensaItems.BANDERA_PIRATA.get())) {
+            if (level.getBlockEntity(pos) instanceof NucleoBlockEntity n && !level.isClientSide && n.izarBandera(player))
+                stack.consume(1, player);
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!stack.is(DefensaItems.PLACA_NUCLEO.get()))
             return super.useItemOn(stack, state, level, pos, player, hand, hit);
         if (level.getBlockEntity(pos) instanceof NucleoBlockEntity n && !level.isClientSide && n.ponerPlaca(player))

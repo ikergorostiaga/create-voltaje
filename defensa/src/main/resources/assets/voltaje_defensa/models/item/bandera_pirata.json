@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "voltaje_defensa:item/bandera_pirata"
+  }
+}

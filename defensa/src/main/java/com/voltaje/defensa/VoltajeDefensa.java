@@ -58,15 +58,15 @@ public class VoltajeDefensa {
                         for (var i : java.util.List.of(DefensaItems.BALAS, DefensaItems.PROYECTIL_MORTERO, DefensaItems.MISIL,
                                 DefensaItems.BALA_PERFORANTE, DefensaItems.OBUS, DefensaItems.MISIL_EXPLOSIVO, DefensaItems.MISIL_INCENDIARIO,
                                 DefensaItems.MISIL_NUCLEAR, DefensaItems.TORPEDO, DefensaItems.GRANADA_EXPLOSIVA, DefensaItems.GRANADA_CONGELANTE,
-                                DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD, DefensaItems.PISTOLA, DefensaItems.FUSIL, DefensaItems.ESCOPETA, DefensaItems.LANZACOHETES, DefensaItems.FUSIL_PLASMA,
+                                DefensaItems.GRANADA_ELECTRICA, DefensaItems.GRANADA_GRAVEDAD, DefensaItems.PISTOLA, DefensaItems.FUSIL, DefensaItems.ESCOPETA, DefensaItems.TRABUCO, DefensaItems.LANZACOHETES, DefensaItems.FUSIL_PLASMA,
                                 DefensaItems.CAMUFLAJE_CAPUCHA, DefensaItems.CAMUFLAJE_CHAQUETA, DefensaItems.CAMUFLAJE_PANTALONES, DefensaItems.CAMUFLAJE_BOTAS,
                                 DefensaItems.ESCUDO_ELECTRICO, DefensaItems.CAPSULA_BUNKER, DefensaItems.MECHA,
                                 DefensaItems.TANQUE, DefensaItems.HELICOPTERO, DefensaItems.SUBMARINO, DefensaItems.BARCO_GUERRA, DefensaItems.PLATILLO, DefensaItems.MANDO_ORBITAL, DefensaItems.PLANO_PATRULLA, DefensaItems.BALIZA_REFUERZOS,
                                 DefensaItems.PLACA_NUCLEO, DefensaItems.MEJORA_DANO, DefensaItems.CHATARRA_ASEDIO, DefensaItems.MEDALLA_DEFENSOR, DefensaItems.CORAZON_TITAN,
-                                DefensaItems.ALEACION, DefensaItems.NUCLEO_PLASMA, DefensaItems.CEREBRO_NODRIZA,
+                                DefensaItems.ALEACION, DefensaItems.NUCLEO_PLASMA, DefensaItems.CEREBRO_NODRIZA, DefensaItems.BANDERA_PIRATA, DefensaItems.COFRE_PIRATA,
                                 DefensaItems.HUEVO_TALADRADOR, DefensaItems.HUEVO_ESCUDERO, DefensaItems.HUEVO_MEDICO, DefensaItems.HUEVO_SABOTEADOR,
-                                DefensaItems.HUEVO_ASALTO, DefensaItems.HUEVO_COMANDANTE, DefensaItems.HUEVO_OVNI, DefensaItems.HUEVO_MARCIANO,
-                                DefensaItems.HUEVO_COLOSO, DefensaItems.HUEVO_DIRIGIBLE, DefensaItems.HUEVO_GUSANO, DefensaItems.HUEVO_TITAN, DefensaItems.HUEVO_NODRIZA))
+                                DefensaItems.HUEVO_ASALTO, DefensaItems.HUEVO_COMANDANTE, DefensaItems.HUEVO_OVNI, DefensaItems.HUEVO_MARCIANO, DefensaItems.HUEVO_PIRATA, DefensaItems.HUEVO_BALANDRA,
+                                DefensaItems.HUEVO_COLOSO, DefensaItems.HUEVO_DIRIGIBLE, DefensaItems.HUEVO_GUSANO, DefensaItems.HUEVO_TITAN, DefensaItems.HUEVO_NODRIZA, DefensaItems.HUEVO_GALEON))
                             output.accept(i.get());
                         deVoltaje().forEach(output::accept);
                     })

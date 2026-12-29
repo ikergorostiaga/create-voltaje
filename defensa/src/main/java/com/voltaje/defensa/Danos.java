@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.voltaje.defensa.mar.BarcoPirataEntity;
 import com.voltaje.defensa.basenemiga.TorretaEnemigaBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -18,12 +19,14 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.entity.PartEntity;
 
 /** El daño que hacen las defensas: respeta la armadura, no empuja y apunta la muerte al dueño (para que dé experiencia). */
 public final class Danos {
@@ -79,15 +82,34 @@ public final class Danos {
         e.hurt(torreta(level), dano);
     }
 
+    /** Si es un enemigo, o un trozo del casco de uno. */
+    public static boolean enemigo(Entity e) {
+        return e instanceof Enemy || e instanceof PartEntity<?> p && p.getParent() instanceof Enemy;
+    }
+
+    /** A cuánto queda lo más cercano de su cuerpo: los barcos son mucho más largos que su caja. */
+    public static double lejos(Entity e, Vec3 c) {
+        double d = e.getBoundingBox().distanceToSqr(c);
+        if (e.getParts() != null)
+            for (PartEntity<?> p : e.getParts())
+                d = Math.min(d, p.getBoundingBox().distanceToSqr(c));
+        return Math.sqrt(d);
+    }
+
     /** Una explosión que solo hiere a los enemigos: ni rompe bloques ni hace daño a jugadores o animales. */
     public static void explosion(ServerLevel level, Vec3 c, float radio, float dano, @Nullable UUID dueno) {
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, AABB.ofSize(c, radio * 2, radio * 2, radio * 2),
-                x -> x instanceof Enemy && x.isAlive())) {
+                x -> x instanceof Enemy && x.isAlive() && !(x instanceof BarcoPirataEntity))) {
             double d = e.getBoundingBox().getCenter().distanceTo(c);
             if (d > radio + e.getBbWidth() / 2)
                 continue;
             float parte = (float) Math.max(0.35, 1 - 0.65 * d / radio);
             golpear(level, e, dano * parte, dueno);
+        }
+        for (BarcoPirataEntity b : level.getEntitiesOfClass(BarcoPirataEntity.class, AABB.ofSize(c, 26, 22, 26), BarcoPirataEntity::isAlive)) {
+            double d = lejos(b, c);
+            if (d < radio)
+                golpear(level, b, dano * (float) Math.max(0.35, 1 - 0.65 * d / radio), dueno);
         }
         for (TorretaEnemigaBlockEntity t : TorretaEnemigaBlockEntity.cerca(level, c, radio + 0.7))
             t.golpe(level, dano);

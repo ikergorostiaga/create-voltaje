@@ -495,11 +495,11 @@ def piel_tex():
 MONTAJE = {
     # palos: (x, y del pie, z, alto, inclinación); vergas: (y, z, largo); velas: (tela, y, z, ancho arriba, ancho abajo, alto, hincha)
     'balandra': dict(palos=[(0, 1.7, 0.8, 9.2, 0), (0, 2.7, 4.9, 3.6, -68)], vergas=[(9.2, 0.8, 4), (5.2, 0.8, 4.9)], velas=[('vela_calavera', 9.05, 1.15, 3.7, 4.6, 3.8, 0.75)],
-                     foques=[((0, 9.6, 0.5), (0, 3.1, 0.5), (0, 3.4, -5), 0.35), ((0, 8.8, 1.1), (0, 4.1, 7.9), (0, 3.2, 4.4), 0.25)], jarcias=[(0.8, 1.55, 2.25, 0.8, 8.2)], canones=(1.53, 1.12, (-1.6, 0, 1.6)),
+                     foques=[((0, 9.6, 0.5), (0, 3.1, 0.5), (0, 3.4, -5), 0.35), ((0, 5.2, 1.7), (0, 4.1, 7.9), (0, 3.2, 4.4), 0.2)], jarcias=[(0.8, 1.55, 2.25, 0.8, 8.2)], canones=(1.53, 1.12, (-1.6, 0, 1.6)),
                      timon=(2.35, -4.2), faroles=[(0, 3, -5.35)], mascaron=(2.7, 5.5), banderas=[(0, 10.9, 0.8, 1.7, 1.1)], cofa=None, barriles=(-0.6, 1.7, -2.4), cofre=(0.55, 2.35, -3.7)),
     'galeon': dict(palos=[(0, 4.2, -5.2, 7.6, 0), (0, 2.9, 0.6, 13.4, 0), (0, 3.9, 5.4, 10, 0), (0, 4.8, 8.9, 5.6, -66)], vergas=[(14.1, 0.6, 4.9), (10, 0.6, 7), (12.6, 5.4, 4), (9.2, 5.4, 5.5)],
                    velas=[('vela', 13.95, 1, 4.6, 5.8, 3.5, 0.7), ('vela_calavera', 9.85, 1.05, 6.6, 7, 4.9, 1), ('vela', 12.45, 5.8, 3.7, 4.6, 2.9, 0.55), ('vela', 9.05, 5.85, 5.1, 5.5, 3.7, 0.75)],
-                   foques=[((0, 11.2, -5.5), (0, 6.6, -5.5), (0, 7.4, -9.9), 0.3), ((0, 12, 5.8), (0, 7, 13.7), (0, 5.4, 9.4), 0.3)], jarcias=[(0.6, 2.62, 3.6, 0.7, 12.4), (5.4, 2.35, 4.65, 0.6, 11)], canones=(2.1, 2.3, (-5.6, -3.2, -1.6, 0, 1.6, 3.2)),
+                   foques=[((0, 11.2, -5.5), (0, 6.6, -5.5), (0, 7.4, -9.9), 0.3), ((0, 9.4, 6.95), (0, 7, 13.7), (0, 5.4, 9.4), 0.3)], jarcias=[(0.6, 2.62, 3.6, 0.7, 12.4), (5.4, 2.35, 4.65, 0.6, 11)], canones=(2.1, 2.3, (-5.6, -3.2, -1.6, 0, 1.6, 3.2)),
                    timon=(5.7, -8.1), faroles=[(-1.4, 6.55, -9.75), (1.4, 6.55, -9.75), (0, 6.6, -9.85)], mascaron=(4.55, 9.75), banderas=[(0, 16.3, 0.6, 2.5, 1.6), (0, 13.9, 5.4, 1.5, 1)], cofa=(11.2, 0.6), barriles=(1.3, 2.9, -2.4), cofre=(-1.2, 2.9, -2.6)),
 }
 
@@ -672,5 +672,56 @@ def icono_barco(cual, nombre, yaw=48, pitch=20, lado=32):
     json.dump({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'voltaje_defensa:item/{nombre}'}}, open(f'{px.OUT}/models/item/{nombre}.json', 'w'), indent=2)
 
 
+# ====================================================================== lo que sueltan los piratas
+def build_botin():
+    """La bala de cañón, el trabuco, el cofre y la bandera en la mano, y los huevos."""
+    bola = {'hierro': 'acero_oscuro', 'osc': 'grafito', 'particle': 'grafito'}
+    p = desde(0, 0, 0); E = []
+    for eje in 'xyz':
+        E += ocho(p, 2.6, 5.9, 10.1, '#osc' if eje == 'y' else '#hierro', eje, (8, 8)) + ocho(p, 1.7, 5.2, 10.8, '#osc' if eje == 'y' else '#hierro', eje, (8, 8))
+    modelo('bola_canon', bola, E)
+    A = dict(ARM, roble='barco_roble', oro='barco_oro', ebano='barco_ebano', rojo='pirata_rojo')
+    q = desde(0, 0, 0)
+    E = [  # la caja de madera, con la culata que baja
+         q((6.7, 7, 0), (9.3, 9.6, 17), '#roble'), q((6.8, 5.6, -5), (9.2, 9.2, 0.6), '#roble', rot=('x', -22.5, (8, 8, 0))), q((6.5, 3, -9.6), (9.5, 8.8, -4), '#roble', rot=('x', -22.5, (8, 8, 0))),
+         q((6.3, 2.8, -10.4), (9.7, 9, -9.4), '#oro', rot=('x', -22.5, (8, 8, 0))),
+         # el cañón, que se abre como una trompeta
+         *ocho(q, 1.5, 3, 20, '#acero', 'z', (8, 10.4)), *ocho(q, 1.9, 3, 5, '#oro', 'z', (8, 10.4)), *ocho(q, 1.8, 11, 12, '#oro', 'z', (8, 10.4)), *ocho(q, 2.1, 20, 22, '#acero', 'z', (8, 10.4)),
+         *ocho(q, 2.8, 22, 24, '#acero', 'z', (8, 10.4)), *ocho(q, 3.5, 24, 25.6, '#oro', 'z', (8, 10.4)), q((5.6, 8, 25.6), (10.4, 12.8, 25.7), '#boca'),
+         # la llave de chispa, el gatillo y su guarda
+         q((9.2, 8.4, 1.4), (10, 10.6, 6), '#oro'), q((9.3, 10.6, 2), (10, 13, 3.2), '#acero', rot=('x', -22.5, (9.6, 10.6, 2.6))), q((9.3, 10.6, 4.6), (10, 12.2, 5.4), '#acero'), q((9.2, 12.4, 2.6), (10.1, 13.4, 4.2), '#ebano', rot=('x', -22.5, (9.6, 10.6, 2.6))),
+         q((7.4, 4.6, 1), (8.6, 5.2, 5), '#oro'), q((7.4, 5.2, 4.4), (8.6, 7, 5), '#oro'), q((7.6, 5.2, 2.6), (8.4, 7, 3.2), '#acero'),
+         # la baqueta por debajo, los adornos y un pañuelo atado
+         q((7.6, 6.2, 5), (8.4, 6.9, 20), '#ebano'), q((6.5, 7.4, 8), (9.5, 8.2, 9.2), '#oro'), q((6.4, 6.8, 13.4), (9.6, 11.6, 15), '#rojo'), q((9.4, 4, 13.8), (10, 7.6, 14.8), '#rojo', rot=('z', 22.5, (9.6, 7.6, 14.2)))]
+    item_model('trabuco', block_model({k: V(v) for k, v in A.items()}, arreglar_uv(E), parent='minecraft:block/block', display=en_mano(largo=36, gui=0.64, alto=0.4, lado=0.4, mano=(0, -0.2, -0.6))))
+    # el cofre en la mano: el mismo del barco, apoyado en el suelo del bloque
+    m = json.load(open(f'{px.OUT}/models/block/barco_cofre.json'))
+    for e in m['elements']:
+        for c in ('from', 'to'):
+            e[c][1] += 16
+        if 'rotation' in e:
+            e['rotation']['origin'][1] += 16
+    m['parent'] = 'minecraft:block/block'
+    m['display'] = {'gui': {'rotation': [30, 215, 0], 'translation': [0, -0.6, 0], 'scale': [0.72] * 3}, 'fixed': {'rotation': [0, 180, 0], 'scale': [0.6] * 3}}
+    item_model('cofre_pirata', m)
+    # la bandera: la de los barcos, en su palo
+    b = Image.open(f'{px.OUT}/textures/entity/barco/bandera_pirata.png').convert('RGBA')
+    w = Image.new('RGBA', (32, 32)); w.paste(b.resize((25, 17), Image.LANCZOS), (6, 3))
+    for y in range(1, 31):
+        for x, c in ((3, '#a67c52'), (4, '#7e5937'), (5, '#48301c')):
+            w.putpixel((x, y), tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,))
+    for x in (3, 4, 5):
+        w.putpixel((x, 0), (236, 195, 90, 255)); w.putpixel((x, 1), (184, 130, 30, 255))
+    # el borde de abajo ondea un poco
+    q_ = np.array(w)
+    for x in range(6, 31):
+        d = int(round(math.sin((x - 6) * 0.42) * 1.2 * (x - 6) / 25))
+        q_[:, x] = np.roll(q_[:, x], d, axis=0)
+    Image.fromarray(q_, 'RGBA').save(f'{px.OUT}/textures/item/bandera_pirata.png')
+    item_model('bandera_pirata', {'parent': 'minecraft:item/handheld', 'textures': {'layer0': 'voltaje_defensa:item/bandera_pirata'}})
+    for n in ('pirata', 'balandra_pirata', 'galeon_pirata'):
+        item_model(f'{n}_spawn_egg', {'parent': 'minecraft:item/template_spawn_egg'})
+
+
 if __name__ == '__main__':
-    build_barco(); build_telas(); build_barcos_pirata(); build_piratas(); icono_barco('guerra', 'barco_guerra')
+    build_barco(); build_telas(); build_barcos_pirata(); build_piratas(); build_botin(); icono_barco('guerra', 'barco_guerra')

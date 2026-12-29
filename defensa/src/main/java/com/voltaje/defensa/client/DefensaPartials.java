@@ -146,6 +146,29 @@ public class DefensaPartials {
     public static final PartialModel BARCO_ANCLA = parte("barco_ancla");
     public static final PartialModel BARCO_PROA = parte("barco_proa");
     public static final PartialModel BARCO_BOTE = parte("barco_bote");
+    // la noche pirata
+    public static final PartialModel BARCO_CANON = parte("barco_canon");
+    public static final PartialModel BARCO_PALO = parte("barco_palo");
+    public static final PartialModel BARCO_VERGA = parte("barco_verga");
+    public static final PartialModel BARCO_COFA = parte("barco_cofa");
+    public static final PartialModel BARCO_RUEDA = parte("barco_rueda");
+    public static final PartialModel BARCO_PEDESTAL = parte("barco_pedestal");
+    public static final PartialModel BARCO_FAROL = parte("barco_farol");
+    public static final PartialModel BARCO_MASCARON = parte("barco_mascaron");
+    public static final PartialModel BARCO_BARRILES = parte("barco_barriles");
+    public static final PartialModel BARCO_COFRE = parte("barco_cofre");
+    public static final PartialModel PIRATA_PIERNA = parte("pirata_pierna");
+    public static final PartialModel PIRATA_PIERNA_CAPITAN = parte("pirata_pierna_capitan");
+    public static final PartialModel PIRATA_CUERPO = parte("pirata_cuerpo");
+    public static final PartialModel PIRATA_CUERPO_TRABUCO = parte("pirata_cuerpo_trabuco");
+    public static final PartialModel PIRATA_CUERPO_CAPITAN = parte("pirata_cuerpo_capitan");
+    public static final PartialModel PIRATA_CABEZA = parte("pirata_cabeza");
+    public static final PartialModel PIRATA_CABEZA_TRABUCO = parte("pirata_cabeza_trabuco");
+    public static final PartialModel PIRATA_CABEZA_CAPITAN = parte("pirata_cabeza_capitan");
+    public static final PartialModel PIRATA_BRAZOS = parte("pirata_brazos");
+    public static final PartialModel PIRATA_BRAZOS_TRABUCO = parte("pirata_brazos_trabuco");
+    public static final PartialModel PIRATA_BRAZOS_CAPITAN = parte("pirata_brazos_capitan");
+    public static final PartialModel BOLA_CANON = parte("bola_canon");
 
     private static PartialModel parte(String nombre) {
         return PartialModel.of(ResourceLocation.fromNamespaceAndPath(VoltajeDefensa.MOD_ID, "block/" + nombre));

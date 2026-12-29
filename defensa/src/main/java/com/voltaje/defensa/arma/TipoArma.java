@@ -20,7 +20,9 @@ public enum TipoArma {
     /** Un cohete que estalla sin romper bloques. */
     LANZACOHETES(36, 14, 1, 1, 96, 0, 0, false, 40, 5, 0.3f),
     /** Bolas de plasma: el cargador es su batería. */
-    PLASMA(11, 4, 300, 0, 96, 1, 0.8f, true, 20, 0.6f, 0.3f);
+    PLASMA(11, 4, 300, 0, 96, 1, 0.8f, true, 20, 0.6f, 0.3f),
+    /** El de los piratas: un solo tiro, pero de cerca lo barre todo. */
+    TRABUCO(5.5f, 10, 1, 1, 15, 10, 9, false, 30, 8, 0.1f);
 
     public final float dano;
     /** Ticks entre disparos. */
@@ -64,6 +66,7 @@ public enum TipoArma {
             case ESCOPETA -> DefensaRegistro.SON_ESCOPETA;
             case LANZACOHETES -> DefensaRegistro.SON_MISIL;
             case PLASMA -> DefensaRegistro.SON_PLASMA;
+            case TRABUCO -> DefensaRegistro.SON_TRABUCO;
         };
         return s.get();
     }

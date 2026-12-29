@@ -213,7 +213,16 @@ public class NucleoBlockEntity extends SmartBlockEntity
             return;
         }
         rumbo = level.random.nextDouble() * Math.PI * 2;
-        boolean haySitio = false;
+        // los piratas llegan por el mar: si ya no lo hay, es una noche normal
+        if (noche == Noche.PIRATAS) {
+            Vec3 mar = Oleadas.mar(server, worldPosition);
+            if (mar == null) {
+                noche = Noche.NORMAL;
+                llamada = false;
+            } else
+                rumbo = Math.atan2(mar.z - worldPosition.getZ(), mar.x - worldPosition.getX());
+        }
+        boolean haySitio = noche == Noche.PIRATAS;
         for (int i = 0; i < 8 && !haySitio; i++) {
             haySitio = sitio(server) != null;
             if (!haySitio)
@@ -233,7 +242,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         quedan = total;
         level.playSound(null, worldPosition, DefensaRegistro.SON_CUERNO.get(), SoundSource.HOSTILE, 4f, 1f);
         decir(server, Component.literal("¡Oleada " + oleada + "! Llegan " + total + " enemigos por el " + punto(rumbo)
-                + (oleada >= 6 ? " y el " + punto(rumbo + Math.PI) : "") + (faltanJefes != 0 ? ", y con ellos " + Oleadas.nombreJefes(faltanJefes) : "") + ".")
+                + (oleada >= 6 && noche != Noche.PIRATAS ? " y el " + punto(rumbo + Math.PI) : "") + (faltanJefes != 0 ? ", y con ellos " + Oleadas.nombreJefes(faltanJefes) : "") + ".")
                 .withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
         if (noche != Noche.NORMAL)
             decir(server, Component.literal(noche.nombre + ": " + noche.que.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + noche.que.substring(1) + ".")
@@ -282,7 +291,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
     private void llevarOleada(ServerLevel server) {
         // van saliendo poco a poco
         for (int i = 0; i < 2 && (porSalir > 0 || faltanJefes != 0); i++) {
-            BlockPos p = sitio(server);
+            BlockPos p = noche == Noche.PIRATAS ? worldPosition : sitio(server);
             int jefe = Integer.lowestOneBit(faltanJefes);
             Mob m = p == null ? null : jefe != 0 ? Oleadas.crearJefe(server, worldPosition, p, oleada, dificultad, jefe)
                     : Oleadas.crear(server, worldPosition, p, oleada, dificultad, noche);
@@ -358,6 +367,10 @@ public class NucleoBlockEntity extends SmartBlockEntity
         }
         if (noche == Noche.OVNIS)
             soltar(DefensaItems.ALEACION.get(), Math.round((2 + oleada / 3f) * dificultad.botin));
+        if (noche == Noche.PIRATAS) {
+            soltar(DefensaItems.COFRE_PIRATA.get(), 1 + oleada / 8);
+            soltar(Items.GOLD_INGOT, Math.round((3 + oleada / 2f) * dificultad.botin));
+        }
         ExperienceOrb.award(server, arriba(), 20 + 15 * oleada);
         Vec3 c = arriba();
         server.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, c.x, c.y, c.z, 60, 0.4, 0.5, 0.4, 0.4);
@@ -373,6 +386,8 @@ public class NucleoBlockEntity extends SmartBlockEntity
                 DefensaLogros.dar(p, "pesadilla");
             if (noche == Noche.OVNIS)
                 DefensaLogros.dar(p, "invasion");
+            if (noche == Noche.PIRATAS)
+                DefensaLogros.dar(p, "noche_pirata");
         }
         oleada++;
         terminar();
@@ -416,7 +431,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
         enemigos.clear();
         llamada = false;
         // ya se sabe qué noche tocará la próxima vez
-        noche = level == null ? Noche.NORMAL : Noche.sortear(oleada, level.random);
+        noche = level instanceof ServerLevel server ? Noche.sortear(oleada, Oleadas.mar(server, worldPosition) != null, level.random) : Noche.NORMAL;
         barra.removeAllPlayers();
         setChanged();
         sendData();
@@ -437,7 +452,7 @@ public class NucleoBlockEntity extends SmartBlockEntity
 
     /** Los jefes de la oleada que toca. */
     public int jefes() {
-        return llamada ? Oleadas.NODRIZA : Oleadas.jefes(oleada, noche);
+        return llamada ? noche == Noche.PIRATAS ? Oleadas.GALEON : Oleadas.NODRIZA : Oleadas.jefes(oleada, noche);
     }
 
     /** El transmisor: la oleada que toca empieza ya y es una invasión ovni con su nave nodriza. Devuelve si ha empezado. */
@@ -453,6 +468,28 @@ public class NucleoBlockEntity extends SmartBlockEntity
             llamada = false;
         }
         return enCurso;
+    }
+
+    /** La bandera pirata: la próxima oleada será una noche pirata, y con su galeón. Devuelve lo que ha pasado. */
+    public boolean izarBandera(@Nullable Player quien) {
+        if (!(level instanceof ServerLevel server))
+            return false;
+        if (enCurso || noche == Noche.PIRATAS && llamada) {
+            avisar(quien, enCurso ? "Ahora no: hay una oleada en marcha" : "Ya hay una bandera pirata izada: vienen en la próxima oleada");
+            return false;
+        }
+        if (Oleadas.mar(server, worldPosition) == null) {
+            avisar(quien, "Los piratas no pueden llegar: hace falta mar o un lago grande a menos de " + (int) Oleadas.MAR_LEJOS + " bloques");
+            return false;
+        }
+        noche = Noche.PIRATAS;
+        llamada = true;
+        level.playSound(null, worldPosition, DefensaRegistro.SON_CAMPANA.get(), SoundSource.BLOCKS, 3, 1);
+        level.playSound(null, worldPosition, DefensaRegistro.SON_PIRATA.get(), SoundSource.BLOCKS, 2, 0.8f);
+        decir(server, Component.literal("¡Has izado la bandera pirata! La próxima oleada llegará por el mar, y traerá su galeón.").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        setChanged();
+        sendData();
+        return true;
     }
 
     /** Un enemigo lo golpea, o algo estalla a su lado. */

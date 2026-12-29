@@ -63,6 +63,9 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             case MARCIANO -> DefensaItems.HUEVO_MARCIANO.get();
             case CAZA_OVNI -> DefensaItems.HUEVO_OVNI.get();
             case ABDUCTOR -> DefensaItems.ALEACION.get();
+            case PIRATA_SABLE -> DefensaItems.HUEVO_PIRATA.get();
+            case PIRATA_TRABUCO -> DefensaItems.TRABUCO.get();
+            case BALANDRA -> DefensaItems.HUEVO_BALANDRA.get();
         });
     }
 
@@ -166,6 +169,11 @@ public class NucleoScreen extends PantallaBloque<NucleoBlockEntity> {
             g.renderItem(DefensaItems.HUEVO_NODRIZA.asStack(), x0 + x, y0 + 106);
             if (dentro(mx, my, x - 1, 105, 18, 18))
                 encima = Component.literal("La nave nodriza (rómpele los cuatro generadores y luego dale en el cañón)");
+        }
+        if ((jefes & Oleadas.GALEON) != 0) {
+            g.renderItem(DefensaItems.HUEVO_GALEON.asStack(), x0 + x, y0 + 106);
+            if (dentro(mx, my, x - 1, 105, 18, 18))
+                encima = Component.literal("El galeón pirata (jefe del mar: seis cañones por banda y su capitán a bordo)");
         }
         if (noche != Noche.NORMAL && dentro(mx, my, W - 18 - font.width(noche.corto), 68, font.width(noche.corto) + 6, 12))
             encima = Component.literal(noche.nombre + ": " + noche.que.substring(0, 1).toLowerCase(java.util.Locale.ROOT) + noche.que.substring(1));

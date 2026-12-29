@@ -235,7 +235,7 @@ public class ArmasCliente {
 
         @SubscribeEvent
         public static void manos(RegisterClientExtensionsEvent event) {
-            event.registerItem(new Manos(), DefensaItems.PISTOLA.get(), DefensaItems.FUSIL.get(), DefensaItems.ESCOPETA.get(), DefensaItems.LANZACOHETES.get(),
+            event.registerItem(new Manos(), DefensaItems.PISTOLA.get(), DefensaItems.FUSIL.get(), DefensaItems.ESCOPETA.get(), DefensaItems.TRABUCO.get(), DefensaItems.LANZACOHETES.get(),
                     DefensaItems.FUSIL_PLASMA.get());
         }
     }

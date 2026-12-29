@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:noche_especial",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:bandera_pirata"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.noche_pirata.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.noche_pirata.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.function.Supplier;
 
 import com.mojang.serialization.Codec;
+import com.voltaje.defensa.mar.PirataEntity;
+import com.voltaje.defensa.mar.BolaCanonEntity;
+import com.voltaje.defensa.mar.BarcoPirataEntity;
 import com.voltaje.TieneEnergia;
 import com.voltaje.VoltajeComponents;
 import com.voltaje.defensa.asalto.AsaltoEntity;
@@ -404,6 +407,41 @@ public class DefensaRegistro {
                     .noSave()
                     .build("plasma"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<BarcoPirataEntity>> BALANDRA = ENTIDADES.register("balandra_pirata",
+            () -> EntityType.Builder.<BarcoPirataEntity>of(BarcoPirataEntity::new, MobCategory.MONSTER)
+                    .sized(3.4f, 2.9f)
+                    .eyeHeight(2.5f)
+                    .clientTrackingRange(14)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .build("balandra_pirata"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BarcoPirataEntity>> GALEON = ENTIDADES.register("galeon_pirata",
+            () -> EntityType.Builder.<BarcoPirataEntity>of(BarcoPirataEntity::new, MobCategory.MONSTER)
+                    .sized(5.2f, 4.8f)
+                    .eyeHeight(4f)
+                    .clientTrackingRange(16)
+                    .updateInterval(1)
+                    .fireImmune()
+                    .build("galeon_pirata"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PirataEntity>> PIRATA = ENTIDADES.register("pirata",
+            () -> EntityType.Builder.<PirataEntity>of(PirataEntity::new, MobCategory.MONSTER)
+                    .sized(0.65f, 1.95f)
+                    .eyeHeight(1.7f)
+                    .clientTrackingRange(10)
+                    .build("pirata"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BolaCanonEntity>> BOLA_CANON = ENTIDADES.register("bola_canon",
+            () -> EntityType.Builder.<BolaCanonEntity>of(BolaCanonEntity::new, MobCategory.MISC)
+                    .sized(0.45f, 0.45f)
+                    .clientTrackingRange(10)
+                    .updateInterval(5)
+                    .fireImmune()
+                    .noSummon()
+                    .noSave()
+                    .build("bola_canon"));
+
     // ---------------------------------------------------------------- sonidos (herramientas/sonidos/sonidos_defensa.py)
 
     public static final Supplier<SoundEvent> SON_BALA = sonido("ametralladora");
@@ -511,6 +549,9 @@ public class DefensaRegistro {
         event.put(OVNI.get(), OvniEntity.atributos().build());
         event.put(MARCIANO.get(), MarcianoEntity.atributos().build());
         event.put(NAVE_NODRIZA.get(), NaveNodrizaEntity.atributos().build());
+        event.put(BALANDRA.get(), BarcoPirataEntity.atributos(false).build());
+        event.put(GALEON.get(), BarcoPirataEntity.atributos(true).build());
+        event.put(PIRATA.get(), PirataEntity.atributos().build());
     }
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {

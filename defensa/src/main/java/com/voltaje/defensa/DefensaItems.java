@@ -1,6 +1,8 @@
 package com.voltaje.defensa;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
+import com.voltaje.defensa.mar.CofrePirataItem;
+import com.voltaje.defensa.mar.BanderaPirataItem;
 import com.voltaje.defensa.arma.ArmaItem;
 import com.voltaje.defensa.arma.FusilPlasmaItem;
 import com.voltaje.defensa.arma.TipoArma;
@@ -204,6 +206,27 @@ public class DefensaItems {
             .register();
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_NODRIZA = VoltajeDefensa.REGISTRATE
             .item("nave_nodriza_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.NAVE_NODRIZA, 0x2A2438, 0x50FF90, p))
+            .register();
+
+    // ---------------------------------------------------------------- la noche pirata
+
+    public static final ItemEntry<ArmaItem> TRABUCO = arma("trabuco", TipoArma.TRABUCO, "Diez trozos de metralla y mucho humo: manda a volar al que esté cerca");
+    public static final ItemEntry<BanderaPirataItem> BANDERA_PIRATA = VoltajeDefensa.REGISTRATE
+            .item("bandera_pirata", BanderaPirataItem::new)
+            .properties(p -> p.stacksTo(16).rarity(Rarity.UNCOMMON))
+            .register();
+    public static final ItemEntry<CofrePirataItem> COFRE_PIRATA = VoltajeDefensa.REGISTRATE
+            .item("cofre_pirata", CofrePirataItem::new)
+            .properties(p -> p.stacksTo(16).rarity(Rarity.RARE))
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_PIRATA = VoltajeDefensa.REGISTRATE
+            .item("pirata_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.PIRATA, 0x8A1C22, 0xE8DCC0, p))
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_BALANDRA = VoltajeDefensa.REGISTRATE
+            .item("balandra_pirata_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.BALANDRA, 0x6B4A2D, 0xE8DCC0, p))
+            .register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_GALEON = VoltajeDefensa.REGISTRATE
+            .item("galeon_pirata_spawn_egg", p -> new DeferredSpawnEggItem(DefensaRegistro.GALEON, 0x1C1512, 0xD6A233, p))
             .register();
 
     // ---------------------------------------------------------------- cuartel, silo y tienda

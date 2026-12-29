@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_defensa:noche_pirata",
+  "display": {
+    "icon": {
+      "id": "voltaje_defensa:galeon_pirata_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.voltaje_defensa.galeon.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_defensa.galeon.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -108,9 +108,9 @@ escribir(f'{MOD}/loot_table/entities/ovni.json', {'type': 'minecraft:entity', 'p
     {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': 'voltaje:circuito', 'functions': cantidad(0, 1)}]}]})
 
 
-def cofre(ruta, *partes):
+def cofre(ruta, *partes, carpeta='base_enemiga/'):
     """partes: (tiradas mínimas, máximas, [(objeto, peso, mínimo, máximo)...])"""
-    escribir(f'{MOD}/loot_table/base_enemiga/{ruta}.json', {'type': 'minecraft:chest', 'pools': [
+    escribir(f'{MOD}/loot_table/{carpeta}{ruta}.json', {'type': 'minecraft:chest', 'pools': [
         {'rolls': {'type': 'minecraft:uniform', 'min': a, 'max': b}, 'entries': [
             {'type': 'minecraft:item', 'name': o if ':' in o else f'{MOD}:{o}', 'weight': p, 'functions': cantidad(c, d)} for o, p, c, d in l]} for a, b, l in partes]})
 
@@ -123,6 +123,16 @@ cofre('nucleo', (1, 1, [('chatarra_asedio', 1, 14, 24)]), (1, 1, [('mejora_dano'
       (2, 2, [('pistola', 3, 1, 1), ('fusil', 3, 1, 1), ('escopeta', 3, 1, 1), ('lanzacohetes', 1, 1, 1), ('capsula_bunker', 3, 1, 1), ('escudo_electrico', 2, 1, 1)]),
       (3, 5, [('voltaje:bloque_acero', 6, 1, 3), ('minecraft:diamond', 5, 2, 5), ('minecraft:emerald', 5, 3, 8), ('minecraft:netherite_scrap', 1, 1, 1), ('voltaje:circuito', 5, 3, 6)]))
 
+# los piratas y sus barcos
+suelta('pirata', ('minecraft:gold_nugget', 0, 4), ('balas', 0, 4), ('minecraft:emerald', 0, 1))
+suelta('capitan_pirata', ('cofre_pirata', 1, 1), ('trabuco', 1, 1), ('minecraft:gold_ingot', 4, 9), ('minecraft:emerald', 2, 5))
+suelta('balandra_pirata', ('cofre_pirata', 1, 1), ('minecraft:oak_planks', 6, 14), ('minecraft:string', 2, 6), ('chatarra_asedio', 2, 5))
+suelta('galeon_pirata', ('cofre_pirata', 3, 4), ('bandera_pirata', 1, 1), ('mejora_dano', 1, 2), ('chatarra_asedio', 12, 20), ('minecraft:gold_block', 1, 3))
+cofre('cofre_pirata', (1, 1, [('minecraft:gold_ingot', 1, 4, 10)]), (2, 3, [('minecraft:gold_nugget', 6, 6, 20), ('minecraft:emerald', 6, 2, 6), ('minecraft:lapis_lazuli', 4, 4, 10), ('minecraft:prismarine_crystals', 3, 2, 6),
+      ('minecraft:amethyst_shard', 3, 3, 8), ('voltaje:lingote_acero', 5, 2, 6), ('balas', 5, 8, 20), ('obus', 3, 1, 3)]),
+      (1, 2, [('minecraft:diamond', 8, 1, 3), ('minecraft:golden_apple', 5, 1, 2), ('minecraft:experience_bottle', 5, 4, 10), ('trabuco', 2, 1, 1), ('minecraft:spyglass', 3, 1, 1), ('minecraft:nautilus_shell', 4, 1, 2),
+              ('minecraft:heart_of_the_sea', 1, 1, 1), ('minecraft:netherite_scrap', 1, 1, 1), ('minecraft:music_disc_otherside', 1, 1, 1), ('minecraft:trident', 1, 1, 1)]), carpeta='')
+
 # ------------------------------------------------------------ etiquetas
 etiqueta('minecraft/tags/block/mineable/pickaxe.json', propio(*NORMALES, 'puerta_blindada', 'casco_bunker', 'puerta_bunker', 'nucleo_enemigo'))
 etiqueta('minecraft/tags/block/needs_iron_tool.json', propio('muro_blindado', 'puerta_blindada', 'nucleo_base', 'porton_blindado', *TORRETAS, *NUEVAS, *BUNKER, 'silo_misiles', 'carcasa_silo', 'compuerta_silo', 'torreta_tren'))
@@ -131,7 +141,7 @@ etiqueta('minecraft/tags/item/doors.json', propio('puerta_blindada'))
 etiqueta('minecraft/tags/block/trapdoors.json', propio('trampilla_blindada'))
 etiqueta('minecraft/tags/item/trapdoors.json', propio('trampilla_blindada'))
 # así el matadero de Voltaje y otros mods lo tratan como un jefe
-etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio', 'dirigible', 'gusano_acero', 'titan', 'comandante', 'nave_nodriza'))
+etiqueta('c/tags/entity_type/bosses.json', propio('coloso_asedio', 'dirigible', 'gusano_acero', 'titan', 'comandante', 'nave_nodriza', 'galeon_pirata'))
 etiqueta('voltaje/tags/worldgen/structure/escaner/base_enemiga.json', propio('base_enemiga'))
 
 
@@ -248,6 +258,9 @@ forma('platillo', ['AGA', 'NCN', 'ABA'], {'A': ALE, 'G': f'{MOD}:cristal_blindad
 # 0.6.0
 forma('barco_guerra', ['GTG', 'AXA', 'ABA'], {'G': f'{MOD}:canon_pesado', 'T': f'{MOD}:torreta_antiaerea', 'A': 'voltaje:bloque_acero', 'X': 'create:propeller', 'B': 'voltaje:bateria_litio'}, 'equipment')
 
+forma('bandera_pirata', ['SBB', 'SHB', 'S  '], {'S': 'minecraft:stick', 'B': 'minecraft:black_wool', 'H': 'minecraft:bone_block'}, 'misc')
+forma('trabuco', ['AAO', 'TXG', ' T '], {'A': ACE, 'O': 'minecraft:gold_ingot', 'T': '#minecraft:planks', 'X': 'minecraft:flint_and_steel', 'G': POL}, 'equipment')
+
 # ------------------------------------------------------------ logros
 TIENE = 'tiene'
 LOGROS = [
@@ -361,6 +374,12 @@ LOGROS = [
     # 0.6.0
     ('barco_guerra', 'submarino', 'barco_guerra', 'goal', ('¡Capitán en el puente!', 'Captain on the Bridge!'),
      ('Fabrica un barco de guerra', 'Craft a warship'), ['barco_guerra']),
+    ('noche_pirata', 'noche_especial', 'bandera_pirata', 'goal', ('¡Al abordaje!', 'Prepare to Be Boarded!'),
+     ('Supera una noche pirata', 'Survive a pirate night'), None),
+    ('galeon', 'noche_pirata', 'galeon_pirata_spawn_egg', 'challenge', ('Tocado y hundido', 'You Sank My Battleship'),
+     ('Hunde un galeón pirata', 'Sink a pirate galleon'), None),
+    ('trabuco', 'noche_pirata', 'trabuco', 'task', ('Pólvora vieja', 'Old Gunpowder'),
+     ('Consigue un trabuco', 'Get a blunderbuss'), ['trabuco']),
 ]
 
 
@@ -603,6 +622,16 @@ NOMBRES = {
     'subtitles.nodriza_rayo': ('La nave nodriza dispara su rayo', 'Mothership fires its beam'),
     'subtitles.transmisor': ('Un transmisor llama al espacio', 'Transmitter calls into space'),
     'item.barco_guerra': ('Barco de guerra', 'Warship'),
+    'item.trabuco': ('Trabuco', 'Blunderbuss'),
+    'item.bandera_pirata': ('Bandera pirata', 'Pirate Flag'),
+    'item.cofre_pirata': ('Cofre pirata', 'Pirate Chest'),
+    'item.pirata_spawn_egg': ('Generar Pirata', 'Pirate Spawn Egg'),
+    'item.balandra_pirata_spawn_egg': ('Generar Balandra pirata', 'Pirate Sloop Spawn Egg'),
+    'item.galeon_pirata_spawn_egg': ('Generar Galeón pirata', 'Pirate Galleon Spawn Egg'),
+    'entity.pirata': ('Pirata', 'Pirate'),
+    'entity.balandra_pirata': ('Balandra pirata', 'Pirate Sloop'),
+    'entity.galeon_pirata': ('El galeón pirata', 'The Pirate Galleon'),
+    'entity.bola_canon': ('Bala de cañón', 'Cannonball'),
     'entity.barco_guerra': ('Barco de guerra', 'Warship'),
     'subtitles.barco': ('Un barco navega', 'Ship engine rumbles'),
     'subtitles.bocina': ('Suena la bocina de un barco', "Ship's horn blares"),

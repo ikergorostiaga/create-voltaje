@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBB",
+    "SHB",
+    "S  "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:black_wool"
+    },
+    "H": {
+      "item": "minecraft:bone_block"
+    }
+  },
+  "result": {
+    "id": "voltaje_defensa:bandera_pirata",
+    "count": 1
+  }
+}
