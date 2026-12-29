@@ -7,6 +7,7 @@ ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 's
 CREATE = '/tmp/ref/create/src/main/resources/assets'
 DEFENSA = ASSETS.replace(os.path.join('src', 'main'), os.path.join('defensa', 'src', 'main'))   # el segundo mod
 ESPACIO = ASSETS.replace(os.path.join('src', 'main'), os.path.join('espacio', 'src', 'main'))   # el tercero
+CROMO = ASSETS.replace(os.path.join('src', 'main'), os.path.join('cromo', 'src', 'main'))   # el cuarto
 
 VANILLA = {
  'minecraft:block/block': {},
@@ -29,7 +30,7 @@ def load_model(name, overrides=None):
         d = VANILLA[name]
     else:
         ns, p = name.split(':') if ':' in name else ('minecraft', name)
-        d = json.load(open(f'{DEFENSA if ns == "voltaje_defensa" else ESPACIO if ns == "voltaje_espacio" else ASSETS}/{ns}/models/{p}.json'))
+        d = json.load(open(f'{DEFENSA if ns == "voltaje_defensa" else ESPACIO if ns == "voltaje_espacio" else CROMO if ns == "voltaje_cromo" else ASSETS}/{ns}/models/{p}.json'))
     textures = {}
     elements = None
     if 'parent' in d:
@@ -45,7 +46,7 @@ def load_tex(ref, frame=0):
     ns, p = ref.split(':') if ':' in ref else ('minecraft', ref)
     key = (ns, p, frame)
     if key in _texcache: return _texcache[key]
-    for base in (ASSETS, DEFENSA, ESPACIO, CREATE):
+    for base in (ASSETS, DEFENSA, ESPACIO, CROMO, CREATE):
         f = f'{base}/{ns}/textures/{p}.png'
         if os.path.exists(f):
             im = Image.open(f).convert('RGBA')

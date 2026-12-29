@@ -188,7 +188,7 @@ public class PantallaCuerpo extends Screen {
     }
 
     private void clic() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.4f, 0.2f));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.4f, 0.2f));
     }
 
     @Override
