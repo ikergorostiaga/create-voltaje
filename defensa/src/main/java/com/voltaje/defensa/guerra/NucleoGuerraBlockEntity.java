@@ -232,11 +232,11 @@ public class NucleoGuerraBlockEntity extends SmartBlockEntity
         return fase == Guerra.BATALLA;
     }
 
-    /** Los enemigos que manda la Máquina, y las explosiones sin dueño. */
+    /** Los enemigos que manda la Máquina: le hacen menos que al núcleo de la base, para que dé tiempo a ir a por su fuerte. */
     @Override
     public void danar(int cuanto) {
         if (level instanceof ServerLevel server)
-            golpe(server, cuanto, null);
+            golpe(server, cuanto * 0.4f, null);
     }
 
     /** Le dan: primero para el escudo. Los de su equipo no le hacen nada. */
@@ -342,7 +342,7 @@ public class NucleoGuerraBlockEntity extends SmartBlockEntity
             no = "Primero únete a este equipo";
         else
             switch (accion) {
-                case COLOR -> e.color = ColorEquipo.de(e.color.ordinal() + 1);
+                case COLOR -> e.color = gs.libre(e, e.color.ordinal() + 1);
                 case ABIERTO -> e.abierto = !e.abierto;
                 case RETAR -> no = gs.retar(server.getServer(), yo(), GlobalPos.of(level.dimension(), otro));
                 case ACEPTAR -> no = gs.aceptar(server.getServer(), yo());

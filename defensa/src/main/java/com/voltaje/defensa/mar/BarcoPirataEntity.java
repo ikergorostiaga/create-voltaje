@@ -390,6 +390,13 @@ public class BarcoPirataEntity extends Mob implements Enemy, Estela.Barco {
         Danos.particulas(server, ParticleTypes.FLAME, boca, 5, 0.1, 0.05);
     }
 
+    /** Para Ponder, que no dibuja a los muertos: se hunde sin morirse. */
+    public boolean demoHunde;
+
+    public boolean hundiendose() {
+        return demoHunde || isDeadOrDying();
+    }
+
     /** Para Ponder: el retroceso de ese cañón. */
     public void demoTiro(int canon, boolean izquierda) {
         entityData.set(CANONAZOS, (entityData.get(CANONAZOS) >> 4) + 1 << 4 | canon * 2 + (izquierda ? 1 : 0));
@@ -654,17 +661,19 @@ public class BarcoPirataEntity extends Mob implements Enemy, Estela.Barco {
 
     /** Lo hinchadas que van las velas, de 0 a 1. */
     public float viento() {
-        return isDeadOrDying() ? 0.15f : 0.55f + Math.min(0.45f, estela.rapidez * 2);
+        return hundiendose() ? 0.15f : 0.55f + Math.min(0.45f, estela.rapidez * 2);
     }
 
     private void verNavegar() {
-        boolean agua = !Double.isNaN(Mar.superficie(level(), getX(), getY() + CALADO, getZ())) && !isDeadOrDying();
+        boolean agua = !Double.isNaN(Mar.superficie(level(), getX(), getY() + CALADO, getZ())) && !hundiendose();
         estela.tick(this, agua);
         float gira = Mth.wrapDegrees(getYRot() - yawAntes);
         yawAntes = getYRot();
         balanceoAntes = balanceo;
         cabeceoAntes = cabeceo;
-        if (isDeadOrDying()) {
+        if (demoHunde)
+            deathTime++;
+        if (hundiendose()) {
             // se tumba y mete la popa
             float f = Math.min(1, deathTime / (float) HUNDE);
             balanceo += (28 * f * (getId() % 2 == 0 ? 1 : -1) - balanceo) * 0.05f;

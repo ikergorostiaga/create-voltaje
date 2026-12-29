@@ -8,7 +8,7 @@ import com.voltaje.defensa.mar.PirataEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -66,7 +66,7 @@ public class BarcoPirataRenderer extends EntityRenderer<BarcoPirataEntity> {
         ms.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(pt, e.balanceoAntes, e.balanceo) + Mth.sin(t * 0.04f + e.getId()) * 1.3f));
         ms.mulPose(Axis.XP.rotationDegrees(Mth.lerp(pt, e.cabeceoAntes, e.cabeceo) + Mth.sin(t * 0.031f + 1) * 0.8f));
         ms.translate(0, -calado, 0);
-        p.casco.dibujar(ms, buffer, luz, LivingEntityRenderer.getOverlayCoords(e, 0), -1);
+        p.casco.dibujar(ms, buffer, luz, OverlayTexture.pack(OverlayTexture.u(0), OverlayTexture.v(e.hurtTime > 0 && !e.hundiendose())), -1);
         velamen(p, e.viento(), t, ms, buffer, luz);
         canones(e, pt, ms, buffer, luz);
         ms.pushPose();

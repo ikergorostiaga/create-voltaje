@@ -1,1 +1,1 @@
-say ya
+effect clear @a

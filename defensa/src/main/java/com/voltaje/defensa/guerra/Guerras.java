@@ -58,12 +58,21 @@ public class Guerras extends SavedData {
         Equipo e = equipos.get(p);
         if (e == null) {
             e = new Equipo(p);
-            // que no salgan dos seguidos del mismo color
-            e.color = ColorEquipo.de(equipos.size());
+            e.color = libre(e, equipos.size());
             equipos.put(p, e);
             setDirty();
         }
         return e;
+    }
+
+    /** El primer color desde ese que no lleve ya otro equipo de su mundo. */
+    ColorEquipo libre(Equipo para, int desde) {
+        for (int i = 0; i < ColorEquipo.values().length; i++) {
+            ColorEquipo c = ColorEquipo.de(desde + i);
+            if (equipos.values().stream().noneMatch(e -> e != para && e.color == c && e.sitio.dimension().equals(para.sitio.dimension())))
+                return c;
+        }
+        return ColorEquipo.de(desde);
     }
 
     /** El equipo de ese jugador, o null. Cada uno está solo en uno. */

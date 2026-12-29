@@ -1591,7 +1591,7 @@ public class DefensaPonderScenes {
 
     /** Un barco pirata que se va al fondo. */
     private static void hundir(CreateSceneBuilder scene, ElementLink<EntityElement> barco, Vec3 donde, double hondo) {
-        scene.world().modifyEntity(barco, e -> ((net.minecraft.world.entity.LivingEntity) e).setHealth(0));
+        scene.world().modifyEntity(barco, e -> ((BarcoPirataEntity) e).demoHunde = true);
         for (int i = 1; i <= 70; i++) {
             double baja = hondo * i * i / 4900;
             scene.world().modifyEntity(barco, e -> e.setPos(donde.add(0, -baja, 0)));
