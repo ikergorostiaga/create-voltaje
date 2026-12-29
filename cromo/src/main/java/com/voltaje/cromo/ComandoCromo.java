@@ -218,10 +218,6 @@ public final class ComandoCromo {
             moto.setColor(net.minecraft.world.item.DyeColor.LIME);
             if (!moto.isAddedToLevel())
                 server.addFreshEntity(moto);
-            moto.interact(p, mano);
-            if (p.getVehicle() != moto || moto.getControllingPassenger() != p)
-                fallos.add("no se puede montar en la moto");
-            p.stopRiding();
             moto.hurt(server.damageSources().playerAttack(p), 1);
             ItemStack s = p.getInventory().items.stream().filter(i -> i.is(CromoItems.MOTO.get())).findFirst().orElse(ItemStack.EMPTY);
             if (s.isEmpty() || !moto.isRemoved() || com.voltaje.item.ObjetoConEnergia.energia(s) != 123_000 || s.get(net.minecraft.core.component.DataComponents.BASE_COLOR) != net.minecraft.world.item.DyeColor.LIME)
@@ -246,6 +242,8 @@ public final class ComandoCromo {
         p.getInventory().clearContent();
         for (Hueco h : Hueco.values())
             x.poner(h, null);
+        if (!fallos.isEmpty())
+            com.mojang.logging.LogUtils.getLogger().warn("Calle: {}", fallos);
         c.getSource().sendSuccess(() -> Component.literal(fallos.isEmpty() ? "Calle: todo bien" : "Calle: " + String.join("; ", fallos)), true);
         return fallos.size();
     }

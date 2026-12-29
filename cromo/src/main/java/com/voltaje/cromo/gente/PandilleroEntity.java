@@ -90,8 +90,12 @@ public class PandilleroEntity extends Cromado implements RangedAttackMob {
         setPiel(random.nextInt(3));
         if (clase < 0)
             clase = random.nextInt(3);
-        if (random.nextInt(3) == 0)
-            lleva(c, Hueco.OJO_DERECHO, Implante.OJO_NOCTURNO, Calidad.COMUN);
+        // algo de metal llevan todos
+        switch (random.nextInt(3)) {
+            case 0 -> lleva(c, Hueco.OJO_DERECHO, Implante.OJO_NOCTURNO, Calidad.COMUN);
+            case 1 -> lleva(c, Hueco.PIERNAS, Implante.PIERNAS_RESORTE, Calidad.COMUN);
+            default -> lleva(c, Hueco.PIEL_DENTRO, Implante.PIEL_BLINDADA, Calidad.COMUN);
+        }
         if (getBanda() == PORTERO) {
             clase = CROMO;
             lleva(c, Hueco.BRAZOS, Implante.BRAZOS_GORILA, Calidad.RARO, Hueco.PIEL_DENTRO, Implante.PIEL_BLINDADA, Calidad.LEGENDARIO, Hueco.OJO_DERECHO, Implante.OJO_TACTICO, Calidad.RARO);

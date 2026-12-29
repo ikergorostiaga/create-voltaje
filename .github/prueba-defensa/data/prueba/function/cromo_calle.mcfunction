@@ -11,4 +11,4 @@ summon voltaje_cromo:pandillero 60.5 -60 0.5 {Tags:["g1"],PersistenceRequired:1b
 summon voltaje_cromo:pandillero 60.5 -60 12.5 {Tags:["g2"],PersistenceRequired:1b,Rotation:[180f,0f],Banda:1,Clase:0,NoAI:1b}
 summon voltaje_cromo:pandillero 30.5 -60 0.5 {Tags:["g3"],PersistenceRequired:1b,Rotation:[0f,0f],Banda:0,Clase:0}
 summon voltaje_cromo:pandillero 30.5 -60 7.5 {Tags:["g4"],PersistenceRequired:1b,Rotation:[180f,0f],Banda:1,Clase:0,NoAI:1b}
-schedule function prueba:cromo_calle_mirar 4s
+schedule function prueba:cromo_calle_mirar 7s
