@@ -83,7 +83,7 @@ case $PARTE in
   cromo_moto) PRIMERA=464; LISTA="$(seq 464 467)" ;;
   ponder_cromo3) PRIMERA=472; LISTA=472 ;;
   # mirar a los lados y hacia atrás montado en la moto
-  moto_camara) PRIMERA=474; LISTA=474 ;;
+  moto_camara) PRIMERA=474; LISTA="$(seq 474 477)" ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -451,6 +451,16 @@ for n in $LISTA; do
     for q in 1 2 3 4; do xdotool mousemove_relative 420 0; sleep 0.8; for r in a b c d; do foto "${N}_$q$r"; sleep 0.12; done; done
     xdotool key F5; sleep 0.8; for r in a b c; do foto "${N}_f$r"; sleep 0.12; done; xdotool key F5; sleep 0.3; xdotool key F5; sleep 0.3
     xdotool keydown w; sleep 1.5; for r in a b c d; do foto "${N}_w$r"; sleep 0.15; done; xdotool keyup w
+  elif [ $n -eq 475 ] || [ $n -eq 476 ]; then
+    # se monta, corre unos segundos y se baja: el vehículo tiene que quedarse donde lo deja (475 la moto, 476 un caballo del juego, para comparar)
+    xdotool click 3; sleep 1.5; foto "$N"; xdotool keydown w; sleep 3.5; xdotool keyup w; sleep 2.5; foto "${N}b"
+    xdotool keydown shift; sleep 0.25; xdotool keyup shift; for r in c d e f g h; do foto "${N}$r"; sleep 0.25; done; sleep 2; foto "${N}i"
+  elif [ $n -eq 477 ]; then
+    # la nave minera: sube y va mirando cada vez más abajo
+    xdotool click 3; sleep 1.5; foto "$N"; xdotool keydown space; sleep 2.5; xdotool keyup space; sleep 1; foto "${N}b"
+    for r in c d e f; do xdotool mousemove_relative 0 140; sleep 1.6; foto "${N}$r"; done
+    xdotool key F5; sleep 0.8; foto "${N}g"; xdotool key F5; sleep 0.8; foto "${N}h"; xdotool key F5; sleep 0.4
+    xdotool mousemove_relative 0 -420; sleep 1.5; foto "${N}i"
   elif [ $n -eq 465 ]; then
     # se monta, sale, y mete el turbo
     foto "$N"; xdotool click 3; sleep 1.2; foto "${N}b"; xdotool keydown w; sleep 1.2; rafaga 4 0.2; xdotool keydown space; sleep 0.6; foto "${N}c"; xdotool key F5; sleep 0.3; rafaga2 14 0.05; xdotool key F5; sleep 0.3; foto "${N}d"; xdotool keyup space; xdotool keyup w; xdotool key F5; sleep 0.4; xdotool keydown shift; sleep 0.8; xdotool keyup shift

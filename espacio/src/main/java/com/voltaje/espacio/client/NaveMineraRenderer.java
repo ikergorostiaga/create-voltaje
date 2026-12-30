@@ -22,8 +22,7 @@ import net.minecraft.world.phys.Vec3;
 /** La nave minera: el casco, los motores que se inclinan al girar, los láseres que apuntan a donde mira el piloto y sus rayos. */
 public class NaveMineraRenderer extends EntityRenderer<NaveMineraEntity> {
 
-    /** Por dónde se inclina, en bloques desde el suelo. */
-    private static final float CENTRO = 0.95f;
+    private static final float CENTRO = NaveMineraEntity.CENTRO;
     /** Los motores y los láseres, en píxeles desde el centro del suelo (los mismos que en arte_espacio7.py). */
     private static final float[] MOTOR = { 13.4f, 12, -27 }, LASER = { 16, 9.4f, 11 };
 

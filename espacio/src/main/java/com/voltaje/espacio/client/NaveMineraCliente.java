@@ -36,6 +36,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import com.mojang.math.Axis;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
@@ -105,6 +108,42 @@ public final class NaveMineraCliente {
     public static void lejos(CalculateDetachedCameraDistanceEvent event) {
         if (mia() != null)
             event.setDistance(Math.max(event.getDistance(), 9));
+    }
+
+    // ------------------------------------------------------------------ el piloto
+
+    private static float cabeza, cabezaAntes;
+
+    /** El piloto se inclina con la nave, alrededor de sus ojos (que es lo que ya se ha movido con ella). */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void alDibujar(RenderLivingEvent.Pre<?, ?> event) {
+        LivingEntity e = event.getEntity();
+        if (!(e.getVehicle() instanceof NaveMineraEntity n))
+            return;
+        float pt = event.getPartialTick(), yaw = n.getViewYRot(pt), pitch = Mth.lerp(pt, n.xRotO, n.getXRot());
+        PoseStack ms = event.getPoseStack();
+        ms.pushPose();
+        ms.translate(0, e.getEyeHeight(), 0);
+        ms.mulPose(Axis.YP.rotationDegrees(-yaw));
+        ms.mulPose(Axis.XP.rotationDegrees(pitch));
+        ms.mulPose(Axis.ZP.rotationDegrees(n.ladeo(pt)));
+        ms.mulPose(Axis.YP.rotationDegrees(yaw));
+        ms.translate(0, -e.getEyeHeight(), 0);
+        // la cabeza ya no tiene que agacharse lo que se ha inclinado la nave
+        cabeza = e.getXRot();
+        cabezaAntes = e.xRotO;
+        e.setXRot(cabeza - pitch);
+        e.xRotO = cabezaAntes - pitch;
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void alAcabar(RenderLivingEvent.Post<?, ?> event) {
+        LivingEntity e = event.getEntity();
+        if (!(e.getVehicle() instanceof NaveMineraEntity))
+            return;
+        event.getPoseStack().popPose();
+        e.setXRot(cabeza);
+        e.xRotO = cabezaAntes;
     }
 
     // ------------------------------------------------------------------ el escáner

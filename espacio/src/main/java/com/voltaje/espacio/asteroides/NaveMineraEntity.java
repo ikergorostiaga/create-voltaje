@@ -98,6 +98,8 @@ public class NaveMineraEntity extends Entity implements IEnergyStorage {
 
     // lo que se ve
     private double xVisto, yVisto, zVisto;
+    /** Por dónde se inclina, y a qué altura quedan los ojos del piloto con la nave recta, en bloques desde el suelo. */
+    public static final float CENTRO = 0.95f, OJOS = 1.64f;
     private float yawVisto, ladeo, ladeoAntes, empuje, empujeAntes, rapidez;
     public int sacude = 0;
 
@@ -274,7 +276,8 @@ public class NaveMineraEntity extends Entity implements IEnergyStorage {
 
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity e, EntityDimensions d, float escala) {
-        return new Vec3(0, 0.62, 0.02).yRot(-getYRot() * Mth.DEG_TO_RAD);
+        // la nave se inclina por su centro y el piloto con ella: si no, al mirar hacia abajo el asiento le pasa por delante de los ojos
+        return new Vec3(0, OJOS - CENTRO, 0.02).zRot(-ladeo * Mth.DEG_TO_RAD).xRot(-getXRot() * Mth.DEG_TO_RAD).add(0, CENTRO - OJOS + 0.62, 0).yRot(-getYRot() * Mth.DEG_TO_RAD);
     }
 
     @Override
@@ -420,7 +423,7 @@ public class NaveMineraEntity extends Entity implements IEnergyStorage {
             return;
         boolean anda = getEnergia() > 0 && !roto();
         setYRot(getYRot() + Mth.clamp(Mth.wrapDegrees(piloto.getYRot() - getYRot()) * 0.22f, -7, 7) * (anda ? 1 : 0.15f));
-        setXRot(getXRot() + Mth.clamp((Mth.clamp(piloto.getXRot(), -50, 50) * (onGround() ? 0 : 1) - getXRot()) * 0.16f, -5, 5));
+        setXRot(getXRot() + Mth.clamp((Mth.clamp(piloto.getXRot(), -60, 78) * (onGround() ? 0 : 1) - getXRot()) * 0.16f, -5, 5));
         if (!anda || pesa()) {
             volar(0, 0, 0, false);
             return;

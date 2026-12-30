@@ -9,4 +9,4 @@ gamemode survival @a
 summon voltaje_cromo:moto_neon -44.5 -60 -31.5 {Energia:260000,Color:2,Rotation:[-90f,0f]}
 tp @a -44.5 -60 -29.9 180 32
 say ESCENA 474
-schedule function escena:fin 40s
+schedule function escena:e475 32s
