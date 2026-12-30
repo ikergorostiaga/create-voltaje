@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -82,6 +82,8 @@ case $PARTE in
   cromo_calle) PRIMERA=454; LISTA="$(seq 454 461)" ;;
   cromo_moto) PRIMERA=464; LISTA="$(seq 464 467)" ;;
   ponder_cromo3) PRIMERA=472; LISTA=472 ;;
+  # mirar a los lados y hacia atrás montado en la moto
+  moto_camara) PRIMERA=474; LISTA=474 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -443,6 +445,12 @@ for n in $LISTA; do
     foto "$N"; inventario; for k in 0 1 2 3 4; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
   elif [ $n -eq 461 ]; then
     xdotool key j; sleep 1.5; xdotool mousemove 180 277 click 1; sleep 0.8; foto "${N}b"; xdotool mousemove 700 450 mousedown 1; sleep 0.2; xdotool mousemove 640 330; sleep 0.2; xdotool mousemove 600 300; sleep 0.2; xdotool mouseup 1; sleep 0.5; foto "${N}c"; xdotool key Escape; sleep 1
+  elif [ $n -eq 474 ]; then
+    # se monta y va girando la vista: en cada sitio, varias fotos seguidas, que tienen que salir iguales
+    xdotool click 3; sleep 2; foto "$N"
+    for q in 1 2 3 4; do xdotool mousemove_relative 420 0; sleep 0.8; for r in a b c d; do foto "${N}_$q$r"; sleep 0.12; done; done
+    xdotool key F5; sleep 0.8; for r in a b c; do foto "${N}_f$r"; sleep 0.12; done; xdotool key F5; sleep 0.3; xdotool key F5; sleep 0.3
+    xdotool keydown w; sleep 1.5; for r in a b c d; do foto "${N}_w$r"; sleep 0.15; done; xdotool keyup w
   elif [ $n -eq 465 ]; then
     # se monta, sale, y mete el turbo
     foto "$N"; xdotool click 3; sleep 1.2; foto "${N}b"; xdotool keydown w; sleep 1.2; rafaga 4 0.2; xdotool keydown space; sleep 0.6; foto "${N}c"; xdotool key F5; sleep 0.3; rafaga2 14 0.05; xdotool key F5; sleep 0.3; foto "${N}d"; xdotool keyup space; xdotool keyup w; xdotool key F5; sleep 0.4; xdotool keydown shift; sleep 0.8; xdotool keyup shift

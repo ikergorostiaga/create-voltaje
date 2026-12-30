@@ -41,6 +41,7 @@ public final class MotoCliente {
 
     private static final String SUENA = VoltajeCromo.MOD_ID + "_suena";
     private static boolean pedido = false;
+    private static float cabeza, cabezaAntes;
 
     private MotoCliente() {
     }
@@ -100,6 +101,11 @@ public final class MotoCliente {
         if (!(e.getVehicle() instanceof MotoEntity m) || PacienteCliente.enPantalla)
             return;
         float pt = event.getPartialTick(), yaw = m.getViewYRot(pt);
+        // se puede mirar hacia atrás, pero el cuello del muñeco no da la vuelta entera: se le pone un tope solo mientras se dibuja
+        cabeza = e.yHeadRot;
+        cabezaAntes = e.yHeadRotO;
+        e.yHeadRot = tope(cabeza, e.yBodyRot);
+        e.yHeadRotO = tope(cabezaAntes, e.yBodyRotO);
         PoseStack ms = event.getPoseStack();
         ms.pushPose();
         Vec3 suelo = m.getPosition(pt).subtract(e.getPosition(pt));
@@ -124,8 +130,16 @@ public final class MotoCliente {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void alAcabar(RenderLivingEvent.Post<?, ?> event) {
-        if (event.getEntity().getVehicle() instanceof MotoEntity && !PacienteCliente.enPantalla)
+        LivingEntity e = event.getEntity();
+        if (e.getVehicle() instanceof MotoEntity && !PacienteCliente.enPantalla) {
             event.getPoseStack().popPose();
+            e.yHeadRot = cabeza;
+            e.yHeadRotO = cabezaAntes;
+        }
+    }
+
+    private static float tope(float cabeza, float cuerpo) {
+        return cuerpo + Mth.clamp(Mth.wrapDegrees(cabeza - cuerpo), -80, 80);
     }
 
     /** Lo que se mueve la moto entera, con el origen en el suelo y mirando hacia delante. */

@@ -226,8 +226,9 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
         }
         if (e instanceof LivingEntity l) {
             l.setYBodyRot(getYRot());
+            // a los jugadores no: su cabeza es también su cámara, y tirar de ella cada tick la vuelve loca (el tope se lo pone MotoCliente, solo al dibujarlos)
             float d = Mth.wrapDegrees(l.getYHeadRot() - getYRot());
-            if (Math.abs(d) > 85)
+            if (!(e instanceof Player) && Math.abs(d) > 85)
                 l.setYHeadRot(getYRot() + Mth.clamp(d, -85, 85));
         }
     }
