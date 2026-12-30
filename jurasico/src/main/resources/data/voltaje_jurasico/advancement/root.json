@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje_jurasico:fosil"
+    },
+    "title": {
+      "translate": "advancements.voltaje_jurasico.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_jurasico.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "voltaje_jurasico:textures/block/jl_sillar.png"
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

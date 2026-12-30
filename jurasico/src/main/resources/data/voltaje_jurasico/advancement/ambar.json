@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_jurasico:fosil",
+  "display": {
+    "icon": {
+      "id": "voltaje_jurasico:ambar"
+    },
+    "title": {
+      "translate": "advancements.voltaje_jurasico.ambar.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_jurasico.ambar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_jurasico:ambar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

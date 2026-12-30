@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_jurasico:block/fosil_piedra"
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_piedra",
+        "y": 90
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_piedra",
+        "y": 180
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_piedra_1"
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_piedra_1",
+        "y": 90
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_piedra_1",
+        "y": 180
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_piedra_2"
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_piedra_2",
+        "y": 90
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_piedra_2",
+        "y": 180
+      }
+    ]
+  }
+}

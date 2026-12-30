@@ -1,0 +1,193 @@
+{
+  "parent": "voltaje_jurasico:huevo",
+  "display": {
+    "icon": {
+      "id": "voltaje_jurasico:secuenciador_adn"
+    },
+    "title": {
+      "translate": "advancements.voltaje_jurasico.todos.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_jurasico.todos.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "trex": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:adn_dino",
+              "voltaje_jurasico:huevo_dino"
+            ],
+            "components": {
+              "voltaje_jurasico:especie": "trex"
+            }
+          }
+        ]
+      }
+    },
+    "raptor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:adn_dino",
+              "voltaje_jurasico:huevo_dino"
+            ],
+            "components": {
+              "voltaje_jurasico:especie": "raptor"
+            }
+          }
+        ]
+      }
+    },
+    "dilofosaurio": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:adn_dino",
+              "voltaje_jurasico:huevo_dino"
+            ],
+            "components": {
+              "voltaje_jurasico:especie": "dilofosaurio"
+            }
+          }
+        ]
+      }
+    },
+    "triceratops": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:adn_dino",
+              "voltaje_jurasico:huevo_dino"
+            ],
+            "components": {
+              "voltaje_jurasico:especie": "triceratops"
+            }
+          }
+        ]
+      }
+    },
+    "estegosaurio": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:adn_dino",
+              "voltaje_jurasico:huevo_dino"
+            ],
+            "components": {
+              "voltaje_jurasico:especie": "estegosaurio"
+            }
+          }
+        ]
+      }
+    },
+    "anquilosaurio": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:adn_dino",
+              "voltaje_jurasico:huevo_dino"
+            ],
+            "components": {
+              "voltaje_jurasico:especie": "anquilosaurio"
+            }
+          }
+        ]
+      }
+    },
+    "braquiosaurio": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:adn_dino",
+              "voltaje_jurasico:huevo_dino"
+            ],
+            "components": {
+              "voltaje_jurasico:especie": "braquiosaurio"
+            }
+          }
+        ]
+      }
+    },
+    "pteranodon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:adn_dino",
+              "voltaje_jurasico:huevo_dino"
+            ],
+            "components": {
+              "voltaje_jurasico:especie": "pteranodon"
+            }
+          }
+        ]
+      }
+    },
+    "mosasaurio": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:adn_dino",
+              "voltaje_jurasico:huevo_dino"
+            ],
+            "components": {
+              "voltaje_jurasico:especie": "mosasaurio"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "trex"
+    ],
+    [
+      "raptor"
+    ],
+    [
+      "dilofosaurio"
+    ],
+    [
+      "triceratops"
+    ],
+    [
+      "estegosaurio"
+    ],
+    [
+      "anquilosaurio"
+    ],
+    [
+      "braquiosaurio"
+    ],
+    [
+      "pteranodon"
+    ],
+    [
+      "mosasaurio"
+    ]
+  ]
+}

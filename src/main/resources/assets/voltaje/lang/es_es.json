@@ -1030,7 +1030,7 @@
   "item.voltaje.jeringuilla": "Jeringuilla de ADN",
   "item.voltaje.muestra_adn": "Muestra de ADN",
   "item.voltaje.muestra_adn.de": "ADN: %s",
-  "item.voltaje.silbato": "Silbato para quimeras",
+  "item.voltaje.silbato": "Silbato",
   "entity.voltaje.quimera": "Quimera",
   "advancements.voltaje.muestra_adn.title": "Esto no va a doler",
   "advancements.voltaje.muestra_adn.description": "Saca una muestra de ADN con la jeringuilla",

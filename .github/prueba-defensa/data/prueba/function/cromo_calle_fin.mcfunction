@@ -49,4 +49,4 @@ fill -20 -42 21 86 -38 50 air
 fill -20 -61 -30 86 -61 50 grass_block
 fill -20 -63 -30 86 -62 50 dirt
 kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
-schedule function prueba:gusano 2s
+schedule function prueba:jurasico 2s

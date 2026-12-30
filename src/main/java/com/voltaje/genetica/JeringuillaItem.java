@@ -100,22 +100,27 @@ public class JeringuillaItem extends Item {
             if (l instanceof ServerLevel sl) {
                 boolean sienta = p.isSecondaryUseActive();
                 sl.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_FLUTE.value(), SoundSource.PLAYERS, 1.2f, sienta ? 1.2f : 1.8f);
-                List<QuimeraEntity> suyas = new java.util.ArrayList<>();
+                // las quimeras, y lo que añadan otros mods: los dinosaurios también lo oyen
+                List<net.minecraft.world.entity.Mob> suyos = new java.util.ArrayList<>();
                 for (var e : sl.getAllEntities())
-                    if (e instanceof QuimeraEntity q && q.isAlive() && q.isOwnedBy(p) && !q.isVehicle())
-                        suyas.add(q);
-                boolean levanta = suyas.stream().anyMatch(QuimeraEntity::isOrderedToSit);
-                for (QuimeraEntity q : suyas) {
-                    q.setOrderedToSit(sienta && !levanta);
-                    q.setTarget(null);
-                    if (!sienta && q.distanceTo(p) > 6) {
-                        double a = q.getRandom().nextDouble() * Math.PI * 2;
-                        q.teleportTo(p.getX() + Math.cos(a) * 1.5, p.getY(), p.getZ() + Math.sin(a) * 1.5);
-                        q.fallDistance = 0;
+                    if (e instanceof AtiendeSilbato a && e instanceof net.minecraft.world.entity.Mob m && m.isAlive() && !m.isVehicle() && a.oye(p))
+                        suyos.add(m);
+                boolean levanta = suyos.stream().anyMatch(m -> ((AtiendeSilbato) m).quieto());
+                int vienen = 0;
+                for (var m : suyos) {
+                    AtiendeSilbato a = (AtiendeSilbato) m;
+                    a.atender(p, sienta && !levanta);
+                    m.setTarget(null);
+                    if (!sienta && m.distanceTo(p) > 6 && a.puedeVenir(p)) {
+                        double g = m.getRandom().nextDouble() * Math.PI * 2, r = 1 + m.getBbWidth() * 0.6;
+                        m.teleportTo(p.getX() + Math.cos(g) * r, p.getY(), p.getZ() + Math.sin(g) * r);
+                        m.fallDistance = 0;
                     }
-                    q.getNavigation().stop();
+                    if (m.distanceTo(p) < 16)
+                        vienen++;
+                    m.getNavigation().stop();
                 }
-                p.displayClientMessage(Component.literal(suyas.isEmpty() ? "No te oye ninguna quimera" : sienta ? levanta ? "Tus quimeras te siguen" : "Tus quimeras se quedan aquí" : "Vienen " + suyas.size() + " quimeras")
+                p.displayClientMessage(Component.literal(suyos.isEmpty() ? "No te oye ninguno de los tuyos" : sienta ? levanta ? "Los tuyos te siguen" : "Los tuyos se quedan aquí" : "Vienen " + vienen)
                         .withStyle(ChatFormatting.AQUA), true);
             }
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(s, l.isClientSide);
@@ -123,7 +128,7 @@ public class JeringuillaItem extends Item {
 
         @Override
         public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> t, TooltipFlag f) {
-            t.add(Component.literal("Clic derecho: vienen tus quimeras").withStyle(ChatFormatting.GRAY));
+            t.add(Component.literal("Clic derecho: vienen tus quimeras y tus dinosaurios").withStyle(ChatFormatting.GRAY));
             t.add(Component.literal("Agachado: que se queden o que te sigan").withStyle(ChatFormatting.GRAY));
         }
     }

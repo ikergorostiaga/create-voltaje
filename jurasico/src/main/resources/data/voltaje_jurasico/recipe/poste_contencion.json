@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "L",
+    "A",
+    "B"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje_jurasico:poste_contencion",
+    "count": 2
+  }
+}

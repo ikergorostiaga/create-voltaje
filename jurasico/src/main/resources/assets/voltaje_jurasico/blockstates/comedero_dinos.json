@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "voltaje_jurasico:block/comedero_dinos"
+    },
+    "facing=west": {
+      "model": "voltaje_jurasico:block/comedero_dinos",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "voltaje_jurasico:block/comedero_dinos",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "voltaje_jurasico:block/comedero_dinos",
+      "y": 270
+    }
+  }
+}

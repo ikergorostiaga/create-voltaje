@@ -1,0 +1,13 @@
+{
+  "values": [
+    "voltaje_jurasico:trex",
+    "voltaje_jurasico:raptor",
+    "voltaje_jurasico:dilofosaurio",
+    "voltaje_jurasico:triceratops",
+    "voltaje_jurasico:estegosaurio",
+    "voltaje_jurasico:anquilosaurio",
+    "voltaje_jurasico:braquiosaurio",
+    "voltaje_jurasico:pteranodon",
+    "voltaje_jurasico:mosasaurio"
+  ]
+}

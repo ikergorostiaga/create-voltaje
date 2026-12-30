@@ -1,0 +1,471 @@
+{
+ "orden": 43,
+ "titulo": "La vida se abre camino",
+ "texto": "De una piedra con un hueso dentro a un tiranosaurio con silla. ¿Qué puede salir mal?",
+ "icono": "voltaje_jurasico:huevo_dino",
+ "color": "6FBF4A",
+ "misiones": [
+  {
+   "id": "fosil",
+   "titulo": "Huesos duros",
+   "texto": "Salen al picar piedra, y muchos más en la arenisca de los desiertos.",
+   "icono": "voltaje_jurasico:fosil",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "voltaje:bateria"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_jurasico:fosil",
+     "cantidad": 6
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:brush",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:bone_meal",
+     "cantidad": 16
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "ambar",
+   "titulo": "Un mosquito con suerte",
+   "texto": "Busca debajo de las selvas y los pantanos. Su ADN está mucho mejor guardado.",
+   "icono": "voltaje_jurasico:ambar",
+   "x": 1.5,
+   "y": 1.2,
+   "requiere": [
+    "fosil"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_jurasico:ambar"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 4
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "limpiadora",
+   "titulo": "Con mucho cuidado",
+   "texto": "Cada fósil da una muestra de una especie. Junta varias de la misma.",
+   "icono": "voltaje_jurasico:limpiadora_fosiles",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "fosil"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_jurasico:limpiadora_fosiles",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_jurasico:adn_dino"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_jurasico:fosil",
+     "cantidad": 6
+    },
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 2
+    }
+   ],
+   "xp": 80,
+   "grande": true
+  },
+  {
+   "id": "secuenciador",
+   "titulo": "Copiar y pegar",
+   "texto": "Hasta un 40 % se puede rellenar con ADN de otros animales, sacado con una Jeringuilla.",
+   "icono": "voltaje_jurasico:secuenciador_adn",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "limpiadora"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_jurasico:secuenciador_adn",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:jeringuilla",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:egg",
+     "cantidad": 2
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "huevo",
+   "titulo": "Qué huevo más raro",
+   "texto": "Cuando el genoma llegue al 100 %, ponle un huevo de gallina.",
+   "icono": "voltaje_jurasico:huevo_dino",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "secuenciador"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_jurasico:huevo_dino"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_jurasico:ambar",
+     "cantidad": 2
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "vallas",
+   "titulo": "Diez mil voltios",
+   "texto": "Hazlas antes de que nazca nadie. Y ponles una batería: si se va la luz, se van ellos.",
+   "icono": "voltaje_jurasico:poste_contencion",
+   "x": 3,
+   "y": -1.5,
+   "requiere": [
+    "limpiadora"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_jurasico:poste_contencion",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_jurasico:poste_contencion",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:chain",
+     "cantidad": 8
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "nacer",
+   "titulo": "¡Ha nacido!",
+   "texto": "Tarda cuatro minutos en nacer. Lo primero que verá será a ti.",
+   "icono": "voltaje_jurasico:incubadora_dinos",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "huevo",
+    "vallas"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_jurasico:incubadora_dinos",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_jurasico:nacer",
+     "texto": "Incuba un dinosaurio"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:beef",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:hay_block",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "comedero",
+   "titulo": "A comer",
+   "texto": "Vienen solos cuando tienen hambre. Un carnívoro muerto de hambre no conoce ni a su dueño.",
+   "icono": "voltaje_jurasico:comedero_dinos",
+   "x": 6,
+   "y": -1.5,
+   "requiere": [
+    "nacer"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_jurasico:comedero_dinos",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:hay_block",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:cooked_beef",
+     "cantidad": 8
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "adulto",
+   "titulo": "Cómo crecen",
+   "texto": "Cuanto mejor coma, antes crece. En su ficha ves cuánto le falta.",
+   "icono": "voltaje_jurasico:carne_dino",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "nacer"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_jurasico:adulto",
+     "texto": "Cría un dinosaurio hasta que sea adulto"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_jurasico:silla_dino",
+     "cantidad": 1
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "montar",
+   "titulo": "Agárrate fuerte",
+   "texto": "Clic izquierdo para morder, y espacio para su poder. El pteranodon vuela, y el mosasaurio bucea.",
+   "icono": "voltaje_jurasico:silla_dino",
+   "x": 9,
+   "y": 0,
+   "requiere": [
+    "adulto"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_jurasico:montar",
+     "texto": "Móntate en un dinosaurio"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_carrot",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:name_tag",
+     "cantidad": 1
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "huevo_propio",
+   "titulo": "Sin ayuda del laboratorio",
+   "texto": "Dos adultos de la misma especie, con la tripa llena, y algo que les guste.",
+   "icono": "voltaje_jurasico:huevo_dino",
+   "x": 9,
+   "y": 1.5,
+   "requiere": [
+    "adulto"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_jurasico:huevo_propio",
+     "texto": "Consigue que tus dinosaurios pongan un huevo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 4
+    }
+   ],
+   "xp": 250
+  },
+  {
+   "id": "parque",
+   "titulo": "No reparamos en gastos",
+   "texto": "Un sitio precioso, con laboratorio y todo. El que vive allí no ha comido en años.",
+   "icono": "voltaje_jurasico:puerta_parque",
+   "x": 1.5,
+   "y": -1.5,
+   "requiere": [
+    "fosil"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_jurasico:parque",
+     "texto": "Encuentra el parque abandonado"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_jurasico:dardo",
+     "cantidad": 16
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "rifle",
+   "titulo": "Dulces sueños",
+   "texto": "Duérmelo con el Rifle de dardos y dale de comer antes de que se despierte.",
+   "icono": "voltaje_jurasico:rifle_dardos",
+   "x": 4.5,
+   "y": -1.5,
+   "requiere": [
+    "parque",
+    "vallas"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_jurasico:domar",
+     "texto": "Doma a un dinosaurio salvaje"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_jurasico:dardo",
+     "cantidad": 16
+    },
+    {
+     "id": "voltaje_jurasico:silla_dino",
+     "cantidad": 1
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "puerta",
+   "titulo": "Bienvenidos al parque",
+   "texto": "Ocho bloques de ancho y nueve de alto. Ponle nombre en un yunque, y el cartel lo dirá.",
+   "icono": "voltaje_jurasico:puerta_parque",
+   "x": 7.5,
+   "y": -1.5,
+   "requiere": [
+    "comedero"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_jurasico:puerta_parque",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:lantern",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:jungle_log",
+     "cantidad": 32
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "trex",
+   "titulo": "El rey a tus pies",
+   "texto": "Su rugido hace correr a todo lo que tenga delante. A ti también te temblará la pantalla.",
+   "icono": "voltaje_jurasico:trex_spawn_egg",
+   "x": 10.5,
+   "y": 0,
+   "requiere": [
+    "montar"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_jurasico:montar_trex",
+     "texto": "Móntate en un tiranosaurio"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 4
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "arca",
+   "titulo": "El arca",
+   "texto": "Los del mar solo salen en los fósiles del fondo del océano, y en el ámbar.",
+   "icono": "voltaje_jurasico:secuenciador_adn",
+   "x": 10.5,
+   "y": 1.5,
+   "requiere": [
+    "montar",
+    "huevo_propio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_jurasico:todos",
+     "texto": "Consigue el ADN o el huevo de los nueve dinosaurios"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:nether_star",
+     "cantidad": 1
+    }
+   ],
+   "xp": 1000,
+   "grande": true
+  }
+ ]
+}

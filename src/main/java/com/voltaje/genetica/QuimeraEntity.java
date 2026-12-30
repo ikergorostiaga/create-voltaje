@@ -85,7 +85,7 @@ import net.neoforged.neoforge.fluids.FluidType;
  * El resultado de mezclar dos bichos en el laboratorio: tiene el cuerpo del primero, y del segundo los colores y el gen con su
  * poder. Es de quien la hizo: le sigue, pelea por él y, si es grande, lo lleva encima.
  */
-public class QuimeraEntity extends TamableAnimal implements PlayerRideableJumping {
+public class QuimeraEntity extends TamableAnimal implements PlayerRideableJumping, AtiendeSilbato {
 
     private static final EntityDataAccessor<String> CUERPO = SynchedEntityData.defineId(QuimeraEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> GEN = SynchedEntityData.defineId(QuimeraEntity.class, EntityDataSerializers.STRING);
@@ -912,5 +912,22 @@ public class QuimeraEntity extends TamableAnimal implements PlayerRideableJumpin
         super.readAdditionalSaveData(t);
         cosecha = t.contains("Cosecha") ? t.getInt("Cosecha") : COSECHA;
         bodega.fromTag(t.getList("Bodega", 10), registryAccess());
+    }
+
+    // ---------------------------------------------------------------- el silbato
+
+    @Override
+    public boolean oye(Player p) {
+        return isOwnedBy(p);
+    }
+
+    @Override
+    public boolean quieto() {
+        return isOrderedToSit();
+    }
+
+    @Override
+    public void atender(Player p, boolean seQueda) {
+        setOrderedToSit(seQueda);
     }
 }

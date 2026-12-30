@@ -280,6 +280,7 @@ def dibujar(partes, sitios, img, glow, yaw, escala, T=640, noche=False):
         c = img[vi, ui, :3].astype(float) * br * (0.16 if noche else 1)
         g = glow[vi, ui]
         c = np.where(g[..., 3:] > 0, np.minimum(255, c + g[..., :3]), c)
+        ok = ok & (img[vi, ui, 3] > 40)
         trozo = np.array(lienzo.crop((x0, y0, x1, y1)))
         trozo[ok] = c[ok]
         lienzo.paste(Image.fromarray(trozo), (x0, y0))

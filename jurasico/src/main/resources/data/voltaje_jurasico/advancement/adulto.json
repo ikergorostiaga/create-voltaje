@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_jurasico:nacer",
+  "display": {
+    "icon": {
+      "id": "voltaje_jurasico:carne_dino"
+    },
+    "title": {
+      "translate": "advancements.voltaje_jurasico.adulto.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_jurasico.adulto.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

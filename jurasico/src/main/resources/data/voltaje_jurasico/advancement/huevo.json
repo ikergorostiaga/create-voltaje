@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_jurasico:adn",
+  "display": {
+    "icon": {
+      "id": "voltaje_jurasico:huevo_dino"
+    },
+    "title": {
+      "translate": "advancements.voltaje_jurasico.huevo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_jurasico.huevo.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_jurasico:huevo_dino"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

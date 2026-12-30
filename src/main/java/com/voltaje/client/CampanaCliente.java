@@ -103,12 +103,12 @@ public final class CampanaCliente {
     }
 
     /** Corta un texto para que quepa. */
-    static String corta(Font f, String s, int ancho) {
+    public static String corta(Font f, String s, int ancho) {
         return f.width(s) <= ancho ? s : f.plainSubstrByWidth(s, ancho - f.width("...")) + "...";
     }
 
     /** Marco de acero con el fondo oscuro, como las pantallas de las máquinas. */
-    static void marco(GuiGraphics g, int x, int y, int w, int h, int fondo) {
+    public static void marco(GuiGraphics g, int x, int y, int w, int h, int fondo) {
         g.fill(x, y, x + w, y + h, 0xFF14181E);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF8C98A6);
         g.fill(x + 2, y + 2, x + w - 1, y + h - 1, 0xFF3A424C);

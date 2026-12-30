@@ -1,0 +1,173 @@
+{
+  "trex": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:trex",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.trex"
+  },
+  "trex_rugido": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:trex_rugido",
+        "attenuation_distance": 80
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.trex_rugido"
+  },
+  "raptor": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:raptor",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.raptor"
+  },
+  "raptor_ataque": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:raptor_ataque",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.raptor_ataque"
+  },
+  "dilofosaurio": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:dilofosaurio",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.dilofosaurio"
+  },
+  "herbivoro": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:herbivoro",
+        "attenuation_distance": 26
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.herbivoro"
+  },
+  "braquiosaurio": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:braquiosaurio",
+        "attenuation_distance": 56
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.braquiosaurio"
+  },
+  "pteranodon": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:pteranodon",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.pteranodon"
+  },
+  "mosasaurio": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:mosasaurio",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.mosasaurio"
+  },
+  "paso_gigante": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:paso_gigante",
+        "attenuation_distance": 36
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.paso_gigante"
+  },
+  "mordisco": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:mordisco",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.mordisco"
+  },
+  "escupitajo": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:escupitajo",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.escupitajo"
+  },
+  "rifle_dardos": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:rifle_dardos",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.rifle_dardos"
+  },
+  "valla_chispazo": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:valla_chispazo",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.valla_chispazo"
+  },
+  "alarma_parque": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:alarma_parque",
+        "attenuation_distance": 80
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.alarma_parque"
+  },
+  "porton": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:porton",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.porton"
+  },
+  "huevo_rompe": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:huevo_rompe",
+        "attenuation_distance": 14
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.huevo_rompe"
+  },
+  "limpiar_fosil": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:limpiar_fosil",
+        "attenuation_distance": 10
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.limpiar_fosil"
+  },
+  "secuenciar": {
+    "sounds": [
+      {
+        "name": "voltaje_jurasico:secuenciar",
+        "attenuation_distance": 10
+      }
+    ],
+    "subtitle": "subtitles.voltaje_jurasico.secuenciar"
+  }
+}

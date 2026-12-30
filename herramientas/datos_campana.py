@@ -9,9 +9,9 @@ nombre delante (voltaje_defensa:nodriza); si ese mod no está, no cuenta.
 import json, os
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src'}
-V, D, E, M, C, K = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:'
-LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K}
+CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src'}
+V, D, E, M, C, K, J = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:'
+LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J}
 
 
 def nombre(s):
@@ -467,4 +467,40 @@ capitulo('voltaje_cromo', 'cromo', 42, 'Carne y cromo', 'k.ojo_tactico', 'FF3CBE
       'Mantén el clic derecho: las balas ya saben a dónde van.'),
     m('todo_cromo', 'Más máquina que persona', 'k.bloque_cromo', 9, 0, ['legendario', 'inhibidor', 'hackeo', 'misiles'], [('logro', 'k.todo_cromo', 'Llena todas las partes de tu cuerpo')], [('k.firmware_legendario', 1), ('m.netherite_ingot', 1)], 500,
       'Son catorce huecos. Con implantes legendarios te quedará algo de humanidad. Muy poca.', True),
+])
+
+capitulo('voltaje_jurasico', 'jurasico', 43, 'La vida se abre camino', 'j.huevo_dino', '6FBF4A',
+         'De una piedra con un hueso dentro a un tiranosaurio con silla. ¿Qué puede salir mal?', [
+    m('fosil', 'Huesos duros', 'j.fosil', 0, 0, 'voltaje:bateria', [('j.fosil', 6)], [('m.brush', 1), ('m.bone_meal', 16)], 40,
+      'Salen al picar piedra, y muchos más en la arenisca de los desiertos.'),
+    m('ambar', 'Un mosquito con suerte', 'j.ambar', 1.5, 1.2, 'fosil', ['j.ambar'], [('m.emerald', 4)], 80,
+      'Busca debajo de las selvas y los pantanos. Su ADN está mucho mejor guardado.'),
+    m('limpiadora', 'Con mucho cuidado', 'j.limpiadora_fosiles', 1.5, 0, 'fosil', [('poner', 'j.limpiadora_fosiles'), 'j.adn_dino'], [('j.fosil', 6), ('v.circuito', 2)], 80,
+      'Cada fósil da una muestra de una especie. Junta varias de la misma.', True),
+    m('secuenciador', 'Copiar y pegar', 'j.secuenciador_adn', 3, 0, 'limpiadora', [('poner', 'j.secuenciador_adn')], [('v.jeringuilla', 4), ('m.egg', 2)], 100,
+      'Hasta un 40 % se puede rellenar con ADN de otros animales, sacado con una Jeringuilla.'),
+    m('huevo', 'Qué huevo más raro', 'j.huevo_dino', 4.5, 0, 'secuenciador', ['j.huevo_dino'], [('j.ambar', 2)], 150,
+      'Cuando el genoma llegue al 100 %, ponle un huevo de gallina.', True),
+    m('vallas', 'Diez mil voltios', 'j.poste_contencion', 3, -1.5, 'limpiadora', [('poner', 'j.poste_contencion', 4)], [('j.poste_contencion', 4), ('m.chain', 8)], 80,
+      'Hazlas antes de que nazca nadie. Y ponles una batería: si se va la luz, se van ellos.'),
+    m('nacer', '¡Ha nacido!', 'j.incubadora_dinos', 6, 0, ['huevo', 'vallas'], [('poner', 'j.incubadora_dinos'), ('logro', 'j.nacer', 'Incuba un dinosaurio')], [('m.beef', 16), ('m.hay_block', 8)], 200,
+      'Tarda cuatro minutos en nacer. Lo primero que verá será a ti.', True),
+    m('comedero', 'A comer', 'j.comedero_dinos', 6, -1.5, 'nacer', [('poner', 'j.comedero_dinos')], [('m.hay_block', 16), ('m.cooked_beef', 8)], 60,
+      'Vienen solos cuando tienen hambre. Un carnívoro muerto de hambre no conoce ni a su dueño.'),
+    m('adulto', 'Cómo crecen', 'j.carne_dino', 7.5, 0, 'nacer', [('logro', 'j.adulto', 'Cría un dinosaurio hasta que sea adulto')], [('j.silla_dino', 1)], 200,
+      'Cuanto mejor coma, antes crece. En su ficha ves cuánto le falta.'),
+    m('montar', 'Agárrate fuerte', 'j.silla_dino', 9, 0, 'adulto', [('logro', 'j.montar', 'Móntate en un dinosaurio')], [('m.golden_carrot', 8), ('m.name_tag', 1)], 250,
+      'Clic izquierdo para morder, y espacio para su poder. El pteranodon vuela, y el mosasaurio bucea.', True),
+    m('huevo_propio', 'Sin ayuda del laboratorio', 'j.huevo_dino', 9, 1.5, 'adulto', [('logro', 'j.huevo_propio', 'Consigue que tus dinosaurios pongan un huevo')], [('m.diamond', 4)], 250,
+      'Dos adultos de la misma especie, con la tripa llena, y algo que les guste.'),
+    m('parque', 'No reparamos en gastos', 'j.puerta_parque', 1.5, -1.5, 'fosil', [('logro', 'j.parque', 'Encuentra el parque abandonado')], [('v.bateria_portatil', 1), ('j.dardo', 16)], 200,
+      'Un sitio precioso, con laboratorio y todo. El que vive allí no ha comido en años.', True),
+    m('rifle', 'Dulces sueños', 'j.rifle_dardos', 4.5, -1.5, ['parque', 'vallas'], [('logro', 'j.domar', 'Doma a un dinosaurio salvaje')], [('j.dardo', 16), ('j.silla_dino', 1)], 300,
+      'Duérmelo con el Rifle de dardos y dale de comer antes de que se despierte.', True),
+    m('puerta', 'Bienvenidos al parque', 'j.puerta_parque', 7.5, -1.5, 'comedero', [('poner', 'j.puerta_parque')], [('m.lantern', 8), ('m.jungle_log', 32)], 150,
+      'Ocho bloques de ancho y nueve de alto. Ponle nombre en un yunque, y el cartel lo dirá.'),
+    m('trex', 'El rey a tus pies', 'j.trex_spawn_egg', 10.5, 0, 'montar', [('logro', 'j.montar_trex', 'Móntate en un tiranosaurio')], [('m.netherite_ingot', 1), ('m.golden_apple', 4)], 500,
+      'Su rugido hace correr a todo lo que tenga delante. A ti también te temblará la pantalla.', True),
+    m('arca', 'El arca', 'j.secuenciador_adn', 10.5, 1.5, ['montar', 'huevo_propio'], [('logro', 'j.todos', 'Consigue el ADN o el huevo de los nueve dinosaurios')], [('m.nether_star', 1)], 1000,
+      'Los del mar solo salen en los fósiles del fondo del océano, y en el ámbar.', True),
 ])

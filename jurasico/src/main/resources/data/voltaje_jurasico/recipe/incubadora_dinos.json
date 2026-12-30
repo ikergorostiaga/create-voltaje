@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AGA",
+    "BHB",
+    "AXA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "H": {
+      "item": "minecraft:hay_block"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_jurasico:incubadora_dinos",
+    "count": 1
+  }
+}

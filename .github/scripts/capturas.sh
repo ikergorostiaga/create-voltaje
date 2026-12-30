@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in jura_*|ponder_jurasico) MODULO=jurasico; ESCENA=escena-jurasico; LEJOS=9 ;; mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -84,6 +84,10 @@ case $PARTE in
   ponder_cromo3) PRIMERA=472; LISTA=472 ;;
   # mirar a los lados y hacia atrás montado en la moto
   moto_camara) PRIMERA=474; LISTA="$(seq 474 478)" ;;
+  # Voltaje: Jurásico: los dinosaurios, montarlos y sus gestos; el parque, el laboratorio y los objetos; y sus escenas de Ponder
+  jura_dinos) PRIMERA=479; LISTA="$(seq 479 488)" ;;
+  jura_parque) PRIMERA=490; LISTA="$(seq 490 499)" ;;
+  ponder_jurasico) PRIMERA=500; LISTA=500 ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -159,7 +163,7 @@ for n in $LISTA; do
   T=60; [ $n -eq 20 ] && T=240
   esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
-  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320|327|328|329|331|338|341|342|346|347|363|364|365|366|367|368|387|388|389|393|395|396|397|401|402|403|404|405|408|409|413|415|419|420|421|423|426|427|428|429|430|431|432|433|435|436|437|438|439|457|458|459|465|466|467) ;; *) sleep 3 ;; esac
+  case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320|327|328|329|331|338|341|342|346|347|363|364|365|366|367|368|387|388|389|393|395|396|397|401|402|403|404|405|408|409|413|415|419|420|421|423|426|427|428|429|430|431|432|433|435|436|437|438|439|457|458|459|465|466|467|480|482|484|485|487|495|497|498) ;; *) sleep 3 ;; esac
   if [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara
     foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
@@ -445,6 +449,38 @@ for n in $LISTA; do
     foto "$N"; inventario; for k in 0 1 2 3 4; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
   elif [ $n -eq 461 ]; then
     xdotool key j; sleep 1.5; xdotool mousemove 180 277 click 1; sleep 0.8; foto "${N}b"; xdotool mousemove 700 450 mousedown 1; sleep 0.2; xdotool mousemove 640 330; sleep 0.2; xdotool mousemove 600 300; sleep 0.2; xdotool mouseup 1; sleep 0.5; foto "${N}c"; xdotool key Escape; sleep 1
+  elif [ $n -eq 479 ] || [ $n -eq 481 ] || [ $n -eq 483 ]; then
+    foto "$N"; sleep 1; foto "${N}b"
+  elif [ $n -eq 480 ]; then
+    rafaga 14 0.45
+  elif [ $n -eq 482 ] || [ $n -eq 487 ] || [ $n -eq 495 ]; then
+    rafaga 14 0.6
+  elif [ $n -eq 484 ]; then
+    # montado en el tiranosaurio: andar, girar la vista, rugir y morder; por dentro y por fuera
+    sleep 2; foto "$N"; xdotool keydown w; sleep 1.5; foto "${N}b"; xdotool keyup w; xdotool click 1; for q in 1 2 3 4; do foto "${N}_m$q"; sleep 0.1; done
+    xdotool key F5; sleep 1; foto "${N}c"; xdotool keydown w; for q in 1 2 3; do sleep 0.4; foto "${N}_a$q"; done; xdotool keyup w; xdotool keydown space; sleep 0.3; xdotool keyup space; rafaga 9 0.15
+    xdotool mousemove_relative 500 0; sleep 1; foto "${N}d"; xdotool key F5; sleep 1; foto "${N}e"; xdotool key F5; sleep 0.5; foto "${N}f"; xdotool keydown shift; sleep 0.4; xdotool keyup shift; sleep 1; foto "${N}g"
+  elif [ $n -eq 485 ]; then
+    sleep 2; foto "$N"; xdotool keydown space; sleep 0.4; xdotool keyup space; xdotool keydown w; xdotool mousemove_relative -- 0 -120; rafaga 6 0.5; xdotool key F5; sleep 0.6; rafaga2 6 0.5; xdotool mousemove_relative -- 0 160; for q in 1 2 3; do sleep 0.5; foto "${N}_p$q"; done
+    xdotool keyup w; sleep 1; foto "${N}b"; xdotool key F5; sleep 0.3; xdotool key F5
+  elif [ $n -eq 486 ]; then
+    xdotool keydown shift; sleep 0.4; xdotool click 3; sleep 1.2; xdotool keyup shift; foto "$N"; cerrar; foto "${N}b"
+  elif [ $n -eq 488 ]; then
+    foto "$N"; xdotool click 3; for q in 1 2 3 4; do foto "${N}_$q"; sleep 0.08; done; sleep 1; xdotool click 3; sleep 6; foto "${N}b"; sleep 2; foto "${N}c"
+  elif [ $n -eq 497 ]; then
+    # las tres pantallas: limpiadora, secuenciador e incubadora
+    sleep 1; foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; cerrar; xdotool keydown a; sleep 0.45; xdotool keyup a; sleep 0.5; xdotool click 3; sleep 1.5; foto "${N}c"; sleep 2; foto "${N}d"; cerrar
+    xdotool keydown a; sleep 0.85; xdotool keyup a; sleep 0.5; foto "${N}e"; xdotool click 3; sleep 1.5; foto "${N}f"; cerrar
+  elif [ $n -eq 498 ]; then
+    foto "$N"; sleep 2; rafaga 10 0.5
+  elif [ $n -eq 499 ]; then
+    inventario; for k in 0 1 2 3 4 5 6 7 8; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
+    xdotool key j; sleep 1.5; for q in 7 8 9 10 11; do xdotool mousemove 180 $((70 + q * 40)) click 1; sleep 0.6; foto "${N}_c$q"; done; xdotool key Escape; sleep 1
+  elif [ $n -eq 500 ]; then
+    for k in 0 1 2; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 36); do sleep 1.7; foto "500_ponder${k}_$t"; done
+    done
   elif [ $n -eq 474 ]; then
     # se monta y va girando la vista: en cada sitio, varias fotos seguidas, que tienen que salir iguales
     xdotool click 3; sleep 2; foto "$N"

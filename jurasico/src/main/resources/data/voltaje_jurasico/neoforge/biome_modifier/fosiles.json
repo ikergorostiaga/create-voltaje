@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "voltaje_jurasico:fosiles",
+  "step": "underground_ores"
+}

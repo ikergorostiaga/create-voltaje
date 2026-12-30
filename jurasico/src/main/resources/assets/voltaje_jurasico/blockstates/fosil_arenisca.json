@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_jurasico:block/fosil_arenisca"
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_arenisca",
+        "y": 90
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_arenisca",
+        "y": 180
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_arenisca_1"
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_arenisca_1",
+        "y": 90
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_arenisca_1",
+        "y": 180
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_arenisca_2"
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_arenisca_2",
+        "y": 90
+      },
+      {
+        "model": "voltaje_jurasico:block/fosil_arenisca_2",
+        "y": 180
+      }
+    ]
+  }
+}

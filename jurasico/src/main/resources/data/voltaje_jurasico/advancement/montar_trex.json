@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_jurasico:montar",
+  "display": {
+    "icon": {
+      "id": "voltaje_jurasico:silla_dino"
+    },
+    "title": {
+      "translate": "advancements.voltaje_jurasico.montar_trex.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_jurasico.montar_trex.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

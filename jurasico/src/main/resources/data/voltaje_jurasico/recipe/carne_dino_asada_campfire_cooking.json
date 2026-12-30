@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "voltaje_jurasico:carne_dino"
+  },
+  "result": {
+    "id": "voltaje_jurasico:carne_dino_asada"
+  },
+  "experience": 0.5,
+  "cookingtime": 600
+}

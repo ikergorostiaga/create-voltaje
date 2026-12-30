@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "voltaje_jurasico:blocks/poste_contencion",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_jurasico:poste_contencion"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "voltaje_jurasico:poste_contencion",
+          "properties": {
+            "parte": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

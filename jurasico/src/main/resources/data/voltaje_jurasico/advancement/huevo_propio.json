@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_jurasico:adulto",
+  "display": {
+    "icon": {
+      "id": "voltaje_jurasico:huevo_dino"
+    },
+    "title": {
+      "translate": "advancements.voltaje_jurasico.huevo_propio.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_jurasico.huevo_propio.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

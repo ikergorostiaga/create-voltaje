@@ -1,0 +1,16 @@
+{
+  "values": [
+    "voltaje_jurasico:fosil_piedra",
+    "voltaje_jurasico:fosil_pizarra",
+    "voltaje_jurasico:fosil_arenisca",
+    "voltaje_jurasico:mena_ambar",
+    "voltaje_jurasico:limpiadora_fosiles",
+    "voltaje_jurasico:secuenciador_adn",
+    "voltaje_jurasico:incubadora_dinos",
+    "voltaje_jurasico:poste_contencion",
+    "voltaje_jurasico:cable_valla",
+    "voltaje_jurasico:puerta_parque",
+    "voltaje_jurasico:hoja_puerta",
+    "voltaje_jurasico:comedero_dinos"
+  ]
+}

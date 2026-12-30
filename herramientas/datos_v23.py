@@ -132,7 +132,7 @@ NOMBRES = {
     'item.voltaje.jeringuilla': ('Jeringuilla de ADN', 'DNA Syringe'),
     'item.voltaje.muestra_adn': ('Muestra de ADN', 'DNA Sample'),
     'item.voltaje.muestra_adn.de': ('ADN: %s', 'DNA: %s'),
-    'item.voltaje.silbato': ('Silbato para quimeras', 'Chimera Whistle'),
+    'item.voltaje.silbato': ('Silbato', 'Chimera Whistle'),
     'entity.voltaje.quimera': ('Quimera', 'Chimera'),
     'block.voltaje.hormigon_central': ('Hormigón de la central', 'Plant Concrete'),
     'block.voltaje.hormigon_central_agrietado': ('Hormigón de la central agrietado', 'Cracked Plant Concrete'),

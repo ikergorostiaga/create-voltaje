@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_jurasico:vallas",
+  "display": {
+    "icon": {
+      "id": "voltaje_jurasico:puerta_parque"
+    },
+    "title": {
+      "translate": "advancements.voltaje_jurasico.puerta.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_jurasico.puerta.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_jurasico:puerta_parque"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

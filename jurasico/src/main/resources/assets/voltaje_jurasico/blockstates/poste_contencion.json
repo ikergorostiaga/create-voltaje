@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "parte=0,viva=false": {
+      "model": "voltaje_jurasico:block/poste_0"
+    },
+    "parte=0,viva=true": {
+      "model": "voltaje_jurasico:block/poste_0_vivo"
+    },
+    "parte=1,viva=false": {
+      "model": "voltaje_jurasico:block/poste_1"
+    },
+    "parte=1,viva=true": {
+      "model": "voltaje_jurasico:block/poste_1_vivo"
+    },
+    "parte=2,viva=false": {
+      "model": "voltaje_jurasico:block/poste_2"
+    },
+    "parte=2,viva=true": {
+      "model": "voltaje_jurasico:block/poste_2_vivo"
+    },
+    "parte=3,viva=false": {
+      "model": "voltaje_jurasico:block/poste_3"
+    },
+    "parte=3,viva=true": {
+      "model": "voltaje_jurasico:block/poste_3_vivo"
+    },
+    "parte=4,viva=false": {
+      "model": "voltaje_jurasico:block/poste_4"
+    },
+    "parte=4,viva=true": {
+      "model": "voltaje_jurasico:block/poste_4_vivo"
+    }
+  }
+}

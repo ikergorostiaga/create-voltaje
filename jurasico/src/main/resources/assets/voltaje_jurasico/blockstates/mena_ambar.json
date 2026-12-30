@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_jurasico:block/mena_ambar"
+      },
+      {
+        "model": "voltaje_jurasico:block/mena_ambar",
+        "y": 90
+      },
+      {
+        "model": "voltaje_jurasico:block/mena_ambar",
+        "y": 180
+      }
+    ]
+  }
+}

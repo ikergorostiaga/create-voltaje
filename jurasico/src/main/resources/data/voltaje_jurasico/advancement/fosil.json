@@ -1,0 +1,38 @@
+{
+  "parent": "voltaje_jurasico:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_jurasico:fosil"
+    },
+    "title": {
+      "translate": "advancements.voltaje_jurasico.fosil.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_jurasico.fosil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "voltaje_jurasico:fosil",
+              "voltaje_jurasico:fosil_marino"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

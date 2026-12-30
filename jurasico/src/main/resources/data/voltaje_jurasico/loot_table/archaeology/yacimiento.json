@@ -1,0 +1,97 @@
+{
+  "type": "minecraft:archaeology",
+  "random_sequence": "voltaje_jurasico:archaeology/yacimiento",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_jurasico:fosil",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_jurasico:ambar",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_jurasico:fosil_marino",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:flint",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_jurasico:adn_dino",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "voltaje_jurasico:especie": "raptor",
+                "voltaje_jurasico:genoma": 30
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_jurasico:adn_dino",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "voltaje_jurasico:especie": "triceratops",
+                "voltaje_jurasico:genoma": 30
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_jurasico:adn_dino",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "voltaje_jurasico:especie": "estegosaurio",
+                "voltaje_jurasico:genoma": 30
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_jurasico:adn_dino",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "voltaje_jurasico:especie": "trex",
+                "voltaje_jurasico:genoma": 20
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
