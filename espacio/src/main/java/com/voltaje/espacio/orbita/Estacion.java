@@ -68,9 +68,12 @@ public final class Estacion {
         final BlockPos origen, puerto;
         final Direction hacia;
         final int largo;
+        /** El número del que estaba guardado con sus cosas, o vacío si es nuevo. */
+        final String guardado;
         int hechas = 0, espera = 0;
 
-        Despliegue(ServerLevel level, StructureTemplate que, StructurePlaceSettings ajustes, BlockPos origen, BlockPos puerto, Direction hacia, int largo) {
+        Despliegue(ServerLevel level, StructureTemplate que, StructurePlaceSettings ajustes, BlockPos origen, BlockPos puerto, Direction hacia, int largo, String guardado) {
+            this.guardado = guardado;
             this.level = level;
             this.que = que;
             this.ajustes = ajustes;
@@ -100,6 +103,7 @@ public final class Estacion {
                 return false;
             camas();
             abrir();
+            ModulosGuardados.de(level).quitar(guardado);
             return true;
         }
 
@@ -140,42 +144,69 @@ public final class Estacion {
     }
 
     @Nullable
-    private static StructureTemplate plantilla(ServerLevel level, String nombre) {
+    static StructureTemplate plantilla(ServerLevel level, String nombre) {
         Optional<StructureTemplate> t = level.getStructureManager().get(VoltajeEspacio.rl(nombre));
         return t.orElse(null);
     }
 
     /**
-     * Empieza a desplegar un módulo en ese puerto, que mira hacia fuera. Devuelve lo que lo impide, o null si todo va bien.
+     * Empieza a desplegar un módulo en ese puerto, que mira hacia fuera: uno nuevo, o el que se guardó con ese número. Devuelve lo que
+     * lo impide, o null si todo va bien.
      */
     @Nullable
-    public static String acoplar(ServerLevel level, BlockPos puerto, Direction hacia, String modulo) {
-        StructureTemplate t = plantilla(level, modulo);
-        if (t == null)
-            return "No existe ese módulo";
-        Rotation giro = switch (hacia) {
-            case WEST -> Rotation.CLOCKWISE_90;
-            case NORTH -> Rotation.CLOCKWISE_180;
-            case EAST -> Rotation.COUNTERCLOCKWISE_90;
-            default -> Rotation.NONE;
-        };
-        StructurePlaceSettings ajustes = new StructurePlaceSettings().setRotation(giro).setMirror(Mirror.NONE).setIgnoreEntities(true);
+    public static String acoplar(ServerLevel level, BlockPos puerto, Direction hacia, String modulo, String guardado) {
+        StructureTemplate t;
+        Direction mira = Direction.SOUTH;
+        BlockPos boca;
+        if (guardado.isEmpty()) {
+            t = plantilla(level, modulo);
+            if (t == null)
+                return "No existe ese módulo";
+            boca = boca(t);
+        } else {
+            CompoundTag g = ModulosGuardados.de(level).leer(guardado);
+            if (g == null)
+                return "Este módulo ya se ha desplegado en otro sitio";
+            t = new StructureTemplate();
+            t.load(level.holderLookup(net.minecraft.core.registries.Registries.BLOCK), g.getCompound("Bloques"));
+            mira = Direction.from2DDataValue(g.getInt("Mira"));
+            boca = BlockPos.of(g.getLong("Boca"));
+        }
+        StructurePlaceSettings ajustes = new StructurePlaceSettings().setRotation(giro(mira, hacia)).setMirror(Mirror.NONE).setIgnoreEntities(guardado.isEmpty());
         Vec3i t0 = t.getSize();
-        BlockPos boca = BOCA.offset((t0.getX() - 7) / 2, (t0.getY() - 7) / 2, 0);
         BlockPos origen = puerto.relative(hacia).subtract(StructureTemplate.calculateRelativePosition(ajustes, boca));
         BoundingBox caja = t.getBoundingBox(ajustes, origen);
         if (caja.minY() < level.getMinBuildHeight() || caja.maxY() >= level.getMaxBuildHeight())
             return "Ahí no cabe: se sale del mundo";
-        for (Despliegue d : DESPLIEGUES)
-            if (d.level == level && d.que.getBoundingBox(d.ajustes, d.origen).intersects(caja))
-                return "Espera a que acabe de desplegarse el otro";
+        if (ocupado(level, caja))
+            return "Espera a que acabe el otro";
         for (BlockPos b : bloques(t)) {
             BlockPos p = StructureTemplate.calculateRelativePosition(ajustes, b).offset(origen);
             if (!level.isLoaded(p) || !level.getBlockState(p).canBeReplaced())
                 return "No cabe: hay algo en " + p.toShortString();
         }
-        DESPLIEGUES.add(new Despliegue(level, t, ajustes, origen, puerto.immutable(), hacia, t0.getZ()));
+        DESPLIEGUES.add(new Despliegue(level, t, ajustes, origen, puerto.immutable(), hacia, mira.getAxis() == Direction.Axis.Z ? t0.getZ() : t0.getX(), guardado));
         return null;
+    }
+
+    /** El centro de la boca de un módulo de los que trae el mod. */
+    static BlockPos boca(StructureTemplate t) {
+        return BOCA.offset((t.getSize().getX() - 7) / 2, (t.getSize().getY() - 7) / 2, 0);
+    }
+
+    static Rotation giro(Direction de, Direction a) {
+        for (Rotation r : Rotation.values())
+            if (r.rotate(de) == a)
+                return r;
+        return Rotation.NONE;
+    }
+
+    /** Si ahí se está desplegando o plegando algo ahora mismo. */
+    static boolean ocupado(ServerLevel level, BoundingBox caja) {
+        for (Despliegue d : DESPLIEGUES)
+            if (d.level == level && d.que.getBoundingBox(d.ajustes, d.origen).intersects(caja))
+                return true;
+        return Recogida.ocupado(level, caja);
     }
 
     /** Dónde tiene bloques de verdad una estructura, sin contar el aire. */

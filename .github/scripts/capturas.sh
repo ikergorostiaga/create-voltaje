@@ -83,7 +83,7 @@ case $PARTE in
   cromo_moto) PRIMERA=464; LISTA="$(seq 464 467)" ;;
   ponder_cromo3) PRIMERA=472; LISTA=472 ;;
   # mirar a los lados y hacia atrás montado en la moto
-  moto_camara) PRIMERA=474; LISTA="$(seq 474 477)" ;;
+  moto_camara) PRIMERA=474; LISTA="$(seq 474 478)" ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -455,6 +455,10 @@ for n in $LISTA; do
     # se monta, corre unos segundos y se baja: el vehículo tiene que quedarse donde lo deja (475 la moto, 476 un caballo del juego, para comparar)
     xdotool click 3; sleep 1.5; foto "$N"; xdotool keydown w; sleep 3.5; xdotool keyup w; sleep 2.5; foto "${N}b"
     xdotool keydown shift; sleep 0.25; xdotool keyup shift; for r in c d e f g h; do foto "${N}$r"; sleep 0.25; done; sleep 2; foto "${N}i"
+  elif [ $n -eq 478 ]; then
+    # recoger un módulo de la estación con la llave inglesa: agachado y dos clics en la pared
+    sleep 5; foto "$N"; xdotool keydown shift; sleep 0.4; xdotool click 3; sleep 0.8; foto "${N}b"; xdotool click 3; for r in c d e f g h; do sleep 0.35; foto "${N}$r"; done
+    xdotool keyup shift; sleep 2; foto "${N}i"
   elif [ $n -eq 477 ]; then
     # la nave minera: sube y va mirando cada vez más abajo
     xdotool click 3; sleep 1.5; foto "$N"; xdotool keydown space; sleep 2.5; xdotool keyup space; sleep 1; foto "${N}b"
