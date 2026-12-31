@@ -251,6 +251,11 @@ final class Metas {
 
         @Override
         public void tick() {
+            // se lo puede haber llevado otro dinosaurio, un jugador o una tolva
+            if (suelto != null && (!suelto.isAlive() || !d.isFood(suelto.getItem()))) {
+                tarda = 0;
+                return;
+            }
             Vec3 a = suelto != null ? suelto.position() : sitio.getCenter();
             d.getLookControl().setLookAt(a.x, a.y, a.z);
             if (tarda % 15 == 0)

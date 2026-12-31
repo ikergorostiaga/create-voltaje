@@ -440,6 +440,8 @@ public class DinoEntity extends TamableAnimal implements PlayerRideableJumping, 
 
     /** Se come uno de esos objetos. */
     public void comer(ItemStack s) {
+        if (s.isEmpty())
+            return;
         int n = especie().dieta.llena(s);
         if (level() instanceof ServerLevel sl) {
             Vec3 b = boca();
