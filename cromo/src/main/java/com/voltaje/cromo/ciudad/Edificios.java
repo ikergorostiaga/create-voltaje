@@ -329,7 +329,7 @@ final class Edificios {
 
     /** Un tramo recto: el forjado de cada piso y las cuatro fachadas. */
     private static void prisma(Pintor p, Manzana m, int x0, int z0, int x1, int z1, int y0, int y1, int estilo) {
-        if (!p.toca(x0, z0, x1, z1))
+        if (!p.toca(x0 - 1, z0 - 1, x1 + 1, z1 + 1))
             return;
         BlockState suelo = Blocks.SMOOTH_STONE.defaultBlockState();
         for (int y = y0; y < y1; y += PISO) {
