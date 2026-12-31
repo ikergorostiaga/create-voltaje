@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in jura_*|ponder_jurasico) MODULO=jurasico; ESCENA=escena-jurasico; LEJOS=9 ;; mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|recoger|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|nave_abajo|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in ciudad_*|ponder_ciudad) MODULO=cromo; ESCENA=escena-ciudad; LEJOS=9 ;; jura_*|ponder_jurasico) MODULO=jurasico; ESCENA=escena-jurasico; LEJOS=9 ;; mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|recoger|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|nave_abajo|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -92,6 +92,9 @@ case $PARTE in
   jura_parque) PRIMERA=490; LISTA="$(seq 490 499)" ;;
   ponder_jurasico) PRIMERA=500; LISTA=500 ;;
   jura_montar) PRIMERA=501; LISTA="$(seq 501 511)" ;;
+  # la Ciudad de Neón: los barrios; las tiendas por fuera y por dentro
+  ciudad_vistas) PRIMERA=512; LISTA="$(seq 512 523)" ;;
+  ciudad_tiendas) PRIMERA=524; LISTA="$(seq 524 533)" ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction
@@ -168,7 +171,9 @@ for n in $LISTA; do
   esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
   case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320|327|328|329|331|338|341|342|346|347|363|364|365|366|367|368|387|388|389|393|395|396|397|401|402|403|404|405|408|409|413|415|419|420|421|423|426|427|428|429|430|431|432|433|435|436|437|438|439|457|458|459|465|466|467|480|482|484|485|487|495|497|498) ;; *) sleep 3 ;; esac
-  if [ $n -eq 31 ]; then
+  if [ $n -ge 512 ] && [ $n -le 533 ]; then
+    foto "$N"; esperar "SEGUNDA $n\$" 40; foto "${N}b"
+  elif [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara
     foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1
   elif [ $n -eq 32 ]; then

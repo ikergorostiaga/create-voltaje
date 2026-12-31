@@ -21,6 +21,7 @@ on:
       - '.github/escena-cromo/**'
       - '.github/escena-cromo2/**'
       - '.github/escena-cromo3/**'
+      - '.github/escena-ciudad/**'
 
 permissions:
   contents: write
