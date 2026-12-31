@@ -140,8 +140,12 @@ public class DinoModel extends EntityModel<DinoEntity> {
             gira(golaI, 0, -1.25f * (1 - abre), 0);
         }
         gesto(e, t);
-        if (DinoCliente.conSusOjos(e))
+        if (DinoCliente.conSusOjos(e)) {
+            // ni la cabeza ni el pomo de la silla le tapan la vista
             agachar();
+            if (silla != null)
+                silla.visible = false;
+        }
     }
 
     /** Lo que baja el cuello y lo que levanta luego la cabeza para que su frente quede unos 20 grados por debajo de los ojos del jinete. */
