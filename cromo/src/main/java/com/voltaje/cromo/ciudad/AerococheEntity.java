@@ -311,9 +311,9 @@ public class AerococheEntity extends Entity implements IEnergyStorage {
     @Override
     protected Vec3 getPassengerAttachmentPoint(Entity e, EntityDimensions d, float escala) {
         int n = Math.max(0, getPassengers().indexOf(e));
-        // el del volante va a la izquierda; en el taxi ahí va el taxista
+        // el del volante va a la izquierda; en el taxi ahí va el taxista, y el primer cliente a su lado, que es donde se ve la ciudad
         if (modo() == TAXI)
-            n = n == 0 ? 2 : n == 1 ? 3 : 1;
+            n = n == 0 ? 1 : n == 1 ? 3 : 2;
         double x = n % 2 == 0 ? 0.42 : -0.42, z = n < 2 ? new double[] { 0.05, 0.32, 0.62 }[modelo()] : -0.62, y = modelo() == DEPORTIVO ? 0.28 : 0.42;
         return new Vec3(x, y, z).yRot(-getYRot() * Mth.DEG_TO_RAD);
     }
