@@ -20,7 +20,10 @@ ES = {}
 def esc(n, sigue, prepara, durante=(), carga=5, dura=8):
     f(f'e{n}', *LIMPIO, *prepara, f'schedule function escena:e{n}a {carga}s')
     f(f'e{n}a', f'say ESCENA {n}', *durante, f'schedule function escena:{"e" + str(sigue) if sigue else "fin"} {dura}s')
-def bien(cond, que): return [f'execute if {cond} run say OK {que}', f'execute unless {cond} run say FALLO {que}']
+def bien(cond, que):
+    donde, c = cond.split(' if ', 1) if ' if ' in cond else ('', cond)
+    donde += ' ' if donde else ''
+    return [f'execute {donde}if {c} run say OK {que}', f'execute {donde}unless {c} run say FALLO {que}']
 N = lambda g: f'gamemode {g} @a'
 TER = '[voltaje_espacio:termico=true]'
 # --- la ciudad
@@ -40,7 +43,7 @@ esc(585, 0, [N('survival'), IR('ciudad', 0, 0.1, -9), 'execute as @a at @s run t
              'item replace entity @a inventory.18 with voltaje_espacio:casco_espacial' + TER, 'item replace entity @a inventory.19 with voltaje_espacio:mochila_espacial' + TER], [], 4, 40)
 # --- bajar en la góndola, el suelo, los cangrejos y el coloso
 esc(587, 588, [N('survival'), *TRAJE(''), IR('cabrestante', 1.9, 0.6, 1.4), 'execute as @a at @s run tp @s ~ ~ ~'], ['voltaje_espacio venus subir @a[limit=1]', 'schedule function escena:e587b 38s'], 5, 40)
-f('e587b', *bien('entity @a[x=-9000,z=-9000,dx=18000,dz=18000,y=0,dy=150,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:gondola"}}}]', 'la góndola baja con un jugador dentro'))
+f('e587b', *bien('in voltaje_espacio:venus if entity @a[x=-9000,z=-9000,dx=18000,dz=18000,y=0,dy=150,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:gondola"}}}]', 'la góndola baja con un jugador dentro'))
 f('e588', 'give @a voltaje_espacio:capsula_frio 8', 'schedule function escena:e588a 1s')
 f('e588a', 'say ESCENA 588', 'schedule function escena:e588b 12s', 'schedule function escena:e588c 19s', 'schedule function escena:e589 22s')
 f('e588b', 'execute store result score a prueba run voltaje_espacio venus calor @a[limit=1]', *bien('score a prueba matches 12..', 'abajo el traje se calienta'), 'tellraw @a {"score":{"name":"a","objective":"prueba"}}',
@@ -68,13 +71,13 @@ f('e594c', *bien('entity @a[advancements={voltaje_espacio:coloso=true}]', 'al ap
 # --- volar: el globo y la manta
 esc(596, 597, [N('survival'), *TRAJE(''), IR('ciudad', 0, 0.1, -3), 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:globo_venusiano ~ ~0.2 ~ {Tags:["foto"],Energia:400000}'],
     ['ride @a[limit=1] mount @e[tag=foto,type=voltaje_espacio:globo_venusiano,limit=1]', 'schedule function escena:e596b 24s'], 4, 27)
-f('e596b', *bien('entity @a[x=-9000,z=-9000,dx=18000,dz=18000,y=241,dy=100,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:globo_venusiano"}}}]', 'el globo sube con la tecla de saltar'), *bien('entity @a[advancements={voltaje_espacio:globo=true}]', 'y da su logro'))
+f('e596b', *bien('in voltaje_espacio:venus if entity @a[x=-9000,z=-9000,dx=18000,dz=18000,y=241,dy=100,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:globo_venusiano"}}}]', 'el globo sube con la tecla de saltar'), *bien('entity @a[advancements={voltaje_espacio:globo=true}]', 'y da su logro'))
 f('e597', 'ride @a[limit=1] dismount', 'execute in voltaje_espacio:venus run kill @e[tag=foto]', *LIMPIO, N('survival'), *TRAJE(''), IR('ciudad', -70, 6, 60), 'execute as @a at @s run tp @s ~ ~ ~ 100 0', 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:manta_nubes ~ ~-1 ~ {Tags:["foto"],Silla:1b,Tame:1b,PersistenceRequired:1b}',
   'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:manta_nubes ^4 ^2 ^14 {PersistenceRequired:1b,Tags:["foto"]}', 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:manta_nubes ^-6 ^4 ^20 {PersistenceRequired:1b,Tags:["foto"]}',
   'schedule function escena:e597m 2t', 'schedule function escena:e597a 4s')
 f('e597m', 'ride @a[limit=1] mount @e[tag=foto,type=voltaje_espacio:manta_nubes,limit=1,nbt={Silla:1b}]')
 f('e597a', 'say ESCENA 597', 'schedule function escena:e597b 17s', 'schedule function escena:e598 20s')
-f('e597b', *bien('entity @a[x=-9000,z=-9000,dx=18000,dz=18000,y=208,dy=150,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:manta_nubes"}}}]', 'la manta vuela con un jugador encima'))
+f('e597b', *bien('in voltaje_espacio:venus if entity @a[x=-9000,z=-9000,dx=18000,dz=18000,y=208,dy=150,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:manta_nubes"}}}]', 'la manta vuela con un jugador encima'))
 f('e598', 'ride @a[limit=1] dismount', 'execute in voltaje_espacio:venus run kill @e[tag=foto]', *LIMPIO, N('creative'), IR('ciudad', 0, 0.1, -9), 'execute as @a at @s run tp @s ~ ~ ~ 0 0', 'execute at @a run setblock ^ ^ ^3 voltaje_espacio:condensador_nubes{Energia:200000}',
   'execute at @a run setblock ^2 ^ ^4 voltaje_espacio:corazon_ciudad{Energia:900000}', 'execute at @a run setblock ^-2 ^ ^4 voltaje_espacio:jardin', 'execute as @a at @s run tp @s ~ ~ ~ 0 27', 'schedule function escena:e598a 5s')
 f('e598', *[l for l in open(f'{F}/e598.mcfunction').read().split('\n') if l and 'jardin' not in l])

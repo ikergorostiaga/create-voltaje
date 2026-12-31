@@ -9,6 +9,7 @@ import com.voltaje.espacio.europa.BatiscafoEntity;
 import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.rover.RoverEntity;
 import com.voltaje.espacio.venus.GondolaEntity;
+import com.voltaje.espacio.venus.MantaEntity;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -98,8 +99,8 @@ public final class Oxigeno {
     public static void alRespirar(LivingBreatheEvent event) {
         LivingEntity v = event.getEntity();
         boolean sinAire = Astro.sinAire(v.level());
-        // los monstruos y los robots no respiran
-        if (!(v instanceof Player) && !(sinAire && (v instanceof Animal || v instanceof AbstractVillager)))
+        // los monstruos y los robots no respiran, y las mantas viven en el aire de Venus
+        if (v instanceof MantaEntity || !(v instanceof Player) && !(sinAire && (v instanceof Animal || v instanceof AbstractVillager)))
             return;
         if (!loNecesita(v)) {
             // también en el rover por debajo del agua

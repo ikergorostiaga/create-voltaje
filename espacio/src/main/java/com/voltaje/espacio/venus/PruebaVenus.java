@@ -311,7 +311,7 @@ public final class PruebaVenus {
         int dados = MartilloVolcanicoItem.grieta(l, p);
         decir(l, dados >= 1 && diana.getHealth() < diana.getMaxHealth(), "el martillo abre una grieta de fuego (" + dados + ")");
         diana.discard();
-        // en marcha: la góndola baja, el condensador bebe nubes y el globo flota
+        // en marcha: la góndola baja, el condensador bebe nubes y el globo vacío baja
         if (grua != null) {
             decir(l, grua.gondola() != null, "del cabrestante cuelga una góndola");
             grua.pedir(null, GondolaEntity.BAJA);
@@ -326,8 +326,6 @@ public final class PruebaVenus {
         g.addTag("venusp");
         g.addTag("luna");
         l.addFreshEntity(g);
-        Mob piloto = pon(l, EntityType.VILLAGER, nube.getX() + 10.5, 214, nube.getZ() + 0.5, true);
-        piloto.startRiding(g, true);
         globoAntes = g.getY();
         MantaEntity manta = pon(l, EspacioRegistro.MANTA.get(), nube.getX() + 0.5, 222, nube.getZ() - 14.5, false);
         manta.addTag("venusm");
@@ -356,11 +354,14 @@ public final class PruebaVenus {
         decir(l, l.getBlockEntity(condensador()) instanceof CondensadorBlockEntity d && d.agua() > 1000, "el condensador saca agua de las nubes");
         decir(l, l.getBlockEntity(condensador()) instanceof CondensadorBlockEntity d && !d.cosa(0).isEmpty(), "y azufre");
         List<GloboEntity> globos = cerca(l, GloboEntity.class, condensador(), 60);
-        decir(l, !globos.isEmpty() && globos.get(0).getY() > globoAntes + 2, "el globo flota hasta su altura" + (globos.isEmpty() ? "" : " (" + Mth.floor(globos.get(0).getY()) + ")"));
-        boolean manta = false;
-        for (MantaEntity m : cerca(l, MantaEntity.class, condensador(), 110))
+        decir(l, !globos.isEmpty() && globos.get(0).getY() < globoAntes - 2 && globos.get(0).getY() > globoAntes - 60, "el globo vacío baja despacio" + (globos.isEmpty() ? "" : " (" + Mth.floor(globos.get(0).getY()) + ")"));
+        boolean manta = false, ahoga = false;
+        for (MantaEntity m : cerca(l, MantaEntity.class, condensador(), 110)) {
             manta |= m.getTags().contains("venusm") && m.getY() > Venus.CIMA - 6;
+            ahoga |= m.getAirSupply() < m.getMaxAirSupply() || m.getHealth() < m.getMaxHealth();
+        }
         decir(l, manta, "la manta sigue volando sobre las nubes");
+        decir(l, manta && !ahoga, "y respira el aire de Venus");
         // el coloso, sin nadie cerca, se cansa y se duerme; si se apaga, deja el corazón
         List<ColosoEntity> c = cerca(l, ColosoEntity.class, obra, 60);
         decir(l, !c.isEmpty(), "el coloso sigue en su sitio");
