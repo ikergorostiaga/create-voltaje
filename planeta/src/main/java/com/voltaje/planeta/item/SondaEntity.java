@@ -57,6 +57,11 @@ public class SondaEntity extends Entity {
         return entityData.get(DENTRO);
     }
 
+    /** Los ticks que lleva midiendo. */
+    public int midiendo() {
+        return midiendo;
+    }
+
     /** El tornado la tiene: cada tick que pasa dentro es un tick de medidas. */
     public void dentro(TornadoEntity t) {
         if (t.mini())

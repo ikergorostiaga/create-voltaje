@@ -143,6 +143,12 @@ final class PruebaPlaneta {
             if (e instanceof TornadoEntity || e instanceof OlaEntity || e instanceof ItemEntity i && i.getItem().is(PlanetaItems.DATOS.get()))
                 e.addTag("luna");
         }
+        // por dónde va cada cosa, para entender los fallos
+        StringBuilder t = new StringBuilder("TRAZA PLANETA");
+        for (Entity e : l.getEntities((Entity) null, new AABB(CAMPO).inflate(130, 90, 130), e -> e instanceof TornadoEntity || e instanceof SondaEntity))
+            t.append(String.format(java.util.Locale.ROOT, " %s(%.0f %.0f %.0f)%s", e instanceof SondaEntity ? "sonda" : ((TornadoEntity) e).mini() ? "mini" : "tornado", e.getX() - CAMPO.getX(), e.getY() - Y, e.getZ() - CAMPO.getZ(),
+                    e instanceof SondaEntity x ? " mide " + x.midiendo() + (x.volando() ? " dentro" : "") : ""));
+        VoltajePlaneta.LOG.info("{} vidrio {}", t, cuenta(l, Blocks.GLASS, CAMPO.offset(17, 0, -43), 1, 1, 1));
         BlockPos p = CAMPO.offset(-34, 0, 30);
         if (l.getBlockEntity(p) instanceof EstacionBlockEntity e && !hecho) {
             hecho = true;

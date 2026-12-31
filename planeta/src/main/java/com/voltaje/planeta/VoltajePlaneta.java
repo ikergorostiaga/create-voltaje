@@ -24,6 +24,8 @@ public class VoltajePlaneta {
 
     public static final String MOD_ID = "voltaje_planeta";
 
+    public static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
+
     public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MOD_ID).defaultCreativeTab((ResourceKey<CreativeModeTab>) null);
 
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
