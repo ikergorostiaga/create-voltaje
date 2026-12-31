@@ -25,13 +25,15 @@ final class MallaVia {
     /** Lo que separa los raíles del centro, su grosor, y dónde va el espinazo. */
     static final float ANCHO = 0.46f, RAIL = 0.065f, ESPINAZO = 0.42f;
     // los trozos de la textura (64x64): pintura, acero, cadena, imán y freno
-    private static final float[] PINTURA = { 0, 0, 16, 16 }, ACERO = { 16, 0, 32, 16 }, CADENA = { 32, 0, 48, 16 }, IMAN = { 48, 0, 64, 16 }, FRENO = { 0, 16, 16, 32 }, APOYO = { 16, 16, 32, 32 }, LISO = { 32, 16, 48, 32 };
+    static final float[] PINTURA = { 0, 0, 16, 16 }, ACERO = { 16, 0, 32, 16 }, CADENA = { 32, 0, 48, 16 }, IMAN = { 48, 0, 64, 16 }, FRENO = { 0, 16, 16, 32 }, APOYO = { 16, 16, 32, 32 }, LISO = { 32, 16, 48, 32 };
 
     private final VertexConsumer v;
     private final Matrix4f m;
     private final Level nivel;
     private final Vec3 origen;
     private final float alfa;
+    /** En las escenas de ayuda no hay zonas por cargar, y todo está a plena luz. */
+    private final boolean escena;
     private int luz = LightTexture.FULL_BRIGHT, tinte = 0xFFFFFF;
     private final BlockPos.MutableBlockPos aqui = new BlockPos.MutableBlockPos();
     /** Si algún apoyo ha caído en una zona que todavía no se ha cargado: habrá que repetirla. */
@@ -40,16 +42,17 @@ final class MallaVia {
     /**
      * @param origen dónde está el (0, 0, 0) de la vía en el mundo, para saber la luz que le da y dónde está el suelo
      */
-    MallaVia(VertexConsumer v, Matrix4f m, Level nivel, Vec3 origen, float alfa) {
+    MallaVia(VertexConsumer v, Matrix4f m, Level nivel, Vec3 origen, float alfa, boolean escena) {
         this.v = v;
         this.m = m;
         this.nivel = nivel;
         this.origen = origen;
         this.alfa = alfa;
+        this.escena = escena;
     }
 
     private void alumbrar(Vec3 p) {
-        if (nivel == null) {
+        if (nivel == null || escena) {
             luz = LightTexture.FULL_BRIGHT;
             return;
         }
@@ -62,15 +65,15 @@ final class MallaVia {
     }
 
     private void cara(Vector3f a, Vector3f b, Vector3f c, Vector3f d, float[] t, float largo) {
-        Vector3f n = new Vector3f(b).sub(a).cross(new Vector3f(d).sub(a));
+        Vector3f n = new Vector3f(d).sub(a).cross(new Vector3f(b).sub(a));
         if (n.lengthSquared() < 1e-10f)
             return;
         n.normalize();
         float u1 = Math.min(t[2], t[0] + largo * 16), w1 = t[3];
         vertice(a, n, t[0], t[1]);
-        vertice(b, n, t[0], w1);
-        vertice(c, n, u1, w1);
         vertice(d, n, u1, t[1]);
+        vertice(c, n, u1, w1);
+        vertice(b, n, t[0], w1);
     }
 
     /** Una caja estirada entre dos puntos de la vía: a la derecha x, arriba y, con medio ancho ax y medio alto ay. */
@@ -85,7 +88,7 @@ final class MallaVia {
         }
         for (int i = 0; i < 4; i++) {
             int j = (i + 1) % 4;
-            cara(p[4 + i], p[i], p[j], p[4 + j], new float[] { t[0], t[1], t[2], t[3] }, 1);
+            cara(p[4 + i], p[i], p[j], p[4 + j], t, 1);
         }
         if (puntas) {
             cara(p[3], p[2], p[1], p[0], t, 1);
@@ -94,7 +97,7 @@ final class MallaVia {
     }
 
     /** Una caja entre dos puntos cualquiera, con ese grosor. */
-    private void viga(Vec3 a, Vec3 b, float grosor, float[] t) {
+    void viga(Vec3 a, Vec3 b, float grosor, float[] t) {
         Vec3 f = b.subtract(a);
         double l = f.length();
         if (l < 0.05)
@@ -103,6 +106,13 @@ final class MallaVia {
         Vec3 d = Math.abs(f.y) > 0.95 ? new Vec3(1, 0, 0) : f.cross(new Vec3(0, 1, 0)).normalize(), u = d.cross(f).normalize();
         Via.Punto p = new Via.Punto(a, f.toVector3f(), u.toVector3f(), Motor.NADA), q = new Via.Punto(b, f.toVector3f(), u.toVector3f(), Motor.NADA);
         tubo(p, q, 0, 0, grosor, grosor, t, true);
+    }
+
+    /** El color de lo que se dibuje a continuación, y su luz. */
+    MallaVia con(int color, int luz) {
+        tinte = color;
+        this.luz = luz;
+        return this;
     }
 
     // ------------------------------------------------------------------ la vía
@@ -209,7 +219,7 @@ final class MallaVia {
     /** La altura del primer bloque firme que hay por debajo, o nada si no lo hay cerca. */
     private double suelo(Vec3 p) {
         BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos(Mth.floor(origen.x + p.x), Mth.floor(origen.y + p.y + 0.05), Mth.floor(origen.z + p.z));
-        if (!nivel.isLoaded(q)) {
+        if (!escena && !nivel.isLoaded(q)) {
             falta = true;
             return Double.NaN;
         }

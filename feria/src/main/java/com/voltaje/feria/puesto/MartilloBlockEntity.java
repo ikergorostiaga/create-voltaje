@@ -64,6 +64,13 @@ public class MartilloBlockEntity extends AparatoBlockEntity implements Atraccion
         return x * h;
     }
 
+    /** Para las escenas de ayuda. */
+    public void demo(int fase, int fuerza) {
+        this.fase = fase;
+        fuerza100 = fuerza;
+        desde = 0;
+    }
+
     /** Lo que pasa al tocarlo: primero se enciende la luz, y luego se pega. */
     public void tocar(@Nullable Player p) {
         if (fase == QUIETO) {

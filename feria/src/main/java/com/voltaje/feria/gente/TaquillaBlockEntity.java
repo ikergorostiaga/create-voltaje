@@ -93,6 +93,12 @@ public class TaquillaBlockEntity extends AparatoBlockEntity {
         return 1 + Math.round(estrellas * 2.2f);
     }
 
+    /** Para las escenas de ayuda. */
+    public void demo(float estrellas) {
+        demo(true);
+        this.estrellas = estrellas;
+    }
+
     // ------------------------------------------------------------------ los ajustes
 
     public static final int ABRIR = 0, PRECIO = 1, RECOGER = 2;

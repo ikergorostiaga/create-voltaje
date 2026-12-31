@@ -90,6 +90,11 @@ public class VagonEntity extends Entity {
         }
         setPos(p.p());
         setYRot(Mth.wrapDegrees(rumbo));
+        // al que juega desde dentro se le gira la vista con el tren (antes de que le toque a él, para que no vaya a tirones)
+        if (level().isClientSide)
+            for (Entity x : getPassengers())
+                if (x instanceof Player j && j.isLocalPlayer())
+                    j.setYRot(j.getYRot() + rumbo - rumboAntes);
     }
 
     /** El giro que lleva el modelo (que mira hacia +z) a como está ese punto de la vía. */
@@ -122,11 +127,6 @@ public class VagonEntity extends Entity {
             l.setYRot(getYRot());
             l.yBodyRot = l.yHeadRot = getYRot();
         }
-    }
-
-    /** Al que mira desde dentro se le gira la cabeza con el tren. */
-    public float girado() {
-        return rumbo - rumboAntes;
     }
 
     @Override

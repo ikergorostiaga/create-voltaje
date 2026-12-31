@@ -88,6 +88,13 @@ public class AutoChoqueEntity extends Entity {
         return entityData.get(QUEDA);
     }
 
+    /** Para las escenas de ayuda: en marcha, y si acaba de llevarse un golpe. */
+    public void demo(boolean golpe) {
+        entityData.set(QUEDA, 1000);
+        if (golpe)
+            entityData.set(GOLPE, (golpeVisto >> 8) + 1 << 8 | 60);
+    }
+
     /** Lo dice la cabina de la pista, cada tick de la ronda. */
     void ronda(int queda, boolean empieza) {
         entityData.set(QUEDA, queda);

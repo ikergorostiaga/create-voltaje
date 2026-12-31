@@ -15,7 +15,7 @@ public final class FeriaPartials {
 
     public static final PartialModel VAGON = parte("vagon"), MORRO = parte("vagon_morro"), BARRA = parte("vagon_barra"), ANDEN = parte("estacion_anden"), ARCO = parte("estacion_arco"), TEJADO = parte("estacion_tejado"),
             CABINA = parte("noria_cabina"), CUBO = parte("noria_cubo"), COCHE = parte("coche_choque"), VOLANTE = parte("coche_volante"), PERTIGA = parte("coche_pertiga"), TOLDO = parte("taquilla_toldo"),
-            NUBE = parte("algodon_nube"), TORRE = parte("martillo_torre"), PIEZA = parte("martillo_pieza"), MAZO = parte("martillo_mazo"), GLOBO = parte("globo_3d"), BOMBILLA = parte("bombilla");
+            NUBE = parte("algodon_nube"), TORRE = parte("martillo_torre"), CABEZA = parte("martillo_cabeza"), PIEZA = parte("martillo_pieza"), MAZO = parte("martillo_mazo"), GLOBO = parte("globo_3d"), BOMBILLA = parte("bombilla");
 
     private FeriaPartials() {
     }

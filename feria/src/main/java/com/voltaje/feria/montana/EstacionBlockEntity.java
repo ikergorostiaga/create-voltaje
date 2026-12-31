@@ -114,6 +114,14 @@ public class EstacionBlockEntity extends AparatoBlockEntity implements Atraccion
         setChanged();
     }
 
+    /** Para las escenas de ayuda y las pruebas: pone esa vía de golpe, sin mirar si cabe. */
+    public void demo(List<Tramo> l) {
+        tramos.clear();
+        tramos.addAll(l);
+        cambiada();
+        sendData();
+    }
+
     /** El punto de la vía, ya en el mundo. */
     public Via.Punto enMundo(double s) {
         Via.Punto p = via().en(s);
@@ -134,9 +142,9 @@ public class EstacionBlockEntity extends AparatoBlockEntity implements Atraccion
         return pega(new Via(giro(), l), l.size(), excavar);
     }
 
-    /** Mira si la vía cabe de verdad en el mundo, desde esa pieza hasta el final. */
+    /** Mira si la vía cabe de verdad en el mundo, desde esa pieza hasta el final. Con la primera se mira también el hueco de la estación. */
     @Nullable
-    private String pega(Via v, int pieza, boolean excavar) {
+    public String pega(Via v, int pieza, boolean excavar) {
         Vec3 o = origen();
         int de = v.empieza[pieza], a = v.puntos() - 1;
         if (level == null)
@@ -160,7 +168,7 @@ public class EstacionBlockEntity extends AparatoBlockEntity implements Atraccion
                 if (v.punto(i).p().distanceToSqr(v.punto(j).p()) < 2.4 * 2.4)
                     return "Choca con otro trozo de la vía";
             }
-        if (!excavar && !estorba(v, de, a).isEmpty())
+        if (!excavar && !estorba(v, pieza == 1 ? 0 : de, a).isEmpty())
             return "Hay bloques en medio: quítalos o enciende Excavar";
         return null;
     }
@@ -181,7 +189,7 @@ public class EstacionBlockEntity extends AparatoBlockEntity implements Atraccion
         return new ArrayList<>(r);
     }
 
-    private static final int PONER = 0, QUITAR = 1, VACIAR = 2, MODELO = 3, CAMBIAR = 4;
+    public static final int PONER = 0, QUITAR = 1, VACIAR = 2, MODELO = 3, CAMBIAR = 4;
 
     /** Lo que se pide desde la pantalla del constructor. */
     public void obra(ServerPlayer p, int que, int valor, boolean excavar) {
@@ -258,7 +266,7 @@ public class EstacionBlockEntity extends AparatoBlockEntity implements Atraccion
         int de = v.empieza[desde], a = v.puntos() - 1;
         if (excavar) {
             int n = 0;
-            for (BlockPos b : estorba(v, de, a)) {
+            for (BlockPos b : estorba(v, desde == 1 ? 0 : de, a)) {
                 float d = level.getBlockState(b).getDestroySpeed(level, b);
                 if (d >= 0 && d < 60 && level.getBlockEntity(b) == null && n++ < 4000)
                     level.destroyBlock(b, n < 200, p);

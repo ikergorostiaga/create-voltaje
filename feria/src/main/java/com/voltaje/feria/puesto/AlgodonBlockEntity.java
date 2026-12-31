@@ -90,6 +90,14 @@ public class AlgodonBlockEntity extends AparatoBlockEntity implements Atraccion 
         return true;
     }
 
+    @Override
+    public void tick() {
+        super.tick();
+        // la nube crece también entre aviso y aviso del servidor
+        if (level != null && level.isClientSide && marcha)
+            avance = (avance + 1) % TARDA;
+    }
+
     public void alRomper() {
         if (azucar > 0)
             Block.popResource(level, worldPosition, new ItemStack(Items.SUGAR, azucar));

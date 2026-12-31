@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 
-/** Lo común a las pantallas de Infeccion: el marco de acero con el panel oscuro y la raya verde, el título, las barras y los botones. */
+/** Lo común a las pantallas de Feria: el marco de acero con el panel oscuro y la raya rosa, el título, las barras y los botones. */
 abstract class PantallaFeria extends Screen {
 
     protected static final int W = 210;
@@ -15,7 +15,7 @@ abstract class PantallaFeria extends Screen {
             VERDE = 0xFF6FE08A, NARANJA = 0xFFFFB84A, ROJO = 0xFFFF5A4A;
 
     protected int mx, my;
-    private boolean clic;
+    protected boolean clic;
 
     protected PantallaFeria(Component titulo) {
         super(titulo);

@@ -29,3 +29,6 @@ include 'planeta'
 
 // El séptimo mod: Voltaje: Infección (necesita Voltaje, pero no los otros cinco)
 include 'infeccion'
+
+// El octavo mod: Voltaje: Feria (necesita Voltaje, pero no los otros seis)
+include 'feria'
