@@ -236,7 +236,7 @@ public class MutanteEntity extends GiganteEntity {
 
     @Override
     public boolean hurt(DamageSource d, float n) {
-        return super.hurt(d, estado() == ATURDIDO ? n * 1.8f : n);
+        return super.hurt(d, estado() == ATURDIDO ? Math.min(n * 1.8f, Float.MAX_VALUE) : n);
     }
 
     /** A él la cura no lo devuelve: lo debilita. Solo cuando ya casi no le queda vida vuelve a ser quien era. */

@@ -152,7 +152,7 @@ public class AparatoScreen extends PantallaInfeccion {
         } else {
             Caza.virus(g, cx, cy - 12, 40 + 2 * Mth.sin(ticks * 0.15f), (ticks + minecraft.getTimer().getGameTimeDeltaPartialTick(false)) * 1.5f, 0xFF000000 | MuestraItem.cepa(s).color);
             centro(g, MuestraItem.cepa(s).nombre, cx, cy + 18, 0xFF000000 | MuestraItem.cepa(s).color);
-            centro(g, m.tiene(MuestraItem.cepa(s)) ? "ya la tienes aislada" : "sin aislar", cx, cy + 29, m.tiene(MuestraItem.cepa(s)) ? VERDE : NARANJA);
+            centro(g, m.tiene(MuestraItem.cepa(s)) ? "ya está aislada" : "sin aislar", cx, cy + 29, m.tiene(MuestraItem.cepa(s)) ? VERDE : NARANJA);
         }
         Caza.anillo(g, cx, cy);
         // a la derecha: el tiempo y los que quedan, o las cepas que ya están
@@ -176,7 +176,7 @@ public class AparatoScreen extends PantallaInfeccion {
             hueco(g, tx, y + 44, s);
             g.drawString(font, s.isEmpty() ? "vacío" : "×" + s.getCount(), tx + 24, y + 50, s.isEmpty() ? APAGADO : 0xFFFFFFFF, false);
             g.drawString(font, "Cepas", tx, y + 70, GRIS, false);
-            String[] corto = { "Humana", "Animal", "Trepadora", "Esporas" };
+            String[] corto = { "Humana", "Animal", "Trepador", "Esporas" };
             for (int i = 0; i < Cepa.NECESARIAS; i++) {
                 Cepa c = Cepa.values()[i];
                 boolean ya = m.tiene(c);
@@ -272,7 +272,7 @@ public class AparatoScreen extends PantallaInfeccion {
         for (Mezcla.Parte p : m.partes) {
             int hay = b.hay(p);
             hueco(g, x + 8, fy, p.pila().copyWithCount(1));
-            g.drawString(font, font.plainSubstrByWidth(p.pila().getHoverName().getString(), 88), x + 32, fy + 1, 0xFFFFFFFF, false);
+            g.drawString(font, font.plainSubstrByWidth(p.pila().getHoverName().getString(), 128), x + 32, fy + 1, 0xFFFFFFFF, false);
             g.drawString(font, hay + " / " + p.cuantos(), x + 32, fy + 11, hay >= p.cuantos() ? VERDE : NARANJA, false);
             fy += 22;
         }

@@ -42,13 +42,13 @@ def pasos(n, *p):
     return r
 
 # --- el laboratorio, donde lo ha puesto el juego
-esc(645, 646, [N('spectator'), LAB(24, 29, 42, 24, 19, 14)], pasos(645, (4, LAB(24, 20.4, 31, 24, 20, 19))), 25, 9)
+esc(645, 646, [N('spectator'), LAB(24, 29, 42, 24, 19, 14)], pasos(645, (4, LAB(28, 21.4, 26.5, 23, 19.6, 18))), 25, 9)
 esc(646, 647, [N('spectator'), LAB(26.4, 15.5, 14, 24, 10, 17.6)], pasos(646, (4, LAB(28.4, 6.8, 17.4, 37, 4.2, 13.4))), 6, 9)
 esc(647, 648, [N('spectator'), LAB(23.4, 7.8, 11.4, 32, 4.2, 4)], pasos(647, (4, LAB(32, 6.2, 10.4, 37.8, 4.4, 5.6))), 4, 9)
 esc(648, 649, [N('spectator'), LAB(23.4, 7.8, 19.6, 32, 4.2, 26)], pasos(648, (4, LAB(30.6, 6, 22.4, 36.6, 4.6, 25))), 4, 9)
-esc(649, 650, [N('spectator'), LAB(16.6, 10, 23.6, 8, 5.6, 14)], pasos(649, (4, LAB(13.9, 6.2, 16.4, 9.5, 5.9, 15.5))), 4, 9)
-esc(650, 651, [N('spectator'), LAB(16.4, 8.4, 21.6, 9.6, 5.6, 14.6)], [EN(13, 4, 15, 'voltaje_infeccion consola'), *pasos(650, (2, EN(13, 4, 15, 'voltaje_infeccion consola')))], 4, 17)
-esc(651, 652, [N('spectator'), EN(9, 5, 15, 'voltaje_infeccion foco 700'), LAB(16.4, 9.4, 23.6, 8, 5, 13)], pasos(651, (4, EN(9, 5, 15, 'voltaje_infeccion foco 2600'), LAB(24, 36, 54, 20, 17, 14)), (9, LAB(4, 21.5, 30, 24, 19, 12))), 5, 15)
+esc(649, 650, [N('spectator'), LAB(17, 8.4, 19.6, 9.5, 5.8, 15.5)], pasos(649, (4, LAB(14.6, 6.8, 16.6, 9.5, 5.7, 15.5))), 4, 9)
+esc(650, 651, [N('spectator'), LAB(17, 7.8, 18.4, 9.5, 5.6, 15.4)], [EN(13, 4, 15, 'voltaje_infeccion consola'), *pasos(650, (2, EN(13, 4, 15, 'voltaje_infeccion consola')))], 4, 17)
+esc(651, 652, [N('spectator'), EN(9, 5, 15, 'voltaje_infeccion foco 700'), LAB(17, 8.4, 19.6, 9.5, 5.4, 15.5)], pasos(651, (4, EN(9, 5, 15, 'voltaje_infeccion foco 2600'), LAB(24, 34, 50, 20, 17, 14)), (9, LAB(4, 21.5, 30, 24, 19, 12))), 5, 15)
 esc(652, 653, [N('survival'), LAB(24.5, 19, 23.5, 24, 20, 14), 'voltaje_infeccion contagiar @a 62', f'item replace entity @a hotbar.0 with {I}escaner_biologico[voltaje:energia=100000]'],
     pasos(652, (4, f'item replace entity @a armor.head with {I}mascara_gas', 'voltaje_infeccion contagiar @a 30'), (8, 'voltaje_infeccion contagiar @a 88', 'item replace entity @a armor.head with air')), 4, 13)
 esc(653, 0, [N('spectator'), LAB(24, 34, 50, 20, 17, 14)], ['voltaje_infeccion limpiar'], 4, 22)
@@ -67,7 +67,7 @@ esc(663, 664, [N('survival'), *MUESTRAS, f'tp @a 40.5 {Y} 2.4 180 32'], [], 3, 5
 for n, x in ((664, 43), (665, 46), (666, 49)):
     esc(n, n + 1, [N('creative'), f'tp @a {x + 0.5} {Y} 2.4 180 25'], [], 3, 7)
 COSAS = ['kit_muestras', 'formula_cura', 'antiviral', 'cura', 'vacuna', 'cura_concentrada', 'granada_cura', 'pulverizador_cura', 'escaner_biologico']
-MAS = ['microscopio', 'centrifugadora', 'biorreactor', 'difusor_cura', 'arco_descontaminacion', 'mascara_gas', 'brazo_mutante', 'vial_mutante', 'corazon_cero', 'masa_mutante', 'bola_esporas', 'tejido_infectado', 'anticuerpos', 'pared_laboratorio', 'luz_laboratorio', 'consola_contencion', 'corazon_mutante',
+MAS = ['microscopio', 'centrifugadora', 'biorreactor', 'difusor_cura', 'arco_descontaminacion', 'mascara_gas', 'brazo_mutante', 'vial_mutante', 'corazon_cero', 'masa_mutante', 'bola_esporas', 'tejido_infectado', 'anticuerpos', 'pared_laboratorio', 'luz_laboratorio', 'consola_contencion',
        'cartel_biologico', 'pantalla_laboratorio', 'biomasa', 'pustula', 'saco', 'tentaculo', 'venas', 'membrana', 'madera_infectada', 'cristal_contencion']
 DAR = [*(f'item replace entity @a hotbar.{i} with {I}{n}{"[voltaje:energia=100000]" if n in ("pulverizador_cura", "escaner_biologico") else ""}' for i, n in enumerate(COSAS)), *(f'item replace entity @a inventory.{i} with {I}{n}' for i, n in enumerate(MAS))]
 esc(667, 668, [N('survival'), VE(40, Y, 10, 40, Y + 1, 23), *DAR], [], 3, 24)
@@ -76,5 +76,5 @@ esc(668, 669, [N('survival'), VE(50, Y, 14, 58, Y + 0.6, 14), f'item replace ent
 esc(669, 670, [N('survival'), 'kill @e[type=!player]', VE(50, Y, 14, 58, Y + 1, 14), f'item replace entity @a hotbar.0 with {I}brazo_mutante', f'summon minecraft:zombie 60 {Y} 14 {{NoAI:0b,Tags:["foto"]}}', *[f'summon minecraft:pig {x} {Y} {z}' for x, z in ((52, 12), (53, 16), (49, 17))]], [], 2, 16)
 esc(670, 0, [N('creative'), VE(60, Y, 10, 60, Y + 1, -20)], [], 2, 10)
 # --- Ponder: el corazón, el microscopio, el difusor y la cura concentrada
-esc(672, 0, [N('creative'), VE(60, Y, 10, 60, Y + 1, 20), *(f'item replace entity @a hotbar.{i} with {I}{n}' for i, n in enumerate(('corazon_mutante', 'microscopio', 'difusor_cura', 'cura_concentrada')))], [], 6, 400)
+esc(672, 0, [N('creative'), VE(60, Y, 10, 60, Y + 1, 20), *(f'item replace entity @a hotbar.{i} with {I}{n}' for i, n in enumerate(('biomasa', 'microscopio', 'difusor_cura', 'cura_concentrada')))], [], 6, 400)
 print(len(os.listdir(F)), 'funciones')

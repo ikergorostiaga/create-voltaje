@@ -63,7 +63,7 @@ public class CorazonBlockEntity extends SmartBlockEntity {
     }
 
     private float quiere() {
-        return dormido() ? 0.7f : 0.75f + etapa * 0.22f;
+        return dormido() ? 1.15f : 0.75f + etapa * 0.22f;
     }
 
     @Override

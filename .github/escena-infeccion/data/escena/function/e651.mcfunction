@@ -7,5 +7,5 @@ effect give @a saturation infinite 0 true
 voltaje_infeccion contagiar @a 0
 gamemode spectator @a
 voltaje_infeccion laboratorio en 9 5 15 voltaje_infeccion foco 700
-execute as @a run voltaje_infeccion laboratorio mira 16.4 9.4 23.6 8 5 13
+execute as @a run voltaje_infeccion laboratorio mira 17 8.4 19.6 9.5 5.4 15.5
 schedule function escena:e651a 5s

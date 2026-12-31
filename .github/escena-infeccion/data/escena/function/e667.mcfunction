@@ -32,15 +32,14 @@ item replace entity @a inventory.12 with voltaje_infeccion:anticuerpos
 item replace entity @a inventory.13 with voltaje_infeccion:pared_laboratorio
 item replace entity @a inventory.14 with voltaje_infeccion:luz_laboratorio
 item replace entity @a inventory.15 with voltaje_infeccion:consola_contencion
-item replace entity @a inventory.16 with voltaje_infeccion:corazon_mutante
-item replace entity @a inventory.17 with voltaje_infeccion:cartel_biologico
-item replace entity @a inventory.18 with voltaje_infeccion:pantalla_laboratorio
-item replace entity @a inventory.19 with voltaje_infeccion:biomasa
-item replace entity @a inventory.20 with voltaje_infeccion:pustula
-item replace entity @a inventory.21 with voltaje_infeccion:saco
-item replace entity @a inventory.22 with voltaje_infeccion:tentaculo
-item replace entity @a inventory.23 with voltaje_infeccion:venas
-item replace entity @a inventory.24 with voltaje_infeccion:membrana
-item replace entity @a inventory.25 with voltaje_infeccion:madera_infectada
-item replace entity @a inventory.26 with voltaje_infeccion:cristal_contencion
+item replace entity @a inventory.16 with voltaje_infeccion:cartel_biologico
+item replace entity @a inventory.17 with voltaje_infeccion:pantalla_laboratorio
+item replace entity @a inventory.18 with voltaje_infeccion:biomasa
+item replace entity @a inventory.19 with voltaje_infeccion:pustula
+item replace entity @a inventory.20 with voltaje_infeccion:saco
+item replace entity @a inventory.21 with voltaje_infeccion:tentaculo
+item replace entity @a inventory.22 with voltaje_infeccion:venas
+item replace entity @a inventory.23 with voltaje_infeccion:membrana
+item replace entity @a inventory.24 with voltaje_infeccion:madera_infectada
+item replace entity @a inventory.25 with voltaje_infeccion:cristal_contencion
 schedule function escena:e667a 3s

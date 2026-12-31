@@ -6,5 +6,5 @@ effect give @a regeneration infinite 4 true
 effect give @a saturation infinite 0 true
 voltaje_infeccion contagiar @a 0
 gamemode spectator @a
-execute as @a run voltaje_infeccion laboratorio mira 16.6 10 23.6 8 5.6 14
+execute as @a run voltaje_infeccion laboratorio mira 17 8.4 19.6 9.5 5.8 15.5
 schedule function escena:e649a 4s

@@ -52,10 +52,11 @@ public class CorazonRenderer extends SafeBlockEntityRenderer<CorazonBlockEntity>
         int v = (int) (255 * Mth.clamp(0.45f + l * 0.55f, 0, 1));
         raiz.render(ms, b.getBuffer(RenderType.eyes(LUZ)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFF000000 | v << 16 | v << 8 | v);
         ms.popPose();
-        if (!be.dormido()) {
+        {
+            // dormido, solo se enciende un poco con cada latido
             ms.pushPose();
             ms.translate(0.5, 0.55 * talla, 0.5);
-            Luz.cruz(b.getBuffer(Luz.BRILLO), ms.last().pose(), (1.0f + l * 0.35f) * talla, 1, 0.3f, 0.12f, 0.10f + l * 0.22f);
+            Luz.cruz(b.getBuffer(Luz.BRILLO), ms.last().pose(), (1.0f + l * 0.35f) * talla, 1, 0.3f, 0.12f, be.dormido() ? l * 0.2f : 0.10f + l * 0.22f);
             ms.popPose();
         }
     }

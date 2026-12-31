@@ -221,7 +221,7 @@ def camara(e):
             if d == 4:
                 pon(x, F, z, 'yellow_concrete' if (x + z) % 4 < 2 else 'black_concrete')
     # el tanque: el corazón en su pedestal, agua alrededor y el cristal
-    caja(7, F + 1, 13, 11, F + 1, 17, lambda x, y, z: 'iron_block' if x in (7, 11) and z in (13, 17) else PARED)
+    caja(7, F + 1, 13, 11, F + 1, 17, lambda x, y, z: 'iron_block' if x in (7, 11) and z in (13, 17) else 'sea_lantern' if x in (8, 10) and z in (14, 16) else PARED)
     for y in range(F + 2, F + 7):
         for x in range(7, 12):
             for z in range(13, 18):
