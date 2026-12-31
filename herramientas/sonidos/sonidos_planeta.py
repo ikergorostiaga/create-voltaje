@@ -103,7 +103,61 @@ def generador():
     return fundido(np.tanh(x), 0.02, 0.6)
 
 
-LISTA = {'tornado': (tornado, 160), 'ola': (ola, 160), 'terremoto': (terremoto, 160), 'crujido': (crujido, 40), 'alerta': (alerta, 32), 'estabilizador': (estabilizador, 32), 'generador_desastres': (generador, 64)}
+# ---------------------------------------------------------------- el Centro de la Tierra
+def motor():
+    """El motor de la Tuneladora: un gasóleo gordo al ralentí, con su silbido de turbina."""
+    d = 3.0; t = t_(d + 0.5); n = len(t); f = 34 * (1 + lento(n, 5, 0.012)); fase = 2 * np.pi * np.cumsum(f) / SR
+    pistones = np.maximum(0, np.sin(fase)) ** 5 + 0.7 * np.maximum(0, np.sin(fase * 0.5 + 0.8)) ** 7 + 0.5 * np.maximum(0, np.sin(fase * 1.5 + 2)) ** 5
+    x = (pistones - pistones.mean()) * (0.9 + 0.5 * color(n, (180, 1, 1))) * 0.5 + 0.10 * np.sin(fase) + 0.22 * np.sin(4 * fase + 0.4) + 0.16 * np.sin(7 * fase) * np.maximum(0, np.sin(fase)) + color(n, (150, 0.7, 1), (520, 0.8, 0.8)) * (0.35 + 0.65 * np.maximum(0, np.sin(fase)) ** 3) * 0.7 + color(n, (2600, 0.4, 1)) * 0.14 + 0.05 * np.sin(2 * np.pi * 1180 * t + lento(n, 4, 0.6))
+    return np.tanh(en_bucle(x, d) * 0.85)
+
+
+def broca():
+    """La broca comiéndose la roca: un molino de piedras, con dientes que muerden a golpes y chispas."""
+    d = 3.0; t = t_(d + 0.5); n = len(t); muerde = 0.62 + 0.38 * np.abs(np.sin(2 * np.pi * 6.6 * t + lento(n, 5, 0.7)))
+    x = color(n, (110, 0.7, 1), (320, 0.7, 0.8), (1150, 0.7, 0.55)) * muerde * 1.3 + color(n, (3900, 0.5, 1)) * np.clip(0.12 + lento(n, 14, 0.09), 0, 1) + 0.16 * np.sin(2 * np.pi * 98 * t + 3 * np.sin(2 * np.pi * 13.2 * t))
+    for t0 in s.rng.uniform(0, d, 46):      # piedras que saltan
+        u = desde(t, t0); x = x + (t > t0) * np.sin(2 * np.pi * s.rng.uniform(260, 1500) * u) * np.exp(-u * s.rng.uniform(40, 110)) * s.rng.uniform(0.15, 0.5)
+    return np.tanh(en_bucle(x, d) * 0.9)
+
+
+def cristales(t, n, a, b, cuantos, k):
+    """Tintineos de cristal repartidos entre a y b segundos."""
+    x = np.zeros(n)
+    for t0 in s.rng.uniform(a, b, cuantos):
+        u = desde(t, t0); f = s.rng.choice([1318, 1568, 1976, 2349, 2637, 3136]) * s.rng.uniform(0.98, 1.02)
+        x += (t > t0) * (np.sin(2 * np.pi * f * u) + 0.5 * np.sin(2 * np.pi * f * 2.76 * u) + 0.3 * np.sin(2 * np.pi * f * 5.4 * u)) * np.exp(-u * s.rng.uniform(7, 18)) * s.rng.uniform(0.3, 1) * k
+    return x
+
+
+def escorpion():
+    """El chillido del escorpión: un siseo que chasquea, un bramido por debajo y el cristal que vibra."""
+    t = t_(1.9); n = len(t); k = np.clip(t / 0.12, 0, 1) * np.clip((1.75 - t) / 0.9, 0, 1)
+    f = 150 * (1 + 0.5 * np.exp(-t * 3)) * (1 + lento(n, 18, 0.03)); fase = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sign(np.sin(fase)) * 0.35 * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t)) + 0.5 * np.sin(fase * 0.5) + color(n, (2800, 0.7, 1), (900, 0.6, 0.7)) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 27 * t)))
+    return fundido(np.tanh(paso_bajo(x, 3) * k * 1.5 + cristales(t, n, 0.05, 1.2, 16, 0.16)), 0.004, 0.2)
+
+
+def rayo():
+    """El rayo del aguijón: carga subiendo, y luego un acorde de cristal que quema."""
+    t = t_(5.2); n = len(t); u = np.clip(t / 1.4, 0, 1); f = 220 * 2 ** (u * 2.2); fase = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(fase) + 0.4 * np.sin(1.5 * fase)) * u ** 2 * (t < 1.4) * 0.5
+    v = desde(t, 1.4); k = (t > 1.4) * np.clip(v / 0.02, 0, 1) * np.clip((5.0 - t) / 0.35, 0, 1); vib = 1 + 0.004 * np.sin(2 * np.pi * 9 * t)
+    x = x + k * (sum(np.sin(2 * np.pi * h * vib * t + 1.2 * np.sin(2 * np.pi * 55 * t)) * g for h, g in ((330, 0.34), (495, 0.26), (660, 0.22), (1320, 0.14), (1980, 0.09))) + color(n, (2100, 0.8, 1), (160, 0.7, 0.8)) * 0.5)
+    return fundido(np.tanh(x * 1.1 + golpe(t, 1.4, 60, 6, 0.3) * 0.7), 0.01, 0.2)
+
+
+def geodon():
+    """Un gruñido de piedra: dos resoplidos graves con cascotes y un tintineo dentro."""
+    t = t_(1.0); n = len(t); x = np.zeros(n)
+    for t0, f0, k in ((0.02, 92, 1), (0.42, 74, 0.8)):
+        u = desde(t, t0); e = (t > t0) * np.clip(u / 0.03, 0, 1) * np.exp(-u * 7); fase = 2 * np.pi * f0 * (u - 0.22 * u ** 2)
+        x += e * k * (np.sign(np.sin(fase)) * 0.4 + np.sin(fase * 0.5) * 0.6 + color(n, (420, 0.7, 1)) * 0.8 * (0.6 + 0.4 * np.sin(2 * np.pi * 38 * t)))
+    return fundido(np.tanh(paso_bajo(x, 4) * 1.6 + cristales(t, n, 0.05, 0.6, 6, 0.12)), 0.003, 0.15)
+
+
+LISTA = {'tornado': (tornado, 160), 'ola': (ola, 160), 'terremoto': (terremoto, 160), 'crujido': (crujido, 40), 'alerta': (alerta, 32), 'estabilizador': (estabilizador, 32), 'generador_desastres': (generador, 64), 'tuneladora_motor': (motor, 32), 'tuneladora_broca': (broca, 48), 'escorpion': (escorpion, 48),
+         'escorpion_rayo': (rayo, 48), 'geodon': (geodon, 20)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

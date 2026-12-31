@@ -2,6 +2,9 @@
   "values": [
     "voltaje_planeta:cristal_sismico",
     "voltaje_planeta:datos_tormenta",
-    "voltaje_planeta:tornado_embotellado"
+    "voltaje_planeta:tornado_embotellado",
+    "voltaje_planeta:carbonado",
+    "voltaje_planeta:aguijon_cristal",
+    "voltaje_planeta:capullo_cristal"
   ]
 }

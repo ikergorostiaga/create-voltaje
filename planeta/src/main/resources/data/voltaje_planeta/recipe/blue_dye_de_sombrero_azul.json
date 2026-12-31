@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "voltaje_planeta:sombrero_azul"
+    }
+  ],
+  "result": {
+    "id": "minecraft:blue_dye",
+    "count": 3
+  }
+}

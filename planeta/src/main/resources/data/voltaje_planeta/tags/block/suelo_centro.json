@@ -1,0 +1,15 @@
+{
+  "values": [
+    "voltaje_planeta:roca_manto",
+    "voltaje_planeta:mena_carbonado",
+    "voltaje_planeta:mena_rubi",
+    "voltaje_planeta:musgo_luz",
+    "minecraft:calcite",
+    "minecraft:smooth_basalt",
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "minecraft:magma_block",
+    "minecraft:deepslate",
+    "minecraft:tuff"
+  ]
+}

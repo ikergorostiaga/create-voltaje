@@ -1,5 +1,15 @@
 package com.voltaje.planeta;
 
+import java.util.List;
+import com.voltaje.planeta.centro.CapulloBlock;
+import com.voltaje.planeta.centro.LianaBlock;
+import com.voltaje.planeta.centro.PlantaBlock;
+import com.voltaje.planeta.centro.RocaAlzadaBlock;
+import com.voltaje.planeta.centro.SombreroBlock;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.TransparentBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.voltaje.generador.BloqueConBE;
 import com.voltaje.planeta.desastre.AguaRiadaBlock;
@@ -48,6 +58,43 @@ public class PlanetaBlocks {
     public static final BlockEntry<AguaRiadaBlock> AGUA = VoltajePlaneta.REGISTRATE.block("agua_riada", AguaRiadaBlock::new)
             .properties(p -> p.mapColor(MapColor.WATER).replaceable().noCollission().strength(100).pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY).randomTicks())
             .register();
+
+    // ---- el Centro de la Tierra
+    public static final BlockEntry<Block> ROCA = VoltajePlaneta.REGISTRATE.block("roca_manto", Block::new)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN).strength(2.2f, 8).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()).item().build().register();
+    public static final BlockEntry<DropExperienceBlock> MENA_CARBONADO = VoltajePlaneta.REGISTRATE.block("mena_carbonado", p -> new DropExperienceBlock(UniformInt.of(5, 10), p))
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN).strength(6, 12).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()).item().build().register();
+    public static final BlockEntry<DropExperienceBlock> MENA_RUBI = VoltajePlaneta.REGISTRATE.block("mena_rubi", p -> new DropExperienceBlock(UniformInt.of(3, 7), p))
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN).strength(3.4f, 8).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()).item().build().register();
+    /** Los cristales gigantes y sus brotes: rosa, azul, verde y ámbar. */
+    public static final List<String> COLORES = List.of("rosa", "azul", "verde", "ambar");
+    private static final MapColor[] MAPA = { MapColor.COLOR_PINK, MapColor.COLOR_LIGHT_BLUE, MapColor.COLOR_LIGHT_GREEN, MapColor.COLOR_ORANGE };
+    public static final List<BlockEntry<TransparentBlock>> CRISTALES = COLORES.stream().map(c -> VoltajePlaneta.REGISTRATE.block("cristal_" + c, TransparentBlock::new)
+            .properties(p -> p.mapColor(MAPA[COLORES.indexOf(c)]).strength(1.4f).sound(SoundType.AMETHYST).lightLevel(st -> 11).noOcclusion().isValidSpawn((a, b, d, e) -> false).isViewBlocking((a, b, d) -> false)
+                    .isSuffocating((a, b, d) -> false)).item().build().register()).toList();
+    public static final List<BlockEntry<AmethystClusterBlock>> BROTES = COLORES.stream().map(c -> VoltajePlaneta.REGISTRATE.block("brote_" + c, p -> new AmethystClusterBlock(8, 3, p))
+            .properties(p -> p.mapColor(MAPA[COLORES.indexOf(c)]).strength(1).sound(SoundType.AMETHYST_CLUSTER).lightLevel(st -> 7).noOcclusion().forceSolidOn().pushReaction(PushReaction.DESTROY)).item().build().register()).toList();
+    public static final BlockEntry<Block> MUSGO = VoltajePlaneta.REGISTRATE.block("musgo_luz", Block::new)
+            .properties(p -> p.mapColor(MapColor.WARPED_NYLIUM).strength(0.8f).sound(SoundType.MOSS).lightLevel(st -> 3)).item().build().register();
+    public static final BlockEntry<RotatedPillarBlock> TALLO = VoltajePlaneta.REGISTRATE.block("tallo_seta", RotatedPillarBlock::new)
+            .properties(p -> p.mapColor(MapColor.WOOL).strength(1.2f).sound(SoundType.FUNGUS)).item().build().register();
+    public static final BlockEntry<SombreroBlock> SOMBRERO_AZUL = VoltajePlaneta.REGISTRATE.block("sombrero_azul", SombreroBlock::new)
+            .properties(p -> p.mapColor(MapColor.WARPED_WART_BLOCK).strength(0.6f).sound(SoundType.SHROOMLIGHT).lightLevel(st -> 11)).item().build().register();
+    public static final BlockEntry<SombreroBlock> SOMBRERO_VIOLETA = VoltajePlaneta.REGISTRATE.block("sombrero_violeta", SombreroBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_PURPLE).strength(0.6f).sound(SoundType.SHROOMLIGHT).lightLevel(st -> 11)).item().build().register();
+    public static final BlockEntry<PlantaBlock> HIERBA = VoltajePlaneta.REGISTRATE.block("hierba_luz", PlantaBlock::new)
+            .properties(p -> planta(p).replaceable().lightLevel(st -> 3)).item().build().register();
+    public static final BlockEntry<PlantaBlock> FLOR = VoltajePlaneta.REGISTRATE.block("flor_farol", PlantaBlock::new).properties(p -> planta(p).lightLevel(st -> 11)).item().build().register();
+    public static final BlockEntry<LianaBlock> LIANA = VoltajePlaneta.REGISTRATE.block("liana_luz", LianaBlock::new)
+            .properties(p -> planta(p).sound(SoundType.CAVE_VINES).lightLevel(st -> st.getValue(LianaBlock.PUNTA) ? 10 : 4)).item().build().register();
+    public static final BlockEntry<CapulloBlock> CAPULLO = VoltajePlaneta.REGISTRATE.block("capullo_cristal", CapulloBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(20, 1200).sound(SoundType.AMETHYST).lightLevel(st -> 13).noOcclusion().requiresCorrectToolForDrops()).item().build().register();
+    public static final BlockEntry<RocaAlzadaBlock> ROCA_ALZADA = VoltajePlaneta.REGISTRATE.block("roca_alzada", RocaAlzadaBlock::new)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN).strength(4, 30).sound(SoundType.DEEPSLATE).noLootTable().randomTicks().pushReaction(PushReaction.BLOCK)).register();
+
+    private static Properties planta(Properties p) {
+        return p.mapColor(MapColor.WARPED_WART_BLOCK).noCollission().instabreak().sound(SoundType.FUNGUS).pushReaction(PushReaction.DESTROY);
+    }
 
     private static Properties maquina(Properties p) {
         return p.mapColor(MapColor.METAL).strength(4, 1200).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops();

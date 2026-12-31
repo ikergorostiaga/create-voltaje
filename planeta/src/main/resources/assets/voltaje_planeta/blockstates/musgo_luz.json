@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_planeta:block/musgo_luz"
+      },
+      {
+        "model": "voltaje_planeta:block/musgo_luz",
+        "y": 90
+      },
+      {
+        "model": "voltaje_planeta:block/musgo_luz",
+        "y": 180
+      },
+      {
+        "model": "voltaje_planeta:block/musgo_luz",
+        "y": 270
+      }
+    ]
+  }
+}

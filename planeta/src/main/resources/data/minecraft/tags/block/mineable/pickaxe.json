@@ -7,6 +7,20 @@
     "voltaje_planeta:hormigon_armado",
     "voltaje_planeta:escaleras_hormigon_armado",
     "voltaje_planeta:losa_hormigon_armado",
-    "voltaje_planeta:cumulo_sismico"
+    "voltaje_planeta:cumulo_sismico",
+    "voltaje_planeta:roca_manto",
+    "voltaje_planeta:mena_carbonado",
+    "voltaje_planeta:mena_rubi",
+    "voltaje_planeta:musgo_luz",
+    "voltaje_planeta:cristal_rosa",
+    "voltaje_planeta:cristal_azul",
+    "voltaje_planeta:cristal_verde",
+    "voltaje_planeta:cristal_ambar",
+    "voltaje_planeta:brote_rosa",
+    "voltaje_planeta:brote_azul",
+    "voltaje_planeta:brote_verde",
+    "voltaje_planeta:brote_ambar",
+    "voltaje_planeta:capullo_cristal",
+    "voltaje_planeta:roca_alzada"
   ]
 }

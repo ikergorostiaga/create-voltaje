@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_planeta:centro",
+  "display": {
+    "icon": {
+      "id": "voltaje_planeta:carbonado"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.carbonado.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.carbonado.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_planeta:carbonado"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

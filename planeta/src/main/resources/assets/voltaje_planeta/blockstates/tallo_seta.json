@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "voltaje_planeta:block/tallo_seta"
+    },
+    "axis=z": {
+      "model": "voltaje_planeta:block/tallo_seta",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "voltaje_planeta:block/tallo_seta",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

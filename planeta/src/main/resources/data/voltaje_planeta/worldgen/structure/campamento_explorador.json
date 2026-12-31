@@ -1,0 +1,9 @@
+{
+  "type": "voltaje_planeta:caverna",
+  "biomes": "#voltaje_planeta:has_structure/campamento_explorador",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "voltaje_planeta:campamento_explorador",
+  "hondo": -1
+}

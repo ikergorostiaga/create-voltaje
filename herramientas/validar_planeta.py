@@ -29,8 +29,11 @@ java = {p: open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(RAIZ
 todo = '\n'.join(java.values())
 de = lambda n: next(t for p, t in java.items() if p.endswith(n))
 bloques = set(re.findall(r'block\("([a-z0-9_]+)"', de('PlanetaBlocks.java')))
+GEMAS = ('rosa', 'azul', 'verde', 'ambar')
+bloques = {b for b in bloques if not b.endswith('_')} | {b + c for b in bloques if b.endswith('_') for c in GEMAS}
 especies = set()
-objetos = set(re.findall(r'item\("([a-z0-9_]+)"', de('PlanetaItems.java')))
+objetos = set(re.findall(r'item\("([a-z0-9_]+)"', de('PlanetaItems.java'))) | {h + '_spawn_egg' for h in re.findall(r'huevo\("([a-z0-9_]+)"', de('PlanetaItems.java'))}
+registros = set(re.findall(r'(?:TERRENOS|RASGOS|ESTRUCTURAS|COMPONENTES)\.register(?:ComponentType)?\("([a-z0-9_]+)"', de('PlanetaRegistro.java')))
 sonidos = set(re.findall(r'sonido\("([a-z0-9_]+)"\)', de('PlanetaRegistro.java')))
 entidades = set(re.findall(r'ENTIDADES\.register\("([a-z0-9_]+)"', de('PlanetaRegistro.java'))) | especies
 lang = {f: cargar(os.path.join(A, 'lang', f)) for f in ('es_es.json', 'en_us.json')}
@@ -87,8 +90,8 @@ def modelo(ref, donde):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {'estacion_alertas': 16, 'sismografo': 8, 'estabilizador': 8, 'generador_desastres': 8, 'escaleras_hormigon_armado': 40, 'losa_hormigon_armado': 3, 'cumulo_sismico': 6}
-SIN_BOTIN = {'agua_riada'}
+ESTADOS = {'estacion_alertas': 16, 'sismografo': 8, 'estabilizador': 8, 'generador_desastres': 8, 'escaleras_hormigon_armado': 40, 'losa_hormigon_armado': 3, 'cumulo_sismico': 6, **{f'brote_{c}': 6 for c in GEMAS}, 'liana_luz': 2, 'tallo_seta': 3}
+SIN_BOTIN = {'agua_riada', 'roca_alzada'}
 for n in sorted(bloques):
     v = cargar(os.path.join(A, 'blockstates', n + '.json')).get('variants', {})
     if len(v) != ESTADOS.get(n, 1):
@@ -156,12 +159,13 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     if '/campana/' in f.replace(os.sep, '/'):
         continue  # las misiones nombran logros y otras misiones: las revisa /voltaje_campana revisar
     for n in re.findall(rf'"#?{MOD}:([a-z0-9_/]+)"', txt):
-        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'textures', 'especie', 'genoma', 'tono'} | especies and not n.startswith('textures'):
+        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | registros | {'textures', 'especie', 'genoma', 'tono'} | especies and not n.startswith('textures'):
             err(f'{rel} nombra {MOD}:{n}, que no existe')
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-NATURALES = {'cumulo_sismico', 'caja_naufragio', 'agua_riada', 'datos_tormenta', 'cristal_sismico'}
+NATURALES = {'cumulo_sismico', 'caja_naufragio', 'agua_riada', 'datos_tormenta', 'cristal_sismico', 'roca_manto', 'mena_carbonado', 'mena_rubi', 'musgo_luz', 'tallo_seta', 'sombrero_azul', 'sombrero_violeta', 'hierba_luz', 'flor_farol', 'liana_luz', 'roca_alzada',
+             'carbonado', 'rubi', 'aguijon_cristal', *[f'brote_{c}' for c in GEMAS], 'topo_minero_spawn_egg', 'geodon_spawn_egg', 'escorpion_cristal_spawn_egg'}
 for n in sorted((bloques | objetos) - con_receta - NATURALES):
     err(f'{n} no tiene receta')
 for n in re.findall(r'LogrosPlaneta\.dar\(\w+, "([a-z0-9_]+)"', todo):

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_planeta:tuneladora",
+  "display": {
+    "icon": {
+      "id": "voltaje_planeta:cristal_rosa"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.centro.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.centro.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

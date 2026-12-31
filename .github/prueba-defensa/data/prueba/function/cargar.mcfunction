@@ -51,3 +51,4 @@ schedule function prueba:venus 13s
 # Planeta: un tornado, un terremoto y un tsunami, lejos de todo lo demás
 forceload add 1072 1072 1279 1263
 schedule function prueba:planeta 15s
+schedule function prueba:centro 34s

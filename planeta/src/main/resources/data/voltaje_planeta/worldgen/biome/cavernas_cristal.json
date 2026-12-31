@@ -1,0 +1,84 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.2,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 3020864,
+    "sky_color": 3020864,
+    "water_color": 2795704,
+    "water_fog_color": 404016,
+    "particle": {
+      "options": {
+        "type": "minecraft:end_rod"
+      },
+      "probability": 0.0007
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "music": {
+      "sound": "minecraft:music.overworld.dripstone_caves",
+      "min_delay": 3000,
+      "max_delay": 9000,
+      "replace_current_music": false
+    }
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "voltaje_planeta:geoda"
+    ],
+    [],
+    [
+      "voltaje_planeta:cristales_gigantes"
+    ],
+    [],
+    [
+      "voltaje_planeta:mancha_pizarra",
+      "voltaje_planeta:mancha_toba",
+      "voltaje_planeta:mena_carbonado",
+      "voltaje_planeta:mena_rubi",
+      "voltaje_planeta:mena_oro",
+      "voltaje_planeta:mena_hierro",
+      "voltaje_planeta:mena_diamante",
+      "voltaje_planeta:mena_redstone"
+    ],
+    [],
+    [],
+    [
+      "voltaje_planeta:brotes_sueltos"
+    ],
+    []
+  ],
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "voltaje_planeta:topo_minero",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "misc": [],
+    "monster": [
+      {
+        "type": "voltaje_planeta:geodon",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "creature_spawn_probability": 0.12
+}

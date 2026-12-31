@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_planeta:escorpion",
+  "display": {
+    "icon": {
+      "id": "voltaje_planeta:guante_tierra"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.guante.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.guante.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

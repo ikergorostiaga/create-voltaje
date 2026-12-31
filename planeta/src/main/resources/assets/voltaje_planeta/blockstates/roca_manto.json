@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_planeta:block/roca_manto"
+      },
+      {
+        "model": "voltaje_planeta:block/roca_manto",
+        "y": 90
+      },
+      {
+        "model": "voltaje_planeta:block/roca_manto",
+        "y": 180
+      },
+      {
+        "model": "voltaje_planeta:block/roca_manto",
+        "y": 270
+      }
+    ]
+  }
+}

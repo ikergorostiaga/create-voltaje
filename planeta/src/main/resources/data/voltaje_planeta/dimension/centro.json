@@ -1,0 +1,66 @@
+{
+  "type": "voltaje_planeta:centro",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "voltaje_planeta:centro",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "voltaje_planeta:bosque_luminoso",
+          "parameters": {
+            "temperature": [
+              -2,
+              0.5
+            ],
+            "humidity": [
+              -2,
+              0.5
+            ],
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_planeta:cavernas_cristal",
+          "parameters": {
+            "temperature": [
+              0.5,
+              2
+            ],
+            "humidity": [
+              -2,
+              0.5
+            ],
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_planeta:mar_magma",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              0.5,
+              2
+            ],
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

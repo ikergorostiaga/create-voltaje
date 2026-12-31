@@ -10,6 +10,9 @@ import com.voltaje.planeta.desastre.Tipo;
 import com.voltaje.planeta.desastre.Tornado;
 import com.voltaje.planeta.desastre.TornadoEntity;
 
+import java.util.Map;
+import java.util.function.ToIntFunction;
+
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Direction;
@@ -41,7 +44,10 @@ public final class ComandoPlaneta {
                     .then(Commands.argument("lejos", IntegerArgumentType.integer(0)).executes(c -> cerca(c.getSource(), t, IntegerArgumentType.getInteger(c, "fuerza"),
                             IntegerArgumentType.getInteger(c, "ticks"), IntegerArgumentType.getInteger(c, "lejos")))))));
         }
-        event.getDispatcher().register(Commands.literal(VoltajePlaneta.MOD_ID).requires(s -> s.hasPermission(2)).then(d).then(cerca)
+        LiteralArgumentBuilder<CommandSourceStack> centro = Commands.literal("centro");
+        Map<String, ToIntFunction<ServerLevel>> pruebas = Map.of("preparar", PruebaCentro::preparar, "mirar", PruebaCentro::mirar, "fin", PruebaCentro::fin, "mundo", PruebaCentro::mundo, "limpiar", PruebaCentro::limpiar);
+        pruebas.forEach((n, p) -> centro.then(Commands.literal(n).executes(c -> p.applyAsInt(c.getSource().getLevel()))));
+        event.getDispatcher().register(Commands.literal(VoltajePlaneta.MOD_ID).requires(s -> s.hasPermission(2)).then(d).then(cerca).then(centro)
                 .then(Commands.literal("embotellado").executes(c -> {
                     TornadoEntity.soltar(c.getSource().getLevel(), c.getSource().getPosition(), Math.toRadians(c.getSource().getRotation().y + 90), c.getSource().getEntity());
                     return 1;

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "voltaje_planeta:brote_verde"
+    }
+  },
+  "result": {
+    "id": "voltaje_planeta:cristal_verde",
+    "count": 1
+  }
+}

@@ -29,5 +29,11 @@ public class PlanetaPonderPlugin implements PonderPlugin {
                 .addStoryBoard("refugio", PlanetaPonderScenes::refugio);
         h.forComponents(PlanetaBlocks.GENERADOR, PlanetaItems.CRISTAL, PlanetaBlocks.CUMULO)
                 .addStoryBoard("generador_desastres", PlanetaPonderScenes::generador);
+        h.forComponents(PlanetaItems.TUNELADORA, PlanetaItems.BROCA, PlanetaItems.CARBONADO)
+                .addStoryBoard("tuneladora", CentroPonderScenes::tuneladora);
+        h.forComponents(PlanetaItems.TUNELADORA, PlanetaBlocks.ROCA, PlanetaBlocks.MUSGO)
+                .addStoryBoard("centro_tierra", CentroPonderScenes::centro);
+        h.forComponents(PlanetaBlocks.CAPULLO, PlanetaItems.AGUIJON, PlanetaItems.GUANTE)
+                .addStoryBoard("escorpion", CentroPonderScenes::escorpion);
     }
 }

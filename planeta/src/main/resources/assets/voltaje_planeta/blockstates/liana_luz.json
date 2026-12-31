@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "punta=true": {
+      "model": "voltaje_planeta:block/liana_luz_punta"
+    },
+    "punta=false": {
+      "model": "voltaje_planeta:block/liana_luz"
+    }
+  }
+}

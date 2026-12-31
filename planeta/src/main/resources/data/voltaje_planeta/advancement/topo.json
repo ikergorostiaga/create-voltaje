@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_planeta:centro",
+  "display": {
+    "icon": {
+      "id": "voltaje_planeta:topo_minero_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.topo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.topo.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

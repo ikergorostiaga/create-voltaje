@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "CTC",
+    "AAA"
+  ],
+  "key": {
+    "C": {
+      "item": "voltaje_planeta:carbonado"
+    },
+    "T": {
+      "item": "create:mechanical_drill"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje_planeta:broca_carbonado",
+    "count": 1
+  }
+}

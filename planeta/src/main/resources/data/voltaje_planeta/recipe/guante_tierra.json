@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RSR",
+    "LCL",
+    "ABA"
+  ],
+  "key": {
+    "R": {
+      "item": "voltaje_planeta:rubi"
+    },
+    "S": {
+      "item": "voltaje_planeta:aguijon_cristal"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "C": {
+      "item": "voltaje_planeta:carbonado"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    }
+  },
+  "result": {
+    "id": "voltaje_planeta:guante_tierra",
+    "count": 1
+  }
+}

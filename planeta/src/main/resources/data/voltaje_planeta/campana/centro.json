@@ -1,0 +1,312 @@
+{
+ "orden": 48,
+ "titulo": "Viaje al centro de la Tierra",
+ "texto": "La piedra base no es el final. Hace falta una buena broca, batería y ganas de ver lo que hay debajo.",
+ "icono": "voltaje_planeta:tuneladora",
+ "color": "E060B8",
+ "misiones": [
+  {
+   "id": "tuneladora",
+   "titulo": "Topo mecánico",
+   "texto": "Dos plazas, bodega y una broca de tres por tres. Cárgala en un Poste de carga antes de bajar.",
+   "icono": "voltaje_planeta:tuneladora",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "voltaje:motor_electrico"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:tuneladora",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:bread",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:torch",
+     "cantidad": 32
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "viaje",
+   "titulo": "Viaje al centro de la Tierra",
+   "texto": "Mira hacia abajo y no pares. Al salir por el techo de la caverna se abre el paracaídas. No es un fallo.",
+   "icono": "voltaje_planeta:cristal_rosa",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "tuneladora"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:centro",
+     "texto": "Atraviesa la piedra base con la Tuneladora"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_carrot",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:ender_pearl",
+     "cantidad": 4
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "bosque",
+   "titulo": "Bosque sin sol",
+   "texto": "Las setas dan luz y botes: se puede saltar en ellas. Por las lianas se trepa.",
+   "icono": "voltaje_planeta:sombrero_azul",
+   "x": 3,
+   "y": -1.5,
+   "requiere": [
+    "viaje"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:sombrero_azul",
+     "cantidad": 16
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:liana_luz",
+     "cantidad": 8
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:flor_farol",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:glow_berries",
+     "cantidad": 16
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "topo",
+   "titulo": "Socio de la mina",
+   "texto": "Le vuelven loco las flores farol. Cuando ya es tuyo cava él solo, y vuelve con lo que encuentra.",
+   "icono": "voltaje_planeta:topo_minero_spawn_egg",
+   "x": 4.5,
+   "y": -1.5,
+   "requiere": [
+    "bosque"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:topo",
+     "texto": "Domestica un Topo minero y que te traiga algo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_planeta:flor_farol",
+     "cantidad": 8
+    },
+    {
+     "id": "voltaje_planeta:rubi",
+     "cantidad": 4
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "cristales",
+   "titulo": "Catedral de cristal",
+   "texto": "Cada zona tiene su color. Ojo con los geodones: ruedan. Quítate de delante de una pared en el último momento.",
+   "icono": "voltaje_planeta:cristal_azul",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "viaje"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:cristal_rosa",
+     "cantidad": 8
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:cristal_azul",
+     "cantidad": 8
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:cristal_verde",
+     "cantidad": 8
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:cristal_ambar",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:amethyst_shard",
+     "cantidad": 16
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "rubies",
+   "titulo": "Rojo intenso",
+   "texto": "Asoman en la roca del manto, por todas partes. Un faro también los acepta.",
+   "icono": "voltaje_planeta:rubi",
+   "x": 3,
+   "y": 1.5,
+   "requiere": [
+    "viaje"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:rubi",
+     "cantidad": 12
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:experience_bottle",
+     "cantidad": 16
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "carbonado",
+   "titulo": "Más duro que el diamante",
+   "texto": "Diamante negro. Está muy abajo, a la altura del magma: con la Tuneladora, la lava no es problema.",
+   "icono": "voltaje_planeta:carbonado",
+   "x": 4.5,
+   "y": 1.5,
+   "requiere": [
+    "rubies"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:carbonado",
+     "texto": "Consigue un carbonado"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 3
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "broca",
+   "titulo": "Cinco por cinco",
+   "texto": "Clic derecho en la Tuneladora con la broca en la mano. El triple de deprisa.",
+   "icono": "voltaje_planeta:broca_carbonado",
+   "x": 6,
+   "y": 1.5,
+   "requiere": [
+    "carbonado"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:broca",
+     "texto": "Ponle a la Tuneladora la broca de carbonado"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_planeta:carbonado",
+     "cantidad": 1
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "escorpion",
+   "titulo": "Con el aguijón en la mano",
+   "texto": "Busca un círculo de columnas de colores y toca el capullo. Aguanta su rayo escondido, y dale cuando se quede agotado.",
+   "icono": "voltaje_planeta:capullo_cristal",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "cristales",
+    "carbonado"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:escorpion",
+     "texto": "Vence al Escorpión de cristal"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:enchanted_golden_apple",
+     "cantidad": 1
+    }
+   ],
+   "xp": 1000,
+   "grande": true
+  },
+  {
+   "id": "guante",
+   "titulo": "La tierra obedece",
+   "texto": "Clic derecho, púas. Agachado, un muro. Se carga como cualquier herramienta de Voltaje.",
+   "icono": "voltaje_planeta:guante_tierra",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "escorpion"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:guante",
+     "texto": "Usa el Guante de la Tierra"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_planeta:rubi",
+     "cantidad": 8
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  }
+ ]
+}

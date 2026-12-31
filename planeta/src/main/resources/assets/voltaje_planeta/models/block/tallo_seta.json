@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "voltaje_planeta:block/tallo_seta_arriba",
+    "side": "voltaje_planeta:block/tallo_seta"
+  }
+}

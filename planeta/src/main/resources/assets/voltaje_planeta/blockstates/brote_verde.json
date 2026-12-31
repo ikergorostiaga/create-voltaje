@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "voltaje_planeta:block/brote_verde"
+    },
+    "facing=down": {
+      "model": "voltaje_planeta:block/brote_verde",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "voltaje_planeta:block/brote_verde",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "voltaje_planeta:block/brote_verde",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "voltaje_planeta:block/brote_verde",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "voltaje_planeta:block/brote_verde",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KRK",
+    "CDC",
+    "KRK"
+  ],
+  "key": {
+    "K": {
+      "tag": "voltaje_planeta:cristales"
+    },
+    "R": {
+      "item": "voltaje_planeta:rubi"
+    },
+    "C": {
+      "item": "voltaje_planeta:carbonado"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "voltaje_planeta:capullo_cristal",
+    "count": 1
+  }
+}

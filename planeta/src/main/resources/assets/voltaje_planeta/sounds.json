@@ -61,5 +61,50 @@
       }
     ],
     "subtitle": "subtitles.voltaje_planeta.generador_desastres"
+  },
+  "tuneladora_motor": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:tuneladora_motor",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.tuneladora_motor"
+  },
+  "tuneladora_broca": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:tuneladora_broca",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.tuneladora_broca"
+  },
+  "escorpion": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:escorpion",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.escorpion"
+  },
+  "escorpion_rayo": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:escorpion_rayo",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.escorpion_rayo"
+  },
+  "geodon": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:geodon",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.geodon"
   }
 }

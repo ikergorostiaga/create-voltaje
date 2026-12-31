@@ -1,0 +1,81 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.2,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 4527109,
+    "sky_color": 4527109,
+    "water_color": 2795704,
+    "water_fog_color": 404016,
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.02
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "music": {
+      "sound": "minecraft:music.nether.basalt_deltas",
+      "min_delay": 3000,
+      "max_delay": 9000,
+      "replace_current_music": false
+    },
+    "ambient_sound": "minecraft:ambient.basalt_deltas.loop"
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "voltaje_planeta:columnas_basalto",
+      "voltaje_planeta:columnas_basalto_grandes"
+    ],
+    [],
+    [
+      "voltaje_planeta:mancha_pizarra",
+      "voltaje_planeta:mancha_toba",
+      "voltaje_planeta:mena_carbonado",
+      "voltaje_planeta:mena_rubi",
+      "voltaje_planeta:mena_oro",
+      "voltaje_planeta:mena_hierro",
+      "voltaje_planeta:mena_diamante",
+      "voltaje_planeta:mena_redstone"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "minecraft:magma_cube",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "voltaje_planeta:geodon",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "creature_spawn_probability": 0.12
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "size": 6,
+    "discard_chance_on_air_exposure": 0.2,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "voltaje_planeta:roca_manto"
+        },
+        "state": {
+          "Name": "voltaje_planeta:mena_rubi"
+        }
+      }
+    ]
+  }
+}

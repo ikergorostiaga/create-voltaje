@@ -1,0 +1,1 @@
+voltaje_planeta centro mundo

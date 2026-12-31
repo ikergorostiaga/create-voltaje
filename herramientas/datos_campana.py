@@ -626,3 +626,27 @@ capitulo('voltaje_planeta', 'planeta', 47, 'La Tierra se enfada', 'p.estacion_al
     m('generador', '¿Qué puede salir mal?', 'p.generador_desastres', 7.5, 0, ['embotellado', 'cristal'], [('poner', 'p.generador_desastres')], [('m.netherite_ingot', 1)], 600,
       'Elige el desastre, su fuerza y dónde empieza. Apártate de él. Y de tu casa.', True),
 ])
+
+capitulo('voltaje_planeta', 'centro', 48, 'Viaje al centro de la Tierra', 'p.tuneladora', 'E060B8',
+         'La piedra base no es el final. Hace falta una buena broca, batería y ganas de ver lo que hay debajo.', [
+    m('tuneladora', 'Topo mecánico', 'p.tuneladora', 0, 0, 'voltaje:motor_electrico', [('p.tuneladora', 1)], [('m.bread', 16), ('m.torch', 32)], 150,
+      'Dos plazas, bodega y una broca de tres por tres. Cárgala en un Poste de carga antes de bajar.', True),
+    m('viaje', 'Viaje al centro de la Tierra', 'p.cristal_rosa', 1.5, 0, 'tuneladora', [('logro', 'p.centro', 'Atraviesa la piedra base con la Tuneladora')], [('m.golden_carrot', 16), ('m.ender_pearl', 4)], 400,
+      'Mira hacia abajo y no pares. Al salir por el techo de la caverna se abre el paracaídas. No es un fallo.', True),
+    m('bosque', 'Bosque sin sol', 'p.sombrero_azul', 3, -1.5, 'viaje', [('p.sombrero_azul', 16), ('p.liana_luz', 8), ('p.flor_farol', 4)], [('m.glow_berries', 16)], 120,
+      'Las setas dan luz y botes: se puede saltar en ellas. Por las lianas se trepa.'),
+    m('topo', 'Socio de la mina', 'p.topo_minero_spawn_egg', 4.5, -1.5, 'bosque', [('logro', 'p.topo', 'Domestica un Topo minero y que te traiga algo')], [('p.flor_farol', 8), ('p.rubi', 4)], 200,
+      'Le vuelven loco las flores farol. Cuando ya es tuyo cava él solo, y vuelve con lo que encuentra.', True),
+    m('cristales', 'Catedral de cristal', 'p.cristal_azul', 3, 0, 'viaje', [('p.cristal_rosa', 8), ('p.cristal_azul', 8), ('p.cristal_verde', 8), ('p.cristal_ambar', 8)], [('m.amethyst_shard', 16)], 150,
+      'Cada zona tiene su color. Ojo con los geodones: ruedan. Quítate de delante de una pared en el último momento.'),
+    m('rubies', 'Rojo intenso', 'p.rubi', 3, 1.5, 'viaje', [('p.rubi', 12)], [('m.experience_bottle', 16)], 120,
+      'Asoman en la roca del manto, por todas partes. Un faro también los acepta.'),
+    m('carbonado', 'Más duro que el diamante', 'p.carbonado', 4.5, 1.5, 'rubies', [('logro', 'p.carbonado', 'Consigue un carbonado')], [('m.diamond', 3)], 250,
+      'Diamante negro. Está muy abajo, a la altura del magma: con la Tuneladora, la lava no es problema.', True),
+    m('broca', 'Cinco por cinco', 'p.broca_carbonado', 6, 1.5, 'carbonado', [('logro', 'p.broca', 'Ponle a la Tuneladora la broca de carbonado')], [('v.bateria_portatil', 1), ('p.carbonado', 1)], 300,
+      'Clic derecho en la Tuneladora con la broca en la mano. El triple de deprisa.', True),
+    m('escorpion', 'Con el aguijón en la mano', 'p.capullo_cristal', 6, 0, ['cristales', 'carbonado'], [('logro', 'p.escorpion', 'Vence al Escorpión de cristal')], [('m.netherite_ingot', 1), ('m.enchanted_golden_apple', 1)], 1000,
+      'Busca un círculo de columnas de colores y toca el capullo. Aguanta su rayo escondido, y dale cuando se quede agotado.', True),
+    m('guante', 'La tierra obedece', 'p.guante_tierra', 7.5, 0, 'escorpion', [('logro', 'p.guante', 'Usa el Guante de la Tierra')], [('p.rubi', 8)], 400,
+      'Clic derecho, púas. Agachado, un muro. Se carga como cualquier herramienta de Voltaje.', True),
+])
