@@ -292,7 +292,7 @@ final class PruebaInfeccion {
         decir(l, da == 3 && pilla == lejos && lejos.getDeltaMovement().z < -0.5, "el brazo mutante levanta a tres y trae a uno (" + da + ", " + que(pilla) + ")");
 
         // el laboratorio, entero encima del suelo (en este mundo tan plano no cabe debajo)
-        l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack().withSuppressedOutput(), "place template voltaje_infeccion:laboratorio_x13 " + LAB.getX() + " " + Y + " " + LAB.getZ());
+        l.getStructureManager().getOrCreate(VoltajeInfeccion.rl("laboratorio_x13")).placeInWorld(l, LAB, LAB, new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings(), l.random, Block.UPDATE_CLIENTS);
         BlockPos cor = LAB.offset(9, 5, 15), con2 = LAB.offset(13, 4, 15);
         boolean esta = l.getBlockState(cor).is(InfeccionBlocks.CORAZON.get()) && l.getBlockState(cor).getValue(CorazonBlock.DORMIDO) && l.getBlockState(con2).is(InfeccionBlocks.CONSOLA.get());
         decir(l, esta && fs.en(cor) == null, "el laboratorio tiene su corazón dormido y su consola");
@@ -368,6 +368,11 @@ final class PruebaInfeccion {
         for (int i = 1; i <= 4; i++)
             maquina(l, i, null);
         ((DifusorBlockEntity) l.getBlockEntity(DIFUSOR)).llenar();
+        // antes de que llegue la onda del foco pequeño, que cura a todos los infectados que pilla
+        Entity vic = uno(l, "ivictima");
+        decir(l, vic instanceof Mutado || vic instanceof LivingEntity w && Contagio.nivel(w) > 0, "un infectado muerde y contagia (" + que(vic) + ")");
+        // el juego lo pone a su altura, en la Luna, que tiene suelo de verdad (la orden se cumple al acabar esta)
+        l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack().withSuppressedOutput(), "execute in voltaje_espacio:luna run place structure voltaje_infeccion:laboratorio_x13 1232 100 1232");
         if (!(uno(l, "icero") instanceof PacienteCeroEntity c)) {
             decir(l, false, "el Paciente Cero sigue ahí");
             return 0;
@@ -425,11 +430,8 @@ final class PruebaInfeccion {
         decir(l, cuantos(b2.cesta, InfeccionItems.CURA.get()) == 0 && cuantos(b2.cesta, Items.GOLDEN_APPLE) == 1, "sin la fórmula no hace nada");
         Entity bib = uno(l, "ibiblio");
         decir(l, bib instanceof Villager v && v.getVillagerData().getProfession() == VillagerProfession.LIBRARIAN && v.getVillagerData().getLevel() == 3, "la granada devuelve al bibliotecario a su oficio (" + que(bib) + ")");
-        Entity vic = uno(l, "ivictima");
-        decir(l, vic instanceof Mutado || vic instanceof LivingEntity w && Contagio.nivel(w) > 0, "un infectado muerde y contagia (" + que(vic) + ")");
         Entity gol = uno(l, "igolem");
         decir(l, gol == null || gol instanceof LivingEntity g && g.getHealth() < g.getMaxHealth(), "el Mutante pelea (" + (gol instanceof LivingEntity g ? g.getHealth() : 0) + " le queda al gólem)");
-        // el juego lo pone a su altura, en la Luna, que tiene suelo de verdad
         lunar(l);
         for (Entity e : l.getAllEntities())
             if (e != null && e.getTags().contains("infeccion"))
@@ -442,7 +444,6 @@ final class PruebaInfeccion {
         ServerLevel luna = l.getServer().getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, net.minecraft.resources.ResourceLocation.parse("voltaje_espacio:luna")));
         if (luna == null)
             return;
-        l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack().withSuppressedOutput(), "execute in voltaje_espacio:luna run place structure voltaje_infeccion:laboratorio_x13 1232 100 1232");
         BlockPos cor = null;
         for (int x = 1184; x < 1280; x += 16)
             for (int z = 1184; z < 1280; z += 16)
