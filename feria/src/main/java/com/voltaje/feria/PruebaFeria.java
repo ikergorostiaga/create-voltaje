@@ -75,6 +75,7 @@ final class PruebaFeria {
         v.moveTo(p);
         v.setPersistenceRequired();
         v.addTag("luna");
+        v.addTag("feria");
         l.addFreshEntity(v);
         return v;
     }
@@ -83,6 +84,7 @@ final class PruebaFeria {
         VisitanteEntity v = FeriaRegistro.VISITANTE.get().create(l);
         v.moveTo(taquilla.getX() + 0.5, Y, taquilla.getZ() - 6.5, 0, 0);
         v.addTag("luna");
+        v.addTag("feria");
         v.de(taquilla);
         l.addFreshEntity(v);
         return v;
@@ -137,7 +139,8 @@ final class PruebaFeria {
         EstacionBlockEntity e = maquina(l, MONTANA, est, EstacionBlockEntity.class);
         e.demo(Modelo.DRAGON.tramos());
         pasajero = aldeano(l, new Vec3(MONTANA.getX() + 3, Y, MONTANA.getZ() - 2));
-        corre = arriba = altoNoria = 0;
+        corre = altoNoria = 0;
+        arriba = Y;
         peluche = false;
 
         // la noria pequeña, y otra tapada por una pared
@@ -156,6 +159,7 @@ final class PruebaFeria {
             AutoChoqueEntity a = FeriaRegistro.AUTO.get().create(l);
             a.moveTo(CHOQUE.getX() - 3 + (i % 2) * 6, Y, CHOQUE.getZ() + 3 + (i / 2) * 5, i * 90, 0);
             a.addTag("luna");
+            a.addTag("feria");
             a.pintar(new int[] { 14, 11, 4, 5 }[i]);
             l.addFreshEntity(a);
         }
@@ -241,6 +245,7 @@ final class PruebaFeria {
         // las demás pruebas limpian el mundo de bichos sin esta marca
         for (Entity x : l.getEntitiesOfClass(Entity.class, new AABB(MONTANA).inflate(130), x -> x instanceof VagonEntity || x instanceof CabinaEntity || x instanceof VisitanteEntity))
             x.addTag("luna");
+            x.addTag("feria");
         NoriaBlockEntity n = en(l, NORIA, NoriaBlockEntity.class);
         if (n != null && !enNoria.isPassenger() && altoNoria == 0)
             n.subir(enNoria);
