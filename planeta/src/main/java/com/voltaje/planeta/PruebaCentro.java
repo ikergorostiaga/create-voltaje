@@ -239,7 +239,7 @@ final class PruebaCentro {
                     var ch = c.getChunk((p.getX() >> 4) + i, (p.getZ() >> 4) + j);
                     for (var s : ch.getSections())
                         if (!s.hasOnlyAir())
-                            s.getStates().getAll((st, k) -> hay.merge(st.getBlock(), k, Integer::sum));
+                            s.getStates().count((st, k) -> hay.merge(st.getBlock(), k, Integer::sum));
                 }
         long tarda = (System.currentTimeMillis() - antes) / 27;
         int cristal = PlanetaBlocks.CRISTALES.stream().mapToInt(b -> hay.getOrDefault(b.get(), 0)).sum(), sombrero = hay.getOrDefault(PlanetaBlocks.SOMBRERO_AZUL.get(), 0) + hay.getOrDefault(PlanetaBlocks.SOMBRERO_VIOLETA.get(), 0);
@@ -260,7 +260,7 @@ final class PruebaCentro {
             if (r == null)
                 continue;
             var trozo = c.getChunk(r.getFirst());
-            var st = c.structureManager().getStartForStructure(net.minecraft.core.SectionPos.of(trozo), h.value(), trozo);
+            var st = c.structureManager().getStartForStructure(net.minecraft.core.SectionPos.bottomOf(trozo), h.value(), trozo);
             if (st == null || !st.isValid()) {
                 decir(l, false, s + " tiene sus piezas");
                 continue;

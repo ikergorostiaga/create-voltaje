@@ -47,6 +47,11 @@ public final class ComandoPlaneta {
         LiteralArgumentBuilder<CommandSourceStack> centro = Commands.literal("centro");
         Map<String, ToIntFunction<ServerLevel>> pruebas = Map.of("preparar", PruebaCentro::preparar, "mirar", PruebaCentro::mirar, "fin", PruebaCentro::fin, "mundo", PruebaCentro::mundo, "limpiar", PruebaCentro::limpiar);
         pruebas.forEach((n, p) -> centro.then(Commands.literal(n).executes(c -> p.applyAsInt(c.getSource().getLevel()))));
+        LiteralArgumentBuilder<CommandSourceStack> ver = Commands.literal("ver");
+        for (String n : EscenaCentro.SITIOS)
+            ver.then(Commands.literal(n).then(Commands.argument("cual", IntegerArgumentType.integer(0)).executes(c -> EscenaCentro.ver(c.getSource().getPlayerOrException(), n, IntegerArgumentType.getInteger(c, "cual")))));
+        centro.then(ver).then(Commands.literal("despertar").executes(c -> EscenaCentro.despertar(c.getSource().getPlayerOrException())))
+                .then(Commands.literal("suelo").executes(c -> EscenaCentro.alSuelo(c.getSource().getPlayerOrException())));
         event.getDispatcher().register(Commands.literal(VoltajePlaneta.MOD_ID).requires(s -> s.hasPermission(2)).then(d).then(cerca).then(centro)
                 .then(Commands.literal("embotellado").executes(c -> {
                     TornadoEntity.soltar(c.getSource().getLevel(), c.getSource().getPosition(), Math.toRadians(c.getSource().getRotation().y + 90), c.getSource().getEntity());
