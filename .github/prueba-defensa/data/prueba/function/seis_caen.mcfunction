@@ -4,7 +4,7 @@ execute unless entity @e[tag=seis_caza] run say OK el caza se estrella y desapar
 execute if entity @e[tag=seis_caza] run say FALLO el caza se estrella y desaparece
 execute if entity @e[type=item,nbt={Item:{id:"voltaje_defensa:aleacion_alienigena"}}] run say OK los ovnis dejan aleación alienígena
 execute unless entity @e[type=item,nbt={Item:{id:"voltaje_defensa:aleacion_alienigena"}}] run say FALLO los ovnis dejan aleación alienígena
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 setblock 90 -60 60 air
 setblock -100 -60 101 air
 setblock -100 -60 100 air

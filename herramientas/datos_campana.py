@@ -420,7 +420,7 @@ capitulo('voltaje_espacio', 'venus', 96, 'Ciudades en las nubes', 'e.globo_venus
     m('sonda', 'Todavía transmite', 'v.panel_solar', 6, 1, 'suelo', [('logro', 'e.sonda_perdida', 'Encuentra una sonda perdida')], [('v.circuito', 8), ('e.lingote_titanio', 8)], 120,
       'La mandaron hace muchísimo. El escáner de exploración da con ella.'),
     m('globo', 'Más ligero que el ácido', 'e.globo_venusiano', 1.5, -1, 'venus', [('logro', 'e.globo', 'Vuela en globo por Venus')], [('e.lona_globo', 16)], 100,
-      'Salto para subir y agacharse para bajar. Si no tocas nada, flota a la altura de las ciudades.'),
+      'Salto para subir y correr para bajar. Si no tocas nada, sube solo hasta por encima de las nubes.'),
     m('manta', 'Un paseo por las nubes', 'e.plancton_nubes', 3, -1, 'globo', [('logro', 'e.manta', 'Monta una manta')], [('e.plancton_nubes', 12)], 150,
       'Vuelan en bandada sobre las nubes. Dales plancton y ponles una silla.', True),
     m('condensador', 'Beberse una nube', 'e.condensador_nubes', 4.5, -1, 'globo', [('poner', 'e.condensador_nubes')], [('e.azufre', 16), ('v.bateria_litio', 1)], 100,

@@ -772,7 +772,7 @@ INGLES = {
         'It also gives water on Earth, between heights 180 and 210']),
     'globo_venusiano': ('A ride through the clouds', [
         'The Balloon fits two. Charge it at a Charging Post, and hit it to pick it up',
-        'Jumping lights the burner and goes up; sneaking goes down. The walking keys take it where you look',
+        'Jumping lights the burner and goes up; the sprint key goes down. The walking keys take it where you look',
         "Venus's air is so thick that it floats by itself, even without energy. On Earth it does not",
         'Mantas glide above the clouds. Feed them plankton until they trust you',
         'And with a saddle you can ride them: they fly where you look and use nothing']),

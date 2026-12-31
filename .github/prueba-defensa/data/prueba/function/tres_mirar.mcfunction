@@ -52,5 +52,5 @@ setblock 0 -60 30 air
 setblock -50 -60 -30 air
 setblock -10 -60 -30 air
 setblock 100 -60 -10 air
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 schedule function prueba:cuatro 1s

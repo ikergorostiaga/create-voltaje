@@ -898,7 +898,7 @@ public class EspacioPonderScenes {
         });
         scene.idle(15);
         texto(scene, "En el Globo caben dos. Se carga en un Poste de carga, y con un golpe se guarda", suelo.add(0, 1, -1), true);
-        textoMoviendo(scene, "Saltar enciende el quemador y sube; agacharse lo baja. Las teclas de andar lo llevan hacia donde miras", suelo.add(0, 2, -1), i -> poner(scene, g, suelo.add(0, 2.4 * Math.sin(Math.min(1, i / 70.0) * Math.PI / 2), 0)));
+        textoMoviendo(scene, "Saltar enciende el quemador y sube; la tecla de correr lo baja. Las teclas de andar lo llevan hacia donde miras", suelo.add(0, 2, -1), i -> poner(scene, g, suelo.add(0, 2.4 * Math.sin(Math.min(1, i / 70.0) * Math.PI / 2), 0)));
         texto(scene, "El aire de Venus es tan espeso que flota solo, aunque se quede sin energía. En la Tierra, no", suelo.add(0, 4, -1), true);
         scene.world().modifyEntity(g, Entity::discard);
         Vec3 cielo = suelo.add(0, 3, 0);

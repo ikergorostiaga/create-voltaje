@@ -55,6 +55,8 @@ public class CorazonCiudadBlockEntity extends AparatoBlockEntity {
 
     @Override
     protected boolean trabajar(ServerLevel server) {
+        if (propio && fe() < capacidad())
+            energia.setEnergy(capacidad());
         return propio || gastar(gasto());
     }
 

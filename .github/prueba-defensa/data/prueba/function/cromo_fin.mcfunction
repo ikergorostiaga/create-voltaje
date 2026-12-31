@@ -16,5 +16,5 @@ execute if entity @e[tag=c4,nbt={Health:20.0f,DeathTime:0s}] run say FALLO y sin
 execute unless entity @e[tag=c8b,nbt={Health:20.0f,DeathTime:0s}] run say OK cuando se acaba el camuflaje, el gólem lo ataca
 execute if entity @e[tag=c8b,nbt={Health:20.0f,DeathTime:0s}] run say FALLO cuando se acaba el camuflaje, el gólem lo ataca
 fill -12 -60 -6 40 -40 14 air
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 schedule function prueba:cromo_armas 1s

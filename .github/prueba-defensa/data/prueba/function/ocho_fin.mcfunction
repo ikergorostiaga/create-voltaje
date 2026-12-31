@@ -7,5 +7,5 @@ setblock 60 -60 0 air
 fill 54 -63 -6 66 -62 6 dirt
 fill 54 -61 -6 66 -61 6 grass_block
 fill 54 -60 -6 66 -58 6 air
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 schedule function prueba:cromo 2s

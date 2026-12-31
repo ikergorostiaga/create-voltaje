@@ -28,8 +28,8 @@ esc(579, 580, [N('spectator'), IR('ciudad', -62, 26, -46)], ['schedule function 
 f('e579b', IR('ciudad', 70, 8, 62)); f('e579c', IR('ciudad', -40, -26, 50))
 esc(580, 581, [N('survival'), IR('ciudad', 0, 0.1, -11), 'execute as @a at @s run tp @s ~ ~ ~ 0 -4'], ['schedule function escena:e580b 3s', 'schedule function escena:e580c 6s', 'schedule function escena:e580d 9s'], 5, 13)
 for c, g in (('b', 90), ('c', 180), ('d', 270)): f('e580' + c, N('spectator'), IR('ciudad', 0, 7, 0), f'execute as @a at @s run tp @s ~ ~ ~ {g - 90 if c == "b" else g} 14')
-esc(581, 582, [N('survival'), IR('colono4', 0, 0.1, 2.3)], [], 4, 10)
-esc(582, 583, [N('survival'), IR('colono1', 0.8, 0.1, 2.3)], [], 4, 9)
+esc(581, 582, [N('survival'), IR('colono3', 0, 0.1, 1.7)], [], 4, 10)
+esc(582, 583, [N('survival'), IR('colono0', 0, 0.1, 1.5)], [], 4, 9)
 esc(583, 584, [N('creative'), IR('cabrestante', 1.9, 0.6, 0.9)], ['schedule function escena:e583b 7s'], 5, 11)
 f('e583b', N('spectator'), IR('cabrestante', 7, 4, 9))
 esc(584, 585, [N('creative'), IR('corazon', 0.4, -0.9, 2.6)], [], 4, 9)
@@ -40,16 +40,16 @@ esc(585, 0, [N('survival'), IR('ciudad', 0, 0.1, -9), 'execute as @a at @s run t
              'item replace entity @a inventory.18 with voltaje_espacio:casco_espacial' + TER, 'item replace entity @a inventory.19 with voltaje_espacio:mochila_espacial' + TER], [], 4, 40)
 # --- bajar en la góndola, el suelo, los cangrejos y el coloso
 esc(587, 588, [N('survival'), *TRAJE(''), IR('cabrestante', 1.9, 0.6, 1.4), 'execute as @a at @s run tp @s ~ ~ ~'], ['voltaje_espacio venus subir @a[limit=1]', 'schedule function escena:e587b 38s'], 5, 40)
-f('e587b', *bien('entity @a[y=0,dy=150,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:gondola"}}}]', 'la góndola baja con un jugador dentro'))
+f('e587b', *bien('entity @a[x=-9000,z=-9000,dx=18000,dz=18000,y=0,dy=150,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:gondola"}}}]', 'la góndola baja con un jugador dentro'))
 f('e588', 'give @a voltaje_espacio:capsula_frio 8', 'schedule function escena:e588a 1s')
 f('e588a', 'say ESCENA 588', 'schedule function escena:e588b 12s', 'schedule function escena:e588c 19s', 'schedule function escena:e589 22s')
 f('e588b', 'execute store result score a prueba run voltaje_espacio venus calor @a[limit=1]', *bien('score a prueba matches 12..', 'abajo el traje se calienta'), 'tellraw @a {"score":{"name":"a","objective":"prueba"}}',
   *bien('entity @a[advancements={voltaje_espacio:gondola=true,voltaje_espacio:suelo_venus=true}]', 'y da los logros de la góndola y del suelo'))
 f('e588c', 'execute store result score b prueba run voltaje_espacio venus calor @a[limit=1]', *bien('score b prueba < a prueba', 'una cápsula de frío lo enfría'))
-esc(589, 590, [N('creative'), *TRAJE(TER), 'item replace entity @a hotbar.0 with voltaje_espacio:capsula_frio 8', IR('ciudad', 30, -100, 30),
-               'execute as @a at @s run spreadplayers ~ ~ 0 8 under 160 false @s', 'execute at @a run summon voltaje_espacio:cangrejo_escoria ^ ^1 ^4 {Tags:["foto"],Piedra:1b,PersistenceRequired:1b}',
-               'execute at @a run summon voltaje_espacio:cangrejo_escoria ^2 ^1 ^4.5 {Tags:["foto"],Piedra:1b,PersistenceRequired:1b}', 'execute as @a at @s run tp @s ~ ~ ~ ~ 20'],
-    [N('survival'), 'schedule function escena:e589b 14s'], 4, 17)
+esc(589, 590, [N('creative'), *TRAJE(TER), 'item replace entity @a hotbar.0 with voltaje_espacio:capsula_frio 8', IR('sonda_perdida', 16, 1, 16)],
+    ['execute at @a run summon voltaje_espacio:cangrejo_escoria ^-1 ^1 ^4 {Tags:["foto"],Piedra:1b,PersistenceRequired:1b}', 'execute at @a run summon voltaje_espacio:cangrejo_escoria ^1.5 ^1 ^6 {Tags:["foto"],Piedra:1b,PersistenceRequired:1b}',
+     'schedule function escena:e589c 1s', 'schedule function escena:e589b 14s'], 12, 17)
+f('e589c', N('survival'), 'execute as @a at @s run tp @s ~ ~ ~ ~ 25')
 f('e589b', 'execute in voltaje_espacio:venus run kill @e[tag=foto]')
 esc(590, 591, [N('spectator'), IR('ciudad', 0, -95, 0), 'execute as @a at @s run tp @s ~ ~ ~ 45 18'], ['schedule function escena:e590b 3s', 'schedule function escena:e590c 15s'], 8, 27)
 f('e590b', IR('tierras_altas_venusianas', -30, 45, -30)); f('e590c', IR('volcanes_venusianos', -40, 50, -40))
@@ -68,15 +68,15 @@ f('e594c', *bien('entity @a[advancements={voltaje_espacio:coloso=true}]', 'al ap
 # --- volar: el globo y la manta
 esc(596, 597, [N('survival'), *TRAJE(''), IR('ciudad', 0, 0.1, -3), 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:globo_venusiano ~ ~0.2 ~ {Tags:["foto"],Energia:400000}'],
     ['ride @a[limit=1] mount @e[tag=foto,type=voltaje_espacio:globo_venusiano,limit=1]', 'schedule function escena:e596b 24s'], 4, 27)
-f('e596b', *bien('entity @a[y=241,dy=100,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:globo_venusiano"}}}]', 'el globo sube con la tecla de saltar'), *bien('entity @a[advancements={voltaje_espacio:globo=true}]', 'y da su logro'))
-f('e597', 'ride @a[limit=1] dismount', 'execute in voltaje_espacio:venus run kill @e[tag=foto]', *LIMPIO, N('survival'), *TRAJE(''), IR('ciudad', 40, 0, -34), 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:manta_nubes ~ ~-1 ~ {Tags:["foto"],Silla:1b,Tame:1b,PersistenceRequired:1b}',
-  'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:manta_nubes ~9 ~2 ~14 {PersistenceRequired:1b,Tags:["foto"]}', 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:manta_nubes ~-6 ~4 ~18 {PersistenceRequired:1b,Tags:["foto"]}',
+f('e596b', *bien('entity @a[x=-9000,z=-9000,dx=18000,dz=18000,y=241,dy=100,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:globo_venusiano"}}}]', 'el globo sube con la tecla de saltar'), *bien('entity @a[advancements={voltaje_espacio:globo=true}]', 'y da su logro'))
+f('e597', 'ride @a[limit=1] dismount', 'execute in voltaje_espacio:venus run kill @e[tag=foto]', *LIMPIO, N('survival'), *TRAJE(''), IR('ciudad', -70, 6, 60), 'execute as @a at @s run tp @s ~ ~ ~ 100 0', 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:manta_nubes ~ ~-1 ~ {Tags:["foto"],Silla:1b,Tame:1b,PersistenceRequired:1b}',
+  'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:manta_nubes ^4 ^2 ^14 {PersistenceRequired:1b,Tags:["foto"]}', 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:manta_nubes ^-6 ^4 ^20 {PersistenceRequired:1b,Tags:["foto"]}',
   'schedule function escena:e597m 2t', 'schedule function escena:e597a 4s')
 f('e597m', 'ride @a[limit=1] mount @e[tag=foto,type=voltaje_espacio:manta_nubes,limit=1,nbt={Silla:1b}]')
 f('e597a', 'say ESCENA 597', 'schedule function escena:e597b 17s', 'schedule function escena:e598 20s')
-f('e597b', *bien('entity @a[y=208,dy=150,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:manta_nubes"}}}]', 'la manta vuela con un jugador encima'))
-f('e598', 'ride @a[limit=1] dismount', 'execute in voltaje_espacio:venus run kill @e[tag=foto]', *LIMPIO, N('creative'), IR('ciudad', 0, 0.1, -9), 'execute at @a run setblock ^ ^ ^3 voltaje_espacio:condensador_nubes{Energia:200000}',
-  'execute at @a run setblock ^2 ^ ^4 voltaje_espacio:corazon_ciudad{Energia:900000}', 'execute at @a run setblock ^-2 ^ ^4 voltaje_espacio:jardin', 'execute as @a at @s run tp @s ~ ~ ~ ~ 22', 'schedule function escena:e598a 5s')
+f('e597b', *bien('entity @a[x=-9000,z=-9000,dx=18000,dz=18000,y=208,dy=150,nbt={RootVehicle:{Entity:{id:"voltaje_espacio:manta_nubes"}}}]', 'la manta vuela con un jugador encima'))
+f('e598', 'ride @a[limit=1] dismount', 'execute in voltaje_espacio:venus run kill @e[tag=foto]', *LIMPIO, N('creative'), IR('ciudad', 0, 0.1, -9), 'execute as @a at @s run tp @s ~ ~ ~ 0 0', 'execute at @a run setblock ^ ^ ^3 voltaje_espacio:condensador_nubes{Energia:200000}',
+  'execute at @a run setblock ^2 ^ ^4 voltaje_espacio:corazon_ciudad{Energia:900000}', 'execute at @a run setblock ^-2 ^ ^4 voltaje_espacio:jardin', 'execute as @a at @s run tp @s ~ ~ ~ 0 27', 'schedule function escena:e598a 5s')
 f('e598', *[l for l in open(f'{F}/e598.mcfunction').read().split('\n') if l and 'jardin' not in l])
 f('e598a', 'say ESCENA 598', 'schedule function escena:e599 9s')
 esc(599, 0, [N('spectator'), IR('ciudad', -70, -28, -60), 'execute as @a at @s run tp @s ~ ~ ~ 45 -6'], ['schedule function escena:e599b 3s', 'schedule function escena:e599c 6s'], 6, 10)

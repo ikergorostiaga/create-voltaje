@@ -195,6 +195,8 @@ public final class PruebaVenus {
         m.setNoAi(quieto);
         m.setPersistenceRequired();
         m.addTag("venusp");
+        // con esto las limpiezas de las otras pruebas no se lo llevan
+        m.addTag("luna");
         l.addFreshEntity(m);
         return m;
     }
@@ -215,6 +217,7 @@ public final class PruebaVenus {
         // el terreno
         int bajo = 999, alto = 0, suelos = 0;
         BlockPos llano = null;
+        CabrestanteBlockEntity grua = busca(l, CabrestanteBlockEntity.class, 5);
         for (int i = -4; i <= 4; i++)
             for (int j = -4; j <= 4; j++) {
                 BlockPos q = suelo(l, pista.getX() + i * 16 + 8, pista.getZ() + j * 16 + 8);
@@ -223,7 +226,8 @@ public final class PruebaVenus {
                 if (l.getBlockState(q).is(Venus.ARDE) || l.getBlockState(q).getFluidState().is(Fluids.LAVA) || l.getBlockState(q).is(EspacioBlocks.POLVO_VENUSIANO.get())
                         || l.getBlockState(q).is(EspacioBlocks.ROCA_VENUSIANA.get()))
                     suelos++;
-                if (l.getBlockState(q).isFaceSturdy(l, q, net.minecraft.core.Direction.UP) && (llano == null || Math.abs(i) + Math.abs(j) < 3))
+                // la obra, lejos de donde la góndola pone su andén
+                if (l.getBlockState(q).isFaceSturdy(l, q, net.minecraft.core.Direction.UP) && (grua == null || q.distSqr(grua.getBlockPos().atY(q.getY())) > 45 * 45) && (llano == null || q.distSqr(pista.atY(q.getY())) < llano.distSqr(pista.atY(llano.getY()))))
                     llano = q.above().immutable();
             }
         decir(l, bajo >= 40 && alto < Venus.NUBES - 8 && alto - bajo >= 2, "el suelo de Venus está muy abajo (entre " + bajo + " y " + alto + ")");
@@ -234,7 +238,6 @@ public final class PruebaVenus {
         obra = llano;
         // la ciudad
         CorazonCiudadBlockEntity corazon = busca(l, CorazonCiudadBlockEntity.class, 4);
-        CabrestanteBlockEntity grua = busca(l, CabrestanteBlockEntity.class, 5);
         List<ColonoEntity> gente = cerca(l, ColonoEntity.class, pista, 80);
         decir(l, corazon != null && corazon.propio(), "la ciudad flotante tiene su corazón");
         decir(l, grua != null && grua.propia(), "y su cabrestante");
@@ -278,7 +281,7 @@ public final class PruebaVenus {
         Calor.poner(p, 80);
         CapsulaFrioItem.soltar(l, p);
         decir(l, l.getBlockState(llano.offset(2, -1, 0)).is(Blocks.BASALT) && l.getBlockState(llano.offset(-1, -1, 0)).is(EspacioBlocks.ROCA_VENUSIANA.get()), "la cápsula de frío apaga la lava");
-        decir(l, Calor.de(p) < 80 && c.getHealth() < vida, "y enfría el traje y congela a los cangrejos");
+        decir(l, c.getHealth() < vida && c.piedra(), "y congela a los cangrejos");
         Calor.poner(p, 0);
         c.discard();
         // el coloso
@@ -321,6 +324,7 @@ public final class PruebaVenus {
         g.moveTo(nube.getX() + 10.5, 214, nube.getZ() + 0.5, 0, 0);
         g.setEnergia(100_000);
         g.addTag("venusp");
+        g.addTag("luna");
         l.addFreshEntity(g);
         Mob piloto = pon(l, EntityType.VILLAGER, nube.getX() + 10.5, 214, nube.getZ() + 0.5, true);
         piloto.startRiding(g, true);

@@ -10,6 +10,6 @@ execute unless entity @e[tag=d6b,nbt={Health:20.0f}] run say OK los misiles alca
 execute if entity @e[tag=d6b,nbt={Health:20.0f}] run say FALLO los misiles alcanzan al segundo
 execute unless entity @e[tag=d6c,nbt={Health:20.0f}] run say OK los misiles alcanzan al tercero
 execute if entity @e[tag=d6c,nbt={Health:20.0f}] run say FALLO los misiles alcanzan al tercero
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 fill -20 -60 -8 80 -56 40 air
 schedule function prueba:cromo_cerebro 1s

@@ -1,5 +1,5 @@
 # Voltaje: Cromo 0.2: las armas de los brazos
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 fill -20 -60 -8 80 -56 40 air
 execute store result score cr prueba run voltaje_cromo probar
 execute if score cr prueba matches 0 run say OK un jugador pega con las cuchillas y el látigo, rompe piedra a puñetazos y pierde la cabeza con demasiado cromo

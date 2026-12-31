@@ -109,6 +109,8 @@ public class ColosoEntity extends Monster {
     public void pasarA(int e) {
         entityData.set(ESTADO, e);
         tiempo = 0;
+        if (e != ANDA && !level().isClientSide)
+            getNavigation().stop();
     }
 
     @Override
@@ -120,9 +122,10 @@ public class ColosoEntity extends Monster {
 
     // ------------------------------------------------------------------ lo que hace
 
+    /** Solo se mueve cuando anda. (No vale isImmobile: con eso el juego tampoco lo deja pensar, y se quedaría de pie para siempre.) */
     @Override
-    protected boolean isImmobile() {
-        return super.isImmobile() || estado() != ANDA;
+    public void travel(Vec3 mueve) {
+        super.travel(estado() == ANDA ? mueve : Vec3.ZERO);
     }
 
     @Override

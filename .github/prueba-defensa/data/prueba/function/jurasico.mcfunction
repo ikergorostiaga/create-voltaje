@@ -1,5 +1,5 @@
 # Voltaje: Jurásico: los datos, el laboratorio, las vallas, el comedero y la puerta
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 fill -20 -60 -8 70 -57 44 air
 fill -20 -56 -8 70 -53 44 air
 fill -20 -52 -8 70 -49 44 air

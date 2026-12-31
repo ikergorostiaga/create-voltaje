@@ -196,7 +196,7 @@ NUEVOS = [
     ('gondola', 'venus', 'cabrestante', 'task', ('Agárrate a algo', 'Hold On to Something'), ('Baja en góndola a través de las nubes', 'Ride the gondola down through the clouds'), JUEGO),
     ('suelo_venus', 'gondola', 'roca_cuarteada', 'goal', ('465 grados a la sombra', '465 Degrees in the Shade'), ('Pisa el suelo de Venus', 'Set foot on the surface of Venus'), JUEGO),
     ('sonda_perdida', 'suelo_venus', 'voltaje:panel_solar', 'task', ('Todavía transmite', 'Still Transmitting'), ('Encuentra una sonda perdida en Venus', 'Find a lost probe on Venus'), ESTAR(SONDA)),
-    ('globo', 'venus', 'globo_venusiano', 'task', ('Viento en contra', 'Against the Wind'), ('Vuela en globo por Venus', 'Fly a balloon on Venus'), JUEGO),
+    ('globo', 'venus', 'globo_venusiano', 'task', ('Más ligero que el ácido', 'Lighter Than Acid'), ('Vuela en globo por Venus', 'Fly a balloon on Venus'), JUEGO),
     ('manta', 'globo', 'plancton_nubes', 'goal', ('Un paseo por las nubes', 'A Walk in the Clouds'), ('Monta una manta de las nubes', 'Ride a cloud manta'), JUEGO),
     ('coloso', 'suelo_venus', 'corazon_magma', 'challenge', ('No era una montaña', 'That Was No Mountain'), ('Vence al coloso de Venus', 'Defeat the Colossus of Venus'), JUEGO),
     ('corazon_ciudad', 'coloso', 'corazon_ciudad', 'challenge', ('Tu propia ciudad', 'A City of Your Own'), ('Fabrica un corazón de ciudad', 'Craft a city heart'), TENER('corazon_ciudad')),

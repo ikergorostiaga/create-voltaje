@@ -606,7 +606,7 @@ def build_martillo():
     E.append(pieza((6, 18, 3.4), (10, 20, 12.6), '#ambar', brillo='todo'))
     modelo('martillo_volcanico', M, E)
     T = lambda r, d, s: {'rotation': r, 'translation': d, 'scale': [s] * 3}
-    m = json.load(open(f'{px.OUT}/models/block/martillo_volcanico.json')); m['display'] = {'thirdperson_righthand': T([0, 90, 0], [0, 7, 1], 0.95), 'thirdperson_lefthand': T([0, 90, 0], [0, 7, 1], 0.95), 'firstperson_righthand': T([0, 75, 10], [1.5, 4, 0], 0.62), 'firstperson_lefthand': T([0, 75, 10], [1.5, 4, 0], 0.62),
+    m = json.load(open(f'{px.OUT}/models/block/martillo_volcanico.json')); m['display'] = {'thirdperson_righthand': T([0, 90, 0], [0, 7, 1], 0.95), 'thirdperson_lefthand': T([0, 90, 0], [0, 7, 1], 0.95), 'firstperson_righthand': T([0, 68, 12], [1.6, 3.4, -2.2], 0.4), 'firstperson_lefthand': T([0, 68, 12], [1.6, 3.4, -2.2], 0.4),
         'ground': T([0, 0, 0], [0, 3, 0], 0.5), 'gui': T([20, 35, -40], [-2.4, -2.6, 0], 0.5), 'fixed': T([0, 180, -45], [-2, -2, 0], 0.55), 'head': T([0, 0, 0], [0, 14, 0], 1)}
     m['gui_light'] = 'front'; item_model('martillo_volcanico', m); os.remove(f'{px.OUT}/models/block/martillo_volcanico.json')
 

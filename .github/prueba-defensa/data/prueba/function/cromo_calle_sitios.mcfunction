@@ -4,7 +4,7 @@ execute if entity @e[type=item,nbt={Item:{id:"voltaje_cromo:katana_neon"}}] run 
 execute unless entity @e[type=item,nbt={Item:{id:"voltaje_cromo:katana_neon"}}] run say FALLO el jefe suelta su katana
 execute if entity @e[type=item,nbt={Item:{id:"voltaje_cromo:placa_cromo"}}] run say OK y placas de cromo
 execute unless entity @e[type=item,nbt={Item:{id:"voltaje_cromo:placa_cromo"}}] run say FALLO y placas de cromo
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 place template voltaje_cromo:clinica -20 -60 4
 place template voltaje_cromo:guarida_neon 2 -60 4
 place template voltaje_cromo:guarida_oxido 40 -60 4

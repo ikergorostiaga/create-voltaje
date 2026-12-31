@@ -2,7 +2,7 @@ execute unless entity @e[tag=seis_nodriza] run say OK la nodriza se estrella y d
 execute if entity @e[tag=seis_nodriza] run say FALLO la nodriza se estrella y desaparece
 execute if entity @e[type=item,nbt={Item:{id:"voltaje_defensa:cerebro_nodriza"}}] run say OK la nodriza deja su cerebro
 execute unless entity @e[type=item,nbt={Item:{id:"voltaje_defensa:cerebro_nodriza"}}] run say FALLO la nodriza deja su cerebro
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 # el transmisor llama a la invasión aunque la oleada sea la primera
 setblock 0 -60 0 voltaje_defensa:nucleo_base
 data merge block 0 -60 0 {Oleada:1,Vida:200,Energy:0,Dificultad:1}

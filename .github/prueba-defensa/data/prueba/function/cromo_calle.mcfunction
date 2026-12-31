@@ -1,5 +1,5 @@
 # Voltaje: Cromo 0.3: la calle
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 fill -20 -60 -8 86 -55 40 air
 fill -20 -54 -8 86 -49 40 air
 fill -20 -48 -8 86 -43 40 air

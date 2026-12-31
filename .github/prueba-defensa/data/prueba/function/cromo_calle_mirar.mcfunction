@@ -6,7 +6,7 @@ execute unless entity @e[tag=g4,nbt={Health:28.0f}] run say OK y el de la katana
 execute if entity @e[tag=g4,nbt={Health:28.0f}] run say FALLO y el de la katana la corta
 execute if data entity @e[tag=g3,limit=1] "neoforge:attachments"."voltaje_cromo:cuerpo" run say OK los pandilleros llevan cromo
 execute unless data entity @e[tag=g3,limit=1] "neoforge:attachments"."voltaje_cromo:cuerpo" run say FALLO los pandilleros llevan cromo
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 summon voltaje_cromo:jefe_banda -14.5 -60 0.5 {Tags:["b1"],PersistenceRequired:1b,Rotation:[0f,0f],Banda:0,attributes:[{id:"minecraft:generic.movement_speed",base:0.0d}]}
 summon voltaje_cromo:ciberpsicopata -14.5 -60 36.5 {Tags:["b2"],PersistenceRequired:1b,Rotation:[0f,0f],attributes:[{id:"minecraft:generic.movement_speed",base:0.0d}]}
 summon voltaje_cromo:cirujano 8.5 -60 36.5 {Tags:["b3"],PersistenceRequired:1b,Rotation:[0f,0f]}

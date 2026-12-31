@@ -1,5 +1,5 @@
 # Voltaje: Cromo: los implantes en voluntarios, y el sillón de operaciones
-kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!player]
+kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 fill -12 -60 -6 40 -40 14 air
 execute store result score cr prueba run voltaje_cromo revisar
 execute if score cr prueba matches 0 run say OK todos los implantes se fabrican, se mejoran en la mesa de herrería y hay cromo en las mazmorras
