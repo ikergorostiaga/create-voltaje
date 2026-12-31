@@ -38,7 +38,7 @@ public class BolidoRenderer extends EntityRenderer<BolidoEntity> {
             FeriaPartials.tinte(FeriaPartials.CASCO, ms, b, luz, FeriaPartials.tinte((e.color() + 4) % 16));
             ms.popPose();
         }
-        if (e.isVehicle() && !(b instanceof Velo)) {
+        if (e.isVehicle()) {
             // la luz roja de atrás, y la llama del turbo
             var vc = b.getBuffer(Luz.BRILLO);
             ms.pushPose();
