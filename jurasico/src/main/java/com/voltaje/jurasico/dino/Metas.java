@@ -225,16 +225,22 @@ final class Metas {
             sitio = suelto != null ? null : Vallas.comedero(d.level(), d.blockPosition(), 24, d);
             if (suelto == null && sitio == null && d.especie().dieta == Dieta.PLANTAS && d.saciado() < 60)
                 sitio = pasto();
-            tarda = 300;
+            // la hierba está en cualquier parte: si no llega pronto, busca otra
+            tarda = suelto != null || Vallas.hayComedero(d.level(), sitio) ? 300 : 120;
             return suelto != null || sitio != null;
         }
 
         @Nullable
         private BlockPos pasto() {
-            for (int i = 0; i < 12; i++) {
+            for (int i = 0, caminos = 0; i < 12 && caminos < 3; i++) {
                 BlockPos p = d.blockPosition().offset(d.getRandom().nextInt(17) - 8, d.getRandom().nextInt(5) - 3, d.getRandom().nextInt(17) - 8);
-                if (d.level().getBlockState(p).is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) && d.level().getBlockState(p.above()).canBeReplaced() || d.level().getBlockState(p).is(BlockTags.LEAVES))
-                    return p;
+                if (d.level().getBlockState(p).is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) && d.level().getBlockState(p.above()).canBeReplaced() || d.level().getBlockState(p).is(BlockTags.LEAVES)) {
+                    // que pueda llegar andando: si está en un recinto, la de dentro
+                    caminos++;
+                    var camino = d.getNavigation().createPath(p, 2);
+                    if (camino != null && camino.canReach())
+                        return p;
+                }
             }
             return null;
         }

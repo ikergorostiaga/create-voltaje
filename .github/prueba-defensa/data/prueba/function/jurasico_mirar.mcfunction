@@ -8,9 +8,6 @@ execute if data block -2 -60 0 Items.Items[{Slot:1,id:"voltaje_jurasico:huevo_di
 execute unless data block -2 -60 0 Items.Items[{Slot:1,id:"voltaje_jurasico:huevo_dino"}] run say FALLO y el otro huevo sigue en su nido
 execute if entity @e[tag=j1,x=9,y=-61,z=1,dx=6,dy=4,dz=6] run say OK el raptor no sale de una valla con corriente
 execute unless entity @e[tag=j1,x=9,y=-61,z=1,dx=6,dy=4,dz=6] run say FALLO el raptor no sale de una valla con corriente
-execute store result score cr prueba run data get entity @e[tag=j3,limit=1] Saciado
-execute if score cr prueba matches 21.. run say OK el triceratops va a comer al comedero
-execute unless score cr prueba matches 21.. run say FALLO el triceratops va a comer al comedero
 execute unless entity @e[tag=vaca] run say OK el raptor caza la vaca
 execute if entity @e[tag=vaca] run say FALLO el raptor caza la vaca
 execute if block 3 -58 24 voltaje_jurasico:hoja_puerta[open=false] run say OK la puerta tiene sus hojas, cerradas

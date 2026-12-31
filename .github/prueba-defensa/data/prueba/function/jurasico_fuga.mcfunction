@@ -1,3 +1,6 @@
+execute store result score cr prueba run data get entity @e[tag=j3,limit=1] Saciado
+execute if score cr prueba matches 21.. run say OK el triceratops va a comer al comedero
+execute unless score cr prueba matches 21.. run say FALLO el triceratops va a comer al comedero
 scoreboard players set cr prueba 0
 execute if data block 40 -60 0 {RotoE:1b} run scoreboard players set cr prueba 1
 execute if data block 40 -60 0 {RotoS:1b} run scoreboard players set cr prueba 1

@@ -46,6 +46,10 @@ public final class Vallas {
         return null;
     }
 
+    public static boolean hayComedero(Level l, @Nullable BlockPos p) {
+        return p != null && l.getBlockEntity(p) instanceof ComederoBlockEntity;
+    }
+
     /** Le da un bocado del comedero. Devuelve si ahí había un comedero. */
     public static boolean servir(Level l, BlockPos p, DinoEntity d) {
         if (!(l.getBlockEntity(p) instanceof ComederoBlockEntity c))
