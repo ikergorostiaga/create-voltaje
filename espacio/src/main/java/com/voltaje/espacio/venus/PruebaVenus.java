@@ -3,6 +3,8 @@ package com.voltaje.espacio.venus;
 import java.util.List;
 
 import com.mojang.authlib.GameProfile;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.voltaje.espacio.EspacioBlocks;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
@@ -14,6 +16,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -65,6 +68,15 @@ public final class PruebaVenus {
                     e.teleportTo(venus, b.getX() + 0.5, venus.getHeight(Heightmap.Types.MOTION_BLOCKING, b.getX(), b.getZ()) + 0.1, b.getZ() + 0.5, java.util.Set.of(), e.getYRot(), e.getXRot());
                     return 1;
                 })))
+                // delante de algo, mirándolo: a los lados, hacia arriba y hacia donde mira esa cosa
+                .then(Commands.literal("ir").then(Commands.argument("quien", EntityArgument.player()).then(Commands.argument("donde", StringArgumentType.word())
+                        .then(num("lado").then(num("arriba").then(num("delante").executes(c -> ir(EntityArgument.getPlayer(c, "quien"), StringArgumentType.getString(c, "donde"),
+                                new Vec3(DoubleArgumentType.getDouble(c, "lado"), DoubleArgumentType.getDouble(c, "arriba"), DoubleArgumentType.getDouble(c, "delante"))))))))))
+                .then(Commands.literal("subir").then(Commands.argument("quien", EntityArgument.player()).executes(c -> {
+                    ServerLevel l = venus(c.getSource());
+                    CabrestanteBlockEntity g = busca(l, CabrestanteBlockEntity.class, 5);
+                    return g != null && g.gondola() != null && EntityArgument.getPlayer(c, "quien").startRiding(g.gondola(), true) ? 1 : 0;
+                })))
                 .then(Commands.literal("calor").then(Commands.argument("quien", EntityArgument.player()).executes(c -> (int) Calor.de(EntityArgument.getPlayer(c, "quien")))))
                 .then(Commands.literal("despertar").executes(c -> {
                     int n = 0;
@@ -87,8 +99,69 @@ public final class PruebaVenus {
                 }))));
     }
 
+    private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, Double> num(String n) {
+        return Commands.argument(n, DoubleArgumentType.doubleArg());
+    }
+
     private static ServerLevel venus(CommandSourceStack s) {
-        return s.getServer().getLevel(Venus.MUNDO);
+        ServerLevel l = s.getServer().getLevel(Venus.MUNDO);
+        if (pista == BlockPos.ZERO && l != null && Venus.ciudad(l, X, Z) != null)
+            pista = Venus.ciudad(l, X, Z);
+        return l;
+    }
+
+    private record Sitio(Vec3 pos, float giro) {
+    }
+
+    private static int ir(ServerPlayer p, String donde, Vec3 d) {
+        ServerLevel l = p.server.getLevel(Venus.MUNDO);
+        venus(p.server.createCommandSourceStack());
+        Sitio s = sitio(l, p, donde);
+        if (s == null)
+            return 0;
+        Vec3 a = s.pos.add(d.yRot(-s.giro * Mth.DEG_TO_RAD)), mira = s.pos.subtract(a.add(0, 1.62, 0)).add(0, 0.8, 0);
+        l.getChunk(BlockPos.containing(a));
+        p.teleportTo(l, a.x, a.y, a.z, (float) (Mth.atan2(-mira.x, mira.z) * Mth.RAD_TO_DEG), (float) (-Mth.atan2(mira.y, mira.horizontalDistance()) * Mth.RAD_TO_DEG));
+        return 1;
+    }
+
+    private static Sitio sitio(ServerLevel l, ServerPlayer p, String donde) {
+        if (donde.equals("ciudad"))
+            return new Sitio(Vec3.atBottomCenterOf(pista), 0);
+        if (donde.startsWith("colono")) {
+            for (ColonoEntity c : cerca(l, ColonoEntity.class, pista, 90))
+                if (c.oficio() == donde.charAt(6) - '0')
+                    return new Sitio(c.position(), c.yBodyRot);
+            return null;
+        }
+        if (donde.equals("cabrestante") || donde.equals("corazon")) {
+            BlockEntity e = donde.equals("corazon") ? busca(l, CorazonCiudadBlockEntity.class, 4) : busca(l, CabrestanteBlockEntity.class, 5);
+            return e == null ? null : new Sitio(Vec3.atBottomCenterOf(e.getBlockPos()), e instanceof CabrestanteBlockEntity g ? g.cara().toYRot() : 0);
+        }
+        if (donde.equals("coloso") || donde.equals("cangrejo") || donde.equals("manta")) {
+            Class<? extends Mob> que = donde.equals("coloso") ? ColosoEntity.class : donde.equals("manta") ? MantaEntity.class : CangrejoEntity.class;
+            for (Mob m : cerca(l, que, p.blockPosition(), 90))
+                return new Sitio(m.position(), m.yBodyRot);
+            return null;
+        }
+        BlockPos b = null;
+        if (donde.endsWith("venusianas") || donde.endsWith("venusianos")) {
+            var hay = l.findClosestBiome3d(h -> h.is(VoltajeEspacio.rl(donde)), pista.atY(80), 2400, 32, 64);
+            b = hay == null ? null : hay.getFirst();
+        } else {
+            var est = l.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolder(VoltajeEspacio.rl(donde)).orElse(null);
+            var hay = est == null ? null : l.getChunkSource().getGenerator().findNearestMapStructure(l, net.minecraft.core.HolderSet.direct(est), pista, 60, false);
+            b = hay == null ? null : hay.getFirst();
+        }
+        return b == null ? null : new Sitio(new Vec3(b.getX() + 0.5, suelo(l, b.getX(), b.getZ()).getY() + 1, b.getZ() + 0.5), 0);
+    }
+
+    /** Lo primero sólido por debajo de las nubes. */
+    private static BlockPos suelo(ServerLevel l, int x, int z) {
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos(x, Venus.NUBES - 6, z);
+        while (q.getY() > 1 && l.getBlockState(q).isAir())
+            q.move(0, -1, 0);
+        return q.immutable();
     }
 
     private static void decir(ServerLevel l, boolean bien, String que) {
@@ -144,10 +217,7 @@ public final class PruebaVenus {
         BlockPos llano = null;
         for (int i = -4; i <= 4; i++)
             for (int j = -4; j <= 4; j++) {
-                int x = pista.getX() + i * 16 + 8, z = pista.getZ() + j * 16 + 8, y = Venus.NUBES - 6;
-                BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos(x, y, z);
-                while (q.getY() > 1 && l.getBlockState(q).isAir())
-                    q.move(0, -1, 0);
+                BlockPos q = suelo(l, pista.getX() + i * 16 + 8, pista.getZ() + j * 16 + 8);
                 bajo = Math.min(bajo, q.getY());
                 alto = Math.max(alto, q.getY());
                 if (l.getBlockState(q).is(Venus.ARDE) || l.getBlockState(q).getFluidState().is(Fluids.LAVA) || l.getBlockState(q).is(EspacioBlocks.POLVO_VENUSIANO.get())

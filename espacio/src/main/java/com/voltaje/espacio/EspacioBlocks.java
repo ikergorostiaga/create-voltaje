@@ -14,7 +14,7 @@ import com.voltaje.espacio.europa.GeiserBlock;
 import com.voltaje.espacio.europa.GeneradorHidrotermalBlockEntity;
 import com.voltaje.espacio.europa.PlantaAbisalBlock;
 import com.voltaje.espacio.venus.AlgaAereaBlock;
-import com.voltaje.espacio.venus.CabrestanteBlockEntity;
+import com.voltaje.espacio.venus.CabrestanteBlock;
 import com.voltaje.espacio.venus.CondensadorBlockEntity;
 import com.voltaje.espacio.venus.CorazonCiudadBlockEntity;
 import com.voltaje.espacio.venus.RocaCuarteadaBlock;
@@ -178,8 +178,11 @@ public class EspacioBlocks {
             .properties(p -> p.mapColor(MapColor.COLOR_GREEN).instabreak().noCollission().noOcclusion().sound(SoundType.WET_GRASS)
                     .lightLevel(st -> st.getValue(AlgaAereaBlock.PUNTA) ? 10 : 2).pushReaction(PushReaction.DESTROY))
             .item().build().register();
-    public static final BlockEntry<AparatoBlock<CabrestanteBlockEntity>> CABRESTANTE = aparato("cabrestante", CabrestanteBlockEntity.class,
-            () -> EspacioBlockEntities.CABRESTANTE.get(), 7);
+    public static final BlockEntry<CabrestanteBlock> CABRESTANTE = VoltajeEspacio.REGISTRATE
+            .block("cabrestante", p -> new CabrestanteBlock(p, () -> EspacioBlockEntities.CABRESTANTE.get()))
+            .properties(p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY).strength(3, 8).sound(SoundType.METAL).noOcclusion()
+                    .lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 7 : 0).requiresCorrectToolForDrops())
+            .item().build().register();
     public static final BlockEntry<AparatoBlock<CorazonCiudadBlockEntity>> CORAZON_CIUDAD = aparato("corazon_ciudad", CorazonCiudadBlockEntity.class,
             () -> EspacioBlockEntities.CORAZON_CIUDAD.get(), 15);
     public static final BlockEntry<AparatoBlock<CondensadorBlockEntity>> CONDENSADOR = aparato("condensador_nubes", CondensadorBlockEntity.class,

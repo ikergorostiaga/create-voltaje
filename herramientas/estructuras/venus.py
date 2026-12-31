@@ -156,7 +156,7 @@ def centro():
             if abs(a) + abs(b) < 3:
                 e.pon(hx + a, F + 5, hz + b, SUELO if a and b else CRISTAL)
     e.pon(hx, F + 6, hz, LUZ)
-    e.pon(hx, F + 1, hz, LAD); e.pon(hx, F + 2, hz, mio('corazon_ciudad'), {'id': mio('corazon_ciudad'), 'Propio': ('byte', 1), 'Radio': ('int', 60)}, facing='south')
+    e.pon(hx, F + 1, hz, LAD); e.pon(hx, F + 2, hz, mio('corazon_ciudad'), {'id': mio('corazon_ciudad'), 'Propio': ('byte', 1), 'Radio': ('int', 60)})
     # los jardines de las otras tres esquinas
     for x, z in ((C + 8, C - 8), (C - 8, C + 8)):
         maceta(e, x, z)
@@ -192,7 +192,7 @@ def centro():
     e.pon(tx, S, tz, SUELO)
     for i, (a, b) in enumerate(((-5, -2), (-5, 0), (-5, 2), (0, -5), (2, -5), (-2, -5))):
         e.pon(C + a, S + 1, C + b, 'voltaje:bateria')
-    e.pon(C, S + 1, C + 5, mio('condensador_nubes'), None, facing='north'); e.barril(C + 2, S + 1, C + 5, 'ciudad_venus'); e.barril(C - 2, S + 1, C + 5)
+    e.pon(C, S + 1, C + 5, mio('condensador_nubes')); e.barril(C + 2, S + 1, C + 5, 'ciudad_venus'); e.barril(C - 2, S + 1, C + 5)
     e.pon(C + 3, S + 1, C + 4, 'crafting_table'); e.pon(C - 3, S + 1, C + 4, 'smithing_table')
     persona(e, 1, C - 2, C - 10, 0.0, 1); persona(e, 3, C + 7, C + 3, 90.0, 3)
     union(e, C, C, 'north', nombre=mio('pista'), fin=SUELO)
@@ -255,7 +255,7 @@ def hangar():
         e.pon(cx + 7, F + 1, z, 'armor_stand' if False else LAD)
     e.pon(cx + 6, F + 1, cz + 3, 'voltaje:bateria'); e.pon(cx + 6, F + 2, cz + 3, 'voltaje:bateria')
     farola(e, cx - 3, cz - 7); farola(e, cx + 3, cz - 7)
-    e.pon(cx + 3, F + 1, hz - 3, 'lectern', libro('Antes de bajar', 'El hangar', ['ANTES DE BAJAR\n\n1. Traje dorado puesto. Con el blanco duras un minuto.\n\n2. Cápsulas de frío a mano.\n\n3. La palanca está dentro: salto para subir, bajar o parar.',
+    e.pon(cx + 3, F + 1, hz - 3, 'lectern', libro('Antes de bajar', 'El hangar', ['ANTES DE BAJAR\n\n1. Traje dorado puesto. Con el blanco duras medio minuto.\n\n2. Cápsulas de frío a mano.\n\n3. La palanca está dentro: salto para subir, bajar o parar.',
                                                                                   'Abajo:\n\nNo pises la roca cuarteada.\n\nSi la barra del calor llega arriba, el traje empieza a arder.\n\nVuelve antes: la góndola tarda.']), facing='north', has_book=True, powered=False)
     persona(e, 1, cx - 5, cz + 1, 270.0); persona(e, 3, cx + 5, cz - 1, 90.0)
     return rematar(e, cx, 9)
