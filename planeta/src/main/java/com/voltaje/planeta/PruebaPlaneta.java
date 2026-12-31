@@ -42,7 +42,9 @@ final class PruebaPlaneta {
     private static int maderaAntes, aguaVista, vacaAntes;
     /** Lo cerca que estaba el tornado grande al romperse el cristal del pequeño, o -1. */
     private static double grandeCerca = -1;
-    private static double masAlto = -1000;
+    private static double masAlto = -1000, vacaCerca = 999;
+    /** Lo último que se ha visto de ella, para entender los fallos. */
+    private static String vacaVista = "no se ha visto";
     private static boolean hecho, datos;
 
     private PruebaPlaneta() {
@@ -138,8 +140,13 @@ final class PruebaPlaneta {
     static int mirar(ServerLevel l) {
         aguaVista = Math.max(aguaVista, cuenta(l, PlanetaBlocks.AGUA.get(), PLAYA.offset(-20, 0, -20), 60, 6, 45));
         for (Entity e : l.getEntities((Entity) null, new AABB(CAMPO).inflate(130, 90, 130), e -> true)) {
-            if (e.getType() == EntityType.COW && e.getTags().contains("planeta"))
+            if (e.getType() == EntityType.COW && e.getTags().contains("planeta")) {
                 masAlto = Math.max(masAlto, e.getY());
+                vacaVista = "vida " + (int) ((net.minecraft.world.entity.LivingEntity) e).getHealth() + " en " + e.blockPosition().subtract(CAMPO).toShortString();
+                for (Desastre d : Desastres.de(l).todos)
+                    if (d instanceof Tornado x)
+                        vacaCerca = Math.min(vacaCerca, x.sitio.subtract(e.position()).horizontalDistance());
+            }
             datos |= e instanceof ItemEntity i && i.getItem().is(PlanetaItems.DATOS.get());
             // otras pruebas hacen limpieza por todo el mundo, y se salvan los que llevan esta marca
             if (e instanceof TornadoEntity || e instanceof OlaEntity || e instanceof ItemEntity i && i.getItem().is(PlanetaItems.DATOS.get()))
@@ -174,7 +181,7 @@ final class PruebaPlaneta {
         decir(l, madera < maderaAntes * 0.6, "el tornado se lleva la casa de madera (" + madera + " de " + maderaAntes + " bloques)");
         decir(l, cuenta(l, PlanetaBlocks.HORMIGON.get(), CAMPO.offset(-3, 0, 10), 5, 3, 5) == 6 * 6 + 20 * 3, "y no puede con el hormigón armado");
         decir(l, cuenta(l, Blocks.OAK_PLANKS, CAMPO.offset(-3, 0, -24), 5, 3, 5) == 6 * 6 + 20 * 3, "ni con la casa del estabilizador");
-        decir(l, masAlto > vacaAntes + 5, "la vaca vuela (" + (int) (masAlto - vacaAntes) + " bloques)");
+        decir(l, masAlto > vacaAntes + 5, "la vaca vuela (" + (int) (masAlto - vacaAntes) + " bloques; " + vacaVista + "; el tornado a " + (int) vacaCerca + ")");
         decir(l, datos, "la sonda deja sus datos al tragársela el tornado");
         int hueco = cuenta(l, Blocks.AIR, MESETA, 40, 19, 40), cristal = cuenta(l, PlanetaBlocks.CUMULO.get(), MESETA, 40, 19, 40);
         decir(l, hueco > 250, "el terremoto abre grietas (" + hueco + " huecos)");

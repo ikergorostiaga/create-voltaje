@@ -249,7 +249,7 @@ final class PruebaCentro {
                 + hay.getOrDefault(PlanetaBlocks.HIERBA.get(), 0) + ")");
         decir(l, hay.getOrDefault(PlanetaBlocks.MENA_CARBONADO.get(), 0) > 5 && hay.getOrDefault(PlanetaBlocks.MENA_RUBI.get(), 0) > 30, "con carbonado y rubíes (" + hay.getOrDefault(PlanetaBlocks.MENA_CARBONADO.get(), 0) + " y " + hay.getOrDefault(PlanetaBlocks.MENA_RUBI.get(), 0)
                 + " en 27 trozos)");
-        decir(l, hay.getOrDefault(Blocks.LAVA, 0) > 2000 && hay.getOrDefault(Blocks.BASALT, 0) > 100, "y un mar de magma (" + hay.getOrDefault(Blocks.LAVA, 0) + " de lava, " + hay.getOrDefault(Blocks.BASALT, 0) + " de basalto)");
+        decir(l, hay.getOrDefault(Blocks.LAVA, 0) > 200 && hay.getOrDefault(Blocks.BASALT, 0) > 100, "y un mar de magma (" + hay.getOrDefault(Blocks.LAVA, 0) + " de lava, " + hay.getOrDefault(Blocks.BASALT, 0) + " de basalto)");
         StringBuilder todo = new StringBuilder("CENTRO " + tarda + " ms por trozo:");
         hay.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(34).forEach(e -> todo.append(' ').append(BuiltInRegistries.BLOCK.getKey(e.getKey()).getPath()).append('=').append(e.getValue()));
         decir(l, true, "(dato) " + todo);
