@@ -216,6 +216,11 @@ public class ConstructorScreen extends PantallaFeria {
             previa = null;
     }
 
+    /** Si la montaña elegida es la que ya está montada. */
+    private boolean yaEsta(EstacionBlockEntity e) {
+        return modelo != null && e.tramos().equals(modelo.tramos());
+    }
+
     /** Calcula otra vez lo transparente si ha cambiado algo, o cada medio segundo por si han cambiado los bloques de alrededor. */
     private void repasar(EstacionBlockEntity e) {
         String c = pestana + "/" + e.version() + "/" + pieza + motor + modelo + excavar;
@@ -224,7 +229,7 @@ public class ConstructorScreen extends PantallaFeria {
         clave = c;
         fantasma = null;
         pega = null;
-        if (pestana == MODELOS && modelo != null) {
+        if (pestana == MODELOS && modelo != null && !yaEsta(e)) {
             fantasma = new Via(e.giro(), modelo.tramos());
             desde = 1;
             pega = e.pega(fantasma, 1, excavar);
@@ -518,7 +523,7 @@ public class ConstructorScreen extends PantallaFeria {
             excavar = !excavar;
         }
         boolean borra = !e.tramos().isEmpty();
-        if (boton(g, 61, y + 1, 51, seguro ? "¿Seguro?" : "Montar", seguro || pega == null, seguro ? ROJO : VERDE) && modelo != null) {
+        if (boton(g, 61, y + 1, 51, seguro ? "¿Seguro?" : "Montar", seguro || pega == null && !yaEsta(e), seguro ? ROJO : VERDE) && modelo != null && !yaEsta(e)) {
             pulsar();
             // si ya hay una vía puesta, se va a cambiar por esta: se pregunta una vez
             if (borra && !seguro)
@@ -574,7 +579,7 @@ public class ConstructorScreen extends PantallaFeria {
             s = pega;
             color = ROJO;
         } else if (pestana == MODELOS) {
-            s = modelo == null ? "Elige una montaña" : modelo.nombre + ": se monta entera de una vez";
+            s = modelo == null ? "Elige una montaña" : yaEsta(e) ? modelo.nombre + ": ya está montada. En la pestaña Tren le cambias los colores" : modelo.nombre + ": se monta entera de una vez";
             color = VERDE;
         } else if (e.tramos().isEmpty()) {
             s = "Pon la primera pieza: la vía sale de la estación";
