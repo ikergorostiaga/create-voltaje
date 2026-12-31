@@ -5,7 +5,7 @@ effect give @a resistance infinite 4 true
 effect give @a regeneration infinite 4 true
 effect give @a saturation infinite 0 true
 voltaje_infeccion contagiar @a 0
-gamemode creative @a
+gamemode survival @a
 tp @a 60 220 10 facing 60 221 20
 item replace entity @a hotbar.0 with voltaje_infeccion:biomasa
 item replace entity @a hotbar.1 with voltaje_infeccion:microscopio

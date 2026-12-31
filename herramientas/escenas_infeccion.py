@@ -76,5 +76,5 @@ esc(668, 669, [N('survival'), VE(50, Y, 14, 58, Y + 0.6, 14), f'item replace ent
 esc(669, 670, [N('survival'), 'kill @e[type=!player]', VE(50, Y, 14, 58, Y + 1, 14), f'item replace entity @a hotbar.0 with {I}brazo_mutante', f'summon minecraft:zombie 60 {Y} 14 {{NoAI:0b,Tags:["foto"]}}', *[f'summon minecraft:pig {x} {Y} {z}' for x, z in ((52, 12), (53, 16), (49, 17))]], [], 2, 16)
 esc(670, 0, [N('creative'), VE(60, Y, 10, 60, Y + 1, -20)], [], 2, 10)
 # --- Ponder: el corazón, el microscopio, el difusor y la cura concentrada
-esc(672, 0, [N('creative'), VE(60, Y, 10, 60, Y + 1, 20), *(f'item replace entity @a hotbar.{i} with {I}{n}' for i, n in enumerate(('biomasa', 'microscopio', 'difusor_cura', 'cura_concentrada')))], [], 6, 400)
+esc(672, 0, [N('survival'), VE(60, Y, 10, 60, Y + 1, 20), *(f'item replace entity @a hotbar.{i} with {I}{n}' for i, n in enumerate(('biomasa', 'microscopio', 'difusor_cura', 'cura_concentrada')))], [], 6, 400)
 print(len(os.listdir(F)), 'funciones')
