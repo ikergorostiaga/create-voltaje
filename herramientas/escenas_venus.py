@@ -31,8 +31,10 @@ esc(579, 580, [N('spectator'), IR('ciudad', -62, 26, -46)], ['schedule function 
 f('e579b', IR('ciudad', 70, 8, 62)); f('e579c', IR('ciudad', -40, -26, 50))
 esc(580, 581, [N('survival'), IR('ciudad', 0, 0.1, -11), 'execute as @a at @s run tp @s ~ ~ ~ 0 -4'], ['schedule function escena:e580b 3s', 'schedule function escena:e580c 6s', 'schedule function escena:e580d 9s'], 5, 13)
 for c, g in (('b', 90), ('c', 180), ('d', 270)): f('e580' + c, N('spectator'), IR('ciudad', 0, 7, 0), f'execute as @a at @s run tp @s ~ ~ ~ {g - 90 if c == "b" else g} 14')
-esc(581, 582, [N('survival'), IR('colono3', 0, 0.1, 1.7)], [], 4, 10)
-esc(582, 583, [N('survival'), IR('colono0', 0, 0.1, 1.5)], [], 4, 9)
+MIRA = 'execute as @a at @s run tp @s ~ ~ ~ facing entity @e[type=voltaje_espacio:colono_venus,tag=foto,limit=1,sort=nearest] eyes'
+esc(581, 582, [N('survival'), IR('ciudad', 0, 0.1, -11), 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:colono_venus ^ ^ ^2 {NoAI:1b,Oficio:3,Tags:["foto"],PersistenceRequired:1b}', MIRA], ['schedule function escena:e581m 2s'], 4, 10)
+f('e581m', MIRA)
+esc(582, 583, [N('survival'), IR('ciudad', 6, 0.1, -11), 'execute in voltaje_espacio:venus at @a run summon voltaje_espacio:colono_venus ^ ^ ^2 {NoAI:1b,Oficio:0,Tags:["foto"],PersistenceRequired:1b}', MIRA], ['schedule function escena:e581m 2s'], 4, 9)
 esc(583, 584, [N('creative'), IR('cabrestante', 1.9, 0.6, 0.9)], ['schedule function escena:e583b 7s'], 5, 11)
 f('e583b', N('spectator'), IR('cabrestante', 7, 4, 9))
 esc(584, 585, [N('creative'), IR('corazon', 0.4, -0.9, 2.6)], [], 4, 9)
