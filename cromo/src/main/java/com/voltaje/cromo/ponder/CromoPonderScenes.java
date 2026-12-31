@@ -1,5 +1,6 @@
 package com.voltaje.cromo.ponder;
 
+import java.util.List;
 import com.voltaje.cromo.ciudad.AerococheEntity;
 import com.voltaje.cromo.ciudad.CiudadItems;
 import com.voltaje.cromo.ciudad.CiudadanoEntity;
@@ -13,6 +14,13 @@ import java.util.function.Consumer;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.voltaje.cromo.CromoItems;
 import com.voltaje.cromo.CromoRegistro;
+import com.voltaje.cromo.ciber.CiberItems;
+import com.voltaje.cromo.ciber.CuerpoRedEntity;
+import com.voltaje.cromo.ciber.DaemonEntity;
+import com.voltaje.cromo.ciber.NodoBlock;
+import com.voltaje.cromo.ciber.Programa;
+import com.voltaje.cromo.ciber.ProgramaItem;
+import com.voltaje.cromo.ciber.SillonRedBlockEntity;
 import com.voltaje.cromo.cuerpo.Calidad;
 import com.voltaje.cromo.cuerpo.Cuerpo;
 import com.voltaje.cromo.cuerpo.Hueco;
@@ -42,6 +50,7 @@ import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -789,6 +798,98 @@ public class CromoPonderScenes {
         texto(scene, "Si robas, haces daño o fuerzas una caja, te busca la policía: de una a cinco estrellas", aqui.add(0, 2, 0), true);
         texto(scene, "Escóndete hasta que se olviden de ti, o paga la multa desde el Teléfono", yo.add(0, 1.8, 0), false);
         scene.world().modifyEntity(v, Entity::discard);
+        scene.markAsFinished();
+    }
+
+    // ---------------------------------------------------------------- el ciberespacio
+
+    public static void inmersion(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("sillon_inmersion", "Conectarse a la red");
+        BlockPos s = util.grid().at(2, 1, 1);
+        Vec3 encima = util.vector().of(2.5, 2, 1.9);
+        mostrar(scene, util);
+        texto(scene, "El Sillón de inmersión te duerme y mete tu mente en la red. Ocupa dos bloques y necesita energía", util.vector().topOf(s), true);
+        clic(scene, util.vector().of(2.5, 2.5, 1.7), ItemStack.EMPTY);
+        texto(scene, "Haz clic derecho y elige un servidor. Conectarse cuesta 40.000 FE, y más cuanto mejor es. Dentro gasta 150 FE por tick", encima, true);
+        ElementLink<EntityElement> yo = scene.world().createEntity(w -> {
+            CuerpoRedEntity c = CromoRegistro.CUERPO_RED.get().create(w);
+            c.recostar();
+            if (w.getBlockEntity(s) instanceof SillonRedBlockEntity b) {
+                float giro = b.hacia().getOpposite().toYRot();
+                c.setPos(b.sitio());
+                c.setOldPosAndRot();
+                c.setYRot(giro);
+                c.yRotO = c.yBodyRot = c.yBodyRotO = c.yHeadRot = c.yHeadRotO = giro;
+            }
+            return c;
+        });
+        scene.world().modifyBlockEntity(s, SillonRedBlockEntity.class, b -> b.demo(true));
+        scene.idle(20);
+        texto(scene, "Tu cuerpo se queda aquí, y tus cosas también: dentro solo llevas los cuatro programas", encima, true);
+        Vec3 de = util.vector().of(0.4, 1, 4.4), a = util.vector().of(1.3, 1, 2.3);
+        ElementLink<EntityElement> z = bicho(scene, EntityType.ZOMBIE, de, 200);
+        for (int i = 1; i <= 24; i++) {
+            mover(scene, z, de.lerp(a, i / 24.0));
+            scene.idle(1);
+        }
+        scene.world().modifyEntity(z, e -> e.setYRot(280));
+        golpe(scene, z);
+        dolor(scene, yo);
+        particulas(scene, encima, ParticleTypes.CRIT, new Vec3(0, 0.1, 0), 8, 3);
+        texto(scene, "Protégelo. Si alguien lo golpea, vuelves de golpe y pierdes casi todo lo robado", encima, true);
+        adios(scene, z, a);
+        scene.world().modifyEntity(yo, Entity::discard);
+        scene.world().modifyBlockEntity(s, SillonRedBlockEntity.class, b -> b.demo(false));
+        texto(scene, "Con los datos que saques mejoras los programas en la pantalla del sillón, o los grabas en discos que se abren con premio", encima, true);
+        clic(scene, util.vector().of(0.8, 2.2, 3.5), CiberItems.CUBIERTA.asStack());
+        texto(scene, "Con una Cubierta de inmersión te conectas en cualquier parte. Pero tu cuerpo se queda tirado en el suelo", util.vector().of(0.8, 1.2, 3.5), true);
+        scene.markAsFinished();
+    }
+
+    public static void servidor(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("servidor_red", "Dentro de un servidor");
+        BlockPos nodo = util.grid().at(7, 1, 5), salida = util.grid().at(2, 1, 6);
+        Vec3 muro = util.vector().of(4.5, 2.5, 8);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(0, 1, 7, 8, 5, 8), Direction.DOWN);
+        scene.idle(15);
+        texto(scene, "Un servidor es una fila de salas colgadas en el vacío. Un muro de fuego cierra cada una hasta que la limpias", muro, true);
+        Vec3 v1 = util.vector().of(3, 1, 4.5), v2 = util.vector().of(5.4, 1, 3.4);
+        ElementLink<EntityElement> a = bicho(scene, CromoRegistro.VIRUS.get(), v1, 150), b = bicho(scene, CromoRegistro.VIRUS.get(), v2, 130);
+        scene.idle(10);
+        scene.overlay().showControls(v2.add(0, 1.4, 0), Pointing.DOWN, 60).leftClick().withItem(ProgramaItem.de(Programa.FILO, 0));
+        texto(scene, "En unas hay que acabar con los virus: el Filo corta, el Pulso dispara y el Salto te quita de en medio", v2.add(0, 0.8, 0), true);
+        for (ElementLink<EntityElement> e : List.of(a, b)) {
+            adios(scene, e, e == a ? v1 : v2);
+            scene.idle(6);
+        }
+        scene.world().showSection(util.select().position(nodo), Direction.DOWN);
+        scene.idle(15);
+        clic(scene, util.vector().of(7.5, 3, 5.5), ItemStack.EMPTY);
+        texto(scene, "En otras hay nodos. Haz clic derecho y rompe su código: se elige una casilla de la fila, luego una de su columna, y así", util.vector().of(7.5, 2, 5.5), true);
+        scene.world().modifyBlock(nodo, st -> st.setValue(NodoBlock.VACIO, true), false);
+        scene.world().setBlocks(util.select().fromTo(3, 1, 8, 5, 3, 8), Blocks.AIR.defaultBlockState(), false);
+        particulas(scene, muro, ParticleTypes.END_ROD, new Vec3(0, 0.04, 0), 10, 4);
+        texto(scene, "Con la sala limpia, el muro cae y puedes seguir", muro, false);
+        ElementLink<EntityElement> r = bicho(scene, CromoRegistro.RASTREADOR.get(), util.vector().of(4.5, 1, 6.4), 160);
+        scene.idle(10);
+        texto(scene, "Cuanto más tardas, más sube el rastro. Si llega al 100 %%, los rastreadores no paran de venir a por ti", util.vector().of(4.5, 2.4, 6.4), true);
+        adios(scene, r, util.vector().of(4.5, 1, 6.4));
+        Vec3 alto = util.vector().of(4.5, 3.4, 4.5);
+        ElementLink<EntityElement> d = bicho(scene, CromoRegistro.DAEMON.get(), alto, 150), n1 = bicho(scene, CromoRegistro.ANCLA.get(), util.vector().of(1.5, 1, 3.5), 0), n2 = bicho(scene, CromoRegistro.ANCLA.get(), util.vector().of(7.5, 1, 2.5), 0);
+        scene.world().modifyEntity(d, e -> ((DaemonEntity) e).posar(2, 0, Vec3.ZERO, 1));
+        scene.idle(10);
+        texto(scene, "En la última sala espera el Daemon. Rompe sus anclas para quitarle el escudo, y entonces ve a por él", alto.add(0, 1, 0), true);
+        for (ElementLink<EntityElement> e : List.of(n1, n2, d)) {
+            adios(scene, e, e == n1 ? util.vector().of(1.5, 1, 3.5) : e == n2 ? util.vector().of(7.5, 1, 2.5) : alto);
+            scene.idle(6);
+        }
+        scene.world().showSection(util.select().position(salida), Direction.DOWN);
+        scene.idle(10);
+        texto(scene, "Sal por el círculo de luz y te lo llevas todo, con un premio. Si caes antes, solo te queda la tercera parte de los datos", util.vector().of(2.5, 2, 6.5), true);
         scene.markAsFinished();
     }
 }

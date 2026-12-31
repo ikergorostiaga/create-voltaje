@@ -19,6 +19,8 @@ public record EfectoPayload(int entidad, int que, int dato) implements CustomPac
     public static final int CORTE = 5, PUNETAZO = 6, LATIGO = 7, ENGANCHE = 8, SUELO = 9, SALVA = 10;
     /** LENTO y FURIA: 1 al empezar y 0 al acabar. SUBIENDO: a quién (-1, se ha cortado). HACKEADO, FRITO y PSICOSIS: los ticks. */
     public static final int LENTO = 11, FURIA = 12, SUBIENDO = 13, HACKEADO = 14, FRITO = 15, PSICOSIS = 16, ESPASMO = 17, INHIBIDOR = 18;
+    /** INMERSION: los ticks que tarda en dormirse. DESCONEXION: 1 si ha salido bien y 0 si lo han echado. */
+    public static final int INMERSION = 19, DESCONEXION = 20;
 
     public static final Type<EfectoPayload> TYPE = new Type<>(VoltajeCromo.rl("efecto"));
     public static final StreamCodec<RegistryFriendlyByteBuf, EfectoPayload> STREAM_CODEC = StreamCodec.composite(

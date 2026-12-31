@@ -499,7 +499,37 @@ capitulo('voltaje_cromo', 'ciudad', 43, 'La Ciudad de Neón', 'k.telefono', '38E
       'Que se aparten al verte pasar.', True),
 ])
 
-capitulo('voltaje_jurasico', 'jurasico', 44, 'La vida se abre camino', 'j.huevo_dino', '6FBF4A',
+capitulo('voltaje_cromo', 'ciberespacio', 44, 'El Ciberespacio', 'k.sillon_inmersion', 'A05CFF',
+         'Tu cuerpo se queda en el sillón. Tu cabeza, no.', [
+    m('sillon', 'Póngase cómodo', 'k.sillon_inmersion', 0, 0, 'cromo', [('poner', 'k.sillon_inmersion')], [('v.bateria_portatil', 1)], 80,
+      'Placas de cromo, un chip neural y dos baterías. Dale energía: aguanta un millón de FE.'),
+    m('conectado', 'Al otro lado', 'k.red_azul', 1.5, 0, 'sillon', [('logro', 'k.conectado', 'Conéctate a la red')], [('k.credito', 16)], 100,
+      'Empieza por el Quiosco de barrio. Dentro no llevas nada tuyo: solo los cuatro programas, en los cuatro primeros huecos.', True),
+    m('guardaespaldas', 'No me despiertes', 'm.iron_door', 1.5, 1.5, 'sillon', [('leer', 'Mientras estás dentro, tu cuerpo sigue en el sillón. Ponlo en una habitación cerrada')], [('m.iron_door', 2), ('m.stone_button', 4)], 40,
+      'Si un zombi golpea tu cuerpo, vuelves de golpe. Y casi sin datos.'),
+    m('nodo', 'Acceso concedido', 'k.disco_datos', 3, -1.4, 'conectado', [('logro', 'k.primer_nodo', 'Rompe el código de un nodo')], [('k.chip_neural', 1)], 120,
+      'Empieza por la fila marcada. La casilla que elijas manda su columna, y la siguiente su fila. Busca por dónde se repiten las claves.'),
+    m('programa', 'Versión 2.0', 'k.filo_datos', 4.5, -1.4, 'nodo', [('logro', 'k.programa_mejor', 'Mejora un programa')], [('k.credito', 24)], 150,
+      'Cuesta 150 datos en la pantalla del sillón. Para empezar, el Filo.'),
+    m('daemon', 'Exorcismo digital', 'k.pulso', 3, 0, 'conectado', [('logro', 'k.daemon', 'Destruye a un Daemon')], [('m.golden_apple', 2)], 250,
+      'Rompe las anclas y mira lo que hace: si carga el rayo, corre de lado; si baja y golpea, salta la onda.', True),
+    m('quiosco', 'Quiosco de barrio', 'k.red_azul', 4.5, 0, 'daemon', [('logro', 'k.servidor_0', 'Sal del primer servidor')], [('k.disco_datos', 1)], 200,
+      'No basta con ganar: hay que salir por el círculo de luz.'),
+    m('banco', 'Banco Kilovatio', 'k.red_ambar', 6, 0, 'quiosco', [('logro', 'k.servidor_1', 'Sal del segundo servidor')], [('k.firmware_raro', 1), ('k.disco_datos', 1)], 300,
+      'Uno de los nodos puede ser un troyano. Si te parece que respira, no es un nodo.'),
+    m('argos', 'Argos Seguridad', 'k.red_roja', 7.5, 0, 'banco', [('logro', 'k.servidor_2', 'Sal del tercer servidor')], [('k.firmware_raro', 2), ('m.diamond', 6)], 500,
+      'El rastro sube deprisa y los rastreadores pegan fuerte. Lleva el Salto mejorado.', True),
+    m('boveda', 'La Bóveda Negra', 'k.red_morada', 9, 0, 'argos', [('logro', 'k.servidor_3', 'Sal del último servidor')], [('k.firmware_legendario', 1), ('m.netherite_ingot', 1)], 1000,
+      'Nadie ha salido de aquí. Todavía. Si vais varios, uno puede unirse a la partida de otro desde su propio sillón.', True),
+    m('cubierta', 'Oficina portátil', 'k.cubierta', 6, 1.4, 'quiosco', ['k.cubierta'], [('v.bateria_portatil', 1)], 200,
+      'Con un disco de datos y dos chips. Te conectas en cualquier parte, pero te quedas tirado en el suelo.'),
+    m('perfecto', 'Hacker de verdad', 'k.chip_neural', 6, -1.4, ['programa', 'quiosco'], [('logro', 'k.codigo_perfecto', 'Mete todas las claves de un nodo difícil')], [('k.disco_datos', 2)], 400,
+      'Vale una bóveda de Argos Seguridad o cualquier nodo de la Bóveda Negra. Los demás son demasiado fáciles.'),
+    m('mascota', '¡Buen virus!', 'k.virus_domesticado', 9, 1.4, 'boveda', ['k.virus_domesticado'], [('m.cake', 1)], 500,
+      'A veces, al salir de la Bóveda Negra, uno te sigue a casa. Muerde a los monstruos y no come nada.', True),
+])
+
+capitulo('voltaje_jurasico', 'jurasico', 45, 'La vida se abre camino', 'j.huevo_dino', '6FBF4A',
          'De una piedra con un hueso dentro a un tiranosaurio con silla. ¿Qué puede salir mal?', [
     m('fosil', 'Huesos duros', 'j.fosil', 0, 0, 'voltaje:bateria', [('j.fosil', 6)], [('m.brush', 1), ('m.bone_meal', 16)], 40,
       'Salen al picar piedra, y muchos más en la arenisca de los desiertos.'),

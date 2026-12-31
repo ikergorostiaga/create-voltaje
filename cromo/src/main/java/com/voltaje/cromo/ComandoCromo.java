@@ -104,6 +104,7 @@ public final class ComandoCromo {
                         .then(Commands.literal("psicopata").then(Commands.argument("quien", EntityArgument.player()).executes(c -> com.voltaje.cromo.gente.Calle.psicopata(c.getSource().getLevel(),
                                 EntityArgument.getPlayer(c, "quien")) ? 1 : 0))))
                 .then(com.voltaje.cromo.ciudad.PruebaCiudad.ordenes())
+                .then(com.voltaje.cromo.ciber.PruebaCiber.ordenes())
                 .then(Commands.literal("revisar").executes(ComandoCromo::revisar))
                 .then(Commands.literal("quitar").then(Commands.argument("quien", EntityArgument.entity()).executes(ComandoCromo::quitar)))
                 .then(Commands.literal("camuflar").then(Commands.argument("quien", EntityArgument.entity())

@@ -1,0 +1,353 @@
+{
+ "orden": 44,
+ "titulo": "El Ciberespacio",
+ "texto": "Tu cuerpo se queda en el sillón. Tu cabeza, no.",
+ "icono": "voltaje_cromo:sillon_inmersion",
+ "color": "A05CFF",
+ "misiones": [
+  {
+   "id": "sillon",
+   "titulo": "Póngase cómodo",
+   "texto": "Placas de cromo, un chip neural y dos baterías. Dale energía: aguanta un millón de FE.",
+   "icono": "voltaje_cromo:sillon_inmersion",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "cromo"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_cromo:sillon_inmersion",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 1
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "conectado",
+   "titulo": "Al otro lado",
+   "texto": "Empieza por el Quiosco de barrio. Dentro no llevas nada tuyo: solo los cuatro programas, en los cuatro primeros huecos.",
+   "icono": "voltaje_cromo:red_azul",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "sillon"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:conectado",
+     "texto": "Conéctate a la red"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:credito",
+     "cantidad": 16
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "guardaespaldas",
+   "titulo": "No me despiertes",
+   "texto": "Si un zombi golpea tu cuerpo, vuelves de golpe. Y casi sin datos.",
+   "icono": "minecraft:iron_door",
+   "x": 1.5,
+   "y": 1.5,
+   "requiere": [
+    "sillon"
+   ],
+   "tareas": [
+    {
+     "tipo": "leer",
+     "texto": "Mientras estás dentro, tu cuerpo sigue en el sillón. Ponlo en una habitación cerrada"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:iron_door",
+     "cantidad": 2
+    },
+    {
+     "id": "minecraft:stone_button",
+     "cantidad": 4
+    }
+   ],
+   "xp": 40
+  },
+  {
+   "id": "nodo",
+   "titulo": "Acceso concedido",
+   "texto": "Empieza por la fila marcada. La casilla que elijas manda su columna, y la siguiente su fila. Busca por dónde se repiten las claves.",
+   "icono": "voltaje_cromo:disco_datos",
+   "x": 3,
+   "y": -1.4,
+   "requiere": [
+    "conectado"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:primer_nodo",
+     "texto": "Rompe el código de un nodo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:chip_neural",
+     "cantidad": 1
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "programa",
+   "titulo": "Versión 2.0",
+   "texto": "Cuesta 150 datos en la pantalla del sillón. Para empezar, el Filo.",
+   "icono": "voltaje_cromo:filo_datos",
+   "x": 4.5,
+   "y": -1.4,
+   "requiere": [
+    "nodo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:programa_mejor",
+     "texto": "Mejora un programa"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:credito",
+     "cantidad": 24
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "daemon",
+   "titulo": "Exorcismo digital",
+   "texto": "Rompe las anclas y mira lo que hace: si carga el rayo, corre de lado; si baja y golpea, salta la onda.",
+   "icono": "voltaje_cromo:pulso",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "conectado"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:daemon",
+     "texto": "Destruye a un Daemon"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "quiosco",
+   "titulo": "Quiosco de barrio",
+   "texto": "No basta con ganar: hay que salir por el círculo de luz.",
+   "icono": "voltaje_cromo:red_azul",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "daemon"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:servidor_0",
+     "texto": "Sal del primer servidor"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:disco_datos",
+     "cantidad": 1
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "banco",
+   "titulo": "Banco Kilovatio",
+   "texto": "Uno de los nodos puede ser un troyano. Si te parece que respira, no es un nodo.",
+   "icono": "voltaje_cromo:red_ambar",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "quiosco"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:servidor_1",
+     "texto": "Sal del segundo servidor"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:firmware_raro",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_cromo:disco_datos",
+     "cantidad": 1
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "argos",
+   "titulo": "Argos Seguridad",
+   "texto": "El rastro sube deprisa y los rastreadores pegan fuerte. Lleva el Salto mejorado.",
+   "icono": "voltaje_cromo:red_roja",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "banco"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:servidor_2",
+     "texto": "Sal del tercer servidor"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:firmware_raro",
+     "cantidad": 2
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 6
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "boveda",
+   "titulo": "La Bóveda Negra",
+   "texto": "Nadie ha salido de aquí. Todavía. Si vais varios, uno puede unirse a la partida de otro desde su propio sillón.",
+   "icono": "voltaje_cromo:red_morada",
+   "x": 9,
+   "y": 0,
+   "requiere": [
+    "argos"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:servidor_3",
+     "texto": "Sal del último servidor"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:firmware_legendario",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    }
+   ],
+   "xp": 1000,
+   "grande": true
+  },
+  {
+   "id": "cubierta",
+   "titulo": "Oficina portátil",
+   "texto": "Con un disco de datos y dos chips. Te conectas en cualquier parte, pero te quedas tirado en el suelo.",
+   "icono": "voltaje_cromo:cubierta",
+   "x": 6,
+   "y": 1.4,
+   "requiere": [
+    "quiosco"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:cubierta"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 1
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "perfecto",
+   "titulo": "Hacker de verdad",
+   "texto": "Vale una bóveda de Argos Seguridad o cualquier nodo de la Bóveda Negra. Los demás son demasiado fáciles.",
+   "icono": "voltaje_cromo:chip_neural",
+   "x": 6,
+   "y": -1.4,
+   "requiere": [
+    "programa",
+    "quiosco"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:codigo_perfecto",
+     "texto": "Mete todas las claves de un nodo difícil"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:disco_datos",
+     "cantidad": 2
+    }
+   ],
+   "xp": 400
+  },
+  {
+   "id": "mascota",
+   "titulo": "¡Buen virus!",
+   "texto": "A veces, al salir de la Bóveda Negra, uno te sigue a casa. Muerde a los monstruos y no come nada.",
+   "icono": "voltaje_cromo:virus_domesticado",
+   "x": 9,
+   "y": 1.4,
+   "requiere": [
+    "boveda"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:virus_domesticado"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:cake",
+     "cantidad": 1
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  }
+ ]
+}

@@ -24,6 +24,12 @@
     "voltaje_cromo:credito",
     "voltaje_cromo:chip_datos",
     "voltaje_cromo:paquete",
-    "voltaje_cromo:aerocoche"
+    "voltaje_cromo:aerocoche",
+    "voltaje_cromo:disco_datos",
+    "voltaje_cromo:virus_domesticado",
+    "voltaje_cromo:filo_datos",
+    "voltaje_cromo:pulso",
+    "voltaje_cromo:salto_paquete",
+    "voltaje_cromo:parche"
   ]
 }

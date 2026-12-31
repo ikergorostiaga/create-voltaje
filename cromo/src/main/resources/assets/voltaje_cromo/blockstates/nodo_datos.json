@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "boveda=false,vacio=false": {
+      "model": "voltaje_cromo:block/nodo_datos"
+    },
+    "boveda=false,vacio=true": {
+      "model": "voltaje_cromo:block/nodo_vacio"
+    },
+    "boveda=true,vacio=false": {
+      "model": "voltaje_cromo:block/nodo_boveda"
+    },
+    "boveda=true,vacio=true": {
+      "model": "voltaje_cromo:block/nodo_vacio"
+    }
+  }
+}

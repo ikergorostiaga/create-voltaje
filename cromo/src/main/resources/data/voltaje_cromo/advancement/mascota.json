@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_cromo:servidor_3",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:virus_domesticado"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.mascota.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.mascota.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_cromo:virus_domesticado"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

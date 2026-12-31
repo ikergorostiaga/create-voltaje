@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PXP",
+    "LWL",
+    "BAB"
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje_cromo:placa_cromo"
+    },
+    "X": {
+      "item": "voltaje_cromo:chip_neural"
+    },
+    "L": {
+      "item": "voltaje_cromo:luz_neon_cian"
+    },
+    "W": {
+      "item": "minecraft:black_wool"
+    },
+    "B": {
+      "item": "voltaje:bateria_portatil"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:sillon_inmersion",
+    "count": 1
+  }
+}

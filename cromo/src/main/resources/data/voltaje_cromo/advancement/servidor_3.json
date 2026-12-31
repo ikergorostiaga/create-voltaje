@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:servidor_2",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:red_morada"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.servidor_3.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.servidor_3.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

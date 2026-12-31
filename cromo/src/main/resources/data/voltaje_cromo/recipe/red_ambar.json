@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NNN",
+    "NTN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:black_concrete"
+    },
+    "T": {
+      "item": "minecraft:orange_dye"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:red_ambar",
+    "count": 8
+  }
+}

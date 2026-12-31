@@ -30,11 +30,13 @@ todo = '\n'.join(java.values())
 de = lambda n: next(t for p, t in java.items() if p.endswith(n))
 bloques = set(re.findall(r'\.block\("([a-z0-9_]+)"', de('CromoBlocks.java') + de('CiudadBlocks.java'))) | set(re.findall(r'liso\("([a-z0-9_]+)"', de('CiudadBlocks.java')))
 COLORES = re.findall(r'[A-Z]+\("([a-z]+)", MapColor', de('CiudadBlocks.java'))
+ciber = de('CiberBlocks.java')
+bloques |= {n for n in re.findall(r'\.block\("([a-z0-9_]+)"', ciber) if not n.endswith('_')} | {f'{a}{t}' for a in ('red_', 'luz_red_') for t in ('azul', 'roja', 'ambar', 'morada')}
 bloques = {n for n in bloques if n != 'luz_neon_'} | {f'luz_neon_{c}' for c in COLORES}
 implantes = {n.lower() for n in re.findall(r'^    ([A-Z_]+)\(Tipo\.', de('Implante.java'), re.M)}
-objetos = set(re.findall(r'(?:\.item|= pieza)\("([a-z0-9_]+)"', de('CromoItems.java') + de('CiudadItems.java'))) | implantes
+objetos = set(re.findall(r'(?:\.item|= pieza)\("([a-z0-9_]+)"', de('CromoItems.java') + de('CiudadItems.java') + de('CiberItems.java'))) | implantes | set(re.findall(r'[A-Z]+\("([a-z_]+)", \d+, \d+\)', de('Programa.java')))
 sonidos = set(re.findall(r'sonido\("([a-z0-9_]+)"\)', de('CromoRegistro.java')))
-entidades = set(re.findall(r'ENTIDADES\.register\("([a-z0-9_]+)"', de('CromoRegistro.java')))
+entidades = set(re.findall(r'(?:ENTIDADES\.register|deRed)\("([a-z0-9_]+)"', de('CromoRegistro.java')))
 lang = {f: cargar(os.path.join(A, 'lang', f)) for f in ('es_es.json', 'en_us.json')}
 vistos = set()
 
@@ -89,7 +91,8 @@ def modelo(ref, donde):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {'sillon_operaciones': 8, 'asfalto': 5, 'anuncio': 8, 'maquina_bebidas': 4, 'cajero': 4, 'caja_fuerte': 8}
+ESTADOS = {'sillon_operaciones': 8, 'asfalto': 5, 'anuncio': 8, 'maquina_bebidas': 4, 'cajero': 4, 'caja_fuerte': 8, 'nodo_datos': 4, 'sillon_inmersion': 8}
+SIN_OBJETO = {'muro_fuego', 'salida_red', 'nodo_datos'}      # los de dentro de la red, que no se pueden coger
 for n in sorted(bloques):
     v = cargar(os.path.join(A, 'blockstates', n + '.json')).get('variants', {})
     if len(v) != ESTADOS.get(n, 1):
@@ -97,9 +100,9 @@ for n in sorted(bloques):
     for m in v.values():
         for q in m if isinstance(m, list) else [m]:
             modelo(q['model'], n)
-    if n != 'caja_fuerte' and not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'blocks', n + '.json')):
+    if n != 'caja_fuerte' and n not in SIN_OBJETO and not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'blocks', n + '.json')):
         err(f'falta botín de {n}')
-for n in sorted(bloques | objetos):
+for n in sorted((bloques | objetos) - SIN_OBJETO):
     modelo(f'{MOD}:item/{n}', 'objeto')
 for clave in ([f'block.{MOD}.{n}' for n in bloques] + [f'item.{MOD}.{n}' for n in objetos] + [f'entity.{MOD}.{n}' for n in entidades]
               + [f'subtitles.{MOD}.{n}' for n in sonidos] + [f'itemGroup.{MOD}']):
@@ -181,10 +184,10 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje | {'modo'}:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-NATURALES = {'credito', 'chip_datos', 'paquete', 'caja_fuerte'}      # se consiguen en la ciudad
+NATURALES = {'credito', 'chip_datos', 'paquete', 'caja_fuerte', 'disco_datos', 'virus_domesticado', 'filo_datos', 'pulso', 'salto_paquete', 'parche'} | SIN_OBJETO      # se consiguen en la ciudad y en la red
 for n in sorted((bloques | objetos) - con_receta - NATURALES):
     err(f'{n} no tiene receta')
-for n in re.findall(r'LogrosCromo\.dar\(\w+, "([a-z0-9_]+)"', todo):
+for n in [*re.findall(r'LogrosCromo\.dar\(\w+, "([a-z0-9_]+)"\)', todo), *[f'servidor_{i}' for i in range(4)]]:
     if 'hecho' not in cargar(os.path.join(DATA, MOD, 'advancement', n + '.json')).get('criteria', {}):
         err(f'el logro {n} lo da el código pero no tiene el criterio "hecho"')
 

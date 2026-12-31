@@ -121,7 +121,7 @@ public final class PruebaCiudad {
                 .then(Commands.literal("robar").then(quien().executes(c -> {
                     ServerPlayer p = jugador(c);
                     AerococheEntity x = null;
-                    for (AerococheEntity q : p.serverLevel().getEntitiesOfClass(AerococheEntity.class, p.getBoundingBox().inflate(90), q -> q.modo() == AerococheEntity.TRAFICO))
+                    for (AerococheEntity q : p.serverLevel().getEntitiesOfClass(AerococheEntity.class, p.getBoundingBox().inflate(200), q -> q.modo() == AerococheEntity.TRAFICO))
                         if (x == null || q.distanceToSqr(p) < x.distanceToSqr(p))
                             x = q;
                     if (x == null)

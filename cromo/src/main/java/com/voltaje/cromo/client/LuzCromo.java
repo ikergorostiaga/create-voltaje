@@ -46,6 +46,14 @@ public final class LuzCromo extends RenderStateShard {
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false));
 
+    /** Cajas lisas de un color, que tapan lo de detrás: con ellas está hecho lo que vive en la red. */
+    public static final RenderType SOLIDO = RenderType.create("voltaje_cromo_solido", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 65536, false, false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(POSITION_COLOR_SHADER)
+                    .setTransparencyState(NO_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .createCompositeState(false));
+
     private LuzCromo() {
         super("voltaje_cromo_luz", () -> {
         }, () -> {

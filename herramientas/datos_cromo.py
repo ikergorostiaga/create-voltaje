@@ -114,6 +114,14 @@ MOT, CRI = 'voltaje:motor_potente', 'minecraft:glass'
 for modelo, patron, clave in ((0, ['PVP', 'MAM', 'BXB'], {'V': CRI, 'A': 'minecraft:saddle'}), (1, ['PVP', 'MAM', 'BXB'], {'V': CRI, 'A': 'minecraft:minecart'}), (2, ['PVP', 'MAM', 'BXB'], {'V': CRI, 'A': 'minecraft:chest_minecart'})):
     receta(f'aerocoche_{modelo}', {'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': patron, 'key': {k: I(v) for k, v in {'P': 'bloque_cromo', 'M': MOT, 'B': BAT, 'X': CP, **clave}.items()},
                                    'result': {'id': P('aerocoche'), 'count': 1, 'components': {'voltaje:modo': modelo}}})
+# el ciberespacio
+TONOS = {'azul': 'cyan', 'roja': 'red', 'ambar': 'orange', 'morada': 'purple'}
+for n, t in TONOS.items():
+    forma(f'red_{n}', ['NNN', 'NTN', 'NNN'], {'N': NEGRO_, 'T': f'minecraft:{t}_dye'}, 'building', n=8)
+    forma(f'luz_red_{n}', ['GRG', 'RVR', 'GRG'], {'G': 'minecraft:glowstone_dust', 'R': f'red_{n}', 'V': 'minecraft:glass'}, 'building', n=4)
+forma('cubo_datos', ['NRN', 'RXR', 'NRN'], {'N': NEGRO_, 'R': 'minecraft:redstone', 'X': CIR}, 'building', n=8)
+forma('sillon_inmersion', ['PXP', 'LWL', 'BAB'], {'P': PL, 'X': CP, 'L': 'luz_neon_cian', 'W': 'minecraft:black_wool', 'B': BAT, 'A': ACE}, 'redstone')
+forma('cubierta', ['PVP', 'XDX', 'BPB'], {'P': PL, 'V': 'minecraft:glass_pane', 'X': CP, 'D': 'disco_datos', 'B': BAT}, 'equipment')
 for i in IMPLANTES:
     for de, a in (('comun', 'raro'), ('raro', 'legendario')):
         receta(f'{i}_{a}', {'type': 'minecraft:smithing_transform', 'template': I(f'firmware_{a}'),
@@ -122,7 +130,10 @@ for i in IMPLANTES:
 
 # ------------------------------------------------------------ etiquetas y botín
 CIUDAD = ['ventana_oficina', 'ventana_vivienda', 'ventana_nave', 'panel_ciudad', 'hormigon_ciudad', 'chapa_oxidada', 'acera_ciudad', 'asfalto', 'rejilla_vapor', 'anuncio', 'maquina_bebidas', 'cajero', 'placa_elevadora']
-etiqueta('minecraft/tags/block/mineable/pickaxe.json', P('sillon_operaciones'), P('bloque_cromo'), *[P(n) for n in CIUDAD])
+RED = [*[f'red_{n}' for n in TONOS], *[f'luz_red_{n}' for n in TONOS], 'cubo_datos']
+PROGRAMAS = ['filo_datos', 'pulso', 'salto_paquete', 'parche']
+DE_LA_RED = ['virus', 'rastreador', 'centinela', 'troyano', 'ancla', 'daemon', 'cuerpo_conectado', 'virus_domesticado']
+etiqueta('minecraft/tags/block/mineable/pickaxe.json', P('sillon_operaciones'), P('bloque_cromo'), *[P(n) for n in CIUDAD], P('sillon_inmersion'), *[P(n) for n in RED])
 etiqueta('minecraft/tags/block/needs_iron_tool.json', P('bloque_cromo'))
 etiqueta('c/tags/item/ingots/chromium.json', P('lingote_cromo'))
 etiqueta('c/tags/item/ingots.json', '#c:ingots/chromium')
@@ -131,15 +142,16 @@ etiqueta('c/tags/item/plates.json', '#c:plates/chromium')
 for t in ('item', 'block'):
     etiqueta(f'c/tags/{t}/storage_blocks/chromium.json', P('bloque_cromo'))
     etiqueta(f'c/tags/{t}/storage_blocks.json', '#c:storage_blocks/chromium')
-etiqueta('voltaje/tags/item/no_replicable.json', *[P(i) for i in IMPLANTES], P('firmware_raro'), P('firmware_legendario'), P('contrato'), P('credito'), P('chip_datos'), P('paquete'), P('aerocoche'))
-etiqueta('voltaje/tags/entity_type/no_atrapable.json', *[P(x) for x in ('voluntario', 'ciberpsicopata', 'jefe_banda', 'cirujano', 'ciudadano', 'agente', 'aerocoche')])
-etiqueta('c/tags/entity_type/bosses.json', P('ciberpsicopata'), P('jefe_banda'))
+etiqueta('voltaje/tags/item/no_replicable.json', *[P(i) for i in IMPLANTES], P('firmware_raro'), P('firmware_legendario'), P('contrato'), P('credito'), P('chip_datos'), P('paquete'), P('aerocoche'), P('disco_datos'), P('virus_domesticado'), *[P(n) for n in PROGRAMAS])
+etiqueta('voltaje/tags/entity_type/no_atrapable.json', *[P(x) for x in ('voluntario', 'ciberpsicopata', 'jefe_banda', 'cirujano', 'ciudadano', 'agente', 'aerocoche', *DE_LA_RED)])
+etiqueta('c/tags/entity_type/bosses.json', P('ciberpsicopata'), P('jefe_banda'), P('daemon'))
 
 suelta = lambda n, *cond: {'type': 'minecraft:block', 'random_sequence': P(f'blocks/{n}'), 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': P(n)}],
                                                                                                     'conditions': [{'condition': 'minecraft:survives_explosion'}, *cond]}]}
-for n in ['bloque_cromo', *CIUDAD, *[f'luz_neon_{c}' for c in NEONES]]:
+for n in ['bloque_cromo', *RED, *CIUDAD, *[f'luz_neon_{c}' for c in NEONES]]:
     escribir(f'{MOD}/loot_table/blocks/{n}.json', suelta(n))
 escribir(f'{MOD}/loot_table/blocks/sillon_operaciones.json', suelta('sillon_operaciones', {'condition': 'minecraft:block_state_property', 'block': P('sillon_operaciones'), 'properties': {'parte': 'pies'}}))
+escribir(f'{MOD}/loot_table/blocks/sillon_inmersion.json', suelta('sillon_inmersion', {'condition': 'minecraft:block_state_property', 'block': P('sillon_inmersion'), 'properties': {'parte': 'pies'}}))
 
 # en los cofres de las ruinas, de vez en cuando
 objeto = lambda n, peso, cuantos=None: {'type': 'minecraft:item', 'name': P(n), 'weight': peso, **({'functions': [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': cuantos[0], 'max': cuantos[1]}}]} if cuantos else {})}
@@ -159,8 +171,8 @@ M = lambda n, peso, cuantos=None: {**objeto('x', peso, cuantos), 'name': n}
 nada = lambda peso: {'type': 'minecraft:empty', 'weight': peso}
 
 
-def cofre(n, *tandas):
-    escribir(f'{MOD}/loot_table/chests/{n}.json', {'type': 'minecraft:chest', 'random_sequence': P(f'chests/{n}'), 'pools': [
+def cofre(n, *tandas, en='chests'):
+    escribir(f'{MOD}/loot_table/{en}/{n}.json', {'type': 'minecraft:chest', 'random_sequence': P(f'{en}/{n}'), 'pools': [
         {'rolls': t[0] if isinstance(t[0], int) else {'type': 'minecraft:uniform', 'min': t[0][0], 'max': t[0][1]}, 'entries': list(t[1])} for t in tandas]})
 
 
@@ -181,6 +193,25 @@ cofre('piso', ((2, 4), [objeto('credito', 26, (3, 12)), objeto('refresco', 14, (
                            objeto('placa_cromo', 8, (1, 3)), M('minecraft:emerald', 8, (1, 4)), objeto('paraguas_neon', 3), objeto('inhibidor', 4), M('minecraft:music_disc_cat', 1)]))
 cofre('caja_fuerte', ((2, 4), [objeto('chip_datos', 24, (1, 2)), M('minecraft:diamond', 16, (1, 4)), M('minecraft:gold_ingot', 18, (3, 9)), M('minecraft:emerald', 14, (4, 12)), objeto('chip_neural', 14, (1, 3)), M('minecraft:netherite_scrap', 5, (1, 2)), objeto('bloque_cromo', 7, (1, 2))]),
       (1, [nada(62), objeto('firmware_raro', 20), objeto('firmware_legendario', 4), *[CALIDAD(i, 'raro') for i in IMPLANTES]]))
+
+# lo que sale de la red: al terminar cada servidor y al leer un disco
+cofre('disco', ((1, 2), [objeto('credito', 30, (8, 20)), objeto('chip_neural', 16, (1, 2)), objeto('placa_cromo', 14, (2, 5)), M('minecraft:emerald', 14, (3, 8)), M('voltaje:circuito', 14, (2, 5)), M('minecraft:diamond', 8, (1, 2)), objeto('firmware_raro', 7),
+                          objeto('contrato', 3)]), en='ciber')
+cofre('servidor_0', (1, [objeto('credito', 1, (12, 24))]), ((1, 2), [objeto('chip_neural', 20, (1, 2)), objeto('disco_datos', 14), M('voltaje:circuito', 16, (2, 5)), objeto('placa_cromo', 14, (2, 5)), M('minecraft:emerald', 14, (3, 8))]), en='ciber')
+cofre('servidor_1', (1, [objeto('credito', 1, (24, 48))]), ((2, 3), [objeto('chip_neural', 20, (1, 3)), objeto('disco_datos', 16, (1, 2)), M('minecraft:diamond', 14, (1, 3)), M('minecraft:gold_ingot', 12, (4, 10)), objeto('bloque_cromo', 8)]),
+      (1, [nada(50), objeto('firmware_raro', 40), *[objeto(i, 1) for i in IMPLANTES]]), en='ciber')
+cofre('servidor_2', (1, [objeto('credito', 1, (48, 64))]), ((2, 4), [objeto('chip_neural', 18, (2, 4)), objeto('disco_datos', 18, (1, 2)), M('minecraft:diamond', 16, (2, 5)), objeto('bloque_cromo', 12, (1, 2)), M('minecraft:netherite_scrap', 8, (1, 2))]),
+      (1, [objeto('firmware_raro', 60), objeto('firmware_legendario', 12), *[CALIDAD(i, 'raro') for i in IMPLANTES]]), en='ciber')
+cofre('servidor_3', (1, [objeto('credito', 1, (64, 64))]), (1, [objeto('credito', 1, (32, 64))]), (1, [objeto('virus_domesticado', 45), objeto('firmware_legendario', 55)]), ((3, 5), [objeto('chip_neural', 16, (3, 6)), objeto('disco_datos', 18, (2, 3)), M('minecraft:diamond', 16, (4, 9)),
+      objeto('bloque_cromo', 12, (2, 4)), M('minecraft:netherite_ingot', 8), M('minecraft:enchanted_golden_apple', 3)]), (1, [CALIDAD(i, 'legendario' if k % 3 == 0 else 'raro') for k, i in enumerate(IMPLANTES)]), en='ciber')
+
+# el mundo digital
+escribir(f'{MOD}/dimension/ciberespacio.json', {'type': P('ciberespacio'), 'generator': {'type': P('ciberespacio'), 'biome_source': {'type': 'minecraft:fixed', 'biome': P('ciberespacio')}}})
+escribir(f'{MOD}/dimension_type/ciberespacio.json', {'ultrawarm': False, 'natural': False, 'piglin_safe': True, 'respawn_anchor_works': False, 'bed_works': True, 'has_raids': False, 'has_skylight': False, 'has_ceiling': False, 'coordinate_scale': 1.0,
+    'ambient_light': 0.55, 'fixed_time': 18000, 'logical_height': 256, 'min_y': 0, 'height': 256, 'effects': P('ciberespacio'), 'infiniburn': '#minecraft:infiniburn_overworld', 'monster_spawn_light_level': 0, 'monster_spawn_block_light_limit': 0})
+escribir(f'{MOD}/worldgen/biome/ciberespacio.json', {'has_precipitation': False, 'temperature': 0.5, 'downfall': 0.0, 'effects': {'fog_color': 0x05060E, 'sky_color': 0x05060E, 'water_color': 0x2A5BB8, 'water_fog_color': 0x0A0620,
+    'music': {'sound': P('musica_ciber'), 'min_delay': 20, 'max_delay': 60, 'replace_current_music': True}}, 'carvers': {}, 'features': [],
+    'spawners': {k: [] for k in ('ambient', 'axolotls', 'creature', 'misc', 'monster', 'underground_water_creature', 'water_ambient', 'water_creature')}, 'spawn_costs': {}})
 
 # ------------------------------------------------------------ la clínica y las guaridas por el mundo
 COMUNES = 'plains sunflower_plains savanna savanna_plateau desert snowy_plains meadow forest flower_forest birch_forest taiga'
@@ -228,6 +259,17 @@ LOGROS = [
     ('cinco_estrellas', 'ciudad', 'refresco', 'challenge', ('Servicio de cinco estrellas', 'Five-Star Service'), ('Consigue que te busque toda la policía', 'Get the whole police force after you'), JUEGO),
     ('aerocoche', 'ciudad', 'aerocoche', 'goal', ('Donde vamos no hacen falta calles', "Where We're Going, We Don't Need Roads"), ('Compra o fabrica un aerocoche', 'Buy or build a flying car'), JUEGO),
     ('robar_coche', 'ciudad', 'aerocoche', 'goal', ('Lo trajo la grúa', 'It Fell Off a Tow Truck'), ('Roba un aerocoche', 'Steal a flying car'), JUEGO),
+    ('conectado', 'root', 'sillon_inmersion', 'goal', ('Al otro lado', 'The Other Side'), ('Conéctate a la red', 'Connect to the net'), JUEGO),
+    ('primer_nodo', 'conectado', 'disco_datos', 'task', ('Acceso concedido', 'Access Granted'), ('Rompe el código de un nodo de datos', 'Crack the code of a data node'), JUEGO),
+    ('codigo_perfecto', 'primer_nodo', 'chip_neural', 'challenge', ('Hacker de verdad', 'Real Hacker'), ('Mete todas las claves de un nodo difícil a la vez', 'Enter every key of a hard node at once'), JUEGO),
+    ('mil_datos', 'primer_nodo', 'disco_datos', 'goal', ('Mil datos', 'A Thousand Data'), ('Junta 1.000 datos fuera de la red', 'Hold 1,000 data outside the net'), JUEGO),
+    ('programa_mejor', 'primer_nodo', 'filo_datos', 'task', ('Versión 2.0', 'Version 2.0'), ('Mejora un programa', 'Upgrade a program'), JUEGO),
+    ('daemon', 'conectado', 'pulso', 'goal', ('Exorcismo digital', 'Digital Exorcism'), ('Destruye a un Daemon', 'Destroy a Daemon'), JUEGO),
+    ('servidor_0', 'daemon', 'red_azul', 'task', ('Quiosco de barrio', 'Corner Kiosk'), ('Sal del primer servidor con el botín', 'Leave the first server with the loot'), JUEGO),
+    ('servidor_1', 'servidor_0', 'red_ambar', 'task', ('Banco Kilovatio', 'Kilowatt Bank'), ('Sal del segundo servidor con el botín', 'Leave the second server with the loot'), JUEGO),
+    ('servidor_2', 'servidor_1', 'red_roja', 'goal', ('Argos Seguridad', 'Argos Security'), ('Sal del tercer servidor con el botín', 'Leave the third server with the loot'), JUEGO),
+    ('servidor_3', 'servidor_2', 'red_morada', 'challenge', ('La Bóveda Negra', 'The Black Vault'), ('Sal del último servidor con el botín', 'Leave the last server with the loot'), JUEGO),
+    ('mascota', 'servidor_3', 'virus_domesticado', 'challenge', ('¡Buen virus!', 'Good Virus!'), ('Consigue un Virus domesticado', 'Get a Tame Virus'), TENER('virus_domesticado')),
     ('todo_cromo', 'legendario', 'bloque_cromo', 'challenge', ('Más máquina que persona', 'More Machine Than Human'), ('Llena de cromo todas las partes de tu cuerpo', 'Fill every part of your body with chrome'), JUEGO),
 ]
 NOMBRES = {}
@@ -290,7 +332,25 @@ for k, v in {
     'item.telefono': ('Teléfono', 'Phone'), 'item.credito': ('Crédito', 'Credit'), 'item.aerocoche': ('Aerocoche', 'Flying Car'), 'item.paraguas_neon': ('Paraguas de neón', 'Neon Umbrella'), 'item.fideos_neon': ('Fideos de Don Ohmio', "Don Ohmio's Noodles"),
     'item.refresco': ('Volta-Cola', 'Volta-Cola'), 'item.paquete': ('Paquete sellado', 'Sealed Package'), 'item.chip_datos': ('Chip de datos', 'Data Chip'),
     'entity.ciudadano': ('Vecino de la ciudad', 'Citizen'), 'entity.agente': ('Agente de policía', 'Police Officer'), 'entity.aerocoche': ('Aerocoche', 'Flying Car'),
-    'subtitles.voltaje_cromo.aerocoche': ("Aerocoche se enciende", "Flying car starts"), 'subtitles.voltaje_cromo.aerocoche_motor': ("Aerocoche zumba", "Flying car hums"), 'subtitles.voltaje_cromo.puerta_coche': ("Puerta de coche", "Car door"), 'subtitles.voltaje_cromo.claxon': ("Claxon", "Car horn"), 'subtitles.voltaje_cromo.sirena': ("Sirena de la policía", "Police siren"), 'subtitles.voltaje_cromo.buscado': ("La policía te busca", "Police are after you"), 'subtitles.voltaje_cromo.alarma': ("Alarma", "Alarm"), 'subtitles.voltaje_cromo.cajero': ("Dinero", "Cash register"), 'subtitles.voltaje_cromo.lata': ("Lata cae", "Can drops"), 'subtitles.voltaje_cromo.forzar_caja': ("Taladro contra la caja", "Drilling a safe"), 'subtitles.voltaje_cromo.abrir_caja': ("Caja fuerte se abre", "Safe opens"), 'subtitles.voltaje_cromo.elevador': ("Placa elevadora", "Lift pad"), 'subtitles.voltaje_cromo.encargo': ("Mensaje en el teléfono", "Phone message"), 'subtitles.voltaje_cromo.encargo_hecho': ("Encargo cumplido", "Job done"), 'subtitles.voltaje_cromo.emboscada': ("¡Emboscada!", "Ambush!"), 'subtitles.voltaje_cromo.ambiente_ciudad': ("Ciudad de fondo", "City hum"), 'subtitles.voltaje_cromo.musica_ciudad': ("Música", "Music"),
+    'subtitles.voltaje_cromo.aerocoche': ("Aerocoche se enciende", "Flying car starts"), 'subtitles.voltaje_cromo.aerocoche_motor': ("Aerocoche zumba", "Flying car hums"), 'subtitles.voltaje_cromo.puerta_coche': ("Puerta de coche", "Car door"), 'subtitles.voltaje_cromo.claxon': ("Claxon", "Car horn"), 'subtitles.voltaje_cromo.sirena': ("Sirena de la policía", "Police siren"), 'subtitles.voltaje_cromo.buscado': ("La policía te busca", "Police are after you"), 'subtitles.voltaje_cromo.alarma': ("Alarma", "Alarm"), 'subtitles.voltaje_cromo.cajero': ("Dinero", "Cash register"), 'subtitles.voltaje_cromo.lata': ("Lata cae", "Can drops"), 'subtitles.voltaje_cromo.forzar_caja': ("Taladro contra la caja", "Drilling a safe"), 'subtitles.voltaje_cromo.abrir_caja': ("Caja fuerte se abre", "Safe opens"), 'subtitles.voltaje_cromo.elevador': ("Placa elevadora", "Lift pad"), 'subtitles.voltaje_cromo.encargo': ("Mensaje en el teléfono", "Phone message"), 'subtitles.voltaje_cromo.encargo_hecho': ("Encargo cumplido", "Job done"), 'subtitles.voltaje_cromo.emboscada': ("¡Emboscada!", "Ambush!"), 'subtitles.voltaje_cromo.ambiente_ciudad': ("Ciudad de fondo", "City hum"), 'subtitles.voltaje_cromo.musica_ciudad': ("Música", "Music"), 'subtitles.voltaje_cromo.musica_ciber': ("Música", "Music"),
+    # el ciberespacio
+    'block.red_azul': ('Losa de red azul', 'Blue Net Tile'), 'block.red_roja': ('Losa de red roja', 'Red Net Tile'), 'block.red_ambar': ('Losa de red ámbar', 'Amber Net Tile'),
+    'block.red_morada': ('Losa de red morada', 'Purple Net Tile'), 'block.luz_red_azul': ('Luz de red azul', 'Blue Net Light'), 'block.luz_red_roja': ('Luz de red roja', 'Red Net Light'),
+    'block.luz_red_ambar': ('Luz de red ámbar', 'Amber Net Light'), 'block.luz_red_morada': ('Luz de red morada', 'Purple Net Light'), 'block.cubo_datos': ('Cubo de datos', 'Data Cube'),
+    'block.muro_fuego': ('Muro de fuego', 'Firewall'), 'block.salida_red': ('Salida de la red', 'Net Exit'), 'block.nodo_datos': ('Nodo de datos', 'Data Node'), 'block.sillon_inmersion': ('Sillón de inmersión', 'Immersion Chair'),
+    'item.filo_datos': ('Filo de datos', 'Data Blade'), 'item.pulso': ('Pulso', 'Pulse'), 'item.salto_paquete': ('Salto de paquete', 'Packet Jump'), 'item.parche': ('Parche', 'Patch'),
+    'item.cubierta': ('Cubierta de inmersión', 'Immersion Deck'), 'item.disco_datos': ('Disco de datos', 'Data Disk'), 'item.virus_domesticado': ('Virus domesticado', 'Tame Virus'), 'entity.virus': ('Virus', 'Virus'),
+    'entity.rastreador': ('Rastreador', 'Tracer'), 'entity.centinela': ('Centinela', 'Sentinel'), 'entity.troyano': ('Troyano', 'Trojan'), 'entity.ancla': ('Ancla del Daemon', 'Daemon Anchor'),
+    'entity.daemon': ('Daemon', 'Daemon'), 'entity.pulso_red': ('Pulso', 'Pulse'), 'entity.cuerpo_conectado': ('Cuerpo conectado', 'Connected Body'), 'entity.virus_domesticado': ('Virus domesticado', 'Tame Virus'),
+    'subtitles.voltaje_cromo.inmersion': ('Alguien se conecta a la red', 'Someone connects to the net'), 'subtitles.voltaje_cromo.desconexion': ('Alguien vuelve de la red', 'Someone returns from the net'),
+    'subtitles.voltaje_cromo.expulsado': ('Conexión cortada', 'Connection cut'), 'subtitles.voltaje_cromo.pulso': ('Pulso de datos', 'Data pulse'), 'subtitles.voltaje_cromo.salto_paquete': ('Salto de paquete', 'Packet jump'),
+    'subtitles.voltaje_cromo.parche': ('Parche aplicado', 'Patch applied'), 'subtitles.voltaje_cromo.muro_cae': ('Muro de fuego cae', 'Firewall falls'), 'subtitles.voltaje_cromo.laser_red': ('Láser quema', 'Laser burns'),
+    'subtitles.voltaje_cromo.rastro': ('Te han localizado', 'You have been traced'), 'subtitles.voltaje_cromo.codigo_tecla': ('Casilla marcada', 'Cell selected'),
+    'subtitles.voltaje_cromo.codigo_bien': ('Código aceptado', 'Code accepted'), 'subtitles.voltaje_cromo.codigo_mal': ('Código rechazado', 'Code rejected'), 'subtitles.voltaje_cromo.virus': ('Virus chilla', 'Virus shrieks'),
+    'subtitles.voltaje_cromo.virus_golpe': ('Programa recibe un golpe', 'Program is hit'), 'subtitles.voltaje_cromo.virus_muere': ('Programa se borra', 'Program is deleted'),
+    'subtitles.voltaje_cromo.rastreador': ('Rastreador gruñe', 'Tracer growls'), 'subtitles.voltaje_cromo.troyano': ('Troyano se abre', 'Trojan opens'), 'subtitles.voltaje_cromo.daemon': ('Daemon ruge', 'Daemon roars'),
+    'subtitles.voltaje_cromo.daemon_escudo': ('Escudo del Daemon', 'Daemon shield'), 'subtitles.voltaje_cromo.daemon_onda': ('Onda del Daemon', 'Daemon shockwave'),
+    'subtitles.voltaje_cromo.daemon_carga': ('Daemon carga el rayo', 'Daemon charges its beam'), 'subtitles.voltaje_cromo.daemon_rayo': ('Rayo del Daemon', 'Daemon beam'),
 }.items():
     tipo, _, resto = k.partition('.')
     NOMBRES[f'{tipo}.{MOD}.{resto}' if tipo in ('block', 'item', 'entity') else k] = v
@@ -370,6 +430,21 @@ INGLES = {
         'With fame they give you gifts and leave you alone. But the rival gang hears about everything',
         'If you steal, hurt someone or crack a safe, the police come after you: from one to five stars',
         'Hide until they forget about you, or pay the fine from the Phone']),
+    'sillon_inmersion': ('Connecting to the net', [
+        'The Immersion Chair puts you to sleep and takes your mind into the net. It takes two blocks and needs energy',
+        'Right-click it and choose a server. Connecting costs 40,000 FE, and more the better it is. Inside, it uses 150 FE per tick',
+        'Your body stays here, and so do your things: inside you only carry the four programs',
+        'Protect it. If someone hits it, you wake up at once and lose almost everything you stole',
+        "With the data you get out, you upgrade the programs on the chair's screen, or burn it to disks that open with a prize",
+        'With an Immersion Deck you can connect anywhere. But your body is left lying on the ground']),
+    'servidor_red': ('Inside a server', [
+        'A server is a line of rooms hanging in the void. A firewall closes each one until you clear it',
+        'In some you have to finish off the viruses: the Blade cuts, the Pulse shoots and the Jump gets you out of the way',
+        'Others have nodes. Right-click and crack their code: pick a cell from the row, then one from its column, and so on',
+        'With the room clear, the wall falls and you can go on',
+        'The longer you take, the higher the trace. If it reaches 100%%, tracers keep coming after you',
+        'The Daemon waits in the last room. Break its anchors to take down its shield, and then go for it',
+        'Leave through the circle of light and you keep it all, plus a prize. If you fall before that, you only keep a third of the data']),
     'calidades': ('Rare and legendary implants', [
         'All implants are crafted common. There are three qualities, and each one improves their numbers',
         'At a smithing table, combine a Rare Firmware, the implant and a chrome plate: out comes the rare implant',

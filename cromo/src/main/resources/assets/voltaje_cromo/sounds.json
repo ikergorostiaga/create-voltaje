@@ -458,10 +458,216 @@
     ],
     "subtitle": "subtitles.voltaje_cromo.ambiente_ciudad"
   },
+  "inmersion": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:inmersion",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.inmersion"
+  },
+  "desconexion": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:desconexion",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.desconexion"
+  },
+  "expulsado": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:expulsado",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.expulsado"
+  },
+  "pulso": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:pulso",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.pulso"
+  },
+  "salto_paquete": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:salto_paquete",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.salto_paquete"
+  },
+  "parche": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:parche",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.parche"
+  },
+  "muro_cae": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:muro_cae",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.muro_cae"
+  },
+  "laser_red": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:laser_red",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.laser_red"
+  },
+  "rastro": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:rastro",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.rastro"
+  },
+  "codigo_tecla": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:codigo_tecla",
+        "attenuation_distance": 8
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.codigo_tecla"
+  },
+  "codigo_bien": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:codigo_bien",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.codigo_bien"
+  },
+  "codigo_mal": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:codigo_mal",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.codigo_mal"
+  },
+  "virus": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:virus",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.virus"
+  },
+  "virus_golpe": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:virus_golpe",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.virus_golpe"
+  },
+  "virus_muere": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:virus_muere",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.virus_muere"
+  },
+  "rastreador": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:rastreador",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.rastreador"
+  },
+  "troyano": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:troyano",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.troyano"
+  },
+  "daemon": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:daemon",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.daemon"
+  },
+  "daemon_escudo": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:daemon_escudo",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.daemon_escudo"
+  },
+  "daemon_onda": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:daemon_onda",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.daemon_onda"
+  },
+  "daemon_carga": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:daemon_carga",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.daemon_carga"
+  },
+  "daemon_rayo": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:daemon_rayo",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.daemon_rayo"
+  },
   "musica_ciudad": {
     "sounds": [
       {
         "name": "voltaje_cromo:musica_ciudad",
+        "stream": true
+      }
+    ]
+  },
+  "musica_ciber": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:musica_ciber",
         "stream": true
       }
     ]

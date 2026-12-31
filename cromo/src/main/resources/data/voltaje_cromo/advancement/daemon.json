@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:conectado",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:pulso"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.daemon.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.daemon.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

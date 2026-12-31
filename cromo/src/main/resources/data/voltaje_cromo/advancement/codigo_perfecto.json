@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:primer_nodo",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:chip_neural"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.codigo_perfecto.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.codigo_perfecto.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

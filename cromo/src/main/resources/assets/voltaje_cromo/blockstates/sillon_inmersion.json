@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,parte=pies": {
+      "model": "voltaje_cromo:block/sillon_inmersion",
+      "y": 0
+    },
+    "facing=north,parte=cabecera": {
+      "model": "voltaje_cromo:block/sillon_inmersion_casco",
+      "y": 0
+    },
+    "facing=east,parte=pies": {
+      "model": "voltaje_cromo:block/sillon_inmersion",
+      "y": 90
+    },
+    "facing=east,parte=cabecera": {
+      "model": "voltaje_cromo:block/sillon_inmersion_casco",
+      "y": 90
+    },
+    "facing=south,parte=pies": {
+      "model": "voltaje_cromo:block/sillon_inmersion",
+      "y": 180
+    },
+    "facing=south,parte=cabecera": {
+      "model": "voltaje_cromo:block/sillon_inmersion_casco",
+      "y": 180
+    },
+    "facing=west,parte=pies": {
+      "model": "voltaje_cromo:block/sillon_inmersion",
+      "y": 270
+    },
+    "facing=west,parte=cabecera": {
+      "model": "voltaje_cromo:block/sillon_inmersion_casco",
+      "y": 270
+    }
+  }
+}

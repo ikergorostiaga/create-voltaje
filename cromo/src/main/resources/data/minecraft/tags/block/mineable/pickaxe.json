@@ -14,6 +14,16 @@
     "voltaje_cromo:anuncio",
     "voltaje_cromo:maquina_bebidas",
     "voltaje_cromo:cajero",
-    "voltaje_cromo:placa_elevadora"
+    "voltaje_cromo:placa_elevadora",
+    "voltaje_cromo:sillon_inmersion",
+    "voltaje_cromo:red_azul",
+    "voltaje_cromo:red_roja",
+    "voltaje_cromo:red_ambar",
+    "voltaje_cromo:red_morada",
+    "voltaje_cromo:luz_red_azul",
+    "voltaje_cromo:luz_red_roja",
+    "voltaje_cromo:luz_red_ambar",
+    "voltaje_cromo:luz_red_morada",
+    "voltaje_cromo:cubo_datos"
   ]
 }

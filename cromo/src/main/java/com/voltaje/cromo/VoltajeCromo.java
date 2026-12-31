@@ -1,6 +1,10 @@
 package com.voltaje.cromo;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.voltaje.cromo.ciber.CiberBlocks;
+import com.voltaje.cromo.ciber.CiberItems;
+import com.voltaje.cromo.ciber.Programa;
+import com.voltaje.cromo.ciber.ProgramaItem;
 import com.voltaje.cromo.ciudad.AerococheEntity;
 import com.voltaje.cromo.ciudad.CiudadBlocks;
 import com.voltaje.cromo.ciudad.CiudadItems;
@@ -70,6 +74,15 @@ public class VoltajeCromo {
                         for (var b : java.util.List.of(CiudadBlocks.VENTANA_OFICINA, CiudadBlocks.VENTANA_VIVIENDA, CiudadBlocks.VENTANA_NAVE, CiudadBlocks.PANEL, CiudadBlocks.HORMIGON, CiudadBlocks.CHAPA, CiudadBlocks.ACERA,
                                 CiudadBlocks.ASFALTO, CiudadBlocks.REJILLA, CiudadBlocks.ANUNCIO, CiudadBlocks.BEBIDAS, CiudadBlocks.CAJERO, CiudadBlocks.ELEVADOR))
                             output.accept(b.asStack());
+                        // el ciberespacio
+                        output.accept(CiberBlocks.SILLON.asStack());
+                        output.accept(CiberItems.cubiertaLlena());
+                        output.accept(CiberItems.DISCO.asStack());
+                        output.accept(CiberItems.MASCOTA.asStack());
+                        for (Programa q : Programa.values())
+                            output.accept(ProgramaItem.de(q, Programa.NIVELES - 1));
+                        for (var b : CiberBlocks.deCasa())
+                            output.accept(b.asStack());
                     })
                     .build());
 
@@ -79,6 +92,8 @@ public class VoltajeCromo {
         CromoItems.register();
         com.voltaje.cromo.ciudad.CiudadBlocks.register();
         com.voltaje.cromo.ciudad.CiudadItems.register();
+        CiberBlocks.register();
+        CiberItems.register();
         CromoBlockEntities.register();
         CromoRegistro.register(modEventBus);
         modEventBus.addListener(Red::registrar);

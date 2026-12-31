@@ -17,14 +17,14 @@ import net.minecraft.world.level.chunk.ProtoChunk;
  * Dibuja en un chunk y solo en ese: quien construye pinta el edificio entero y aquí se recorta lo que cae fuera. Con {@link #marco} se
  * puede dibujar un local mirando siempre al norte, y él lo gira y lo pone en su sitio.
  */
-final class Pintor {
+public final class Pintor {
 
     private final ChunkAccess chunk;
     private final int x0, z0, x1, z1, abajo, arriba;
     private final it.unimi.dsi.fastutil.longs.LongOpenHashSet conDatos = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
     private final BlockPos.MutableBlockPos aqui = new BlockPos.MutableBlockPos();
 
-    Pintor(ChunkAccess chunk) {
+    public Pintor(ChunkAccess chunk) {
         this.chunk = chunk;
         x0 = chunk.getPos().getMinBlockX();
         z0 = chunk.getPos().getMinBlockZ();
@@ -34,11 +34,11 @@ final class Pintor {
         arriba = chunk.getMaxBuildHeight() - 1;
     }
 
-    boolean toca(int xa, int za, int xb, int zb) {
+    public boolean toca(int xa, int za, int xb, int zb) {
         return xa <= x1 && xb >= x0 && za <= z1 && zb >= z0;
     }
 
-    void b(int x, int y, int z, BlockState st) {
+    public void b(int x, int y, int z, BlockState st) {
         if (x < x0 || x > x1 || z < z0 || z > z1 || y < abajo || y > arriba)
             return;
         LevelChunkSection s = chunk.getSection(chunk.getSectionIndex(y));
@@ -53,7 +53,7 @@ final class Pintor {
         }
     }
 
-    BlockState que(int x, int y, int z) {
+    public BlockState que(int x, int y, int z) {
         return chunk.getBlockState(aqui.set(x, y, z));
     }
 
@@ -74,7 +74,7 @@ final class Pintor {
     }
 
     /** De esquina a esquina, las dos incluidas. */
-    void caja(int xa, int ya, int za, int xb, int yb, int zb, BlockState st) {
+    public void caja(int xa, int ya, int za, int xb, int yb, int zb, BlockState st) {
         int xi = Math.max(xa, x0), xf = Math.min(xb, x1), zi = Math.max(za, z0), zf = Math.min(zb, z1), yi = Math.max(ya, abajo), yf = Math.min(yb, arriba);
         for (int y = yi; y <= yf; y++)
             for (int z = zi; z <= zf; z++)

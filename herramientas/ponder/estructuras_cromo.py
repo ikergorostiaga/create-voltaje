@@ -49,3 +49,18 @@ b[(7, 1, 7)] = ('voltaje_cromo:cajero', {'facing': 'north'})
 b[(8, 1, 7)] = ('voltaje_cromo:maquina_bebidas', {'facing': 'north'})
 b[(6, 4, 7)] = ('voltaje_cromo:anuncio', {'facing': 'north', 'suelo': 'false'}, {'id': 'voltaje_cromo:anuncio', 'Cual': I(7), 'Ancho': I(4), 'Alto': I(2)})
 build('ciudad_neon', 7, b, lado=9)
+
+# el ciberespacio: el sillón con su batería, y una sala con su muro, su nodo y la salida
+red = lambda parte: ('voltaje_cromo:sillon_inmersion', {'facing': 'south', 'parte': parte}, *([{'id': 'voltaje_cromo:sillon_inmersion', 'Energia': I(800000)}] if parte == 'pies' else []))
+build('sillon_inmersion', 4, {(2, 1, 1): red('pies'), (2, 1, 2): red('cabecera'), (3, 1, 2): CABLE, (4, 1, 2): CABLE, (4, 1, 3): bat('north')})
+b = {}
+for x in range(9):
+    for z in range(9):
+        r = max(abs(x - 4), abs(z - 4))
+        b[(x, 0, z)] = ('voltaje_cromo:luz_red_azul', {}) if r == 4 and (x + z) % 4 == 0 else ('voltaje_cromo:red_azul', {})
+for x in range(9):
+    for y in range(1, 5):
+        b[(x, y, 8)] = ('voltaje_cromo:muro_fuego', {}) if 3 <= x <= 5 and y < 4 else ('voltaje_cromo:luz_red_azul', {}) if x in (2, 6) or 3 <= x <= 5 else ('voltaje_cromo:cubo_datos', {})
+b[(7, 1, 5)] = ('voltaje_cromo:nodo_datos', {'boveda': 'false', 'vacio': 'false'})
+b[(2, 1, 6)] = ('voltaje_cromo:salida_red', {})
+build('servidor_red', 5, b, lado=9)

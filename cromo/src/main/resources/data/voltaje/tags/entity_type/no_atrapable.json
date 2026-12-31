@@ -6,6 +6,14 @@
     "voltaje_cromo:cirujano",
     "voltaje_cromo:ciudadano",
     "voltaje_cromo:agente",
-    "voltaje_cromo:aerocoche"
+    "voltaje_cromo:aerocoche",
+    "voltaje_cromo:virus",
+    "voltaje_cromo:rastreador",
+    "voltaje_cromo:centinela",
+    "voltaje_cromo:troyano",
+    "voltaje_cromo:ancla",
+    "voltaje_cromo:daemon",
+    "voltaje_cromo:cuerpo_conectado",
+    "voltaje_cromo:virus_domesticado"
   ]
 }

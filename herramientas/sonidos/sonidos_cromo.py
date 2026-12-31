@@ -390,6 +390,10 @@ if __name__ == '__main__':
     from sonidos_ciudad import CIUDAD
     for nombre, (_, dist) in CIUDAD.items():
         js[nombre] = {'sounds': [{'name': f'voltaje_cromo:{nombre}', 'attenuation_distance': dist}], 'subtitle': f'subtitles.voltaje_cromo.{nombre}'}
-    js['musica_ciudad'] = {'sounds': [{'name': 'voltaje_cromo:musica_ciudad', 'stream': True}]}
+    from sonidos_ciber import CIBER
+    for nombre, (_, dist) in CIBER.items():
+        js[nombre] = {'sounds': [{'name': f'voltaje_cromo:{nombre}', 'attenuation_distance': dist}], 'subtitle': f'subtitles.voltaje_cromo.{nombre}'}
+    for nombre in ('musica_ciudad', 'musica_ciber'):
+        js[nombre] = {'sounds': [{'name': f'voltaje_cromo:{nombre}', 'stream': True}]}
     json.dump(js, open(os.path.join(RAIZ, 'sounds.json'), 'w'), indent=2)
     print('sonidos:', len(js))

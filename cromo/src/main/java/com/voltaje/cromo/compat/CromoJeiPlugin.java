@@ -4,6 +4,9 @@ import java.util.List;
 
 import com.voltaje.cromo.CromoBlocks;
 import com.voltaje.cromo.CromoItems;
+import com.voltaje.cromo.ciber.CiberBlocks;
+import com.voltaje.cromo.ciber.CiberItems;
+import com.voltaje.cromo.ciber.Programa;
 import com.voltaje.cromo.VoltajeCromo;
 import com.voltaje.cromo.ciudad.CiudadBlocks;
 import com.voltaje.cromo.ciudad.CiudadItems;
@@ -72,6 +75,14 @@ public class CromoJeiPlugin implements IModPlugin {
         info(r, CiudadBlocks.ANUNCIO.get(), "En una pared es una pantalla; en el suelo, un holograma. Clic derecho para cambiar de anuncio, y agachado para cambiar el tamaño.");
         info(r, CiudadBlocks.ELEVADOR.get(), "Pon una en cada piso, en la misma vertical. Encima de una: salta para subir a la siguiente y agáchate para bajar.");
         info(r, CiudadBlocks.ASFALTO.get(), "Con la llave de Create le cambias el dibujo: liso, una raya o un paso de cebra.");
+        info(r, CiberBlocks.SILLON.get(), "Ocupa dos bloques y guarda un millón de FE. Clic derecho para elegir servidor y conectarte: cuesta 40.000 FE por nivel, y dentro gasta 150 FE por tick. Tu cuerpo y tus cosas se quedan fuera. Si alguien golpea tu cuerpo o se acaba la energía, vuelves de golpe con la tercera parte de los datos.");
+        info(r, CiberItems.CUBIERTA.get(), "Lo mismo que el Sillón de inmersión, pero en cualquier sitio: clic derecho y a dormir en el suelo. Guarda un millón de FE y se carga en cualquier cargador.");
+        info(r, CiberItems.DISCO.get(), "Clic derecho para leerlo: dentro hay créditos, chips, placas o algo mejor. Se graba con 120 datos en la pantalla del sillón, y también sale al terminar un servidor.");
+        info(r, CiberItems.MASCOTA.get(), "A veces te lo llevas al terminar la Bóveda Negra. Clic derecho para soltarlo: te sigue volando y muerde a los monstruos que te ataquen. Agachado y con la mano vacía, vuelve a su cápsula.");
+        info(r, CiberItems.PROGRAMAS.get(Programa.FILO).get(), "Programa de la red. Clic izquierdo para cortar. No gasta memoria. Se mejora con datos en la pantalla del sillón.");
+        info(r, CiberItems.PROGRAMAS.get(Programa.PULSO).get(), "Programa de la red. Mantén clic derecho para disparar. Cada disparo gasta 7 de memoria, que se recupera sola.");
+        info(r, CiberItems.PROGRAMAS.get(Programa.SALTO).get(), "Programa de la red. Clic derecho para aparecer unos bloques más allá, hacia donde mires. También cruza el vacío.");
+        info(r, CiberItems.PROGRAMAS.get(Programa.PARCHE).get(), "Programa de la red. Clic derecho para curarte. Gasta casi la mitad de la memoria.");
         for (var x : CromoItems.IMPLANTES.entrySet()) {
             Implante i = x.getKey();
             List<ItemStack> l = List.of(ImplanteItem.con(i, Calidad.COMUN), ImplanteItem.con(i, Calidad.RARO), ImplanteItem.con(i, Calidad.LEGENDARIO));

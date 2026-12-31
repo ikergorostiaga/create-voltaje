@@ -4,6 +4,11 @@ import com.voltaje.cromo.ciudad.AerococheItem;
 import com.voltaje.cromo.ciudad.Ciudad;
 import com.voltaje.cromo.ciudad.CiudadItems;
 import com.voltaje.cromo.ciudad.CiudadanoEntity;
+import com.voltaje.cromo.ciber.Ciber;
+import com.voltaje.cromo.client.ciber.AvatarCapa;
+import com.voltaje.cromo.client.ciber.Bichos;
+import com.voltaje.cromo.client.ciber.CiberCliente;
+import com.voltaje.cromo.client.ciber.CieloCiber;
 import com.voltaje.cromo.client.ciudad.AerococheCliente;
 import com.voltaje.cromo.client.ciudad.AerococheRenderer;
 import com.voltaje.cromo.client.ciudad.CieloCiudad;
@@ -66,6 +71,7 @@ public final class CromoClient {
         event.registerEntityRenderer(CromoRegistro.CIUDADANO.get(), c -> new GenteRenderer<>(c, CiudadanoEntity::piel));
         event.registerEntityRenderer(CromoRegistro.AGENTE.get(), c -> new GenteRenderer<>(c, Cromado::piel));
         event.registerEntityRenderer(CromoRegistro.AEROCOCHE.get(), AerococheRenderer::new);
+        Bichos.registrar(event);
     }
 
     @SubscribeEvent
@@ -78,8 +84,10 @@ public final class CromoClient {
     public static void capas(EntityRenderersEvent.AddLayers event) {
         CromoCapa.olvidar();
         for (PlayerSkin.Model piel : event.getSkins())
-            if (event.getSkin(piel) instanceof PlayerRenderer r)
+            if (event.getSkin(piel) instanceof PlayerRenderer r) {
                 r.addLayer(new CromoCapa<>(r, piel == PlayerSkin.Model.SLIM));
+                r.addLayer(new AvatarCapa(r));
+            }
         CamufladoRenderer.crear(event.getContext());
         for (EntityType<?> tipo : new EntityType<?>[] { EntityType.ZOMBIE, EntityType.HUSK, EntityType.DROWNED, EntityType.SKELETON, EntityType.PIGLIN, EntityType.PIGLIN_BRUTE })
             monstruo(event, tipo);
@@ -109,6 +117,8 @@ public final class CromoClient {
         event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("moto"), MotoCliente::dibujar);
         event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("aerocoche"), AerococheCliente::dibujar);
         event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("ciudad"), CiudadCliente::dibujar);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("ciber"), CiberCliente::dibujar);
+        event.registerAboveAll(VoltajeCromo.rl("velo_ciber"), CiberCliente::velo);
     }
 
     @SubscribeEvent
@@ -119,6 +129,7 @@ public final class CromoClient {
     @SubscribeEvent
     public static void cielos(RegisterDimensionSpecialEffectsEvent event) {
         event.register(Ciudad.MUNDO.location(), new CieloCiudad());
+        event.register(Ciber.MUNDO.location(), new CieloCiber());
     }
 
     /** La marca de cada implante, del color de su calidad. */

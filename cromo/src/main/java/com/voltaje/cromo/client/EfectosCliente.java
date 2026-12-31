@@ -62,6 +62,16 @@ public final class EfectosCliente {
                 OndaCliente.nueva(e.position().add(0, 0.9, 0), 4.5f, 12, 1, 0.25f, 0.3f);
                 Temblor.sumar(e.position(), 1.2f, 10, 10);
             }
+            case EfectoPayload.INMERSION -> {
+                if (yo)
+                    com.voltaje.cromo.client.ciber.CiberCliente.dormirse(dato);
+                nube(e, 30, 0.12);
+            }
+            case EfectoPayload.DESCONEXION -> {
+                if (yo)
+                    com.voltaje.cromo.client.ciber.CiberCliente.despertar(dato == 1);
+                nube(e, 30, 0.12);
+            }
             case EfectoPayload.CORTE -> ArmasCliente.corte(e, dato);
             case EfectoPayload.LATIGO -> ArmasCliente.latigazo(e, dato);
             case EfectoPayload.ENGANCHE -> ArmasCliente.enganche(e, dato);

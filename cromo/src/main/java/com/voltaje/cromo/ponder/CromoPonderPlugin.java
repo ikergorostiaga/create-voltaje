@@ -7,6 +7,8 @@ import com.tterrag.registrate.util.entry.ItemProviderEntry;
 import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.voltaje.cromo.CromoBlocks;
 import com.voltaje.cromo.CromoItems;
+import com.voltaje.cromo.ciber.CiberBlocks;
+import com.voltaje.cromo.ciber.CiberItems;
 import com.voltaje.cromo.VoltajeCromo;
 import com.voltaje.cromo.ciudad.CiudadBlocks;
 import com.voltaje.cromo.ciudad.CiudadItems;
@@ -49,6 +51,14 @@ public class CromoPonderPlugin implements PonderPlugin {
         h.forComponents(CiudadItems.AEROCOCHE)
                 .addStoryBoard("aerocoche", CromoPonderScenes::aerocoche)
                 .addStoryBoard("ciudad_neon", CromoPonderScenes::ciudad);
+        h.forComponents(CiberBlocks.SILLON, CiberItems.CUBIERTA)
+                .addStoryBoard("sillon_inmersion", CromoPonderScenes::inmersion)
+                .addStoryBoard("servidor_red", CromoPonderScenes::servidor);
+        List<ItemProviderEntry<?, ?>> programas = new ArrayList<>(CiberItems.PROGRAMAS.values());
+        programas.add(CiberItems.DISCO);
+        h.forComponents(programas)
+                .addStoryBoard("servidor_red", CromoPonderScenes::servidor)
+                .addStoryBoard("sillon_inmersion", CromoPonderScenes::inmersion);
         h.forComponents(implantes)
                 .addStoryBoard("sillon_operaciones", CromoPonderScenes::sillon)
                 .addStoryBoard("vivir_con_cromo", CromoPonderScenes::cuerpo)

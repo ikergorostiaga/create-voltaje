@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_cromo:block/cubo_datos",
+        "y": 0
+      },
+      {
+        "model": "voltaje_cromo:block/cubo_datos",
+        "y": 90
+      },
+      {
+        "model": "voltaje_cromo:block/cubo_datos",
+        "y": 180
+      },
+      {
+        "model": "voltaje_cromo:block/cubo_datos",
+        "y": 270
+      }
+    ]
+  }
+}

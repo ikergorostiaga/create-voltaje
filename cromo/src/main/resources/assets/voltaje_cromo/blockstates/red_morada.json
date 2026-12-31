@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_cromo:block/red_morada_0",
+        "weight": 5
+      },
+      {
+        "model": "voltaje_cromo:block/red_morada_1",
+        "weight": 1
+      },
+      {
+        "model": "voltaje_cromo:block/red_morada_2",
+        "weight": 1
+      },
+      {
+        "model": "voltaje_cromo:block/red_morada_3",
+        "weight": 1
+      }
+    ]
+  }
+}

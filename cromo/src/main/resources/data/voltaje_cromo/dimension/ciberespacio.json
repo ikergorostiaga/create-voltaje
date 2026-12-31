@@ -1,0 +1,10 @@
+{
+  "type": "voltaje_cromo:ciberespacio",
+  "generator": {
+    "type": "voltaje_cromo:ciberespacio",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "voltaje_cromo:ciberespacio"
+    }
+  }
+}

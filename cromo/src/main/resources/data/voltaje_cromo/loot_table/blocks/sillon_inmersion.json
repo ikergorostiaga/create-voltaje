@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "voltaje_cromo:blocks/sillon_inmersion",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cromo:sillon_inmersion"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "voltaje_cromo:sillon_inmersion",
+          "properties": {
+            "parte": "pies"
+          }
+        }
+      ]
+    }
+  ]
+}
