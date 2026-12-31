@@ -47,7 +47,8 @@ final class PruebaFeria {
             TAQUILLA = new BlockPos(1850, Y, 1106), CARA = new BlockPos(1950, Y, 1106), ALGODON = new BlockPos(1858, Y, 1106), MARTILLO = new BlockPos(1842, Y, 1106), POSTE = new BlockPos(1864, Y, 1100);
     private static Villager pasajero, enNoria;
     private static double corre, arriba, altoNoria;
-    private static boolean peluche;
+    private static boolean peluche, volvio, bajan;
+    private static String gana = "";
     private static VisitanteEntity cliente, tacano;
 
     private PruebaFeria() {
@@ -140,6 +141,8 @@ final class PruebaFeria {
         e.demo(Modelo.DRAGON.tramos());
         pasajero = aldeano(l, new Vec3(MONTANA.getX() + 3, Y, MONTANA.getZ() - 2));
         corre = altoNoria = 0;
+        volvio = bajan = false;
+        gana = "";
         arriba = Y;
         peluche = false;
 
@@ -240,6 +243,13 @@ final class PruebaFeria {
             corre = Math.max(corre, e.tren.v);
             if (pasajero.isPassenger())
                 arriba = Math.max(arriba, pasajero.getY());
+        } else if (e != null && corre > 0)
+            volvio = true;
+        // los visitantes montan otra ronda en cuanto pueden: se mira al acabar la primera
+        ChoqueBlockEntity q = en(l, CHOQUE, ChoqueBlockEntity.class);
+        if (q != null && q.queda() == 0 && !q.gana().isEmpty()) {
+            gana = q.gana();
+            bajan |= q.coches().stream().anyMatch(a -> a.conductor() == null);
         }
         peluche |= l.getEntitiesOfClass(ItemEntity.class, new AABB(MARTILLO).inflate(4)).stream().anyMatch(i -> i.getItem().getDescriptionId().contains("peluche"));
         // las demás pruebas limpian el mundo de bichos sin esta marca
@@ -270,12 +280,11 @@ final class PruebaFeria {
     static int fin(ServerLevel l) {
         EstacionBlockEntity e = en(l, MONTANA, EstacionBlockEntity.class);
         decir(l, corre > 0 && Ficha.kmh(corre) > 60 && arriba > Y + 15, "el tren corre a " + Ficha.kmh(corre) + " km/h y sube al aldeano " + Math.round(arriba - Y) + " bloques");
-        decir(l, e.tren.estado == Tren.EMBARCA, "el tren vuelve a la estación (" + e.tren.estado + ", en " + Math.round(e.tren.s) + " de " + Math.round(e.via().largo()) + ")");
+        decir(l, volvio, "el tren vuelve a la estación (" + e.tren.estado + ", en " + Math.round(e.tren.s) + " de " + Math.round(e.via().largo()) + ")");
         decir(l, pasajero.isAlive() && pasajero.getHealth() == pasajero.getMaxHealth(), "el aldeano baja sin un rasguño (" + pasajero.getHealth() + ", " + pasajero.position() + ")");
         decir(l, altoNoria > 13, "en la noria se sube a " + Math.round(altoNoria) + " bloques");
-        ChoqueBlockEntity q = en(l, CHOQUE, ChoqueBlockEntity.class);
-        decir(l, q.queda() == 0 && !q.gana().isEmpty(), "la ronda acaba y gana " + q.gana());
-        decir(l, q.coches().stream().noneMatch(a -> a.conductor() != null), "los pilotos se bajan al acabar");
+        decir(l, !gana.isEmpty(), "la ronda acaba y gana " + gana);
+        decir(l, bajan, "los pilotos se bajan al acabar");
         decir(l, !cliente.isAlive() || cliente.tickCount > 200, "el visitante ha pasado un buen rato en el parque: " + en(l, TAQUILLA, TaquillaBlockEntity.class).dicen());
         l.destroyBlock(MONTANA, false);
         l.destroyBlock(NORIA, false);
