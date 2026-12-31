@@ -93,6 +93,8 @@ public class ConsolaBlock extends HorizontalDirectionalBlock {
             l.setBlockAndUpdate(p, st.setValue(ESTADO, 2));
             luces(l, p, true);
             l.playSound(null, p, InfeccionRegistro.SON_ALARMA.get(), SoundSource.BLOCKS, 3, 1);
+            // sin quitar el aviso de antes, el juego no apunta este
+            l.getBlockTicks().clearArea(new net.minecraft.world.level.levelgen.structure.BoundingBox(p));
             l.scheduleTick(p, st.getBlock(), 60);
             if (j instanceof ServerPlayer s)
                 LogrosInfeccion.dar(s, "consola");

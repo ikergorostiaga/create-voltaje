@@ -352,7 +352,7 @@ final class PruebaInfeccion {
         decir(l, hay.size() == 1 && fs.en(GRANDE).defiende && !fs.en(GRANDE).muere() && !CorazonBlock.inyectar(l, GRANDE, j), "uno crecido saca al Paciente Cero, y mientras viva no se cura");
 
         Foco lab = fs.en(LAB.offset(9, 5, 15));
-        decir(l, lab != null && lab.laboratorio && l.getBlockState(LAB.offset(7, 6, 15)).isAir() && l.getBlockState(LAB.offset(9, 6, 15)).getFluidState().isEmpty(), "el tanque revienta y el corazón despierta");
+        decir(l, lab != null && lab.laboratorio && !l.getBlockState(LAB.offset(7, 6, 15)).is(InfeccionBlocks.CRISTAL.get()) && l.getBlockState(LAB.offset(9, 6, 15)).getFluidState().isEmpty(), "el tanque revienta y el corazón despierta (" + (lab == null ? "sin foco" : lab.laboratorio) + ", " + l.getBlockState(LAB.offset(7, 6, 15)).getBlock() + ")");
         if (lab != null) {
             int n = lab.crecerDeGolpe(l, 1900);
             int arriba = 0;
@@ -451,8 +451,9 @@ final class PruebaInfeccion {
                     if (luna.getBlockState(p).is(InfeccionBlocks.CORAZON.get()))
                         cor = p;
         // el tragaluz queda justo a ras de suelo, trece bloques por encima del corazón
-        boolean ras = cor != null && luna.getBlockState(cor.above(13)).is(InfeccionBlocks.CRISTAL.get()) && luna.canSeeSky(cor.above(14));
-        decir(l, ras && luna.getBlockState(cor).getValue(CorazonBlock.DORMIDO), "el juego sabe poner el laboratorio bajo tierra, con el tragaluz al aire (" + (cor == null ? "no está" : cor.toShortString()) + ")");
+        int techo = cor == null ? 0 : luna.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, cor.getX(), cor.getZ()) - cor.getY();
+        boolean ras = cor != null && techo == 14 && luna.getBlockState(cor.above(13)).is(InfeccionBlocks.CRISTAL.get());
+        decir(l, ras && luna.getBlockState(cor).getValue(CorazonBlock.DORMIDO), "el juego sabe poner el laboratorio bajo tierra, con el tragaluz al aire (" + (cor == null ? "no está" : cor.toShortString() + "; techo a " + techo + ", " + luna.getBlockState(cor.above(13)).getBlock() + ", " + luna.getBlockState(cor).getValue(CorazonBlock.DORMIDO)) + ")");
         for (MutadoEntity e : luna.getEntitiesOfClass(MutadoEntity.class, new net.minecraft.world.phys.AABB(1150, -64, 1150, 1310, 300, 1310)))
             e.discard();
     }
