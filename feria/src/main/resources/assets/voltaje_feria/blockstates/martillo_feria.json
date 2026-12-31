@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "activa=false,facing=south": {
+      "model": "voltaje_feria:block/martillo_feria"
+    },
+    "activa=false,facing=west": {
+      "model": "voltaje_feria:block/martillo_feria",
+      "y": 90
+    },
+    "activa=false,facing=north": {
+      "model": "voltaje_feria:block/martillo_feria",
+      "y": 180
+    },
+    "activa=false,facing=east": {
+      "model": "voltaje_feria:block/martillo_feria",
+      "y": 270
+    },
+    "activa=true,facing=south": {
+      "model": "voltaje_feria:block/martillo_feria_activa"
+    },
+    "activa=true,facing=west": {
+      "model": "voltaje_feria:block/martillo_feria_activa",
+      "y": 90
+    },
+    "activa=true,facing=north": {
+      "model": "voltaje_feria:block/martillo_feria_activa",
+      "y": 180
+    },
+    "activa=true,facing=east": {
+      "model": "voltaje_feria:block/martillo_feria_activa",
+      "y": 270
+    }
+  }
+}

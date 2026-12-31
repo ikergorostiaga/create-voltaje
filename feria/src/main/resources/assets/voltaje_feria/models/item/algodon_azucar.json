@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "voltaje_feria:item/algodon_palo",
+    "layer1": "voltaje_feria:item/algodon_nube"
+  }
+}

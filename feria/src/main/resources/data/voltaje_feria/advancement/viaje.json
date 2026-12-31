@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:montana",
+  "display": {
+    "icon": {
+      "id": "voltaje_feria:tramo_via"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.viaje.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.viaje.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

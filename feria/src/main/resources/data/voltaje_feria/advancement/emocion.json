@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:montana",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.emocion.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.emocion.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

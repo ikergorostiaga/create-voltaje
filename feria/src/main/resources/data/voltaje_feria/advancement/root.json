@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje_feria:peluche_creeper"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "voltaje_feria:textures/block/fe_rayas.png"
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

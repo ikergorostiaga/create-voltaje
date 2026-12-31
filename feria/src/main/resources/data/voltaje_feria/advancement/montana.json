@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_feria:estacion_montana"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.montana.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.montana.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

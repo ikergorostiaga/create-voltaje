@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "O",
+    "N",
+    "N"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:glowstone"
+    },
+    "N": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "voltaje_feria:poste_luces",
+    "count": 6
+  }
+}

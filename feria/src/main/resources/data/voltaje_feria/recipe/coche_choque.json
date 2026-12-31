@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " N ",
+    "KSK",
+    "AMA"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_ingot"
+    },
+    "K": {
+      "item": "minecraft:black_wool"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    }
+  },
+  "result": {
+    "id": "voltaje_feria:coche_choque",
+    "count": 1
+  }
+}

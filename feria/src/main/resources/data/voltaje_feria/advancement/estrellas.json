@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:negocio",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.estrellas.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.estrellas.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

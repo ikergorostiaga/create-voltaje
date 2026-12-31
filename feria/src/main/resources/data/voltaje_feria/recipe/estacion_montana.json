@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GLG",
+    "XPX",
+    "AMA"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    }
+  },
+  "result": {
+    "id": "voltaje_feria:estacion_montana",
+    "count": 1
+  }
+}

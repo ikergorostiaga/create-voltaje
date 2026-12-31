@@ -1,0 +1,1 @@
+{"parent": "minecraft:item/generated", "textures": {"layer0": "voltaje_feria:item/globo", "layer1": "voltaje_feria:item/globo_hilo"}}

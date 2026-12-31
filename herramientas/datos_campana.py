@@ -9,9 +9,9 @@ nombre delante (voltaje_defensa:nodriza); si ese mod no está, no cuenta.
 import json, os
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src', 'voltaje_planeta': 'planeta/src', 'voltaje_infeccion': 'infeccion/src'}
-V, D, E, M, C, K, J, P, I = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:', 'voltaje_planeta:', 'voltaje_infeccion:'
-LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J, 'p': P, 'i': I}
+CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src', 'voltaje_planeta': 'planeta/src', 'voltaje_infeccion': 'infeccion/src', 'voltaje_feria': 'feria/src'}
+V, D, E, M, C, K, J, P, I, F = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:', 'voltaje_planeta:', 'voltaje_infeccion:', 'voltaje_feria:'
+LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J, 'p': P, 'i': I, 'f': F}
 
 
 def nombre(s):
@@ -687,4 +687,38 @@ capitulo('voltaje_infeccion', 'infeccion', 49, 'Paciente Cero', 'i.formula_cura'
       'Llénalo de cura hasta que se le abra el pecho y pégale en el corazón antes de que se cierre. Y otra vez. Y otra.', True),
     m('brazo', 'Con mis propias manos', 'i.brazo_mutante', 16.5, 0, 'cero', [('logro', 'i.brazo_arma', 'Lanza por los aires a tres de un puñetazo')], [('i.cura_concentrada', 1)], 500,
       'Clic derecho lanza el látigo. Agachado, el puñetazo contra el suelo. No es contagioso. Casi seguro.', True),
+])
+
+capitulo('voltaje_feria', 'feria', 41, 'Pasen y vean', 'f.peluche_creeper', 'FF4F6E',
+         'Monta un parque de atracciones: diseña tu montaña rusa, levanta una noria y cobra la entrada a quien venga.', [
+    m('algodon', 'Una nube en un palo', 'f.puesto_algodon', 0, 0, [], [('f.puesto_algodon', 1), ('logro', 'f.algodon', 'Haz un algodón de azúcar')], [('m.sugar', 16)], 60,
+      'Echa azúcar, elige el sabor y coge el algodón cuando esté. Te quita un poco de hambre y te da un subidón.', True),
+    m('campana', '¡Ding!', 'f.martillo_feria', 1.5, -1.5, 'algodon', [('f.martillo_feria', 1), ('logro', 'f.campana', 'Toca la campana')], [('m.emerald', 5)], 100,
+      'El primer clic enciende la luz y el segundo da el golpe. Dale cuando la luz esté arriba del todo y te llevas un peluche.'),
+    m('peluches', 'La colección completa', 'f.peluche_dino', 3, -1.5, 'campana', [('f.peluche_creeper', 1), ('f.peluche_vaca', 1), ('f.peluche_dino', 1), ('f.peluche_pato', 1)], [('m.emerald', 16), ('m.golden_apple', 2)], 300,
+      'Hay cuatro y salen al azar. Se pueden poner en una estantería, y si los aprietas, pitan.'),
+    m('globos', 'Con los pies en el aire', 'f.globo', 1.5, 1.5, 'algodon', [('f.globo', 2)], [('m.slime_ball', 8)], 60,
+      'Uno en cada mano y tírate desde donde quieras: bajas flotando.'),
+    m('noria', 'Desde aquí se ve mi casa', 'f.noria', 1.5, 0, 'algodon', [('f.noria', 1), ('logro', 'f.noria', 'Da una vuelta en la noria')], [('f.poste_luces', 12)], 200,
+      'Se monta sola detrás del cuadro de mandos. Sube cuando pase una cabina por abajo. De noche, con las luces, es cuando más gana.', True),
+    m('luces', 'Que se vea de lejos', 'f.poste_luces', 3, 1.5, 'noria', [('poner', 'f.poste_luces', 12)], [('m.glowstone', 8)], 80,
+      'Apílalos de tres en tres. Las puntas se unen solas con guirnaldas, y con un tinte cambias el color de las bombillas.'),
+    m('choque', 'Perdón, no te había visto', 'f.coche_choque', 3, 0, 'noria', [('poner', 'f.pista_choque', 25), ('f.cabina_choque', 1), ('f.coche_choque', 4), ('logro', 'f.choque', 'Embiste a otro coche')], [('f.pista_choque', 24)], 250,
+      'La cabina va pegada a la pista. Rodea la pista con un borde y empieza una ronda.', True),
+    m('campeon', 'El rey de la pista', 'f.cabina_choque', 4.5, 1.5, 'choque', [('logro', 'f.campeon', 'Gana una ronda con tres conductores o más')], [('m.golden_apple', 2)], 250,
+      'Con Pilotos puesto, los coches vacíos los llevan pilotos de la feria. Embiste de frente y a toda velocidad.'),
+    m('montana', 'Ingeniero de sustos', 'f.estacion_montana', 4.5, 0, 'choque', [('f.estacion_montana', 1), ('f.tramo_via', 32), ('logro', 'f.montana', 'Cierra el circuito de una montaña rusa')], [('f.tramo_via', 48)], 400,
+      'Clic en la Estación y se abre el constructor. Para empezar, monta de golpe uno de los modelos y luego atrévete con el tuyo.', True),
+    m('viaje', 'Manos arriba', 'm.minecart', 6, 0, 'montana', [('logro', 'f.viaje', 'Da una vuelta entera')], [('m.emerald', 8)], 200,
+      'Dale energía, siéntate y agárrate: a los ocho segundos sale.', True),
+    m('boca_abajo', 'El mundo al revés', 'f.tramo_via', 7.5, -1.5, 'viaje', [('logro', 'f.boca_abajo', 'Haz una montaña con dos vueltas boca abajo')], [('f.tramo_via', 48)], 300,
+      'Un looping y un sacacorchos valen. El tren tiene que llegar con velocidad de sobra: ponle una buena bajada antes, o un impulso.'),
+    m('rapido', 'Se me ha volado la gorra', 'm.feather', 7.5, 1.5, 'viaje', [('logro', 'f.rapido', 'Pasa de 90 km/h')], [('m.diamond', 3)], 400,
+      'Mucha altura, o varios impulsos seguidos. El constructor te dice antes de subir a cuánto va a ir.'),
+    m('taquilla', 'Pasen por caja', 'f.taquilla', 7.5, 0, 'viaje', [('f.taquilla', 1), ('logro', 'f.negocio', 'Recoge 50 esmeraldas de golpe')], [('m.emerald_block', 1)], 400,
+      'Ábrela y vendrá gente a las atracciones de alrededor. Si cobras más de lo que vale el parque, se dan la vuelta.', True),
+    m('emocion', 'Con el estómago en la garganta', 'm.blaze_powder', 9, -1.5, ['boca_abajo', 'rapido'], [('logro', 'f.emocion', 'Haz una montaña de 8 de emoción o más')], [('m.netherite_scrap', 2)], 700,
+      'Velocidad, altura, caídas sin peso y vueltas, todo suma. Lo que resta es que apriete demasiado.', True),
+    m('estrellas', 'Cuatro estrellas', 'm.nether_star', 9, 0, ['taquilla', 'emocion'], [('logro', 'f.estrellas', 'Consigue un parque de cuatro estrellas')], [('m.nether_star', 1), ('m.emerald_block', 4)], 1200,
+      'Hacen falta atracciones distintas y emocionantes, luces bonitas y gente que se vaya contenta.', True),
 ])

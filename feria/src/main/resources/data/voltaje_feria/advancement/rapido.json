@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:viaje",
+  "display": {
+    "icon": {
+      "id": "minecraft:feather"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.rapido.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.rapido.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

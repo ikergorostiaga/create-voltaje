@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "voltaje_feria:block/peluche_creeper"
+    },
+    "facing=west": {
+      "model": "voltaje_feria:block/peluche_creeper",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "voltaje_feria:block/peluche_creeper",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "voltaje_feria:block/peluche_creeper",
+      "y": 270
+    }
+  }
+}

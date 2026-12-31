@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "punta=false": {
+      "model": "voltaje_feria:block/poste_luces"
+    },
+    "punta=true": {
+      "model": "voltaje_feria:block/poste_luces_punta"
+    }
+  }
+}

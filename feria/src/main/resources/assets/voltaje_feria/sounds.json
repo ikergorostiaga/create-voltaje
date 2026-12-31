@@ -1,0 +1,165 @@
+{
+  "rail": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:rail",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.rail"
+  },
+  "cadena": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:cadena",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.cadena"
+  },
+  "viento": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:viento",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.viento"
+  },
+  "impulso": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:impulso",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.impulso"
+  },
+  "salida": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:salida",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.salida"
+  },
+  "llegada": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:llegada",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.llegada"
+  },
+  "pitido": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:pitido",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.pitido"
+  },
+  "grito": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:grito",
+        "attenuation_distance": 56
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.grito"
+  },
+  "pieza": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:pieza",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.pieza"
+  },
+  "quita": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:quita",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.quita"
+  },
+  "fanfarria": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:fanfarria",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.fanfarria"
+  },
+  "organillo": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:organillo",
+        "attenuation_distance": 48,
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.organillo"
+  },
+  "choque": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:choque",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.choque"
+  },
+  "bocina": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:bocina",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.bocina"
+  },
+  "caja": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:caja",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.caja"
+  },
+  "mazo": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:mazo",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.mazo"
+  },
+  "campana": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:campana",
+        "attenuation_distance": 56
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.campana"
+  },
+  "peluche": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:peluche",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.peluche"
+  }
+}

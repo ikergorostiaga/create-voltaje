@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " D ",
+    "DSD",
+    " H "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:red_dye"
+    },
+    "S": {
+      "item": "minecraft:slime_ball"
+    },
+    "H": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "voltaje_feria:globo",
+    "count": 3,
+    "components": {
+      "voltaje_feria:color": 14
+    }
+  }
+}

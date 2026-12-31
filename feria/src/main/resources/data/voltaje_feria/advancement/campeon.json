@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:choque",
+  "display": {
+    "icon": {
+      "id": "voltaje_feria:cabina_choque"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.campeon.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.campeon.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -61,8 +61,8 @@ public class FeriaPonderScenes {
     public static void montana(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.title("montana", "Tu propia montaña rusa");
-        scene.configureBasePlate(0, 0, 25);
-        scene.scaleSceneView(0.36f);
+        scene.configureBasePlate(16, 0, 25);
+        scene.scaleSceneView(0.26f);
         scene.setSceneOffsetY(-1);
         scene.world().showSection(util.select().layer(0), Direction.UP);
         scene.idle(5);

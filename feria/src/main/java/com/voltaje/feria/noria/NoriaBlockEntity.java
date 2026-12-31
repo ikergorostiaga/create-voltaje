@@ -39,7 +39,7 @@ public class NoriaBlockEntity extends AparatoBlockEntity implements Atraccion {
     private boolean quiero = true, cabe = true;
     /** Lo que ha girado la rueda, en radianes, y a cuánto va. */
     public double angulo = 0, anguloAntes = 0, giro = 0;
-    private int mira = 0;
+    private int mira = 0, musica = 0;
     private CabinaEntity[] cabinas = new CabinaEntity[0];
 
     public NoriaBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -145,8 +145,12 @@ public class NoriaBlockEntity extends AparatoBlockEntity implements Atraccion {
         }
         boolean va = quiero && cabe && gastar(GASTO);
         girar(va);
-        if (va && ticks % 160 == 0)
+        if (!va)
+            musica = 0;
+        else if (--musica <= 0) {      // el vals dura 17,3 segundos: vuelve a empezar cuando acaba
+            musica = 346;
             l.playSound(null, worldPosition, FeriaRegistro.SON_ORGANILLO.get(), SoundSource.RECORDS, 1.4f, 1);
+        }
         return va;
     }
 

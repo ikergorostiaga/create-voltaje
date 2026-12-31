@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_feria:coche_choque"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.choque.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.choque.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

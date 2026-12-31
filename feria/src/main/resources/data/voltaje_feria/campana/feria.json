@@ -1,0 +1,460 @@
+{
+ "orden": 41,
+ "titulo": "Pasen y vean",
+ "texto": "Monta un parque de atracciones: diseña tu montaña rusa, levanta una noria y cobra la entrada a quien venga.",
+ "icono": "voltaje_feria:peluche_creeper",
+ "color": "FF4F6E",
+ "misiones": [
+  {
+   "id": "algodon",
+   "titulo": "Una nube en un palo",
+   "texto": "Echa azúcar, elige el sabor y coge el algodón cuando esté. Te quita un poco de hambre y te da un subidón.",
+   "icono": "voltaje_feria:puesto_algodon",
+   "x": 0,
+   "y": 0,
+   "requiere": [],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:puesto_algodon",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:algodon",
+     "texto": "Haz un algodón de azúcar"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:sugar",
+     "cantidad": 16
+    }
+   ],
+   "xp": 60,
+   "grande": true
+  },
+  {
+   "id": "campana",
+   "titulo": "¡Ding!",
+   "texto": "El primer clic enciende la luz y el segundo da el golpe. Dale cuando la luz esté arriba del todo y te llevas un peluche.",
+   "icono": "voltaje_feria:martillo_feria",
+   "x": 1.5,
+   "y": -1.5,
+   "requiere": [
+    "algodon"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:martillo_feria",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:campana",
+     "texto": "Toca la campana"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 5
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "peluches",
+   "titulo": "La colección completa",
+   "texto": "Hay cuatro y salen al azar. Se pueden poner en una estantería, y si los aprietas, pitan.",
+   "icono": "voltaje_feria:peluche_dino",
+   "x": 3,
+   "y": -1.5,
+   "requiere": [
+    "campana"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:peluche_creeper",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:peluche_vaca",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:peluche_dino",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:peluche_pato",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "globos",
+   "titulo": "Con los pies en el aire",
+   "texto": "Uno en cada mano y tírate desde donde quieras: bajas flotando.",
+   "icono": "voltaje_feria:globo",
+   "x": 1.5,
+   "y": 1.5,
+   "requiere": [
+    "algodon"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:globo",
+     "cantidad": 2
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:slime_ball",
+     "cantidad": 8
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "noria",
+   "titulo": "Desde aquí se ve mi casa",
+   "texto": "Se monta sola detrás del cuadro de mandos. Sube cuando pase una cabina por abajo. De noche, con las luces, es cuando más gana.",
+   "icono": "voltaje_feria:noria",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "algodon"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:noria",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:noria",
+     "texto": "Da una vuelta en la noria"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_feria:poste_luces",
+     "cantidad": 12
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "luces",
+   "titulo": "Que se vea de lejos",
+   "texto": "Apílalos de tres en tres. Las puntas se unen solas con guirnaldas, y con un tinte cambias el color de las bombillas.",
+   "icono": "voltaje_feria:poste_luces",
+   "x": 3,
+   "y": 1.5,
+   "requiere": [
+    "noria"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_feria:poste_luces",
+     "cantidad": 12
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:glowstone",
+     "cantidad": 8
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "choque",
+   "titulo": "Perdón, no te había visto",
+   "texto": "La cabina va pegada a la pista. Rodea la pista con un borde y empieza una ronda.",
+   "icono": "voltaje_feria:coche_choque",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "noria"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_feria:pista_choque",
+     "cantidad": 25
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:cabina_choque",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:coche_choque",
+     "cantidad": 4
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:choque",
+     "texto": "Embiste a otro coche"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_feria:pista_choque",
+     "cantidad": 24
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "campeon",
+   "titulo": "El rey de la pista",
+   "texto": "Con Pilotos puesto, los coches vacíos los llevan pilotos de la feria. Embiste de frente y a toda velocidad.",
+   "icono": "voltaje_feria:cabina_choque",
+   "x": 4.5,
+   "y": 1.5,
+   "requiere": [
+    "choque"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:campeon",
+     "texto": "Gana una ronda con tres conductores o más"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 250
+  },
+  {
+   "id": "montana",
+   "titulo": "Ingeniero de sustos",
+   "texto": "Clic en la Estación y se abre el constructor. Para empezar, monta de golpe uno de los modelos y luego atrévete con el tuyo.",
+   "icono": "voltaje_feria:estacion_montana",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "choque"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:estacion_montana",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:tramo_via",
+     "cantidad": 32
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:montana",
+     "texto": "Cierra el circuito de una montaña rusa"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_feria:tramo_via",
+     "cantidad": 48
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "viaje",
+   "titulo": "Manos arriba",
+   "texto": "Dale energía, siéntate y agárrate: a los ocho segundos sale.",
+   "icono": "minecraft:minecart",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "montana"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:viaje",
+     "texto": "Da una vuelta entera"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "boca_abajo",
+   "titulo": "El mundo al revés",
+   "texto": "Un looping y un sacacorchos valen. El tren tiene que llegar con velocidad de sobra: ponle una buena bajada antes, o un impulso.",
+   "icono": "voltaje_feria:tramo_via",
+   "x": 7.5,
+   "y": -1.5,
+   "requiere": [
+    "viaje"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:boca_abajo",
+     "texto": "Haz una montaña con dos vueltas boca abajo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_feria:tramo_via",
+     "cantidad": 48
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "rapido",
+   "titulo": "Se me ha volado la gorra",
+   "texto": "Mucha altura, o varios impulsos seguidos. El constructor te dice antes de subir a cuánto va a ir.",
+   "icono": "minecraft:feather",
+   "x": 7.5,
+   "y": 1.5,
+   "requiere": [
+    "viaje"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:rapido",
+     "texto": "Pasa de 90 km/h"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 3
+    }
+   ],
+   "xp": 400
+  },
+  {
+   "id": "taquilla",
+   "titulo": "Pasen por caja",
+   "texto": "Ábrela y vendrá gente a las atracciones de alrededor. Si cobras más de lo que vale el parque, se dan la vuelta.",
+   "icono": "voltaje_feria:taquilla",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "viaje"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:taquilla",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:negocio",
+     "texto": "Recoge 50 esmeraldas de golpe"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald_block",
+     "cantidad": 1
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "emocion",
+   "titulo": "Con el estómago en la garganta",
+   "texto": "Velocidad, altura, caídas sin peso y vueltas, todo suma. Lo que resta es que apriete demasiado.",
+   "icono": "minecraft:blaze_powder",
+   "x": 9,
+   "y": -1.5,
+   "requiere": [
+    "boca_abajo",
+    "rapido"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:emocion",
+     "texto": "Haz una montaña de 8 de emoción o más"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_scrap",
+     "cantidad": 2
+    }
+   ],
+   "xp": 700,
+   "grande": true
+  },
+  {
+   "id": "estrellas",
+   "titulo": "Cuatro estrellas",
+   "texto": "Hacen falta atracciones distintas y emocionantes, luces bonitas y gente que se vaya contenta.",
+   "icono": "minecraft:nether_star",
+   "x": 9,
+   "y": 0,
+   "requiere": [
+    "taquilla",
+    "emocion"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:estrellas",
+     "texto": "Consigue un parque de cuatro estrellas"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:nether_star",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:emerald_block",
+     "cantidad": 4
+    }
+   ],
+   "xp": 1200,
+   "grande": true
+  }
+ ]
+}
