@@ -313,5 +313,157 @@
       }
     ],
     "subtitle": "subtitles.voltaje_cromo.moto_turbo"
+  },
+  "aerocoche": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:aerocoche",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.aerocoche"
+  },
+  "aerocoche_motor": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:aerocoche_motor",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.aerocoche_motor"
+  },
+  "puerta_coche": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:puerta_coche",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.puerta_coche"
+  },
+  "claxon": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:claxon",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.claxon"
+  },
+  "sirena": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:sirena",
+        "attenuation_distance": 72
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.sirena"
+  },
+  "buscado": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:buscado",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.buscado"
+  },
+  "alarma": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:alarma",
+        "attenuation_distance": 56
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.alarma"
+  },
+  "cajero": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:cajero",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.cajero"
+  },
+  "lata": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:lata",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.lata"
+  },
+  "forzar_caja": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:forzar_caja",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.forzar_caja"
+  },
+  "abrir_caja": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:abrir_caja",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.abrir_caja"
+  },
+  "elevador": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:elevador",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.elevador"
+  },
+  "encargo": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:encargo",
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.encargo"
+  },
+  "encargo_hecho": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:encargo_hecho",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.encargo_hecho"
+  },
+  "emboscada": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:emboscada",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.emboscada"
+  },
+  "ambiente_ciudad": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:ambiente_ciudad",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cromo.ambiente_ciudad"
+  },
+  "musica_ciudad": {
+    "sounds": [
+      {
+        "name": "voltaje_cromo:musica_ciudad",
+        "stream": true
+      }
+    ]
   }
 }

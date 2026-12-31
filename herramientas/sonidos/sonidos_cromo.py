@@ -386,5 +386,10 @@ if __name__ == '__main__':
         if len(sys.argv) < 2 or nombre in sys.argv[1:]:
             s.guardar_ogg(nombre, f())
         js[nombre] = {'sounds': [{'name': f'voltaje_cromo:{nombre}', 'attenuation_distance': dist}], 'subtitle': f'subtitles.voltaje_cromo.{nombre}'}
+    # los de la ciudad los escribe sonidos_ciudad.py; aquí solo se apuntan
+    from sonidos_ciudad import CIUDAD
+    for nombre, (_, dist) in CIUDAD.items():
+        js[nombre] = {'sounds': [{'name': f'voltaje_cromo:{nombre}', 'attenuation_distance': dist}], 'subtitle': f'subtitles.voltaje_cromo.{nombre}'}
+    js['musica_ciudad'] = {'sounds': [{'name': 'voltaje_cromo:musica_ciudad', 'stream': True}]}
     json.dump(js, open(os.path.join(RAIZ, 'sounds.json'), 'w'), indent=2)
-    print('sonidos:', len(LISTA))
+    print('sonidos:', len(js))
