@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BMB",
+    "CPC",
+    "BXB"
+  ],
+  "key": {
+    "B": {
+      "item": "voltaje_espacio:lingote_bismuto"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    },
+    "C": {
+      "item": "voltaje_espacio:casco_ciudad"
+    },
+    "P": {
+      "item": "create:rope_pulley"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:cabrestante",
+    "count": 1
+  }
+}

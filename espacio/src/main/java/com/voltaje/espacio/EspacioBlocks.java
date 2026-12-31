@@ -13,6 +13,13 @@ import com.voltaje.espacio.europa.FumarolaBlock;
 import com.voltaje.espacio.europa.GeiserBlock;
 import com.voltaje.espacio.europa.GeneradorHidrotermalBlockEntity;
 import com.voltaje.espacio.europa.PlantaAbisalBlock;
+import com.voltaje.espacio.venus.AlgaAereaBlock;
+import com.voltaje.espacio.venus.CabrestanteBlockEntity;
+import com.voltaje.espacio.venus.CondensadorBlockEntity;
+import com.voltaje.espacio.venus.CorazonCiudadBlockEntity;
+import com.voltaje.espacio.venus.RocaCuarteadaBlock;
+import com.voltaje.espacio.venus.VejigaBlock;
+import com.voltaje.espacio.venus.VejigaItem;
 import com.voltaje.espacio.gigante.GiganteBlock;
 import com.voltaje.espacio.gigante.Plantas;
 import com.voltaje.espacio.gravedad.GeneradorGravedadBlockEntity;
@@ -123,6 +130,60 @@ public class EspacioBlocks {
             .properties(p -> roca(p, MapColor.COLOR_GRAY, 5.5f, 12).lightLevel(st -> 3)).item().build().register();
     public static final BlockEntry<Block> MENA_DIAMANTE = piedra("mena_diamante_asteroide", MapColor.COLOR_GRAY, 3.5f, 5);
     public static final BlockEntry<Block> MENA_ORO = piedra("mena_oro_asteroide", MapColor.COLOR_GRAY, 3, 4);
+
+    // ---------------------------------------------------------------- Venus: el suelo, las ciudades y los jardines de las nubes
+
+    public static final BlockEntry<Block> ROCA_VENUSIANA = piedra("roca_venusiana", MapColor.TERRACOTTA_ORANGE, 1.6f, 6);
+    public static final BlockEntry<Block> POLVO_VENUSIANO = polvo("polvo_venusiano", MapColor.COLOR_ORANGE);
+    /** La de las orillas de los ríos de lava: quema. */
+    public static final BlockEntry<RocaCuarteadaBlock> ROCA_CUARTEADA = VoltajeEspacio.REGISTRATE
+            .block("roca_cuarteada", RocaCuarteadaBlock::new)
+            .properties(p -> roca(p, MapColor.NETHER, 1.4f, 6).sound(SoundType.BASALT).lightLevel(st -> 7)).item().build().register();
+    /** La "nieve" de los montes de Venus, que es de metal. */
+    public static final BlockEntry<Block> ESCARCHA_METALICA = VoltajeEspacio.REGISTRATE
+            .block("escarcha_metalica", Block::new)
+            .properties(p -> p.mapColor(MapColor.METAL).strength(0.8f).sound(SoundType.NETHERITE_BLOCK).lightLevel(st -> 3)).item().build().register();
+    public static final BlockEntry<Block> LADRILLOS_VENUSIANOS = piedra("ladrillos_venusianos", MapColor.TERRACOTTA_ORANGE, 1.8f, 7);
+    public static final BlockEntry<StairBlock> ESCALERAS_VENUSIANAS = VoltajeEspacio.REGISTRATE
+            .block("escaleras_ladrillos_venusianos", p -> new StairBlock(LADRILLOS_VENUSIANOS.getDefaultState(), p))
+            .properties(p -> roca(p, MapColor.TERRACOTTA_ORANGE, 1.8f, 7)).item().build().register();
+    public static final BlockEntry<SlabBlock> LOSA_VENUSIANA = VoltajeEspacio.REGISTRATE
+            .block("losa_ladrillos_venusianos", SlabBlock::new)
+            .properties(p -> roca(p, MapColor.TERRACOTTA_ORANGE, 1.8f, 7)).item().build().register();
+    public static final BlockEntry<Block> MENA_BISMUTO = piedra("mena_bismuto", MapColor.TERRACOTTA_ORANGE, 3.5f, 5);
+    public static final BlockEntry<AmethystClusterBlock> DRUSA_BISMUTO = VoltajeEspacio.REGISTRATE
+            .block("drusa_bismuto", p -> new AmethystClusterBlock(9, 3, p))
+            .properties(p -> p.mapColor(MapColor.COLOR_MAGENTA).strength(1.5f).sound(SoundType.AMETHYST_CLUSTER).lightLevel(st -> 8).noOcclusion().forceSolidOn()
+                    .pushReaction(PushReaction.DESTROY).requiresCorrectToolForDrops())
+            .item().build().register();
+    public static final BlockEntry<Block> BLOQUE_BISMUTO = metal("bloque_bismuto", MapColor.COLOR_MAGENTA, 0);
+    public static final BlockEntry<Block> CASCO_CIUDAD = metal("casco_ciudad", MapColor.SNOW, 0);
+    public static final BlockEntry<Block> SUELO_CIUDAD = metal("suelo_ciudad", MapColor.GOLD, 0);
+    public static final BlockEntry<Block> LUZ_CIUDAD = metal("luz_ciudad", MapColor.GOLD, 15);
+    public static final BlockEntry<TransparentBlock> CRISTAL_DORADO = VoltajeEspacio.REGISTRATE
+            .block("cristal_dorado", TransparentBlock::new)
+            .properties(p -> p.mapColor(MapColor.NONE).strength(2, 12).sound(SoundType.GLASS).noOcclusion()
+                    .isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false))
+            .item().build().register();
+    public static final BlockEntry<Block> LONA_GLOBO = VoltajeEspacio.REGISTRATE
+            .block("lona_globo", Block::new)
+            .properties(p -> p.mapColor(MapColor.SNOW).strength(0.8f).sound(SoundType.WOOL)).item().build().register();
+    public static final BlockEntry<VejigaBlock> VEJIGA = VoltajeEspacio.REGISTRATE
+            .block("vejiga", VejigaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_PINK).strength(0.4f).sound(SoundType.SLIME_BLOCK).lightLevel(st -> 7).noOcclusion()
+                    .isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false).isRedstoneConductor((st, l, pos) -> false))
+            .item(VejigaItem::new).build().register();
+    public static final BlockEntry<AlgaAereaBlock> ALGA_AEREA = VoltajeEspacio.REGISTRATE
+            .block("alga_aerea", AlgaAereaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_GREEN).instabreak().noCollission().noOcclusion().sound(SoundType.WET_GRASS)
+                    .lightLevel(st -> st.getValue(AlgaAereaBlock.PUNTA) ? 10 : 2).pushReaction(PushReaction.DESTROY))
+            .item().build().register();
+    public static final BlockEntry<AparatoBlock<CabrestanteBlockEntity>> CABRESTANTE = aparato("cabrestante", CabrestanteBlockEntity.class,
+            () -> EspacioBlockEntities.CABRESTANTE.get(), 7);
+    public static final BlockEntry<AparatoBlock<CorazonCiudadBlockEntity>> CORAZON_CIUDAD = aparato("corazon_ciudad", CorazonCiudadBlockEntity.class,
+            () -> EspacioBlockEntities.CORAZON_CIUDAD.get(), 15);
+    public static final BlockEntry<AparatoBlock<CondensadorBlockEntity>> CONDENSADOR = aparato("condensador_nubes", CondensadorBlockEntity.class,
+            () -> EspacioBlockEntities.CONDENSADOR.get(), 8);
 
     // ---------------------------------------------------------------- minerales
 

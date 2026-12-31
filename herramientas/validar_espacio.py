@@ -86,7 +86,7 @@ def modelo(ref, donde):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {'puerto_acoplamiento': 4, 'escaleras_ladrillos_lunares': 40, 'losa_ladrillos_lunares': 3, 'cristal_helio': 6, 'bandera': 4, 'generador_oxigeno': 2, 'generador_gravedad': 2, 'generador_helio': 2, 'huerto_espacial': 2,
+ESTADOS = {'alga_aerea': 2, 'drusa_bismuto': 12, 'escaleras_ladrillos_venusianos': 40, 'losa_ladrillos_venusianos': 3, 'puerto_acoplamiento': 4, 'escaleras_ladrillos_lunares': 40, 'losa_ladrillos_lunares': 3, 'cristal_helio': 6, 'bandera': 4, 'generador_oxigeno': 2, 'generador_gravedad': 2, 'generador_helio': 2, 'huerto_espacial': 2,
            'escaleras_ladrillos_marcianos': 40, 'losa_ladrillos_marcianos': 3, 'torre_carga': 16, 'baliza_sonar': 6, 'escaleras_ladrillos_europeos': 40,
            'losa_ladrillos_europeos': 3, 'generador_hidrotermal': 2}
 for n in sorted(bloques):
@@ -113,7 +113,7 @@ for n in re.findall(r'parte\("([a-z0-9_]+)"', de('EspacioPartials.java')):
 for p in set(re.findall(r'"(textures/[a-z0-9_/]+\.png)"', todo)) | {f'textures/luz/{n}.png' for n in re.findall(r'(?:Luz\.textura|= de|, de|cuadro)\((?:m, )?"([a-z]+)"', todo)}:
     if not os.path.exists(os.path.join(A, p)):
         err(f'falta {p} (la nombra el código)')
-for n in ('espacial_layer_1', 'espacial_layer_2', 'espacial_blindado_layer_1', 'espacial_blindado_layer_2'):
+for n in ('espacial_layer_1', 'espacial_layer_2', 'espacial_blindado_layer_1', 'espacial_blindado_layer_2', 'espacial_termico_layer_1', 'espacial_termico_layer_2'):
     if not os.path.exists(os.path.join(A, 'textures', 'models', 'armor', n + '.png')):
         err(f'falta la textura del traje {n}')
 for p in glob.glob(os.path.join(A, 'particles', '*.json')):
@@ -163,12 +163,12 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     if '/campana/' in f.replace(os.sep, '/'):
         continue  # las misiones nombran logros y otras misiones: las revisa /voltaje_campana revisar
     for n in re.findall(rf'"#?{MOD}:([a-z0-9_/]+)"', txt):
-        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'oxigeno', 'gasolina', 'propulsores', 'blindado', 'textures', 'suelo_europa', 'suelo_asteroides', 'suelo'} and not n.startswith('textures'):
+        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'oxigeno', 'gasolina', 'propulsores', 'blindado', 'textures', 'suelo_europa', 'suelo_venus', 'termico', 'pista', 'suelo_asteroides', 'suelo'} and not n.startswith('textures'):
             err(f'{rel} nombra {MOD}:{n}, que no existe')
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-NATURALES = {'hierro_meteorico', 'hielo_cometa', 'mena_platino', 'mena_iridio', 'mena_diamante_asteroide', 'mena_oro_asteroide', 'platino_bruto', 'iridio_bruto', 'corazon_leviatan', 'escama_abisal', 'escarcha_europea', 'esencia_luminosa', 'fumarola', 'geiser', 'mena_cristal_abisal', 'nodulo_metalico', 'roca_fumarola', 'sedimento_abisal',
+NATURALES = {'alga_aerea', 'azufre', 'caparazon_escoria', 'corazon_magma', 'drusa_bismuto', 'escarcha_metalica', 'mena_bismuto', 'plancton_nubes', 'polvo_venusiano', 'roca_cuarteada', 'vejiga', 'hierro_meteorico', 'hielo_cometa', 'mena_platino', 'mena_iridio', 'mena_diamante_asteroide', 'mena_oro_asteroide', 'platino_bruto', 'iridio_bruto', 'corazon_leviatan', 'escama_abisal', 'escarcha_europea', 'esencia_luminosa', 'fumarola', 'geiser', 'mena_cristal_abisal', 'nodulo_metalico', 'roca_fumarola', 'sedimento_abisal',
               'tridente_leviatan', 'resina_alienigena', 'bioluz', 'huevo_alienigena', 'capullo_real', 'corazon_reina', 'gelatina_lunar', 'quitina', 'regolito', 'regolito_oscuro', 'hielo_lunar', 'mena_titanio', 'mena_hierro_lunar', 'mena_litio_lunar', 'roca_helio', 'cristal_helio', 'roca_meteorito', 'helio3', 'arena_marciana', 'arena_marciana_oscura',
              'roca_marciana_clara', 'hielo_seco', 'mena_hematites', 'mena_wolframio', 'mena_olivino', 'wolframio_bruto', 'olivino'}
 for n in sorted((bloques | objetos) - con_receta - NATURALES):

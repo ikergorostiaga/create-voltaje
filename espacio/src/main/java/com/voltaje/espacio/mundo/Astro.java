@@ -9,6 +9,7 @@ import com.voltaje.espacio.luna.Luna;
 import com.voltaje.espacio.marte.Marte;
 import com.voltaje.espacio.marte.TormentaMarciana;
 import com.voltaje.espacio.orbita.Orbita;
+import com.voltaje.espacio.venus.Venus;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -21,7 +22,8 @@ public enum Astro implements Ambiente.Mundo {
     MARTE("Marte", Marte.MUNDO, false, 0.38, 0.45f, 15_000),
     ORBITA("la órbita", Orbita.MUNDO, false, 0, 1.25f, 2_500),
     EUROPA("Europa", Europa.MUNDO, false, 0.13, 0.12f, 20_000),
-    ASTEROIDES("el cinturón de asteroides", Asteroides.MUNDO, false, 0, 0.35f, 12_000);
+    ASTEROIDES("el cinturón de asteroides", Asteroides.MUNDO, false, 0, 0.35f, 12_000),
+    VENUS("Venus", Venus.MUNDO, false, 0.9, 1.9f, 18_000);
 
     public final String nombre;
     public final ResourceKey<Level> mundo;
@@ -89,9 +91,9 @@ public enum Astro implements Ambiente.Mundo {
         return this == ASTEROIDES;
     }
 
-    /** En la Luna no hay. En Marte el aire es tan fino que apenas empuja, menos en una tormenta. */
+    /** En la Luna no hay. En Venus no para nunca. En Marte el aire es tan fino que apenas empuja, menos en una tormenta. */
     @Override
     public float viento(Level level) {
-        return this == MARTE ? 0.35f + 1.9f * TormentaMarciana.fuerza(level) : 0;
+        return this == VENUS ? 3 : this == MARTE ? 0.35f + 1.9f * TormentaMarciana.fuerza(level) : 0;
     }
 }

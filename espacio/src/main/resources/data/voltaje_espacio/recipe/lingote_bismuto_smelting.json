@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "voltaje_espacio:cristal_bismuto"
+  },
+  "result": {
+    "id": "voltaje_espacio:lingote_bismuto"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

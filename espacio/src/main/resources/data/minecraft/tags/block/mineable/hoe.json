@@ -6,6 +6,9 @@
     "voltaje_espacio:capullo_real",
     "voltaje_espacio:gusano_tubo",
     "voltaje_espacio:coral_luminoso",
-    "voltaje_espacio:alga_luminosa"
+    "voltaje_espacio:alga_luminosa",
+    "voltaje_espacio:alga_aerea",
+    "voltaje_espacio:vejiga",
+    "voltaje_espacio:lona_globo"
   ]
 }

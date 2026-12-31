@@ -1,0 +1,66 @@
+{
+  "type": "voltaje_espacio:venus",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "voltaje_espacio:venus",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "voltaje_espacio:llanuras_venusianas",
+          "parameters": {
+            "temperature": [
+              -2,
+              0.5
+            ],
+            "humidity": [
+              -2,
+              0.5
+            ],
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:tierras_altas_venusianas",
+          "parameters": {
+            "temperature": [
+              0.5,
+              2
+            ],
+            "humidity": [
+              -2,
+              0.5
+            ],
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "voltaje_espacio:volcanes_venusianos",
+          "parameters": {
+            "temperature": [
+              -2,
+              2
+            ],
+            "humidity": [
+              0.5,
+              2
+            ],
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        }
+      ]
+    }
+  }
+}

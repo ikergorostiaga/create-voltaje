@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "voltaje_espacio:ladrillos_venusianos"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:losa_ladrillos_venusianos",
+    "count": 6
+  }
+}

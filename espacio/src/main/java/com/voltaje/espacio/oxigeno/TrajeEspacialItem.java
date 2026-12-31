@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.europa.Presion;
+import com.voltaje.espacio.venus.Calor;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.propulsores.Propulsores;
 import com.voltaje.item.ObjetoConEnergia;
@@ -46,7 +47,7 @@ public class TrajeEspacialItem extends ArmorItem {
 
     @Override
     public String getDescriptionId(ItemStack s) {
-        return super.getDescriptionId(s) + (blindado(s) ? "_blindado" : "");
+        return super.getDescriptionId(s) + (Calor.termico(s) ? "_termico" : blindado(s) ? "_blindado" : "");
     }
 
     @Override
@@ -70,7 +71,7 @@ public class TrajeEspacialItem extends ArmorItem {
     @Override
     @Nullable
     public ResourceLocation getArmorTexture(ItemStack s, Entity quien, EquipmentSlot hueco, ArmorMaterial.Layer capa, boolean dentro) {
-        return blindado(s) ? VoltajeEspacio.rl("textures/models/armor/espacial_blindado_layer_" + (dentro ? 2 : 1) + ".png") : super.getArmorTexture(s, quien, hueco, capa, dentro);
+        return Calor.termico(s) ? VoltajeEspacio.rl("textures/models/armor/espacial_termico_layer_" + (dentro ? 2 : 1) + ".png") : blindado(s) ? VoltajeEspacio.rl("textures/models/armor/espacial_blindado_layer_" + (dentro ? 2 : 1) + ".png") : super.getArmorTexture(s, quien, hueco, capa, dentro);
     }
 
     // ------------------------------------------------------------------ la barra y la ayuda
@@ -98,9 +99,11 @@ public class TrajeEspacialItem extends ArmorItem {
             t.add(Component.literal("Propulsores: " + ObjetoConEnergia.energia(s) + " / " + Propulsores.CAPACIDAD + " FE").withStyle(ChatFormatting.GOLD));
         if (blindado(s))
             t.add(Component.literal("Blindado con wolframio: protege como la netherita").withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (Calor.termico(s))
+            t.add(Component.literal("Placas térmicas: con las cuatro piezas aguantas diez minutos en el suelo de Venus").withStyle(ChatFormatting.GOLD));
         if (Presion.visor(s))
             t.add(Component.literal("Visor abisal: ves debajo del agua y aguantas cualquier presión").withStyle(ChatFormatting.AQUA));
-        t.add(Component.literal("Con las cuatro piezas respiras en la Luna, en Marte, en Europa y debajo del agua").withStyle(ChatFormatting.GRAY));
+        t.add(Component.literal("Con las cuatro piezas respiras en la Luna, en Marte, en Venus, en Europa y debajo del agua").withStyle(ChatFormatting.GRAY));
         if (!blindado(s))
             t.add(Component.literal("Se blinda en una mesa de herrería con olivino y wolframio").withStyle(ChatFormatting.DARK_GRAY));
         if (mochila())

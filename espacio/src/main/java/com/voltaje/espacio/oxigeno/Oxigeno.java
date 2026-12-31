@@ -8,6 +8,7 @@ import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.europa.BatiscafoEntity;
 import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.rover.RoverEntity;
+import com.voltaje.espacio.venus.GondolaEntity;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -49,7 +50,7 @@ public final class Oxigeno {
 
     /** Si ahí donde tiene la cabeza le hace falta el aire del traje. */
     public static boolean loNecesita(LivingEntity v) {
-        if (v.getRootVehicle() instanceof CoheteLunarEntity || v.getRootVehicle() instanceof RoverEntity r && r.conAire() || v.getRootVehicle() instanceof BatiscafoEntity b && b.conAire()
+        if (v.getRootVehicle() instanceof CoheteLunarEntity || v.getRootVehicle() instanceof GondolaEntity || v.getRootVehicle() instanceof RoverEntity r && r.conAire() || v.getRootVehicle() instanceof BatiscafoEntity b && b.conAire()
                 || v.getRootVehicle() instanceof NaveMineraEntity n && n.conAire())
             return false;
         return !hayAire(v.level(), v.getEyePosition()) || v.isEyeInFluid(FluidTags.WATER);

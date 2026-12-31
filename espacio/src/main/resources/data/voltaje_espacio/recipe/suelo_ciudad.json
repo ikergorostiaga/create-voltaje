@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NAN",
+    "A A",
+    "NAN"
+  ],
+  "key": {
+    "A": {
+      "item": "create:iron_sheet"
+    },
+    "N": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:suelo_ciudad",
+    "count": 12
+  }
+}

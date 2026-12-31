@@ -516,7 +516,121 @@ def portal_cerrar():
     return fundido(np.tanh(x), 0.002, 0.3)
 
 
-LISTA = {'despegue': (despegue, 96), 'motor_cohete': (motor_cohete, 80), 'aterrizaje': (aterrizaje, 48), 'cuenta_cohete': (cuenta_cohete, 32), 'aire': (aire, 16), 'poco_aire': (poco_aire, 16),
+# ---------------------------------------------------------------- Venus
+def gondola():
+    """La góndola bajando, en bucle: el motor eléctrico, el cable que vibra y un clac cada vez que pasa un tramo."""
+    def f(t):
+        n = len(t)
+        x = np.sin(2 * np.pi * 88 * t + 0.8 * np.sin(2 * np.pi * 44 * t)) * 0.42 + np.sin(2 * np.pi * 264 * t + 1.4 * np.sin(2 * np.pi * 3 * t)) * 0.1 + paso_bajo(ruido(n), 14) * 0.5
+        x += np.sin(2 * np.pi * 612 * t + 2 * np.sin(2 * np.pi * 6 * t)) * 0.03
+        for k in range(12):
+            u = t - (0.25 + k * 0.5)
+            x += (u > 0) * (np.sin(2 * np.pi * 190 * u) * np.exp(-np.clip(u, 0, 9) * 40) * 0.5 + np.sin(2 * np.pi * 1430 * u) * np.exp(-np.clip(u, 0, 9) * 60) * 0.16)
+        return np.tanh(x)
+    return en_bucle(f, 4)
+
+
+def quemador():
+    """La llamarada del globo: un chorro de gas ronco que se corta."""
+    t = t_(1.5)
+    n = len(t)
+    e = np.minimum(1, t * 14) * np.clip((1.35 - t) * 3, 0, 1)
+    return fundido(np.tanh((marron(n) * 1.3 + paso_bajo(ruido(n), 4) * 0.9 + paso_alto(ruido(n), 7) * 0.12) * (1 + 0.25 * np.sin(2 * np.pi * 17 * t)) * e + np.sin(2 * np.pi * 900 * t) * np.exp(-t * 60) * 0.4), 0.004, 0.2)
+
+
+def condensador():
+    """Cuatro ventiladores y, de vez en cuando, una gota."""
+    def f(t):
+        n = len(t)
+        x = paso_bajo(ruido(n), 9) * 0.55 * (1 + 0.35 * np.sin(2 * np.pi * 14 * t)) + np.sin(2 * np.pi * 112 * t) * 0.2 + np.sin(2 * np.pi * 113.5 * t) * 0.2
+        for c, g in ((0.6, 900), (1.7, 1240), (2.3, 1050), (3.4, 780)):
+            u = t - c
+            x += (u > 0) * np.sin(2 * np.pi * np.cumsum(g * (1 + 1.4 * np.exp(-np.clip(u, 0, 9) * 34))) / SR) * np.exp(-np.clip(u, 0, 9) * 24) * 0.4
+        return np.tanh(x)
+    return en_bucle(f, 4)
+
+
+def cangrejo():
+    """Pinzas de piedra que chocan, y un siseo de brasas."""
+    t = t_(0.9)
+    n = len(t)
+    return fundido(np.tanh(chasquidos(t, (0.02, 0.13, 0.2, 0.42, 0.49), 420, 0.022, 0.5) * 1.1 + paso_alto(ruido(n), 6) * 0.13 * np.sin(np.pi * np.clip(t / 0.9, 0, 1)) + marron(n) * 0.3 * np.exp(-t * 5)), 0.002, 0.15)
+
+
+def manta():
+    """Un canto agudo y dulce, de tres notas que se enlazan, con eco de cielo abierto."""
+    t = t_(3.6)
+    e = np.minimum(1, t * 4) * np.clip((2.3 - t) / 0.9, 0, 1)
+    tono = 392 + 131 * np.clip((t - 0.5) * 3, 0, 1) - 78 * np.clip((t - 1.3) * 2.4, 0, 1) + 6 * np.sin(2 * np.pi * 5.2 * t)
+    fase = 2 * np.pi * np.cumsum(tono) / SR
+    x = np.sin(fase + 0.7 * np.sin(fase * 0.5)) * 0.6 + np.sin(fase * 2 + 0.5 * np.sin(fase)) * 0.18 + np.sin(fase * 1.5) * 0.12 + paso_bajo(ruido(len(t)), 40) * 0.25
+    return fundido(np.tanh(lejos(x * e, 0.33, 6, 5) * 0.9), 0.03, 0.8)
+
+
+def coloso():
+    """El rugido del coloso: una montaña que arrastra piedras y un horno abierto por dentro."""
+    t = t_(4.2)
+    n = len(t)
+    e = np.minimum(1, t * 3) * np.clip((3.4 - t) / 1.7, 0, 1) ** 1.2
+    baja = 1.15 - 0.2 * np.clip(t, 0, 3)
+    x = np.zeros(n)
+    for f, a in ((38, 0.9), (57.3, 0.7), (76.8, 0.45), (153, 0.2)):
+        fase = 2 * np.pi * np.cumsum(f * baja * (1 + 0.03 * np.sin(2 * np.pi * 9 * t + f))) / SR
+        x += np.sin(fase + 3 * np.sin(fase * 0.5) * (0.55 + 0.45 * np.sin(2 * np.pi * 17 * t))) * a
+    grava = (s.rng.uniform(0, 1, n) > 0.995) * ruido(n) * 3
+    x += marron(n) * 1.4 + np.convolve(grava, np.exp(-np.arange(700) / 150), mode='same') * 0.6
+    return fundido(np.tanh(lejos(np.tanh(x * 1.6) * e, 0.36, 4, 12)), 0.01, 0.8)
+
+
+def coloso_golpe():
+    """Los dos puños contra el suelo: el golpe, el suelo que se raja y los cascotes que caen."""
+    t = t_(3)
+    n = len(t)
+    x = np.sin(2 * np.pi * (30 * t + 5 * (1 - np.exp(-t * 11)))) * np.exp(-t * 2.4) * 1.3 + ruido(n) * np.exp(-t * 20) * 0.9 + marron(n) * 1.7 * np.exp(-t * 2.2)
+    raja = (s.rng.uniform(0, 1, n) > 0.994 + 0.0055 * np.clip(t / 2.4, 0, 1)) * ruido(n) * 2.6
+    x += np.convolve(raja, np.exp(-np.arange(500) / 90), mode='same') * np.exp(-t * 1.1) * 0.7
+    return fundido(np.tanh(x * 1.2), 0.001, 0.7)
+
+
+def coloso_lanza():
+    """Arranca la piedra del suelo y la suelta: un crujido y un zumbido que se va."""
+    t = t_(2)
+    n = len(t)
+    cruje = (s.rng.uniform(0, 1, n) > 0.993) * ruido(n) * 2.4 * (t < 0.7)
+    x = np.convolve(cruje, np.exp(-np.arange(500) / 100), mode='same') + marron(n) * 0.9 * np.clip(1 - t / 0.9, 0, 1)
+    u = np.clip(t - 0.8, 0, 9)
+    x += (t > 0.8) * (paso_bajo(ruido(n), 7) * 1.6 * np.sin(np.pi * np.clip(u / 0.9, 0, 1)) + np.sin(2 * np.pi * np.cumsum(130 - 70 * np.clip(u, 0, 1)) / SR) * 0.4 * np.exp(-u * 3))
+    return fundido(np.tanh(x), 0.004, 0.3)
+
+
+def viento_venus():
+    """El viento de Venus, en bucle: aire tan espeso que ruge como un mar, con el horno de abajo zumbando."""
+    def f(t):
+        n = len(t)
+        racha = 0.7 + 0.2 * np.sin(2 * np.pi * t / 8) + 0.1 * np.sin(2 * np.pi * t / 8 * 3 + 2)
+        x = marron(n) * 1.5 * racha + paso_bajo(ruido(n), 20) * 0.9 * racha
+        x += np.sin(2 * np.pi * 43 * t + 1.5 * np.sin(2 * np.pi * t / 4)) * 0.22 + np.sin(2 * np.pi * 64.5 * t + 2 * np.sin(2 * np.pi * t / 8)) * 0.14
+        aire_ = paso_bajo(ruido(n), 80); aire_ = aire_ / (np.abs(aire_).max() + 1e-9)
+        for base, vaga, v, a in ((148, 30, 1, 0.2), (221, 40, 2, 0.12)):
+            x += np.sin(2 * np.pi * np.cumsum((base + vaga * np.sin(2 * np.pi * t / 8 * v)) * (1 + 0.04 * aire_)) / SR) * a * np.clip(np.sin(2 * np.pi * t / 8 * v + base) * 0.7 + 0.3, 0, 1)
+        return np.tanh(x * 0.9)
+    return en_bucle(f, 8, 1.5)
+
+
+def trueno_venus():
+    """Un trueno dentro de las nubes: largo, sordo, que rueda varias veces."""
+    t = t_(5.5)
+    n = len(t)
+    x = ruido(n) * np.exp(-t * 30) * 0.5
+    for c, a, k in ((0, 1.3, 2.2), (0.55, 0.9, 1.8), (1.4, 0.8, 1.3), (2.5, 0.5, 1.1)):
+        u = np.clip(t - c, 0, 9)
+        x += (t >= c) * np.minimum(1, u * 14) * np.exp(-u * k) * a * (marron(n) * 1.5 + np.sin(2 * np.pi * (33 * u + 2 * (1 - np.exp(-u * 5)))) * 0.5)
+    return fundido(np.tanh(x), 0.002, 1.2)
+
+
+LISTA = {'gondola': (gondola, 32), 'quemador': (quemador, 40), 'condensador': (condensador, 16), 'cangrejo': (cangrejo, 16), 'manta': (manta, 64), 'coloso': (coloso, 96), 'coloso_golpe': (coloso_golpe, 80),
+         'coloso_lanza': (coloso_lanza, 64), 'viento_venus': (viento_venus, 16), 'trueno_venus': (trueno_venus, 128),
+         'despegue': (despegue, 96), 'motor_cohete': (motor_cohete, 80), 'aterrizaje': (aterrizaje, 48), 'cuenta_cohete': (cuenta_cohete, 32), 'aire': (aire, 16), 'poco_aire': (poco_aire, 16),
          'gravedad': (gravedad, 16), 'helio': (helio, 16), 'meteorito': (meteorito, 24), 'compuerta': (compuerta, 20), 'propulsor': (propulsor, 20), 'rover': (rover, 32),
          'viento_marte': (viento_marte, 16), 'selenita': (selenita, 16), 'selenita_dano': (selenita_dano, 16), 'reina_rugido': (reina_rugido, 64), 'escupir': (escupir, 20),
          'rayo_gravedad': (rayo_gravedad, 16), 'lanzar_gravedad': (lanzar_gravedad, 32),

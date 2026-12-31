@@ -1,5 +1,7 @@
 {
   "values": [
-    "voltaje_espacio:presion"
+    "voltaje_espacio:presion",
+    "voltaje_espacio:calor_venus",
+    "voltaje_espacio:acido_venus"
   ]
 }

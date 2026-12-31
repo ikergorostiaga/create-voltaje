@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GGG",
+    "GNG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "N": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:cristal_dorado",
+    "count": 8
+  }
+}

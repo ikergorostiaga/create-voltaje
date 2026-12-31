@@ -3,6 +3,8 @@
     "voltaje_espacio:base_lunar",
     "voltaje_espacio:colonia_marciana",
     "voltaje_espacio:base_europa",
-    "voltaje_espacio:pecio_minero"
+    "voltaje_espacio:pecio_minero",
+    "voltaje_espacio:trono_coloso",
+    "voltaje_espacio:sonda_perdida"
   ]
 }

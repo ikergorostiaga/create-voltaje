@@ -1,0 +1,11 @@
+{
+  "values": [
+    "voltaje_espacio:roca_venusiana",
+    "voltaje_espacio:polvo_venusiano",
+    "voltaje_espacio:roca_cuarteada",
+    "voltaje_espacio:mena_bismuto",
+    "voltaje_espacio:escarcha_metalica",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt"
+  ]
+}

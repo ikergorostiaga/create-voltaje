@@ -6,9 +6,15 @@
   "overrides": [
     {
       "predicate": {
-        "voltaje_espacio:blindado": 1
+        "voltaje_espacio:blindado": 0.4
       },
       "model": "voltaje_espacio:item/casco_espacial_blindado"
+    },
+    {
+      "predicate": {
+        "voltaje_espacio:blindado": 0.9
+      },
+      "model": "voltaje_espacio:item/casco_espacial_termico"
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_espacio:venus",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:placa_termica"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.traje_termico.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.traje_termico.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_espacio:placa_termica"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

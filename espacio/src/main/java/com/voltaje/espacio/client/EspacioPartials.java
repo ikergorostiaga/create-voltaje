@@ -93,6 +93,19 @@ public class EspacioPartials {
     public static final PartialModel DRON_MINERO = parte("dron_minero");
     public static final PartialModel DRON_MINERO_BROCA = parte("dron_minero_broca");
 
+    /** Lo de Venus. La góndola y la cesta tienen el suelo en (8, -8, 8); los gajos de la lona, su boca. Lo que gira, por (8, 8, 8). */
+    public static final PartialModel GONDOLA = parte("gondola");
+    public static final PartialModel GONDOLA_CRISTAL = parte("gondola_cristal");
+    public static final PartialModel GLOBO_CESTA = parte("globo_cesta");
+    public static final PartialModel GLOBO_GAJO = parte("globo_gajo");
+    public static final PartialModel GLOBO_GAJO_2 = parte("globo_gajo_2");
+    public static final PartialModel CABRESTANTE_TORRE = parte("cabrestante_torre");
+    public static final PartialModel CABRESTANTE_TAMBOR = parte("cabrestante_tambor");
+    public static final PartialModel CABRESTANTE_POLEA = parte("cabrestante_polea");
+    public static final PartialModel CORAZON_NUCLEO = parte("corazon_nucleo");
+    public static final PartialModel CORAZON_ARO = parte("corazon_aro");
+    public static final PartialModel CONDENSADOR_ASPA = parte("condensador_aspa");
+
     private static PartialModel parte(String nombre) {
         return PartialModel.of(VoltajeEspacio.rl("block/" + nombre));
     }

@@ -1,0 +1,57 @@
+{
+  "has_precipitation": false,
+  "temperature": 2.0,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 13135914,
+    "sky_color": 15911032,
+    "water_color": 12099648,
+    "water_fog_color": 5917200
+  },
+  "carvers": {
+    "air": [
+      "voltaje_espacio:tubo_lava"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "voltaje_espacio:columnas_venus"
+    ],
+    [],
+    [
+      "voltaje_espacio:mena_bismuto",
+      "voltaje_espacio:mena_bismuto_alta"
+    ],
+    [],
+    [
+      "voltaje_espacio:drusas_hondas"
+    ],
+    [
+      "voltaje_espacio:jardin_flotante"
+    ],
+    []
+  ],
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "voltaje_espacio:cangrejo_escoria",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "creature_spawn_probability": 0.0
+}

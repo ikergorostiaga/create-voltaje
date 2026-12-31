@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "LQL",
+    "SAS"
+  ],
+  "key": {
+    "L": {
+      "item": "voltaje_espacio:lona_globo"
+    },
+    "Q": {
+      "item": "minecraft:campfire"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "A": {
+      "item": "minecraft:barrel"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:globo_venusiano",
+    "count": 1
+  }
+}

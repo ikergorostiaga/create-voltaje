@@ -1,0 +1,28 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "voltaje_espacio:mena_bismuto"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "voltaje_espacio:cristal_bismuto",
+      "count": 5
+    },
+    {
+      "chance": 0.5,
+      "id": "voltaje_espacio:cristal_bismuto",
+      "count": 2
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "id": "voltaje_espacio:roca_venusiana"
+    }
+  ]
+}

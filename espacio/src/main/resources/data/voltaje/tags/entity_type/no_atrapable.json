@@ -2,6 +2,9 @@
   "values": [
     "voltaje_espacio:leviatan",
     "voltaje_espacio:batiscafo",
-    "voltaje_espacio:nave_minera"
+    "voltaje_espacio:nave_minera",
+    "voltaje_espacio:coloso",
+    "voltaje_espacio:gondola",
+    "voltaje_espacio:globo_venusiano"
   ]
 }

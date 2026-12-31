@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:venus",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:cabrestante"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.gondola.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.gondola.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:random_boolean_selector",
+  "config": {
+    "feature_true": {
+      "feature": "voltaje_espacio:drusa_suelo",
+      "placement": []
+    },
+    "feature_false": {
+      "feature": "voltaje_espacio:drusa_techo",
+      "placement": []
+    }
+  }
+}

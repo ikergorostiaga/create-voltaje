@@ -13,6 +13,8 @@ import com.voltaje.espacio.orbita.Orbita;
 import com.voltaje.espacio.oxigeno.TrajeEspacialItem;
 import com.voltaje.espacio.ponder.EspacioPonderPlugin;
 import com.voltaje.espacio.propulsores.Propulsores;
+import com.voltaje.espacio.venus.Calor;
+import com.voltaje.espacio.venus.Venus;
 
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.model.HumanoidModel;
@@ -58,7 +60,7 @@ public final class EspacioClient {
             // el icono de las piezas blindadas
             event.enqueueWork(() -> {
                 for (var i : List.of(EspacioItems.CASCO, EspacioItems.PECHERA, EspacioItems.PANTALONES, EspacioItems.BOTAS))
-                    ItemProperties.register(i.get(), VoltajeEspacio.rl("blindado"), (s, nivel, quien, semilla) -> TrajeEspacialItem.blindado(s) ? 1 : 0);
+                    ItemProperties.register(i.get(), VoltajeEspacio.rl("blindado"), (s, nivel, quien, semilla) -> Calor.termico(s) ? 1 : TrajeEspacialItem.blindado(s) ? 0.5f : 0);
             });
         }
 
@@ -80,6 +82,13 @@ public final class EspacioClient {
             event.registerEntityRenderer(EspacioRegistro.MEDUSA.get(), MedusaRenderer::new);
             event.registerEntityRenderer(EspacioRegistro.RAPE.get(), c -> new BichoRenderer<>(c, new RapeModel(c.bakeLayer(RapeModel.CAPA)), 0.6f, "rape_abisal"));
             event.registerEntityRenderer(EspacioRegistro.LEVIATAN.get(), LeviatanRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.GONDOLA.get(), GondolaRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.GLOBO.get(), GloboRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.CANGREJO.get(), c -> new BichoRenderer<>(c, new CangrejoModel(c.bakeLayer(CangrejoModel.CAPA)), 0.6f, "cangrejo_escoria"));
+            event.registerEntityRenderer(EspacioRegistro.MANTA.get(), MantaRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.COLOSO.get(), ColosoRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.PEDRUSCO.get(), PedruscoRenderer::new);
+            event.registerEntityRenderer(EspacioRegistro.COLONO.get(), ColonoRenderer::new);
         }
 
         @SubscribeEvent
@@ -93,6 +102,9 @@ public final class EspacioClient {
             event.registerLayerDefinition(LeviatanRenderer.CABEZA, MallasEuropa::cabeza);
             event.registerLayerDefinition(LeviatanRenderer.CUERPO, MallasEuropa::cuerpo);
             event.registerLayerDefinition(LeviatanRenderer.COLA, MallasEuropa::cola);
+            event.registerLayerDefinition(CangrejoModel.CAPA, MallasVenus::cangrejo);
+            event.registerLayerDefinition(MantaModel.CAPA, MallasVenus::manta);
+            event.registerLayerDefinition(ColosoModel.CAPA, MallasVenus::coloso);
         }
 
         @SubscribeEvent
@@ -102,6 +114,7 @@ public final class EspacioClient {
             event.register(Orbita.MUNDO.location(), new CieloOrbital());
             event.register(Europa.MUNDO.location(), new CieloEuropa());
             event.register(Asteroides.MUNDO.location(), new CieloAsteroides());
+            event.register(Venus.MUNDO.location(), new CieloVenus());
         }
 
         @SubscribeEvent
@@ -123,6 +136,7 @@ public final class EspacioClient {
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("rover"), RoverCliente::dibujar);
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("batiscafo"), BatiscafoCliente::dibujar);
             event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("nave_minera"), NaveMineraCliente::dibujar);
+            event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeEspacio.rl("venus"), VenusCliente::dibujar);
         }
 
         /** Puesto, el traje se dibuja con su modelo 3D (menos los pantalones). */

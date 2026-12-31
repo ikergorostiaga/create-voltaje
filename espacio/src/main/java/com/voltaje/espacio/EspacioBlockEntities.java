@@ -1,5 +1,8 @@
 package com.voltaje.espacio;
 
+import com.voltaje.espacio.venus.CabrestanteBlockEntity;
+import com.voltaje.espacio.venus.CondensadorBlockEntity;
+import com.voltaje.espacio.venus.CorazonCiudadBlockEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.voltaje.espacio.alien.CapulloBlockEntity;
 import com.voltaje.espacio.bandera.BanderaBlockEntity;
@@ -85,6 +88,24 @@ public class EspacioBlockEntities {
             .blockEntity("portal_estelar", PortalEstelarBlockEntity::new)
             .validBlocks(EspacioBlocks.PORTAL)
             .renderer(() -> com.voltaje.espacio.client.PortalRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<CabrestanteBlockEntity> CABRESTANTE = VoltajeEspacio.REGISTRATE
+            .blockEntity("cabrestante", CabrestanteBlockEntity::new)
+            .validBlocks(EspacioBlocks.CABRESTANTE)
+            .renderer(() -> com.voltaje.espacio.client.CabrestanteRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<CorazonCiudadBlockEntity> CORAZON_CIUDAD = VoltajeEspacio.REGISTRATE
+            .blockEntity("corazon_ciudad", CorazonCiudadBlockEntity::new)
+            .validBlocks(EspacioBlocks.CORAZON_CIUDAD)
+            .renderer(() -> com.voltaje.espacio.client.CorazonCiudadRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<CondensadorBlockEntity> CONDENSADOR = VoltajeEspacio.REGISTRATE
+            .blockEntity("condensador_nubes", CondensadorBlockEntity::new)
+            .validBlocks(EspacioBlocks.CONDENSADOR)
+            .renderer(() -> com.voltaje.espacio.client.CondensadorRenderer::new)
             .register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

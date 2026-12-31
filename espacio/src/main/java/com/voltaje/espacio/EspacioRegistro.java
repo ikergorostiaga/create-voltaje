@@ -38,6 +38,15 @@ import com.voltaje.espacio.luna.SueloLunar;
 import com.voltaje.espacio.marte.SueloMarciano;
 import com.voltaje.espacio.propulsores.Propulsores;
 import com.voltaje.espacio.rover.RoverEntity;
+import com.voltaje.espacio.venus.CangrejoEntity;
+import com.voltaje.espacio.venus.ColonoEntity;
+import com.voltaje.espacio.venus.ColosoEntity;
+import com.voltaje.espacio.venus.GloboEntity;
+import com.voltaje.espacio.venus.GondolaEntity;
+import com.voltaje.espacio.venus.JardinFeature;
+import com.voltaje.espacio.venus.MantaEntity;
+import com.voltaje.espacio.venus.PedruscoEntity;
+import com.voltaje.espacio.venus.SueloVenus;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleType;
@@ -88,6 +97,7 @@ public class EspacioRegistro {
         TERRENOS.register("suelo_marciano", () -> SueloMarciano.MAPA);
         TERRENOS.register("suelo_europa", () -> SueloEuropa.MAPA);
         TERRENOS.register("suelo_asteroides", () -> SueloAsteroides.MAPA);
+        TERRENOS.register("suelo_venus", () -> SueloVenus.MAPA);
     }
 
     // ---------------------------------------------------------------- componentes, armadura y partículas
@@ -109,6 +119,9 @@ public class EspacioRegistro {
 
     /** Si el casco lleva montado el visor abisal. */
     public static final Supplier<DataComponentType<Boolean>> VISOR = COMPONENTES.registerComponentType("visor",
+            b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
+    /** Si una pieza del traje lleva placas térmicas, para el suelo de Venus. */
+    public static final Supplier<DataComponentType<Boolean>> TERMICO = COMPONENTES.registerComponentType("termico",
             b -> b.persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL));
     /** Lo que le falta al casco de un batiscafo guardado, de 0 (entero) a 100. */
     public static final Supplier<DataComponentType<Integer>> CASCO_ROTO = COMPONENTES.registerComponentType("casco_roto",
@@ -221,6 +234,27 @@ public class EspacioRegistro {
     public static final DeferredHolder<EntityType<?>, EntityType<DronMineroEntity>> DRON_MINERO = ENTIDADES.register("dron_minero",
             () -> EntityType.Builder.<DronMineroEntity>of(DronMineroEntity::new, MobCategory.MONSTER).sized(0.95f, 0.95f).eyeHeight(0.5f).clientTrackingRange(10).updateInterval(2).fireImmune().build("dron_minero"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<GondolaEntity>> GONDOLA = ENTIDADES.register("gondola",
+            () -> EntityType.Builder.<GondolaEntity>of(GondolaEntity::new, MobCategory.MISC).sized(2.6f, 2.9f).clientTrackingRange(20).updateInterval(1).fireImmune().noSave().build("gondola"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<GloboEntity>> GLOBO = ENTIDADES.register("globo_venusiano",
+            () -> EntityType.Builder.<GloboEntity>of(GloboEntity::new, MobCategory.MISC).sized(2.4f, 2.4f).clientTrackingRange(16).updateInterval(2).fireImmune().build("globo_venusiano"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CangrejoEntity>> CANGREJO = ENTIDADES.register("cangrejo_escoria",
+            () -> EntityType.Builder.<CangrejoEntity>of(CangrejoEntity::new, MobCategory.MONSTER).sized(1.15f, 0.95f).eyeHeight(0.6f).clientTrackingRange(8).fireImmune().build("cangrejo_escoria"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<MantaEntity>> MANTA = ENTIDADES.register("manta_nubes",
+            () -> EntityType.Builder.<MantaEntity>of(MantaEntity::new, MobCategory.CREATURE).sized(2.6f, 0.9f).eyeHeight(0.5f).clientTrackingRange(12).updateInterval(2).build("manta_nubes"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ColosoEntity>> COLOSO = ENTIDADES.register("coloso",
+            () -> EntityType.Builder.<ColosoEntity>of(ColosoEntity::new, MobCategory.MONSTER).sized(3.4f, 6.8f).eyeHeight(5.9f).clientTrackingRange(14).fireImmune().build("coloso"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PedruscoEntity>> PEDRUSCO = ENTIDADES.register("pedrusco",
+            () -> EntityType.Builder.<PedruscoEntity>of(PedruscoEntity::new, MobCategory.MISC).sized(1.1f, 1.1f).clientTrackingRange(10).updateInterval(1).fireImmune().build("pedrusco"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<ColonoEntity>> COLONO = ENTIDADES.register("colono_venus",
+            () -> EntityType.Builder.<ColonoEntity>of(ColonoEntity::new, MobCategory.MISC).sized(0.6f, 1.95f).eyeHeight(1.62f).clientTrackingRange(10).build("colono_venus"));
+
     // ---------------------------------------------------------------- sonidos
 
     public static final Supplier<SoundEvent> SON_DESPEGUE = sonido("despegue");
@@ -265,6 +299,17 @@ public class EspacioRegistro {
     public static final Supplier<SoundEvent> SON_PORTAL_PASAR = sonido("portal_pasar");
     public static final Supplier<SoundEvent> SON_PORTAL_CERRAR = sonido("portal_cerrar");
 
+    public static final Supplier<SoundEvent> SON_GONDOLA = sonido("gondola");
+    public static final Supplier<SoundEvent> SON_QUEMADOR = sonido("quemador");
+    public static final Supplier<SoundEvent> SON_CONDENSADOR = sonido("condensador");
+    public static final Supplier<SoundEvent> SON_CANGREJO = sonido("cangrejo");
+    public static final Supplier<SoundEvent> SON_MANTA = sonido("manta");
+    public static final Supplier<SoundEvent> SON_COLOSO = sonido("coloso");
+    public static final Supplier<SoundEvent> SON_COLOSO_GOLPE = sonido("coloso_golpe");
+    public static final Supplier<SoundEvent> SON_COLOSO_LANZA = sonido("coloso_lanza");
+    public static final Supplier<SoundEvent> SON_VIENTO_VENUS = sonido("viento_venus");
+    public static final Supplier<SoundEvent> SON_TRUENO_VENUS = sonido("trueno_venus");
+
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre, () -> SoundEvent.createVariableRangeEvent(VoltajeEspacio.rl(nombre)));
     }
@@ -288,6 +333,10 @@ public class EspacioRegistro {
             e.put(RAPE.get(), RapeEntity.atributos().build());
             e.put(LEVIATAN.get(), LeviatanEntity.atributos().build());
             e.put(DRON_MINERO.get(), DronMineroEntity.atributos().build());
+            e.put(CANGREJO.get(), CangrejoEntity.atributos().build());
+            e.put(MANTA.get(), MantaEntity.atributos().build());
+            e.put(COLOSO.get(), ColosoEntity.atributos().build());
+            e.put(COLONO.get(), ColonoEntity.atributos().build());
         });
         bus.addListener((RegisterSpawnPlacementsEvent e) -> {
             e.register(LARVA.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SelenitaEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
@@ -295,6 +344,7 @@ public class EspacioRegistro {
             e.register(MEDUSA.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, MedusaEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
             e.register(RAPE.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, RapeEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
             e.register(DRON_MINERO.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, DronMineroEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            e.register(CANGREJO.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, CangrejoEntity::puedeSalir, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         });
         bus.addListener((RegisterTicketControllersEvent e) -> {
             e.register(RegistroCarga.CONTROLADOR);
@@ -311,6 +361,9 @@ public class EspacioRegistro {
     public static final Supplier<Feature<NoneFeatureConfiguration>> PENITENTES = RASGOS.register("penitentes", () -> new PenitentesFeature(NoneFeatureConfiguration.CODEC));
     /** El hueco del corazón de los asteroides grandes, con el iridio dentro. */
     public static final Supplier<Feature<NoneFeatureConfiguration>> CORAZON_ASTEROIDE = RASGOS.register("corazon_asteroide", () -> new CorazonFeature(NoneFeatureConfiguration.CODEC));
+
+    /** Los jardines de vejigas que flotan sobre las nubes de Venus. */
+    public static final Supplier<Feature<NoneFeatureConfiguration>> JARDIN = RASGOS.register("jardin_flotante", () -> new JardinFeature(NoneFeatureConfiguration.CODEC));
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent event, BlockEntityType<T> tipo) {
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, tipo, (be, cara) -> be.getEnergyStorage());
@@ -332,6 +385,14 @@ public class EspacioRegistro {
         // a las gigantes les entra por cualquiera de sus bloques: las piezas las pone Voltaje
         gigante(event, EspacioBlockEntities.TERRAFORMADOR.get());
         energia(event, EspacioBlockEntities.PORTAL.get());
+        energia(event, EspacioBlockEntities.CABRESTANTE.get());
+        energia(event, EspacioBlockEntities.CORAZON_CIUDAD.get());
+        energia(event, EspacioBlockEntities.CONDENSADOR.get());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EspacioBlockEntities.CONDENSADOR.get(), (be, cara) -> be.fluidos());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.CONDENSADOR.get(), (be, cara) -> be.objetos());
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, GLOBO.get(), (globo, lado) -> globo);
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
+                EspacioItems.GLOBO.get().getCapacidad(), EspacioItems.GLOBO.get().getMaxTransferencia(), 0), EspacioItems.GLOBO.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.HUERTO.get(), (be, cara) -> be.objetos());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EspacioBlockEntities.GENERADOR_OXIGENO.get(), (be, cara) -> be.fluidos());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, EspacioBlockEntities.GENERADOR_OXIGENO.get(), (be, cara) -> be.objetos());

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:globo",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:plancton_nubes"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.manta.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.manta.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

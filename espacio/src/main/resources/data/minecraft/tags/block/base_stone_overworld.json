@@ -11,6 +11,7 @@
     "voltaje_espacio:hielo_europeo",
     "voltaje_espacio:hielo_rojizo",
     "voltaje_espacio:escarcha_europea",
-    "voltaje_espacio:roca_europea"
+    "voltaje_espacio:roca_europea",
+    "voltaje_espacio:roca_venusiana"
   ]
 }

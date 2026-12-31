@@ -6,6 +6,8 @@
     "voltaje_espacio:arena_marciana_oscura",
     "voltaje_espacio:escarcha_europea",
     "voltaje_espacio:sedimento_abisal",
-    "voltaje_espacio:regolito_asteroide"
+    "voltaje_espacio:regolito_asteroide",
+    "voltaje_espacio:polvo_venusiano",
+    "voltaje_espacio:escarcha_metalica"
   ]
 }

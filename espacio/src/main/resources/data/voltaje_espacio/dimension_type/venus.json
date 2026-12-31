@@ -1,0 +1,19 @@
+{
+  "ultrawarm": true,
+  "natural": false,
+  "piglin_safe": true,
+  "respawn_anchor_works": false,
+  "bed_works": true,
+  "has_raids": false,
+  "has_skylight": true,
+  "has_ceiling": false,
+  "coordinate_scale": 1.0,
+  "ambient_light": 0.06,
+  "logical_height": 384,
+  "min_y": 0,
+  "height": 384,
+  "effects": "voltaje_espacio:venus",
+  "infiniburn": "#minecraft:infiniburn_nether",
+  "monster_spawn_light_level": 15,
+  "monster_spawn_block_light_limit": 15
+}

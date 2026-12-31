@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_espacio:venus",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:globo_venusiano"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.globo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.globo.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

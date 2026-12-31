@@ -90,6 +90,7 @@ public class PortalEstelarBlockEntity extends AparatoBlockEntity implements Piez
                 case ORBITA -> 0x6F7DFF;
                 case EUROPA -> 0x58E0F4;
                 case ASTEROIDES -> 0xE8B860;
+                case VENUS -> 0xFFC23A;
             };
         }
     }
@@ -221,6 +222,7 @@ public class PortalEstelarBlockEntity extends AparatoBlockEntity implements Piez
             case ORBITA -> "orbital";
             case EUROPA -> "europeo";
             case ASTEROIDES -> "del cinturón";
+            case VENUS -> "venusiano";
         });
         RegistroPortales r = RegistroPortales.de(l.getServer());
         String n = base;

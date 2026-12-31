@@ -16,6 +16,9 @@ import com.voltaje.espacio.oxigeno.TrajeEspacialItem;
 import com.voltaje.espacio.pistola.PistolaGravedadItem;
 import com.voltaje.espacio.propulsores.PropulsoresItem;
 import com.voltaje.espacio.rover.RoverItem;
+import com.voltaje.espacio.venus.CapsulaFrioItem;
+import com.voltaje.espacio.venus.GloboItem;
+import com.voltaje.espacio.venus.MartilloVolcanicoItem;
 
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -44,7 +47,7 @@ public class EspacioItems {
 
     public static final ItemEntry<CoheteLunarItem> COHETE_MARCIANO = VoltajeEspacio.REGISTRATE
             .item("cohete_marciano", p -> new CoheteLunarItem(p, EspacioRegistro.COHETE_MARCIANO, CoheteMarcianoEntity.CAPACIDAD,
-                    "Llega a la Luna, a Marte, a los asteroides y a Europa: dentro se elige con izquierda y derecha", "Ida y vuelta: Marte, 30000 mB; Europa, 40000 mB. Cuatro plazas y bodega", "Agachado + clic derecho: bodega · Golpéalo para recogerlo"))
+                    "Llega a la Luna, a Marte, a Venus, a los asteroides y a Europa: dentro se elige con izquierda y derecha", "Ida y vuelta: Marte, 30000 mB; Europa, 40000 mB. Cuatro plazas y bodega", "Agachado + clic derecho: bodega · Golpéalo para recogerlo"))
             .properties(p -> p.rarity(Rarity.EPIC))
             .register();
 
@@ -128,6 +131,29 @@ public class EspacioItems {
     public static final ItemEntry<Item> IRIDIO_BRUTO = VoltajeEspacio.REGISTRATE.item("iridio_bruto", Item::new).properties(p -> p.rarity(Rarity.UNCOMMON).fireResistant()).register();
     public static final ItemEntry<Item> LINGOTE_IRIDIO = VoltajeEspacio.REGISTRATE.item("lingote_iridio", Item::new).properties(p -> p.rarity(Rarity.UNCOMMON).fireResistant()).register();
     public static final ItemEntry<DeferredSpawnEggItem> HUEVO_DRON = huevo("dron_minero", EspacioRegistro.DRON_MINERO, 0xD9A21E, 0xE2382A);
+
+    // ---------------------------------------------------------------- lo de Venus
+
+    public static final ItemEntry<GloboItem> GLOBO = VoltajeEspacio.REGISTRATE
+            .item("globo_venusiano", GloboItem::new).properties(p -> p.rarity(Rarity.EPIC)).register();
+    /** La moneda de las ciudades flotantes; en un horno se hace lingote. */
+    public static final ItemEntry<Item> CRISTAL_BISMUTO = VoltajeEspacio.REGISTRATE.item("cristal_bismuto", Item::new).register();
+    public static final ItemEntry<Item> LINGOTE_BISMUTO = VoltajeEspacio.REGISTRATE.item("lingote_bismuto", Item::new).register();
+    public static final ItemEntry<Item> AZUFRE = VoltajeEspacio.REGISTRATE.item("azufre", Item::new).register();
+    public static final ItemEntry<Item> PLANCTON = VoltajeEspacio.REGISTRATE.item("plancton_nubes", Item::new)
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.4f).alwaysEdible().fast()
+                    .effect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, 400), 1).build()))
+            .register();
+    public static final ItemEntry<Item> CAPARAZON = VoltajeEspacio.REGISTRATE.item("caparazon_escoria", Item::new).properties(Item.Properties::fireResistant).register();
+    public static final ItemEntry<Item> PLACA_TERMICA = VoltajeEspacio.REGISTRATE.item("placa_termica", Item::new).properties(p -> p.rarity(Rarity.UNCOMMON).fireResistant()).register();
+    public static final ItemEntry<CapsulaFrioItem> CAPSULA_FRIO = VoltajeEspacio.REGISTRATE.item("capsula_frio", CapsulaFrioItem::new).properties(p -> p.stacksTo(16)).register();
+    public static final ItemEntry<Item> CORAZON_MAGMA = VoltajeEspacio.REGISTRATE.item("corazon_magma", Item::new).properties(p -> p.rarity(Rarity.EPIC).stacksTo(16).fireResistant()).register();
+    public static final ItemEntry<MartilloVolcanicoItem> MARTILLO = VoltajeEspacio.REGISTRATE
+            .item("martillo_volcanico", MartilloVolcanicoItem::new).properties(p -> p.rarity(Rarity.EPIC).fireResistant()).register();
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_CANGREJO = huevo("cangrejo_escoria", EspacioRegistro.CANGREJO, 0x4A3A34, 0xFF7A2A);
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_MANTA = huevo("manta_nubes", EspacioRegistro.MANTA, 0xE8C27A, 0x7C5CC8);
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_COLONO = huevo("colono_venus", EspacioRegistro.COLONO, 0xF2EAD8, 0xE0A52A);
+    public static final ItemEntry<DeferredSpawnEggItem> HUEVO_COLOSO = huevo("coloso", EspacioRegistro.COLOSO, 0x2A2222, 0xFFB02A);
 
     // ---------------------------------------------------------------- titanio y helio-3
 

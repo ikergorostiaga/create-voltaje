@@ -64,6 +64,12 @@ public class VoltajeEspacio {
                                 EspacioBlocks.FUMAROLA, EspacioBlocks.MENA_CRISTAL, EspacioBlocks.GUSANO_TUBO, EspacioBlocks.CORAL, EspacioBlocks.ALGA, EspacioBlocks.LAMPARA_ABISAL, EspacioItems.CRISTAL_ABISAL,
                                 EspacioItems.ESENCIA, EspacioItems.ESCAMA, EspacioItems.CORAZON_LEVIATAN, EspacioItems.HUEVO_MEDUSA, EspacioItems.HUEVO_RAPE, EspacioItems.HUEVO_LEVIATAN))
                             output.accept(i.asStack());
+                        for (var i : java.util.List.of(EspacioItems.GLOBO, EspacioBlocks.CABRESTANTE, EspacioBlocks.CORAZON_CIUDAD, EspacioBlocks.CONDENSADOR, EspacioItems.PLACA_TERMICA, EspacioItems.CAPSULA_FRIO, EspacioItems.MARTILLO,
+                                EspacioBlocks.CASCO_CIUDAD, EspacioBlocks.SUELO_CIUDAD, EspacioBlocks.CRISTAL_DORADO, EspacioBlocks.LUZ_CIUDAD, EspacioBlocks.LONA_GLOBO, EspacioBlocks.VEJIGA, EspacioBlocks.ALGA_AEREA,
+                                EspacioBlocks.ROCA_VENUSIANA, EspacioBlocks.POLVO_VENUSIANO, EspacioBlocks.ROCA_CUARTEADA, EspacioBlocks.ESCARCHA_METALICA, EspacioBlocks.LADRILLOS_VENUSIANOS, EspacioBlocks.ESCALERAS_VENUSIANAS,
+                                EspacioBlocks.LOSA_VENUSIANA, EspacioBlocks.MENA_BISMUTO, EspacioBlocks.DRUSA_BISMUTO, EspacioItems.CRISTAL_BISMUTO, EspacioItems.LINGOTE_BISMUTO, EspacioBlocks.BLOQUE_BISMUTO, EspacioItems.AZUFRE,
+                                EspacioItems.PLANCTON, EspacioItems.CAPARAZON, EspacioItems.CORAZON_MAGMA, EspacioItems.HUEVO_CANGREJO, EspacioItems.HUEVO_MANTA, EspacioItems.HUEVO_COLONO, EspacioItems.HUEVO_COLOSO))
+                            output.accept(i.asStack());
                         for (var i : java.util.List.of(EspacioItems.NAVE_MINERA, EspacioBlocks.ROCA_ASTEROIDE, EspacioBlocks.REGOLITO_ASTEROIDE, EspacioBlocks.HIERRO_METEORICO, EspacioBlocks.HIELO_COMETA,
                                 EspacioBlocks.MENA_PLATINO, EspacioBlocks.MENA_IRIDIO, EspacioBlocks.MENA_DIAMANTE, EspacioBlocks.MENA_ORO, EspacioItems.PLATINO_BRUTO, EspacioItems.LINGOTE_PLATINO,
                                 EspacioBlocks.BLOQUE_PLATINO, EspacioItems.IRIDIO_BRUTO, EspacioItems.LINGOTE_IRIDIO, EspacioBlocks.BLOQUE_IRIDIO, EspacioItems.HUEVO_DRON, EspacioBlocks.TERRAFORMADOR, EspacioBlocks.PORTAL))

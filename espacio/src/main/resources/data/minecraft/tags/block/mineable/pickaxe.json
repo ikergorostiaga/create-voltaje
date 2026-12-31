@@ -62,6 +62,22 @@
     "voltaje_espacio:mena_diamante_asteroide",
     "voltaje_espacio:mena_oro_asteroide",
     "voltaje_espacio:terraformador",
-    "voltaje_espacio:portal_estelar"
+    "voltaje_espacio:portal_estelar",
+    "voltaje_espacio:roca_venusiana",
+    "voltaje_espacio:roca_cuarteada",
+    "voltaje_espacio:ladrillos_venusianos",
+    "voltaje_espacio:escaleras_ladrillos_venusianos",
+    "voltaje_espacio:losa_ladrillos_venusianos",
+    "voltaje_espacio:mena_bismuto",
+    "voltaje_espacio:drusa_bismuto",
+    "voltaje_espacio:bloque_bismuto",
+    "voltaje_espacio:casco_ciudad",
+    "voltaje_espacio:suelo_ciudad",
+    "voltaje_espacio:luz_ciudad",
+    "voltaje_espacio:cristal_dorado",
+    "voltaje_espacio:escarcha_metalica",
+    "voltaje_espacio:cabrestante",
+    "voltaje_espacio:corazon_ciudad",
+    "voltaje_espacio:condensador_nubes"
   ]
 }

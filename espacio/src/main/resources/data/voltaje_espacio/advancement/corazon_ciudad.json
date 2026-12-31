@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_espacio:coloso",
+  "display": {
+    "icon": {
+      "id": "voltaje_espacio:corazon_ciudad"
+    },
+    "title": {
+      "translate": "advancements.voltaje_espacio.corazon_ciudad.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_espacio.corazon_ciudad.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_espacio:corazon_ciudad"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

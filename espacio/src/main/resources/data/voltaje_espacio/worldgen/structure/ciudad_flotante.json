@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#voltaje_espacio:has_structure/ciudad_flotante",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "start_pool": "voltaje_espacio:ciudad/centro",
+  "start_jigsaw_name": "voltaje_espacio:pista",
+  "size": 2,
+  "start_height": {
+    "absolute": 236
+  },
+  "max_distance_from_center": 80,
+  "use_expansion_hack": false,
+  "liquid_settings": "ignore_waterlogging"
+}

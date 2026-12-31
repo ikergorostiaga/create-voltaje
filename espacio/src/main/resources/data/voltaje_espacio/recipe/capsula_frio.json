@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " N ",
+    "IAI",
+    " N "
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "I": {
+      "item": "minecraft:packed_ice"
+    },
+    "A": {
+      "item": "voltaje_espacio:azufre"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:capsula_frio",
+    "count": 4
+  }
+}

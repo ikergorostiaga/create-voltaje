@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CGC",
+    "GLG",
+    "CGC"
+  ],
+  "key": {
+    "C": {
+      "item": "voltaje_espacio:casco_ciudad"
+    },
+    "G": {
+      "item": "voltaje_espacio:cristal_dorado"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:luz_ciudad",
+    "count": 8
+  }
+}

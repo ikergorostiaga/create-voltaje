@@ -10,6 +10,10 @@ import com.voltaje.espacio.marte.TerraformadorBlockEntity;
 import com.voltaje.espacio.oxigeno.GeneradorOxigenoBlockEntity;
 import com.voltaje.espacio.portal.PortalEstelarBlockEntity;
 import com.voltaje.espacio.red.Red;
+import com.voltaje.espacio.venus.CabrestanteBlockEntity;
+import com.voltaje.espacio.venus.CondensadorBlockEntity;
+import com.voltaje.espacio.venus.CorazonCiudadBlockEntity;
+import com.voltaje.espacio.venus.GondolaEntity;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -55,6 +59,9 @@ public class AparatoScreen extends PantallaEspacial {
             case GeneradorGravedadBlockEntity g -> 152;
             case GeneradorHidrotermalBlockEntity h -> 104;
             case TerraformadorBlockEntity t -> 184;
+            case CondensadorBlockEntity c -> 142;
+            case CorazonCiudadBlockEntity c -> 112;
+            case CabrestanteBlockEntity c -> 124;
             case null, default -> 132;
         };
     }
@@ -84,6 +91,9 @@ public class AparatoScreen extends PantallaEspacial {
             case GeneradorHelioBlockEntity h -> helio(g, x, y, h);
             case GeneradorHidrotermalBlockEntity h -> hidrotermal(g, x, y, h);
             case TerraformadorBlockEntity t -> terraformador(g, x, y, t);
+            case CondensadorBlockEntity c -> condensador(g, x, y, c);
+            case CorazonCiudadBlockEntity c -> corazon(g, x, y, c);
+            case CabrestanteBlockEntity c -> cabrestante(g, x, y, c);
             default -> {
             }
         }
@@ -203,6 +213,64 @@ public class AparatoScreen extends PantallaEspacial {
         boolean aire = h.enMarcha() && h.cerrada();
         g.drawString(font, aire ? "Da aire a " + h.celdas().size() + " bloques" : h.cerrada() ? "Con una planta da aire" : "Sin habitación cerrada no da aire", x + 8, y + 116, aire ? VERDE : GRIS, false);
         g.drawString(font, "Gasta " + HuertoBlockEntity.GASTO + " FE/t, y nada de agua", x + 8, y + 130, GRIS, false);
+    }
+
+    private void condensador(GuiGraphics g, int x, int y, CondensadorBlockEntity c) {
+        barra(g, x + 8, y + 44, W - 16, "Agua", num(c.agua()) + " / " + num(CondensadorBlockEntity.TANQUE) + " mB", c.agua() / (float) CondensadorBlockEntity.TANQUE, 0xFF3C8CE8);
+        for (int i = 0; i < CondensadorBlockEntity.HUECOS; i++)
+            hueco(g, x + 8 + i * 20, y + 66, c.cosa(i));
+        if (boton(g, x + 76, y + 66, W - 84, "Recoger", false, VERDE))
+            mandar(0, 0);
+        boolean bien = c.nubes() > 0 && c.alAire();
+        int fila = y + 92;
+        for (var linea : font.split(Component.literal(c.que()), W - 16)) {
+            g.drawString(font, linea, x + 8, fila, bien ? VERDE : NARANJA, false);
+            fila += 10;
+        }
+        g.drawString(font, "Gasta " + CondensadorBlockEntity.GASTO + " FE/t", x + 8, y + 124, GRIS, false);
+    }
+
+    private void corazon(GuiGraphics g, int x, int y, CorazonCiudadBlockEntity c) {
+        g.drawString(font, "Burbuja de aire fresco", x + 8, y + 46, GRIS, false);
+        if (c.propio()) {
+            g.drawString(font, "Radio: " + c.radio() + " bloques", x + 8, y + 62, 0xFFFFFFFF, false);
+            g.drawString(font, "El de la ciudad va solo", x + 8, y + 84, VERDE, false);
+            return;
+        }
+        if (boton(g, x + 8, y + 58, 16, "-", false, CIAN))
+            mandar(0, c.radio() - 4);
+        g.fill(x + 26, y + 58, x + 90, y + 74, OSCURO);
+        String s = "Radio: " + c.radio();
+        g.drawString(font, s, x + 58 - font.width(s) / 2, y + 62, 0xFFFFFFFF, false);
+        if (boton(g, x + 92, y + 58, 16, "+", false, CIAN))
+            mandar(0, c.radio() + 4);
+        g.drawString(font, "Gasta " + num(c.gasto()) + " FE/t", x + 8, y + 84, GRIS, false);
+        g.drawString(font, "Dentro se respira y no hace calor", x + 8, y + 96, 0xFF6C7884, false);
+    }
+
+    private void cabrestante(GuiGraphics g, int x, int y, CabrestanteBlockEntity c) {
+        GondolaEntity q = c.gondola();
+        if (q == null) {
+            g.drawString(font, "Sin góndola", x + 8, y + 46, NARANJA, false);
+            g.drawString(font, "Ponlo en un borde: delante tiene", x + 8, y + 62, GRIS, false);
+            g.drawString(font, "que haber una buena caída", x + 8, y + 72, GRIS, false);
+            return;
+        }
+        double arriba = c.arriba(), abajo = Math.min(arriba, q.fondo()), falta = arriba - abajo < 1 ? 1 : (q.getY() - abajo) / (arriba - abajo);
+        g.drawString(font, "Cable: " + c.distancia() + " bloques", x + 8, y + 46, GRIS, false);
+        String s = q.viaje() == GondolaEntity.BAJA ? "Bajando" : q.viaje() == GondolaEntity.SUBE ? "Subiendo" : falta > 0.99 ? "Arriba" : falta < 0.01 ? "Abajo" : "Parada";
+        g.drawString(font, s, x + W - 8 - font.width(s), y + 46, 0xFFFFFFFF, false);
+        g.fill(x + 8, y + 62, x + W - 8, y + 66, 0xFF26343E);
+        int aqui = x + 11 + (int) ((W - 22) * Math.clamp(falta, 0, 1));
+        g.fill(aqui - 3, y + 59, aqui + 3, y + 69, 0xFFFFC83C);
+        int w = (W - 16 - 8) / 3;
+        if (boton(g, x + 8, y + 78, w, "Bajar", q.viaje() == GondolaEntity.BAJA, NARANJA))
+            mandar(0, GondolaEntity.BAJA);
+        if (boton(g, x + 12 + w, y + 78, w, "Parar", false, CIAN))
+            mandar(0, GondolaEntity.PARADA);
+        if (boton(g, x + 16 + w * 2, y + 78, w, "Subir", q.viaje() == GondolaEntity.SUBE, VERDE))
+            mandar(0, GondolaEntity.SUBE);
+        g.drawString(font, c.propia() ? "El de la ciudad va solo" : "Gasta " + CabrestanteBlockEntity.GASTO + " FE/t mientras se mueve", x + 8, y + 102, GRIS, false);
     }
 
     private void mandar(int campo, int valor) {

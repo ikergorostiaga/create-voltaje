@@ -1,4 +1,94 @@
 {
+  "gondola": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:gondola",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.gondola"
+  },
+  "quemador": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:quemador",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.quemador"
+  },
+  "condensador": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:condensador",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.condensador"
+  },
+  "cangrejo": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:cangrejo",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.cangrejo"
+  },
+  "manta": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:manta",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.manta"
+  },
+  "coloso": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:coloso",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.coloso"
+  },
+  "coloso_golpe": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:coloso_golpe",
+        "attenuation_distance": 80
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.coloso_golpe"
+  },
+  "coloso_lanza": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:coloso_lanza",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.coloso_lanza"
+  },
+  "viento_venus": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:viento_venus",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.viento_venus"
+  },
+  "trueno_venus": {
+    "sounds": [
+      {
+        "name": "voltaje_espacio:trueno_venus",
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.voltaje_espacio.trueno_venus"
+  },
   "despegue": {
     "sounds": [
       {

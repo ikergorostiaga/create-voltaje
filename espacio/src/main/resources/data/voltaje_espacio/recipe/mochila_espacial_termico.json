@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "voltaje_espacio:cristal_bismuto"
+  },
+  "base": {
+    "item": "voltaje_espacio:mochila_espacial"
+  },
+  "addition": {
+    "item": "voltaje_espacio:placa_termica"
+  },
+  "result": {
+    "id": "voltaje_espacio:mochila_espacial",
+    "count": 1,
+    "components": {
+      "voltaje_espacio:termico": true,
+      "minecraft:fire_resistant": {}
+    }
+  }
+}

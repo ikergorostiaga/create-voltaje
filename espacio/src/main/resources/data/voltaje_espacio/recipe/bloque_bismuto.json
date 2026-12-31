@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "voltaje_espacio:lingote_bismuto"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:bloque_bismuto",
+    "count": 1
+  }
+}

@@ -6,6 +6,7 @@ import com.voltaje.espacio.europa.Presion;
 import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.oxigeno.Oxigeno;
 import com.voltaje.espacio.propulsores.Propulsores;
+import com.voltaje.espacio.venus.Venus;
 import com.voltaje.item.ObjetoConEnergia;
 
 import net.minecraft.client.DeltaTracker;
@@ -58,6 +59,8 @@ final class OxigenoHud {
         int abajo = Propulsores.tiene(s) ? 34 : 25;
         if (Europa.es(p.level()) && Presion.hondura(p) > 0)
             presion(g, mc, p, x, y + abajo + 1, w);
+        if (Venus.es(p.level()))
+            VenusCliente.calor(g, mc, p, x, y + abajo + 1, w);
         if (!Propulsores.tiene(s))
             return;
         // la batería de los propulsores, debajo

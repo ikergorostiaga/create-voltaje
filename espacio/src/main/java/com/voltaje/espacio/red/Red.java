@@ -8,6 +8,7 @@ import com.voltaje.espacio.cohete.CoheteLunarEntity;
 import com.voltaje.espacio.europa.BatiscafoEntity;
 import com.voltaje.espacio.marte.TormentaMarciana;
 import com.voltaje.espacio.pistola.Agarre;
+import com.voltaje.espacio.venus.GondolaEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -129,12 +130,34 @@ public final class Red {
         }
     }
 
+    /** Lo que se ha calentado este jugador en Venus. */
+    public record Calor(float cuanto) implements CustomPacketPayload {
+        public static final Type<Calor> TYPE = new Type<>(VoltajeEspacio.rl("calor"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Calor> CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT, Calor::cuanto, Calor::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Alguien mueve la palanca de la góndola en la que va. */
+    public record Palanca(int cual) implements CustomPacketPayload {
+        public static final Type<Palanca> TYPE = new Type<>(VoltajeEspacio.rl("palanca"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Palanca> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Palanca::cual, Palanca::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void empujar(ServerPlayer p, Vec3 hacia) {
         PacketDistributor.sendToPlayer(p, new Empuja(hacia));
     }
 
     public static void registrar(RegisterPayloadHandlersEvent event) {
-        event.registrar("5").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar)
+        event.registrar("6").playToServer(Ajuste.TYPE, Ajuste.CODEC, Red::ajustar)
                 .playToServer(Despegue.TYPE, Despegue.CODEC, Red::despegar).playToServer(Nombre.TYPE, Nombre.CODEC, Red::nombrar)
                 .playToServer(Lanzar.TYPE, Lanzar.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> Agarre.lanzar((ServerPlayer) ctx.player())))
                 .playToServer(Batiscafo.TYPE, Batiscafo.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
@@ -145,6 +168,11 @@ public final class Red {
                     if (ctx.player().getVehicle() instanceof NaveMineraEntity n && n.getId() == msg.cual())
                         n.disparar((ServerPlayer) ctx.player(), msg.si());
                 }))
+                .playToServer(Palanca.TYPE, Palanca.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player().getVehicle() instanceof GondolaEntity g && g.getId() == msg.cual())
+                        g.palanca(ctx.player());
+                }))
+                .playToClient(Calor.TYPE, Calor.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> com.voltaje.espacio.venus.Calor.ver(msg.cuanto())))
                 .playToClient(Empuja.TYPE, Empuja.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player().getVehicle() != null)
                         ctx.player().getVehicle().push(msg.hacia().x, msg.hacia().y, msg.hacia().z);

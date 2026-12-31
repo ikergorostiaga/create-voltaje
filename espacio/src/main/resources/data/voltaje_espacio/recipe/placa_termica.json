@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BOB",
+    "OCO",
+    "BOB"
+  ],
+  "key": {
+    "B": {
+      "item": "voltaje_espacio:lingote_bismuto"
+    },
+    "O": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "voltaje_espacio:caparazon_escoria"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:placa_termica",
+    "count": 1
+  }
+}

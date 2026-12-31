@@ -14,6 +14,7 @@ import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.VoltajeEspacio;
 import com.voltaje.espacio.asteroides.Asteroides;
 import com.voltaje.espacio.europa.Europa;
+import com.voltaje.espacio.venus.Venus;
 import com.voltaje.espacio.mundo.Astro;
 import com.voltaje.espacio.orbita.Estacion;
 import com.voltaje.espacio.orbita.Orbita;
@@ -383,6 +384,9 @@ public class CoheteLunarEntity extends Entity {
         }
         if (va == Astro.EUROPA && b == null)
             b = Europa.posadero(destino, Mth.floor(getX()), Mth.floor(getZ()));
+        if (va == Astro.VENUS && b == null)
+            // a una ciudad: abajo se fundiría
+            b = Venus.ciudad(destino, Mth.floor(getX()), Mth.floor(getZ()));
         double x = b == null ? getX() : b.getX() + 0.5, z = b == null ? getZ() : b.getZ() + 0.5;
         destino.getChunk(Mth.floor(x) >> 4, Mth.floor(z) >> 4);
         double y = suelo(destino, x, z) + (va.gravedad == 0 ? Orbita.LLEGADA : LLEGADA);
@@ -473,7 +477,7 @@ public class CoheteLunarEntity extends Entity {
             if (p instanceof ServerPlayer sp) {
                 sp.displayClientMessage(Component.literal("Posado. Agáchate para salir").withStyle(ChatFormatting.GREEN), true);
                 Astro a = Astro.de(server);
-                Logro.dar(sp, a == Astro.LUNA ? "luna" : a == Astro.MARTE ? "marte" : a == Astro.ORBITA ? "orbita" : a == Astro.EUROPA ? "europa" : a == Astro.ASTEROIDES ? "asteroides" : "vuelta");
+                Logro.dar(sp, a == Astro.LUNA ? "luna" : a == Astro.MARTE ? "marte" : a == Astro.ORBITA ? "orbita" : a == Astro.EUROPA ? "europa" : a == Astro.VENUS ? "venus" : a == Astro.ASTEROIDES ? "asteroides" : "vuelta");
             }
     }
 

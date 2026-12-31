@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "CMC",
+    "CBC",
+    " W "
+  ],
+  "key": {
+    "C": {
+      "item": "voltaje_espacio:caparazon_escoria"
+    },
+    "M": {
+      "item": "voltaje_espacio:corazon_magma"
+    },
+    "B": {
+      "item": "voltaje_espacio:bloque_bismuto"
+    },
+    "W": {
+      "tag": "c:ingots/tungsten"
+    }
+  },
+  "result": {
+    "id": "voltaje_espacio:martillo_volcanico",
+    "count": 1
+  }
+}

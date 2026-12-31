@@ -1,6 +1,7 @@
 {
   "values": [
     "voltaje_espacio:olivino",
-    "voltaje_espacio:cristal_abisal"
+    "voltaje_espacio:cristal_abisal",
+    "voltaje_espacio:cristal_bismuto"
   ]
 }

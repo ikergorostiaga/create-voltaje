@@ -11,6 +11,9 @@
     "voltaje_espacio:mena_platino",
     "voltaje_espacio:mena_diamante_asteroide",
     "voltaje_espacio:mena_oro_asteroide",
-    "voltaje_espacio:bloque_platino"
+    "voltaje_espacio:bloque_platino",
+    "voltaje_espacio:mena_bismuto",
+    "voltaje_espacio:drusa_bismuto",
+    "voltaje_espacio:bloque_bismuto"
   ]
 }
