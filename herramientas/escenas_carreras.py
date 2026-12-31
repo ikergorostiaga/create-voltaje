@@ -48,7 +48,7 @@ f('montar2', maq('torre_meta', 0, 0, f',Ajustes:[I;{ANCHO},2,7,1,0]', 'south'), 
   # el podio
   *[f'setblock {38 + i} {Y} -8 minecraft:smooth_quartz' for i in range(3)], f'setblock 39 {Y + 1} -8 {F}copa_oro[facing=south]', f'setblock 38 {Y + 1} -8 {F}copa_plata[facing=south]', f'setblock 40 {Y + 1} -8 {F}copa_bronce[facing=south]',
   # otra torre en medio de una explanada, para grabar dando vueltas en redondo
-  f'fill 100 {Y - 1} 0 170 {Y - 1} 62 {F}asfalto', maq('torre_meta', 130, 0, ',Ajustes:[I;15,3,5,1,0]', 'south'), f'summon {F}bolido 118.5 {Y} 8.5 {{Color:14,Dorsal:7,Energia:350000,Rotation:[-90f,0f],Tags:["mio"]}}',
+  f'fill 96 {Y - 1} -6 176 {Y - 1} 74 smooth_stone', maq('torre_meta', 130, 0, ',Ajustes:[I;15,3,5,1,0]', 'south'), f'summon {F}bolido 114.5 {Y} 3.5 {{Color:14,Dorsal:7,Energia:350000,Rotation:[-90f,0f],Tags:["mio"]}}',
   *[f'place feature minecraft:{t} {x} {Y} {z}' for x, z, t in ((-20, 24, 'cherry'), (-8, 40, 'oak'), (10, 24, 'cherry'), (30, 60, 'oak'), (-52, 66, 'cherry'), (40, 20, 'oak'), (-74, 70, 'oak'), (0, 64, 'cherry'), (60, 80, 'cherry')) if libre(x, z, 8)],
   'function escena:energia')
 f('montado', 'say MONTADO')
@@ -77,10 +77,10 @@ esc(700, 0, [N('spectator'), NOCHE, VE(-16, Y + 3, 12.6, 10, Y + 3, 3), CORRE], 
 esc(702, 703, [N('survival'), DIA, f'summon {F}bolido 8.5 {Y} 3.5 {{Color:14,Dorsal:7,Mejoras:8,Energia:350000,Rotation:[90f,0f],Tags:["yo"]}}', f'tp @a 8.5 {Y} 5 90 8', 'schedule function escena:e702_0 14s'], [CORRE], 18, 62)
 f('e702_0', 'ride @a[limit=1] mount @e[tag=yo,limit=1]')
 # --- grabar un circuito de verdad, dando vueltas en redondo
-esc(703, 0, [N('creative'), DIA, f'kill @e[tag=yo]', f'tp @a 130.5 {Y} 2.4 180 25'], pasos(703, (12, f'tp @a 118.5 {Y} 8.5 -90 8', 'ride @a[limit=1] mount @e[tag=mio,limit=1]'), (62, 'ride @a[limit=1] dismount', f'tp @a 130.5 {Y} 2.4 180 25')), 14, 80)
+esc(703, 0, [N('creative'), DIA, f'kill @e[tag=yo]', f'tp @a 130.5 {Y} 2.4 180 25'], pasos(703, (12, f'tp @a 114.5 {Y} 3.5 -90 8', 'ride @a[limit=1] mount @e[tag=mio,limit=1]'), (62, 'ride @a[limit=1] dismount', f'tp @a 130.5 {Y} 2.4 180 25')), 14, 80)
 # --- las pantallas y el taller
 esc(705, 706, [N('creative'), DIA, f'tp @a 0.5 {Y} 2.4 180 25'], [], 34, 8)
-esc(706, 708, [N('creative'), f'tp @a 20.6 {Y} -7.2 215 20'], pasos(706, (5, N('spectator'), VE(27, Y + 2.4, -2.4, 22.5, Y + 0.8, -7))), 5, 13)
+esc(706, 708, [N('creative'), f'tp @a 20.6 {Y} -7.2 235.6 22'], pasos(706, (5, N('spectator'), VE(27, Y + 2.4, -2.4, 22.5, Y + 0.8, -7))), 5, 13)
 COSAS = ['bolido', 'torre_meta', 'taller_carreras', 'asfalto 64', 'piano 64', 'barrera_neumaticos 16', 'valla_anuncios 16', 'copa_oro', 'copa_plata']
 MAS = ['linea_meta 64', 'asfalto_parrilla 64', 'copa_bronce', *[f'bolido[{F}color={c}]' for c in (4, 11, 5, 0, 15, 10)]]
 esc(708, 0, [N('survival'), VE(-14, Y, 3, 0, Y + 1, 5), *(f'item replace entity @a hotbar.{i} with {F}{n}' for i, n in enumerate(COSAS)), *(f'item replace entity @a inventory.{i} with {F}{n}' for i, n in enumerate(MAS))], [], 3, 40)

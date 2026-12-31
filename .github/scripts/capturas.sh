@@ -441,7 +441,7 @@ for n in $LISTA; do
     for t in a w a w w a w w d w; do [ $t = w ] || xdotool keydown $t; sleep 0.35; [ $t = w ] || xdotool keyup $t; foto "${N}_l$((++k))"; done; xdotool keyup w; xdotool key F5; sleep 0.2; xdotool key F5; sleep 6; foto "${N}d"
   elif [ $n -eq 703 ]; then
     T0=$(date +%s); xdotool click 3; sleep 1.5; foto "$N"; xdotool mousemove 540 428 click 1; sleep 1; foto "${N}a"; cerrar; while [ $(($(date +%s) - T0)) -lt 14 ]; do sleep 0.2; done
-    foto "${N}b"; xdotool keydown w; sleep 0.6; xdotool keydown d; rafaga 20 0.8; xdotool key F5; sleep 0.5; rafaga2 12 0.8; xdotool keyup d w; xdotool key F5; sleep 0.2; xdotool key F5
+    foto "${N}b"; xdotool keydown w; sleep 1.7; xdotool keydown d; rafaga 20 0.8; xdotool key F5; sleep 0.5; rafaga2 12 0.8; xdotool keyup d w; xdotool key F5; sleep 0.2; xdotool key F5
     while [ $(($(date +%s) - T0)) -lt 65 ]; do sleep 0.2; done; xdotool click 3; sleep 1.5; foto "${N}c"; cerrar
   elif [ $n -eq 705 ]; then
     foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; cerrar

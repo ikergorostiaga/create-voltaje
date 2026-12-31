@@ -186,6 +186,8 @@ public final class CarreraCliente {
         String aviso = (av & 1) != 0 ? "Fuera de la pista" : (av & 2) != 0 ? "¡Dirección contraria!" : null;
         if (aviso != null && mc.player.tickCount / 8 % 2 == 0)
             grande(g, mc, aviso, cx, 66, 2, 0xFFFF5A4A, 1);
+        if ((av & 1) != 0)
+            g.drawCenteredString(mc.font, "Vuelve por donde te has salido", cx, 88, 0xFFFFB84A);
         if ((av & 4) != 0 && e == Estado.CARRERA)
             g.drawCenteredString(mc.font, "+5 s por salida anticipada", cx, 60, 0xFFFFB84A);
     }

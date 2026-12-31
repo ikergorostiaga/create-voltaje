@@ -682,8 +682,6 @@ public class MetaBlockEntity extends AparatoBlockEntity implements Atraccion {
                         c.abandona = true;
                     continue;
                 }
-                if (c.fuera == 30)
-                    avisar(c.enLinea(l), "Fuera de la pista: vuelve por donde te has salido", false);
                 if (c.fuera > 110)
                     recolocar(c, c.enLinea(l));
             }

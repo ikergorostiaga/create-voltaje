@@ -342,9 +342,9 @@ setblock 40 -60 -8 minecraft:smooth_quartz
 setblock 39 -59 -8 voltaje_feria:copa_oro[facing=south]
 setblock 38 -59 -8 voltaje_feria:copa_plata[facing=south]
 setblock 40 -59 -8 voltaje_feria:copa_bronce[facing=south]
-fill 100 -61 0 170 -61 62 voltaje_feria:asfalto
+fill 96 -61 -6 176 -61 74 smooth_stone
 setblock 130 -60 0 voltaje_feria:torre_meta[facing=south]{Energia:200000,Ajustes:[I;15,3,5,1,0]}
-summon voltaje_feria:bolido 118.5 -60 8.5 {Color:14,Dorsal:7,Energia:350000,Rotation:[-90f,0f],Tags:["mio"]}
+summon voltaje_feria:bolido 114.5 -60 3.5 {Color:14,Dorsal:7,Energia:350000,Rotation:[-90f,0f],Tags:["mio"]}
 place feature minecraft:cherry -20 -60 24
 place feature minecraft:oak -8 -60 40
 place feature minecraft:cherry 10 -60 24
