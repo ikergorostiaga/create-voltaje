@@ -8,6 +8,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
@@ -47,14 +48,22 @@ public final class EscanerCliente {
         int cx = x + 24, cy = y + 40;
         radar(g, cx, cy, 20, t);
         int tx = x + 50;
-        if (lee.etapa() <= 0) {
+        GlobalPos lab = laboratorio(p);
+        if (lee.etapa() <= 0 && lab != null) {
+            double dx = lab.pos().getX() + 0.5 - Mth.lerp(pt, p.xo, p.getX()), dz = lab.pos().getZ() + 0.5 - Mth.lerp(pt, p.zo, p.getZ()), lejos = Math.sqrt(dx * dx + dz * dz);
+            if (lejos > 12)
+                flecha(g, cx, cy, (float) Math.toDegrees(Math.atan2(-dx, dz)) - p.getViewYRot(pt), 0xFF6FD0E0);
+            g.drawString(mc.font, "Laboratorio", tx, y + 17, 0xFF6FD0E0, false);
+            g.drawString(mc.font, "X-13", tx, y + 28, 0xFF6FD0E0, false);
+            g.drawString(mc.font, lejos > 12 ? "A " + Math.round(lejos) + " m" : "¡Aquí abajo!", tx, y + 39, 0xFFFFFFFF, false);
+        } else if (lee.etapa() <= 0) {
             g.drawString(mc.font, "Zona limpia", tx, y + 20, 0xFF6FE08A, false);
             g.drawString(mc.font, "Sin corazones", tx, y + 32, 0xFF9AA8B4, false);
             g.drawString(mc.font, "por aquí", tx, y + 42, 0xFF9AA8B4, false);
         } else {
             double dx = lee.corazon().getX() + 0.5 - Mth.lerp(pt, p.xo, p.getX()), dz = lee.corazon().getZ() + 0.5 - Mth.lerp(pt, p.zo, p.getZ()), dy = lee.corazon().getY() - p.getY();
             float rumbo = (float) Math.toDegrees(Math.atan2(-dx, dz)) - p.getViewYRot(pt);
-            flecha(g, cx, cy, rumbo);
+            flecha(g, cx, cy, rumbo, 0xFFFF5A4A);
             g.drawString(mc.font, ETAPAS[Mth.clamp(lee.etapa(), 0, 5)] + " (" + lee.etapa() + "/5)", tx, y + 17, 0xFFFF7A5A, false);
             g.drawString(mc.font, "A " + Math.round(Math.sqrt(dx * dx + dz * dz)) + " m", tx, y + 28, 0xFFFFFFFF, false);
             g.drawString(mc.font, Math.abs(dy) < 4 ? "A tu altura" : (dy < 0 ? "Baja " : "Sube ") + Math.round(Math.abs(dy)) + " m", tx, y + 39, 0xFFB4E64A, false);
@@ -77,6 +86,13 @@ public final class EscanerCliente {
         }
     }
 
+    /** El laboratorio que ha encontrado el escáner que lleva en la mano, si es de este mundo. */
+    private static GlobalPos laboratorio(LocalPlayer p) {
+        var s = p.getMainHandItem().is(InfeccionItems.ESCANER.get()) ? p.getMainHandItem() : p.getOffhandItem();
+        GlobalPos g = s.get(com.voltaje.VoltajeComponents.OBJETIVO.get());
+        return g != null && g.dimension().equals(p.level().dimension()) ? g : null;
+    }
+
     private static void radar(GuiGraphics g, int cx, int cy, int r, float t) {
         for (int i = -r; i <= r; i++) {
             int a = (int) Math.sqrt(r * r - i * i);
@@ -95,15 +111,15 @@ public final class EscanerCliente {
         }
     }
 
-    private static void flecha(GuiGraphics g, int cx, int cy, float rumbo) {
+    private static void flecha(GuiGraphics g, int cx, int cy, float rumbo, int color) {
         g.pose().pushPose();
         g.pose().translate(cx + 0.5f, cy + 0.5f, 10);
         g.pose().mulPose(Axis.ZP.rotationDegrees(rumbo));
         for (int i = 0; i < 9; i++) {
             int a = i / 2;
-            g.fill(-a - 1, -13 + i, a + 1, -12 + i, 0xFFFF5A4A);
+            g.fill(-a - 1, -13 + i, a + 1, -12 + i, color);
         }
-        g.fill(-2, -4, 2, 8, 0xFFFF5A4A);
+        g.fill(-2, -4, 2, 8, color);
         g.pose().popPose();
     }
 }

@@ -54,3 +54,6 @@ schedule function prueba:planeta 15s
 # los trozos del Centro de la Tierra, un poco antes de usarlos
 schedule function prueba:centro_carga 28s
 schedule function prueba:centro 34s
+# la infección
+schedule function prueba:infeccion_carga 40s
+schedule function prueba:infeccion 46s

@@ -36,7 +36,7 @@ public final class Foco {
 
     public static final int ETAPAS = 5;
     /** Bloques infectados para pasar a la etapa siguiente, y hasta dónde llega en cada una. */
-    private static final int[] BLOQUES = { 220, 800, 1900, 3600, Integer.MAX_VALUE }, RADIO = { 10, 16, 24, 32, 42 };
+    private static final int[] BLOQUES = { 160, 520, 1300, 2450, Integer.MAX_VALUE }, RADIO = { 10, 16, 24, 32, 42 };
 
     public final int id;
     public final BlockPos centro;
@@ -202,8 +202,8 @@ public final class Foco {
         reloj++;
         boolean cambia = false;
         if (l.getGameRules().getBoolean(Focos.CRECE)) {
-            // unos 150 bloques por minuto al principio y 390 al final
-            turno += (90 + 60 * etapa) / 1200f;
+            // unos 105 bloques por minuto al principio y 285 al final: en un llano, unos trece minutos hasta la última etapa
+            turno += (60 + 45 * etapa) / 1200f;
             while (turno >= 1) {
                 turno--;
                 cambia |= crecer(l, l.random);

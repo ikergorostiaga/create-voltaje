@@ -157,6 +157,7 @@ public abstract class MutadoEntity extends Monster implements Mutado {
             return;
         e.moveTo(getX(), getY(), getZ(), getYRot(), 0);
         e.setUUID(UUID.randomUUID());
+        getTags().forEach(e::addTag);
         if (e instanceof Mob m) {
             if (era == null)
                 m.finalizeSpawn(l, l.getCurrentDifficultyAt(blockPosition()), MobSpawnType.CONVERSION, null);
@@ -203,6 +204,7 @@ public abstract class MutadoEntity extends Monster implements Mutado {
                 b.deQue(v);
             m.setCustomName(v.getCustomName());
         }
+        v.getTags().forEach(m::addTag);
         m.setPersistenceRequired();
         l.addFreshEntity(m);
         l.sendParticles(Enfermedad.VERDE, v.getX(), v.getY(0.5), v.getZ(), 40, 0.4, 0.6, 0.4, 0.05);

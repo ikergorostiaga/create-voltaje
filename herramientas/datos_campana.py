@@ -9,9 +9,9 @@ nombre delante (voltaje_defensa:nodriza); si ese mod no está, no cuenta.
 import json, os
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src', 'voltaje_planeta': 'planeta/src'}
-V, D, E, M, C, K, J, P = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:', 'voltaje_planeta:'
-LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J, 'p': P}
+CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src', 'voltaje_planeta': 'planeta/src', 'voltaje_infeccion': 'infeccion/src'}
+V, D, E, M, C, K, J, P, I = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:', 'voltaje_planeta:', 'voltaje_infeccion:'
+LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J, 'p': P, 'i': I}
 
 
 def nombre(s):
@@ -649,4 +649,42 @@ capitulo('voltaje_planeta', 'centro', 48, 'Viaje al centro de la Tierra', 'p.tun
       'Busca un círculo de columnas de colores y toca el capullo. Aguanta su rayo escondido, y dale cuando se quede agotado.', True),
     m('guante', 'La tierra obedece', 'p.guante_tierra', 7.5, 0, 'escorpion', [('logro', 'p.guante', 'Usa el Guante de la Tierra')], [('p.rubi', 8)], 400,
       'Clic derecho, púas. Agachado, un muro. Se carga como cualquier herramienta de Voltaje.', True),
+])
+
+capitulo('voltaje_infeccion', 'infeccion', 49, 'Paciente Cero', 'i.formula_cura', '9BD03A',
+         'Algo se ha escapado de un laboratorio y se come el campo. Entra, averigua cómo se cura y acaba con ello antes de que llegue a tu casa.', [
+    m('mascara', 'No respires', 'i.mascara_gas', 0, 0, [], [('i.mascara_gas', 1)], [('m.coal', 16), ('i.antiviral', 2)], 60,
+      'Va en la cabeza y corta las esporas. Se gasta, y se arregla en el yunque con carbón.', True),
+    m('escaner', 'Late por ahí', 'i.escaner_biologico', 1.5, 0, 'mascara', [('i.escaner_biologico', 1)], [('v.bateria_portatil', 1)], 100,
+      'Clic derecho y busca un laboratorio abandonado. Si hay un corazón despierto cerca, la flecha roja te lleva a él.'),
+    m('laboratorio', 'Laboratorio X-13', 'i.pared_laboratorio', 3, 0, 'escaner', [('leer', 'Baja al laboratorio y lee el cuaderno de la doctora Vela')], [('m.golden_apple', 2)], 200,
+      'Por fuera es un puesto de cuarentena vacío. La escalera está dentro de la caseta. Abajo hay máquinas que aún funcionan, y gente que ya no.', True),
+    m('consola', 'No toques el botón rojo', 'i.consola_contencion', 4.5, -1.5, 'laboratorio', [('logro', 'i.consola', 'Abre la contención del tanque')], [('m.golden_apple', 1)], 150,
+      'No hace falta tocarlo para nada. Pero si lo tocas, corre: el corazón se come el laboratorio, sale por la escalera y sigue por el campo.'),
+    m('muestras', 'Cuatro cepas', 'i.kit_muestras', 4.5, 0, 'laboratorio', [('i.kit_muestras', 4), ('logro', 'i.muestra', 'Coge una muestra de un infectado vivo')], [('i.kit_muestras', 4)], 120,
+      'Humana, animal, trepadora y de esporas. Hay que acercarse a cada uno sin matarlo y pasarle el kit.', True),
+    m('microscopio', 'Caza menor', 'i.microscopio', 6, 0, 'muestras', [('i.microscopio', 1), ('logro', 'i.microscopio', 'Aísla una cepa')], [('m.spyglass', 1)], 200,
+      'Pon la muestra, dale a empezar y caza los virus con el ratón. Si pinchas una célula sana, pierdes tiempo.'),
+    m('formula', 'Eureka', 'i.formula_cura', 7.5, 0, 'microscopio', [('logro', 'i.formula', 'Imprime la Fórmula de la cura')], [('i.anticuerpos', 4)], 300,
+      'Con las cuatro cepas aisladas, el Microscopio la escribe. Guárdala: el Biorreactor la necesita dentro, pero no la gasta.', True),
+    m('centrifugadora', 'Mil vueltas', 'i.centrifugadora', 6, 1.5, 'muestras', [('i.centrifugadora', 1), ('i.anticuerpos', 6)], [('m.glass_bottle', 16)], 120,
+      'Dos anticuerpos por muestra. Aquí da igual la cepa, así que gasta las repetidas.'),
+    m('cura', 'Premio Nobel', 'i.cura', 9, 0, ['formula', 'centrifugadora'], [('i.biorreactor', 1), ('logro', 'i.cura', 'Fabrica la Cura')], [('m.golden_apple', 4)], 400,
+      'Tres anticuerpos, tres botellas de cristal y una manzana dorada dan tres curas.', True),
+    m('curado', 'Bienvenido de vuelta', 'i.granada_cura', 10.5, -1.5, 'cura', [('logro', 'i.curado', 'Devuelve a un infectado a lo que era')], [('m.emerald', 12)], 250,
+      'Con una jeringa, una granada, el pulverizador o la niebla del Difusor. Vuelve a ser quien era: un aldeano, una vaca o tu perro.'),
+    m('vacuna', 'Un pinchacito', 'i.vacuna', 10.5, 1.5, 'cura', [('i.vacuna', 1)], [('i.anticuerpos', 4)], 200,
+      'Tres días sin poder contagiarte. Lleva una zanahoria dorada.'),
+    m('difusor', 'Aire fresco', 'i.difusor_cura', 10.5, 0, 'cura', [('i.difusor_cura', 1), ('logro', 'i.difusor', 'Limpia 300 bloques con un Difusor')], [('i.cura', 3)], 350,
+      'La infección no entra en su niebla. Con varios puedes empujarla hasta el corazón.', True),
+    m('mutante', 'Demasiado músculo', 'i.masa_mutante', 12, -1.5, 'curado', [('logro', 'i.mutante', 'Acaba con un Mutante')], [('m.diamond', 3)], 500,
+      'Sale cuando la infección lleva tiempo creciendo. Tira piedras y salta. Dentro hay alguien: si lo curas cuando está a punto de caer, lo salvas.', True),
+    m('concentrada', 'Cuatro en una', 'i.cura_concentrada', 13.5, -1.5, 'mutante', [('i.cura_concentrada', 1)], [('i.granada_cura', 8)], 300,
+      'Cuatro curas, un diamante y la masa del Mutante. Es lo único que mata a un corazón.'),
+    m('corazon', 'Al corazón', 'i.vial_mutante', 13.5, 0, ['concentrada', 'difusor'], [('logro', 'i.corazon', 'Ponle una Cura concentrada a un Corazón mutante')], [('m.diamond', 5), ('i.vacuna', 1)], 600,
+      'Si el foco es pequeño, muere ahí mismo. Si ha crecido, lo que duerme dentro se despierta.', True),
+    m('cero', 'Paciente Cero', 'i.corazon_cero', 15, 0, 'corazon', [('logro', 'i.cero', 'Acaba con el Paciente Cero')], [('m.netherite_ingot', 1), ('m.enchanted_golden_apple', 1)], 1200,
+      'Llénalo de cura hasta que se le abra el pecho y pégale en el corazón antes de que se cierre. Y otra vez. Y otra.', True),
+    m('brazo', 'Con mis propias manos', 'i.brazo_mutante', 16.5, 0, 'cero', [('logro', 'i.brazo_arma', 'Lanza por los aires a tres de un puñetazo')], [('i.cura_concentrada', 1)], 500,
+      'Clic derecho lanza el látigo. Agachado, el puñetazo contra el suelo. No es contagioso. Casi seguro.', True),
 ])

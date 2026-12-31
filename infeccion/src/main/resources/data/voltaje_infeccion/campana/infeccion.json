@@ -1,0 +1,480 @@
+{
+ "orden": 49,
+ "titulo": "Paciente Cero",
+ "texto": "Algo se ha escapado de un laboratorio y se come el campo. Entra, averigua cómo se cura y acaba con ello antes de que llegue a tu casa.",
+ "icono": "voltaje_infeccion:formula_cura",
+ "color": "9BD03A",
+ "misiones": [
+  {
+   "id": "mascara",
+   "titulo": "No respires",
+   "texto": "Va en la cabeza y corta las esporas. Se gasta, y se arregla en el yunque con carbón.",
+   "icono": "voltaje_infeccion:mascara_gas",
+   "x": 0,
+   "y": 0,
+   "requiere": [],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:mascara_gas",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:coal",
+     "cantidad": 16
+    },
+    {
+     "id": "voltaje_infeccion:antiviral",
+     "cantidad": 2
+    }
+   ],
+   "xp": 60,
+   "grande": true
+  },
+  {
+   "id": "escaner",
+   "titulo": "Late por ahí",
+   "texto": "Clic derecho y busca un laboratorio abandonado. Si hay un corazón despierto cerca, la flecha roja te lleva a él.",
+   "icono": "voltaje_infeccion:escaner_biologico",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "mascara"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:escaner_biologico",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 1
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "laboratorio",
+   "titulo": "Laboratorio X-13",
+   "texto": "Por fuera es un puesto de cuarentena vacío. La escalera está dentro de la caseta. Abajo hay máquinas que aún funcionan, y gente que ya no.",
+   "icono": "voltaje_infeccion:pared_laboratorio",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "escaner"
+   ],
+   "tareas": [
+    {
+     "tipo": "leer",
+     "texto": "Baja al laboratorio y lee el cuaderno de la doctora Vela"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "consola",
+   "titulo": "No toques el botón rojo",
+   "texto": "No hace falta tocarlo para nada. Pero si lo tocas, corre: el corazón se come el laboratorio, sale por la escalera y sigue por el campo.",
+   "icono": "voltaje_infeccion:consola_contencion",
+   "x": 4.5,
+   "y": -1.5,
+   "requiere": [
+    "laboratorio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:consola",
+     "texto": "Abre la contención del tanque"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 1
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "muestras",
+   "titulo": "Cuatro cepas",
+   "texto": "Humana, animal, trepadora y de esporas. Hay que acercarse a cada uno sin matarlo y pasarle el kit.",
+   "icono": "voltaje_infeccion:kit_muestras",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "laboratorio"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:kit_muestras",
+     "cantidad": 4
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:muestra",
+     "texto": "Coge una muestra de un infectado vivo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_infeccion:kit_muestras",
+     "cantidad": 4
+    }
+   ],
+   "xp": 120,
+   "grande": true
+  },
+  {
+   "id": "microscopio",
+   "titulo": "Caza menor",
+   "texto": "Pon la muestra, dale a empezar y caza los virus con el ratón. Si pinchas una célula sana, pierdes tiempo.",
+   "icono": "voltaje_infeccion:microscopio",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "muestras"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:microscopio",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:microscopio",
+     "texto": "Aísla una cepa"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:spyglass",
+     "cantidad": 1
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "formula",
+   "titulo": "Eureka",
+   "texto": "Con las cuatro cepas aisladas, el Microscopio la escribe. Guárdala: el Biorreactor la necesita dentro, pero no la gasta.",
+   "icono": "voltaje_infeccion:formula_cura",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "microscopio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:formula",
+     "texto": "Imprime la Fórmula de la cura"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_infeccion:anticuerpos",
+     "cantidad": 4
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "centrifugadora",
+   "titulo": "Mil vueltas",
+   "texto": "Dos anticuerpos por muestra. Aquí da igual la cepa, así que gasta las repetidas.",
+   "icono": "voltaje_infeccion:centrifugadora",
+   "x": 6,
+   "y": 1.5,
+   "requiere": [
+    "muestras"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:centrifugadora",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:anticuerpos",
+     "cantidad": 6
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:glass_bottle",
+     "cantidad": 16
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "cura",
+   "titulo": "Premio Nobel",
+   "texto": "Tres anticuerpos, tres botellas de cristal y una manzana dorada dan tres curas.",
+   "icono": "voltaje_infeccion:cura",
+   "x": 9,
+   "y": 0,
+   "requiere": [
+    "formula",
+    "centrifugadora"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:biorreactor",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:cura",
+     "texto": "Fabrica la Cura"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 4
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "curado",
+   "titulo": "Bienvenido de vuelta",
+   "texto": "Con una jeringa, una granada, el pulverizador o la niebla del Difusor. Vuelve a ser quien era: un aldeano, una vaca o tu perro.",
+   "icono": "voltaje_infeccion:granada_cura",
+   "x": 10.5,
+   "y": -1.5,
+   "requiere": [
+    "cura"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:curado",
+     "texto": "Devuelve a un infectado a lo que era"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 12
+    }
+   ],
+   "xp": 250
+  },
+  {
+   "id": "vacuna",
+   "titulo": "Un pinchacito",
+   "texto": "Tres días sin poder contagiarte. Lleva una zanahoria dorada.",
+   "icono": "voltaje_infeccion:vacuna",
+   "x": 10.5,
+   "y": 1.5,
+   "requiere": [
+    "cura"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:vacuna",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_infeccion:anticuerpos",
+     "cantidad": 4
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "difusor",
+   "titulo": "Aire fresco",
+   "texto": "La infección no entra en su niebla. Con varios puedes empujarla hasta el corazón.",
+   "icono": "voltaje_infeccion:difusor_cura",
+   "x": 10.5,
+   "y": 0,
+   "requiere": [
+    "cura"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:difusor_cura",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:difusor",
+     "texto": "Limpia 300 bloques con un Difusor"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_infeccion:cura",
+     "cantidad": 3
+    }
+   ],
+   "xp": 350,
+   "grande": true
+  },
+  {
+   "id": "mutante",
+   "titulo": "Demasiado músculo",
+   "texto": "Sale cuando la infección lleva tiempo creciendo. Tira piedras y salta. Dentro hay alguien: si lo curas cuando está a punto de caer, lo salvas.",
+   "icono": "voltaje_infeccion:masa_mutante",
+   "x": 12,
+   "y": -1.5,
+   "requiere": [
+    "curado"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:mutante",
+     "texto": "Acaba con un Mutante"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 3
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "concentrada",
+   "titulo": "Cuatro en una",
+   "texto": "Cuatro curas, un diamante y la masa del Mutante. Es lo único que mata a un corazón.",
+   "icono": "voltaje_infeccion:cura_concentrada",
+   "x": 13.5,
+   "y": -1.5,
+   "requiere": [
+    "mutante"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_infeccion:cura_concentrada",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_infeccion:granada_cura",
+     "cantidad": 8
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "corazon",
+   "titulo": "Al corazón",
+   "texto": "Si el foco es pequeño, muere ahí mismo. Si ha crecido, lo que duerme dentro se despierta.",
+   "icono": "voltaje_infeccion:vial_mutante",
+   "x": 13.5,
+   "y": 0,
+   "requiere": [
+    "concentrada",
+    "difusor"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:corazon",
+     "texto": "Ponle una Cura concentrada a un Corazón mutante"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 5
+    },
+    {
+     "id": "voltaje_infeccion:vacuna",
+     "cantidad": 1
+    }
+   ],
+   "xp": 600,
+   "grande": true
+  },
+  {
+   "id": "cero",
+   "titulo": "Paciente Cero",
+   "texto": "Llénalo de cura hasta que se le abra el pecho y pégale en el corazón antes de que se cierre. Y otra vez. Y otra.",
+   "icono": "voltaje_infeccion:corazon_cero",
+   "x": 15,
+   "y": 0,
+   "requiere": [
+    "corazon"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:cero",
+     "texto": "Acaba con el Paciente Cero"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:enchanted_golden_apple",
+     "cantidad": 1
+    }
+   ],
+   "xp": 1200,
+   "grande": true
+  },
+  {
+   "id": "brazo",
+   "titulo": "Con mis propias manos",
+   "texto": "Clic derecho lanza el látigo. Agachado, el puñetazo contra el suelo. No es contagioso. Casi seguro.",
+   "icono": "voltaje_infeccion:brazo_mutante",
+   "x": 16.5,
+   "y": 0,
+   "requiere": [
+    "cero"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_infeccion:brazo_arma",
+     "texto": "Lanza por los aires a tres de un puñetazo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_infeccion:cura_concentrada",
+     "cantidad": 1
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  }
+ ]
+}
