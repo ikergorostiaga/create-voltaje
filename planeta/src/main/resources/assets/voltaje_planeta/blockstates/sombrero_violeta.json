@@ -1,7 +1,53 @@
 {
   "variants": {
-    "": {
-      "model": "voltaje_planeta:block/sombrero_violeta"
-    }
+    "": [
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta",
+        "weight": 1
+      },
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta_poco",
+        "weight": 2
+      },
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta_poco",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta_poco",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta_poco",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta_liso",
+        "weight": 4
+      },
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta_liso",
+        "y": 90,
+        "weight": 4
+      },
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta_liso",
+        "y": 180,
+        "weight": 4
+      },
+      {
+        "model": "voltaje_planeta:block/sombrero_violeta_liso",
+        "y": 270,
+        "weight": 4
+      }
+    ]
   }
 }

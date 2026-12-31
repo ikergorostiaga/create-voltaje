@@ -644,7 +644,7 @@ capitulo('voltaje_planeta', 'centro', 48, 'Viaje al centro de la Tierra', 'p.tun
     m('carbonado', 'Más duro que el diamante', 'p.carbonado', 4.5, 1.5, 'rubies', [('logro', 'p.carbonado', 'Consigue un carbonado')], [('m.diamond', 3)], 250,
       'Diamante negro. Está muy abajo, a la altura del magma: con la Tuneladora, la lava no es problema.', True),
     m('broca', 'Cinco por cinco', 'p.broca_carbonado', 6, 1.5, 'carbonado', [('logro', 'p.broca', 'Ponle a la Tuneladora la broca de carbonado')], [('v.bateria_portatil', 1), ('p.carbonado', 1)], 300,
-      'Clic derecho en la Tuneladora con la broca en la mano. El triple de deprisa.', True),
+      'Clic derecho en la Tuneladora con la broca en la mano. Va más deprisa.', True),
     m('escorpion', 'Con el aguijón en la mano', 'p.capullo_cristal', 6, 0, ['cristales', 'carbonado'], [('logro', 'p.escorpion', 'Vence al Escorpión de cristal')], [('m.netherite_ingot', 1), ('m.enchanted_golden_apple', 1)], 1000,
       'Busca un círculo de columnas de colores y toca el capullo. Aguanta su rayo escondido, y dale cuando se quede agotado.', True),
     m('guante', 'La tierra obedece', 'p.guante_tierra', 7.5, 0, 'escorpion', [('logro', 'p.guante', 'Usa el Guante de la Tierra')], [('p.rubi', 8)], 400,

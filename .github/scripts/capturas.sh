@@ -335,12 +335,12 @@ for n in $LISTA; do
   elif [ $n -eq 637 ]; then
     foto "$N"; xdotool keydown w; xdotool key F5; sleep 0.8; rafaga 8 1; xdotool keyup w; xdotool key F5; sleep 0.3; xdotool key F5
   elif [ $n -eq 640 ]; then
-    foto "$N"; sleep 4.5; foto "${N}b"
+    foto "$N"; sleep 9; foto "${N}b"
   elif [ $n -eq 641 ]; then
     for q in 1 2 3 4 5 6; do xdotool key $q; sleep 0.8; foto "${N}m$q"; done
     inventario; for k in 0 1 2 3 4 5 6 7 8; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
   elif [ $n -eq 642 ]; then
-    foto "$N"; xdotool click 3; rafaga 9 0.25; sleep 2.5; xdotool keydown shift; sleep 0.5; xdotool click 3; sleep 0.8; foto "${N}b"; xdotool keyup shift; sleep 1; foto "${N}c"
+    xdotool key 1; sleep 0.6; foto "$N"; xdotool click 3; rafaga 9 0.25; sleep 2.5; xdotool keydown shift; sleep 0.5; xdotool click 3; sleep 0.8; foto "${N}b"; xdotool keyup shift; sleep 1; foto "${N}c"
   elif [ $n -eq 644 ]; then
     for k in 0 1 2 3; do
       inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w

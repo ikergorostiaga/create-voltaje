@@ -121,12 +121,12 @@ def tallo(arriba):
     return t
 
 
-def sombrero(r, seed):
+def sombrero(r, seed, lunares=((4, 4, 2.3), (12, 3, 1.3), (11, 11, 2.6), (3, 12, 1.5), (7, 8, 0.8))):
     t = Tex()
     for y in range(16):
         for x in range(16):
             t.px(x, y, R(r, max(1, min(4, int(2 + 1.7 * h2(x // 3, y // 3, seed) + (h2(x, y, seed + 1) - 0.5) * 1.2)))))
-    for cx, cy, s in ((4, 4, 2.3), (12, 3, 1.3), (11, 11, 2.6), (3, 12, 1.5), (7, 8, 0.8)):     # lunares de luz
+    for cx, cy, s in lunares:     # los lunares de luz
         for y in range(16):
             for x in range(16):
                 d = min(math.hypot(x - cx - a, y - cy - b) for a in (-16, 0, 16) for b in (-16, 0, 16))
@@ -248,7 +248,10 @@ def capullo():
 
 def texturas():
     save(roca(), 'roca_manto'); save(mena(CARBON, 9705, False), 'mena_carbonado'); save(mena(RUBI, 9706, True), 'mena_rubi'); save(musgo(True), 'musgo_luz'); save(musgo(False), 'musgo_luz_lado'); save(tallo(False), 'tallo_seta'); save(tallo(True), 'tallo_seta_arriba')
-    save(sombrero(AZUL, 9735), 'sombrero_azul'); save(sombrero(VIOLETA, 9737), 'sombrero_violeta'); save(hierba(), 'hierba_luz'); save(flor(), 'flor_farol'); save(liana(False), 'liana_luz'); save(liana(True), 'liana_luz_punta')
+    save(sombrero(AZUL, 9735), 'sombrero_azul'); save(sombrero(VIOLETA, 9737), 'sombrero_violeta')
+    for n, r, s in (('azul', AZUL, 9735), ('violeta', VIOLETA, 9737)):
+        save(sombrero(r, s + 40, ()), f'sombrero_{n}_liso'); save(sombrero(r, s + 60, ((5, 10, 1.4), (12, 4, 0.8))), f'sombrero_{n}_poco')
+    save(hierba(), 'hierba_luz'); save(flor(), 'flor_farol'); save(liana(False), 'liana_luz'); save(liana(True), 'liana_luz_punta')
     for i, (n, r) in enumerate(GEMAS.items()):
         save(gema(r, 9710 + i * 3), 'cristal_' + n); save(brote(r, 9780 + i), 'brote_' + n)
     save(oruga(), 'ce_oruga'); save(broca(ACERO, 9741), 'ce_broca'); save(metal(ACERO, 8, 9742), 'ce_diente'); save(broca(CARBON, 9743, True), 'ce_broca_negra'); save(gema(GEMAS['rosa'], 9744, 255), 'ce_carb'); save(mandos(), 'ce_mandos'); save(cuero(), 'ce_cuero')
@@ -275,7 +278,12 @@ def plano(n):
 def bloques():
     cubo('roca_manto'); estado('roca_manto', {'variants': {'': [B('roca_manto', y=g) for g in (0, 90, 180, 270)]}}); cubo('mena_carbonado'); cubo('mena_rubi')
     estado('roca_alzada', {'variants': {'': [B('roca_manto', y=g) for g in (0, 90, 180, 270)]}})
-    cubo('musgo_luz', 'cube_bottom_top', top='musgo_luz', side='musgo_luz_lado', bottom='roca_manto'); estado('musgo_luz', {'variants': {'': [B('musgo_luz', y=g) for g in (0, 90, 180, 270)]}}); cubo('sombrero_azul'); cubo('sombrero_violeta')
+    cubo('musgo_luz', 'cube_bottom_top', top='musgo_luz', side='musgo_luz_lado', bottom='roca_manto'); estado('musgo_luz', {'variants': {'': [B('musgo_luz', y=g) for g in (0, 90, 180, 270)]}}); 
+    for n in ('sombrero_azul', 'sombrero_violeta'):      # casi todo liso, con lunares sueltos
+        cubo(n)
+        for v in ('liso', 'poco'):
+            json.dump({'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{N}{n}_{v}'}}, open(f'{px.OUT}/models/block/{n}_{v}.json', 'w'), indent=2)
+        estado(n, {'variants': {'': [B(n, y=g, weight=1) for g in (0, 90)] + [B(f'{n}_poco', y=g, weight=2) for g in (0, 90, 180, 270)] + [B(f'{n}_liso', y=g, weight=4) for g in (0, 90, 180, 270)]}})
     cubo('tallo_seta', 'cube_column', end='tallo_seta_arriba', side='tallo_seta'); estado('tallo_seta', {'variants': {'axis=y': B('tallo_seta'), 'axis=z': B('tallo_seta', x=90), 'axis=x': B('tallo_seta', x=90, y=90)}})
     como = {'up': {}, 'down': dict(x=180), 'north': dict(x=90), 'south': dict(x=90, y=180), 'east': dict(x=90, y=90), 'west': dict(x=90, y=270)}
     for n in COLORES:

@@ -91,11 +91,13 @@ final class PruebaCentro {
     }
 
     /** La hace avanzar taladrando, como si alguien apretara hacia delante. */
-    private static void avanza(ServerLevel l, TuneladoraEntity t, int ticks, float pitch, double hastaY) {
+    private static int avanza(ServerLevel l, TuneladoraEntity t, int ticks, float pitch, double hastaY) {
         t.setXRot(pitch);
-        for (int i = 0; i < ticks && t.getY() > hastaY; i++)
+        int i = 0;
+        for (double x = t.getX(); i < ticks && t.getY() > hastaY && t.getX() < x + 17; i++)
             if (t.taladrar(l, null) == 0)
-                t.setPos(t.position().add(Vec3.directionFromRotation(pitch, t.getYRot()).scale(0.17)));
+                t.setPos(t.position().add(Vec3.directionFromRotation(pitch, t.getYRot()).scale(t.carbonado() ? 0.26 : 0.17)));
+        return i;
     }
 
     static int preparar(ServerLevel l) {
@@ -109,8 +111,7 @@ final class PruebaCentro {
         t.setEnergia(TuneladoraEntity.CAPACIDAD);
         g.setEnergia(TuneladoraEntity.CAPACIDAD);
         g.ponerCarbonado(true);
-        avanza(l, t, 300, 0, -1000);
-        avanza(l, g, 300, 0, -1000);
+        int tarda = avanza(l, t, 400, 0, -1000), tardaCarb = avanza(l, g, 400, 0, -1000);
         BlockPos a = TUNEL.offset(6, 0, -1), b = TUNEL.offset(10, 2, 1);
         int hueco = cuenta(l, Blocks.AIR, a, b), fuera = cuenta(l, Blocks.STONE, a.offset(0, 0, -1), b.offset(0, 0, -2)) + cuenta(l, Blocks.STONE, a.offset(0, 3, 0), b.offset(0, 1, 0));
         decir(l, hueco == 45, "la tuneladora abre un túnel de tres por tres (" + hueco + " de 45)");
@@ -120,7 +121,7 @@ final class PruebaCentro {
             piedras += s.is(Items.COBBLESTONE) ? s.getCount() : 0;
         decir(l, piedras >= 45 && t.getEnergia() == TuneladoraEntity.CAPACIDAD - piedras * 220, "lo que saca va a la bodega y gasta energía (" + piedras + " piedras)");
         int ancho = cuenta(l, Blocks.AIR, ANCHO.offset(6, 0, -2), ANCHO.offset(10, 4, 2));
-        decir(l, ancho == 125 && g.getX() > t.getX() + 2, "con la broca de carbonado, de cinco por cinco (" + ancho + " de 125) y más deprisa (" + (int) (g.getX() - t.getX()) + " bloques más lejos)");
+        decir(l, ancho == 125 && tardaCarb < tarda, "con la broca de carbonado, de cinco por cinco (" + ancho + " de 125) y más deprisa (" + tardaCarb + " ticks en vez de " + tarda + ")");
         ServerLevel c = l.getServer().getLevel(Centro.MUNDO);
         c.setChunkForced(POZO.getX() >> 4, POZO.getZ() >> 4, true);
         // hacia abajo, con un cerdo dentro: atraviesa la piedra base y viaja sola

@@ -107,17 +107,34 @@ final class EscenaCentro {
             return 0;
         var caja = st.getBoundingBox();
         BlockPos m = caja.getCenter();
-        double lejos = que.startsWith("nido") ? 25 : 15;
-        // desde la esquina con más sitio
-        float yaw = 0;
-        for (float y : new float[] { 45, 135, 225, 315 }) {
-            Vec3 d = Vec3.directionFromRotation(0, y);
-            int s = suelo(c, Mth.floor(m.getX() - d.x * lejos), Mth.floor(m.getZ() - d.z * lejos));
-            if (s > 0 && s < caja.minY() + 8)
-                yaw = y;
-        }
-        Vec3 d = Vec3.directionFromRotation(0, yaw);
-        p.teleportTo(c, m.getX() + 0.5 - d.x * lejos, caja.minY() + (que.startsWith("nido") ? 15 : 9), m.getZ() + 0.5 - d.z * lejos, yaw, que.startsWith("nido") ? 32 : 30);
+        for (int x = (m.getX() >> 4) - 3; x <= (m.getX() >> 4) + 3; x++)
+            for (int z = (m.getZ() >> 4) - 3; z <= (m.getZ() >> 4) + 3; z++)
+                c.getChunk(x, z);
+        // desde donde se vea de más lejos sin nada por medio
+        Vec3 centro = Vec3.atCenterOf(new BlockPos(m.getX(), caja.minY() + 4, m.getZ()));
+        double nota = -1;
+        Vec3 sitio = centro.add(0, 12, 0);
+        for (int k = 0; k < 16; k++)
+            for (double lejos = que.startsWith("nido") ? 25 : 17; lejos > 6; lejos -= 2)
+                for (int alto = 4; alto <= 14; alto += 2) {
+                    Vec3 q = centro.add(Math.cos(k * Math.PI / 8) * lejos, alto, Math.sin(k * Math.PI / 8) * lejos);
+                    if (!c.getBlockState(BlockPos.containing(q)).isAir())
+                        continue;
+                    int ve = 0;
+                    for (int i = -1; i <= 1; i++)
+                        for (int j = -1; j <= 1; j++) {
+                            Vec3 a = centro.add(i * 6, 0, j * 6);
+                            Vec3 toca = c.clip(new net.minecraft.world.level.ClipContext(q, a, net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getLocation();
+                            ve += toca.distanceTo(a) < 5 ? 1 : 0;
+                        }
+                    double n = ve * 10 + lejos - Math.abs(alto - 9) * 0.5;
+                    if (n > nota) {
+                        nota = n;
+                        sitio = q;
+                    }
+                }
+        Vec3 d = centro.subtract(sitio);
+        p.teleportTo(c, sitio.x, sitio.y - p.getEyeHeight(), sitio.z, (float) (Mth.atan2(-d.x, d.z) * Mth.RAD_TO_DEG), (float) (-Mth.atan2(d.y, d.horizontalDistance()) * Mth.RAD_TO_DEG));
         return 1;
     }
 

@@ -54,7 +54,7 @@ f('e636c', *bien('entity @a[advancements={voltaje_planeta:centro=true}]', 'el ju
 esc(637, 0, [N('survival'), QUITA, 'execute in overworld run tp @a 13.5 -60 14.5 -90 4', TUNE(15.5, -60, 14.5, -90, '1b'), 'schedule function escena:e637b 2s'], [], 5, 14)
 f('e637b', SUBE)
 # --- los bloques, los objetos y el guante
-esc(640, 641, [N('spectator'), VE(8, -57.4, 43.6, 8, -59.8, 52)], ['schedule function escena:e640b 3s'], 6, 9)
+esc(640, 641, [N('spectator'), VE(6, -57.6, 41, 7, -59.6, 52)], ['schedule function escena:e640b 7s'], 6, 14)
 f('e640b', VE(13, -59, 48.4, 15.2, -58.6, 53))
 COSAS = ['tuneladora', 'guante_tierra', 'broca_carbonado', 'carbonado', 'rubi', 'aguijon_cristal', 'capullo_cristal', 'cristal_rosa', 'flor_farol']
 MAS = ['topo_minero_spawn_egg', 'geodon_spawn_egg', 'escorpion_cristal_spawn_egg', 'brote_azul', 'liana_luz', 'hierba_luz', 'musgo_luz', 'mena_rubi', 'mena_carbonado']

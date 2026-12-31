@@ -51,4 +51,6 @@ schedule function prueba:venus 13s
 # Planeta: un tornado, un terremoto y un tsunami, lejos de todo lo demás
 forceload add 1072 1072 1279 1263
 schedule function prueba:planeta 15s
+# los trozos del Centro de la Tierra, un poco antes de usarlos
+schedule function prueba:centro_carga 28s
 schedule function prueba:centro 34s

@@ -49,7 +49,7 @@ public final class TuneladoraCliente {
     @SubscribeEvent
     public static void lejos(CalculateDetachedCameraDistanceEvent event) {
         if (mia() != null)
-            event.setDistance(Math.max(event.getDistance(), 9));
+            event.setDistance(Math.max(event.getDistance(), mia().tela > 0.2f ? 20 : 9));
     }
 
     // ------------------------------------------------------------------ dentro de la lava
@@ -117,10 +117,12 @@ public final class TuneladoraCliente {
         Minecraft mc = Minecraft.getInstance();
         Level l = t.level();
         RandomSource r = l.random;
-        if (t.gas() && r.nextInt(t.muerde() ? 1 : 3) == 0)
+        // dentro del túnel el humo taparía la cámara de quien la conduce
+        boolean dentro = t.muerde() && t == mia();
+        if (t.gas() && r.nextInt(dentro ? 9 : t.muerde() ? 1 : 3) == 0)
             for (int lado = -1; lado <= 1; lado += 2) {
                 Vec3 p = punto(t, lado * 0.59, 1.25, -1.1);
-                l.addParticle(t.muerde() ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, p.x, p.y, p.z, r.nextGaussian() * 0.01, 0.07, r.nextGaussian() * 0.01);
+                l.addParticle(t.muerde() && !dentro ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, p.x, p.y, p.z, r.nextGaussian() * 0.01, 0.07, r.nextGaussian() * 0.01);
             }
         if (t.muerde() && t.gas()) {
             double ancho = t.carbonado() ? 2 : 1.25;
@@ -136,7 +138,7 @@ public final class TuneladoraCliente {
                 l.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, st), p.x, p.y, p.z, v.x * 6, v.y * 6 + 1, v.z * 6);
                 if (r.nextInt(4) == 0)
                     l.addParticle(ParticleTypes.LAVA, p.x, p.y, p.z, 0, 0, 0);
-                if (r.nextInt(3) == 0)
+                if (r.nextInt(dentro ? 16 : 3) == 0)
                     l.addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.x, p.y, p.z, v.x * 0.4, v.y * 0.4, v.z * 0.4);
             }
         }

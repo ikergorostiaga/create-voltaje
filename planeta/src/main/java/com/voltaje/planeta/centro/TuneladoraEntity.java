@@ -134,7 +134,7 @@ public class TuneladoraEntity extends Entity implements IEnergyStorage {
         return entityData.get(GAS) && getEnergia() > 0;
     }
 
-    /** Si lleva la broca de carbonado: abre cinco por cinco y va el triple de deprisa. */
+    /** Si lleva la broca de carbonado: abre cinco por cinco y va más deprisa. */
     public boolean carbonado() {
         return entityData.get(CARBONADO);
     }
@@ -394,7 +394,7 @@ public class TuneladoraEntity extends Entity implements IEnergyStorage {
             quiere = 0;
         setXRot(getXRot() + Mth.clamp((quiere - getXRot()) * 0.14f, -2.6f, 2.6f));
         double z = anda ? piloto.zza < 0 ? piloto.zza * 0.6 : piloto.zza : 0;
-        Vec3 d = Vec3.directionFromRotation(getXRot(), getYRot()).scale(z * (nada ? NADA : sujeta || getXRot() > 6 ? TUNEL : RUEDA));
+        Vec3 d = Vec3.directionFromRotation(getXRot(), getYRot()).scale(z * (nada ? NADA : sujeta || getXRot() > 6 ? carbonado() ? RUEDA : TUNEL : RUEDA));
         andar(d.x, d.y, d.z, nada || sujeta || getXRot() > 6 && z > 0 && onGround());
     }
 

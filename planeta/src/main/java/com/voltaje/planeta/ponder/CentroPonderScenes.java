@@ -109,7 +109,7 @@ public class CentroPonderScenes {
         clic(scene, sale.add(0, 3, 0), PlanetaItems.BROCA.asStack());
         scene.world().modifyEntity(g, e -> ((TuneladoraEntity) e).ponerCarbonado(true));
         scene.effects().indicateSuccess(util.grid().at(5, 5, 3));
-        texto(scene, "Con una Broca de carbonado abre túneles de cinco por cinco bloques, y el triple de deprisa", sale.add(0, 1.2, 2), true);
+        texto(scene, "Con una Broca de carbonado abre túneles de cinco por cinco bloques, y más deprisa", sale.add(0, 1.2, 2), true);
         scene.markAsFinished();
     }
 

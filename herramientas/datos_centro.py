@@ -231,7 +231,7 @@ INGLES = {
         'The Tunneller seats two and is charged at a Charging Post. Sneak and right-click opens its hold',
         'It goes where you look and eats through the rock, three by three blocks. Whatever comes out goes into the hold',
         'Look down and keep going: inside the rock it holds on to the walls. Lava does nothing to it',
-        'With a Carbonado Drill Head it opens tunnels of five by five blocks, three times faster']),
+        'With a Carbonado Drill Head it opens tunnels of five by five blocks, and faster']),
     'centro_tierra': ('Journey to the center of the Earth', [
         'The Tunneller is the only thing that goes through the bedrock at the bottom of the world',
         'Underneath is the Center of the Earth: huge caverns with forests that glow, giant crystals and a sea of magma',

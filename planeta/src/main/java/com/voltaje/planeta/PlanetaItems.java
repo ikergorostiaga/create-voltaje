@@ -25,7 +25,7 @@ public class PlanetaItems {
 
     // ---- el Centro de la Tierra
     public static final ItemEntry<TuneladoraItem> TUNELADORA = VoltajePlaneta.REGISTRATE.item("tuneladora", TuneladoraItem::new).properties(p -> p.rarity(Rarity.RARE).fireResistant()).register();
-    public static final ItemEntry<TextoItem> BROCA = VoltajePlaneta.REGISTRATE.item("broca_carbonado", p -> new TextoItem(p, "Clic derecho en una Tuneladora: abre túneles", "de cinco por cinco y va el triple de deprisa"))
+    public static final ItemEntry<TextoItem> BROCA = VoltajePlaneta.REGISTRATE.item("broca_carbonado", p -> new TextoItem(p, "Clic derecho en una Tuneladora: abre túneles", "de cinco por cinco y va más deprisa"))
             .properties(p -> p.stacksTo(1).rarity(Rarity.RARE).fireResistant()).register();
     public static final ItemEntry<TextoItem> CARBONADO = VoltajePlaneta.REGISTRATE.item("carbonado", p -> new TextoItem(p, "Diamante negro: lo más duro que hay", "Solo se encuentra en el Centro de la Tierra"))
             .properties(p -> p.rarity(Rarity.UNCOMMON).fireResistant()).register();
