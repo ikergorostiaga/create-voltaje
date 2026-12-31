@@ -1,5 +1,13 @@
 package com.voltaje.cromo.client;
 
+import com.voltaje.cromo.ciudad.AerococheItem;
+import com.voltaje.cromo.ciudad.Ciudad;
+import com.voltaje.cromo.ciudad.CiudadItems;
+import com.voltaje.cromo.ciudad.CiudadanoEntity;
+import com.voltaje.cromo.client.ciudad.AerococheCliente;
+import com.voltaje.cromo.client.ciudad.AerococheRenderer;
+import com.voltaje.cromo.client.ciudad.CieloCiudad;
+import com.voltaje.cromo.client.ciudad.CiudadCliente;
 import com.voltaje.cromo.CromoItems;
 import com.voltaje.cromo.CromoRegistro;
 import com.voltaje.cromo.VoltajeCromo;
@@ -13,6 +21,7 @@ import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.entity.EntityType;
@@ -24,6 +33,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -39,6 +49,7 @@ public final class CromoClient {
     @SubscribeEvent
     public static void alArrancar(FMLClientSetupEvent event) {
         PonderIndex.addPlugin(new CromoPonderPlugin());
+        event.enqueueWork(() -> ItemProperties.register(CiudadItems.AEROCOCHE.get(), VoltajeCromo.rl("modelo"), (s, level, e, n) -> AerococheItem.modelo(s) / 2f));
     }
 
     @SubscribeEvent
@@ -52,6 +63,9 @@ public final class CromoClient {
         event.registerEntityRenderer(CromoRegistro.CIRUJANO.get(), c -> new GenteRenderer<>(c, e -> "cirujano"));
         event.registerEntityRenderer(CromoRegistro.BALA.get(), BalaRenderer::new);
         event.registerEntityRenderer(CromoRegistro.MOTO.get(), MotoRenderer::new);
+        event.registerEntityRenderer(CromoRegistro.CIUDADANO.get(), c -> new GenteRenderer<>(c, CiudadanoEntity::piel));
+        event.registerEntityRenderer(CromoRegistro.AGENTE.get(), c -> new GenteRenderer<>(c, Cromado::piel));
+        event.registerEntityRenderer(CromoRegistro.AEROCOCHE.get(), AerococheRenderer::new);
     }
 
     @SubscribeEvent
@@ -93,11 +107,18 @@ public final class CromoClient {
         event.registerBelow(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("vista"), CromoHud::vista);
         event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("cuerpo"), CromoHud::cuerpo);
         event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("moto"), MotoCliente::dibujar);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("aerocoche"), AerococheCliente::dibujar);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeCromo.rl("ciudad"), CiudadCliente::dibujar);
     }
 
     @SubscribeEvent
     public static void manos(RegisterClientExtensionsEvent event) {
         event.registerItem(new PistolaCliente(), CromoItems.PISTOLA.get());
+    }
+
+    @SubscribeEvent
+    public static void cielos(RegisterDimensionSpecialEffectsEvent event) {
+        event.register(Ciudad.MUNDO.location(), new CieloCiudad());
     }
 
     /** La marca de cada implante, del color de su calidad. */
@@ -106,6 +127,7 @@ public final class CromoClient {
         event.register((s, capa) -> capa == 1 ? 0xFF000000 | ImplanteItem.calidad(s).color : -1,
                 CromoItems.IMPLANTES.values().stream().map(i -> (ItemLike) i.get()).toArray(ItemLike[]::new));
         // los neones de la moto guardada, de su color
+        event.register((s, capa) -> capa == 1 ? 0xFF000000 | AerococheRenderer.pintura(AerococheItem.color(s)) : -1, CiudadItems.AEROCOCHE.get());
         event.register((s, capa) -> capa == 1 ? 0xFF000000 | MotoEntity.neon(MotoItem.color(s)) : capa == 2 ? 0xFF000000 | MotoEntity.pintura(MotoItem.color(s)) : -1, CromoItems.MOTO.get());
     }
 }

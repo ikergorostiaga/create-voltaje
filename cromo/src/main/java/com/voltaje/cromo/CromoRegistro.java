@@ -5,6 +5,11 @@ import java.util.function.Supplier;
 import com.voltaje.TieneEnergia;
 import com.voltaje.VoltajeComponents;
 import com.voltaje.item.ObjetoConEnergia;
+import com.voltaje.cromo.ciudad.AerococheEntity;
+import com.voltaje.cromo.ciudad.AgenteEntity;
+import com.voltaje.cromo.ciudad.CiudadGenerador;
+import com.voltaje.cromo.ciudad.CiudadanoEntity;
+import com.voltaje.cromo.ciudad.Ficha;
 import com.voltaje.cromo.cuerpo.Calidad;
 import com.voltaje.cromo.cuerpo.Cuerpo;
 import com.voltaje.cromo.cuerpo.MicroMisilEntity;
@@ -80,6 +85,26 @@ public class CromoRegistro {
     public static final DeferredHolder<EntityType<?>, EntityType<MotoEntity>> MOTO = ENTIDADES.register("moto_neon",
             () -> EntityType.Builder.<MotoEntity>of(MotoEntity::new, MobCategory.MISC).sized(1, 1.05f).clientTrackingRange(10).updateInterval(2).fireImmune().build("moto_neon"));
 
+    // ---------------------------------------------------------------- la ciudad
+
+    /** Lo que la ciudad sabe de cada uno: la policía, la fama y el encargo que lleva. */
+    public static final Supplier<AttachmentType<Ficha>> FICHA = PEGADOS.register("ficha", () -> AttachmentType.builder(() -> new Ficha()).serialize(Ficha.GUARDAR).copyOnDeath().build());
+
+    public static final DeferredHolder<EntityType<?>, EntityType<CiudadanoEntity>> CIUDADANO = ENTIDADES.register("ciudadano",
+            () -> EntityType.Builder.<CiudadanoEntity>of(CiudadanoEntity::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(6).build("ciudadano"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<AgenteEntity>> AGENTE = ENTIDADES.register("agente",
+            () -> EntityType.Builder.<AgenteEntity>of(AgenteEntity::new, MobCategory.MONSTER).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(8).build("agente"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<AerococheEntity>> AEROCOCHE = ENTIDADES.register("aerocoche",
+            () -> EntityType.Builder.<AerococheEntity>of(AerococheEntity::new, MobCategory.MISC).sized(2.2f, 1.25f).clientTrackingRange(10).updateInterval(2).fireImmune().build("aerocoche"));
+
+    private static final DeferredRegister<com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.chunk.ChunkGenerator>> GENERADORES = DeferredRegister.create(Registries.CHUNK_GENERATOR, VoltajeCromo.MOD_ID);
+
+    static {
+        GENERADORES.register("ciudad", () -> CiudadGenerador.CODEC);
+    }
+
     // ---------------------------------------------------------------- sonidos
 
     public static final Supplier<SoundEvent> SON_OPERACION = sonido("operacion");
@@ -118,6 +143,25 @@ public class CromoRegistro {
     public static final Supplier<SoundEvent> SON_MOTO_MOTOR = sonido("moto_motor");
     public static final Supplier<SoundEvent> SON_MOTO_TURBO = sonido("moto_turbo");
 
+    public static final Supplier<SoundEvent> SON_AEROCOCHE = sonido("aerocoche");
+    public static final Supplier<SoundEvent> SON_AEROCOCHE_MOTOR = sonido("aerocoche_motor");
+    public static final Supplier<SoundEvent> SON_PUERTA_COCHE = sonido("puerta_coche");
+    public static final Supplier<SoundEvent> SON_CLAXON = sonido("claxon");
+    public static final Supplier<SoundEvent> SON_SIRENA = sonido("sirena");
+    public static final Supplier<SoundEvent> SON_BUSCADO = sonido("buscado");
+    public static final Supplier<SoundEvent> SON_ALARMA = sonido("alarma");
+    public static final Supplier<SoundEvent> SON_CAJERO = sonido("cajero");
+    public static final Supplier<SoundEvent> SON_LATA = sonido("lata");
+    public static final Supplier<SoundEvent> SON_FORZAR = sonido("forzar_caja");
+    public static final Supplier<SoundEvent> SON_CAJA = sonido("abrir_caja");
+    public static final Supplier<SoundEvent> SON_ELEVADOR = sonido("elevador");
+    public static final Supplier<SoundEvent> SON_ENCARGO = sonido("encargo");
+    public static final Supplier<SoundEvent> SON_ENCARGO_HECHO = sonido("encargo_hecho");
+    public static final Supplier<SoundEvent> SON_EMBOSCADA = sonido("emboscada");
+    public static final Supplier<SoundEvent> SON_CIUDAD = sonido("ambiente_ciudad");
+    /** La suena el bioma de la ciudad. */
+    public static final Supplier<SoundEvent> MUSICA_CIUDAD = sonido("musica_ciudad");
+
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre, () -> SoundEvent.createVariableRangeEvent(VoltajeCromo.rl(nombre)));
     }
@@ -129,6 +173,7 @@ public class CromoRegistro {
         SONIDOS.register(bus);
         COMPONENTES.register(bus);
         PEGADOS.register(bus);
+        GENERADORES.register(bus);
         bus.addListener(CromoRegistro::capacidades);
         bus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(VOLUNTARIO.get(), VoluntarioEntity.atributos().build());
@@ -136,6 +181,8 @@ public class CromoRegistro {
             e.put(PANDILLERO.get(), Cromado.atributos(28, 0.3, 4).add(Attributes.ARMOR, 3).build());
             e.put(JEFE_BANDA.get(), Cromado.atributos(240, 0.3, 11).add(Attributes.ARMOR, 8).add(Attributes.KNOCKBACK_RESISTANCE, 0.7).add(Attributes.SCALE, 1.15).build());
             e.put(CIRUJANO.get(), CirujanoEntity.atributos().build());
+            e.put(CIUDADANO.get(), CiudadanoEntity.atributos().build());
+            e.put(AGENTE.get(), Cromado.atributos(30, 0.32, 5).add(Attributes.ARMOR, 6).add(Attributes.KNOCKBACK_RESISTANCE, 0.1).build());
         });
     }
 
@@ -157,8 +204,10 @@ public class CromoRegistro {
         });
         // la moto se carga en el poste de carga
         event.registerEntity(Capabilities.EnergyStorage.ENTITY, MOTO.get(), (m, lado) -> m);
+        event.registerEntity(Capabilities.EnergyStorage.ENTITY, AEROCOCHE.get(), (c, lado) -> c.modo() == AerococheEntity.LIBRE ? c : null);
         objeto(event, CromoItems.PISTOLA.get());
         objeto(event, CromoItems.MOTO.get());
+        objeto(event, com.voltaje.cromo.ciudad.CiudadItems.AEROCOCHE.get());
         event.registerItem(Capabilities.EnergyStorage.ITEM, (s, nada) -> new ComponentEnergyStorage(s, VoltajeComponents.ENERGIA.get(),
                 CromoItems.INYECTOR.get().getCapacidad(), CromoItems.INYECTOR.get().getMaxTransferencia(), 0), CromoItems.INYECTOR.get());
     }

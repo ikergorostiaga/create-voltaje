@@ -12,6 +12,18 @@ public class CromoPartials {
             MOTO = parte("moto"), MOTO_PINTADA = parte("moto_pintada"), MOTO_NEON = parte("moto_neon"), MOTO_RUEDA = parte("moto_rueda"), MOTO_RUEDA_NEON = parte("moto_rueda_neon"), MOTO_HORQUILLA = parte("moto_horquilla"),
             MOTO_HORQUILLA_PINTADA = parte("moto_horquilla_pintada"), MOTO_HORQUILLA_NEON = parte("moto_horquilla_neon");
 
+    /** Los tres aerocoches: la parte que no se pinta, la pintada, los neones y los cristales. Y lo que llevan encima el taxi y la policía. */
+    public static final PartialModel[] COCHE = partes("coche_%s"), COCHE_PINTADO = partes("coche_%s_pintado"), COCHE_NEON = partes("coche_%s_neon"), COCHE_CRISTAL = partes("coche_%s_cristal");
+    public static final PartialModel COCHE_TAXI = parte("coche_taxi"), COCHE_POLICIA = parte("coche_policia"), COCHE_CONDUCTOR = parte("coche_conductor");
+
+    private static PartialModel[] partes(String forma) {
+        String[] cuales = { "deportivo", "berlina", "furgon" };
+        PartialModel[] l = new PartialModel[cuales.length];
+        for (int i = 0; i < l.length; i++)
+            l[i] = parte(String.format(forma, cuales[i]));
+        return l;
+    }
+
     private CromoPartials() {
     }
 

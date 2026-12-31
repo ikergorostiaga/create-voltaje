@@ -14,12 +14,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.AABB;
 
 /** Maneras de dibujar luz: suma su brillo a lo que hay detrás. Y las dos del ojo táctico, que se ven a través de las paredes. */
-final class LuzCromo extends RenderStateShard {
+public final class LuzCromo extends RenderStateShard {
 
-    static final RenderType BRILLO = de("brillo"), MONITOR = de("monitor"), ONDA = de("onda");
+    public static final RenderType BRILLO = de("brillo"), MONITOR = de("monitor"), ONDA = de("onda");
 
     /** Lo que queda tapado por algo: solo se dibuja detrás de las paredes. */
-    static final RenderType DETRAS = RenderType.create("voltaje_cromo_detras", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 65536, false, false,
+    public static final RenderType DETRAS = RenderType.create("voltaje_cromo_detras", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 65536, false, false,
             RenderType.CompositeState.builder()
                     .setShaderState(POSITION_COLOR_SHADER)
                     .setTransparencyState(LIGHTNING_TRANSPARENCY)
@@ -28,7 +28,7 @@ final class LuzCromo extends RenderStateShard {
                     .createCompositeState(false));
 
     /** Un rayo o una caja de luz normal, que se tapa con lo que tenga delante. */
-    static final RenderType HAZ = RenderType.create("voltaje_cromo_haz", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 4096, false, false,
+    public static final RenderType HAZ = RenderType.create("voltaje_cromo_haz", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 4096, false, false,
             RenderType.CompositeState.builder()
                     .setShaderState(POSITION_COLOR_SHADER)
                     .setTransparencyState(LIGHTNING_TRANSPARENCY)
@@ -37,7 +37,7 @@ final class LuzCromo extends RenderStateShard {
                     .createCompositeState(false));
 
     /** Lo que se ve siempre, haya lo que haya delante. */
-    static final RenderType ENCIMA = RenderType.create("voltaje_cromo_encima", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 65536, false, false,
+    public static final RenderType ENCIMA = RenderType.create("voltaje_cromo_encima", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 65536, false, false,
             RenderType.CompositeState.builder()
                     .setShaderState(POSITION_COLOR_SHADER)
                     .setTransparencyState(LIGHTNING_TRANSPARENCY)
@@ -52,8 +52,33 @@ final class LuzCromo extends RenderStateShard {
         });
     }
 
-    static ResourceLocation textura(String nombre) {
+    public static ResourceLocation textura(String nombre) {
         return VoltajeCromo.rl("textures/luz/" + nombre + ".png");
+    }
+
+    private static final java.util.Map<ResourceLocation, RenderType> PANTALLAS = new java.util.HashMap<>(), HOLOGRAMAS = new java.util.HashMap<>();
+
+    /** Una pantalla encendida: su dibujo tal cual, sin sombras. */
+    public static RenderType pantalla(ResourceLocation t) {
+        return PANTALLAS.computeIfAbsent(t, x -> RenderType.create("voltaje_cromo_pantalla", DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 512, false, false,
+                RenderType.CompositeState.builder()
+                        .setShaderState(new ShaderStateShard(GameRenderer::getPositionTexColorShader))
+                        .setTextureState(new TextureStateShard(x, true, false))
+                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                        .setCullState(NO_CULL)
+                        .createCompositeState(false)));
+    }
+
+    /** Lo mismo, pero hecho de luz: se ve a través. */
+    public static RenderType holograma(ResourceLocation t) {
+        return HOLOGRAMAS.computeIfAbsent(t, x -> RenderType.create("voltaje_cromo_holograma", DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 2048, false, true,
+                RenderType.CompositeState.builder()
+                        .setShaderState(new ShaderStateShard(GameRenderer::getPositionTexColorShader))
+                        .setTextureState(new TextureStateShard(x, true, false))
+                        .setTransparencyState(LIGHTNING_TRANSPARENCY)
+                        .setCullState(NO_CULL)
+                        .setWriteMaskState(COLOR_WRITE)
+                        .createCompositeState(false)));
     }
 
     private static RenderType de(String nombre) {
@@ -69,7 +94,7 @@ final class LuzCromo extends RenderStateShard {
     }
 
     /** Un resplandor en el origen que se ve igual desde cualquier lado: tres cuadrados cruzados (usa BRILLO). */
-    static void cruz(VertexConsumer vc, Matrix4f m, float t, float r, float g, float b, float a) {
+    public static void cruz(VertexConsumer vc, Matrix4f m, float t, float r, float g, float b, float a) {
         float[][] ejes = { { 1, 0, 0, 0, 1, 0 }, { 0, 0, 1, 0, 1, 0 }, { 1, 0, 0, 0, 0, 1 } };
         for (float[] e : ejes)
             for (int k = 0; k < 4; k++) {
@@ -80,7 +105,7 @@ final class LuzCromo extends RenderStateShard {
     }
 
     /** Las seis caras de una caja, de un color. */
-    static void caja(VertexConsumer vc, Matrix4f m, AABB c, float r, float g, float b, float a) {
+    public static void caja(VertexConsumer vc, Matrix4f m, AABB c, float r, float g, float b, float a) {
         float x0 = (float) c.minX, y0 = (float) c.minY, z0 = (float) c.minZ, x1 = (float) c.maxX, y1 = (float) c.maxY, z1 = (float) c.maxZ;
         float[][] v = { { x0, y0, z0, x0, y1, z0, x1, y1, z0, x1, y0, z0 }, { x1, y0, z1, x1, y1, z1, x0, y1, z1, x0, y0, z1 },
                 { x0, y0, z1, x0, y1, z1, x0, y1, z0, x0, y0, z0 }, { x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1 },
@@ -91,7 +116,7 @@ final class LuzCromo extends RenderStateShard {
     }
 
     /** Las doce aristas, gordas. */
-    static void marco(VertexConsumer vc, Matrix4f m, AABB c, float t, float r, float g, float b, float a) {
+    public static void marco(VertexConsumer vc, Matrix4f m, AABB c, float t, float r, float g, float b, float a) {
         double[] x = { c.minX, c.maxX }, y = { c.minY, c.maxY }, z = { c.minZ, c.maxZ };
         for (int i = 0; i < 2; i++)
             for (int j = 0; j < 2; j++) {

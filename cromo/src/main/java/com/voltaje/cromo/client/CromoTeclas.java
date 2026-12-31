@@ -46,11 +46,11 @@ public final class CromoTeclas {
     private CromoTeclas() {
     }
 
-    static void orden(int accion, int a, int b) {
+    public static void orden(int accion, int a, int b) {
         PacketDistributor.sendToServer(new OrdenPayload(accion, a, b));
     }
 
-    static void decir(LocalPlayer p, String texto) {
+    public static void decir(LocalPlayer p, String texto) {
         p.displayClientMessage(Component.literal(texto).withStyle(ChatFormatting.AQUA), true);
     }
 

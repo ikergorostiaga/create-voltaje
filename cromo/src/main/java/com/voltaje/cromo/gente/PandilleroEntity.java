@@ -88,7 +88,7 @@ public class PandilleroEntity extends Cromado implements RangedAttackMob {
         });
         goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 0.9));
         targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, x -> getBanda() != PORTERO));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, x -> getBanda() != PORTERO && enemigo(x)));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 20, true, false,
                 x -> getBanda() != PORTERO && (x instanceof PandilleroEntity p && p.getBanda() == 1 - getBanda() || x instanceof CiberpsicopataEntity)));
     }
@@ -115,6 +115,17 @@ public class PandilleroEntity extends Cromado implements RangedAttackMob {
             default -> lleva(c, Hueco.BRAZOS, new Implante[] { Implante.CUCHILLAS_MANTIS, Implante.BRAZOS_GORILA, Implante.LATIGO_ENERGIA }[random.nextInt(3)], Calidad.COMUN);
         }
         setDropChance(EquipmentSlot.MAINHAND, 0.06f);
+    }
+
+    /** Los de un encargo o una emboscada van a por quien sea. */
+    public void provocado() {
+        getPersistentData().putBoolean("VoltajeProvocado", true);
+    }
+
+    /** En la ciudad no buscan pelea con cualquiera: solo con los que se han portado mal con su banda. */
+    private boolean enemigo(LivingEntity x) {
+        return !com.voltaje.cromo.ciudad.Ciudad.es(level()) || getPersistentData().getBoolean("VoltajeProvocado")
+                || getBanda() < PORTERO && x instanceof Player p && com.voltaje.cromo.ciudad.Ficha.de(p).fama[getBanda()] <= -15;
     }
 
     /** Cuánto se aleja de su sitio cuando no pasa nada. */

@@ -230,13 +230,13 @@ public final class Cerebro {
                 return "Eso no tiene cerebro que hackear";
             return x.getMaxHealth() > 200 ? "Su mente es demasiado fuerte" : null;
         }
-        return bloqueHackeable(e.level(), bloque) ? null : "Mira a un monstruo, una torreta o una puerta de hierro";
+        return bloqueHackeable(e.level(), bloque) ? null : "Mira a un monstruo, una torreta, un cajero o una puerta de hierro";
     }
 
     public static boolean bloqueHackeable(Level level, BlockPos pos) {
         BlockState s = level.getBlockState(pos);
         return s.getBlock() instanceof DoorBlock d && !d.type().canOpenByHand() || s.getBlock() instanceof TrapDoorBlock && s.is(net.minecraft.world.level.block.Blocks.IRON_TRAPDOOR)
-                || ModList.get().isLoaded("voltaje_defensa") && TorretasCompat.torreta(level, pos);
+                || ModList.get().isLoaded("voltaje_defensa") && TorretasCompat.torreta(level, pos) || s.getBlock() instanceof com.voltaje.cromo.ciudad.bloque.CajeroBlock;
     }
 
     /** El bloque hackeable al que mira, o null. Vale en los dos lados. */
@@ -307,7 +307,9 @@ public final class Cerebro {
             else if (s.getBlock() instanceof TrapDoorBlock) {
                 server.setBlock(c.subidaBloque, s.cycle(TrapDoorBlock.OPEN), Block.UPDATE_ALL);
                 server.playSound(null, c.subidaBloque, net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_OPEN, net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
-            } else if (ModList.get().isLoaded("voltaje_defensa"))
+            } else if (s.getBlock() instanceof com.voltaje.cromo.ciudad.bloque.CajeroBlock)
+                com.voltaje.cromo.ciudad.bloque.CajeroBlock.hackear(server, c.subidaBloque, e);
+            else if (ModList.get().isLoaded("voltaje_defensa"))
                 TorretasCompat.apagar(server, c.subidaBloque, dura * 2);
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, donde.x, donde.y, donde.z, 24, 0.4, 0.4, 0.4, 0.2);
         }

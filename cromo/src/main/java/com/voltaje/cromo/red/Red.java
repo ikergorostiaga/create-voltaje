@@ -13,6 +13,7 @@ public final class Red {
                 .playToServer(OrdenPayload.TYPE, OrdenPayload.STREAM_CODEC, OrdenPayload::manejar)
                 .playToClient(CuerpoPayload.TYPE, CuerpoPayload.STREAM_CODEC, CuerpoPayload::manejar)
                 .playToClient(EnergiaPayload.TYPE, EnergiaPayload.STREAM_CODEC, EnergiaPayload::manejar)
-                .playToClient(EfectoPayload.TYPE, EfectoPayload.STREAM_CODEC, EfectoPayload::manejar);
+                .playToClient(EfectoPayload.TYPE, EfectoPayload.STREAM_CODEC, EfectoPayload::manejar)
+                .playToClient(FichaPayload.TYPE, FichaPayload.STREAM_CODEC, FichaPayload::manejar);
     }
 }

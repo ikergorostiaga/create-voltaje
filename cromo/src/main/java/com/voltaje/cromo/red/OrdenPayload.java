@@ -28,6 +28,8 @@ public record OrdenPayload(int accion, int a, int b) implements CustomPacketPayl
     public static final int AL_AIRE = 7, ESPECIAL = 8, MISILES = 9, LENTO = 10, FURIA = 11, HACKEO = 12;
     /** El que conduce la moto de neón pulsa (1) o suelta (0) el turbo. */
     public static final int TURBO = 13;
+    /** El teléfono: FICHA pide los datos, TAXI a dónde, ENCARGO cuál coge, DEJAR el que lleva y MULTA la paga. CHOQUE: la velocidad por cien. */
+    public static final int FICHA = 14, TAXI = 15, ENCARGO = 16, DEJAR = 17, MULTA = 18, CHOQUE = 19;
 
     public static final Type<OrdenPayload> TYPE = new Type<>(VoltajeCromo.rl("orden"));
     public static final StreamCodec<RegistryFriendlyByteBuf, OrdenPayload> STREAM_CODEC = StreamCodec.composite(
@@ -84,6 +86,15 @@ public record OrdenPayload(int accion, int a, int b) implements CustomPacketPayl
                 case LEVANTARSE -> {
                     if (sillon != null)
                         p.stopRiding();
+                }
+                case FICHA -> com.voltaje.cromo.ciudad.Encargos.pedir(p);
+                case TAXI -> com.voltaje.cromo.ciudad.Viaje.pedir(p, msg.a());
+                case ENCARGO -> com.voltaje.cromo.ciudad.Encargos.aceptar(p, msg.a());
+                case DEJAR -> com.voltaje.cromo.ciudad.Encargos.fallar(p, "Lo has dejado");
+                case MULTA -> com.voltaje.cromo.ciudad.Busqueda.multa(p);
+                case CHOQUE -> {
+                    if (p.getVehicle() instanceof com.voltaje.cromo.ciudad.AerococheEntity x && x.getControllingPassenger() == p)
+                        x.golpe(msg.a() / 100f);
                 }
                 default -> {
                 }

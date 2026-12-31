@@ -1,0 +1,10 @@
+{
+  "type": "voltaje_cromo:ciudad",
+  "generator": {
+    "type": "voltaje_cromo:ciudad",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "voltaje_cromo:ciudad"
+    }
+  }
+}
