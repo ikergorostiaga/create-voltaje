@@ -806,6 +806,112 @@ public class EspacioPonderScenes {
         scene.world().modifyEntity(nave, Entity::discard);
     }
 
+    public static void venus(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("venus", "Venus, el horno");
+        scene.scaleSceneView(0.85f);
+        mostrar(scene, util);
+        Vec3 aqui = util.vector().topOf(1, 0, 1);
+        texto(scene, "A Venus se llega con el Cohete marciano: gasta 18.000 mB y te deja en una ciudad que flota por encima de las nubes. Allí se respira", util.vector().topOf(2, 0, 2), true);
+        var quien = astronauta(scene, aqui, 200);
+        particulas(scene, aqui.add(0, 0.2, 0), ParticleTypes.SMOKE, new Vec3(0, 0.05, 0), 2, 150);
+        texto(scene, "Abajo hay 465 grados. Con el traje espacial aguantas medio minuto, y encima de la roca cuarteada, bastante menos", aqui.add(0, 1.6, 0), true);
+        BlockPos mesa = util.grid().at(3, 1, 1);
+        clic(scene, util.vector().topOf(mesa), EspacioItems.PLACA_TERMICA.asStack());
+        scene.idle(15);
+        scene.world().modifyEntity(quien, e -> {
+            for (EquipmentSlot h : new EquipmentSlot[] { EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET })
+                ((ArmorStand) e).getItemBySlot(h).set(EspacioRegistro.TERMICO.get(), true);
+        });
+        texto(scene, "En una mesa de herrería ponle a cada pieza una Placa térmica, con un cristal de bismuto. Con las cuatro aguantas diez minutos", util.vector().topOf(mesa), true);
+        texto(scene, "Los cristales salen de las drusas y de la mena de bismuto. En las ciudades se paga con ellos", util.vector().topOf(3, 1, 3), true);
+        scene.world().modifyEntity(quien, Entity::discard);
+        var cangrejo = bicho(scene, EspacioRegistro.CANGREJO.get(), aqui, 160);
+        scene.world().modifyEntity(cangrejo, e -> ((com.voltaje.espacio.venus.CangrejoEntity) e).hacerse(true));
+        texto(scene, "Algunas piedras tienen patas: los cangrejos de escoria se abren cuando te acercas", aqui.add(0, 0.8, 0), true);
+        scene.world().modifyEntity(cangrejo, e -> ((com.voltaje.espacio.venus.CangrejoEntity) e).hacerse(false));
+        clic(scene, aqui.add(0, 1.6, 0), EspacioItems.CAPSULA_FRIO.asStack());
+        particulas(scene, aqui.add(0, 0.6, 0), ParticleTypes.SNOWFLAKE, new Vec3(0, 0.03, 0), 6, 30);
+        texto(scene, "Una Cápsula de frío les hace mucho daño, enfría tu traje y apaga la lava de alrededor", aqui.add(0, 0.8, 0), false);
+    }
+
+    public static void cabrestante(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("cabrestante", "Bajar en góndola");
+        scene.scaleSceneView(0.6f);
+        mostrar(scene, util);
+        BlockPos grua = util.grid().at(2, 7, 3);
+        Vec3 arriba = util.vector().of(2.5, 7, 0.5), abajo = util.vector().of(2.5, 1, 0.5);
+        texto(scene, "El Cabrestante se pone en un borde, con al menos 4 bloques de caída delante", util.vector().topOf(grua), true);
+        var g = scene.world().createEntity(w -> {
+            com.voltaje.espacio.venus.GondolaEntity e = EspacioRegistro.GONDOLA.get().create(w);
+            e.preparar(new BlockPos(2, 7, 3), 7 + com.voltaje.espacio.venus.CabrestanteBlockEntity.POLEA);
+            e.fondo(1);
+            e.setPos(arriba);
+            e.setOldPosAndRot();
+            e.setYRot(180);
+            e.yRotO = 180;
+            return e;
+        });
+        scene.idle(10);
+        texto(scene, "Él solo cuelga su góndola. Dentro caben cuatro, y es un sitio cerrado: ni ácido ni calor", arriba.add(0, 1.5, -0.8), true);
+        marcha(scene, grua, true);
+        textoMoviendo(scene, "La tecla de saltar la pone en marcha, y otra vez la para. También se maneja desde la pantalla del cabrestante", arriba.add(0, 1.5, -0.8), i -> {
+            double a = Math.min(1, i / 76.0);
+            poner(scene, g, arriba.lerp(abajo, a * a * (3 - 2 * a)));
+        });
+        marcha(scene, grua, false);
+        texto(scene, "El cable llega hasta el suelo, aunque esté a 200 bloques. Moviéndose gasta 120 FE/t", abajo.add(0, 2, -0.8), true);
+        texto(scene, "Funciona en cualquier mundo: sirve de ascensor para un barranco o una mina", util.vector().blockSurface(util.grid().at(1, 4, 3), Direction.NORTH), false);
+        scene.world().modifyEntity(g, Entity::discard);
+    }
+
+    public static void corazonCiudad(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("corazon_ciudad", "Una ciudad en las nubes");
+        mostrar(scene, util);
+        BlockPos corazon = util.grid().at(1, 1, 2), nubes = util.grid().at(3, 2, 2);
+        marcha(scene, corazon, true);
+        texto(scene, "El Corazón de ciudad da aire y buena temperatura a su alrededor, sin paredes y en cualquier planeta", util.vector().topOf(corazon), true);
+        texto(scene, "En su pantalla eliges hasta dónde llega: 64 bloques como mucho. Cuanto más lejos, más energía", util.vector().blockSurface(corazon, Direction.WEST), true);
+        marcha(scene, nubes, true);
+        particulas(scene, util.vector().topOf(nubes).add(0, 0.6, 0), ParticleTypes.CLOUD, new Vec3(0, -0.05, 0), 1, 160);
+        texto(scene, "El Condensador de nubes, al aire libre en lo alto de Venus, saca agua, azufre y a veces plancton", util.vector().topOf(nubes), true);
+        texto(scene, "El agua baja sola al depósito que tenga debajo, o sale por las tuberías. El azufre, por tolvas o tubos", util.vector().blockSurface(nubes.below(), Direction.NORTH), true);
+        texto(scene, "En la Tierra también saca agua, entre las alturas 180 y 210", util.vector().blockSurface(nubes, Direction.NORTH), false);
+    }
+
+    public static void globo(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("globo_venusiano", "Pasear por las nubes");
+        scene.scaleSceneView(0.5f);
+        mostrar(scene, util);
+        Vec3 suelo = util.vector().topOf(2, 0, 2);
+        var g = scene.world().createEntity(w -> {
+            com.voltaje.espacio.venus.GloboEntity e = EspacioRegistro.GLOBO.get().create(w);
+            e.setPos(suelo);
+            e.setEnergia(400_000);
+            e.setOldPosAndRot();
+            e.setYRot(200);
+            e.yRotO = 200;
+            return e;
+        });
+        scene.idle(15);
+        texto(scene, "En el Globo caben dos. Se carga en un Poste de carga, y con un golpe se guarda", suelo.add(0, 1, -1), true);
+        textoMoviendo(scene, "Saltar enciende el quemador y sube; agacharse lo baja. Las teclas de andar lo llevan hacia donde miras", suelo.add(0, 2, -1), i -> poner(scene, g, suelo.add(0, 2.4 * Math.sin(Math.min(1, i / 70.0) * Math.PI / 2), 0)));
+        texto(scene, "El aire de Venus es tan espeso que flota solo, aunque se quede sin energía. En la Tierra, no", suelo.add(0, 4, -1), true);
+        scene.world().modifyEntity(g, Entity::discard);
+        Vec3 cielo = suelo.add(0, 3, 0);
+        var manta = bicho(scene, EspacioRegistro.MANTA.get(), cielo, 200);
+        scene.idle(10);
+        clic(scene, cielo.add(0, 1.4, 0), EspacioItems.PLANCTON.asStack());
+        textoMoviendo(scene, "Por encima de las nubes planean las mantas. Dales plancton hasta que se fíen de ti", cielo.add(0, 0.6, 0), i -> poner(scene, manta, cielo.add(0, 0.4 * Math.sin(i * Math.PI / 40), 0)));
+        clic(scene, cielo.add(0, 1.4, 0), new ItemStack(Items.SADDLE));
+        scene.idle(10);
+        scene.world().modifyEntity(manta, e -> ((com.voltaje.espacio.venus.MantaEntity) e).silla(true));
+        texto(scene, "Y con una silla las montas: vuelan hacia donde miras y no gastan nada", cielo.add(0, 0.6, 0), true);
+    }
+
     public static void terraformador(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
         scene.configureBasePlate(0, 0, 9);

@@ -195,6 +195,7 @@ NUEVOS = [
     ('traje_termico', 'venus', 'placa_termica', 'goal', ('Vestido de oro', 'Dressed in Gold'), ('Fabrica una placa térmica para tu traje', 'Craft a thermal plate for your suit'), TENER('placa_termica')),
     ('gondola', 'venus', 'cabrestante', 'task', ('Agárrate a algo', 'Hold On to Something'), ('Baja en góndola a través de las nubes', 'Ride the gondola down through the clouds'), JUEGO),
     ('suelo_venus', 'gondola', 'roca_cuarteada', 'goal', ('465 grados a la sombra', '465 Degrees in the Shade'), ('Pisa el suelo de Venus', 'Set foot on the surface of Venus'), JUEGO),
+    ('sonda_perdida', 'suelo_venus', 'voltaje:panel_solar', 'task', ('Todavía transmite', 'Still Transmitting'), ('Encuentra una sonda perdida en Venus', 'Find a lost probe on Venus'), ESTAR(SONDA)),
     ('globo', 'venus', 'globo_venusiano', 'task', ('Viento en contra', 'Against the Wind'), ('Vuela en globo por Venus', 'Fly a balloon on Venus'), JUEGO),
     ('manta', 'globo', 'plancton_nubes', 'goal', ('Un paseo por las nubes', 'A Walk in the Clouds'), ('Monta una manta de las nubes', 'Ride a cloud manta'), JUEGO),
     ('coloso', 'suelo_venus', 'corazon_magma', 'challenge', ('No era una montaña', 'That Was No Mountain'), ('Vence al coloso de Venus', 'Defeat the Colossus of Venus'), JUEGO),

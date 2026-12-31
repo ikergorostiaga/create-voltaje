@@ -86,12 +86,12 @@ public class GondolaEntity extends Entity {
         return vy;
     }
 
-    void preparar(BlockPos casa, double polea) {
+    public void preparar(BlockPos casa, double polea) {
         entityData.set(CASA, casa.immutable());
         entityData.set(POLEA, (float) polea);
     }
 
-    void fondo(double y) {
+    public void fondo(double y) {
         entityData.set(FONDO, (float) y);
     }
 

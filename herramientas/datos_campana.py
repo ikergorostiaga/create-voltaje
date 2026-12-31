@@ -401,6 +401,36 @@ capitulo('voltaje_espacio', 'europa', 95, 'Bajo el hielo', 'e.batiscafo', '58C8F
       'Dale un cristal abisal a la baliza en mar abierto. Cuando abra la boca, apunta ahí.', True),
 ])
 
+capitulo('voltaje_espacio', 'venus', 96, 'Ciudades en las nubes', 'e.globo_venusiano', 'F0B040',
+         'Arriba, ciudades que flotan. Debajo, nubes de ácido. Y abajo del todo, un horno de 465 grados.', [
+    m('venus', 'A cincuenta kilómetros del suelo', 'e.casco_ciudad', 0, 0, 'marte', [('viajar', 'e.venus', 'Aterriza en Venus')], [('e.cristal_bismuto', 6), ('e.cristal_dorado', 16)], 250,
+      'Otro destino del cohete marciano: 18.000 mB. Te deja en una ciudad flotante, y en ella se respira.', True),
+    m('comercio', 'Aquí se paga en cristal', 'e.cristal_bismuto', 1.5, 1, 'venus', [('logro', 'e.tendero_venus', 'Compra o vende algo')], [('e.cristal_bismuto', 4)], 60,
+      'Cada oficio vende lo suyo. Si no tienes cristales, compran lo que traigas de casa.'),
+    m('placas', 'Vestido de oro', 'e.placa_termica', 1.5, 0, 'venus', [('e.placa_termica', 2)], [('e.capsula_frio', 6)], 120,
+      'En la mesa de herrería: un cristal de bismuto, una pieza del traje y una placa. Con las cuatro piezas aguantas mucho más.', True),
+    m('gondola', 'Agárrate a algo', 'e.cabrestante', 3, 0, 'placas', [('logro', 'e.gondola', 'Baja en la góndola')], [('e.capsula_frio', 4), ('e.bombona_oxigeno', 1)], 100,
+      'Está en el hangar. Dentro, el salto mueve la palanca: subir, bajar o parar.'),
+    m('suelo', '465 grados a la sombra', 'e.roca_cuarteada', 4.5, 0, 'gondola', [('logro', 'e.suelo_venus', 'Pisa el suelo')], [('e.capsula_frio', 8)], 200,
+      'Vigila la barra del calor. Una cápsula de frío la baja, y apaga la lava de alrededor.', True),
+    m('bismuto', 'De todos los colores', 'e.drusa_bismuto', 6, -1, 'suelo', [('e.lingote_bismuto', 16)], [('e.lingote_bismuto', 8)], 100,
+      'Crece en los montes nevados de metal y en los tubos de lava. El cristal se funde en un horno.'),
+    m('cangrejos', 'Piedras con patas', 'e.caparazon_escoria', 6, 0, 'suelo', [('matar', 'e.cangrejo_escoria', 6), ('e.caparazon_escoria', 4)], [('e.capsula_frio', 6)], 100,
+      'Cerrados no les haces nada. Pégales cuando saquen las pinzas, o enfríalos.'),
+    m('sonda', 'Todavía transmite', 'v.panel_solar', 6, 1, 'suelo', [('logro', 'e.sonda_perdida', 'Encuentra una sonda perdida')], [('v.circuito', 8), ('e.lingote_titanio', 8)], 120,
+      'La mandaron hace muchísimo. El escáner de exploración da con ella.'),
+    m('globo', 'Más ligero que el ácido', 'e.globo_venusiano', 1.5, -1, 'venus', [('logro', 'e.globo', 'Vuela en globo por Venus')], [('e.lona_globo', 16)], 100,
+      'Salto para subir y agacharse para bajar. Si no tocas nada, flota a la altura de las ciudades.'),
+    m('manta', 'Un paseo por las nubes', 'e.plancton_nubes', 3, -1, 'globo', [('logro', 'e.manta', 'Monta una manta')], [('e.plancton_nubes', 12)], 150,
+      'Vuelan en bandada sobre las nubes. Dales plancton y ponles una silla.', True),
+    m('condensador', 'Beberse una nube', 'e.condensador_nubes', 4.5, -1, 'globo', [('poner', 'e.condensador_nubes')], [('e.azufre', 16), ('v.bateria_litio', 1)], 100,
+      'Colócalo entre las nubes: saca agua, azufre y plancton.'),
+    m('coloso', 'No era una montaña', 'e.corazon_magma', 7.5, 0, 'cangrejos', [('logro', 'e.coloso', 'Vence al coloso')], [('m.netherite_ingot', 3), ('e.cristal_bismuto', 24)], 500,
+      'Duerme en un círculo de columnas. Cuando abra el pecho, dale ahí. Una cápsula de frío se lo abre.', True),
+    m('corazon', 'Tu propia ciudad', 'e.corazon_ciudad', 9, 0, 'coloso', [('poner', 'e.corazon_ciudad')], [('e.casco_ciudad', 64), ('e.suelo_ciudad', 64), ('e.luz_ciudad', 32)], 500,
+      'Da aire y fresco hasta a 64 bloques, en cualquier planeta. Con el martillo del coloso te haces sitio.', True),
+])
+
 capitulo('voltaje_espacio', 'cinturon', 97, 'El borde del mapa', 'e.nave_minera', 'E8B860',
          'Rocas llenas de metales raros, un planeta que se vuelve verde y una puerta entre mundos.', [
     m('asteroides', 'Entre piedras', 'e.roca_asteroide', 0, 0, 'marte', [('viajar', 'e.asteroides', 'Llega al cinturón de asteroides')], [('e.bombona_oxigeno', 4), ('e.panel_base', 32)], 250,

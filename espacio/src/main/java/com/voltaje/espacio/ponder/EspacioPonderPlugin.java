@@ -49,6 +49,14 @@ public class EspacioPonderPlugin implements PonderPlugin {
         h.forComponents(EspacioItems.NAVE_MINERA, EspacioBlocks.ROCA_ASTEROIDE, EspacioBlocks.REGOLITO_ASTEROIDE, EspacioBlocks.HIERRO_METEORICO, EspacioBlocks.HIELO_COMETA, EspacioBlocks.MENA_PLATINO,
                 EspacioBlocks.MENA_IRIDIO, EspacioItems.PLATINO_BRUTO, EspacioItems.LINGOTE_PLATINO, EspacioItems.IRIDIO_BRUTO, EspacioItems.LINGOTE_IRIDIO, EspacioItems.COHETE_MARCIANO)
                 .addStoryBoard("cinturon", EspacioPonderScenes::cinturon);
+        h.forComponents(EspacioItems.COHETE_MARCIANO, EspacioItems.PLACA_TERMICA, EspacioItems.CAPSULA_FRIO, EspacioItems.CRISTAL_BISMUTO, EspacioItems.LINGOTE_BISMUTO, EspacioItems.CAPARAZON, EspacioBlocks.ROCA_VENUSIANA,
+                EspacioBlocks.ROCA_CUARTEADA, EspacioBlocks.POLVO_VENUSIANO).addStoryBoard("venus", EspacioPonderScenes::venus);
+        h.forComponents(EspacioBlocks.CABRESTANTE)
+                .addStoryBoard("cabrestante", EspacioPonderScenes::cabrestante);
+        h.forComponents(EspacioBlocks.CORAZON_CIUDAD, EspacioBlocks.CONDENSADOR, EspacioItems.AZUFRE)
+                .addStoryBoard("corazon_ciudad", EspacioPonderScenes::corazonCiudad);
+        h.forComponents(EspacioItems.GLOBO, EspacioItems.PLANCTON)
+                .addStoryBoard("globo_venusiano", EspacioPonderScenes::globo);
         h.forComponents(EspacioBlocks.TERRAFORMADOR)
                 .addStoryBoard("terraformador", EspacioPonderScenes::terraformador);
         h.forComponents(EspacioBlocks.PORTAL)

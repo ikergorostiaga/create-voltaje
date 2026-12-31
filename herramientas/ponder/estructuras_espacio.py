@@ -114,4 +114,15 @@ e10.build('nave_minera', 6, {**{(x, 0, z): e('casco_estacion' if (x + z) % 2 els
 G = range(9)
 e10.build('terraformador', 10, {**{(x, 0, z): e('arena_marciana' if (x * 7 + z * 5) % 9 else 'arena_marciana_oscura') for x in G for z in G}, (4, 1, 4): e('terraformador', activa='false', facing='north'), (8, 9, 8): ('minecraft:air',)}, 9)
 e10.build('portal_estelar', 9, {**{(x, 0, z): e('panel_base' if (x + z) % 2 else 'ladrillos_lunares') for x in G for z in G}, (4, 1, 4): e('portal_estelar', activa='false', facing='north'), (8, 8, 8): ('minecraft:air',)}, 9)
+# Venus: el suelo que quema con su drusa y una mesa de herrería; el borde con su cabrestante; una esquina de ciudad; y la pista del globo
+SUELOV = {(x, 0, z): e('roca_cuarteada' if (x * 7 + z * 5) % 11 == 0 else 'polvo_venusiano' if (x * 5 + z * 3) % 4 == 0 else 'roca_venusiana') for x in range(5) for z in range(5)}
+e10.build('venus', 6, {**SUELOV, (3, 1, 1): ('minecraft:smithing_table',), (3, 1, 3): e('mena_bismuto'), (2, 1, 4): e('drusa_bismuto', facing='up', waterlogged='false'), (4, 1, 4): e('roca_venusiana'), (3, 1, 4): e('roca_venusiana'),
+                       (3, 2, 3): e('drusa_bismuto', facing='up', waterlogged='false'), (4, 1, 3): e('roca_venusiana'), (4, 2, 4): e('mena_bismuto'), (4, 3, 4): e('drusa_bismuto', facing='up', waterlogged='false'), (3, 2, 4): e('roca_venusiana'),
+                       **AIRE(6)})
+borde = {(x, y, z): e('suelo_ciudad' if y == 6 else 'casco_ciudad') for x in range(5) for y in range(1, 7) for z in (3, 4)}
+e10.build('cabrestante', 13, {**SUELOV, **borde, (2, 7, 3): e('cabrestante', activa='false', facing='north'), (3, 7, 4): bat('north'), (2, 7, 4): ('voltaje:cable',), (4, 7, 4): e('luz_ciudad'), **AIRE(13)})
+CIUDAD = {(x, 0, z): e('suelo_ciudad') for x in range(5) for z in range(5)}
+e10.build('corazon_ciudad', 6, {**CIUDAD, (1, 1, 2): e('corazon_ciudad', activa='false', facing='north'), (3, 1, 2): ('create:fluid_tank', {'bottom': 'true', 'top': 'true', 'shape': 'window'}),
+                                (3, 2, 2): e('condensador_nubes', activa='false', facing='north'), (1, 1, 3): bat('north'), (4, 1, 4): e('luz_ciudad'), (0, 1, 4): e('luz_ciudad'), **AIRE(6)})
+e10.build('globo_venusiano', 14, {**CIUDAD, (0, 1, 0): e('luz_ciudad'), (4, 1, 4): e('luz_ciudad'), **AIRE(14)})
 print('hecho')

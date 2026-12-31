@@ -751,6 +751,31 @@ INGLES = {
         'In open water, give an abyssal crystal to a Sonar Beacon. At the fifth ping, the owner of the ocean answers',
         'The Leviathan! It charges, releases shocks and opens whirlpools. It opens its mouth as a warning: that is where it hurts most',
         'It drops its heart, its scales and a trident that launches you through the water']),
+    'venus': ('Venus, the oven', [
+        'You reach Venus with the Mars Rocket: it uses 18,000 mB and leaves you in a city floating above the clouds. You can breathe there',
+        'Down below it is 465 degrees. With the space suit you last half a minute, and on cracked rock, a lot less',
+        'At a smithing table, give each piece a Thermal Plate with a bismuth crystal. With all four you last ten minutes',
+        'The crystals come from geodes and bismuth ore. In the cities you pay with them',
+        'Some rocks have legs: slag crabs open up when you get close',
+        'A Cold Capsule hurts them a lot, cools your suit and puts out the lava around you']),
+    'cabrestante': ('Going down in the gondola', [
+        'The Winch goes on an edge, with a drop of at least 4 blocks in front of it',
+        'It hangs its own gondola. It fits four, and it is a closed place: no acid, no heat',
+        "The jump key starts it, and stops it again. You can also control it from the winch's screen",
+        'The cable reaches the ground, even 200 blocks below. While moving it uses 120 FE/t',
+        'It works in any world: use it as a lift for a ravine or a mine']),
+    'corazon_ciudad': ('A city in the clouds', [
+        'The City Heart gives air and a good temperature around it, with no walls and on any planet',
+        'Choose how far it reaches on its screen: 64 blocks at most. The further, the more energy',
+        'The Cloud Condenser, outdoors and high up on Venus, gives water, sulfur and sometimes plankton',
+        'The water flows into the tank below it, or out through pipes. The sulfur, through hoppers or tubes',
+        'It also gives water on Earth, between heights 180 and 210']),
+    'globo_venusiano': ('A ride through the clouds', [
+        'The Balloon fits two. Charge it at a Charging Post, and hit it to pick it up',
+        'Jumping lights the burner and goes up; sneaking goes down. The walking keys take it where you look',
+        "Venus's air is so thick that it floats by itself, even without energy. On Earth it does not",
+        'Mantas glide above the clouds. Feed them plankton until they trust you',
+        'And with a saddle you can ride them: they fly where you look and use nothing']),
     'la_luna': ('What is on the Moon', [
         'Titanium is only found there. It makes tools better than diamond ones, and the parts of space machines',
         'There is iron and lithium too, much more than on Earth',

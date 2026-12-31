@@ -1,0 +1,373 @@
+{
+ "orden": 96,
+ "titulo": "Ciudades en las nubes",
+ "texto": "Arriba, ciudades que flotan. Debajo, nubes de ácido. Y abajo del todo, un horno de 465 grados.",
+ "icono": "voltaje_espacio:globo_venusiano",
+ "color": "F0B040",
+ "misiones": [
+  {
+   "id": "venus",
+   "titulo": "A cincuenta kilómetros del suelo",
+   "texto": "Otro destino del cohete marciano: 18.000 mB. Te deja en una ciudad flotante, y en ella se respira.",
+   "icono": "voltaje_espacio:casco_ciudad",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "marte"
+   ],
+   "tareas": [
+    {
+     "tipo": "viajar",
+     "id": "voltaje_espacio:venus",
+     "texto": "Aterriza en Venus"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:cristal_bismuto",
+     "cantidad": 6
+    },
+    {
+     "id": "voltaje_espacio:cristal_dorado",
+     "cantidad": 16
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "comercio",
+   "titulo": "Aquí se paga en cristal",
+   "texto": "Cada oficio vende lo suyo. Si no tienes cristales, compran lo que traigas de casa.",
+   "icono": "voltaje_espacio:cristal_bismuto",
+   "x": 1.5,
+   "y": 1,
+   "requiere": [
+    "venus"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:tendero_venus",
+     "texto": "Compra o vende algo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:cristal_bismuto",
+     "cantidad": 4
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "placas",
+   "titulo": "Vestido de oro",
+   "texto": "En la mesa de herrería: un cristal de bismuto, una pieza del traje y una placa. Con las cuatro piezas aguantas mucho más.",
+   "icono": "voltaje_espacio:placa_termica",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "venus"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:placa_termica",
+     "cantidad": 2
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:capsula_frio",
+     "cantidad": 6
+    }
+   ],
+   "xp": 120,
+   "grande": true
+  },
+  {
+   "id": "gondola",
+   "titulo": "Agárrate a algo",
+   "texto": "Está en el hangar. Dentro, el salto mueve la palanca: subir, bajar o parar.",
+   "icono": "voltaje_espacio:cabrestante",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "placas"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:gondola",
+     "texto": "Baja en la góndola"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:capsula_frio",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje_espacio:bombona_oxigeno",
+     "cantidad": 1
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "suelo",
+   "titulo": "465 grados a la sombra",
+   "texto": "Vigila la barra del calor. Una cápsula de frío la baja, y apaga la lava de alrededor.",
+   "icono": "voltaje_espacio:roca_cuarteada",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "gondola"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:suelo_venus",
+     "texto": "Pisa el suelo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:capsula_frio",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "bismuto",
+   "titulo": "De todos los colores",
+   "texto": "Crece en los montes nevados de metal y en los tubos de lava. El cristal se funde en un horno.",
+   "icono": "voltaje_espacio:drusa_bismuto",
+   "x": 6,
+   "y": -1,
+   "requiere": [
+    "suelo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:lingote_bismuto",
+     "cantidad": 16
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lingote_bismuto",
+     "cantidad": 8
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "cangrejos",
+   "titulo": "Piedras con patas",
+   "texto": "Cerrados no les haces nada. Pégales cuando saquen las pinzas, o enfríalos.",
+   "icono": "voltaje_espacio:caparazon_escoria",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "suelo"
+   ],
+   "tareas": [
+    {
+     "tipo": "matar",
+     "id": "voltaje_espacio:cangrejo_escoria",
+     "cantidad": 6
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_espacio:caparazon_escoria",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:capsula_frio",
+     "cantidad": 6
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "sonda",
+   "titulo": "Todavía transmite",
+   "texto": "La mandaron hace muchísimo. El escáner de exploración da con ella.",
+   "icono": "voltaje:panel_solar",
+   "x": 6,
+   "y": 1,
+   "requiere": [
+    "suelo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:sonda_perdida",
+     "texto": "Encuentra una sonda perdida"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 8
+    },
+    {
+     "id": "voltaje_espacio:lingote_titanio",
+     "cantidad": 8
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "globo",
+   "titulo": "Más ligero que el ácido",
+   "texto": "Salto para subir y agacharse para bajar. Si no tocas nada, flota a la altura de las ciudades.",
+   "icono": "voltaje_espacio:globo_venusiano",
+   "x": 1.5,
+   "y": -1,
+   "requiere": [
+    "venus"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:globo",
+     "texto": "Vuela en globo por Venus"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:lona_globo",
+     "cantidad": 16
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "manta",
+   "titulo": "Un paseo por las nubes",
+   "texto": "Vuelan en bandada sobre las nubes. Dales plancton y ponles una silla.",
+   "icono": "voltaje_espacio:plancton_nubes",
+   "x": 3,
+   "y": -1,
+   "requiere": [
+    "globo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:manta",
+     "texto": "Monta una manta"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:plancton_nubes",
+     "cantidad": 12
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "condensador",
+   "titulo": "Beberse una nube",
+   "texto": "Colócalo entre las nubes: saca agua, azufre y plancton.",
+   "icono": "voltaje_espacio:condensador_nubes",
+   "x": 4.5,
+   "y": -1,
+   "requiere": [
+    "globo"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_espacio:condensador_nubes",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:azufre",
+     "cantidad": 16
+    },
+    {
+     "id": "voltaje:bateria_litio",
+     "cantidad": 1
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "coloso",
+   "titulo": "No era una montaña",
+   "texto": "Duerme en un círculo de columnas. Cuando abra el pecho, dale ahí. Una cápsula de frío se lo abre.",
+   "icono": "voltaje_espacio:corazon_magma",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "cangrejos"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_espacio:coloso",
+     "texto": "Vence al coloso"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 3
+    },
+    {
+     "id": "voltaje_espacio:cristal_bismuto",
+     "cantidad": 24
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "corazon",
+   "titulo": "Tu propia ciudad",
+   "texto": "Da aire y fresco hasta a 64 bloques, en cualquier planeta. Con el martillo del coloso te haces sitio.",
+   "icono": "voltaje_espacio:corazon_ciudad",
+   "x": 9,
+   "y": 0,
+   "requiere": [
+    "coloso"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_espacio:corazon_ciudad",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_espacio:casco_ciudad",
+     "cantidad": 64
+    },
+    {
+     "id": "voltaje_espacio:suelo_ciudad",
+     "cantidad": 64
+    },
+    {
+     "id": "voltaje_espacio:luz_ciudad",
+     "cantidad": 32
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  }
+ ]
+}

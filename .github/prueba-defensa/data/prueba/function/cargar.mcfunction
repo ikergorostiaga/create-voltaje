@@ -46,3 +46,5 @@ schedule function prueba:genetica 11s
 forceload add 752 752 815 815
 execute in voltaje_espacio:luna run forceload add 928 928 1071 1071
 schedule function prueba:central 14s
+# Venus: el cohete, la ciudad flotante y lo de abajo
+schedule function prueba:venus 13s
