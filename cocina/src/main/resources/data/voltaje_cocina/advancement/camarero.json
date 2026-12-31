@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cocina:cliente",
+  "display": {
+    "icon": {
+      "id": "voltaje_cocina:robot_camarero"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.camarero.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.camarero.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

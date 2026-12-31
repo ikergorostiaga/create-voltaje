@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "voltaje_cocina:blocks/robot_cocinero",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cocina:robot_cocinero"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

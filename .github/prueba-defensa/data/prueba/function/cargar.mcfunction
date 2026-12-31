@@ -63,3 +63,6 @@ schedule function prueba:feria 54s
 # las carreras
 schedule function prueba:carreras_carga 50s
 schedule function prueba:carreras 58s
+# la cocina
+schedule function prueba:cocina_carga 54s
+schedule function prueba:cocina 62s

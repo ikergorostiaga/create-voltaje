@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cocina:cliente",
+  "display": {
+    "icon": {
+      "id": "voltaje_cocina:estrella_voltaje"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.critico.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.critico.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

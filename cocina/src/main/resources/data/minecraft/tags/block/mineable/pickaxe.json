@@ -1,0 +1,17 @@
+{
+  "values": [
+    "voltaje_cocina:encimera",
+    "voltaje_cocina:cocina_electrica",
+    "voltaje_cocina:freidora",
+    "voltaje_cocina:horno_pizza",
+    "voltaje_cocina:pase",
+    "voltaje_cocina:robot_cocinero",
+    "voltaje_cocina:caja_registradora",
+    "voltaje_cocina:pantalla_pedidos",
+    "voltaje_cocina:campana_extractora",
+    "voltaje_cocina:estrella_voltaje",
+    "voltaje_cocina:azulejo_cocina",
+    "voltaje_cocina:suelo_damero",
+    "voltaje_cocina:lampara_comedor"
+  ]
+}

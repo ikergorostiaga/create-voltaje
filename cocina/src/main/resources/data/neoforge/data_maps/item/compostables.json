@@ -1,0 +1,25 @@
+{
+  "values": {
+    "voltaje_cocina:tomate": {
+      "chance": 0.65
+    },
+    "voltaje_cocina:lechuga": {
+      "chance": 0.65
+    },
+    "voltaje_cocina:cebolla": {
+      "chance": 0.65
+    },
+    "voltaje_cocina:arroz": {
+      "chance": 0.3
+    },
+    "voltaje_cocina:semillas_tomate": {
+      "chance": 0.3
+    },
+    "voltaje_cocina:semillas_lechuga": {
+      "chance": 0.3
+    },
+    "voltaje_cocina:comida_quemada": {
+      "chance": 0.5
+    }
+  }
+}

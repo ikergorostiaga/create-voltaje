@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cocina:corte",
+  "display": {
+    "icon": {
+      "id": "voltaje_cocina:sarten"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.cocinero.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.cocinero.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

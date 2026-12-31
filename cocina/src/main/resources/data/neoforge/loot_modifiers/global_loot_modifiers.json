@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "entries": [
+    "voltaje_cocina:hierba",
+    "voltaje_cocina:hierba_alta",
+    "voltaje_cocina:calamar",
+    "voltaje_cocina:calamar_brillante"
+  ]
+}

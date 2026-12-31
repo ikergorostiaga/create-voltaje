@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cocina:perfecto",
+  "display": {
+    "icon": {
+      "id": "voltaje_cocina:recetario"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.carta.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.carta.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " N ",
+    "NMN",
+    "AFA"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    },
+    "F": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje_cocina:campana_extractora",
+    "count": 1
+  }
+}

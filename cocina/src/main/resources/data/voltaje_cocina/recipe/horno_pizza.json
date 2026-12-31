@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "LLL",
+    "LBL",
+    "APA"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:bricks"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "P": {
+      "item": "minecraft:campfire"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    }
+  },
+  "result": {
+    "id": "voltaje_cocina:horno_pizza",
+    "count": 1
+  }
+}

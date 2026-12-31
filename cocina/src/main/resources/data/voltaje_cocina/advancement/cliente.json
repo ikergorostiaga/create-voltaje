@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cocina:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_cocina:mesa"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.cliente.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.cliente.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

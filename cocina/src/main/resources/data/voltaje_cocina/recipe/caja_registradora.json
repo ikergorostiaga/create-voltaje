@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GPG",
+    "NXN",
+    "TCT"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "item": "minecraft:glass_pane"
+    },
+    "N": {
+      "item": "minecraft:iron_ingot"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "T": {
+      "tag": "minecraft:planks"
+    },
+    "C": {
+      "tag": "c:chests/wooden"
+    }
+  },
+  "result": {
+    "id": "voltaje_cocina:caja_registradora",
+    "count": 1
+  }
+}

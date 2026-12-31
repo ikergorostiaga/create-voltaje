@@ -9,9 +9,9 @@ nombre delante (voltaje_defensa:nodriza); si ese mod no está, no cuenta.
 import json, os
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src', 'voltaje_planeta': 'planeta/src', 'voltaje_infeccion': 'infeccion/src', 'voltaje_feria': 'feria/src'}
-V, D, E, M, C, K, J, P, I, F = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:', 'voltaje_planeta:', 'voltaje_infeccion:', 'voltaje_feria:'
-LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J, 'p': P, 'i': I, 'f': F}
+CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src', 'voltaje_planeta': 'planeta/src', 'voltaje_infeccion': 'infeccion/src', 'voltaje_feria': 'feria/src', 'voltaje_cocina': 'cocina/src'}
+V, D, E, M, C, K, J, P, I, F, G = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:', 'voltaje_planeta:', 'voltaje_infeccion:', 'voltaje_feria:', 'voltaje_cocina:'
+LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J, 'p': P, 'i': I, 'f': F, 'g': G}
 
 
 def nombre(s):
@@ -741,4 +741,36 @@ capitulo('voltaje_feria', 'carreras', 42, 'Se apagan las luces', 'f.copa_oro', '
       'Las mejoras se quedan en el vehículo aunque lo recojas.'),
     m('leyenda', 'Leyenda del asfalto', 'f.copa_oro', 6, 0, ['ganador', 'tuneado'], [('logro', 'f.leyenda', 'Gana una carrera en Difícil')], [('m.netherite_ingot', 1), ('m.emerald_block', 3)], 1000,
       'Sube la dificultad en la pantalla de la Torre. En Difícil no perdonan ni una curva, y el premio también es mucho mayor.', True),
+])
+
+capitulo('voltaje_cocina', 'cocina', 43, '¡Oído, cocina!', 'g.gorro_chef', 'FF9A4A',
+         'Aprende a cocinar platos con superpoderes, abre un restaurante y gánate las tres estrellas del crítico.', [
+    m('encimera', 'Cuidado con los dedos', 'g.encimera', 0, 0, [], [('g.encimera', 1), ('g.cuchillo', 1), ('logro', 'g.corte', 'Corta algo en la Encimera')], [('g.recetario', 1), ('g.plato', 8), ('g.semillas_tomate', 4), ('g.semillas_lechuga', 4)], 60,
+      'Pon algo en la tabla y dale con el cuchillo. Las semillas de tomate, lechuga, cebolla y arroz salen a veces al segar hierba.', True),
+    m('huerto', 'De la mata al plato', 'g.tomate', 1.5, -1.5, 'encimera', [('g.tomate', 8), ('g.lechuga', 8), ('g.cebolla', 8), ('g.arroz', 8)], [('m.bone_meal', 32)], 100,
+      'Todo se planta en tierra de cultivo con agua cerca, como el trigo.'),
+    m('sarten', '¡Oído, cocina!', 'g.cocina_electrica', 1.5, 0, 'encimera', [('g.cocina_electrica', 1), ('g.sarten', 1), ('g.olla', 1), ('logro', 'g.cocinero', 'Haz un plato')], [('g.queso', 4), ('m.egg', 12)], 150,
+      'Echa los ingredientes uno a uno; al último, empieza sola. En el Recetario puedes fijar una receta para tenerla a la vista.', True),
+    m('punto', 'En su punto', 'g.gorro_chef', 3, -1.5, 'sarten', [('g.gorro_chef', 1), ('logro', 'g.perfecto', 'Sirve un plato con tres estrellas')], [('m.emerald', 8)], 150,
+      'Cuando suena el timbre tienes seis segundos para sacarlo perfecto. Con el Gorro de chef puesto, el doble.'),
+    m('aparatos', 'Aceite y leña', 'g.horno_pizza', 3, 0, 'sarten', [('g.freidora', 1), ('g.horno_pizza', 1)], [('m.chicken', 16), ('m.sugar', 16)], 200,
+      'La Freidora hace patatas, churros y alitas. El Horno, pizza, macarons y la Tarta Tesla.'),
+    m('gigante', '¡Qué estirón!', 'g.hamburguesa', 4.5, -1.5, 'aparatos', [('logro', 'g.gigante', 'Cómete una Hamburguesa XXL')], [('m.cooked_beef', 16)], 200,
+      'Mides el doble, pegas más fuerte y tus caídas hacen temblar el suelo. Los macarons hacen justo lo contrario.', True),
+    m('raros', 'Lo que comes te hace', 'g.curry', 6, -1.5, 'gigante', [('logro', 'g.dragon', 'Cómete un Curry de blaze'), ('logro', 'g.gases', 'Salta en el aire con el Cocido explosivo')], [('m.blaze_powder', 8), ('m.gunpowder', 8)], 300,
+      'Con el curry, agáchate para escupir fuego. Con el cocido, vuelve a pulsar el salto en el aire. Los de al lado no te lo agradecerán.'),
+    m('carta', 'La carta entera', 'g.recetario', 7.5, -1.5, 'raros', [('logro', 'g.carta', 'Cocina los 17 platos'), ('logro', 'g.gourmet', 'Prueba los 17 platos')], [('m.enchanted_golden_apple', 1), ('m.emerald_block', 4)], 1200,
+      'Diecisiete platos, cada uno con su efecto. Cuantas más estrellas tenga, más dura.', True),
+    m('sala', 'Se abre a las nueve', 'g.caja_registradora', 3, 1.5, 'sarten', [('g.caja_registradora', 1), ('g.mesa', 2), ('g.silla', 4), ('logro', 'g.cliente', 'Sirve a un cliente')], [('g.lampara_comedor', 6), ('g.suelo_damero', 32)], 250,
+      'Las sillas tienen que mirar a la mesa. Elige en la caja unos pocos platos que sepas hacer, y abre. A mediodía y a la hora de cenar viene más gente.', True),
+    m('pedidos', 'Mesa tres, marchando', 'g.pantalla_pedidos', 4.5, 1.5, 'sala', [('g.pantalla_pedidos', 1), ('logro', 'g.negocio', 'Recoge 50 esmeraldas de la caja')], [('g.campana_extractora', 2), ('g.azulejo_cocina', 32)], 300,
+      'Cuélgala en la cocina para ver qué han pedido y quién tiene más prisa.'),
+    m('camarero', 'Miau, su pedido', 'g.robot_camarero', 6, 0, 'pedidos', [('g.pase', 1), ('g.robot_camarero', 1), ('logro', 'g.camarero', 'Que el robot sirva un plato')], [('v.bateria_litio', 1), ('m.pink_dye', 4)], 400,
+      'Deja los platos en el Pase y él los reparte y recoge los vacíos. Se carga solo. Si le haces mimos, se pone contento.', True),
+    m('chef', 'El chef no duerme', 'g.robot_cocinero', 7.5, 0, 'camarero', [('g.robot_cocinero', 1), ('logro', 'g.robot', 'Que el robot deje un plato en el pase')], [('v.motor_electrico', 4), ('v.circuito', 8)], 500,
+      'Rodéalo de cofres o neveras con ingredientes y platos, y ponlo en Lo que vayan pidiendo. Lo hace todo bien, pero perfecto solo te sale a ti.', True),
+    m('lleno', 'No cabe un alma', 'g.silla', 6, 1.5, 'pedidos', [('logro', 'g.lleno', 'Sirve a 25 clientes'), ('logro', 'g.critico', 'Gana una Estrella Voltaje')], [('m.golden_apple', 4)], 500,
+      'Cada diez clientes viene un crítico de traje. Llévale tú el plato, con tres estrellas y sin hacerle esperar.'),
+    m('estrellas', 'Alta cocina', 'g.estrella_voltaje', 9, 0, ['chef', 'lleno'], [('logro', 'g.tres_estrellas', 'Gana las tres Estrellas Voltaje'), ('logro', 'g.cinco', 'Llega a cuatro estrellas y media')], [('m.nether_star', 1), ('m.emerald_block', 6)], 1200,
+      'Sube la nota con una carta variada, muchas mesas, flores, lámparas y alfombras. Y con platos perfectos, claro.', True),
 ])

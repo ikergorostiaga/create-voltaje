@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cocina:cocinero",
+  "display": {
+    "icon": {
+      "id": "voltaje_cocina:comida_quemada"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.quemado.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.quemado.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

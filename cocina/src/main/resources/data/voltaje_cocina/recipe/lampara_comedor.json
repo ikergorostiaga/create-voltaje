@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "K",
+    "C",
+    "G"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:chain"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "id": "voltaje_cocina:lampara_comedor",
+    "count": 2
+  }
+}

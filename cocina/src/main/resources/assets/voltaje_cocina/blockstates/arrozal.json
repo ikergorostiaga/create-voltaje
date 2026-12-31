@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "voltaje_cocina:block/arrozal_0"
+    },
+    "age=1": {
+      "model": "voltaje_cocina:block/arrozal_0"
+    },
+    "age=2": {
+      "model": "voltaje_cocina:block/arrozal_1"
+    },
+    "age=3": {
+      "model": "voltaje_cocina:block/arrozal_1"
+    },
+    "age=4": {
+      "model": "voltaje_cocina:block/arrozal_2"
+    },
+    "age=5": {
+      "model": "voltaje_cocina:block/arrozal_2"
+    },
+    "age=6": {
+      "model": "voltaje_cocina:block/arrozal_2"
+    },
+    "age=7": {
+      "model": "voltaje_cocina:block/arrozal_3"
+    }
+  }
+}

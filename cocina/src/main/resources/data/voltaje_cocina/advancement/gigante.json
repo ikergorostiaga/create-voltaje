@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cocina:cocinero",
+  "display": {
+    "icon": {
+      "id": "voltaje_cocina:hamburguesa"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.gigante.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.gigante.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

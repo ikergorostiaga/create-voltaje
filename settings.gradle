@@ -32,3 +32,6 @@ include 'infeccion'
 
 // El octavo mod: Voltaje: Feria (necesita Voltaje, pero no los otros seis)
 include 'feria'
+
+// El noveno mod: Voltaje: Cocina (necesita Voltaje, pero no los otros siete)
+include 'cocina'

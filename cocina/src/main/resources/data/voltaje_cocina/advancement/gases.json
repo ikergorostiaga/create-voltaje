@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cocina:cocinero",
+  "display": {
+    "icon": {
+      "id": "voltaje_cocina:cocido"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.gases.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.gases.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

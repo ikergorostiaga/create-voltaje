@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "activa=false,facing=south": {
+      "model": "voltaje_cocina:block/cocina_electrica"
+    },
+    "activa=false,facing=west": {
+      "model": "voltaje_cocina:block/cocina_electrica",
+      "y": 90
+    },
+    "activa=false,facing=north": {
+      "model": "voltaje_cocina:block/cocina_electrica",
+      "y": 180
+    },
+    "activa=false,facing=east": {
+      "model": "voltaje_cocina:block/cocina_electrica",
+      "y": 270
+    },
+    "activa=true,facing=south": {
+      "model": "voltaje_cocina:block/cocina_electrica_activa"
+    },
+    "activa=true,facing=west": {
+      "model": "voltaje_cocina:block/cocina_electrica_activa",
+      "y": 90
+    },
+    "activa=true,facing=north": {
+      "model": "voltaje_cocina:block/cocina_electrica_activa",
+      "y": 180
+    },
+    "activa=true,facing=east": {
+      "model": "voltaje_cocina:block/cocina_electrica_activa",
+      "y": 270
+    }
+  }
+}

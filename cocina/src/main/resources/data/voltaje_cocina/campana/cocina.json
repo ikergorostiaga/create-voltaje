@@ -1,0 +1,519 @@
+{
+ "orden": 43,
+ "titulo": "¡Oído, cocina!",
+ "texto": "Aprende a cocinar platos con superpoderes, abre un restaurante y gánate las tres estrellas del crítico.",
+ "icono": "voltaje_cocina:gorro_chef",
+ "color": "FF9A4A",
+ "misiones": [
+  {
+   "id": "encimera",
+   "titulo": "Cuidado con los dedos",
+   "texto": "Pon algo en la tabla y dale con el cuchillo. Las semillas de tomate, lechuga, cebolla y arroz salen a veces al segar hierba.",
+   "icono": "voltaje_cocina:encimera",
+   "x": 0,
+   "y": 0,
+   "requiere": [],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:encimera",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:cuchillo",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:corte",
+     "texto": "Corta algo en la Encimera"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cocina:recetario",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_cocina:plato",
+     "cantidad": 8
+    },
+    {
+     "id": "voltaje_cocina:semillas_tomate",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje_cocina:semillas_lechuga",
+     "cantidad": 4
+    }
+   ],
+   "xp": 60,
+   "grande": true
+  },
+  {
+   "id": "huerto",
+   "titulo": "De la mata al plato",
+   "texto": "Todo se planta en tierra de cultivo con agua cerca, como el trigo.",
+   "icono": "voltaje_cocina:tomate",
+   "x": 1.5,
+   "y": -1.5,
+   "requiere": [
+    "encimera"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:tomate",
+     "cantidad": 8
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:lechuga",
+     "cantidad": 8
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:cebolla",
+     "cantidad": 8
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:arroz",
+     "cantidad": 8
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:bone_meal",
+     "cantidad": 32
+    }
+   ],
+   "xp": 100
+  },
+  {
+   "id": "sarten",
+   "titulo": "¡Oído, cocina!",
+   "texto": "Echa los ingredientes uno a uno; al último, empieza sola. En el Recetario puedes fijar una receta para tenerla a la vista.",
+   "icono": "voltaje_cocina:cocina_electrica",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "encimera"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:cocina_electrica",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:sarten",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:olla",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:cocinero",
+     "texto": "Haz un plato"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cocina:queso",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:egg",
+     "cantidad": 12
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "punto",
+   "titulo": "En su punto",
+   "texto": "Cuando suena el timbre tienes seis segundos para sacarlo perfecto. Con el Gorro de chef puesto, el doble.",
+   "icono": "voltaje_cocina:gorro_chef",
+   "x": 3,
+   "y": -1.5,
+   "requiere": [
+    "sarten"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:gorro_chef",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:perfecto",
+     "texto": "Sirve un plato con tres estrellas"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 8
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "aparatos",
+   "titulo": "Aceite y leña",
+   "texto": "La Freidora hace patatas, churros y alitas. El Horno, pizza, macarons y la Tarta Tesla.",
+   "icono": "voltaje_cocina:horno_pizza",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "sarten"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:freidora",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:horno_pizza",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:chicken",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:sugar",
+     "cantidad": 16
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "gigante",
+   "titulo": "¡Qué estirón!",
+   "texto": "Mides el doble, pegas más fuerte y tus caídas hacen temblar el suelo. Los macarons hacen justo lo contrario.",
+   "icono": "voltaje_cocina:hamburguesa",
+   "x": 4.5,
+   "y": -1.5,
+   "requiere": [
+    "aparatos"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:gigante",
+     "texto": "Cómete una Hamburguesa XXL"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:cooked_beef",
+     "cantidad": 16
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "raros",
+   "titulo": "Lo que comes te hace",
+   "texto": "Con el curry, agáchate para escupir fuego. Con el cocido, vuelve a pulsar el salto en el aire. Los de al lado no te lo agradecerán.",
+   "icono": "voltaje_cocina:curry",
+   "x": 6,
+   "y": -1.5,
+   "requiere": [
+    "gigante"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:dragon",
+     "texto": "Cómete un Curry de blaze"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:gases",
+     "texto": "Salta en el aire con el Cocido explosivo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:blaze_powder",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:gunpowder",
+     "cantidad": 8
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "carta",
+   "titulo": "La carta entera",
+   "texto": "Diecisiete platos, cada uno con su efecto. Cuantas más estrellas tenga, más dura.",
+   "icono": "voltaje_cocina:recetario",
+   "x": 7.5,
+   "y": -1.5,
+   "requiere": [
+    "raros"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:carta",
+     "texto": "Cocina los 17 platos"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:gourmet",
+     "texto": "Prueba los 17 platos"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:enchanted_golden_apple",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:emerald_block",
+     "cantidad": 4
+    }
+   ],
+   "xp": 1200,
+   "grande": true
+  },
+  {
+   "id": "sala",
+   "titulo": "Se abre a las nueve",
+   "texto": "Las sillas tienen que mirar a la mesa. Elige en la caja unos pocos platos que sepas hacer, y abre. A mediodía y a la hora de cenar viene más gente.",
+   "icono": "voltaje_cocina:caja_registradora",
+   "x": 3,
+   "y": 1.5,
+   "requiere": [
+    "sarten"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:caja_registradora",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:mesa",
+     "cantidad": 2
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:silla",
+     "cantidad": 4
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:cliente",
+     "texto": "Sirve a un cliente"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cocina:lampara_comedor",
+     "cantidad": 6
+    },
+    {
+     "id": "voltaje_cocina:suelo_damero",
+     "cantidad": 32
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "pedidos",
+   "titulo": "Mesa tres, marchando",
+   "texto": "Cuélgala en la cocina para ver qué han pedido y quién tiene más prisa.",
+   "icono": "voltaje_cocina:pantalla_pedidos",
+   "x": 4.5,
+   "y": 1.5,
+   "requiere": [
+    "sala"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:pantalla_pedidos",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:negocio",
+     "texto": "Recoge 50 esmeraldas de la caja"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cocina:campana_extractora",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_cocina:azulejo_cocina",
+     "cantidad": 32
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "camarero",
+   "titulo": "Miau, su pedido",
+   "texto": "Deja los platos en el Pase y él los reparte y recoge los vacíos. Se carga solo. Si le haces mimos, se pone contento.",
+   "icono": "voltaje_cocina:robot_camarero",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "pedidos"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:pase",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:robot_camarero",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:camarero",
+     "texto": "Que el robot sirva un plato"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_litio",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:pink_dye",
+     "cantidad": 4
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "chef",
+   "titulo": "El chef no duerme",
+   "texto": "Rodéalo de cofres o neveras con ingredientes y platos, y ponlo en Lo que vayan pidiendo. Lo hace todo bien, pero perfecto solo te sale a ti.",
+   "icono": "voltaje_cocina:robot_cocinero",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "camarero"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cocina:robot_cocinero",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:robot",
+     "texto": "Que el robot deje un plato en el pase"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:motor_electrico",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 8
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "lleno",
+   "titulo": "No cabe un alma",
+   "texto": "Cada diez clientes viene un crítico de traje. Llévale tú el plato, con tres estrellas y sin hacerle esperar.",
+   "icono": "voltaje_cocina:silla",
+   "x": 6,
+   "y": 1.5,
+   "requiere": [
+    "pedidos"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:lleno",
+     "texto": "Sirve a 25 clientes"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:critico",
+     "texto": "Gana una Estrella Voltaje"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 4
+    }
+   ],
+   "xp": 500
+  },
+  {
+   "id": "estrellas",
+   "titulo": "Alta cocina",
+   "texto": "Sube la nota con una carta variada, muchas mesas, flores, lámparas y alfombras. Y con platos perfectos, claro.",
+   "icono": "voltaje_cocina:estrella_voltaje",
+   "x": 9,
+   "y": 0,
+   "requiere": [
+    "chef",
+    "lleno"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:tres_estrellas",
+     "texto": "Gana las tres Estrellas Voltaje"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_cocina:cinco",
+     "texto": "Llega a cuatro estrellas y media"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:nether_star",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:emerald_block",
+     "cantidad": 6
+    }
+   ],
+   "xp": 1200,
+   "grande": true
+  }
+ ]
+}

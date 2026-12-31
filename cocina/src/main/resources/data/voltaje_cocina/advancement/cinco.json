@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cocina:lleno",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.cinco.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.cinco.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

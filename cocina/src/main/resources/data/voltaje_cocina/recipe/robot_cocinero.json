@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "WMW",
+    "MXM",
+    "AEA"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "E": {
+      "item": "voltaje_cocina:encimera"
+    }
+  },
+  "result": {
+    "id": "voltaje_cocina:robot_cocinero",
+    "count": 1
+  }
+}

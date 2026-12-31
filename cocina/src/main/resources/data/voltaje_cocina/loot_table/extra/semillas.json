@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "minecraft:shears"
+            }
+          }
+        },
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.14
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cocina:semillas_tomate"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cocina:semillas_lechuga"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cocina:cebolla"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_cocina:arroz"
+        }
+      ]
+    }
+  ]
+}

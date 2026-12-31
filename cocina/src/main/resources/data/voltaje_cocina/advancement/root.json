@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje_cocina:gorro_chef"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cocina.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cocina.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "voltaje_cocina:textures/block/suelo_damero.png"
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

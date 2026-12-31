@@ -1,0 +1,179 @@
+{
+  "sarten": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:sarten",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.sarten"
+  },
+  "frie": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:frie",
+        "attenuation_distance": 10
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.frie"
+  },
+  "hierve": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:hierve",
+        "attenuation_distance": 10
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.hierve"
+  },
+  "timbre": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:timbre",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.timbre"
+  },
+  "caja": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:caja",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.caja"
+  },
+  "pedido": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:pedido",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.pedido"
+  },
+  "estrella": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:estrella",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.estrella"
+  },
+  "ruedas": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:ruedas",
+        "attenuation_distance": 8
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.ruedas"
+  },
+  "servo": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:servo",
+        "attenuation_distance": 10
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.servo"
+  },
+  "aliento": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:aliento",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.aliento"
+  },
+  "chispazo": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:chispazo",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.chispazo"
+  },
+  "pisoton": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:pisoton",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.pisoton"
+  },
+  "bonk": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:bonk",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.bonk"
+  },
+  "corte": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:corte_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_cocina:corte_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_cocina:corte_2",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.corte"
+  },
+  "plato": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:plato_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_cocina:plato_1",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.plato"
+  },
+  "robot": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:robot_0",
+        "attenuation_distance": 14
+      },
+      {
+        "name": "voltaje_cocina:robot_1",
+        "attenuation_distance": 14
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.robot"
+  },
+  "gas": {
+    "sounds": [
+      {
+        "name": "voltaje_cocina:gas_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_cocina:gas_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_cocina:gas_2",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_cocina.gas"
+  }
+}
