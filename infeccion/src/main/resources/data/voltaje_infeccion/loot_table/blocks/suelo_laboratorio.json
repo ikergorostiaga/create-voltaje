@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "voltaje_infeccion:blocks/suelo_laboratorio",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_infeccion:suelo_laboratorio"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

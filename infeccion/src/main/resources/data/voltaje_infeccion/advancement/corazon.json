@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_infeccion:mutante",
+  "display": {
+    "icon": {
+      "id": "voltaje_infeccion:cura_concentrada"
+    },
+    "title": {
+      "translate": "advancements.voltaje_infeccion.corazon.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_infeccion.corazon.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

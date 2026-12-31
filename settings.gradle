@@ -26,3 +26,6 @@ include 'jurasico'
 
 // El sexto mod: Voltaje: Planeta (necesita Voltaje, pero no los otros cuatro)
 include 'planeta'
+
+// El séptimo mod: Voltaje: Infección (necesita Voltaje, pero no los otros cinco)
+include 'infeccion'

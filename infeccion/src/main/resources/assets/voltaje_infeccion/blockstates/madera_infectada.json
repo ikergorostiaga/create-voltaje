@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "voltaje_infeccion:block/madera_infectada"
+    },
+    "axis=x": {
+      "model": "voltaje_infeccion:block/madera_infectada",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "voltaje_infeccion:block/madera_infectada",
+      "x": 90
+    }
+  }
+}

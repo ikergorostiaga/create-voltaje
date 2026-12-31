@@ -1,0 +1,137 @@
+{
+  "latido": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:latido",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.latido"
+  },
+  "tos": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:tos",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.tos"
+  },
+  "gemido": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:gemido",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.gemido"
+  },
+  "chillido": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:chillido",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.chillido"
+  },
+  "bestia": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:bestia",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.bestia"
+  },
+  "revienta": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:revienta",
+        "attenuation_distance": 28
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.revienta"
+  },
+  "rugido": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:rugido",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.rugido"
+  },
+  "golpe": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:golpe",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.golpe"
+  },
+  "tentaculo": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:tentaculo",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.tentaculo"
+  },
+  "biomasa": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:biomasa",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.biomasa"
+  },
+  "centrifuga": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:centrifuga",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.centrifuga"
+  },
+  "burbujas": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:burbujas",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.burbujas"
+  },
+  "difusor": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:difusor",
+        "attenuation_distance": 20
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.difusor"
+  },
+  "rocio": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:rocio",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.rocio"
+  },
+  "alarma": {
+    "sounds": [
+      {
+        "name": "voltaje_infeccion:alarma",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_infeccion.alarma"
+  }
+}

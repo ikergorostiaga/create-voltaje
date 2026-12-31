@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "voltaje_infeccion:item/muestra_virus",
+    "layer1": "voltaje_infeccion:item/muestra_virus_dentro"
+  }
+}

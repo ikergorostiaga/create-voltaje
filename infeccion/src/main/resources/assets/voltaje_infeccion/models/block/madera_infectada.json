@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "voltaje_infeccion:block/madera_infectada_arriba",
+    "side": "voltaje_infeccion:block/madera_infectada"
+  }
+}

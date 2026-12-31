@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "NPN",
+    "NCN",
+    " N "
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "P": {
+      "item": "minecraft:gunpowder"
+    },
+    "C": {
+      "item": "voltaje_infeccion:cura"
+    }
+  },
+  "result": {
+    "id": "voltaje_infeccion:granada_cura",
+    "count": 4
+  }
+}

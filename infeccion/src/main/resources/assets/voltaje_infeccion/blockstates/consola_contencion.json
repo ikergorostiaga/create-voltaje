@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "estado=0,facing=south": {
+      "model": "voltaje_infeccion:block/consola_contencion_0"
+    },
+    "estado=0,facing=west": {
+      "model": "voltaje_infeccion:block/consola_contencion_0",
+      "y": 90
+    },
+    "estado=0,facing=north": {
+      "model": "voltaje_infeccion:block/consola_contencion_0",
+      "y": 180
+    },
+    "estado=0,facing=east": {
+      "model": "voltaje_infeccion:block/consola_contencion_0",
+      "y": 270
+    },
+    "estado=1,facing=south": {
+      "model": "voltaje_infeccion:block/consola_contencion_1"
+    },
+    "estado=1,facing=west": {
+      "model": "voltaje_infeccion:block/consola_contencion_1",
+      "y": 90
+    },
+    "estado=1,facing=north": {
+      "model": "voltaje_infeccion:block/consola_contencion_1",
+      "y": 180
+    },
+    "estado=1,facing=east": {
+      "model": "voltaje_infeccion:block/consola_contencion_1",
+      "y": 270
+    },
+    "estado=2,facing=south": {
+      "model": "voltaje_infeccion:block/consola_contencion_2"
+    },
+    "estado=2,facing=west": {
+      "model": "voltaje_infeccion:block/consola_contencion_2",
+      "y": 90
+    },
+    "estado=2,facing=north": {
+      "model": "voltaje_infeccion:block/consola_contencion_2",
+      "y": 180
+    },
+    "estado=2,facing=east": {
+      "model": "voltaje_infeccion:block/consola_contencion_2",
+      "y": 270
+    },
+    "estado=3,facing=south": {
+      "model": "voltaje_infeccion:block/consola_contencion_3"
+    },
+    "estado=3,facing=west": {
+      "model": "voltaje_infeccion:block/consola_contencion_3",
+      "y": 90
+    },
+    "estado=3,facing=north": {
+      "model": "voltaje_infeccion:block/consola_contencion_3",
+      "y": 180
+    },
+    "estado=3,facing=east": {
+      "model": "voltaje_infeccion:block/consola_contencion_3",
+      "y": 270
+    }
+  }
+}

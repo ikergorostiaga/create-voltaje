@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_infeccion:brazo",
+  "display": {
+    "icon": {
+      "id": "minecraft:rotten_flesh"
+    },
+    "title": {
+      "translate": "advancements.voltaje_infeccion.mutado.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_infeccion.mutado.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

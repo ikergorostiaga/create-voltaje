@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "alarma=false": {
+      "model": "voltaje_infeccion:block/luz_laboratorio"
+    },
+    "alarma=true": {
+      "model": "voltaje_infeccion:block/luz_laboratorio_alarma"
+    }
+  }
+}

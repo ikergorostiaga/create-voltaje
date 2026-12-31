@@ -10,6 +10,7 @@ ESPACIO = ASSETS.replace(os.path.join('src', 'main'), os.path.join('espacio', 's
 CROMO = ASSETS.replace(os.path.join('src', 'main'), os.path.join('cromo', 'src', 'main'))   # el cuarto
 JURASICO = ASSETS.replace(os.path.join('src', 'main'), os.path.join('jurasico', 'src', 'main'))   # el quinto
 PLANETA = ASSETS.replace(os.path.join("src", "main"), os.path.join("planeta", "src", "main"))   # el sexto
+INFECCION = ASSETS.replace(os.path.join("src", "main"), os.path.join("infeccion", "src", "main"))   # el séptimo
 
 VANILLA = {
  'minecraft:block/block': {},
@@ -32,7 +33,7 @@ def load_model(name, overrides=None):
         d = VANILLA[name]
     else:
         ns, p = name.split(':') if ':' in name else ('minecraft', name)
-        d = json.load(open(f'{DEFENSA if ns == "voltaje_defensa" else ESPACIO if ns == "voltaje_espacio" else CROMO if ns == "voltaje_cromo" else JURASICO if ns == "voltaje_jurasico" else PLANETA if ns == "voltaje_planeta" else ASSETS}/{ns}/models/{p}.json'))
+        d = json.load(open(f'{DEFENSA if ns == "voltaje_defensa" else ESPACIO if ns == "voltaje_espacio" else CROMO if ns == "voltaje_cromo" else JURASICO if ns == "voltaje_jurasico" else PLANETA if ns == "voltaje_planeta" else INFECCION if ns == "voltaje_infeccion" else ASSETS}/{ns}/models/{p}.json'))
     textures = {}
     elements = None
     if 'parent' in d:
@@ -48,7 +49,7 @@ def load_tex(ref, frame=0):
     ns, p = ref.split(':') if ':' in ref else ('minecraft', ref)
     key = (ns, p, frame)
     if key in _texcache: return _texcache[key]
-    for base in (ASSETS, DEFENSA, ESPACIO, CROMO, JURASICO, PLANETA, CREATE):
+    for base in (ASSETS, DEFENSA, ESPACIO, CROMO, JURASICO, PLANETA, INFECCION, CREATE):
         f = f'{base}/{ns}/textures/{p}.png'
         if os.path.exists(f):
             im = Image.open(f).convert('RGBA')

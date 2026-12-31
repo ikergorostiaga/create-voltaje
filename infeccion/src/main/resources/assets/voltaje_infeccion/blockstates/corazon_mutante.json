@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "dormido=true": {
+      "model": "voltaje_infeccion:block/corazon_mutante"
+    },
+    "dormido=false": {
+      "model": "voltaje_infeccion:block/corazon_mutante"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "voltaje_infeccion:biomasa",
+    "voltaje_infeccion:membrana",
+    "voltaje_infeccion:venas",
+    "voltaje_infeccion:tentaculo",
+    "voltaje_infeccion:pustula",
+    "voltaje_infeccion:saco"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_infeccion:block/biomasa"
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa",
+        "y": 270
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_1"
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_1",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_1",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_1",
+        "y": 270
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_2"
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_2",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_2",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_2",
+        "y": 270
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_bultos"
+      },
+      {
+        "model": "voltaje_infeccion:block/biomasa_bultos",
+        "y": 180
+      }
+    ]
+  }
+}

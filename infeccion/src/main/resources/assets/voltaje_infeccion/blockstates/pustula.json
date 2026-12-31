@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "llena=true": [
+      {
+        "model": "voltaje_infeccion:block/pustula_llena"
+      },
+      {
+        "model": "voltaje_infeccion:block/pustula_llena",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/pustula_llena",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/pustula_llena",
+        "y": 270
+      }
+    ],
+    "llena=false": [
+      {
+        "model": "voltaje_infeccion:block/pustula_vacia"
+      },
+      {
+        "model": "voltaje_infeccion:block/pustula_vacia",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/pustula_vacia",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/pustula_vacia",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_infeccion:escaner",
+  "display": {
+    "icon": {
+      "id": "voltaje_infeccion:masa_mutante"
+    },
+    "title": {
+      "translate": "advancements.voltaje_infeccion.mutante.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_infeccion.mutante.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

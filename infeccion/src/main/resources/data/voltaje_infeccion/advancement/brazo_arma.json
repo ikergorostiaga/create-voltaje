@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_infeccion:cero",
+  "display": {
+    "icon": {
+      "id": "voltaje_infeccion:brazo_mutante"
+    },
+    "title": {
+      "translate": "advancements.voltaje_infeccion.brazo_arma.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_infeccion.brazo_arma.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

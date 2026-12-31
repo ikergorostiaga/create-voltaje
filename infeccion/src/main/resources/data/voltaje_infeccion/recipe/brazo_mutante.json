@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MTM",
+    "TCT",
+    "MTM"
+  ],
+  "key": {
+    "M": {
+      "item": "voltaje_infeccion:masa_mutante"
+    },
+    "T": {
+      "item": "voltaje_infeccion:tejido_infectado"
+    },
+    "C": {
+      "item": "voltaje_infeccion:corazon_cero"
+    }
+  },
+  "result": {
+    "id": "voltaje_infeccion:brazo_mutante",
+    "count": 1
+  }
+}

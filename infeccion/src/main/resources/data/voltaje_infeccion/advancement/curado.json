@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_infeccion:cura",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancements.voltaje_infeccion.curado.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_infeccion.curado.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

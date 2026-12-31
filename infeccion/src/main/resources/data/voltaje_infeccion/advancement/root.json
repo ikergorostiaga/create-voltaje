@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje_infeccion:cartel_biologico"
+    },
+    "title": {
+      "translate": "advancements.voltaje_infeccion.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_infeccion.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "voltaje_infeccion:textures/block/pared_laboratorio.png"
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

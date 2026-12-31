@@ -1,0 +1,57 @@
+{
+  "variants": {
+    "facing=south": [
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_0"
+      },
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_1"
+      },
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_2"
+      }
+    ],
+    "facing=west": [
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_0",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_1",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_2",
+        "y": 90
+      }
+    ],
+    "facing=north": [
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_0",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_1",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_2",
+        "y": 180
+      }
+    ],
+    "facing=east": [
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_0",
+        "y": 270
+      },
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_1",
+        "y": 270
+      },
+      {
+        "model": "voltaje_infeccion:block/pantalla_laboratorio_2",
+        "y": 270
+      }
+    ]
+  }
+}

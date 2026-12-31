@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_infeccion:microscopio",
+  "display": {
+    "icon": {
+      "id": "voltaje_infeccion:formula_cura"
+    },
+    "title": {
+      "translate": "advancements.voltaje_infeccion.formula.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_infeccion.formula.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

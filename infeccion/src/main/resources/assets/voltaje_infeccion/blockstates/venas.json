@@ -1,0 +1,51 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_infeccion:block/venas_0"
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_0",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_0",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_0",
+        "y": 270
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_1"
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_1",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_1",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_1",
+        "y": 270
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_2"
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_2",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_2",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/venas_2",
+        "y": 270
+      }
+    ]
+  }
+}

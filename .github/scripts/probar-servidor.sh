@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Arranca un servidor de Minecraft con Create, Voltaje, Voltaje: Defensa, Voltaje: Espacio, Voltaje: Cromo y Voltaje: Jurásico y comprueba que llega a "Done". Luego un datapack
 # (.github/prueba-defensa) prueba las torretas, las oleadas, la Luna y el cohete dentro del juego, y escribe OK o FALLO en el log.
-# (el servidor del subproyecto "planeta" carga los seis mods)
+# (el servidor del subproyecto "infeccion" carga los siete mods)
 set -u
-RUN=planeta/run
+RUN=infeccion/run
 mkdir -p $RUN/world/datapacks && echo "eula=true" > $RUN/eula.txt
 printf 'online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=true\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}],"biome":"minecraft:plains","structure_overrides":[]}\ndifficulty=hard\nfunction-permission-level=4\nmax-tick-time=-1\n' > $RUN/server.properties
 cp -r .github/prueba-defensa $RUN/world/datapacks/
-./gradlew :planeta:runServer --no-daemon > server.log 2>&1 &
+./gradlew :infeccion:runServer --no-daemon > server.log 2>&1 &
 PID=$!
 parar() { pkill -f 'net.neoforged' || true; kill $PID 2>/dev/null; }
 ARRANCO=0

@@ -1,0 +1,16 @@
+{
+  "values": [
+    "voltaje_infeccion:microscopio",
+    "voltaje_infeccion:centrifugadora",
+    "voltaje_infeccion:biorreactor",
+    "voltaje_infeccion:difusor_cura",
+    "voltaje_infeccion:arco_descontaminacion",
+    "voltaje_infeccion:pared_laboratorio",
+    "voltaje_infeccion:suelo_laboratorio",
+    "voltaje_infeccion:luz_laboratorio",
+    "voltaje_infeccion:cristal_contencion",
+    "voltaje_infeccion:pantalla_laboratorio",
+    "voltaje_infeccion:cartel_biologico",
+    "voltaje_infeccion:consola_contencion"
+  ]
+}

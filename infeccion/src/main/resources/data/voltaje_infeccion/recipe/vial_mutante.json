@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ETE",
+    "TGT",
+    "ETE"
+  ],
+  "key": {
+    "E": {
+      "item": "voltaje_infeccion:bola_esporas"
+    },
+    "T": {
+      "item": "voltaje_infeccion:tejido_infectado"
+    },
+    "G": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "voltaje_infeccion:vial_mutante",
+    "count": 1
+  }
+}

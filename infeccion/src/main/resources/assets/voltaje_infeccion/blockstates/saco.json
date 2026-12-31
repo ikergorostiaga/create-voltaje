@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_infeccion:block/saco"
+      },
+      {
+        "model": "voltaje_infeccion:block/saco",
+        "y": 90
+      },
+      {
+        "model": "voltaje_infeccion:block/saco",
+        "y": 180
+      },
+      {
+        "model": "voltaje_infeccion:block/saco",
+        "y": 270
+      }
+    ]
+  }
+}
