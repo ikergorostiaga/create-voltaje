@@ -138,8 +138,8 @@ public final class RoverCliente {
         String v = Math.round(Math.abs(r.rapidez()) * 72) + " km/h";
         g.drawString(mc.font, v, x + w - 5 - mc.font.width(v), y + 2, 0xFFFFFFFF, false);
         int e = r.getEnergia();
-        fila(g, mc, x, y + 16, w, "Batería", Math.round(100f * e / RoverEntity.CAPACIDAD) + " %" + (r.alSol() && e < RoverEntity.CAPACIDAD ? "  sol" : ""), (float) e / RoverEntity.CAPACIDAD,
-                e > RoverEntity.CAPACIDAD / 8 ? 0xFFFFC83C : 0xFFE04838);
+        fila(g, mc, x, y + 16, w, "Batería", Math.round(100f * e / r.capacidad()) + " %" + (r.alSol() && e < r.capacidad() ? "  sol" : ""), (float) e / r.capacidad(),
+                e > r.capacidad() / 8 ? 0xFFFFC83C : 0xFFE04838);
         int a = r.getAire();
         fila(g, mc, x, y + 34, w, "Aire", Oxigeno.reloj(a), (float) a / RoverEntity.AIRE, a > 120 ? 0xFF59D8FF : 0xFFE04838);
         String t = "[" + mc.options.keyJump.getTranslatedKeyMessage().getString() + "] salto con impulso";

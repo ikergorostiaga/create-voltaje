@@ -129,6 +129,8 @@ public abstract class VehiculoConMaletero extends Entity {
         for (int i = 0; i < 27; i++)
             l.set(i, maletero.getItem(i));
         s.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(l));
+        if (this instanceof Mejorable m)
+            Mejorable.guardar(s, m.mejoras());
         if (!player.getInventory().add(s))
             spawnAtLocation(s);
         discard();

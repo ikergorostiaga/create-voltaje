@@ -6,6 +6,8 @@ import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.clima.Ambiente;
 import com.voltaje.accion.Acelerable;
+import com.voltaje.vehiculo.Mejorable;
+import com.voltaje.vehiculo.Turbo;
 import com.voltaje.espacio.EspacioItems;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.cohete.Logro;
@@ -55,7 +57,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
  * El rover lunar: seis ruedas que se adaptan al terreno, dos plazas en una cabina con aire, maletero y un panel solar en el techo.
  * Lo mueve el juego del que conduce, y la batería y el aire los lleva el servidor.
  */
-public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
+public class RoverEntity extends Entity implements Acelerable, IEnergyStorage, Mejorable {
 
     public static final int CAPACIDAD = 400_000;
     /** Los segundos de aire de una persona que caben. */
@@ -67,9 +69,11 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
     public static final float[][] RUEDAS = { { -1.075f, -1.06f }, { 1.075f, -1.06f }, { -1.075f, 0 }, { 1.075f, 0 }, { -1.075f, 1.06f }, { 1.075f, 1.06f } };
 
     private static final EntityDataAccessor<Integer> ENERGIA = SynchedEntityData.defineId(RoverEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> MEJORAS = SynchedEntityData.defineId(RoverEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> OXIGENO = SynchedEntityData.defineId(RoverEntity.class, EntityDataSerializers.INT);
 
     private final SimpleContainer maletero = new SimpleContainer(27);
+    private final Turbo turbo = new Turbo();
     private float velocidad = 0;
     /** Lo que ha girado en este tick, para que giren con él los que van dentro. */
     private float giro = 0;
@@ -92,6 +96,28 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(ENERGIA, 0);
         builder.define(OXIGENO, AIRE);
+        builder.define(MEJORAS, 0);
+    }
+
+    // ------------------------------------------------------------------ las mejoras del taller
+
+    @Override
+    public int mejoras() {
+        return entityData.get(MEJORAS);
+    }
+
+    @Override
+    public void mejoras(int todas) {
+        entityData.set(MEJORAS, todas);
+    }
+
+    public int capacidad() {
+        return Mejorable.conBateria(CAPACIDAD, mejoras());
+    }
+
+    @Override
+    public float velocidadMaxima() {
+        return VELOCIDAD * motor();
     }
 
     // ------------------------------------------------------------------ batería, aire y maletero
@@ -101,7 +127,7 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
     }
 
     public void setEnergia(int fe) {
-        entityData.set(ENERGIA, Mth.clamp(fe, 0, CAPACIDAD));
+        entityData.set(ENERGIA, Mth.clamp(fe, 0, capacidad()));
     }
 
     public int getAire() {
@@ -119,7 +145,7 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
 
     @Override
     public int receiveEnergy(int fe, boolean simular) {
-        int entra = Math.max(0, Math.min(fe, CAPACIDAD - getEnergia()));
+        int entra = Math.max(0, Math.min(fe, capacidad() - getEnergia()));
         if (!simular && entra > 0)
             setEnergia(getEnergia() + entra);
         return entra;
@@ -137,7 +163,7 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
 
     @Override
     public int getMaxEnergyStored() {
-        return CAPACIDAD;
+        return capacidad();
     }
 
     @Override
@@ -271,6 +297,7 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
         ItemStack s = EspacioItems.ROVER.asStack();
         ObjetoConEnergia.setEnergia(s, getEnergia());
         s.set(EspacioRegistro.OXIGENO.get(), getAire());
+        Mejorable.guardar(s, mejoras());
         s.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(cosas()));
         if (hasCustomName())
             s.set(DataComponents.CUSTOM_NAME, getCustomName());
@@ -364,16 +391,26 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
         LivingEntity piloto = getControllingPassenger();
         if (piloto == null)
             return;
-        float adelante = getEnergia() > 0 ? piloto.zza : 0, lado = piloto.xxa, max = isInWater() ? VELOCIDAD * 0.5f : VELOCIDAD;
+        float adelante = getEnergia() > 0 ? piloto.zza : 0, lado = piloto.xxa, max = velocidadMaxima() * (isInWater() ? 0.5f : 1);
+        boolean corre = turbo.tick(piloto, nivel(Mejora.TURBO), getEnergia() > 0 && adelante >= 0);
+        if (level().isClientSide) {
+            com.voltaje.client.TurboCliente.conducir(turbo, nivel(Mejora.TURBO));
+            if (corre)
+                com.voltaje.client.TurboCliente.llamas(this, 1.7, 0.5, 0.6);
+        }
+        if (corre) {
+            max *= 1.45f;
+            adelante = 1;
+        }
         if (adelante > 0)
-            velocidad = velocidad > max ? Math.max(max, velocidad * 0.985f) : Math.min(max, velocidad + 0.013f);
+            velocidad = velocidad > max ? Math.max(max, velocidad * 0.985f) : Math.min(max, velocidad + 0.013f * motor() * (corre ? 2 : 1));
         else if (adelante < 0)
             velocidad = Math.max(-max * 0.45f, velocidad - (velocidad > 0 ? 0.04f : 0.012f));
         else
             velocidad *= onGround() ? 0.955f : 0.995f;
         if (Math.abs(velocidad) < 0.003f)
             velocidad = 0;
-        giro = -lado * 3.6f * Math.min(1, Math.abs(velocidad) / 0.12f) * Math.signum(velocidad) * (onGround() ? 1 : 0.4f);
+        giro = -lado * 3.6f * ruedas() * Math.min(1, Math.abs(velocidad) / 0.12f) * Math.signum(velocidad) * (onGround() ? 1 : 0.4f);
         setYRot(getYRot() + giro);
         if (descanso > 0)
             descanso--;
@@ -511,11 +548,13 @@ public class RoverEntity extends Entity implements Acelerable, IEnergyStorage {
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putInt("Energia", getEnergia());
         tag.putInt("Aire", getAire());
+        tag.putInt("Mejoras", mejoras());
         tag.put("Maletero", ContainerHelper.saveAllItems(new CompoundTag(), cosas(), registryAccess()));
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
+        mejoras(tag.getInt("Mejoras"));
         setEnergia(tag.getInt("Energia"));
         setAire(tag.contains("Aire") ? tag.getInt("Aire") : AIRE);
         NonNullList<ItemStack> l = NonNullList.withSize(27, ItemStack.EMPTY);

@@ -25,7 +25,7 @@ public interface ObjetoConEnergia {
     }
 
     default int barWidth(ItemStack stack) {
-        return Math.round(13f * energia(stack) / getCapacidad());
+        return Math.min(13, Math.round(13f * energia(stack) / getCapacidad()));
     }
 
     default int barColor(ItemStack stack) {

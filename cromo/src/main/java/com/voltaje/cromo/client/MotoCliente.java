@@ -250,7 +250,7 @@ public final class MotoCliente {
         ms.popPose();
         g.drawCenteredString(f, "km/h", cx, cy + 7, 0xFF9FB4C4);
         // la batería
-        float llena = m.getEnergia() / (float) MotoEntity.CAPACIDAD;
+        float llena = m.getEnergia() / (float) m.capacidad();
         g.fill(cx - 25, cy + 19, cx + 25, cy + 24, 0xB0060A10);
         g.fill(cx - 24, cy + 20, cx - 24 + Math.round(48 * llena), cy + 23, llena < 0.15f ? 0xFFFF4040 : color);
         boolean parpadea = (int) (Util.getMillis() / 120) % 2 == 0;

@@ -6,6 +6,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.voltaje.accion.Acelerable;
+import com.voltaje.vehiculo.Mejorable;
 import com.voltaje.cromo.CromoItems;
 import com.voltaje.cromo.CromoRegistro;
 import com.voltaje.cromo.LogrosCromo;
@@ -47,7 +48,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
  * La moto de neón: dos plazas, se tumba en las curvas y, con el turbo, deja detrás un muro de luz que corta a los enemigos que lo cruzan.
  * La mueve el juego del que conduce; la batería, los atropellos y el muro los lleva el servidor. Los pandilleros también saben llevarla.
  */
-public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
+public class MotoEntity extends Entity implements Acelerable, IEnergyStorage, Mejorable {
 
     public static final int CAPACIDAD = 300_000, GASTO = 20, GASTO_TURBO = 120;
     /** Lo más deprisa que va, en bloques por tick: sin turbo y con él. */
@@ -58,6 +59,7 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
 
     private static final EntityDataAccessor<Integer> ENERGIA = SynchedEntityData.defineId(MotoEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(MotoEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> MEJORAS = SynchedEntityData.defineId(MotoEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> TURBO = SynchedEntityData.defineId(MotoEntity.class, EntityDataSerializers.BOOLEAN);
 
     /** Un trozo del muro de luz: dónde, cuándo salió y si está unido al anterior. */
@@ -92,6 +94,33 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
         builder.define(ENERGIA, 0);
         builder.define(COLOR, DyeColor.MAGENTA.getId());
         builder.define(TURBO, false);
+        builder.define(MEJORAS, 0);
+    }
+
+    // ------------------------------------------------------------------ las mejoras del taller
+
+    @Override
+    public int mejoras() {
+        return entityData.get(MEJORAS);
+    }
+
+    @Override
+    public void mejoras(int todas) {
+        entityData.set(MEJORAS, todas);
+    }
+
+    public int capacidad() {
+        return Mejorable.conBateria(CAPACIDAD, mejoras());
+    }
+
+    @Override
+    public float velocidadMaxima() {
+        return VELOCIDAD * motor();
+    }
+
+    /** Lo más que corre con el turbo puesto. */
+    public float turboMaximo() {
+        return TURBO_VELOCIDAD * (1 + 0.06f * nivel(Mejora.MOTOR) + 0.07f * nivel(Mejora.TURBO));
     }
 
     // ------------------------------------------------------------------ batería y color
@@ -101,7 +130,7 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
     }
 
     public void setEnergia(int fe) {
-        entityData.set(ENERGIA, Mth.clamp(fe, 0, CAPACIDAD));
+        entityData.set(ENERGIA, Mth.clamp(fe, 0, capacidad()));
     }
 
     public DyeColor getColor() {
@@ -157,7 +186,7 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
 
     @Override
     public int receiveEnergy(int fe, boolean simular) {
-        int entra = Math.max(0, Math.min(fe, CAPACIDAD - getEnergia()));
+        int entra = Math.max(0, Math.min(fe, capacidad() - getEnergia()));
         if (!simular && entra > 0)
             setEnergia(getEnergia() + entra);
         return entra;
@@ -175,7 +204,7 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
 
     @Override
     public int getMaxEnergyStored() {
-        return CAPACIDAD;
+        return capacidad();
     }
 
     @Override
@@ -289,6 +318,7 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
         ItemStack s = CromoItems.MOTO.asStack();
         ObjetoConEnergia.setEnergia(s, getEnergia());
         s.set(DataComponents.BASE_COLOR, getColor());
+        Mejorable.guardar(s, mejoras());
         if (hasCustomName())
             s.set(DataComponents.CUSTOM_NAME, getCustomName());
         return s;
@@ -432,12 +462,12 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
             lado = piloto.xxa;
             turbo = level().isClientSide && com.voltaje.cromo.client.MotoCliente.turbo(this, piloto) && adelante >= 0 && getEnergia() >= GASTO_TURBO;
         }
-        float max = (turbo ? TURBO_VELOCIDAD : VELOCIDAD) * (isInWater() ? 0.35f : 1);
+        float max = (turbo ? turboMaximo() : velocidadMaxima()) * (isInWater() ? 0.35f : 1);
         if (turbo)
             adelante = 1;
         if (adelante > 0)
             // sale fuerte y le cuesta más llegar arriba
-            velocidad = velocidad > max ? Math.max(max, velocidad * 0.975f) : Math.min(max, velocidad + (turbo ? 0.05f : 0.03f) * (1.25f - velocidad / TURBO_VELOCIDAD));
+            velocidad = velocidad > max ? Math.max(max, velocidad * 0.975f) : Math.min(max, velocidad + (turbo ? 0.05f : 0.03f) * motor() * (1.25f - velocidad / turboMaximo()));
         else if (adelante < 0)
             velocidad = Math.max(-0.2f, velocidad - (velocidad > 0 ? 0.05f : 0.012f));
         else
@@ -447,10 +477,10 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
         float v = Math.abs(velocidad);
         // despacio gira en poco sitio; deprisa, más abierto. Frenando, derrapa
         boolean derrapa = adelante < 0 && velocidad > 0.35f && lado != 0;
-        giro = -lado * Math.signum(velocidad) * Math.min(1, v / 0.12f) * Mth.lerp(Math.min(1, v / TURBO_VELOCIDAD), 5.6f, 3f) * (derrapa ? 1.7f : 1) * (onGround() ? 1 : 0.35f);
+        giro = -lado * Math.signum(velocidad) * Math.min(1, v / 0.12f) * Mth.lerp(Math.min(1, v / TURBO_VELOCIDAD), 5.6f, 3f) * ruedas() * (derrapa ? 1.7f : 1) * (onGround() ? 1 : 0.35f);
         setYRot(getYRot() + giro);
         float rad = getYRot() * Mth.DEG_TO_RAD;
-        double agarre = !onGround() ? 0.06 : derrapa ? 0.09 : 0.45;
+        double agarre = !onGround() ? 0.06 : derrapa ? 0.09 : Math.min(0.9, 0.45 * ruedas());
         vx += (-Mth.sin(rad) * velocidad - vx) * agarre;
         vz += (Mth.cos(rad) * velocidad - vz) * agarre;
         mover();
@@ -618,12 +648,14 @@ public class MotoEntity extends Entity implements Acelerable, IEnergyStorage {
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putInt("Energia", getEnergia());
         tag.putInt("Color", entityData.get(COLOR));
+        tag.putInt("Mejoras", mejoras());
         tag.putBoolean("DeBanda", deBanda);
         tag.putBoolean("Aparcada", aparcada);
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
+        mejoras(tag.getInt("Mejoras"));
         setEnergia(tag.getInt("Energia"));
         if (tag.contains("Color"))
             setColor(DyeColor.byId(tag.getInt("Color")));

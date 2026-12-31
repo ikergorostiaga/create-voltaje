@@ -473,7 +473,7 @@ public class LeviatanEntity extends Monster {
     /** Con la boca abierta, lo que le da en la cabeza le duele casi el doble. */
     @Override
     public boolean hurt(DamageSource s, float n) {
-        boolean dado = super.hurt(s, !alCuerpo && getEstado() != NADA ? n * 1.8f : n);
+        boolean dado = super.hurt(s, !alCuerpo && getEstado() != NADA && n < 1e6f ? n * 1.8f : n);
         // a los jugadores los busca él solo: esto es por los gólems y los robots
         if (dado && s.getEntity() instanceof LivingEntity v && v != this && !(v instanceof Player))
             setTarget(v);

@@ -3,6 +3,7 @@ package com.voltaje.cromo.moto;
 import java.util.List;
 
 import com.voltaje.item.ObjetoConEnergia;
+import com.voltaje.vehiculo.Mejorable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -42,6 +43,7 @@ public class MotoItem extends Item implements ObjetoConEnergia {
         if (!level.isClientSide) {
             ItemStack s = ctx.getItemInHand();
             MotoEntity m = MotoEntity.poner(level, ctx.getClickedPos().relative(ctx.getClickedFace()), ctx.getRotation());
+            m.mejoras(Mejorable.de(s));
             m.setEnergia(ObjetoConEnergia.energia(s));
             m.setColor(color(s));
             if (s.has(DataComponents.CUSTOM_NAME))
@@ -70,6 +72,7 @@ public class MotoItem extends Item implements ObjetoConEnergia {
     @Override
     public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> t, TooltipFlag flag) {
         energyTooltip(s, t);
+        Mejorable.ayuda(s, t);
         t.add(Component.literal("Clic derecho en el suelo para ponerla y otra vez para subirte").withStyle(ChatFormatting.GRAY));
         t.add(Component.literal("Espacio: turbo, y deja un muro de luz que corta a los enemigos").withStyle(ChatFormatting.GRAY));
         t.add(Component.literal("Con un tinte cambia de color. Golpéala para recogerla").withStyle(ChatFormatting.DARK_GRAY));
