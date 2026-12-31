@@ -436,7 +436,7 @@ for n in $LISTA; do
     rafaga 10 0.8
   elif [ $n -eq 702 ]; then
     # la carrera de verdad: esperar a que se apaguen las luces, salir a tope y coger la primera curva
-    T0=$(date +%s); rafaga 7 1; while [ $(($(date +%s) - T0)) -lt 12 ]; do sleep 0.2; done; foto "${N}b"; xdotool keydown w; rafaga2 4 0.35; xdotool keydown Control_L; sleep 0.5; foto "${N}c"; xdotool keyup Control_L
+    k=0; T0=$(date +%s); rafaga 7 1; while [ $(($(date +%s) - T0)) -lt 12 ]; do sleep 0.2; done; foto "${N}b"; xdotool keydown w; rafaga2 4 0.35; xdotool keydown Control_L; sleep 0.5; foto "${N}c"; xdotool keyup Control_L
     for t in a a a a w a w w a a; do [ $t = w ] || xdotool keydown $t; sleep 0.35; [ $t = w ] || xdotool keyup $t; foto "${N}_k$((++k))"; done; xdotool key F5; sleep 0.5
     for t in a w a w w a w w d w; do [ $t = w ] || xdotool keydown $t; sleep 0.35; [ $t = w ] || xdotool keyup $t; foto "${N}_l$((++k))"; done; xdotool keyup w; xdotool key F5; sleep 0.2; xdotool key F5; sleep 6; foto "${N}d"
   elif [ $n -eq 703 ]; then
