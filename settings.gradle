@@ -23,3 +23,6 @@ include 'cromo'
 
 // El quinto mod: Voltaje: Jurásico (necesita Voltaje, pero no los otros tres)
 include 'jurasico'
+
+// El sexto mod: Voltaje: Planeta (necesita Voltaje, pero no los otros cuatro)
+include 'planeta'
