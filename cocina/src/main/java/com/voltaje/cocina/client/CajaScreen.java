@@ -82,8 +82,8 @@ public class CajaScreen extends PantallaCocina {
         g.drawString(font, s, x + W - 8 - font.width(s), y + 45, c.sitios() == 0 ? ROJO : 0xFFFFFFFF, false);
         // la carta
         int n = c.platos().size();
-        g.drawString(font, "La carta: " + n + (n == 1 ? " plato" : " platos"), x + 8, y + 60, n == 0 ? ROJO : GRIS, false);
-        g.drawString(font, "clic: ponerlo o quitarlo", x + W - 8 - font.width("clic: ponerlo o quitarlo"), y + 60, APAGADO, false);
+        g.drawString(font, "La carta: " + n, x + 8, y + 60, n == 0 ? ROJO : GRIS, false);
+        g.drawString(font, "clic: poner o quitar", x + W - 8 - font.width("clic: poner o quitar"), y + 60, APAGADO, false);
         ItemStack encima = ItemStack.EMPTY;
         for (int i = 0; i < Plato.TODOS.length; i++) {
             Plato p = Plato.num(i);
@@ -108,7 +108,7 @@ public class CajaScreen extends PantallaCocina {
         // el crítico
         g.drawString(font, "Crítico", x + 8, y + 139, GRIS, false);
         estrellas(g, x + 52, y + 139, c.criticos(), 3);
-        String q = c.criticos() >= 3 ? "Te ha dado las tres" : c.queCritico() == 0 ? "Está al caer" : "Viene dentro de " + c.queCritico() + " clientes";
+        String q = c.criticos() >= 3 ? "Te ha dado las tres" : c.queCritico() == 0 ? "Está al caer" : "En " + c.queCritico() + (c.queCritico() == 1 ? " cliente" : " clientes");
         g.drawString(font, q, x + 90, y + 139, c.criticos() >= 3 ? 0xFFFFD24A : 0xFFFFFFFF, false);
         // lo que dicen
         g.drawString(font, "Dicen:", x + 8, y + 154, GRIS, false);

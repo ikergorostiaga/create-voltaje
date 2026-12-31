@@ -138,7 +138,7 @@ public final class ComidaLoca {
         saltando = true;
         try {
             List<LivingEntity> tocados = new ArrayList<>(List.of(ev.getEntity()));
-            chispa(l, e.getEyePosition().add(e.getLookAngle().scale(0.4)), centro(ev.getEntity()));
+            chispa(l, mano(e), centro(ev.getEntity()));
             LivingEntity de = ev.getEntity();
             for (int i = 0; i < 4; i++) {
                 LivingEntity desde = de, a = l.getEntitiesOfClass(LivingEntity.class, de.getBoundingBox().inflate(6), x -> vale(e, x) && !tocados.contains(x)).stream()
@@ -155,6 +155,12 @@ public final class ComidaLoca {
         } finally {
             saltando = false;
         }
+    }
+
+    /** Más o menos donde tiene la mano con la que pega. */
+    private static Vec3 mano(LivingEntity e) {
+        Vec3 mira = e.getLookAngle(), lado = Vec3.directionFromRotation(0, e.getYRot() + (e.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT ? 90 : -90));
+        return e.getEyePosition().add(mira.scale(0.7 * e.getScale())).add(lado.scale(0.4 * e.getScale())).add(0, -0.4 * e.getScale(), 0);
     }
 
     private static Vec3 centro(Entity e) {

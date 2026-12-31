@@ -44,7 +44,7 @@ public final class RecetaFija {
         if (plato == null || mc.player == null || mc.options.hideGui || mc.screen instanceof PantallaCocina || mc.getDebugOverlay().showDebugScreen())
             return;
         List<Ing> l = plato.lleva;
-        int an = 116, al = 34 + l.size() * 18, x = g.guiWidth() - an - 4, y = Math.max(4, g.guiHeight() / 2 - al / 2);
+        int an = Math.clamp(mc.font.width(plato.nombre) + 26, 116, 160), al = 34 + l.size() * 18, x = g.guiWidth() - an - 4, y = Math.max(4, g.guiHeight() / 2 - al / 2);
         g.fill(x, y, x + an, y + al, 0xB0141A22);
         g.fill(x, y, x + an, y + 1, 0xFFFF9A4A);
         g.renderItem(plato.hecho(3), x + 3, y + 3);

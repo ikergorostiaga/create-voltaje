@@ -37,6 +37,13 @@ public final class CocinaClient {
         event.registerEntityRenderer(CocinaRegistro.ASIENTO.get(), NoopRenderer::new);
     }
 
+    @SubscribeEvent
+    public static void capas(EntityRenderersEvent.AddLayers event) {
+        for (var piel : event.getSkins())
+            if (event.getSkin(piel) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer r)
+                r.addLayer(new AlitasCapa(r));
+    }
+
     /** El mantel de las mesas y el cojín de las sillas. */
     @SubscribeEvent
     public static void bloques(RegisterColorHandlersEvent.Block event) {

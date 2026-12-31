@@ -133,6 +133,7 @@ case $PARTE in
   ponder_carreras) PRIMERA=710; LISTA=710 ;;
   # la cocina: el restaurante, los robots y el crítico; cocinar a mano y las pantallas; los platos y lo que hacen; los objetos; y sus escenas de Ponder
   cocina_sala) PRIMERA=711; LISTA="$(seq 711 714)" ;;
+  cocina_critico) PRIMERA=714; LISTA=714 ;;
   cocina_manos) PRIMERA=717; LISTA="$(seq 717 721)" ;;
   cocina_platos) PRIMERA=724; LISTA="$(seq 724 730)" ;;
   cocina_cosas) PRIMERA=732; LISTA=732 ;;
@@ -491,7 +492,7 @@ for n in $LISTA; do
   elif [ $n -eq 727 ]; then
     xdotool keydown shift; rafaga 6 0.6; xdotool key F5; sleep 0.4; xdotool key F5; sleep 0.4; rafaga2 5 0.6; xdotool key F5; xdotool keyup shift
   elif [ $n -eq 728 ]; then
-    xdotool key F5; sleep 0.4; xdotool key space; sleep 0.12; xdotool key space; sleep 0.2; xdotool keydown space; sleep 1.2; xdotool keyup space; xdotool keydown w; rafaga 6 0.5; xdotool keyup w; xdotool key F5; sleep 0.4; rafaga2 4 0.5; xdotool key F5
+    xdotool key F5; sleep 0.4; xdotool keydown space; sleep 0.09; xdotool keyup space; sleep 0.09; xdotool keydown space; sleep 1.4; xdotool keyup space; xdotool keydown w; rafaga 6 0.5; xdotool keyup w; xdotool key F5; sleep 0.4; rafaga2 4 0.5; xdotool key F5
   elif [ $n -eq 729 ]; then
     foto "$N"; for q in 1 2 3; do xdotool click 1; for z in a b c d e; do sleep 0.12; foto "${N}_$q$z"; done; sleep 0.8; done
   elif [ $n -eq 730 ]; then

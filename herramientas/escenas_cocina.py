@@ -97,7 +97,7 @@ esc(719, 720, [N('creative'), *ABRE, f'tp @a 0.9 {Y} 10.5 -90 24', SIENTA(3)], [
 esc(720, 721, [N('creative'), f'tp @a 0.5 {Y} -6 0 30'], [], 4, 10)
 esc(721, 0, [N('survival'), f'tp @a -6.5 {Y} -4.6 180 20', *mano(F + 'recetario')], [], 4, 24)
 # --- los 17 platos de cerca
-esc(724, 725, [N('spectator'), DIA, VE(44.5, Y + 3.2, 3.4, 44.5, Y + 0.6, 0.2)], pasos(724, *[(2 + i * 2, VE(40.5 + i * 2, Y + 2.1, 1.7, 40.5 + i * 2, Y + 0.9, 0.5)) for i in range(5)], (12, VE(38, Y + 1.7, 1.6, 45, Y + 0.6, 0.2))), 4, 16)
+esc(724, 725, [N('spectator'), DIA, VE(44.5, Y + 3.2, 3.4, 44.5, Y + 0.6, 0.2)], pasos(724, *[(2 + i * 2, VE(40.5 + i * 2, Y + 0.3, 1.75, 40.5 + i * 2, Y - 0.75, 0.55)) for i in range(5)], (12, VE(38.6, Y + 0.5, 2.6, 44, Y - 1.4, -0.4))), 4, 16)
 # --- lo que hacen: gigante, diminuto, dragón, volar, rayos y ver a oscuras
 def efecto(n, sigue, e, extra, x=50.5, z=30.5, g=0, h=5, dura=16, hora=DIA, carga=5):
     esc(n, sigue, [N('survival'), hora, 'kill @e[tag=bicho]', f'tp @a {x} {Y} {z} {g} {h}', *extra], [f'effect give @a {F}{e} 40 2 true'], carga, dura)

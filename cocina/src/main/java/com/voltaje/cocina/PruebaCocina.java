@@ -60,7 +60,7 @@ final class PruebaCocina {
     private static Husk[] fila = new Husk[3];
     private static ClienteEntity pide, critico;
     private static CamareroEntity robot;
-    private static boolean piensa, pidio, enPase, servido, pagado, limpio, sentado, pantalla, criticoPide;
+    private static boolean piensa, pidio, enPase, servido, pagado, limpio, sentado, pantalla, criticoPide, cae;
     private static double alto;
     private static int hielo;
     private static boolean tieso;
@@ -116,7 +116,7 @@ final class PruebaCocina {
     }
 
     static int preparar(ServerLevel l) {
-        piensa = pidio = enPase = servido = pagado = limpio = sentado = pantalla = criticoPide = tieso = false;
+        piensa = pidio = enPase = servido = pagado = limpio = sentado = pantalla = criticoPide = cae = tieso = false;
         alto = hielo = 0;
         // las recetas: que exista todo y que no haya dos iguales en el mismo sitio
         List<String> mal = new ArrayList<>();
@@ -256,6 +256,8 @@ final class PruebaCocina {
             criticoPide = true;
             critico.servir(critico.pedido().hecho(3), FakePlayerFactory.getMinecraft(l));
         }
+        if (o != null && o.criticos() > 0 && !cae)
+            cae = !l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(OTRA).inflate(4), x -> x.getItem().is(CocinaBlocks.ESTRELLA.get().asItem())).isEmpty();
         if (trepa != null) {
             trepa.setDeltaMovement(0, trepa.getDeltaMovement().y, 0.12);
             alto = Math.max(alto, trepa.getY() - Y);
@@ -277,8 +279,8 @@ final class PruebaCocina {
         Plato.MACARONS.hecho(3).getItem().finishUsingItem(Plato.MACARONS.hecho(3), l, enano);
         // el pulpo: contra una pared
         for (int i = 0; i < 6; i++)
-            for (int k = -1; k <= 1; k++)
-                l.setBlockAndUpdate(LOCOS.offset(12 + k, i, 2), Blocks.STONE.defaultBlockState());
+            for (Direction d : Direction.Plane.HORIZONTAL)          // metido en un hueco, para que no se vaya de paseo
+                l.setBlockAndUpdate(LOCOS.offset(12, i, 1).relative(d), Blocks.STONE.defaultBlockState());
         trepa = bicho(l, EntityType.VILLAGER, LOCOS.offset(12, 0, 1).getBottomCenter(), false);
         trepa.addEffect(new MobEffectInstance(Efectos.TREPA, 400));
         // el curry: el que lo tiene mira al sur, y a cinco bloques hay otro
@@ -354,7 +356,7 @@ final class PruebaCocina {
         decir(l, pagado, "el cliente come y paga (" + c.caja() + ")");
         decir(l, limpio, "el robot recoge el plato vacío");
         decir(l, criticoPide && o.criticos() == 1, "el crítico da una Estrella Voltaje (" + o.criticos() + ")");
-        decir(l, !l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(OTRA).inflate(4), x -> x.getItem().is(CocinaBlocks.ESTRELLA.get().asItem())).isEmpty(), "la estrella sale encima de la caja");
+        decir(l, cae, "la estrella sale encima de la caja");
         decir(l, alto > 2.5, "con el pulpo se trepa por la pared (" + String.format("%.1f", alto) + ")");
         decir(l, f.quemado(), "lo olvidado se quema");
         FakePlayer p = FakePlayerFactory.getMinecraft(l);

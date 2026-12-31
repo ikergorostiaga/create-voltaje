@@ -142,10 +142,12 @@ public final class VuelosCliente {
         for (int i = 1; i <= n; i++) {
             Vec3 p = v.de.add(va.scale(i / (double) n));
             if (i < n)
-                p = p.add((r.nextDouble() - 0.5) * 0.5, (r.nextDouble() - 0.5) * 0.5, (r.nextDouble() - 0.5) * 0.5);
+                p = p.add((r.nextDouble() - 0.5) * 0.42, (r.nextDouble() - 0.5) * 0.42, (r.nextDouble() - 0.5) * 0.42);
             Vec3 lado = p.subtract(antes).cross(camara.subtract(p)).normalize();
-            tira(ms, vc, antes, p, lado.scale(0.11), 0.25f, 0.6f, 1, 0.45f * fuerza);
-            tira(ms, vc, antes, p, lado.scale(0.035), 0.9f, 0.97f, 1, fuerza);
+            // el trozo que pasa pegado a la cara, fino: si no, tapa la pantalla
+            double fino = Math.min(1, Math.min(antes.distanceTo(camara), p.distanceTo(camara)) / 3.5);
+            tira(ms, vc, antes, p, lado.scale(0.09 * fino), 0.25f, 0.6f, 1, 0.45f * fuerza);
+            tira(ms, vc, antes, p, lado.scale(0.03 * fino), 0.9f, 0.97f, 1, fuerza);
             antes = p;
         }
     }

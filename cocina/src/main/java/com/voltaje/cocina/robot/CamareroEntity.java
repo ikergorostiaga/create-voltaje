@@ -122,6 +122,10 @@ public class CamareroEntity extends PathfinderMob {
 
     // ------------------------------------------------------------------ el trabajo
 
+    /** Los pases que tiene a mano, y cuándo los miró. */
+    private final java.util.List<BlockPos> pases = new java.util.ArrayList<>();
+    private int mirados = -1000;
+
     @Nullable
     private PaseBlockEntity elPase() {
         return pase != null && level().isLoaded(pase) && level().getBlockEntity(pase) instanceof PaseBlockEntity p ? p : null;
@@ -218,20 +222,24 @@ public class CamareroEntity extends PathfinderMob {
                 pasar(A_CASA);
             return;
         }
+        if (tickCount - mirados > 200 || pases.isEmpty())
+            buscarPase(l);
         CajaBlockEntity c = PaseBlockEntity.caja(l, pase, PaseBlockEntity.LEJOS);
         if (c != null && bandeja().isEmpty()) {
             ClienteEntity mejor = null;
+            BlockPos donde = null;
             for (ClienteEntity x : c.clientes()) {
                 if (!x.esperando() || mejor != null && x.paciencia() >= mejor.paciencia() || otro(l, x))
                     continue;
-                for (ItemStack s : p.platos)
-                    if (x.quiere(s)) {
-                        mejor = x;
-                        break;
-                    }
+                BlockPos tiene = dondeHay(l, x);
+                if (tiene != null) {
+                    mejor = x;
+                    donde = tiene;
+                }
             }
             if (mejor != null) {
                 cliente = mejor;
+                pase = donde;
                 pasar(AL_PASE);
                 return;
             }
@@ -255,12 +263,26 @@ public class CamareroEntity extends PathfinderMob {
         return !l.getEntitiesOfClass(CamareroEntity.class, getBoundingBox().inflate(40), o -> o != this && o.hace == A_RECOGER && m.equals(o.mesa)).isEmpty();
     }
 
+    /** Vale cualquier pase de por aquí, no solo el suyo: el que esté más cerca y tenga lo que ha pedido. */
+    @Nullable
+    private BlockPos dondeHay(ServerLevel l, ClienteEntity x) {
+        for (BlockPos q : pases)
+            if (l.isLoaded(q) && l.getBlockEntity(q) instanceof PaseBlockEntity p)
+                for (ItemStack s : p.platos)
+                    if (x.quiere(s))
+                        return q;
+        return null;
+    }
+
     private void buscarPase(ServerLevel l) {
-        BlockPos mejor = null;
-        for (BlockPos q : BlockPos.betweenClosed(blockPosition().offset(-12, -3, -12), blockPosition().offset(12, 3, 12)))
-            if (l.getBlockState(q).getBlock() instanceof PaseBlock && (mejor == null || q.distSqr(blockPosition()) < mejor.distSqr(blockPosition())))
-                mejor = q.immutable();
-        pase = mejor;
+        pases.clear();
+        for (BlockPos q : BlockPos.betweenClosed(blockPosition().offset(-14, -3, -14), blockPosition().offset(14, 3, 14)))
+            if (l.getBlockState(q).getBlock() instanceof PaseBlock)
+                pases.add(q.immutable());
+        pases.sort(java.util.Comparator.comparingDouble(q -> q.distSqr(blockPosition())));
+        mirados = tickCount;
+        if (elPase() == null)
+            pase = pases.isEmpty() ? null : pases.get(0);
     }
 
     private boolean llega(Vec3 a, double cerca) {
