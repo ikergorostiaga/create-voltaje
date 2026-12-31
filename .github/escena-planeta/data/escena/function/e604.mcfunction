@@ -6,5 +6,5 @@ effect give @a regeneration infinite 4 true
 execute as @a at @s run voltaje_planeta parar
 weather clear
 gamemode creative @a
-tp @a -0.5 -60 2.6 facing -0.5 -59.6 0.5
+tp @a -0.5 -60 2.6 180 30
 schedule function escena:e604a 3s

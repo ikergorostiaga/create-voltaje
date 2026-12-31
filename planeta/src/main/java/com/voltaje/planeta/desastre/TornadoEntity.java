@@ -78,6 +78,8 @@ public class TornadoEntity extends Entity {
     public final List<Resto> restos = new ArrayList<>();
     private int lerp = 0;
     private double lerpX, lerpY, lerpZ;
+    /** Dónde estaba en el tick anterior, y lo que ha andado desde entonces. */
+    private double xAntes = Double.NaN, zAntes, andaX, andaZ;
 
     public TornadoEntity(EntityType<? extends TornadoEntity> t, Level l) {
         super(t, l);
@@ -208,6 +210,10 @@ public class TornadoEntity extends Entity {
 
     private void chupar(ServerLevel l) {
         double r = alcance(), sube = mini() ? 9 : 9 + fuerza() * 6;
+        andaX = Double.isNaN(xAntes) ? 0 : Mth.clamp(getX() - xAntes, -1, 1);
+        andaZ = Double.isNaN(xAntes) ? 0 : Mth.clamp(getZ() - zAntes, -1, 1);
+        xAntes = getX();
+        zAntes = getZ();
         int f = mini() ? 3 : fuerza();
         for (Entity e : l.getEntities(this, new AABB(getX() - r, getY() - 5, getZ() - r, getX() + r, getY() + sube + 16, getZ() + r))) {
             if (e instanceof TornadoEntity || e instanceof OlaEntity || e.isSpectator() || e.isPassenger() || e instanceof Player p && (p.isCreative() || p.getAbilities().flying))
@@ -225,12 +231,17 @@ public class TornadoEntity extends Entity {
             Vec3 v = e.getDeltaMovement();
             double hondo = ancho((float) Mth.clamp(sobre / alto(), 0, 1)) * 1.5;
             if (d < hondo + 1.5) {
-                // dentro: gira y sube, hasta que arriba lo suelta de lado
-                double gira = (0.34 + 0.07 * f) * pesa;
+                // dentro: da vueltas alrededor del eje y sube, hasta que arriba lo suelta de lado
+                double gira = (0.42 + 0.07 * f) * pesa;
                 boolean arriba = sobre > sube;
-                double fuera = arriba ? 0.5 : (hondo * 0.7 - d) * 0.05;
-                v = v.scale(0.55).add((-nz * gira - nx * fuera) * 0.5, 0, (nx * gira - nz * fuera) * 0.5);
-                v = new Vec3(v.x, arriba ? Math.min(v.y, 0.25) : Mth.lerp(0.3, v.y, (0.24 + 0.05 * f) * pesa), v.z);
+                if (arriba)
+                    v = new Vec3(-nz * gira * 1.5 - nx * 0.6, Math.min(v.y, 0.3), nx * gira * 1.5 - nz * 0.6);
+                else {
+                    // el sitio al que toca llegar en este tick: el mismo círculo, un poco más allá, y con el tornado
+                    double a = gira / Math.max(d, 1.6), r2 = Mth.lerp(0.1, d, hondo * 0.6), c = Math.cos(a), q = Math.sin(a);
+                    double qx = -(nx * c - nz * q) * r2 + dx, qz = -(nx * q + nz * c) * r2 + dz;
+                    v = new Vec3(v.x * 0.25 + (qx + andaX) * 0.75, Mth.lerp(0.35, v.y, (0.24 + 0.05 * f) * pesa), v.z * 0.25 + (qz + andaZ) * 0.75);
+                }
                 e.fallDistance = 0;
                 if (e instanceof LivingEntity vivo && tickCount % 20 == 0 && (mini() || random.nextInt(3) == 0))
                     vivo.hurt(damageSources().source(DANO, this), mini() ? 4 : 1 + f * 0.6f);

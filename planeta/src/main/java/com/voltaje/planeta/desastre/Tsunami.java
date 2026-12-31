@@ -154,7 +154,7 @@ public class Tsunami extends Desastre {
                 }
                 BlockPos q = p.immutable();
                 l.setBlock(q, PlanetaBlocks.AGUA.getDefaultState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS);
-                l.scheduleTick(q, PlanetaBlocks.AGUA.get(), Math.max(20, queda + (arriba - y < 2 ? 0 : (arriba - y) * 2) + r.nextInt(14)));
+                l.scheduleTick(q, PlanetaBlocks.AGUA.get(), Math.max(20, queda + (arriba - y < 2 ? 0 : (arriba - y) * 3) + r.nextInt(5)));
             }
             // tierra adentro va dejando lo que traía
             if (hecho > SALE + 8 && cajas < 3 + fuerza * 2 && suelo <= arriba && r.nextInt(170) == 0) {

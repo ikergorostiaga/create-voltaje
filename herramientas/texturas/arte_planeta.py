@@ -586,7 +586,7 @@ def build_sonda():
     E += [p((-6.5, 6.8, -0.4), (6.5, 7.6, 0.4), '#acero'), p((-0.4, 6.82, -6.5), (0.4, 7.58, 6.5), '#acero'), p((-0.9, 7.2, -0.9), (0.9, 8, 0.9), '#rojo', brillo='todo'),
           p((-2, -5.4, 5.2), (2, -3, 5.9), '#osc'), p((-1.5, -4.9, 5.8), (1.5, -3.5, 6), '#celeste', brillo='todo'), p((3.4, 4, 3.4), (3.9, 7.9, 3.9), '#acero')]
     modelo('sonda_tornados', E, display={'gui': {'rotation': [24, 40, 0], 'translation': [0, 0, 0], 'scale': [0.72] * 3}, 'ground': {'translation': [0, 3, 0], 'scale': [0.4] * 3}, 'fixed': {'scale': [0.7] * 3},
-                                         'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.42] * 3}, 'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 1, 0], 'scale': [0.45] * 3}}, particula='nar')
+                                         'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.42] * 3}, 'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 2, 0], 'scale': [0.3] * 3}}, particula='nar')
     objeto('sonda_tornados', {'parent': N + 'sonda_tornados'})
 
 

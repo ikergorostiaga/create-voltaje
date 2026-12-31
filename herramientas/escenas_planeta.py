@@ -40,7 +40,7 @@ VE = lambda x, y, z, a, b, c: f'tp @a {x} {y} {z} facing {a} {b} {c}'
 esc(602, 603, [N('spectator'), VE(1, -58, 6, 1, -59.6, 0)], ['data merge block 2 -60 0 {Visible:0b}', 'schedule function escena:e602b 4s'], 6, 9)
 f('e602b', VE(-4, -58.6, 3.4, -2.5, -59.5, 0.5))
 for n, x in ((603, -4), (604, -1), (605, 2), (606, 5)):
-    esc(n, n + 1, [N('creative'), VE(x + 0.5, -60, 2.6, x + 0.5, -59.6, 0.5)], [], 3, 7)
+    esc(n, n + 1, [N('creative'), f'tp @a {x + 0.5} -60 2.6 180 30'], [], 3, 7)
 COSAS = ['sonda_tornados', 'datos_tormenta', 'cristal_sismico', 'tornado_embotellado', 'estacion_alertas', 'sismografo', 'estabilizador', 'generador_desastres', 'cumulo_sismico']
 esc(607, 0, [N('survival'), VE(1, -60, 4, 1, -59, 20), *(f'item replace entity @a hotbar.{i} with {P}{n}' for i, n in enumerate(COSAS)), *(f'item replace entity @a inventory.{i} with {P}{n}' for i, n in enumerate(('hormigon_armado', 'escaleras_hormigon_armado', 'losa_hormigon_armado', 'caja_naufragio')))], [], 3, 40)
 # --- el tornado: de lejos, de cerca, desde dentro, la sonda y el embotellado

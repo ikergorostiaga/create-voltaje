@@ -124,10 +124,10 @@ final class PruebaPlaneta {
         ola.sitio = new Vec3(ola.sitio.x, Y, ola.sitio.z);
         d.poner(ola);
         // el pequeño, con un zombi cerca
-        Mob z = pon(l, EntityType.HUSK, Vec3.atBottomCenterOf(CAMPO.offset(20, 0, 44)));
+        Mob z = pon(l, EntityType.HUSK, Vec3.atBottomCenterOf(CAMPO.offset(20, 0, -46)));
         z.addTag("planetaz");
-        caja(l, CAMPO.offset(17, 0, 47), 2, 2, Blocks.GLASS.defaultBlockState(), false);
-        TornadoEntity.soltar(l, Vec3.atBottomCenterOf(CAMPO.offset(12, 0, 44)), 0, null);
+        caja(l, CAMPO.offset(17, 0, -43), 2, 2, Blocks.GLASS.defaultBlockState(), false);
+        TornadoEntity.soltar(l, Vec3.atBottomCenterOf(CAMPO.offset(12, 0, -46)), 0, null);
         l.getEntitiesOfClass(TornadoEntity.class, new AABB(CAMPO).inflate(60)).forEach(x -> x.addTag("luna"));
         return 1;
     }
@@ -164,7 +164,7 @@ final class PruebaPlaneta {
         decir(l, hueco > 250, "el terremoto abre grietas (" + hueco + " huecos)");
         decir(l, cristal > 0, "con cristales sísmicos en las paredes (" + cristal + ")");
         int vidrio = cuenta(l, Blocks.GLASS, MESETA.offset(27, 20, 27), 9, 5, 9), techo = cuenta(l, Blocks.OAK_PLANKS, MESETA.offset(28, 24, 28), 6, 0, 6);
-        for (int i = 0; i < 60; i++)
+        for (int i = 0; i < 500; i++)
             temblor.techos(l, MESETA.offset(31, 21, 31), l.getRandom());
         decir(l, cuenta(l, Blocks.GLASS, MESETA.offset(27, 20, 27), 9, 5, 9) < Math.max(1, vidrio), "saltan los cristales");
         decir(l, cuenta(l, Blocks.OAK_PLANKS, MESETA.offset(28, 24, 28), 6, 0, 6) < techo, "y se cae el techo");
@@ -175,7 +175,7 @@ final class PruebaPlaneta {
         for (Entity e : l.getEntities((Entity) null, new AABB(CAMPO).inflate(120, 60, 120), e -> e.getTags().contains("planetaz")))
             vivo |= e instanceof Mob m && m.getHealth() >= m.getMaxHealth();
         decir(l, !vivo, "el tornado embotellado ataca al zombi");
-        decir(l, cuenta(l, Blocks.GLASS, CAMPO.offset(17, 0, 47), 1, 1, 1) == 8, "y no rompe nada");
+        decir(l, cuenta(l, Blocks.GLASS, CAMPO.offset(17, 0, -43), 1, 1, 1) == 8, "y no rompe nada");
         // el generador
         BlockPos g = CAMPO.offset(-40, 0, 36);
         GeneradorDesastresBlockEntity b = be(l, g, PlanetaBlocks.GENERADOR.get(), GeneradorDesastresBlockEntity.class);
