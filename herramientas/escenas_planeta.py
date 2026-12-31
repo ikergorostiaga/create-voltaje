@@ -49,7 +49,7 @@ esc(610, 611, [N('spectator'), VE(205, -46, 296, 205, -14, 200)], [LANZA(200, 19
 esc(611, 612, [N('spectator'), VE(226, -50, 246, 196, -40, 200)], [LANZA(205, 204, -90, 'tornado', 5, 20, 45)], 5, 40)
 esc(612, 613, [N('survival'), VE(240, -60, 160, 200, -55, 160), MAQ('estacion_alertas', 244, 164, 100000), 'setblock 242 -60 164 voltaje:sirena'], [LANZA(240, 160, -90, 'tornado', 3, 200, 42), 'schedule function escena:e612b 34s'], 5, 36)
 f('e612b', *bien('entity @a[advancements={voltaje_planeta:volar=true}]', 'el tornado se lleva volando a un jugador'), *bien('entity @a[advancements={voltaje_planeta:aviso=true}]', 'la estación avisa al jugador'))
-esc(613, 614, [N('survival'), VE(150, -60, 160, 150, -60.5, 163), 'item replace entity @a hotbar.0 with ' + P + 'sonda_tornados 2'], ['schedule function escena:e613t 9s', 'schedule function escena:e613b 46s'], 4, 48)
+esc(613, 614, [N('survival'), VE(150, -60, 161, 150, -63, 163.6), 'item replace entity @a hotbar.0 with ' + P + 'sonda_tornados 2'], ['schedule function escena:e613t 9s', 'schedule function escena:e613b 46s'], 4, 48)
 f('e613t', N('spectator'), VE(150, -53, 190, 150, -54, 163), LANZA(150, 163, -90, 'tornado', 3, 20, 40))
 f('e613b', *bien('entity @a[advancements={voltaje_planeta:sonda=true}]', 'la sonda manda los datos a quien la puso'), 'execute store result score a prueba run clear @a voltaje_planeta:datos_tormenta 0', *bien('score a prueba matches 4..', 'y son cuatro de un EF3'))
 esc(614, 0, [N('survival'), VE(150, -60, 280, 160, -60, 280), 'item replace entity @a hotbar.0 with ' + P + 'tornado_embotellado 4', *[f'summon husk {162 + i * 2} -60 {278 + i * 2}' for i in range(4)]], ['schedule function escena:e614b 14s'], 4, 17)
