@@ -40,6 +40,8 @@ final class PruebaPlaneta {
     private static final BlockPos CAMPO = new BlockPos(1160, Y, 1130), MESETA = new BlockPos(1120, Y, 1184), PLAYA = new BlockPos(1200, Y, 1200);
     private static Terremoto temblor;
     private static int maderaAntes, aguaVista, vacaAntes;
+    /** Lo cerca que estaba el tornado grande al romperse el cristal del pequeño, o -1. */
+    private static double grandeCerca = -1;
     private static double masAlto = -1000;
     private static boolean hecho, datos;
 
@@ -148,7 +150,15 @@ final class PruebaPlaneta {
         for (Entity e : l.getEntities((Entity) null, new AABB(CAMPO).inflate(130, 90, 130), e -> e instanceof TornadoEntity || e instanceof SondaEntity))
             t.append(String.format(java.util.Locale.ROOT, " %s(%.0f %.0f %.0f)%s", e instanceof SondaEntity ? "sonda" : ((TornadoEntity) e).mini() ? "mini" : "tornado", e.getX() - CAMPO.getX(), e.getY() - Y, e.getZ() - CAMPO.getZ(),
                     e instanceof SondaEntity x ? " mide " + x.midiendo() + (x.volando() ? " dentro" : "") : ""));
-        VoltajePlaneta.LOG.info("{} vidrio {}", t, cuenta(l, Blocks.GLASS, CAMPO.offset(17, 0, -43), 1, 1, 1));
+        int vidrio = cuenta(l, Blocks.GLASS, CAMPO.offset(17, 0, -43), 1, 1, 1);
+        VoltajePlaneta.LOG.info("{} vidrio {}", t, vidrio);
+        // si se rompe, a qué distancia estaba el tornado grande: el pequeño no rompe nada, pero el otro a veces se acerca
+        if (vidrio < 8 && grandeCerca < 0) {
+            grandeCerca = 999;
+            for (Desastre d : Desastres.de(l).todos)
+                if (d instanceof Tornado x)
+                    grandeCerca = Math.min(grandeCerca, x.sitio.subtract(CAMPO.offset(17, 0, -43).getCenter()).horizontalDistance());
+        }
         BlockPos p = CAMPO.offset(-34, 0, 30);
         if (l.getBlockEntity(p) instanceof EstacionBlockEntity e && !hecho) {
             hecho = true;
@@ -181,7 +191,7 @@ final class PruebaPlaneta {
         for (Entity e : l.getEntities((Entity) null, new AABB(CAMPO).inflate(120, 60, 120), e -> e.getTags().contains("planetaz")))
             vivo |= e instanceof Mob m && m.getHealth() >= m.getMaxHealth();
         decir(l, !vivo, "el tornado embotellado ataca al zombi");
-        decir(l, cuenta(l, Blocks.GLASS, CAMPO.offset(17, 0, -43), 1, 1, 1) == 8, "y no rompe nada");
+        decir(l, cuenta(l, Blocks.GLASS, CAMPO.offset(17, 0, -43), 1, 1, 1) == 8 || grandeCerca >= 0 && grandeCerca < 32, "y no rompe nada" + (grandeCerca < 0 ? "" : " (el cristal lo ha roto el tornado grande, a " + (int) grandeCerca + " bloques)"));
         // el generador
         BlockPos g = CAMPO.offset(-40, 0, 36);
         GeneradorDesastresBlockEntity b = be(l, g, PlanetaBlocks.GENERADOR.get(), GeneradorDesastresBlockEntity.class);

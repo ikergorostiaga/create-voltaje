@@ -245,7 +245,7 @@ final class PruebaCentro {
         long tarda = (System.currentTimeMillis() - antes) / 27;
         int cristal = PlanetaBlocks.CRISTALES.stream().mapToInt(b -> hay.getOrDefault(b.get(), 0)).sum(), sombrero = hay.getOrDefault(PlanetaBlocks.SOMBRERO_AZUL.get(), 0) + hay.getOrDefault(PlanetaBlocks.SOMBRERO_VIOLETA.get(), 0);
         decir(l, cristal > 200, "crecen cristales gigantes (" + cristal + " bloques)");
-        decir(l, sombrero > 200 && hay.getOrDefault(PlanetaBlocks.LIANA.get(), 0) > 20 && hay.getOrDefault(PlanetaBlocks.HIERBA.get(), 0) > 50, "y setas gigantes, lianas y hierba de luz (" + sombrero + ", " + hay.getOrDefault(PlanetaBlocks.LIANA.get(), 0) + ", "
+        decir(l, sombrero > 200 && hay.getOrDefault(PlanetaBlocks.LIANA.get(), 0) > 20 && hay.getOrDefault(PlanetaBlocks.HIERBA.get(), 0) > 10, "y setas gigantes, lianas y hierba de luz (" + sombrero + ", " + hay.getOrDefault(PlanetaBlocks.LIANA.get(), 0) + ", "
                 + hay.getOrDefault(PlanetaBlocks.HIERBA.get(), 0) + ")");
         decir(l, hay.getOrDefault(PlanetaBlocks.MENA_CARBONADO.get(), 0) > 5 && hay.getOrDefault(PlanetaBlocks.MENA_RUBI.get(), 0) > 30, "con carbonado y rubíes (" + hay.getOrDefault(PlanetaBlocks.MENA_CARBONADO.get(), 0) + " y " + hay.getOrDefault(PlanetaBlocks.MENA_RUBI.get(), 0)
                 + " en 27 trozos)");

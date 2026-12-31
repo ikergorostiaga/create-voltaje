@@ -116,9 +116,9 @@ final class EscenaCentro {
         Vec3 sitio = centro.add(0, 12, 0);
         for (int k = 0; k < 16; k++)
             for (double lejos = que.startsWith("nido") ? 25 : 17; lejos > 6; lejos -= 2)
-                for (int alto = 4; alto <= 14; alto += 2) {
+                for (int alto = 6; alto <= 16; alto += 2) {
                     Vec3 q = centro.add(Math.cos(k * Math.PI / 8) * lejos, alto, Math.sin(k * Math.PI / 8) * lejos);
-                    if (!c.getBlockState(BlockPos.containing(q)).isAir())
+                    if (!c.noCollision(net.minecraft.world.phys.AABB.ofSize(q, 6, 5, 6)))
                         continue;
                     int ve = 0;
                     for (int i = -1; i <= 1; i++)
