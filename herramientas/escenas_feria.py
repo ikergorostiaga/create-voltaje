@@ -16,7 +16,7 @@ SITIOS = [(0, 0), (0, 60), (0, 140), (30, -24), (-34, -30), (0, -40), (8, -30), 
 f('energia', *[f'data modify block {x} {Y} {z} Energia set value 400000' for x, z in SITIOS], 'schedule function escena:energia 20s')
 f('montar', 'execute if data storage escena:estado montado run return 0', 'data modify storage escena:estado montado set value 1b',
   *(f'gamerule {g} false' for g in ('doMobSpawning', 'doDaylightCycle', 'doWeatherCycle', 'sendCommandFeedback', 'announceAdvancements')), 'gamerule keepInventory true', 'difficulty peaceful', 'time set 4000', 'weather clear',
-  'forceload add -64 -64 95 47', 'forceload add -64 48 95 175', 'schedule function escena:montar2 8s', 'schedule function escena:montado 26s')
+  'forceload add -64 -64 95 47', 'forceload add -64 48 95 175', 'schedule function escena:montar2 14s', 'schedule function escena:montado 34s')
 SUELO = lambda x0, z0, x1, z1: f'fill {x0} {Y - 1} {z0} {x1} {Y - 1} {z1} minecraft:smooth_stone'
 BORDE = lambda x0, z0, x1, z1: f'fill {x0} {Y - 1} {z0} {x1} {Y - 1} {z1} minecraft:polished_andesite'
 f('montar2', BORDE(-4, -64, 4, -5), SUELO(-3, -64, 3, -5), BORDE(-44, -38, 48, -33), SUELO(-44, -37, 48, -34), SUELO(-3, -37, 3, -34), BORDE(-10, -5, 10, 1), SUELO(-9, -4, 9, 0),
@@ -26,7 +26,7 @@ f('montar2', BORDE(-4, -64, 4, -5), SUELO(-3, -64, 3, -5), BORDE(-44, -38, 48, -
   # la pista de los coches, con su borde
   f'fill -43 {Y} -29 -28 {Y} -16 minecraft:smooth_quartz_slab', f'fill -42 {Y} -28 -29 {Y} -17 air', f'fill -42 {Y - 1} -28 -29 {Y - 1} -17 {F}pista_choque', maq('cabina_choque', -34, -30, ',Dura:40,Pilotos:1b'),
   *[f'summon {F}coche_choque {x} {Y} {z} {{Color:{c}}}' for x, z, c in ((-40, -26, 14), (-36, -25, 4), (-31, -26, 11), (-39, -20, 5), (-34, -19, 10), (-31, -21, 1))],
-  maq('taquilla', 0, -40, ',Precio:2'), maq('puesto_algodon', 8, -30, ',Algodon:[I;40,4,0,0]'), maq('martillo_feria', -8, -30),
+  maq('taquilla', 0, -40, ',Precio:2,Quiero:1b,Opina:4f'), maq('puesto_algodon', 8, -30, ',Algodon:[I;40,4,0,0]'), maq('martillo_feria', -8, -30),
   *[f'setblock {x} {Y + y} {z} {F}poste_luces[punta={"true" if y == 2 else "false"}]' for x in (-5, 5) for z in (-52, -44, -32, -24, -16, -8) for y in range(3)],
   *[f'setblock {x} {Y + y} -32 {F}poste_luces[punta={"true" if y == 2 else "false"}]' for x in (-26, -16, 16, 24, 40) for y in range(3)],
   *[f'setblock {-3 + i * 2} {Y} -58 {F}{n}[facing=north]' for i, n in enumerate(('peluche_creeper', 'peluche_vaca', 'peluche_dino', 'peluche_pato'))],
@@ -59,7 +59,8 @@ esc(676, 677, [N('spectator'), VE(44, Y + 9, 52, 22, Y + 6, 31)], [f'voltaje_fer
 esc(677, 678, [N('survival'), f'tp @a 7 {Y} 1 -90 0', MONTA('vagon', 7, Y, 3.5)], [], 2, 64)
 esc(678, 0, [N('survival'), f'tp @a 7 {Y} 61 -90 0', MONTA('vagon', 7, Y, 63.5)], [], 2, 60)
 # --- el constructor
-esc(680, 0, [N('creative'), DIA, f'tp @a 0.5 {Y} 137.8 0 24'], [], 24, 90)
+esc(680, 0, [N('creative'), DIA, f'tp @a 0.5 {Y} 137.8 0 24', 'schedule function escena:e680_0 8s'], [], 24, 90)
+f('e680_0', f'execute unless block 0 {Y} 140 {F}estacion_montana run ' + maq('estacion_montana', 0, 140))
 # --- la noria y los coches de choque, por fuera y por dentro
 esc(682, 683, [N('spectator'), DIA, VE(30, Y + 8, -56, 30, Y + 15, -21)], pasos(682, (4, VE(16, Y + 3, -36, 26, Y + 6, -21)), (8, NOCHE, VE(30, Y + 8, -56, 30, Y + 15, -21)), (12, f'data merge block 30 {Y} -24 {{Ajustes:[B;2b,2b,1b,10b,1b,1b]}}'), (16, f'data merge block 30 {Y} -24 {{Ajustes:[B;2b,2b,2b,14b,1b,1b]}}')), 24, 20)
 esc(683, 684, [N('survival'), NOCHE, f'tp @a 30 {Y} -26 0 0', MONTA('cabina', 30, Y, -21)], [], 3, 30)

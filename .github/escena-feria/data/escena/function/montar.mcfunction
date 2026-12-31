@@ -11,5 +11,5 @@ time set 4000
 weather clear
 forceload add -64 -64 95 47
 forceload add -64 48 95 175
-schedule function escena:montar2 8s
-schedule function escena:montado 26s
+schedule function escena:montar2 14s
+schedule function escena:montado 34s

@@ -176,7 +176,7 @@ public class AparatoScreen extends PantallaFeria {
             boolean va = l.get(i).startsWith("+");
             int lx = x + 8 + i % 2 * 100, ly = y + 92 + i / 2 * 10;
             g.fill(lx, ly + 2, lx + 4, ly + 6, va ? VERDE : ROJO);
-            g.drawString(font, font.plainSubstrByWidth(l.get(i).substring(1), 90), lx + 7, ly, va ? 0xFFFFFFFF : APAGADO, false);
+            g.drawString(font, font.plainSubstrByWidth(l.get(i).substring(1).replace(" de azúcar", "").replace("Martillo de fuerza", "Martillo"), 92), lx + 7, ly, va ? 0xFFFFFFFF : APAGADO, false);
         }
         g.drawString(font, "Dicen:", x + 8, y + 126, GRIS, false);
         List<String> q = t.dicen();

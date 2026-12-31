@@ -223,6 +223,21 @@ public final class MontanaCliente {
             event.setNewFovModifier(event.getNewFovModifier() * (1 + (float) Math.min(0.22, Math.abs(v.estacion().tren.v) * 0.12)));
     }
 
+    /** Montado no se ve la mano: va agarrada a la barra. */
+    @SubscribeEvent
+    public static void mano(net.neoforged.neoforge.client.event.RenderHandEvent event) {
+        var v = Minecraft.getInstance().player == null ? null : Minecraft.getInstance().player.getVehicle();
+        if ((v instanceof VagonEntity || v instanceof com.voltaje.feria.noria.CabinaEntity || v instanceof com.voltaje.feria.choque.AutoChoqueEntity) && Minecraft.getInstance().player.getMainHandItem().isEmpty())
+            event.setCanceled(true);
+    }
+
+    /** Desde fuera, un poco más lejos: que se vea el tren entero. */
+    @SubscribeEvent
+    public static void lejos(net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent event) {
+        if (mio() != null)
+            event.setDistance(9);
+    }
+
     /** La cámara gira con el vagón: se inclina en las curvas y se pone boca abajo en los loopings. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void camara(ViewportEvent.ComputeCameraAngles event) {

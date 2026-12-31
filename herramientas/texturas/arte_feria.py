@@ -513,6 +513,16 @@ def tejado(p):
     return tenir(E)
 
 
+def cartel(p):
+    """Medio cartel de la estación (dos bloques y medio de los cinco): una caja de luz con marco dorado, y las patas que la sujetan al tejado."""
+    def q(x0, y0, z0, x1, y1, z1, t, **k): return p((x0, y0, z0), (x1, y1, z1), t, **k)
+    E = [q(-24, 0, -1.2, 14.6, 16, 1.2, '#osc'), q(-24, 1.4, -1.6, 13.4, 14.6, 1.6, '#graf')]
+    for y in (0, 14.6): E.append(q(-24, y, -2, 15, y + 1.4, 2, '#oro'))
+    E += [q(13.4, 1.4, -2, 15, 14.6, 2, '#oro'), q(-24, 2, -1.7, 12.8, 2.6, 1.7, '#rosa', brillo='todo'), q(-24, 13.4, -1.7, 12.8, 14, 1.7, '#rosa', brillo='todo')]
+    for x in (-12, 8): E += [q(x, -7, -0.8, x + 1.6, 1, 0.8, '#acero'), q(x - 0.6, -7.6, -1.6, x + 2.2, -6.4, 1.6, '#oro')]
+    return E
+
+
 def cabina(p):
     """Una góndola: el suelo está en y = 0 y cuelga del eje de y = 32."""
     E = oct_y(p, 12, -1.4, 0.2, '#osc') + oct_y(p, 8, -2.4, -1.4, '#oro'); a = E.append
@@ -562,7 +572,7 @@ def globo(p):
 
 
 def build_partes():
-    for n, E in (('vagon', vagon(sv)), ('vagon_morro', morro(sv)), ('vagon_barra', barra(sv)), ('estacion_anden', anden(sv)), ('estacion_arco', arco(sv)), ('estacion_tejado', tejado(sv)), ('noria_cabina', cabina(sv)), ('noria_cubo', cubo()), ('coche_choque', coche(sv)), ('coche_volante', volante(sv)), ('coche_pertiga', pertiga(sv)), ('globo_3d', globo(sv))):
+    for n, E in (('vagon', vagon(sv)), ('vagon_morro', morro(sv)), ('vagon_barra', barra(sv)), ('estacion_anden', anden(sv)), ('estacion_arco', arco(sv)), ('estacion_tejado', tejado(sv)), ('estacion_cartel', cartel(sv)), ('noria_cabina', cabina(sv)), ('noria_cubo', cubo()), ('coche_choque', coche(sv)), ('coche_volante', volante(sv)), ('coche_pertiga', pertiga(sv)), ('globo_3d', globo(sv))):
         modelo(n, E)
     # el coche en la mano
     modelo('coche_choque_objeto', coche(sv) + volante(mueve(0, 11.5, 3)), display=UNO | {'gui': {'rotation': [28, 40, 0], 'translation': [0, 1, 0], 'scale': [0.46] * 3}}); objeto('coche_choque', {'parent': N + 'coche_choque_objeto'})
@@ -577,7 +587,7 @@ def build_partes():
         return E
     modelo('tramo_via_objeto', tramo(sv), display=UNO | {'gui': {'rotation': [28, 40, 0], 'translation': [0, 1.6, 0], 'scale': [0.62] * 3}}); objeto('tramo_via', {'parent': N + 'tramo_via_objeto'})
     # el globo: plano en el inventario, entero en primera persona, y en tercera lo dibuja su capa
-    mano = {'firstperson_righthand': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.7] * 3}, 'firstperson_lefthand': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.7] * 3}}
+    mano = {'firstperson_righthand': {'rotation': [0, 0, 0], 'translation': [1.5, 2, -1], 'scale': [0.42] * 3}, 'firstperson_lefthand': {'rotation': [0, 0, 0], 'translation': [1.5, 2, -1], 'scale': [0.42] * 3}}
     modelo('globo_mano', [sv((-0.15, -8, -0.15), (0.15, 12, 0.15), '#lisa')] + globo(mueve(0, 12, 0)), display=mano)
     json.dump({'textures': {'particle': N + 'fe_globo'}, 'elements': []}, open(f'{px.OUT}/models/item/nada.json', 'w'))
     json.dump({'parent': 'minecraft:item/generated', 'textures': {'layer0': 'voltaje_feria:item/globo', 'layer1': 'voltaje_feria:item/globo_hilo'}}, open(f'{px.OUT}/models/item/globo_plano.json', 'w'))
@@ -694,8 +704,8 @@ def ver(salida):
         pon([(N + n, 0, 0)], i * 344, 0, 344, yaw=335, pitch=20, scale=e, centro=(8, cy, 8))
     for i, (n, e, cy, yw) in enumerate((('vagon', 9.5, 9, 330), ('vagon', 9.5, 9, 150), ('coche_choque', 11, 9, 330), ('noria_cabina', 9, 14, 330), ('taquilla_toldo', 9, 8, 330))):
         pon([(N + n, 0, 0)] + ([(N + 'vagon_morro', 0, 0), (N + 'vagon_barra', 0, 0)] if n == 'vagon' else []), i * 344, 344, 344, yaw=yw, pitch=20, scale=e, centro=(8, cy, 8))
-    for i, (n, e, cy, yw) in enumerate((('estacion_arco', 6, 8, 340), ('estacion_tejado', 6, 24, 330), ('estacion_anden', 6, 4, 330), ('noria_cubo', 11, 8, 340), ('martillo_feria_objeto', 8.6, 18, 335), ('martillo_mazo', 14, 9, 330), ('globo_3d', 16, 5, 330), ('tramo_via_objeto', 12, 4, 330))):
-        pon([(N + n, 0, 0)], i * 215, 690, 215, yaw=yw, pitch=20, scale=e, centro=(8, cy, 8))
+    for i, (n, e, cy, yw) in enumerate((('estacion_arco', 6, 8, 340), ('estacion_tejado', 6, 24, 330), ('estacion_cartel', 6, 8, 340), ('estacion_anden', 6, 4, 330), ('noria_cubo', 11, 8, 340), ('martillo_feria_objeto', 8.6, 18, 335), ('martillo_mazo', 14, 9, 330), ('globo_3d', 16, 5, 330), ('tramo_via_objeto', 12, 4, 330))):
+        pon([(N + n, 0, 0)], i * 172, 690, 172, yaw=yw, pitch=20, scale=e, centro=(8, cy, 8))
     for i, (n, e, cy, yw) in enumerate((('peluche_creeper', 13, 7, 335), ('peluche_vaca', 13, 7, 335), ('peluche_dino', 13, 7, 330), ('peluche_pato', 13, 7, 330), ('poste_luces_punta', 11, 8, 335), ('pista_choque', 9, 8, 335), ('algodon_nube', 14, 5, 330), ('coche_volante', 20, 1, 330))):
         pon([(N + n, 0, 0)], i * 215, 910, 215, yaw=yw, pitch=20, scale=e, centro=(8, cy, 8))
     x = 10

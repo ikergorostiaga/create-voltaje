@@ -325,8 +325,11 @@ public class AutoChoqueEntity extends Entity {
         if (e instanceof LivingEntity l && !(e instanceof Player)) {
             l.setYRot(getYRot());
             l.yBodyRot = l.yHeadRot = getYRot();
-        } else if (level().isClientSide)
+        } else if (level().isClientSide) {
             e.setYRot(e.getYRot() + Mth.wrapDegrees(getYRot() - yRotO));
+            // el cuerpo mira hacia donde va el coche, y la cabeza hacia donde se quiera
+            e.setYBodyRot(getYRot());
+        }
     }
 
     @Override

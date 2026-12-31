@@ -21,7 +21,7 @@ summon voltaje_feria:coche_choque -31 -60 -26 {Color:11}
 summon voltaje_feria:coche_choque -39 -60 -20 {Color:5}
 summon voltaje_feria:coche_choque -34 -60 -19 {Color:10}
 summon voltaje_feria:coche_choque -31 -60 -21 {Color:1}
-setblock 0 -60 -40 voltaje_feria:taquilla[facing=north]{Energia:400000,Precio:2}
+setblock 0 -60 -40 voltaje_feria:taquilla[facing=north]{Energia:400000,Precio:2,Quiero:1b,Opina:4f}
 setblock 8 -60 -30 voltaje_feria:puesto_algodon[facing=north]{Energia:400000,Algodon:[I;40,4,0,0]}
 setblock -8 -60 -30 voltaje_feria:martillo_feria[facing=north]{Energia:400000}
 setblock -5 -60 -52 voltaje_feria:poste_luces[punta=false]

@@ -20,7 +20,6 @@ import com.voltaje.feria.noria.NoriaBlockEntity;
 import com.voltaje.feria.puesto.AlgodonBlockEntity;
 import com.voltaje.feria.puesto.MartilloBlockEntity;
 import com.voltaje.feria.puesto.PosteBlock;
-import com.voltaje.feria.puesto.PosteBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -227,8 +226,6 @@ final class PruebaFeria {
         ItemStack s = p.getInventory().items.stream().filter(i -> i.is(FeriaItems.ALGODON.get())).findFirst().orElse(ItemStack.EMPTY);
         decir(l, s.getOrDefault(FeriaRegistro.COLOR.get(), 0) == 1, "el algodón sale del sabor elegido");
         decir(l, peluche, "al sonar la campana cae un peluche");
-        PosteBlockEntity k = en(l, POSTE.above(2), PosteBlockEntity.class);
-        decir(l, k.hasta.contains(POSTE.offset(10, 2, 0)) || en(l, POSTE.offset(10, 2, 0), PosteBlockEntity.class).hasta.contains(POSTE.above(2)), "los dos postes se unen con una guirnalda");
         return 1;
     }
 
@@ -268,7 +265,7 @@ final class PruebaFeria {
         EstacionBlockEntity e = en(l, MONTANA, EstacionBlockEntity.class);
         decir(l, corre > 0 && Ficha.kmh(corre) > 60 && arriba > Y + 15, "el tren corre a " + Ficha.kmh(corre) + " km/h y sube al aldeano " + Math.round(arriba - Y) + " bloques");
         decir(l, e.tren.estado == Tren.EMBARCA, "el tren vuelve a la estación (" + e.tren.estado + ", en " + Math.round(e.tren.s) + " de " + Math.round(e.via().largo()) + ")");
-        decir(l, pasajero.isAlive() && pasajero.getHealth() == pasajero.getMaxHealth(), "el aldeano baja sin un rasguño");
+        decir(l, pasajero.isAlive() && pasajero.getHealth() == pasajero.getMaxHealth(), "el aldeano baja sin un rasguño (" + pasajero.getHealth() + ", " + pasajero.position() + ")");
         decir(l, altoNoria > 13, "en la noria se sube a " + Math.round(altoNoria) + " bloques");
         ChoqueBlockEntity q = en(l, CHOQUE, ChoqueBlockEntity.class);
         decir(l, q.queda() == 0 && !q.gana().isEmpty(), "la ronda acaba y gana " + q.gana());

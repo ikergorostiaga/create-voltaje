@@ -10,7 +10,6 @@ import com.voltaje.feria.montana.Tren;
 import com.voltaje.feria.montana.VagonEntity;
 import com.voltaje.feria.montana.Via;
 
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -23,10 +22,7 @@ import net.minecraft.world.phys.Vec3;
 /** La estación: el andén, los arcos con sus bombillas, el tejado y el cartel con el nombre. En las escenas de ayuda, también la vía y el tren. */
 public class EstacionRenderer extends SafeBlockEntityRenderer<EstacionBlockEntity> {
 
-    private final Font letra;
-
     public EstacionRenderer(BlockEntityRendererProvider.Context c) {
-        letra = c.getFont();
     }
 
     @Override
@@ -58,13 +54,13 @@ public class EstacionRenderer extends SafeBlockEntityRenderer<EstacionBlockEntit
             for (int i = 0; i < 7; i++)
                 media(FeriaPartials.ANDEN, ms, b, l, color, -6 + i * 2, -0.45);
             for (int i = 0; i < 4; i++)
-                media(FeriaPartials.ARCO, ms, b, l, color, -6 + i * 4, -0.45);
+                media(FeriaPartials.ARCO, ms, b, l, color, -6 + i * 4, 0.55);
             for (int i = 0; i < 6; i++)
-                media(FeriaPartials.TEJADO, ms, b, l, color, -5 + i * 2, -0.45);
+                media(FeriaPartials.TEJADO, ms, b, l, color, -5 + i * 2, 0.55);
             ms.popPose();
         }
         bombillas(be, ms, b, pt);
-        cartel(be, ms, b);
+        cartel(be, ms, b, l, color);
         ms.popPose();
         if (escena)
             escena(be, pt, ms, b, o);
@@ -86,25 +82,30 @@ public class EstacionRenderer extends SafeBlockEntityRenderer<EstacionBlockEntit
         boolean sale = be.cuenta() > 0 || be.tren.estado != Tren.EMBARCA;
         for (int i = 0; i < 4; i++)
             for (int k = -4; k <= 4; k++) {
-                float a = k / 4f * 1.18f, x = 2.42f * Mth.sin(a) / Mth.sin(1.18f), y = 3.0f + 0.95f * (Mth.cos(a) - Mth.cos(1.18f)) / (1 - Mth.cos(1.18f)) - 0.45f;
+                float x = k / 4f * 2.2f, y = 2.3f - Math.max(0, Math.abs(x) - 1.2f) * 0.414f;
                 float late = sale ? 0.35f + 0.65f * Mth.square(Mth.sin(t * 0.22f - i * 0.8f)) : 0.55f + 0.2f * Mth.sin(t * 0.06f + k + i);
                 ms.pushPose();
-                ms.translate(x, y - 0.12f, -6 + i * 4);
+                ms.translate(x, y - 0.06f, -6 + i * 4);
                 Luz.cruz(vc, ms.last().pose(), 0.16f, 1, k % 2 == 0 ? 0.85f : 0.45f, k % 2 == 0 ? 0.5f : 0.75f, late);
                 ms.popPose();
             }
     }
 
     /** El nombre de la montaña, por los dos lados del tejado. */
-    private void cartel(EstacionBlockEntity be, PoseStack ms, MultiBufferSource b) {
-        String n = be.nombre();
-        float an = letra.width(n), k = Math.min(0.045f, 5.2f / Math.max(1, an));
+    private static void cartel(EstacionBlockEntity be, PoseStack ms, MultiBufferSource b, int luz, int color) {
         for (int lado = 0; lado < 2; lado++) {
             ms.pushPose();
             ms.mulPose(Axis.YP.rotationDegrees(90 + 180 * lado));
-            ms.translate(0, 3.32, 2.62);
-            ms.scale(k, -k, k);
-            letra.drawInBatch(n, -an / 2, -4, 0xFFFFF0C8, false, ms.last().pose(), b, Font.DisplayMode.NORMAL, 0xD0201828, LightTexture.FULL_BRIGHT);
+            ms.translate(0, 2.05, 2.3);
+            for (int m = 0; m < 2; m++) {
+                ms.pushPose();
+                ms.mulPose(Axis.YP.rotationDegrees(180 * m));
+                ms.translate(1.5, 0, 0);
+                FeriaPartials.tinte(FeriaPartials.CARTEL, ms, b, luz, color);
+                ms.popPose();
+            }
+            ms.translate(0, 0.5, 0.115);
+            Letrero.poner(ms, b, be.nombre(), 0.05f, 4.4f, 0xFFFFF0C8);
             ms.popPose();
         }
     }

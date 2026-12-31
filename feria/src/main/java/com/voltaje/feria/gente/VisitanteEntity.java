@@ -152,11 +152,11 @@ public class VisitanteEntity extends PathfinderMob {
         switch (hace) {
             case LLEGA -> {
                 TaquillaBlockEntity t = taquilla();
-                if (t == null || !t.abierta() || tiempo > 1200) {
+                if (t == null || !t.abierta() && tiempo > 60 || tiempo > 1200) {
                     irse();
                     return;
                 }
-                if (andar(t.cola(), 2.2)) {
+                if (andar(t.cola(), 2.2) && t.abierta()) {
                     pagado = t.cobrar(this);
                     if (!pagado) {
                         poner(CARO, 100);

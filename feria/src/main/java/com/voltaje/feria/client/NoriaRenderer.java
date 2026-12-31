@@ -6,6 +6,7 @@ import com.mojang.math.Axis;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
 import com.voltaje.feria.noria.NoriaBlockEntity;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -77,16 +78,25 @@ public class NoriaRenderer extends SafeBlockEntityRenderer<NoriaBlockEntity> {
         VertexConsumer vc = b.getBuffer(Luz.BOMBILLA);
         float t = be.ticks + pt, r = be.radio();
         int n = be.cuantas();
+        // de lejos se ven un poco más grandes, para que siga siendo una rueda de luces
+        float tam = 1 + (float) Mth.clamp((Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(be.centro()) - 24) / 60, 0, 1.4);
         for (int i = 0; i < n * 4; i++)
-            bombilla(be, ms, vc, i, r, (float) (Math.PI * 2 * i / (n * 4)), t, f, 0.2f);
+            bombilla(be, ms, vc, i, r, (float) (Math.PI * 2 * i / (n * 4)), t, f, tam * 0.34f, 1);
         int radios = be.talla == 0 ? 4 : be.talla == 1 ? 6 : 8;
         for (int i = 0; i < n; i++)
             for (int k = 1; k <= radios; k++)
-                bombilla(be, ms, vc, 1000 + i * 16 + k, 0.8f + (r - 2.6f) * k / radios, (float) (Math.PI * 2 * i / n), t, f, 0.17f);
+                bombilla(be, ms, vc, 1000 + i * 16 + k, 0.8f + (r - 2.6f) * k / radios, (float) (Math.PI * 2 * i / n), t, f, tam * 0.27f, 1);
+        // y el resplandor alrededor de cada una
+        vc = b.getBuffer(Luz.BRILLO);
+        for (int i = 0; i < n * 4; i++)
+            bombilla(be, ms, vc, i, r, (float) (Math.PI * 2 * i / (n * 4)), t, f, tam * 1.05f, 0.5f);
+        for (int i = 0; i < n; i++)
+            for (int k = 1; k <= radios; k++)
+                bombilla(be, ms, vc, 1000 + i * 16 + k, 0.8f + (r - 2.6f) * k / radios, (float) (Math.PI * 2 * i / n), t, f, tam * 0.8f, 0.4f);
     }
 
     /** Una bombilla a cada lado de la rueda, del color que toca según el dibujo de luces. */
-    private static void bombilla(NoriaBlockEntity be, PoseStack ms, VertexConsumer vc, int i, float r, float a, float t, float f, float tam) {
+    private static void bombilla(NoriaBlockEntity be, PoseStack ms, VertexConsumer vc, int i, float r, float a, float t, float f, float tam, float fuerza) {
         float tono = 0, brillo = 1, sat = 0.85f;
         switch (be.luces) {
             case 0 -> tono = a / Mth.TWO_PI + t * 0.006f;
@@ -109,7 +119,7 @@ public class NoriaRenderer extends SafeBlockEntityRenderer<NoriaBlockEntity> {
             }
         }
         int c = be.luces >= 4 ? FeriaPartials.tinte(be.color) : Mth.hsvToRgb(tono - Mth.floor(tono), sat, 1);
-        float k = f * brillo, x = Mth.sin(a) * r, y = -Mth.cos(a) * r, s = tam * (0.7f + 0.3f * brillo);
+        float k = f * brillo * fuerza, x = Mth.sin(a) * r, y = -Mth.cos(a) * r, s = tam * (0.7f + 0.3f * brillo);
         int color = 0xFF000000 | (int) ((c >> 16 & 255) * k) << 16 | (int) ((c >> 8 & 255) * k) << 8 | (int) ((c & 255) * k);
         for (int lado = -1; lado <= 1; lado += 2) {
             float z = (float) (RuedaMalla.HONDO + 0.13) * lado;

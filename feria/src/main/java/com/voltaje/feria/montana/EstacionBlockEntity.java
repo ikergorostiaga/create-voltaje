@@ -149,7 +149,7 @@ public class EstacionBlockEntity extends AparatoBlockEntity implements Atraccion
         int de = v.empieza[pieza], a = v.puntos() - 1;
         if (level == null)
             return null;
-        if (v.cerrada && !v.razonable(de))
+        if (v.cerrada && !v.razonable(v.empieza[v.empieza.length - 2]))
             return "Desde ahí el cierre queda demasiado retorcido: acércate a la entrada de la estación";
         for (int i = de; i <= a; i++) {
             Vec3 p = v.punto(i).p();

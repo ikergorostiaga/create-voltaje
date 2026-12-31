@@ -75,6 +75,11 @@ public class FeriaRegistro {
         COMPONENTES.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(VISITANTE.get(), VisitanteEntity.atributos().build()));
         bus.addListener(FeriaRegistro::capacidades);
+        // al pasar pegado al suelo o a un muro, el que va en el tren o en la noria no se ahoga
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) -> {
+            if (e.getSource().is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) && (e.getEntity().getVehicle() instanceof VagonEntity || e.getEntity().getVehicle() instanceof CabinaEntity))
+                e.setCanceled(true);
+        });
     }
 
     private static <T extends BlockEntity & TieneEnergia> void energia(RegisterCapabilitiesEvent e, BlockEntityType<T> t) {
