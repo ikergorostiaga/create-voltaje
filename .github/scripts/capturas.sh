@@ -243,7 +243,7 @@ for n in $LISTA; do
   elif [ $n -eq 578 ]; then
     # guarda, sale al menú y vuelve a entrar en el mundo a mitad de la partida
     foto "$N"; xdotool key Escape; sleep 1.5; foto "${N}b"; xdotool mousemove 630 450; sleep 0.3; xdotool mousemove 637 456; sleep 0.4; foto "${N}c"; xdotool click 1; sleep 14; foto "${N}d"
-    xdotool mousemove 630 305; sleep 0.3; xdotool mousemove 639 310 click 1; sleep 4; foto "${N}e"; xdotool mousemove 600 155; sleep 0.3; xdotool mousemove 610 160 click 1; sleep 0.8; foto "${N}f"; xdotool mousemove 470 630; sleep 0.3; xdotool mousemove 482 636 click 1; sleep 5; foto "${N}g"
+    xdotool mousemove 630 272; sleep 0.3; xdotool mousemove 639 277 click 1; sleep 4; foto "${N}e"; xdotool mousemove 600 155; sleep 0.3; xdotool mousemove 610 160 click 1; sleep 0.8; foto "${N}f"; xdotool mousemove 470 630; sleep 0.3; xdotool mousemove 482 636 click 1; sleep 5; foto "${N}g"
     esperar 'VUELTA HECHA' 60; foto "${N}h"
   elif [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara

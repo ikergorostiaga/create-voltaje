@@ -322,6 +322,9 @@ public final class PruebaCiber {
     private static int sala(CommandContext<CommandSourceStack> c, double u, double y, double v, float yaw, float pitch) throws CommandSyntaxException {
         Sesion s = sesion(c);
         String n = StringArgumentType.getString(c, "clase").toUpperCase(Locale.ROOT);
+        // los servidores pequeños no siempre tienen sala de datos, pero sí una bóveda, que también lleva nodos
+        if (n.equals("DATOS") && s.plano.salas.stream().noneMatch(x -> x.clase() == Fortaleza.Clase.DATOS))
+            n = "TESORO";
         for (Fortaleza.Sala x : s.plano.salas)
             if (x.clase().name().equals(n)) {
                 Vec3 a = s.plano.llegada(x.n());
