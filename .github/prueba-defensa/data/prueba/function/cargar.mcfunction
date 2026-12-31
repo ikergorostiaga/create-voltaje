@@ -57,3 +57,6 @@ schedule function prueba:centro 34s
 # la infección
 schedule function prueba:infeccion_carga 40s
 schedule function prueba:infeccion 46s
+# la feria
+schedule function prueba:feria_carga 46s
+schedule function prueba:feria 54s

@@ -64,6 +64,12 @@ public abstract class AparatoBlockEntity extends SmartBlockEntity implements IHa
         return energia.getMaxEnergyStored();
     }
 
+    /** La batería llena, para las pruebas. */
+    public void llenar() {
+        energia.setEnergy(capacidad());
+        setChanged();
+    }
+
     public boolean enMarcha() {
         return marcha;
     }
