@@ -15,7 +15,10 @@ public final class FeriaPartials {
 
     public static final PartialModel VAGON = parte("vagon"), MORRO = parte("vagon_morro"), BARRA = parte("vagon_barra"), ANDEN = parte("estacion_anden"), ARCO = parte("estacion_arco"), TEJADO = parte("estacion_tejado"), CARTEL = parte("estacion_cartel"),
             CABINA = parte("noria_cabina"), CUBO = parte("noria_cubo"), COCHE = parte("coche_choque"), VOLANTE = parte("coche_volante"), PERTIGA = parte("coche_pertiga"), TOLDO = parte("taquilla_toldo"),
-            NUBE = parte("algodon_nube"), TORRE = parte("martillo_torre"), CABEZA = parte("martillo_cabeza"), PIEZA = parte("martillo_pieza"), MAZO = parte("martillo_mazo"), GLOBO = parte("globo_3d");
+            NUBE = parte("algodon_nube"), TORRE = parte("martillo_torre"), CABEZA = parte("martillo_cabeza"), PIEZA = parte("martillo_pieza"), MAZO = parte("martillo_mazo"), GLOBO = parte("globo_3d"),
+            CHASIS = parte("bolido_chasis"), MORRO_BOLIDO = parte("bolido_morro"), ALERON = parte("bolido_aleron"), RUEDA = parte("bolido_rueda"), CASCO = parte("bolido_casco"), META_PILAR = parte("meta_pilar"),
+            META_VIGA = parte("meta_viga"), META_PANTALLA = parte("meta_pantalla"), META_FOCO = parte("meta_foco"), META_FOCO_SI = parte("meta_foco_si"), TALLER_HOMBRO = parte("taller_hombro"), TALLER_BRAZO = parte("taller_brazo"),
+            TALLER_ANTEBRAZO = parte("taller_antebrazo"), TALLER_PINZA = parte("taller_pinza");
 
     private FeriaPartials() {
     }

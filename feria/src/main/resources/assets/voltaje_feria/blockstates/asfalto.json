@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_feria:block/asfalto"
+      },
+      {
+        "model": "voltaje_feria:block/asfalto",
+        "y": 90
+      },
+      {
+        "model": "voltaje_feria:block/asfalto",
+        "y": 180
+      },
+      {
+        "model": "voltaje_feria:block/asfalto",
+        "y": 270
+      }
+    ]
+  }
+}

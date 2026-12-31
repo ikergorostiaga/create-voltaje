@@ -7,6 +7,17 @@
     "voltaje_feria:taquilla",
     "voltaje_feria:puesto_algodon",
     "voltaje_feria:martillo_feria",
-    "voltaje_feria:poste_luces"
+    "voltaje_feria:poste_luces",
+    "voltaje_feria:torre_meta",
+    "voltaje_feria:taller_carreras",
+    "voltaje_feria:barrera_neumaticos",
+    "voltaje_feria:valla_anuncios",
+    "voltaje_feria:asfalto",
+    "voltaje_feria:piano",
+    "voltaje_feria:linea_meta",
+    "voltaje_feria:asfalto_parrilla",
+    "voltaje_feria:copa_oro",
+    "voltaje_feria:copa_plata",
+    "voltaje_feria:copa_bronce"
   ]
 }

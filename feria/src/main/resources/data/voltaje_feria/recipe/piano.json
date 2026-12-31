@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "RAW",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje_feria:asfalto"
+    },
+    "R": {
+      "item": "minecraft:red_dye"
+    },
+    "W": {
+      "item": "minecraft:white_dye"
+    }
+  },
+  "result": {
+    "id": "voltaje_feria:piano",
+    "count": 8
+  }
+}

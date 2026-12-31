@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MPM",
+    "AXA",
+    "ACA"
+  ],
+  "key": {
+    "M": {
+      "item": "voltaje:motor_electrico"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "C": {
+      "tag": "c:chests/wooden"
+    }
+  },
+  "result": {
+    "id": "voltaje_feria:taller_carreras",
+    "count": 1
+  }
+}

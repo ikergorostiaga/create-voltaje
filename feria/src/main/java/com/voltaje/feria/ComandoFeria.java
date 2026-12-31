@@ -7,6 +7,8 @@ import java.util.function.ToIntFunction;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.voltaje.feria.carrera.MetaBlockEntity;
+import com.voltaje.feria.carrera.PruebaCarreras;
 import com.voltaje.feria.montana.EstacionBlockEntity;
 import com.voltaje.feria.montana.Ficha;
 import com.voltaje.feria.montana.Modelo;
@@ -22,7 +24,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/** Órdenes para administradores: /voltaje_feria modelo x y z 1 (monta gratis esa montaña en la estación), via x y z piezas (una escrita a mano) y salir x y z. */
+/** Órdenes para administradores: /voltaje_feria modelo x y z 1 (monta gratis esa montaña en la estación), via x y z piezas (una escrita a mano), salir x y z, circuito x y z 1 (un circuito ya hecho para esa torre) y carrera x y z. */
 @EventBusSubscriber(modid = VoltajeFeria.MOD_ID)
 public final class ComandoFeria {
 
@@ -34,7 +36,20 @@ public final class ComandoFeria {
         LiteralArgumentBuilder<CommandSourceStack> prueba = Commands.literal("prueba");
         Map<String, ToIntFunction<ServerLevel>> pruebas = Map.of("preparar", PruebaFeria::preparar, "subir", PruebaFeria::subir, "seguir", PruebaFeria::seguir, "mirar", PruebaFeria::mirar, "fin", PruebaFeria::fin);
         pruebas.forEach((n, p) -> prueba.then(Commands.literal(n).executes(c -> p.applyAsInt(c.getSource().getLevel()))));
-        event.getDispatcher().register(Commands.literal(VoltajeFeria.MOD_ID).requires(s -> s.hasPermission(2)).then(prueba)
+        LiteralArgumentBuilder<CommandSourceStack> carreras = Commands.literal("carreras");
+        Map<String, ToIntFunction<ServerLevel>> otras = Map.of("preparar", PruebaCarreras::preparar, "taller", PruebaCarreras::taller, "correr", PruebaCarreras::correr, "seguir", PruebaCarreras::seguir, "mirar", PruebaCarreras::mirar, "fin", PruebaCarreras::fin);
+        otras.forEach((n, p) -> carreras.then(Commands.literal(n).executes(c -> p.applyAsInt(c.getSource().getLevel()))));
+        event.getDispatcher().register(Commands.literal(VoltajeFeria.MOD_ID).requires(s -> s.hasPermission(2)).then(prueba).then(carreras)
+                .then(Commands.literal("circuito").then(Commands.argument("torre", BlockPosArgument.blockPos()).then(Commands.argument("cual", IntegerArgumentType.integer(0, 1))
+                        .executes(c -> PruebaCarreras.montar(c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "torre"), IntegerArgumentType.getInteger(c, "cual"))))))
+                .then(Commands.literal("carrera").then(Commands.argument("torre", BlockPosArgument.blockPos()).executes(c -> {
+                    if (!(c.getSource().getLevel().getBlockEntity(BlockPosArgument.getLoadedBlockPos(c, "torre")) instanceof MetaBlockEntity m))
+                        return 0;
+                    String no = m.preparar();
+                    if (no != null)
+                        c.getSource().sendFailure(Component.literal(no));
+                    return no == null ? 1 : 0;
+                })))
                 .then(Commands.literal("modelo").then(Commands.argument("estacion", BlockPosArgument.blockPos()).then(Commands.argument("cual", IntegerArgumentType.integer(0, Modelo.values().length - 1))
                         .executes(c -> poner(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "estacion"), Modelo.values()[IntegerArgumentType.getInteger(c, "cual")].tramos())))))
                 .then(Commands.literal("via").then(Commands.argument("estacion", BlockPosArgument.blockPos()).then(Commands.argument("piezas", StringArgumentType.greedyString())

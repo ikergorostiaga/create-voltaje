@@ -40,6 +40,7 @@ public final class FeriaClient {
         event.registerEntityRenderer(FeriaRegistro.CABINA.get(), CabinaRenderer::new);
         event.registerEntityRenderer(FeriaRegistro.AUTO.get(), AutoChoqueRenderer::new);
         event.registerEntityRenderer(FeriaRegistro.VISITANTE.get(), VisitanteRenderer::new);
+        event.registerEntityRenderer(FeriaRegistro.BOLIDO.get(), BolidoRenderer::new);
     }
 
     /** Los globos, en la mano de los jugadores. */
@@ -55,12 +56,14 @@ public final class FeriaClient {
         event.register((s, capa) -> capa == 1 ? 0xFF000000 | AlgodonBlockEntity.COLORES[AlgodonItem.sabor(s)] : -1, FeriaItems.ALGODON.get());
         event.register((s, capa) -> capa == 0 ? GloboItem.color(s) : -1, FeriaItems.GLOBO.get());
         event.register((s, capa) -> capa == 0 ? 0xFF000000 | FeriaPartials.tinte(s.getOrDefault(FeriaRegistro.COLOR.get(), 14)) : -1, FeriaItems.AUTO.get());
+        event.register((s, capa) -> capa == 0 ? 0xFF000000 | FeriaPartials.tinte(s.getOrDefault(FeriaRegistro.COLOR.get(), 14)) : -1, FeriaItems.BOLIDO.get());
     }
 
     @SubscribeEvent
     public static void encima(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeFeria.rl("montana"), MontanaCliente::panel);
         event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeFeria.rl("choque"), ChoqueCliente::panel);
+        event.registerAbove(VanillaGuiLayers.HOTBAR, VoltajeFeria.rl("carrera"), CarreraCliente::panel);
     }
 
     /** Mientras se construye una montaña no se ven ni la barra de objetos ni los corazones. */

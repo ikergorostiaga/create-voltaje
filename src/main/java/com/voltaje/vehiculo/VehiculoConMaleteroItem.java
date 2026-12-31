@@ -57,6 +57,8 @@ public class VehiculoConMaleteroItem extends Item implements ObjetoConEnergia {
                     ctx.getPlayer().displayClientMessage(Component.literal("No cabe aquí").withStyle(ChatFormatting.RED), true);
                 return InteractionResult.FAIL;
             }
+            if (e instanceof Mejorable m)
+                m.mejoras(Mejorable.de(ctx.getItemInHand()));
             e.setEnergia(ObjetoConEnergia.energia(ctx.getItemInHand()));
             e.cargarMaletero(ctx.getItemInHand().get(DataComponents.CONTAINER));
             level.addFreshEntity(e);
@@ -84,6 +86,7 @@ public class VehiculoConMaleteroItem extends Item implements ObjetoConEnergia {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         energyTooltip(stack, tooltip);
+        Mejorable.ayuda(stack, tooltip);
         for (String linea : ayuda)
             tooltip.add(Component.literal(linea).withStyle(ChatFormatting.DARK_GRAY));
     }

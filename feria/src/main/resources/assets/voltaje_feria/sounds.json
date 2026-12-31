@@ -161,5 +161,50 @@
       }
     ],
     "subtitle": "subtitles.voltaje_feria.peluche"
+  },
+  "bolido": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:bolido",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.bolido"
+  },
+  "semaforo": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:semaforo",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.semaforo"
+  },
+  "goma": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:goma",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.goma"
+  },
+  "derrape": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:derrape",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.derrape"
+  },
+  "llave": {
+    "sounds": [
+      {
+        "name": "voltaje_feria:llave",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_feria.llave"
   }
 }

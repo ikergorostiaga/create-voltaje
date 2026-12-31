@@ -1,0 +1,244 @@
+{
+ "orden": 42,
+ "titulo": "Se apagan las luces",
+ "texto": "Haz tu propio circuito, tunea lo que conduzcas y gana a los rivales.",
+ "icono": "voltaje_feria:copa_oro",
+ "color": "FF8A2E",
+ "misiones": [
+  {
+   "id": "torre",
+   "titulo": "Por aquí pasa la pista",
+   "texto": "Pon la Torre al lado de donde quieras la meta, dale a Grabar y da una vuelta entera en cualquier vehículo. Por donde pases, esa será la pista.",
+   "icono": "voltaje_feria:torre_meta",
+   "x": 0,
+   "y": 0,
+   "requiere": [],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:torre_meta",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:circuito",
+     "texto": "Graba un circuito"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_feria:asfalto",
+     "cantidad": 64
+    },
+    {
+     "id": "voltaje_feria:piano",
+     "cantidad": 16
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "asfalto",
+   "titulo": "Negro como el asfalto",
+   "texto": "En la hierba casi no se corre. Mete Asfalto y Pianos en un cofre pegado a la Torre, dale a Asfaltar y ella pone la pista sola.",
+   "icono": "voltaje_feria:asfalto",
+   "x": 1.5,
+   "y": 1.5,
+   "requiere": [
+    "torre"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:asfalto",
+     "cantidad": 128
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_feria:valla_anuncios",
+     "cantidad": 12
+    },
+    {
+     "id": "voltaje_feria:barrera_neumaticos",
+     "cantidad": 12
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "bolido",
+   "titulo": "Bajito y rapidísimo",
+   "texto": "Corre más que ningún otro, pero solo sobre asfalto. Un tinte le cambia el color y agachado le cambias el número. La torre apunta las cinco mejores vueltas.",
+   "icono": "voltaje_feria:bolido",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "torre"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:bolido",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:record",
+     "texto": "Haz el récord de un circuito"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 10
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "taller",
+   "titulo": "Un par de retoques",
+   "texto": "Aparca delante y elige: motor, turbo, ruedas o batería. Vale para el coche, la moto, el rover y el bólido. El turbo va con la tecla de correr.",
+   "icono": "voltaje_feria:taller_carreras",
+   "x": 3,
+   "y": 1.5,
+   "requiere": [
+    "bolido"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_feria:taller_carreras",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:taller",
+     "texto": "Instala una mejora"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 4
+    },
+    {
+     "id": "voltaje:plastico",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "carrera",
+   "titulo": "Cinco luces rojas",
+   "texto": "Colócate detrás de la línea y no te muevas hasta que se apaguen. Empieza en Fácil para aprenderte las curvas.",
+   "icono": "minecraft:redstone_lamp",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "bolido"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:carrera",
+     "texto": "Acaba una carrera"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200,
+   "grande": true
+  },
+  {
+   "id": "ganador",
+   "titulo": "El himno y el champán",
+   "texto": "Frena antes de la curva, no dentro. Y pégate al de delante en las rectas: cortando el aire detrás de él se corre más.",
+   "icono": "voltaje_feria:copa_plata",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "carrera"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:ganador",
+     "texto": "Gana una carrera con dos rivales o más"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 3
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "tuneado",
+   "titulo": "De serie no queda nada",
+   "texto": "Las mejoras se quedan en el vehículo aunque lo recojas.",
+   "icono": "voltaje:mejora_velocidad",
+   "x": 4.5,
+   "y": 1.5,
+   "requiere": [
+    "taller"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:tuneado",
+     "texto": "Lleva las cuatro mejoras al máximo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 6
+    }
+   ],
+   "xp": 500
+  },
+  {
+   "id": "leyenda",
+   "titulo": "Leyenda del asfalto",
+   "texto": "Sube la dificultad en la pantalla de la Torre. En Difícil no perdonan ni una curva, y el premio también es mucho mayor.",
+   "icono": "voltaje_feria:copa_oro",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "ganador",
+    "tuneado"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_feria:leyenda",
+     "texto": "Gana una carrera en Difícil"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:emerald_block",
+     "cantidad": 3
+    }
+   ],
+   "xp": 1000,
+   "grande": true
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 package com.voltaje.feria;
 
+import com.voltaje.feria.carrera.MetaBlockEntity;
+import com.voltaje.feria.carrera.TallerBlockEntity;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.voltaje.feria.choque.ChoqueBlockEntity;
 import com.voltaje.feria.gente.TaquillaBlockEntity;
@@ -26,6 +28,11 @@ public class FeriaBlockEntities {
             .validBlocks(FeriaBlocks.MARTILLO).renderer(() -> com.voltaje.feria.client.MartilloRenderer::new).register();
     public static final BlockEntityEntry<PosteBlockEntity> POSTE = VoltajeFeria.REGISTRATE.<PosteBlockEntity>blockEntity("poste_luces", PosteBlockEntity::new)
             .validBlocks(FeriaBlocks.POSTE).renderer(() -> com.voltaje.feria.client.PosteRenderer::new).register();
+
+    public static final BlockEntityEntry<MetaBlockEntity> META = VoltajeFeria.REGISTRATE.blockEntity("torre_meta", MetaBlockEntity::new)
+            .validBlocks(FeriaBlocks.META).renderer(() -> com.voltaje.feria.client.MetaRenderer::new).register();
+    public static final BlockEntityEntry<TallerBlockEntity> TALLER = VoltajeFeria.REGISTRATE.blockEntity("taller_carreras", TallerBlockEntity::new)
+            .validBlocks(FeriaBlocks.TALLER).renderer(() -> com.voltaje.feria.client.TallerRenderer::new).register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */
     public static void register() {

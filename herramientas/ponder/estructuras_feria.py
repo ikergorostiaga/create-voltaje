@@ -57,3 +57,31 @@ for x in (1, 11):
             b[(x, y, z)] = (P + 'poste_luces', {'punta': 'true' if y == 3 else 'false'}, *([{'id': P + 'poste_luces'}] if y == 3 else []))
 b[(12, 7, 12)] = AIRE
 build('parque', 8, b, lado=13)
+
+# las carreras: la torre de meta en un anillo de césped, el mismo ya asfaltado y con barreras, y el taller
+import math  # noqa: E402
+torre = (P + 'torre_meta', {'facing': 'south', 'activa': 'false'}, {'id': P + 'torre_meta'})
+b = suelo(25, 25)
+b[(12, 1, 1)] = torre
+b[(11, 1, 1)] = ('minecraft:chest', {'facing': 'south', 'type': 'single', 'waterlogged': 'false'}, {'id': 'minecraft:chest'})
+b[(24, 8, 24)] = AIRE
+build('circuito', 9, b, lado=25)
+del b[(11, 1, 1)]
+for x in range(25):
+    for z in range(25):
+        r = math.hypot(x - 12, z - 12)
+        if 5.5 <= r <= 10.6:
+            b[(x, 0, z)] = (P + ('linea_meta' if x == 12 and z < 12 else 'piano' if r < 6.3 or r > 9.8 else 'asfalto'),)
+for g in list(range(30, 65, 6)) + list(range(120, 155, 6)) + list(range(210, 245, 6)) + list(range(300, 335, 6)):
+    b[(math.floor(12.5 + 11.6 * math.sin(math.radians(g))), 1, math.floor(12.5 - 11.6 * math.cos(math.radians(g))))] = (P + 'barrera_neumaticos',)
+for x in range(10, 15):
+    b[(x, 1, 24)] = (P + 'valla_anuncios', {'facing': 'north'})
+for x, c in ((11, 'plata'), (12, 'oro'), (13, 'bronce')):
+    b[(x, 1, 12)] = ('minecraft:smooth_quartz',)
+    b[(x, 2, 12)] = (P + 'copa_' + c, {'facing': 'north'})
+build('carrera', 9, b, lado=25)
+b = {(x, 0, z): (P + 'asfalto',) if 1 <= z <= 5 else ('minecraft:polished_andesite',) for x in range(9) for z in range(9)}
+b[(4, 1, 6)] = maq('taller_carreras')
+b[(1, 1, 7)] = b[(7, 1, 7)] = (P + 'barrera_neumaticos',)
+b[(8, 5, 8)] = AIRE
+build('taller', 6, b, lado=9)

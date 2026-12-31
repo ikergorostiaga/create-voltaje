@@ -52,6 +52,14 @@ public class VoltajeFeria {
                         output.accept(FeriaBlocks.PISTA.asStack());
                         for (int c : new int[] { 14, 4, 11, 5, 10, 1 })
                             output.accept(tinte(FeriaItems.AUTO.asStack(), c));
+                        output.accept(FeriaBlocks.META.asStack());
+                        output.accept(FeriaBlocks.TALLER.asStack());
+                        for (int c : new int[] { 14, 11, 4, 5 })
+                            output.accept(tinte(FeriaItems.BOLIDO.asStack(), c));
+                        for (var b : List.of(FeriaBlocks.ASFALTO, FeriaBlocks.PARRILLA, FeriaBlocks.PIANO, FeriaBlocks.LINEA_META, FeriaBlocks.NEUMATICOS))
+                            output.accept(b.asStack());
+                        for (var b : List.of(FeriaBlocks.VALLA, FeriaBlocks.COPA_ORO, FeriaBlocks.COPA_PLATA, FeriaBlocks.COPA_BRONCE))
+                            output.accept(b.asStack());
                         for (var b : List.of(FeriaBlocks.TAQUILLA, FeriaBlocks.ALGODON, FeriaBlocks.MARTILLO, FeriaBlocks.POSTE))
                             output.accept(b.asStack());
                         for (int s = 0; s < AlgodonBlockEntity.COLORES.length; s++)

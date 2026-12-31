@@ -5,6 +5,7 @@ import java.util.List;
 import com.voltaje.espacio.EspacioRegistro;
 import com.voltaje.espacio.oxigeno.Oxigeno;
 import com.voltaje.item.ObjetoConEnergia;
+import com.voltaje.vehiculo.Mejorable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -54,6 +55,7 @@ public class RoverItem extends Item implements ObjetoConEnergia {
                 p.displayClientMessage(Component.literal("Aquí no cabe: necesita 3x3 bloques libres").withStyle(ChatFormatting.GOLD), true);
             return InteractionResult.CONSUME;
         }
+        r.mejoras(Mejorable.de(s));
         r.setEnergia(ObjetoConEnergia.energia(s));
         // recién hecho sale con el aire de la Tierra
         r.setAire(s.getOrDefault(EspacioRegistro.OXIGENO.get(), RoverEntity.AIRE));
@@ -85,6 +87,7 @@ public class RoverItem extends Item implements ObjetoConEnergia {
     @Override
     public void appendHoverText(ItemStack s, TooltipContext context, List<Component> t, TooltipFlag flag) {
         energyTooltip(s, t);
+        Mejorable.ayuda(s, t);
         t.add(Component.literal("Aire: " + Oxigeno.reloj(s.getOrDefault(EspacioRegistro.OXIGENO.get(), RoverEntity.AIRE)) + " / " + Oxigeno.reloj(RoverEntity.AIRE)).withStyle(ChatFormatting.AQUA));
         t.add(Component.literal("Dos plazas con aire dentro: no hace falta el traje").withStyle(ChatFormatting.GRAY));
         t.add(Component.literal("W/S y A/D: conducir · Saltar: impulso · Agachado + clic derecho: maletero").withStyle(ChatFormatting.DARK_GRAY));

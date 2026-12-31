@@ -6,9 +6,14 @@ import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.voltaje.feria.FeriaBlocks;
 import com.voltaje.feria.FeriaItems;
 import com.voltaje.feria.FeriaRegistro;
+import com.voltaje.feria.carrera.BolidoEntity;
+import com.voltaje.feria.carrera.MetaBlockEntity;
+import com.voltaje.feria.carrera.MetaBlockEntity.Estado;
+import com.voltaje.feria.carrera.TallerBlockEntity;
 import com.voltaje.feria.choque.AutoChoqueEntity;
 import com.voltaje.feria.choque.ChoqueBlockEntity;
 import com.voltaje.feria.gente.TaquillaBlockEntity;
+import com.voltaje.feria.gente.VisitanteEntity;
 import com.voltaje.feria.montana.EstacionBlockEntity;
 import com.voltaje.feria.montana.Modelo;
 import com.voltaje.feria.montana.Tramo;
@@ -212,6 +217,176 @@ public class FeriaPonderScenes {
         scene.world().showSection(util.select().fromTo(1, 1, 1, 1, 4, 11).add(util.select().fromTo(11, 1, 1, 11, 4, 11)), Direction.DOWN);
         scene.idle(30);
         texto(scene, "Los Postes de luces se unen solos con guirnaldas a los que tengan cerca. Cuentan para lo bonito que está el parque", util.vector().topOf(1, 3, 1), true);
+        scene.markAsFinished();
+    }
+
+    // ------------------------------------------------------------------ las carreras
+
+    /** El anillo de las escenas: un punto de la pista, con el ángulo contado desde la meta. */
+    private static Vec3 anillo(double a, double r) {
+        return new Vec3(12.5 + r * Math.sin(a), 1, 12.5 - r * Math.cos(a));
+    }
+
+    private static ElementLink<EntityElement> bolido(CreateSceneBuilder scene, Vec3 donde, float mira, int color, int dorsal, boolean piloto) {
+        return scene.world().createEntity(w -> {
+            BolidoEntity e = FeriaRegistro.BOLIDO.get().create(w);
+            e.rival(piloto);
+            e.pintar(color);
+            e.dorsal(dorsal);
+            e.setPos(donde);
+            e.setYRot(mira);
+            e.setOldPosAndRot();
+            if (piloto) {
+                VisitanteEntity v = FeriaRegistro.VISITANTE.get().create(w);
+                v.piloto();
+                v.setPos(donde);
+                w.addFreshEntity(v);
+                v.startRiding(e, true);
+                e.positionRider(v);
+                v.setOldPosAndRot();
+            }
+            return e;
+        });
+    }
+
+    private static void corre(CreateSceneBuilder scene, ElementLink<EntityElement> cual, double a, double r) {
+        Vec3 p = anillo(a, r);
+        scene.world().modifyEntity(cual, e -> {
+            e.setPos(p);
+            e.setYRot((float) Math.toDegrees(Math.atan2(-Math.cos(a), Math.sin(a))));
+            e.getPassengers().forEach(e::positionRider);
+        });
+    }
+
+    /** Grabar un circuito y que la torre lo asfalte. */
+    public static void circuito(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("circuito", "Tu propio circuito");
+        scene.configureBasePlate(0, 0, 25);
+        scene.scaleSceneView(0.36f);
+        scene.setSceneOffsetY(-2);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        BlockPos m = util.grid().at(12, 1, 1);
+        scene.world().modifyBlockEntity(m, MetaBlockEntity.class, be -> be.ancho = 5);
+        scene.world().showSection(util.select().fromTo(12, 1, 1, 12, 8, 1), Direction.DOWN);
+        scene.idle(20);
+        texto(scene, "La Torre de meta levanta un arco por encima de la pista. En su pantalla eliges lo ancha que es", util.vector().topOf(m), true);
+        encender(scene, m);
+        scene.world().modifyBlockEntity(m, MetaBlockEntity.class, be -> be.demo(Estado.ESPERA, 0, false));
+        ElementLink<EntityElement> b = bolido(scene, anillo(-0.5, 8), -61, 14, 7, true);
+        scene.addKeyframe();
+        scene.overlay().showText(110).text("Dale a Grabar circuito, súbete a un vehículo y da una vuelta entera. Por donde pases, esa será la pista").placeNearTarget().pointAt(util.vector().of(12.5, 6, 4.5));
+        scene.idle(30);
+        for (int i = 0; i <= 120; i++) {
+            if (i == 10)
+                scene.world().modifyBlockEntity(m, MetaBlockEntity.class, be -> be.demo(Estado.GRABANDO, 0, false));
+            corre(scene, b, -0.5 + i * (2 * Math.PI + 1) / 120, 8);
+            scene.idle(1);
+        }
+        scene.world().modifyBlockEntity(m, MetaBlockEntity.class, be -> be.demo(Estado.LIBRE, 0, true));
+        scene.idle(10);
+        scene.world().showSection(util.select().position(11, 1, 1), Direction.DOWN);
+        scene.idle(10);
+        scene.addKeyframe();
+        scene.overlay().showText(110).text("Con Asfaltar, la torre cambia sola la hierba por Asfalto, con Pianos en los bordes de las curvas. Coge los bloques de los cofres que la toquen").placeNearTarget().pointAt(util.vector().topOf(11, 1, 1));
+        scene.idle(20);
+        for (int k = 0; k < 30; k++) {
+            for (int x = 1; x < 24; x++)
+                for (int z = 1; z < 24; z++) {
+                    double dx = x + 0.5 - 12.5, dz = z + 0.5 - 12.5, r = Math.hypot(dx, dz), a = Math.atan2(dx, -dz);
+                    if (r < 5.5 || r > 10.6 || Mth.floor((a < 0 ? a + 2 * Math.PI : a) / (2 * Math.PI) * 30) != k)
+                        continue;
+                    scene.world().setBlock(util.grid().at(x, 0, z), (x == 12 && z < 12 ? FeriaBlocks.LINEA_META : r < 6.3 || r > 9.8 ? FeriaBlocks.PIANO : FeriaBlocks.ASFALTO).get().defaultBlockState(), false);
+                }
+            scene.idle(3);
+        }
+        scene.idle(20);
+        scene.addKeyframe();
+        scene.overlay().showText(120).text("Desde entonces cronometra a todo el que cruza la meta. El coche transparente que verás correr contigo es el de la mejor vuelta").placeNearTarget().pointAt(util.vector().of(12.5, 6, 4.5));
+        for (int i = 0; i <= 130; i++) {
+            corre(scene, b, 0.5 + i * (2 * Math.PI) * 1.3 / 130, 8);
+            scene.idle(1);
+        }
+        scene.markAsFinished();
+    }
+
+    /** La carrera: la parrilla, el semáforo y los premios. */
+    public static void carrera(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("carrera", "A correr");
+        scene.configureBasePlate(0, 0, 25);
+        scene.scaleSceneView(0.36f);
+        scene.setSceneOffsetY(-2);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        BlockPos m = util.grid().at(12, 1, 1);
+        encender(scene, m);
+        scene.world().modifyBlockEntity(m, MetaBlockEntity.class, be -> {
+            be.ancho = 5;
+            be.demo(Estado.LIBRE, 0, true);
+        });
+        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(20);
+        List<ElementLink<EntityElement>> l = new java.util.ArrayList<>();
+        int[] color = { 14, 11, 4, 5 };
+        for (int i = 0; i < 4; i++) {
+            double a = -0.3 - i * 0.42;
+            l.add(bolido(scene, anillo(a, i % 2 == 0 ? 9 : 7), (float) Math.toDegrees(Math.atan2(-Math.cos(a), Math.sin(a))), color[i], 7 + i * 13, true));
+            scene.idle(4);
+        }
+        scene.world().modifyBlockEntity(m, MetaBlockEntity.class, be -> be.demo(Estado.PARRILLA, 0, true));
+        texto(scene, "Con Empezar la carrera salen los rivales, y tienes diez segundos para colocarte detrás de la línea. Vale cualquier vehículo", anillo(-0.3, 8), true);
+        scene.addKeyframe();
+        scene.overlay().showText(110).text("Se encienden las cinco luces y, cuando se apagan, a correr. Si te adelantas, cinco segundos de castigo").placeNearTarget().pointAt(util.vector().of(12.5, 6, 4.5));
+        for (int i = 1; i <= 5; i++) {
+            int n = i;
+            scene.idle(16);
+            scene.world().modifyBlockEntity(m, MetaBlockEntity.class, be -> be.demo(Estado.PARRILLA, n, true));
+        }
+        scene.idle(20);
+        scene.world().modifyBlockEntity(m, MetaBlockEntity.class, be -> be.demo(Estado.CARRERA, 0, true));
+        for (int i = 0; i <= 260; i++) {
+            if (i == 20) {
+                scene.addKeyframe();
+                scene.overlay().showText(100).text("Pegado detrás de otro coges su rebufo y corres más. Con un turbo del Taller, la tecla de correr te da el empujón").placeNearTarget().pointAt(anillo(Math.PI, 8));
+            }
+            if (i == 140) {
+                scene.addKeyframe();
+                scene.overlay().showText(110).text("Los tres primeros se llevan copa y esmeraldas. Cuanto más difícil, más larga y con más rivales, más premio").placeNearTarget().pointAt(util.vector().of(12.5, 6, 4.5));
+            }
+            double t = i < 25 ? i * i / 50.0 : i - 12.5;
+            for (int k = 0; k < 4; k++)
+                corre(scene, l.get(k), -0.3 - k * 0.42 + t * (0.062 + (k == 2 ? 0.0022 : k == 0 ? 0.0006 : 0)), (k % 2 == 0 ? 9 : 7));
+            scene.idle(1);
+        }
+        scene.markAsFinished();
+    }
+
+    /** El taller y sus brazos. */
+    public static void taller(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("taller", "El Taller de carreras");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(0.85f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        BlockPos t = util.grid().at(4, 1, 6);
+        scene.world().showSection(util.select().fromTo(4, 1, 6, 4, 3, 6), Direction.DOWN);
+        scene.idle(15);
+        ElementLink<EntityElement> b = bolido(scene, new Vec3(4.5, 1, 3.3), 90, 11, 7, false);
+        scene.idle(10);
+        texto(scene, "Aparca delante del Taller el coche, la moto, el rover o el bólido, y dale energía", util.vector().topOf(t), true);
+        encender(scene, t);
+        scene.world().modifyBlockEntity(t, TallerBlockEntity.class, be -> be.demo(0, 0));
+        texto(scene, "Motor, turbo, ruedas y batería, con tres niveles cada una. Las piezas salen de tu inventario y los brazos las montan", new Vec3(4.5, 1.8, 3.3), true);
+        scene.world().modifyBlockEntity(t, TallerBlockEntity.class, be -> be.demo(-1, 0));
+        scene.effects().emitParticles(new Vec3(4.5, 1.8, 3.3), scene.effects().simpleParticleEmitter(ParticleTypes.HAPPY_VILLAGER, new Vec3(0, 0.05, 0)), 8, 5);
+        scene.world().modifyEntity(b, e -> {
+            ((BolidoEntity) e).pintar(4);
+            ((BolidoEntity) e).dorsal(24);
+        });
+        texto(scene, "Al bólido le cambia también el color y el número. Y las mejoras se quedan puestas aunque lo recojas", new Vec3(4.5, 1.8, 3.3), true);
         scene.markAsFinished();
     }
 

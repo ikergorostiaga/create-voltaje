@@ -167,8 +167,42 @@ def peluche():
     return fundido(np.tanh((np.sin(fa) + 0.5 * np.sin(2 * fa) + 0.3 * np.sin(3 * fa) + color(len(t), (2400, 0.7, 1)) * 0.3) * e * 0.8), 0.003, 0.05)
 
 
+# ---------------------------------------------------------------- las carreras
+def bolido():
+    """El motor eléctrico de carreras a medio gas: un zumbido lleno de dientes de engranaje y el silbido por encima. El juego le cambia el tono con la velocidad."""
+    d = 2.0; t = t_(d + 0.4); n = len(t); tiembla = 1 + 0.004 * np.sin(2 * np.pi * 7 * t) + 0.002 * np.sin(2 * np.pi * 23 * t); fa = 2 * np.pi * 118 * np.cumsum(tiembla) / SR
+    x = sum(np.sin(fa * k + k * k * 0.7) * a for k, a in ((1, 0.5), (2, 0.62), (3, 0.40), (4, 0.42), (5, 0.26), (6, 0.30), (8, 0.24), (9, 0.12), (12, 0.20), (16, 0.10)))
+    x = np.tanh(x * 1.5) * 0.5 + 0.13 * np.sin(fa * 14.5) * (1 + 0.4 * np.sin(fa / 4)) + 0.07 * np.sin(fa * 21.7) + color(n, (900, 0.8, 1), (2600, 0.6, 0.5)) * 0.09 * (1 + 0.6 * np.sin(fa / 2)); return np.tanh(en_bucle(x, d) * 1.1)
+
+
+def semaforo():
+    """El pitido de las luces: el de verde es el mismo, una octava más arriba."""
+    t = t_(0.5); e = np.clip(t / 0.004, 0, 1) * np.clip((0.34 - t) / 0.05, 0, 1); return fundido(np.tanh((np.sin(2 * np.pi * 620 * t) + 0.35 * np.sin(2 * np.pi * 1240 * t) + 0.22 * np.sin(2 * np.pi * 1860 * t)) * e * 0.95), 0.001, 0.04)
+
+
+def goma():
+    """Contra los neumáticos: blando y hueco."""
+    t = t_(0.6); return fundido(np.tanh(golpe(t, 0.004, 88, 11, 0.55) * 1.3 + clic(t, 0.004, 340, 0.9, 24, 0.7) + clic(t, 0.07, 240, 0.8, 18, 0.35) + golpe(t, 0.10, 70, 14, 0.4) * 0.5), 0.001, 0.12)
+
+
+def derrape():
+    """La goma chillando en la curva."""
+    t = t_(0.62); n = len(t); f = 930 + 70 * lento(n, 14, 1.0) + 50 * np.sin(2 * np.pi * 6 * t); fa = 2 * np.pi * np.cumsum(f) / SR; e = np.clip(t / 0.05, 0, 1) * np.clip((0.58 - t) / 0.2, 0, 1)
+    x = (np.sin(fa) + 0.5 * np.sin(2.02 * fa) + 0.32 * np.sin(3.05 * fa)) * (0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 46 * t))) * 0.5 + color(n, (1150, 0.5, 1), (2500, 0.6, 0.6)) * 0.55; return fundido(np.tanh(x * e * 1.1), 0.01, 0.1)
+
+
+def llave():
+    """La pistola neumática de los mecánicos: brrrrrt, y suelta el aire."""
+    t = t_(0.95); n = len(t); x = np.zeros(n)
+    for i in range(17):
+        t0 = 0.02 + i / 33; x += metalico(t, t0, 940 + 60 * (i % 3), 70, 0.42) + clic(t, t0, 2600, 0.7, 120, 0.5) + golpe(t, t0, 150, 60, 0.2) * 0.4
+    zum = np.clip(t / 0.03, 0, 1) * np.clip((0.56 - t) / 0.03, 0, 1); x += zum * (0.22 * np.sin(2 * np.pi * 310 * t) + 0.12 * np.sin(2 * np.pi * 622 * t) + color(n, (3200, 0.7, 1)) * 0.14); u = desde(t, 0.58); x += (t > 0.58) * np.exp(-u * 11) * color(n, (4800, 0.7, 1)) * 0.5
+    return fundido(np.tanh(x * 0.9), 0.002, 0.12)
+
+
 LISTA = {'rail': (rail, 40), 'cadena': (cadena, 40), 'viento': (viento, 16), 'impulso': (impulso, 48), 'salida': (salida, 40), 'llegada': (llegada, 32), 'pitido': (pitido, 24), 'grito': (grito, 56), 'pieza': (pieza, 32), 'quita': (quita, 24), 'fanfarria': (fanfarria, 48), 'organillo': (organillo, 48),
-         'choque': (choque, 24), 'bocina': (bocina, 40), 'caja': (caja, 20), 'mazo': (mazo, 24), 'campana': (campana, 56), 'peluche': (peluche, 16)}
+         'choque': (choque, 24), 'bocina': (bocina, 40), 'caja': (caja, 20), 'mazo': (mazo, 24), 'campana': (campana, 56), 'peluche': (peluche, 16),
+         'bolido': (bolido, 48), 'semaforo': (semaforo, 64), 'goma': (goma, 24), 'derrape': (derrape, 32), 'llave': (llave, 32)}
 
 if __name__ == '__main__':
     os.makedirs(s.SONIDOS, exist_ok=True)

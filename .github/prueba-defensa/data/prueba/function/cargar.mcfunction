@@ -60,3 +60,6 @@ schedule function prueba:infeccion 46s
 # la feria
 schedule function prueba:feria_carga 46s
 schedule function prueba:feria 54s
+# las carreras
+schedule function prueba:carreras_carga 50s
+schedule function prueba:carreras 58s
