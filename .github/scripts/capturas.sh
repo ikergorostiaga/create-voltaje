@@ -4,13 +4,15 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in centro_*|ponder_centro) MODULO=planeta; ESCENA=escena-centro; LEJOS=12 ;; planeta_*|ponder_planeta) MODULO=planeta; ESCENA=escena-planeta; LEJOS=12 ;; venus_*|ponder_venus) MODULO=espacio; ESCENA=escena-venus; LEJOS=12 ;; ciber_*|ponder_ciber) MODULO=cromo; ESCENA=escena-ciber; LEJOS=10 ;; ciudad_*|ponder_ciudad) MODULO=cromo; ESCENA=escena-ciudad; LEJOS=9 ;; jura_*|ponder_jurasico) MODULO=jurasico; ESCENA=escena-jurasico; LEJOS=9 ;; mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|recoger|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|nave_abajo|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in infec_*|ponder_infeccion) MODULO=infeccion; ESCENA=escena-infeccion; LEJOS=10 ;; centro_*|ponder_centro) MODULO=planeta; ESCENA=escena-centro; LEJOS=12 ;; planeta_*|ponder_planeta) MODULO=planeta; ESCENA=escena-planeta; LEJOS=12 ;; venus_*|ponder_venus) MODULO=espacio; ESCENA=escena-venus; LEJOS=12 ;; ciber_*|ponder_ciber) MODULO=cromo; ESCENA=escena-ciber; LEJOS=10 ;; ciudad_*|ponder_ciudad) MODULO=cromo; ESCENA=escena-ciudad; LEJOS=9 ;; jura_*|ponder_jurasico) MODULO=jurasico; ESCENA=escena-jurasico; LEJOS=9 ;; mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|recoger|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|nave_abajo|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
 printf 'online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nenable-command-block=true\nlevel-seed=1969\nfunction-permission-level=4\nmax-tick-time=-1\n' > $RUN/server.properties
 # en Venus hacen falta sus estructuras: la ciudad, la sonda y el trono
 [ $ESCENA != escena-venus ] && [ $ESCENA != escena-centro ] || sed -i 's/generate-structures=false/generate-structures=true/' $RUN/server.properties
+# la infección se ve en un mundo de verdad, con montes y árboles
+[ $ESCENA != escena-infeccion ] || sed -i 's/generate-structures=false/generate-structures=true/; s/^level-type=.*/level-type=minecraft\\:normal/' $RUN/server.properties
 cp -r .github/$ESCENA $RUN/world/datapacks/
 case $PARTE in
   base) PRIMERA=1; LISTA="$(seq 1 9) $(seq 21 32) $(seq 10 18) $(seq 36 40) 19 20" ;;
@@ -112,6 +114,11 @@ case $PARTE in
   planeta_sonda) PRIMERA=613; LISTA="613 614" ;;
   planeta_tierra) PRIMERA=617; LISTA="$(seq 617 621)" ;;
   ponder_planeta) PRIMERA=623; LISTA=623 ;;
+  # la infección: el laboratorio; los infectados, el mutante y el Paciente Cero; las máquinas y los objetos; y sus escenas de Ponder
+  infec_lab) PRIMERA=645; LISTA="$(seq 645 653)" ;;
+  infec_bichos) PRIMERA=655; LISTA="$(seq 655 660)" ;;
+  infec_maquinas) PRIMERA=662; LISTA="$(seq 662 670)" ;;
+  ponder_infeccion) PRIMERA=672; LISTA=672 ;;
   # el ciberespacio: el sillón y los objetos; un servidor por dentro; las escenas de Ponder; y una partida entera con un jugador de verdad
   ciber_sillon) PRIMERA=558; LISTA="$(seq 558 561)" ;;
   ciber_vistas) PRIMERA=562; LISTA="$(seq 562 571)" ;;
@@ -153,7 +160,7 @@ graphicsMode:1
 lang:es_es
 narrator:0
 O
-case $PARTE in ciber_*) export VOLTAJE_PISTA=1 ;; esac
+case $PARTE in ciber_*|infec_*) export VOLTAJE_PISTA=1 ;; esac
 export DISPLAY=:7 LIBGL_ALWAYS_SOFTWARE=1
 Xvfb :7 -screen 0 1280x720x24 > /dev/null 2>&1 &
 sleep 2; openbox > /dev/null 2>&1 &
@@ -320,6 +327,54 @@ for n in $LISTA; do
     foto "$N"
   elif [ $n -eq 620 ] || [ $n -eq 621 ]; then
     rafaga 22 1.1
+  elif [ $n -ge 645 ] && [ $n -le 649 ]; then
+    foto "$N"; sleep 3.6; foto "${N}b"
+  elif [ $n -eq 650 ]; then
+    rafaga 20 0.6
+  elif [ $n -eq 651 ]; then
+    foto "$N"; sleep 4; foto "${N}b"; sleep 2; foto "${N}c"; sleep 2.6; foto "${N}d"
+  elif [ $n -eq 652 ]; then
+    foto "$N"; sleep 3; foto "${N}b"; sleep 3.6; foto "${N}c"
+  elif [ $n -eq 653 ]; then
+    rafaga 22 0.5
+  elif [ $n -eq 655 ]; then
+    foto "$N"; sleep 2; foto "${N}b"; sleep 3; foto "${N}c"; sleep 3; foto "${N}d"
+  elif [ $n -eq 656 ]; then
+    rafaga 32 0.35
+  elif [ $n -eq 657 ]; then
+    rafaga 40 0.45
+  elif [ $n -eq 658 ]; then
+    rafaga 28 0.5
+  elif [ $n -eq 659 ]; then
+    rafaga 36 0.6
+  elif [ $n -eq 660 ]; then
+    foto "$N"; sleep 3; foto "${N}b"; sleep 3; foto "${N}c"; xdotool key F5; sleep 0.8; foto "${N}d"; xdotool key F5; sleep 0.8; foto "${N}e"; xdotool key F5
+  elif [ $n -eq 662 ]; then
+    foto "$N"; sleep 3.4; foto "${N}b"; sleep 3; foto "${N}c"; sleep 1; foto "${N}d"
+  elif [ $n -eq 663 ]; then
+    # la caza de virus, de verdad: meter la muestra, mirar y un clic en cada virus
+    xdotool click 3; sleep 1.2; foto "$N"; xdotool mousemove 500 538 click 1; sleep 0.8; foto "${N}b"; xdotool mousemove 778 448; sleep 0.3; xdotool click 1; sleep 0.6; foto "${N}c"
+    for q in $(seq 1 26); do
+      P=$(grep -oE 'PISTA [0-9]+ [0-9]+' cliente.log | tail -1); [ -n "$P" ] || break
+      set -- $P; xdotool mousemove $(($2 * 2)) $(($3 * 2 + 20)) click 1; [ $q -eq 3 ] || [ $q -eq 6 ] && foto "${N}_$q"; sleep 0.45
+    done
+    sleep 1; foto "${N}d"; cerrar
+  elif [ $n -ge 664 ] && [ $n -le 666 ]; then
+    xdotool click 3; sleep 1.2; foto "$N"; cerrar
+  elif [ $n -eq 667 ]; then
+    for q in 1 2 3 4 5 6 7 8 9; do xdotool key $q; sleep 0.8; foto "${N}m$q"; done
+    inventario; for k in 0 3 5 8; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
+  elif [ $n -eq 668 ]; then
+    xdotool key 1; sleep 0.5; xdotool mousedown 3; rafaga 8 0.4; xdotool mouseup 3; xdotool key 2; sleep 0.5; xdotool click 3; rafaga2 8 0.5
+  elif [ $n -eq 669 ]; then
+    xdotool key 1; sleep 0.5; foto "$N"; xdotool click 3; rafaga 6 0.2; sleep 1; xdotool keydown shift; sleep 0.4; xdotool click 3; rafaga2 8 0.2; xdotool keyup shift; xdotool key F5; sleep 0.8; foto "${N}b"; xdotool key F5; sleep 0.6; foto "${N}c"; xdotool key F5
+  elif [ $n -eq 670 ]; then
+    creativo; foto "$N"; cerrar
+  elif [ $n -eq 672 ]; then
+    for k in 0 1 2 3; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 34); do sleep 1.4; foto "672_ponder${k}_$t"; done
+    done
   elif [ $n -ge 624 ] && [ $n -le 630 ]; then
     foto "$N"; sleep 4; foto "${N}b"
   elif [ $n -eq 632 ]; then

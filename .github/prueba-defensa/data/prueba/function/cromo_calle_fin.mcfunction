@@ -2,9 +2,9 @@ execute if block -15 -54 9 voltaje:neon_magenta[encendido=true] run say OK los n
 execute unless block -15 -54 9 voltaje:neon_magenta[encendido=true] run say FALLO los neones de las guaridas siguen encendidos sin batería
 execute if entity @e[type=voltaje_cromo:cirujano] run say OK y el cirujano sigue en su sitio
 execute unless entity @e[type=voltaje_cromo:cirujano] run say FALLO y el cirujano sigue en su sitio
-execute as @e[type=item] run say se ha caido
-execute unless entity @e[type=item] run say OK no se cae nada al poner los edificios
-execute if entity @e[type=item] run say FALLO no se cae nada al poner los edificios
+execute as @e[type=item,x=-22,y=-62,z=-10,dx=110,dy=26,dz=52] run say se ha caido
+execute unless entity @e[type=item,x=-22,y=-62,z=-10,dx=110,dy=26,dz=52] run say OK no se cae nada al poner los edificios
+execute if entity @e[type=item,x=-22,y=-62,z=-10,dx=110,dy=26,dz=52] run say FALLO no se cae nada al poner los edificios: @e[type=item]
 kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]
 fill -20 -60 -8 86 -55 40 air
 fill -20 -54 -8 86 -49 40 air

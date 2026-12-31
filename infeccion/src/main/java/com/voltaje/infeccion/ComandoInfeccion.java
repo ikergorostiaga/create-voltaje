@@ -4,7 +4,10 @@ import java.util.Comparator;
 import java.util.Map;
 import java.util.function.ToIntFunction;
 
+import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.voltaje.infeccion.bicho.GiganteEntity;
 import com.voltaje.infeccion.bicho.Mutado;
@@ -13,6 +16,7 @@ import com.voltaje.infeccion.foco.CorazonBlock;
 import com.voltaje.infeccion.foco.Foco;
 import com.voltaje.infeccion.foco.Focos;
 import com.voltaje.infeccion.laboratorio.ConsolaBlock;
+import com.voltaje.infeccion.laboratorio.VerLaboratorio;
 import com.voltaje.infeccion.mal.Contagio;
 import com.voltaje.infeccion.mal.Enfermedad;
 
@@ -62,6 +66,7 @@ public final class ComandoInfeccion {
                             n++;
                     return n;
                 })))
+                .then(laboratorio())
                 // para las fotos: el gigante más cercano hace ese gesto, y la consola más cercana se pulsa sola
                 .then(Commands.literal("gesto").then(Commands.argument("cual", IntegerArgumentType.integer(0, 9)).executes(c -> {
                     GiganteEntity g = c.getSource().getLevel().getEntitiesOfClass(GiganteEntity.class, AABB.ofSize(c.getSource().getPosition(), 80, 80, 80)).stream()
@@ -79,6 +84,24 @@ public final class ComandoInfeccion {
                     ConsolaBlock.pulsar(l, p, c.getSource().getPlayer());
                     return 1;
                 })));
+    }
+
+    /** laboratorio mira x y z a b c: lleva a verlo, contando desde su esquina. laboratorio en x y z orden: da una orden allí. */
+    private static LiteralArgumentBuilder<CommandSourceStack> laboratorio() {
+        String[] n = { "x", "y", "z", "a", "b", "c" };
+        ArgumentBuilder<CommandSourceStack, ?> mira = null;
+        for (int i = 5; i >= 0; i--) {
+            var a = Commands.argument(n[i], DoubleArgumentType.doubleArg());
+            if (mira == null)
+                a.executes(c -> VerLaboratorio.mirar(c.getSource().getPlayerOrException(), java.util.Arrays.stream(n).mapToDouble(k -> DoubleArgumentType.getDouble(c, k)).toArray()));
+            else
+                a.then(mira);
+            mira = a;
+        }
+        return Commands.literal("laboratorio").then(Commands.literal("mira").then(mira))
+                .then(Commands.literal("en").then(Commands.argument("x", DoubleArgumentType.doubleArg()).then(Commands.argument("y", DoubleArgumentType.doubleArg()).then(Commands.argument("z", DoubleArgumentType.doubleArg())
+                        .then(Commands.argument("orden", StringArgumentType.greedyString()).executes(c -> VerLaboratorio.orden(c.getSource(), DoubleArgumentType.getDouble(c, "x"), DoubleArgumentType.getDouble(c, "y"),
+                                DoubleArgumentType.getDouble(c, "z"), StringArgumentType.getString(c, "orden"))))))));
     }
 
     /** Un corazón aquí mismo (o el que ya haya cerca), que crece de golpe tantos bloques. */

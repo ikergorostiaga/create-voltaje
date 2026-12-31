@@ -48,7 +48,8 @@ class Caza {
     private final List<Cosa> cosas = new ArrayList<>();
     private final int color, total;
     private final float prisa;
-    private int tiempo, edad = 0, fallo = 0, fin = 0;
+    private static final boolean PISTA = System.getenv("VOLTAJE_PISTA") != null;
+    private int tiempo, edad = 0, fallo = 0, fin = 0, dicho = -1;
 
     Caza(Cepa cepa, Minecraft mc) {
         this.mc = mc;
@@ -157,6 +158,11 @@ class Caza {
     // ------------------------------------------------------------------ dibujo
 
     void dibujar(GuiGraphics g, int cx, int cy, float pt) {
+        // para las fotos automáticas: dónde estará el siguiente virus dentro de un momento
+        if (PISTA && edad % 5 == 0 && edad != dicho) {
+            dicho = edad;
+            cosas.stream().filter(c -> c.virus && c.cazado < 0).findFirst().ifPresent(c -> com.mojang.logging.LogUtils.getLogger().info("PISTA {} {}", Math.round(cx + c.x + c.vx * 3), Math.round(cy + c.y + c.vy * 3)));
+        }
         for (Cosa c : cosas) {
             float x = Mth.lerp(pt, c.xo, c.x), y = Mth.lerp(pt, c.yo, c.y), t = edad + pt;
             if (!c.virus)

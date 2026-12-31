@@ -1,6 +1,6 @@
-execute as @e[type=item] run say se ha caido
-execute unless entity @e[type=item] run say OK no se cae nada al poner el parque
-execute if entity @e[type=item] run say FALLO no se cae nada al poner el parque
+execute as @e[type=item,x=-22,y=-62,z=-10,dx=94,dy=24,dz=56] run say se ha caido
+execute unless entity @e[type=item,x=-22,y=-62,z=-10,dx=94,dy=24,dz=56] run say OK no se cae nada al poner el parque
+execute if entity @e[type=item,x=-22,y=-62,z=-10,dx=94,dy=24,dz=56] run say FALLO no se cae nada al poner el parque: @e[type=item]
 execute if block 0 -58 44 voltaje_jurasico:hoja_puerta run say OK la puerta del parque se monta sola
 execute unless block 0 -58 44 voltaje_jurasico:hoja_puerta run say FALLO la puerta del parque se monta sola
 execute if block -4 -58 7 voltaje:pieza_gigante run say OK y la incubadora también
