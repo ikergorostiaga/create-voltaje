@@ -231,6 +231,7 @@ def camara(e):
     for x, z in ((8, 14), (10, 14), (8, 16), (10, 16)):     # los tubos que suben al techo
         pon(x, F + 8, z, 'lightning_rod', None, facing='up', powered=False, waterlogged=False)
     # el tragaluz
+    caja(5, G + 1, 11, 13, G + 8, 19, 'air')     # si el terreno sube, se queda al fondo de un hoyo, pero siempre al aire
     caja(6, F + 9, 12, 12, G, 18, lambda x, y, z: PARED if x in (6, 12) or z in (12, 18) else 'air'); caja(7, F + 9, 13, 11, F + 9, 17, lambda x, y, z: 'iron_bars' if x in (7, 11) or z in (13, 17) else 'air'); caja(6, G, 12, 12, G, 18, lambda x, y, z: PARED if x in (6, 12) or z in (12, 18) else CRISTAL)
     # la consola y lo de alrededor
     pon(13, F + 1, 15, mio('consola_contencion'), None, facing='east', estado=0); e.atril(13, F + 1, 13, 'east', libro('Protocolo X-13', 'Dirección', PROTOCOLO)); e.barril(16, F + 1, 7, 'lab_camara'); e.barril(16, F + 1, 23, 'lab_camara')

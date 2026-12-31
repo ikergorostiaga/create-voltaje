@@ -1,6 +1,10 @@
 {
   "values": [
     "voltaje_infeccion:pared_laboratorio",
-    "voltaje_infeccion:suelo_laboratorio"
+    "voltaje_infeccion:suelo_laboratorio",
+    "minecraft:yellow_concrete",
+    "minecraft:black_concrete",
+    "minecraft:white_concrete",
+    "minecraft:light_gray_concrete"
   ]
 }
