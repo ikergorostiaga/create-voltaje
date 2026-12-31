@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "abierta=false,facing=south": {
+      "model": "voltaje_cromo:block/caja_fuerte"
+    },
+    "abierta=false,facing=west": {
+      "model": "voltaje_cromo:block/caja_fuerte",
+      "y": 90
+    },
+    "abierta=false,facing=north": {
+      "model": "voltaje_cromo:block/caja_fuerte",
+      "y": 180
+    },
+    "abierta=false,facing=east": {
+      "model": "voltaje_cromo:block/caja_fuerte",
+      "y": 270
+    },
+    "abierta=true,facing=south": {
+      "model": "voltaje_cromo:block/caja_fuerte_abierta"
+    },
+    "abierta=true,facing=west": {
+      "model": "voltaje_cromo:block/caja_fuerte_abierta",
+      "y": 90
+    },
+    "abierta=true,facing=north": {
+      "model": "voltaje_cromo:block/caja_fuerte_abierta",
+      "y": 180
+    },
+    "abierta=true,facing=east": {
+      "model": "voltaje_cromo:block/caja_fuerte_abierta",
+      "y": 270
+    }
+  }
+}

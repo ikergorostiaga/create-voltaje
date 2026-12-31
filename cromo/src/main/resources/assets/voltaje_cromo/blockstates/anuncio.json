@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=south,suelo=false": {
+      "model": "voltaje_cromo:block/anuncio"
+    },
+    "facing=west,suelo=false": {
+      "model": "voltaje_cromo:block/anuncio",
+      "y": 90
+    },
+    "facing=north,suelo=false": {
+      "model": "voltaje_cromo:block/anuncio",
+      "y": 180
+    },
+    "facing=east,suelo=false": {
+      "model": "voltaje_cromo:block/anuncio",
+      "y": 270
+    },
+    "facing=south,suelo=true": {
+      "model": "voltaje_cromo:block/anuncio_suelo"
+    },
+    "facing=west,suelo=true": {
+      "model": "voltaje_cromo:block/anuncio_suelo",
+      "y": 90
+    },
+    "facing=north,suelo=true": {
+      "model": "voltaje_cromo:block/anuncio_suelo",
+      "y": 180
+    },
+    "facing=east,suelo=true": {
+      "model": "voltaje_cromo:block/anuncio_suelo",
+      "y": 270
+    }
+  }
+}

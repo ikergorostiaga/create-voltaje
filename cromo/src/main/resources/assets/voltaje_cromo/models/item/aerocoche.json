@@ -1,0 +1,23 @@
+{
+  "parent": "voltaje_cromo:block/coche_deportivo_item",
+  "overrides": [
+    {
+      "predicate": {
+        "voltaje_cromo:modelo": 0
+      },
+      "model": "voltaje_cromo:block/coche_deportivo_item"
+    },
+    {
+      "predicate": {
+        "voltaje_cromo:modelo": 0.5
+      },
+      "model": "voltaje_cromo:block/coche_berlina_item"
+    },
+    {
+      "predicate": {
+        "voltaje_cromo:modelo": 1
+      },
+      "model": "voltaje_cromo:block/coche_furgon_item"
+    }
+  ]
+}

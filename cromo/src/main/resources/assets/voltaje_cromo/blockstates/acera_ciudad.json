@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_cromo:block/acera_ciudad",
+        "weight": 12
+      },
+      {
+        "model": "voltaje_cromo:block/acera_ciudad",
+        "y": 90,
+        "weight": 12
+      },
+      {
+        "model": "voltaje_cromo:block/acera_ciudad_1",
+        "weight": 2
+      },
+      {
+        "model": "voltaje_cromo:block/acera_ciudad_2",
+        "weight": 1
+      }
+    ]
+  }
+}

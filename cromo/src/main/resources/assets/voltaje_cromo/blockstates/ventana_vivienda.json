@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_cromo:block/ventana_vivienda",
+        "weight": 4
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_vivienda_b",
+        "weight": 5
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_vivienda_0",
+        "weight": 2
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_vivienda_1",
+        "weight": 1
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_vivienda_2",
+        "weight": 2
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_vivienda_3",
+        "weight": 1
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_vivienda_4",
+        "weight": 2
+      }
+    ]
+  }
+}

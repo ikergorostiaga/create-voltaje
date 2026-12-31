@@ -33,6 +33,11 @@ public class AerococheRenderer extends EntityRenderer<AerococheEntity> {
     /** Dónde van las toberas, en bloques desde el centro. */
     private static final float[][] TOBERAS = { { -0.86f, 1.28f }, { 0.86f, 1.28f }, { -0.86f, -1.28f }, { 0.86f, -1.28f } };
 
+    /** Los faros y los pilotos de cada modelo: { x, y } de unos y de otros. */
+    private static final float[][] FAROS = { { 0.75f, 0.5f }, { 0.74f, 0.62f }, { 0.76f, 0.7f } }, PILOTOS = { { 0.72f, 0.75f }, { 0.72f, 0.7f }, { 0.91f, 0.79f } };
+    /** Dónde se sienta el conductor de cada modelo, en píxeles del modelo desde el sitio de la berlina. */
+    private static final float[][] VOLANTE = { { -1.6f, -3.1f }, { 0, 0 }, { 0, 3.3f } };
+
     public AerococheRenderer(EntityRendererProvider.Context c) {
         super(c);
         shadowRadius = 1.3f;
@@ -73,8 +78,12 @@ public class AerococheRenderer extends EntityRenderer<AerococheEntity> {
         modelo(CromoPartials.COCHE[n], ms, buffers, Sheets.cutoutBlockSheet(), luz, 1, 1, 1);
         modelo(CromoPartials.COCHE_PINTADO[n], ms, buffers, Sheets.cutoutBlockSheet(), luz, (p >> 16 & 255) / 255f, (p >> 8 & 255) / 255f, (p & 255) / 255f);
         modelo(CromoPartials.COCHE_NEON[n], ms, buffers, Sheets.cutoutBlockSheet(), vivo ? LightTexture.FULL_BRIGHT : luz, r * k, g * k, b * k);
-        if (modo == AerococheEntity.TRAFICO || modo == AerococheEntity.TAXI || modo == AerococheEntity.POLICIA)
+        if (modo == AerococheEntity.TRAFICO || modo == AerococheEntity.TAXI || modo == AerococheEntity.POLICIA) {
+            ms.pushPose();
+            ms.translate(0, VOLANTE[n][0] / 16, VOLANTE[n][1] / 16);
             modelo(CromoPartials.COCHE_CONDUCTOR, ms, buffers, Sheets.cutoutBlockSheet(), luz, 1, 1, 1);
+            ms.popPose();
+        }
         if (modo == AerococheEntity.TAXI)
             modelo(CromoPartials.COCHE_TAXI, ms, buffers, Sheets.cutoutBlockSheet(), LightTexture.FULL_BRIGHT, 1, 1, 1);
         if (modo == AerococheEntity.POLICIA)
@@ -102,11 +111,11 @@ public class AerococheRenderer extends EntityRenderer<AerococheEntity> {
         // los pilotos de atrás y los faros
         for (int i = -1; i <= 1; i += 2) {
             ms.pushPose();
-            ms.translate(0.78 * i, 0.62, -2.12);
+            ms.translate(PILOTOS[c.modelo()][0] * i, PILOTOS[c.modelo()][1], -2.1);
             LuzCromo.cruz(vc, ms.last().pose(), 0.32f, 1, 0.12f, 0.16f, 0.8f);
             ms.popPose();
             ms.pushPose();
-            ms.translate(0.72 * i, 0.55, 2.12);
+            ms.translate(FAROS[c.modelo()][0] * i, FAROS[c.modelo()][1], 2.1);
             LuzCromo.cruz(vc, ms.last().pose(), 0.42f, 0.85f, 0.93f, 1, 0.75f);
             faro(vc, ms.last().pose());
             ms.popPose();
@@ -124,7 +133,7 @@ public class AerococheRenderer extends EntityRenderer<AerococheEntity> {
             for (int i = -1; i <= 1; i += 2) {
                 boolean luce = izq == (i < 0);
                 ms.pushPose();
-                ms.translate(0.38 * i, 1.72, 0.05);
+                ms.translate(0.36 * i, 1.97, 0.04);
                 LuzCromo.cruz(vc, ms.last().pose(), luce ? 1.1f : 0.25f, i < 0 ? 1 : 0.15f, 0.2f, i < 0 ? 0.2f : 1, luce ? 0.95f : 0.4f);
                 ms.popPose();
             }

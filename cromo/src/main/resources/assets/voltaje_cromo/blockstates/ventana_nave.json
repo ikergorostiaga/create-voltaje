@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_cromo:block/ventana_nave",
+        "weight": 6
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_nave_0",
+        "weight": 2
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_nave_1",
+        "weight": 1
+      }
+    ]
+  }
+}

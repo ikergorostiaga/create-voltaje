@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_cromo:block/ventana_oficina",
+        "weight": 9
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_oficina_0",
+        "weight": 4
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_oficina_1",
+        "weight": 2
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_oficina_2",
+        "weight": 1
+      },
+      {
+        "model": "voltaje_cromo:block/ventana_oficina_3",
+        "weight": 3
+      }
+    ]
+  }
+}

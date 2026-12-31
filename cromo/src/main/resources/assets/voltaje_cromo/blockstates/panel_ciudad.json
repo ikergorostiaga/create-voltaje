@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_cromo:block/panel_ciudad",
+        "weight": 6
+      },
+      {
+        "model": "voltaje_cromo:block/panel_ciudad_1",
+        "weight": 3
+      },
+      {
+        "model": "voltaje_cromo:block/panel_ciudad_2",
+        "weight": 1
+      }
+    ]
+  }
+}

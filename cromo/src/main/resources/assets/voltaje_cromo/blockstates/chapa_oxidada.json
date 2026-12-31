@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_cromo:block/chapa_oxidada",
+        "weight": 1
+      },
+      {
+        "model": "voltaje_cromo:block/chapa_oxidada_1",
+        "weight": 1
+      }
+    ]
+  }
+}

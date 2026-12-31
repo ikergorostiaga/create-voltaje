@@ -127,7 +127,7 @@ public final class CromoClient {
         event.register((s, capa) -> capa == 1 ? 0xFF000000 | ImplanteItem.calidad(s).color : -1,
                 CromoItems.IMPLANTES.values().stream().map(i -> (ItemLike) i.get()).toArray(ItemLike[]::new));
         // los neones de la moto guardada, de su color
-        event.register((s, capa) -> capa == 1 ? 0xFF000000 | AerococheRenderer.pintura(AerococheItem.color(s)) : -1, CiudadItems.AEROCOCHE.get());
+        event.register((s, capa) -> capa == 1 ? 0xFF000000 | AerococheRenderer.pintura(AerococheItem.color(s)) : capa == 2 ? 0xFF000000 | MotoEntity.neon(AerococheItem.color(s)) : -1, CiudadItems.AEROCOCHE.get());
         event.register((s, capa) -> capa == 1 ? 0xFF000000 | MotoEntity.neon(MotoItem.color(s)) : capa == 2 ? 0xFF000000 | MotoEntity.pintura(MotoItem.color(s)) : -1, CromoItems.MOTO.get());
     }
 }
