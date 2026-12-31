@@ -21,6 +21,7 @@ final class Pintor {
 
     private final ChunkAccess chunk;
     private final int x0, z0, x1, z1, abajo, arriba;
+    private final it.unimi.dsi.fastutil.longs.LongOpenHashSet conDatos = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
     private final BlockPos.MutableBlockPos aqui = new BlockPos.MutableBlockPos();
 
     Pintor(ChunkAccess chunk) {
@@ -42,7 +43,10 @@ final class Pintor {
             return;
         LevelChunkSection s = chunk.getSection(chunk.getSectionIndex(y));
         s.setBlockState(x & 15, y & 15, z & 15, st, false);
-        if (st.hasBlockEntity()) {
+        // si aquí había algo con datos y se pinta encima, los datos sobran
+        if (!conDatos.isEmpty() && conDatos.remove(BlockPos.asLong(x, y, z)))
+            chunk.removeBlockEntity(new BlockPos(x, y, z));
+        if (st.getBlock() instanceof net.minecraft.world.level.block.EntityBlock e && e.newBlockEntity(aqui.set(x, y, z).immutable(), st) != null) {
             CompoundTag t = new CompoundTag();
             t.putString("id", "DUMMY");
             datos(x, y, z, t);
@@ -66,6 +70,7 @@ final class Pintor {
         t.putInt("y", y);
         t.putInt("z", z);
         chunk.setBlockEntityNbt(t);
+        conDatos.add(BlockPos.asLong(x, y, z));
     }
 
     /** De esquina a esquina, las dos incluidas. */

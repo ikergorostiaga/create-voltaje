@@ -94,6 +94,10 @@ case $PARTE in
   jura_montar) PRIMERA=501; LISTA="$(seq 501 511)" ;;
   # la Ciudad de Neón: los barrios; las tiendas por fuera y por dentro
   ciudad_vistas) PRIMERA=512; LISTA="$(seq 512 523)" ;;
+  # los coches, el teléfono y la policía; lo que hay que probar con un jugador de verdad; y las escenas de Ponder
+  ciudad_coches) PRIMERA=535; LISTA="$(seq 535 543)" ;;
+  ciudad_prueba) PRIMERA=550; LISTA="550 552 553 554 557" ;;
+  ponder_ciudad) PRIMERA=549; LISTA=549 ;;
   ciudad_tiendas) PRIMERA=524; LISTA="$(seq 524 533)" ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
@@ -173,6 +177,32 @@ for n in $LISTA; do
   case $n in 46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320|327|328|329|331|338|341|342|346|347|363|364|365|366|367|368|387|388|389|393|395|396|397|401|402|403|404|405|408|409|413|415|419|420|421|423|426|427|428|429|430|431|432|433|435|436|437|438|439|457|458|459|465|466|467|480|482|484|485|487|495|497|498) ;; *) sleep 3 ;; esac
   if [ $n -ge 512 ] && [ $n -le 533 ]; then
     foto "$N"; esperar "SEGUNDA $n\$" 40; foto "${N}b"
+  elif [ $n -eq 535 ]; then
+    xdotool click 3; sleep 1.5; foto "$N"; xdotool mousemove 639 660 click 1; sleep 1; foto "${N}b"; xdotool mousemove 807 660 click 1; sleep 1; foto "${N}c"; cerrar
+  elif [ $n -eq 536 ]; then
+    foto "$N"; xdotool click 3; sleep 1.5; xdotool mousemove 639 660 click 1; sleep 1; foto "${N}b"; cerrar; sleep 0.5; foto "${N}c"
+  elif [ $n -eq 537 ]; then
+    for q in 1 2 3 4 5 6 7 8; do sleep 1; foto "${N}_$q"; done; sleep 2; xdotool click 3; rafaga2 40 0.45
+  elif [ $n -eq 538 ]; then
+    foto "$N"; xdotool keydown w; rafaga 5 0.5; xdotool keydown space; rafaga2 6 0.5; xdotool keyup space; xdotool key F5; sleep 1; foto "${N}b"; sleep 1.5; foto "${N}c"
+    xdotool mousemove_relative 260 0; sleep 1; foto "${N}d"; sleep 1; foto "${N}e"; xdotool key F5; sleep 1; foto "${N}f"; xdotool keyup w; xdotool key F5; sleep 0.5; foto "${N}g"
+  elif [ $n -eq 539 ]; then
+    rafaga 16 0.9
+  elif [ $n -eq 542 ]; then
+    rafaga 12 1.2
+  elif [ $n -eq 543 ]; then
+    foto "$N"; inventario; foto "${N}b"; cerrar
+  elif [ $n -eq 549 ]; then
+    for k in 0 1; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 34); do sleep 1.3; foto "549_ponder${k}_$t"; done
+    done
+  elif [ $n -eq 552 ]; then
+    foto "$N"; xdotool click 3; for q in 1 2 3 4; do sleep 2.6; foto "${N}_$q"; done
+  elif [ $n -eq 553 ]; then
+    foto "$N"; xdotool keydown space; sleep 0.25; xdotool keyup space; sleep 1; foto "${N}b"
+  elif [ $n -eq 557 ]; then
+    foto "$N"; xdotool keydown w; sleep 4; foto "${N}b"; xdotool keyup w
   elif [ $n -eq 31 ]; then
     # se sienta en la torreta tripulada y dispara
     foto "${N}_antes"; xdotool click 3; sleep 1.5; foto "$N"; xdotool mousedown 1; sleep 1; foto "${N}b"; sleep 1.3; foto "${N}c"; xdotool mouseup 1

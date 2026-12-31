@@ -29,6 +29,8 @@ for i in $(seq 1 150); do
 done
 echo "--- prueba dentro del juego:"
 grep -E 'OK |FALLO |sigue aquí|PRUEBA TERMINADA' server.log
+echo "--- la ciudad:"
+grep -E 'PLANO |Los edificios: |La vida en la ciudad: |El plano: ' server.log | cut -c1-6000
 echo "--- errores que nombran voltaje:"
 grep -iE 'voltaje|prueba:' server.log | grep -iE 'error|exception|missing|failed' | head -20
 grep -iE "couldn't (parse|load)|Parsing error|Exception ticking|crash" server.log | head -20

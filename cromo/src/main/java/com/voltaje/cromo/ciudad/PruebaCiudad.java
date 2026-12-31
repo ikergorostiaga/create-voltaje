@@ -110,6 +110,43 @@ public final class PruebaCiudad {
                     p.teleportTo(p.serverLevel(), a.x, a.y, a.z, p.getYRot(), p.getXRot());
                     return 1;
                 })))
+                // clic derecho en quien lo espera, o en el coche del tráfico que tenga más cerca
+                .then(Commands.literal("hablar").then(quien().executes(c -> {
+                    ServerPlayer p = jugador(c);
+                    Encargo e = Ficha.de(p).encargo;
+                    Entity x = e == null || e.quien == null ? null : p.serverLevel().getEntity(e.quien);
+                    return x != null && p.interactOn(x, InteractionHand.MAIN_HAND).consumesAction() ? 1 : 0;
+                })))
+                .then(Commands.literal("robar").then(quien().executes(c -> {
+                    ServerPlayer p = jugador(c);
+                    AerococheEntity x = null;
+                    for (AerococheEntity q : p.serverLevel().getEntitiesOfClass(AerococheEntity.class, p.getBoundingBox().inflate(90), q -> q.modo() == AerococheEntity.TRAFICO))
+                        if (x == null || q.distanceToSqr(p) < x.distanceToSqr(p))
+                            x = q;
+                    if (x == null)
+                        return 0;
+                    x.setDeltaMovement(Vec3.ZERO);
+                    x.golpe(1);
+                    p.interactOn(x, InteractionHand.MAIN_HAND);
+                    return p.getVehicle() == x && x.modo() == AerococheEntity.LIBRE ? 1 : 0;
+                })))
+                // lo mismo que traer, pero montado en lo que lleve y con el cliente al lado
+                .then(Commands.literal("llevar").then(quien().executes(c -> {
+                    ServerPlayer p = jugador(c);
+                    Encargo e = Ficha.de(p).encargo;
+                    if (e == null)
+                        return 0;
+                    Vec3 a = Vec3.atBottomCenterOf(e.destino);
+                    Entity x = e.quien == null ? null : p.serverLevel().getEntity(e.quien);
+                    if (p.getVehicle() != null)
+                        p.getVehicle().teleportTo(a.x, a.y + 0.2, a.z);
+                    else {
+                        p.teleportTo(p.serverLevel(), a.x + 1, a.y, a.z, p.getYRot(), p.getXRot());
+                        if (x != null)
+                            x.teleportTo(a.x, a.y, a.z);
+                    }
+                    return 1;
+                })))
                 // coloca a alguien delante de lo que se quiera ver: u a la derecha, v hacia dentro
                 .then(Commands.literal("ir").then(quien().then(Commands.argument("sitio", StringArgumentType.word()).then(num("u").then(num("y").then(num("v").then(num("yaw").then(num("pitch").executes(PruebaCiudad::ir)))))))));
     }
