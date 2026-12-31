@@ -103,6 +103,7 @@ case $PARTE in
   # los desastres: las máquinas y sus pantallas; el tornado; el terremoto y el tsunami; y sus escenas de Ponder
   planeta_maquinas) PRIMERA=602; LISTA="$(seq 602 607)" ;;
   planeta_tornado) PRIMERA=610; LISTA="$(seq 610 614)" ;;
+  planeta_sonda) PRIMERA=613; LISTA="613 614" ;;
   planeta_tierra) PRIMERA=617; LISTA="$(seq 617 621)" ;;
   ponder_planeta) PRIMERA=623; LISTA=623 ;;
   # el ciberespacio: el sillón y los objetos; un servidor por dentro; las escenas de Ponder; y una partida entera con un jugador de verdad
@@ -304,7 +305,7 @@ for n in $LISTA; do
   elif [ $n -eq 612 ]; then
     rafaga 26 0.8
   elif [ $n -eq 613 ]; then
-    xdotool click 3; sleep 1; foto "$N"; rafaga 14 1.6
+    xdotool click 3; sleep 1.2; foto "$N"; sleep 3; rafaga 20 1.4
   elif [ $n -eq 614 ]; then
     foto "$N"; xdotool click 3; rafaga 12 0.7
   elif [ $n -eq 617 ] || [ $n -eq 618 ]; then
