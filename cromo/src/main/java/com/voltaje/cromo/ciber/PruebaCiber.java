@@ -88,6 +88,25 @@ public final class PruebaCiber {
                     jugador(c).teleportTo(s.level, v.x, v.y, v.z, 0, 0);
                     return 1;
                 })))
+                .then(Commands.literal("hecha").then(quien().executes(c -> sesion(c).estado[Conexion.de(jugador(c)).sala] == Sesion.LIMPIA ? 1 : 0)))
+                // un cuerpo en el sillón, para las fotos
+                .then(Commands.literal("maqueta").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> {
+                    ServerLevel l = c.getSource().getLevel();
+                    if (!(l.getBlockEntity(BlockPosArgument.getBlockPos(c, "pos")) instanceof SillonRedBlockEntity s))
+                        return 0;
+                    s.demo(true);
+                    s.notifyUpdate();
+                    for (CuerpoRedEntity e : l.getEntitiesOfClass(CuerpoRedEntity.class, new net.minecraft.world.phys.AABB(s.getBlockPos()).inflate(2)))
+                        e.discard();
+                    CuerpoRedEntity e = com.voltaje.cromo.CromoRegistro.CUERPO_RED.get().create(l);
+                    float yaw = s.hacia().getOpposite().toYRot();
+                    Vec3 v = s.sitio();
+                    e.recostar();
+                    e.moveTo(v.x, v.y, v.z, yaw, 0);
+                    e.yBodyRot = e.yHeadRot = yaw;
+                    l.addFreshEntity(e);
+                    return 1;
+                })))
                 .then(Commands.literal("golpear").then(quien().executes(c -> {
                     ServerPlayer p = jugador(c);
                     Conexion x = Conexion.de(p);
