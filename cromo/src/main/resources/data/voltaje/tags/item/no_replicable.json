@@ -20,6 +20,10 @@
     "voltaje_cromo:cubierta_hackeo",
     "voltaje_cromo:firmware_raro",
     "voltaje_cromo:firmware_legendario",
-    "voltaje_cromo:contrato"
+    "voltaje_cromo:contrato",
+    "voltaje_cromo:credito",
+    "voltaje_cromo:chip_datos",
+    "voltaje_cromo:paquete",
+    "voltaje_cromo:aerocoche"
   ]
 }

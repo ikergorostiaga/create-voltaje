@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HH",
+    "HH"
+  ],
+  "key": {
+    "H": {
+      "item": "voltaje_cromo:hormigon_ciudad"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:acera_ciudad",
+    "count": 4
+  }
+}

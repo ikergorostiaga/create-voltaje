@@ -3,6 +3,9 @@
     "voltaje_cromo:voluntario",
     "voltaje_cromo:ciberpsicopata",
     "voltaje_cromo:jefe_banda",
-    "voltaje_cromo:cirujano"
+    "voltaje_cromo:cirujano",
+    "voltaje_cromo:ciudadano",
+    "voltaje_cromo:agente",
+    "voltaje_cromo:aerocoche"
   ]
 }

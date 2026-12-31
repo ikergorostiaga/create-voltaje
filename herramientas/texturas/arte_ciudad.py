@@ -378,10 +378,15 @@ def fuente(px_, negra=True):
     return ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-%s.otf' % ('Black' if negra else 'Bold'), px_)
 
 
-def lienzo(w, h, f, ss=6):
-    """Dibuja grande con PIL y lo reduce: f(dibujo, escala)."""
+def lienzo(w, h, f, ss=6, sale=None):
+    """Dibuja grande con PIL y lo reduce: f(dibujo, escala). sale: el tamaño de la textura, que tiene que ser múltiplo de 16 por los dos lados
+    (si no, el juego les quita calidad de lejos a todas las demás)."""
     im = Image.new('RGBA', (w * ss, h * ss), (0, 0, 0, 0))
     f(ImageDraw.Draw(im), ss, im)
+    if sale:
+        w, h = sale
+        im = im.resize((w * ss, h * ss), Image.LANCZOS)
+    assert w % 16 == h % 16 == 0, (w, h)
     t = Tex(w, h)
     a = np.asarray(im).reshape(h, ss, w, ss, 4).astype(float)
     al = a[..., 3].mean((1, 3))
@@ -427,7 +432,7 @@ def bebidas():
             c.px(x, y, R(ROJO, int(1.9 + (0.9 if (x + y * 2) % 16 < 4 else 0) - y * 0.05 + (h2(x, y, 161) - 0.5) * 0.8)))
     c.vline(0, 0, 15, R(ROJO, 3)); c.vline(15, 0, 15, R(ROJO, 0)); save(c, 'block/maquina_bebidas')
     T = {'c': 'maquina_bebidas', 'f': 'maquina_bebidas_frente', 'l': 'maquina_bebidas_luz', 'n': 'chapa_negra', 'cromo': 'cromado', 'cromo_v': 'cromado_v', 'neon': 'neon_cian', 'particle': 'maquina_bebidas'}
-    els = [box((0.5, 1, 1), (15.5, 30, 14.5), {'east': fc('#c', uv=[0, 0, 13.5, 16]), 'west': fc('#c', uv=[0, 0, 13.5, 16]), 'north': fc('#n'), 'up': fc('#c'), 'down': fc('#n'), 'south': fc('#f', uv=[0, 0, 16, 16])}),
+    els = [box((0.5, 1, 1), (15.5, 30, 14.5), {'east': fc('#c', uv=[0, 0, 13.5, 16]), 'west': fc('#c', uv=[0, 0, 13.5, 16]), 'north': fc('#n', uv=[0, 0, 15, 16]), 'up': fc('#c', uv=[0, 0, 15, 13.5]), 'down': fc('#n', uv=[0, 0, 15, 13.5]), 'south': fc('#f', uv=[0, 0, 16, 16])}),
            box((0.5, 1, 1), (15.5, 30, 14.52), {'south': fc('#l', uv=[0, 0, 16, 16], glow=True)}, shade=False),
            pieza((1, 0, 1.5), (15, 1, 14), '#n'), pieza((0.5, 30, 1), (15.5, 31, 15.5), '#cromo'),
            # el marco que sobresale, con su tubo de neón
@@ -448,11 +453,11 @@ def cajero():
         for i, w in enumerate((11, 8, 10)):
             d.rectangle((17 * s, (8.5 + i * 3.6) * s, (17 + w) * s, (10.5 + i * 3.6) * s), (40, 170, 120))
         d.rectangle((2 * s, 20.5 * s, 30 * s, 22.5 * s), (20, 110, 80)); d.rectangle((2 * s, 20.5 * s, 21 * s, 22.5 * s), (110, 255, 200))
-    save(lienzo(32, 24, pantalla), 'block/cajero_pantalla')
+    save(lienzo(32, 24, pantalla, sale=(32, 32)), 'block/cajero_pantalla')
 
     def letrero(d, s, im):
         d.rectangle((0, 0, 32 * s, 12 * s), (4, 40, 30)); d.rectangle((s, s, 31 * s, 11 * s), (40, 255, 170)); d.text((16 * s, 6.3 * s), 'ATM 24H', font=fuente(7 * s), fill=(3, 44, 32), anchor='mm')
-    save(lienzo(32, 12, letrero), 'block/cajero_letrero')
+    save(lienzo(32, 12, letrero, sale=(32, 16)), 'block/cajero_letrero')
 
     def teclas(d, s, im):
         d.rectangle((0, 0, 16 * s, 16 * s), (26, 32, 42))
@@ -539,7 +544,7 @@ def caja_fuerte():
         return els
     modelo('caja_fuerte', T, cuerpo() + hoja(False) + [pieza((3, 29.9, 13), (13, 30.4, 13.2), '#neon', brillo='todo')], display=ALTO)
     # abierta: la hoja girada 90 grados alrededor de su bisagra (x=2, z=13), y dentro las baldas llenas
-    els = cuerpo() + [box((2, 1.5, 2), (14, 29.5, 2.2), {'south': fc('#d', glow=True)}), pieza((3, 29.9, 13), (13, 30.4, 13.2), '#ok', brillo='todo')]
+    els = cuerpo() + [box((2, 1.5, 2), (14, 29.5, 2.2), {'south': fc('#d', uv=[0, 0, 16, 16], glow=True)}), pieza((3, 29.9, 13), (13, 30.4, 13.2), '#ok', brillo='todo')]
     for y in (8.5, 15.5, 22.5):
         els.append(pieza((2, y, 2), (14, y + 0.5, 9), '#cromo'))
     for x, y, m in ((3, 9, '#oro'), (8, 9, '#oro'), (4, 16, '#oro'), (9.5, 16, '#cred'), (3, 23, '#cred'), (8, 2, '#cred'), (3.4, 1.5, '#oro')):

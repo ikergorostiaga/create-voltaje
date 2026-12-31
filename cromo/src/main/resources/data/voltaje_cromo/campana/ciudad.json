@@ -1,0 +1,360 @@
+{
+ "orden": 43,
+ "titulo": "La Ciudad de Neón",
+ "texto": "Un taxi que vuela, una ciudad que no duerme y gente que paga bien por no hacer preguntas.",
+ "icono": "voltaje_cromo:telefono",
+ "color": "38E8FF",
+ "misiones": [
+  {
+   "id": "telefono",
+   "titulo": "¿Dígame?",
+   "texto": "Placas de cromo, un chip neural y un cristal. Clic derecho para encenderlo.",
+   "icono": "voltaje_cromo:telefono",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "cromo"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:telefono"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 6
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "ciudad",
+   "titulo": "La gran ciudad",
+   "texto": "Sal a cielo abierto, abre la aplicación Taxi y elige la Ciudad de Neón. La primera carrera es gratis.",
+   "icono": "voltaje_cromo:aerocoche",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "telefono"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:ciudad",
+     "texto": "Coge un taxi a la Ciudad de Neón"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:credito",
+     "cantidad": 24
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "fideos",
+   "titulo": "Una de fideos",
+   "texto": "Busca un rótulo con un cuenco. Los créditos te los cambia cualquier cajero por esmeraldas.",
+   "icono": "voltaje_cromo:fideos_neon",
+   "x": 3,
+   "y": 1.4,
+   "requiere": [
+    "ciudad"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_cromo:fideos_neon"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:refresco",
+     "cantidad": 4
+    }
+   ],
+   "xp": 60
+  },
+  {
+   "id": "encargo",
+   "titulo": "Trabajo a destajo",
+   "texto": "En el teléfono, en Encargos. Las entregas son lo más tranquilo. Casi siempre.",
+   "icono": "voltaje_cromo:paquete",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "ciudad"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:encargo",
+     "texto": "Termina un encargo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:credito",
+     "cantidad": 16
+    },
+    {
+     "id": "voltaje_cromo:inhibidor",
+     "cantidad": 1
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "caja",
+   "titulo": "Clic, clic, clic",
+   "texto": "Están en las sedes del Centro Financiero, vigiladas. Tarda diez segundos en abrirse, y la alarma suena desde el primero.",
+   "icono": "voltaje_cromo:caja_fuerte",
+   "x": 4.5,
+   "y": -1.4,
+   "requiere": [
+    "encargo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:caja_fuerte",
+     "texto": "Fuerza una caja fuerte"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:chip_datos",
+     "cantidad": 1
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "robo",
+   "titulo": "El golpe",
+   "texto": "Entra, abre, sal y despista a la policía. Tener el coche en la puerta ayuda.",
+   "icono": "voltaje_cromo:chip_datos",
+   "x": 6,
+   "y": -1.4,
+   "requiere": [
+    "caja"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:robo",
+     "texto": "Termina un encargo de robo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:firmware_raro",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_cromo:credito",
+     "cantidad": 32
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "cajero",
+   "titulo": "Retirada de efectivo",
+   "texto": "Con la Cubierta de hackeo, míralo y pulsa la H.",
+   "icono": "voltaje_cromo:cajero",
+   "x": 3,
+   "y": -1.4,
+   "requiere": [
+    "ciudad"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:cajero",
+     "texto": "Hackea un cajero"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:chip_neural",
+     "cantidad": 2
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "diez",
+   "titulo": "Autónomo del mes",
+   "texto": "Cada media jornada salen ofertas nuevas. Cuanta más fama, mejor pagan.",
+   "icono": "voltaje_cromo:credito",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "encargo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:diez_encargos",
+     "texto": "Termina diez encargos"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:credito",
+     "cantidad": 64
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "banda",
+   "titulo": "Ya eres de los nuestros",
+   "texto": "Kira trabaja para los Neones, y Tuerca para los Oxidados. No se puede contentar a los dos.",
+   "icono": "voltaje_cromo:contacto",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "diez"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:de_los_nuestros",
+     "texto": "Llega a 25 de fama con una banda"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:firmware_raro",
+     "cantidad": 1
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "coche",
+   "titulo": "Donde vamos no hacen falta calles",
+   "texto": "En un concesionario, o en tu mesa de trabajo con bloques de cromo y dos motores. En casa también vuela.",
+   "icono": "voltaje_cromo:aerocoche",
+   "x": 4.5,
+   "y": 1.4,
+   "requiere": [
+    "encargo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:aerocoche",
+     "texto": "Compra o fabrica un aerocoche"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 2
+    },
+    {
+     "id": "minecraft:red_dye",
+     "cantidad": 4
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "robar",
+   "titulo": "Lo trajo la grúa",
+   "texto": "Los aparcados están en los tejados y en los aparcamientos. A los que van por la calle, ponte delante.",
+   "icono": "voltaje_cromo:aerocoche",
+   "x": 6,
+   "y": 1.4,
+   "requiere": [
+    "coche"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:robar_coche",
+     "texto": "Roba un aerocoche"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:credito",
+     "cantidad": 24
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "estrellas",
+   "titulo": "Servicio de cinco estrellas",
+   "texto": "Con cinco estrellas vienen los antidisturbios. Ten pensado por dónde vas a salir.",
+   "icono": "voltaje_cromo:refresco",
+   "x": 7.5,
+   "y": 1.4,
+   "requiere": [
+    "robar"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:cinco_estrellas",
+     "texto": "Consigue cinco estrellas"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:totem_of_undying",
+     "cantidad": 1
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "leyenda",
+   "titulo": "Leyenda de la calle",
+   "texto": "Que se aparten al verte pasar.",
+   "icono": "voltaje_cromo:katana_neon",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "banda",
+    "robo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_cromo:leyenda",
+     "texto": "Llega a 100 de fama con una banda"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_cromo:firmware_legendario",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    }
+   ],
+   "xp": 800,
+   "grande": true
+  }
+ ]
+}

@@ -88,6 +88,32 @@ forma('katana_neon', [' PN', ' PN', 'XB '], {'P': PL, 'N': 'voltaje:neon_cian', 
 sueltos = lambda n, *que: receta(n, {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I(x) for x in que], 'result': {'id': P(n), 'count': 1}})
 sueltos('contacto', 'minecraft:compass', CP, 'minecraft:paper')
 sueltos('contrato', 'minecraft:paper', CP, 'minecraft:red_dye', 'minecraft:iron_sword')
+# la ciudad
+NEONES = {'cian': 'cyan', 'rosa': 'pink', 'morado': 'purple', 'amarillo': 'yellow', 'verde': 'lime', 'naranja': 'orange', 'rojo': 'red', 'blanco': 'white'}
+for n, t in NEONES.items():
+    forma(f'luz_neon_{n}', ['GTG', 'TBT', 'GTG'], {'G': 'minecraft:glass', 'T': 'minecraft:glowstone_dust', 'B': f'minecraft:{t}_dye'}, 'building', n=8)
+PIEDRA, NEGRO_, PIZ = 'minecraft:gray_concrete', 'minecraft:black_concrete', 'minecraft:deepslate_tiles'
+forma('ventana_oficina', ['AVA', 'VLV', 'AVA'], {'A': ACE, 'V': 'minecraft:glass', 'L': 'minecraft:glowstone_dust'}, 'building', n=16)
+forma('ventana_vivienda', ['HVH', 'VLV', 'HVH'], {'H': 'hormigon_ciudad', 'V': 'minecraft:glass', 'L': 'minecraft:glowstone_dust'}, 'building', n=8)
+forma('ventana_nave', ['HVH', 'VLV', 'HVH'], {'H': 'chapa_oxidada', 'V': 'minecraft:glass', 'L': 'minecraft:glowstone_dust'}, 'building', n=8)
+forma('panel_ciudad', ['HH', 'HA'], {'A': ACE, 'H': PIZ}, 'building', n=16)
+forma('hormigon_ciudad', ['HG', 'GH'], {'H': PIEDRA, 'G': 'minecraft:gravel'}, 'building', n=8)
+forma('chapa_oxidada', ['CIC'], {'C': 'minecraft:copper_ingot', 'I': 'minecraft:iron_ingot'}, 'building', n=12)
+forma('acera_ciudad', ['HH', 'HH'], {'H': 'hormigon_ciudad'}, 'building', n=4)
+forma('asfalto', ['NGN', 'GNG', 'NGN'], {'N': NEGRO_, 'G': 'minecraft:gravel'}, 'building', n=16)
+forma('rejilla_vapor', ['BBB', 'BCB', 'BBB'], {'B': 'minecraft:iron_bars', 'C': 'minecraft:campfire'}, 'building', n=2)
+forma('anuncio', ['NVN', 'VXV', 'APA'], {'N': 'voltaje:neon_magenta', 'V': 'minecraft:glass_pane', 'X': CIR, 'A': ACE, 'P': PL}, 'building', n=2)
+forma('maquina_bebidas', ['AVA', 'RVX', 'ADA'], {'A': ACE, 'V': 'minecraft:glass_pane', 'R': 'minecraft:red_dye', 'X': CIR, 'D': 'minecraft:dispenser'}, 'redstone')
+forma('cajero', ['PVP', 'EXE', 'PHP'], {'P': PL, 'V': 'minecraft:glass_pane', 'E': 'minecraft:emerald', 'X': CP, 'H': 'minecraft:hopper'}, 'redstone')
+forma('placa_elevadora', ['PLP', 'FXF', 'PBP'], {'P': PL, 'L': 'luz_neon_cian', 'F': 'minecraft:feather', 'X': CIR, 'B': BOB}, 'redstone', n=2)
+forma('telefono', ['PVP', 'PXP', 'PBP'], {'P': PL, 'V': 'minecraft:glass_pane', 'X': CP, 'B': 'minecraft:redstone'}, 'equipment')
+forma('paraguas_neon', ['GGG', ' N ', ' I '], {'G': 'minecraft:light_blue_stained_glass_pane', 'N': 'voltaje:neon_cian', 'I': 'minecraft:iron_ingot'}, 'equipment')
+sueltos('fideos_neon', 'minecraft:bowl', 'minecraft:wheat', 'minecraft:wheat', 'minecraft:egg', 'minecraft:dried_kelp', 'minecraft:glow_berries')
+receta('refresco', {'type': 'minecraft:crafting_shapeless', 'category': 'food', 'ingredients': [I(x) for x in ('minecraft:iron_nugget', 'minecraft:sugar', 'minecraft:sugar', 'minecraft:sweet_berries', 'minecraft:water_bucket')], 'result': {'id': P('refresco'), 'count': 4}})
+MOT, CRI = 'voltaje:motor_potente', 'minecraft:glass'
+for modelo, patron, clave in ((0, ['PVP', 'MAM', 'BXB'], {'V': CRI, 'A': 'minecraft:saddle'}), (1, ['PVP', 'MAM', 'BXB'], {'V': CRI, 'A': 'minecraft:minecart'}), (2, ['PVP', 'MAM', 'BXB'], {'V': CRI, 'A': 'minecraft:chest_minecart'})):
+    receta(f'aerocoche_{modelo}', {'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': patron, 'key': {k: I(v) for k, v in {'P': 'bloque_cromo', 'M': MOT, 'B': BAT, 'X': CP, **clave}.items()},
+                                   'result': {'id': P('aerocoche'), 'count': 1, 'components': {'voltaje:modo': modelo}}})
 for i in IMPLANTES:
     for de, a in (('comun', 'raro'), ('raro', 'legendario')):
         receta(f'{i}_{a}', {'type': 'minecraft:smithing_transform', 'template': I(f'firmware_{a}'),
@@ -95,7 +121,8 @@ for i in IMPLANTES:
                             'result': {'id': P(i), 'count': 1, 'components': {P('calidad'): a}}})
 
 # ------------------------------------------------------------ etiquetas y botín
-etiqueta('minecraft/tags/block/mineable/pickaxe.json', P('sillon_operaciones'), P('bloque_cromo'))
+CIUDAD = ['ventana_oficina', 'ventana_vivienda', 'ventana_nave', 'panel_ciudad', 'hormigon_ciudad', 'chapa_oxidada', 'acera_ciudad', 'asfalto', 'rejilla_vapor', 'anuncio', 'maquina_bebidas', 'cajero', 'placa_elevadora']
+etiqueta('minecraft/tags/block/mineable/pickaxe.json', P('sillon_operaciones'), P('bloque_cromo'), *[P(n) for n in CIUDAD])
 etiqueta('minecraft/tags/block/needs_iron_tool.json', P('bloque_cromo'))
 etiqueta('c/tags/item/ingots/chromium.json', P('lingote_cromo'))
 etiqueta('c/tags/item/ingots.json', '#c:ingots/chromium')
@@ -104,13 +131,14 @@ etiqueta('c/tags/item/plates.json', '#c:plates/chromium')
 for t in ('item', 'block'):
     etiqueta(f'c/tags/{t}/storage_blocks/chromium.json', P('bloque_cromo'))
     etiqueta(f'c/tags/{t}/storage_blocks.json', '#c:storage_blocks/chromium')
-etiqueta('voltaje/tags/item/no_replicable.json', *[P(i) for i in IMPLANTES], P('firmware_raro'), P('firmware_legendario'), P('contrato'))
-etiqueta('voltaje/tags/entity_type/no_atrapable.json', *[P(x) for x in ('voluntario', 'ciberpsicopata', 'jefe_banda', 'cirujano')])
+etiqueta('voltaje/tags/item/no_replicable.json', *[P(i) for i in IMPLANTES], P('firmware_raro'), P('firmware_legendario'), P('contrato'), P('credito'), P('chip_datos'), P('paquete'), P('aerocoche'))
+etiqueta('voltaje/tags/entity_type/no_atrapable.json', *[P(x) for x in ('voluntario', 'ciberpsicopata', 'jefe_banda', 'cirujano', 'ciudadano', 'agente', 'aerocoche')])
 etiqueta('c/tags/entity_type/bosses.json', P('ciberpsicopata'), P('jefe_banda'))
 
 suelta = lambda n, *cond: {'type': 'minecraft:block', 'random_sequence': P(f'blocks/{n}'), 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': P(n)}],
                                                                                                     'conditions': [{'condition': 'minecraft:survives_explosion'}, *cond]}]}
-escribir(f'{MOD}/loot_table/blocks/bloque_cromo.json', suelta('bloque_cromo'))
+for n in ['bloque_cromo', *CIUDAD, *[f'luz_neon_{c}' for c in NEONES]]:
+    escribir(f'{MOD}/loot_table/blocks/{n}.json', suelta(n))
 escribir(f'{MOD}/loot_table/blocks/sillon_operaciones.json', suelta('sillon_operaciones', {'condition': 'minecraft:block_state_property', 'block': P('sillon_operaciones'), 'properties': {'parte': 'pies'}}))
 
 # en los cofres de las ruinas, de vez en cuando
@@ -148,6 +176,12 @@ CALIDAD = lambda i, q: {**objeto(i, 1), 'functions': [{'function': 'minecraft:se
 cofre('guarida_jefe', (1, [CALIDAD(i, 'raro') for i in IMPLANTES]), (1, [objeto('firmware_raro', 60, (1, 2)), objeto('firmware_legendario', 40)]), (1, [objeto('pistola_inteligente', 1), objeto('contrato', 1, (1, 2)), objeto('katana_neon', 1)]),
       ((3, 5), [M('minecraft:emerald', 20, (8, 20)), M('minecraft:diamond', 14, (2, 5)), objeto('bloque_cromo', 14, (1, 3)), M('minecraft:netherite_scrap', 6, (1, 2)), objeto('chip_neural', 14, (2, 4)), M('minecraft:golden_apple', 10, (1, 3))]))
 
+# en los pisos y en las cajas fuertes de la ciudad (los créditos de la caja los pone el código)
+cofre('piso', ((2, 4), [objeto('credito', 26, (3, 12)), objeto('refresco', 14, (1, 3)), objeto('fideos_neon', 8), M('minecraft:cooked_chicken', 14, (1, 4)), M('minecraft:book', 8, (1, 2)), M('minecraft:redstone', 12, (2, 8)), M('voltaje:circuito', 8, (1, 3)),
+                           objeto('placa_cromo', 8, (1, 3)), M('minecraft:emerald', 8, (1, 4)), objeto('paraguas_neon', 3), objeto('inhibidor', 4), M('minecraft:music_disc_cat', 1)]))
+cofre('caja_fuerte', ((2, 4), [objeto('chip_datos', 24, (1, 2)), M('minecraft:diamond', 16, (1, 4)), M('minecraft:gold_ingot', 18, (3, 9)), M('minecraft:emerald', 14, (4, 12)), objeto('chip_neural', 14, (1, 3)), M('minecraft:netherite_scrap', 5, (1, 2)), objeto('bloque_cromo', 7, (1, 2))]),
+      (1, [nada(62), objeto('firmware_raro', 20), objeto('firmware_legendario', 4), *[CALIDAD(i, 'raro') for i in IMPLANTES]]))
+
 # ------------------------------------------------------------ la clínica y las guaridas por el mundo
 COMUNES = 'plains sunflower_plains savanna savanna_plateau desert snowy_plains meadow forest flower_forest birch_forest taiga'
 for n, hondo, conjunto, separa, junto, sal, biomas in (('clinica', 8, 'clinicas', 26, 9, 2077012901, COMUNES + ' cherry_grove snowy_taiga'), ('guarida_neon', 2, 'guaridas_neones', 32, 12, 2077012917, 'plains sunflower_plains snowy_plains meadow forest flower_forest birch_forest taiga cherry_grove'),
@@ -183,6 +217,17 @@ LOGROS = [
     ('jefe_banda', 'clinica', 'katana_neon', 'challenge', ('La calle es tuya', 'The Street Is Yours'), ('Vence al jefe de una banda', 'Defeat a gang boss'), JUEGO),
     ('moto', 'cromo', 'moto_neon', 'goal', ('Nacido para correr', 'Born to Ride'), ('Súbete a una moto de neón', 'Get on a neon motorbike'), JUEGO),
     ('moto_robada', 'moto', 'moto_neon', 'goal', ('Tomada prestada', 'Borrowed'), ('Llévate la moto de una banda', 'Take a motorbike from a gang'), JUEGO),
+    ('ciudad', 'root', 'telefono', 'goal', ('La gran ciudad', 'The Big City'), ('Coge un taxi volador a la Ciudad de Neón', 'Take a flying taxi to Neon City'), JUEGO),
+    ('encargo', 'ciudad', 'paquete', 'task', ('Trabajo a destajo', 'Gig Economy'), ('Termina un encargo de la calle', 'Finish a street job'), JUEGO),
+    ('diez_encargos', 'encargo', 'credito', 'goal', ('Autónomo del mes', 'Freelancer of the Month'), ('Termina diez encargos', 'Finish ten street jobs'), JUEGO),
+    ('de_los_nuestros', 'encargo', 'contacto', 'goal', ('Ya eres de los nuestros', 'One of Us'), ('Llega a 25 de fama con una banda', 'Reach 25 fame with a gang'), JUEGO),
+    ('leyenda', 'de_los_nuestros', 'katana_neon', 'challenge', ('Leyenda de la calle', 'Street Legend'), ('Llega a 100 de fama con una banda', 'Reach 100 fame with a gang'), JUEGO),
+    ('caja_fuerte', 'ciudad', 'caja_fuerte', 'task', ('Clic, clic, clic', 'Click, Click, Click'), ('Fuerza una caja fuerte', 'Crack a safe'), JUEGO),
+    ('robo', 'caja_fuerte', 'chip_datos', 'goal', ('El golpe', 'The Heist'), ('Termina un encargo de robo', 'Finish a robbery job'), JUEGO),
+    ('cajero', 'ciudad', 'cajero', 'goal', ('Retirada de efectivo', 'Cash Withdrawal'), ('Hackea un cajero', 'Hack an ATM'), JUEGO),
+    ('cinco_estrellas', 'ciudad', 'refresco', 'challenge', ('Servicio de cinco estrellas', 'Five-Star Service'), ('Consigue que te busque toda la policía', 'Get the whole police force after you'), JUEGO),
+    ('aerocoche', 'ciudad', 'aerocoche', 'goal', ('Donde vamos no hacen falta calles', "Where We're Going, We Don't Need Roads"), ('Compra o fabrica un aerocoche', 'Buy or build a flying car'), JUEGO),
+    ('robar_coche', 'ciudad', 'aerocoche', 'goal', ('Lo trajo la grúa', 'It Fell Off a Tow Truck'), ('Roba un aerocoche', 'Steal a flying car'), JUEGO),
     ('todo_cromo', 'legendario', 'bloque_cromo', 'challenge', ('Más máquina que persona', 'More Machine Than Human'), ('Llena de cromo todas las partes de tu cuerpo', 'Fill every part of your body with chrome'), JUEGO),
 ]
 NOMBRES = {}
@@ -236,6 +281,16 @@ for k, v in {
     'subtitles.voltaje_cromo.supersalto': ('Supersalto', 'Super jump'), 'subtitles.voltaje_cromo.caida_titanio': ('Piernas de titanio aterrizan', 'Titanium legs land'),
     'subtitles.voltaje_cromo.segundo_corazon': ('Segundo corazón arranca', 'Second heart kicks in'), 'subtitles.voltaje_cromo.golpe_placa': ('Piel blindada para un golpe', 'Armored skin blocks a hit'),
     'subtitles.voltaje_cromo.zoom': ('Ojo enfoca', 'Eye focuses'), 'subtitles.voltaje_cromo.digestor': ('Digestor tritura', 'Digester grinds'), 'subtitles.voltaje_cromo.inyector': ('Inyector descarga', 'Injector discharges'),
+    # la ciudad
+    'block.luz_neon_cian': ('Luz de neón cian', 'Cyan Neon Light'), 'block.luz_neon_rosa': ('Luz de neón rosa', 'Pink Neon Light'), 'block.luz_neon_morado': ('Luz de neón morada', 'Purple Neon Light'), 'block.luz_neon_amarillo': ('Luz de neón amarilla', 'Yellow Neon Light'), 'block.luz_neon_verde': ('Luz de neón verde', 'Green Neon Light'), 'block.luz_neon_naranja': ('Luz de neón naranja', 'Orange Neon Light'), 'block.luz_neon_rojo': ('Luz de neón roja', 'Red Neon Light'), 'block.luz_neon_blanco': ('Luz de neón blanca', 'White Neon Light'),
+    'block.ventana_oficina': ('Ventana de oficina', 'Office Window'), 'block.ventana_vivienda': ('Ventana de vivienda', 'Apartment Window'), 'block.ventana_nave': ('Ventana de nave', 'Warehouse Window'), 'block.panel_ciudad': ('Panel de rascacielos', 'Skyscraper Panel'),
+    'block.hormigon_ciudad': ('Hormigón de la ciudad', 'City Concrete'), 'block.chapa_oxidada': ('Chapa oxidada', 'Rusty Sheet Metal'), 'block.acera_ciudad': ('Acera', 'Sidewalk'), 'block.asfalto': ('Asfalto mojado', 'Wet Asphalt'),
+    'block.rejilla_vapor': ('Rejilla de vapor', 'Steam Grate'), 'block.anuncio': ('Anuncio gigante', 'Giant Advert'), 'block.maquina_bebidas': ('Máquina de bebidas', 'Vending Machine'), 'block.cajero': ('Cajero', 'ATM'),
+    'block.caja_fuerte': ('Caja fuerte', 'Safe'), 'block.placa_elevadora': ('Placa elevadora', 'Lift Pad'),
+    'item.telefono': ('Teléfono', 'Phone'), 'item.credito': ('Crédito', 'Credit'), 'item.aerocoche': ('Aerocoche', 'Flying Car'), 'item.paraguas_neon': ('Paraguas de neón', 'Neon Umbrella'), 'item.fideos_neon': ('Fideos de Don Ohmio', "Don Ohmio's Noodles"),
+    'item.refresco': ('Volta-Cola', 'Volta-Cola'), 'item.paquete': ('Paquete sellado', 'Sealed Package'), 'item.chip_datos': ('Chip de datos', 'Data Chip'),
+    'entity.ciudadano': ('Vecino de la ciudad', 'Citizen'), 'entity.agente': ('Agente de policía', 'Police Officer'), 'entity.aerocoche': ('Aerocoche', 'Flying Car'),
+    'subtitles.voltaje_cromo.aerocoche': ("Aerocoche se enciende", "Flying car starts"), 'subtitles.voltaje_cromo.aerocoche_motor': ("Aerocoche zumba", "Flying car hums"), 'subtitles.voltaje_cromo.puerta_coche': ("Puerta de coche", "Car door"), 'subtitles.voltaje_cromo.claxon': ("Claxon", "Car horn"), 'subtitles.voltaje_cromo.sirena': ("Sirena de la policía", "Police siren"), 'subtitles.voltaje_cromo.buscado': ("La policía te busca", "Police are after you"), 'subtitles.voltaje_cromo.alarma': ("Alarma", "Alarm"), 'subtitles.voltaje_cromo.cajero': ("Dinero", "Cash register"), 'subtitles.voltaje_cromo.lata': ("Lata cae", "Can drops"), 'subtitles.voltaje_cromo.forzar_caja': ("Taladro contra la caja", "Drilling a safe"), 'subtitles.voltaje_cromo.abrir_caja': ("Caja fuerte se abre", "Safe opens"), 'subtitles.voltaje_cromo.elevador': ("Placa elevadora", "Lift pad"), 'subtitles.voltaje_cromo.encargo': ("Mensaje en el teléfono", "Phone message"), 'subtitles.voltaje_cromo.encargo_hecho': ("Encargo cumplido", "Job done"), 'subtitles.voltaje_cromo.emboscada': ("¡Emboscada!", "Ambush!"), 'subtitles.voltaje_cromo.ambiente_ciudad': ("Ciudad de fondo", "City hum"), 'subtitles.voltaje_cromo.musica_ciudad': ("Música", "Music"),
 }.items():
     tipo, _, resto = k.partition('.')
     NOMBRES[f'{tipo}.{MOD}.{resto}' if tipo in ('block', 'item', 'entity') else k] = v
@@ -299,6 +354,22 @@ INGLES = {
         'The Neones and the Oxidados hate each other, and you too. Each gang has its hideout, with a boss who drops rare implants',
         'With a Contract, a cyberpsycho comes after you. If you win, you keep the chrome they were wearing',
         'If you already have chrome, some nights they come on their own: a cyberpsycho, or a patrol with a biker']),
+    'aerocoche': ('The Flying Car', [
+        'Place it on the ground and right-click to get in. The sports car is the fastest, and has two seats',
+        'Use a dye to paint it any color you like',
+        'Drive it with your movement keys and it goes where you look. Hold the space bar to go up, and the sprint key to go down',
+        'The saloon has room for four',
+        'And the van has a trunk: open it with right click while sneaking',
+        'Hits damage it. Repair it with iron ingots, and recharge it next to a Charging Post',
+        'To pick it up, get out and hit it once']),
+    'ciudad_neon': ('Neon City', [
+        'With a Phone you can call a flying taxi from anywhere under the open sky. It takes you to Neon City, and the first ride is free',
+        'There, the taxi takes you from one district to another, and also home: that one is always free',
+        'You pay with credits. An ATM trades them for emeralds, and the other way around',
+        'The Phone offers you street jobs: deliveries, robberies, escorts, settling scores and cars to steal. They give credits and fame with a gang',
+        'With fame they give you gifts and leave you alone. But the rival gang hears about everything',
+        'If you steal, hurt someone or crack a safe, the police come after you: from one to five stars',
+        'Hide until they forget about you, or pay the fine from the Phone']),
     'calidades': ('Rare and legendary implants', [
         'All implants are crafted common. There are three qualities, and each one improves their numbers',
         'At a smithing table, combine a Rare Firmware, the implant and a chrome plate: out comes the rare implant',

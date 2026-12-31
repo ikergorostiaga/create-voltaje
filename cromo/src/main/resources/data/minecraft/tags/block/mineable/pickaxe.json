@@ -1,6 +1,19 @@
 {
   "values": [
     "voltaje_cromo:sillon_operaciones",
-    "voltaje_cromo:bloque_cromo"
+    "voltaje_cromo:bloque_cromo",
+    "voltaje_cromo:ventana_oficina",
+    "voltaje_cromo:ventana_vivienda",
+    "voltaje_cromo:ventana_nave",
+    "voltaje_cromo:panel_ciudad",
+    "voltaje_cromo:hormigon_ciudad",
+    "voltaje_cromo:chapa_oxidada",
+    "voltaje_cromo:acera_ciudad",
+    "voltaje_cromo:asfalto",
+    "voltaje_cromo:rejilla_vapor",
+    "voltaje_cromo:anuncio",
+    "voltaje_cromo:maquina_bebidas",
+    "voltaje_cromo:cajero",
+    "voltaje_cromo:placa_elevadora"
   ]
 }

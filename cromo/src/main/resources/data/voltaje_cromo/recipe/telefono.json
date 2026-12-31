@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PVP",
+    "PXP",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje_cromo:placa_cromo"
+    },
+    "V": {
+      "item": "minecraft:glass_pane"
+    },
+    "X": {
+      "item": "voltaje_cromo:chip_neural"
+    },
+    "B": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:telefono",
+    "count": 1
+  }
+}

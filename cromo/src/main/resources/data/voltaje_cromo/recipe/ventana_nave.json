@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HVH",
+    "VLV",
+    "HVH"
+  ],
+  "key": {
+    "H": {
+      "item": "voltaje_cromo:chapa_oxidada"
+    },
+    "V": {
+      "item": "minecraft:glass"
+    },
+    "L": {
+      "item": "minecraft:glowstone_dust"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:ventana_nave",
+    "count": 8
+  }
+}

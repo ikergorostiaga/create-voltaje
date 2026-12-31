@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:telefono"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.ciudad.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.ciudad.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

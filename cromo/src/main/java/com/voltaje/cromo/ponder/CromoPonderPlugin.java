@@ -8,6 +8,8 @@ import com.tterrag.registrate.util.entry.RegistryEntry;
 import com.voltaje.cromo.CromoBlocks;
 import com.voltaje.cromo.CromoItems;
 import com.voltaje.cromo.VoltajeCromo;
+import com.voltaje.cromo.ciudad.CiudadBlocks;
+import com.voltaje.cromo.ciudad.CiudadItems;
 import com.voltaje.cromo.cuerpo.Implante;
 
 import net.createmod.ponder.api.registration.PonderPlugin;
@@ -41,6 +43,12 @@ public class CromoPonderPlugin implements PonderPlugin {
                 .addStoryBoard("moto_neon", CromoPonderScenes::motoNeon);
         h.forComponents(CromoItems.CONTACTO, CromoItems.CONTRATO, CromoItems.PISTOLA, CromoItems.KATANA)
                 .addStoryBoard("vivir_con_cromo", CromoPonderScenes::calle);
+        h.forComponents(CiudadItems.TELEFONO, CiudadItems.CREDITO, CiudadItems.PAQUETE, CiudadItems.CHIP_DATOS, CiudadBlocks.CAJERO, CiudadBlocks.CAJA)
+                .addStoryBoard("ciudad_neon", CromoPonderScenes::ciudad)
+                .addStoryBoard("aerocoche", CromoPonderScenes::aerocoche);
+        h.forComponents(CiudadItems.AEROCOCHE)
+                .addStoryBoard("aerocoche", CromoPonderScenes::aerocoche)
+                .addStoryBoard("ciudad_neon", CromoPonderScenes::ciudad);
         h.forComponents(implantes)
                 .addStoryBoard("sillon_operaciones", CromoPonderScenes::sillon)
                 .addStoryBoard("vivir_con_cromo", CromoPonderScenes::cuerpo)

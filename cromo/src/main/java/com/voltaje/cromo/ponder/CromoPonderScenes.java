@@ -1,5 +1,8 @@
 package com.voltaje.cromo.ponder;
 
+import com.voltaje.cromo.ciudad.AerococheEntity;
+import com.voltaje.cromo.ciudad.CiudadItems;
+import com.voltaje.cromo.ciudad.CiudadanoEntity;
 import com.voltaje.cromo.gente.CirujanoEntity;
 import com.voltaje.cromo.gente.PandilleroEntity;
 import com.voltaje.cromo.moto.MotoEntity;
@@ -676,6 +679,116 @@ public class CromoPonderScenes {
         ElementLink<EntityElement> premio = scene.world().createItemEntity(otro.add(0, 0.6, 0), new Vec3(0, 0.12, 0), ImplanteItem.con(Implante.BRAZOS_GORILA, Calidad.LEGENDARIO));
         scene.idle(25);
         texto(scene, "Si ya llevas cromo, algunas noches vienen solos: un ciberpsicópata, o una patrulla con un motorista", cabeza, false);
+        scene.markAsFinished();
+    }
+
+    // ------------------------------------------------------------------ la ciudad
+
+    private static ElementLink<EntityElement> coche(CreateSceneBuilder scene, Vec3 donde, float giro, int modelo, DyeColor color, int modo) {
+        return scene.world().createEntity(w -> {
+            AerococheEntity c = CromoRegistro.AEROCOCHE.get().create(w);
+            c.setPos(donde);
+            c.setYRot(giro);
+            c.setOldPosAndRot();
+            c.muestra(modelo, color, modo);
+            return c;
+        });
+    }
+
+    /** Lo lleva de un sitio a otro, con suavidad. */
+    private static void volar(CreateSceneBuilder scene, ElementLink<EntityElement> coche, Vec3 de, Vec3 a, float giro0, float giro1, int ticks) {
+        for (int i = 1; i <= ticks; i++) {
+            double k = i / (double) ticks, u = k * k * (3 - 2 * k);
+            Vec3 p = de.lerp(a, u);
+            float g = Mth.lerp((float) u, giro0, giro1);
+            scene.world().modifyEntity(coche, e -> {
+                e.setOldPosAndRot();
+                e.setPos(p);
+                e.setYRot(g);
+            });
+            scene.idle(1);
+        }
+    }
+
+    private static ElementLink<EntityElement> vecino(CreateSceneBuilder scene, Vec3 donde, float giro, int oficio) {
+        return scene.world().createEntity(w -> {
+            CiudadanoEntity b = CromoRegistro.CIUDADANO.get().create(w);
+            b.setPos(donde);
+            b.setYRot(giro);
+            b.setOldPosAndRot();
+            b.yBodyRot = b.yBodyRotO = b.yHeadRot = b.yHeadRotO = giro;
+            b.setNoGravity(true);
+            b.setNoAi(true);
+            b.de(oficio);
+            return b;
+        });
+    }
+
+    public static void aerocoche(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("aerocoche", "El aerocoche");
+        Vec3 centro = util.vector().of(4.5, 1.25, 4.5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        ElementLink<EntityElement> c = coche(scene, centro, 130, AerococheEntity.DEPORTIVO, DyeColor.RED, AerococheEntity.LIBRE);
+        scene.idle(15);
+        texto(scene, "Ponlo en el suelo y móntate con clic derecho. El deportivo es el más rápido, y tiene dos plazas", centro.add(0, 1.2, 0), true);
+        clic(scene, centro.add(0, 1.6, 0), new ItemStack(Items.MAGENTA_DYE));
+        scene.idle(10);
+        scene.world().modifyEntity(c, e -> ((AerococheEntity) e).muestra(AerococheEntity.DEPORTIVO, DyeColor.MAGENTA, AerococheEntity.LIBRE));
+        texto(scene, "Con un tinte lo pintas del color que quieras", centro.add(0, 1.2, 0), true);
+        scene.overlay().showText(90).text("Se conduce con las teclas de moverte y va hacia donde mires. Mantén el espacio para subir, y la tecla de correr para bajar").placeNearTarget().pointAt(centro.add(0, 2, 0)).attachKeyFrame();
+        Vec3 alto = centro.add(0, 2.1, 0);
+        volar(scene, c, centro, alto, 130, 200, 30);
+        volar(scene, c, alto, centro.add(0, 1.2, 0), 200, 320, 34);
+        volar(scene, c, centro.add(0, 1.2, 0), centro, 320, 490, 36);
+        scene.idle(10);
+        scene.world().modifyEntity(c, Entity::discard);
+        c = coche(scene, centro, 130, AerococheEntity.BERLINA, DyeColor.CYAN, AerococheEntity.LIBRE);
+        scene.idle(10);
+        texto(scene, "En la berlina caben cuatro", centro.add(0, 1.9, 0), true);
+        scene.world().modifyEntity(c, Entity::discard);
+        c = coche(scene, centro, 130, AerococheEntity.FURGON, DyeColor.BLUE, AerococheEntity.LIBRE);
+        scene.idle(10);
+        texto(scene, "Y el furgón tiene maletero: ábrelo con clic derecho agachado", centro.add(0, 2, 0), true);
+        particulas(scene, centro.add(0.4, 0.9, 0.4), ParticleTypes.SMOKE, new Vec3(0, 0.04, 0), 4, 30);
+        clic(scene, centro.add(0, 2.4, 0), new ItemStack(Items.IRON_INGOT));
+        texto(scene, "Los golpes lo estropean. Se arregla con lingotes de hierro, y se recarga junto a un Poste de carga", centro.add(0, 1.4, 0), true);
+        texto(scene, "Para recogerlo, bájate y dale un golpe", centro.add(0, 1.4, 0), false);
+        scene.markAsFinished();
+    }
+
+    public static void ciudad(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = empezar(builder);
+        scene.title("ciudad_neon", "La Ciudad de Neón");
+        Vec3 yo = util.vector().of(6.6, 1, 2.2), acera = util.vector().of(5.9, 1, 5.6);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(8);
+        for (int y = 1; y <= 6; y++) {
+            scene.world().showSection(util.select().layer(y), Direction.DOWN);
+            scene.idle(3);
+        }
+        ElementLink<EntityElement> v = voluntario(scene, yo, 90, con(Hueco.OJO_DERECHO, Implante.OJO_TACTICO, Calidad.RARO));
+        scene.idle(10);
+        clic(scene, yo.add(0, 2.3, 0), CiudadItems.TELEFONO.asStack());
+        texto(scene, "Con un Teléfono pides un taxi volador desde cualquier sitio al aire libre. Te lleva a la Ciudad de Neón, y la primera carrera es gratis", yo.add(0, 1.8, 0), true);
+        Vec3 lejos = util.vector().of(2.4, 5.2, 9.5), aqui = util.vector().of(2.6, 1.25, 3.2);
+        ElementLink<EntityElement> taxi = coche(scene, lejos, 180, AerococheEntity.BERLINA, DyeColor.YELLOW, AerococheEntity.TAXI);
+        volar(scene, taxi, lejos, aqui, 180, 180, 44);
+        texto(scene, "Allí el taxi te lleva de un barrio a otro, y también a casa: esa es gratis siempre", aqui.add(0, 1.9, 0), true);
+        volar(scene, taxi, aqui, util.vector().of(2.6, 6, -3), 180, 180, 30);
+        scene.world().modifyEntity(taxi, Entity::discard);
+        texto(scene, "Se paga con créditos. Un cajero te los cambia por esmeraldas, y al revés", util.vector().of(7.5, 2, 6.5), true);
+        ElementLink<EntityElement> n = vecino(scene, acera, 160, CiudadanoEntity.JEFE_NEON);
+        scene.idle(10);
+        texto(scene, "En el Teléfono te salen encargos: entregas, robos, escoltas, ajustes de cuentas y coches para robar. Dan créditos y fama con una banda", acera.add(0, 1.8, 0), true);
+        texto(scene, "Con fama te hacen regalos y no te atacan. Pero la banda contraria se entera de todo", acera.add(0, 1.8, 0), false);
+        scene.world().modifyEntity(n, Entity::discard);
+        ElementLink<EntityElement> poli = coche(scene, util.vector().of(2.4, 5, 9.5), 180, AerococheEntity.BERLINA, DyeColor.BLACK, AerococheEntity.POLICIA);
+        volar(scene, poli, util.vector().of(2.4, 5, 9.5), aqui, 180, 180, 30);
+        texto(scene, "Si robas, haces daño o fuerzas una caja, te busca la policía: de una a cinco estrellas", aqui.add(0, 2, 0), true);
+        texto(scene, "Escóndete hasta que se olviden de ti, o paga la multa desde el Teléfono", yo.add(0, 1.8, 0), false);
+        scene.world().modifyEntity(v, Entity::discard);
         scene.markAsFinished();
     }
 }

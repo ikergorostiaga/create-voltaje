@@ -28,9 +28,11 @@ def cargar(p):
 java = {p: open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(RAIZ, 'cromo', 'src', 'main', 'java', '**', '*.java'), recursive=True)}
 todo = '\n'.join(java.values())
 de = lambda n: next(t for p, t in java.items() if p.endswith(n))
-bloques = set(re.findall(r'\.block\("([a-z0-9_]+)"', de('CromoBlocks.java')))
+bloques = set(re.findall(r'\.block\("([a-z0-9_]+)"', de('CromoBlocks.java') + de('CiudadBlocks.java'))) | set(re.findall(r'liso\("([a-z0-9_]+)"', de('CiudadBlocks.java')))
+COLORES = re.findall(r'[A-Z]+\("([a-z]+)", MapColor', de('CiudadBlocks.java'))
+bloques = {n for n in bloques if n != 'luz_neon_'} | {f'luz_neon_{c}' for c in COLORES}
 implantes = {n.lower() for n in re.findall(r'^    ([A-Z_]+)\(Tipo\.', de('Implante.java'), re.M)}
-objetos = set(re.findall(r'(?:\.item|= pieza)\("([a-z0-9_]+)"', de('CromoItems.java'))) | implantes
+objetos = set(re.findall(r'(?:\.item|= pieza)\("([a-z0-9_]+)"', de('CromoItems.java') + de('CiudadItems.java'))) | implantes
 sonidos = set(re.findall(r'sonido\("([a-z0-9_]+)"\)', de('CromoRegistro.java')))
 entidades = set(re.findall(r'ENTIDADES\.register\("([a-z0-9_]+)"', de('CromoRegistro.java')))
 lang = {f: cargar(os.path.join(A, 'lang', f)) for f in ('es_es.json', 'en_us.json')}
@@ -46,9 +48,9 @@ def textura(ref, donde):
         err(f'falta textura {ref} (en {donde})')
         return
     im = Image.open(f)
-    if im.height % im.width:
-        err(f'textura {ref}: el alto no es múltiplo del ancho')
-    elif im.height > im.width and not os.path.exists(f + '.mcmeta'):
+    if im.height % 16 or im.width % 16:
+        err(f'textura {ref}: {im.width}x{im.height}, y los dos lados tienen que ser múltiplos de 16')
+    elif im.height > im.width * 2 and not os.path.exists(f + '.mcmeta'):
         err(f'textura {ref}: tira animada sin .mcmeta')
 
 
@@ -87,7 +89,7 @@ def modelo(ref, donde):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {'sillon_operaciones': 8}
+ESTADOS = {'sillon_operaciones': 8, 'asfalto': 5, 'anuncio': 8, 'maquina_bebidas': 4, 'cajero': 4, 'caja_fuerte': 8}
 for n in sorted(bloques):
     v = cargar(os.path.join(A, 'blockstates', n + '.json')).get('variants', {})
     if len(v) != ESTADOS.get(n, 1):
@@ -95,7 +97,7 @@ for n in sorted(bloques):
     for m in v.values():
         for q in m if isinstance(m, list) else [m]:
             modelo(q['model'], n)
-    if not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'blocks', n + '.json')):
+    if n != 'caja_fuerte' and not os.path.exists(os.path.join(DATA, MOD, 'loot_table', 'blocks', n + '.json')):
         err(f'falta botín de {n}')
 for n in sorted(bloques | objetos):
     modelo(f'{MOD}:item/{n}', 'objeto')
@@ -112,6 +114,15 @@ for p in set(re.findall(r'"(textures/[a-z0-9_/]+\.png)"', todo)) | {f'textures/l
         | {f'textures/entity/cromo_{c}.png' for c in ('comun', 'raro', 'legendario')}:
     if not os.path.exists(os.path.join(A, p)):
         err(f'falta {p} (la nombra el código)')
+for n in range(len(re.search(r'NOMBRES = \{(.*?)\};', de('AnuncioBlockEntity.java'), re.S).group(1).split('", "'))):
+    if not os.path.exists(os.path.join(A, 'textures', 'anuncio', f'{n}.png')):
+        err(f'falta el dibujo del anuncio {n}')
+for n in re.search(r'PIELES = \{(.*?)\};', de('CiudadanoEntity.java')).group(1).replace('"', '').replace(' ', '').split(',') + ['agente', 'guardia', 'antidisturbios'] + [f'ciudadano_{i}' for i in range(12)]:
+    if n and not os.path.exists(os.path.join(A, 'textures', 'entity', n + '.png')):
+        err(f'falta la piel {n}')
+for n in ('deportivo', 'berlina', 'furgon'):
+    for p in ('', '_pintado', '_neon', '_cristal'):
+        modelo(f'{MOD}:block/coche_{n}{p}', 'CromoPartials')
 for n in implantes:
     im = Image.open(os.path.join(A, 'textures', 'item', n + '.png'))
     if not os.path.exists(os.path.join(A, 'textures', 'item', n + '_luz.png')):
@@ -165,12 +176,12 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     if '/campana/' in f.replace(os.sep, '/'):
         continue  # las misiones nombran logros y otras misiones: las revisa /voltaje_campana revisar
     for n in re.findall(rf'"#?{MOD}:([a-z0-9_/]+)"', txt):
-        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'textures', 'calidad'} and not n.startswith('textures'):
+        if n.split('/')[-1] not in bloques | objetos | entidades | mundo | {'textures', 'calidad'} | sonidos and not n.startswith('textures'):
             err(f'{rel} nombra {MOD}:{n}, que no existe')
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
-        if n not in voltaje:
+        if n not in voltaje | {'modo'}:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-NATURALES = set()
+NATURALES = {'credito', 'chip_datos', 'paquete', 'caja_fuerte'}      # se consiguen en la ciudad
 for n in sorted((bloques | objetos) - con_receta - NATURALES):
     err(f'{n} no tiene receta')
 for n in re.findall(r'LogrosCromo\.dar\(\w+, "([a-z0-9_]+)"', todo):

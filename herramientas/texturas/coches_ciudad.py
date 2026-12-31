@@ -70,17 +70,17 @@ def texturas():
 
     def taxi(d, s, im):
         d.rectangle((0, 0, 40 * s, 14 * s), (255, 206, 40)); d.rectangle((s, s, 39 * s, 13 * s), (24, 18, 4)); d.text((20 * s, 7.4 * s), 'TAXI', font=fuente(12 * s), fill=(255, 224, 90), anchor='mm')
-    save(lienzo(40, 14, taxi), 'block/coche_taxi')
+    save(lienzo(40, 14, taxi, sale=(48, 16)), 'block/coche_taxi')
 
     def damas(d, s, im):
         for x in range(16):
             for y in range(2):
                 d.rectangle((x * 2 * s, y * 2 * s, (x + 1) * 2 * s - 1, (y + 1) * 2 * s - 1), (18, 18, 22) if (x + y) % 2 else (250, 250, 250))
-    save(lienzo(32, 4, damas), 'block/coche_damas')
+    save(lienzo(32, 4, damas, sale=(32, 16)), 'block/coche_damas')
 
     def poli(d, s, im):
         d.rectangle((0, 0, 64 * s, 12 * s), (14, 40, 120)); d.rectangle((0, 0, 64 * s, s), (120, 180, 255)); d.rectangle((0, 11 * s, 64 * s, 12 * s), (120, 180, 255)); d.text((32 * s, 6.3 * s), 'POLICÍA', font=fuente(9 * s), fill=(240, 248, 255), anchor='mm')
-    save(lienzo(64, 12, poli), 'block/coche_policia')
+    save(lienzo(64, 12, poli, sale=(64, 16)), 'block/coche_policia')
 
     def carga(d, s, im):
         """El costado del furgón: un rayo en un círculo y las rayas de la empresa."""
@@ -90,7 +90,7 @@ def texturas():
             d.polygon([(0, y * s), (64 * s, (y - 9) * s), (64 * s, (y - 6.8) * s), (0, (y + 2.2) * s)], c)
         d.ellipse((20 * s, 6 * s, 44 * s, 30 * s), (16, 20, 30)); d.ellipse((21.6 * s, 7.6 * s, 42.4 * s, 28.4 * s), (240, 246, 252))
         d.polygon([(35 * s, 8.6 * s), (25 * s, 19.4 * s), (31 * s, 19.4 * s), (28.6 * s, 27.6 * s), (39.4 * s, 16 * s), (33 * s, 16 * s)], (16, 20, 30))
-    save(lienzo(64, 40, carga), 'block/coche_carga')
+    save(lienzo(64, 40, carga, sale=(64, 48)), 'block/coche_carga')
 
 
 # ====================================================================== lo que comparten

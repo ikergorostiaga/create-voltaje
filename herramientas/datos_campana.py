@@ -469,7 +469,37 @@ capitulo('voltaje_cromo', 'cromo', 42, 'Carne y cromo', 'k.ojo_tactico', 'FF3CBE
       'Son catorce huecos. Con implantes legendarios te quedará algo de humanidad. Muy poca.', True),
 ])
 
-capitulo('voltaje_jurasico', 'jurasico', 43, 'La vida se abre camino', 'j.huevo_dino', '6FBF4A',
+capitulo('voltaje_cromo', 'ciudad', 43, 'La Ciudad de Neón', 'k.telefono', '38E8FF',
+         'Un taxi que vuela, una ciudad que no duerme y gente que paga bien por no hacer preguntas.', [
+    m('telefono', '¿Dígame?', 'k.telefono', 0, 0, 'cromo', ['k.telefono'], [('m.emerald', 6)], 60,
+      'Placas de cromo, un chip neural y un cristal. Clic derecho para encenderlo.'),
+    m('ciudad', 'La gran ciudad', 'k.aerocoche', 1.5, 0, 'telefono', [('logro', 'k.ciudad', 'Coge un taxi a la Ciudad de Neón')], [('k.credito', 24)], 150,
+      'Sal a cielo abierto, abre la aplicación Taxi y elige la Ciudad de Neón. La primera carrera es gratis.', True),
+    m('fideos', 'Una de fideos', 'k.fideos_neon', 3, 1.4, 'ciudad', ['k.fideos_neon'], [('k.refresco', 4)], 60,
+      'Busca un rótulo con un cuenco. Los créditos te los cambia cualquier cajero por esmeraldas.'),
+    m('encargo', 'Trabajo a destajo', 'k.paquete', 3, 0, 'ciudad', [('logro', 'k.encargo', 'Termina un encargo')], [('k.credito', 16), ('k.inhibidor', 1)], 150,
+      'En el teléfono, en Encargos. Las entregas son lo más tranquilo. Casi siempre.', True),
+    m('caja', 'Clic, clic, clic', 'k.caja_fuerte', 4.5, -1.4, 'encargo', [('logro', 'k.caja_fuerte', 'Fuerza una caja fuerte')], [('k.chip_datos', 1)], 200,
+      'Están en las sedes del Centro Financiero, vigiladas. Tarda diez segundos en abrirse, y la alarma suena desde el primero.'),
+    m('robo', 'El golpe', 'k.chip_datos', 6, -1.4, 'caja', [('logro', 'k.robo', 'Termina un encargo de robo')], [('k.firmware_raro', 1), ('k.credito', 32)], 300,
+      'Entra, abre, sal y despista a la policía. Tener el coche en la puerta ayuda.', True),
+    m('cajero', 'Retirada de efectivo', 'k.cajero', 3, -1.4, 'ciudad', [('logro', 'k.cajero', 'Hackea un cajero')], [('k.chip_neural', 2)], 150,
+      'Con la Cubierta de hackeo, míralo y pulsa la H.'),
+    m('diez', 'Autónomo del mes', 'k.credito', 4.5, 0, 'encargo', [('logro', 'k.diez_encargos', 'Termina diez encargos')], [('k.credito', 64), ('m.golden_apple', 2)], 300,
+      'Cada media jornada salen ofertas nuevas. Cuanta más fama, mejor pagan.'),
+    m('banda', 'Ya eres de los nuestros', 'k.contacto', 6, 0, 'diez', [('logro', 'k.de_los_nuestros', 'Llega a 25 de fama con una banda')], [('k.firmware_raro', 1)], 300,
+      'Kira trabaja para los Neones, y Tuerca para los Oxidados. No se puede contentar a los dos.', True),
+    m('coche', 'Donde vamos no hacen falta calles', 'k.aerocoche', 4.5, 1.4, 'encargo', [('logro', 'k.aerocoche', 'Compra o fabrica un aerocoche')], [('v.bateria_portatil', 2), ('m.red_dye', 4)], 300,
+      'En un concesionario, o en tu mesa de trabajo con bloques de cromo y dos motores. En casa también vuela.', True),
+    m('robar', 'Lo trajo la grúa', 'k.aerocoche', 6, 1.4, 'coche', [('logro', 'k.robar_coche', 'Roba un aerocoche')], [('k.credito', 24)], 200,
+      'Los aparcados están en los tejados y en los aparcamientos. A los que van por la calle, ponte delante.'),
+    m('estrellas', 'Servicio de cinco estrellas', 'k.refresco', 7.5, 1.4, 'robar', [('logro', 'k.cinco_estrellas', 'Consigue cinco estrellas')], [('m.totem_of_undying', 1)], 400,
+      'Con cinco estrellas vienen los antidisturbios. Ten pensado por dónde vas a salir.', True),
+    m('leyenda', 'Leyenda de la calle', 'k.katana_neon', 7.5, 0, ['banda', 'robo'], [('logro', 'k.leyenda', 'Llega a 100 de fama con una banda')], [('k.firmware_legendario', 1), ('m.netherite_ingot', 1)], 800,
+      'Que se aparten al verte pasar.', True),
+])
+
+capitulo('voltaje_jurasico', 'jurasico', 44, 'La vida se abre camino', 'j.huevo_dino', '6FBF4A',
          'De una piedra con un hueso dentro a un tiranosaurio con silla. ¿Qué puede salir mal?', [
     m('fosil', 'Huesos duros', 'j.fosil', 0, 0, 'voltaje:bateria', [('j.fosil', 6)], [('m.brush', 1), ('m.bone_meal', 16)], 40,
       'Salen al picar piedra, y muchos más en la arenisca de los desiertos.'),

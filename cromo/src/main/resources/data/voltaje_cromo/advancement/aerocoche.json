@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:ciudad",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:aerocoche"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.aerocoche.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.aerocoche.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

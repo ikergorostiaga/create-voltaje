@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GGG",
+    " N ",
+    " I "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:light_blue_stained_glass_pane"
+    },
+    "N": {
+      "item": "voltaje:neon_cian"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:paraguas_neon",
+    "count": 1
+  }
+}

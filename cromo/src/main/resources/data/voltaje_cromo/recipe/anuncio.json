@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NVN",
+    "VXV",
+    "APA"
+  ],
+  "key": {
+    "N": {
+      "item": "voltaje:neon_magenta"
+    },
+    "V": {
+      "item": "minecraft:glass_pane"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "P": {
+      "item": "voltaje_cromo:placa_cromo"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:anuncio",
+    "count": 2
+  }
+}

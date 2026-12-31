@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NGN",
+    "GNG",
+    "NGN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:black_concrete"
+    },
+    "G": {
+      "item": "minecraft:gravel"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:asfalto",
+    "count": 16
+  }
+}

@@ -26,3 +26,26 @@ for y, mitad in ((1, 'lower'), (2, 'upper')):
     pared[(2, y, 4)] = ('minecraft:iron_door', {'facing': 'south', 'half': mitad, 'hinge': 'left', 'open': 'false', 'powered': 'false'})
 build('cerebro', 4, pared)
 build('moto_neon', 4, {(x, 0, z): ('minecraft:black_concrete',) if 5 < (x - 4) ** 2 + (z - 4) ** 2 < 18 else ('minecraft:gray_concrete',) for x in range(9) for z in range(9)}, lado=9)
+
+# la ciudad: un tejado para los aerocoches y un trozo de calle con su tienda
+N = lambda c: (f'voltaje_cromo:luz_neon_{c}', {})
+b = {(x, 0, z): ('voltaje_cromo:panel_ciudad', {}) for x in range(9) for z in range(9)}
+for x in range(9):
+    for z in range(9):
+        r = max(abs(x - 4), abs(z - 4))
+        if r == 4:
+            b[(x, 0, z)] = N('cian') if (x + z) % 4 else N('rosa')
+        elif r < 3:
+            b[(x, 0, z)] = ('voltaje_cromo:asfalto', {'dibujo': '0'})
+build('aerocoche', 4, b, lado=9)
+b = {(x, 0, z): ('voltaje_cromo:asfalto', {'dibujo': '2' if x == 0 else '0'}) if x < 5 else ('voltaje_cromo:acera_ciudad', {}) for x in range(9) for z in range(9)}
+for x in range(5, 9):
+    b[(x, 0, 5)] = b[(x, 0, 6)]
+for x in range(4, 9):       # la fachada, al fondo
+    for y in range(1, 7):
+        b[(x, y, 8)] = N('rosa') if y == 3 else ('voltaje_cromo:ventana_oficina' if y in (4, 5) else 'voltaje_cromo:panel_ciudad', {})
+    b[(x, 1, 8)] = ('voltaje_cromo:ventana_nave', {}) if x in (5, 6) else ('voltaje_cromo:panel_ciudad', {})
+b[(7, 1, 7)] = ('voltaje_cromo:cajero', {'facing': 'north'})
+b[(8, 1, 7)] = ('voltaje_cromo:maquina_bebidas', {'facing': 'north'})
+b[(6, 4, 7)] = ('voltaje_cromo:anuncio', {'facing': 'north', 'suelo': 'false'}, {'id': 'voltaje_cromo:anuncio', 'Cual': I(7), 'Ancho': I(4), 'Alto': I(2)})
+build('ciudad_neon', 7, b, lado=9)

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:de_los_nuestros",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:katana_neon"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.leyenda.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.leyenda.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

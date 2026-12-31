@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:encargo",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:credito"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.diez_encargos.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.diez_encargos.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

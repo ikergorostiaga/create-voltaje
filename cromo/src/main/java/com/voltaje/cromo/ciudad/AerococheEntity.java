@@ -151,6 +151,15 @@ public class AerococheEntity extends Entity implements IEnergyStorage {
         return this;
     }
 
+    /** Uno de escaparate, para los tutoriales: cargado y en el modo que se pida. */
+    public AerococheEntity muestra(int modelo, DyeColor color, int modo) {
+        de(modelo, color);
+        entityData.set(MODO, modo);
+        setEnergia(CAPACIDAD);
+        setNoGravity(true);
+        return this;
+    }
+
     /** Uno de la calle, con su dueño en casa. */
     public AerococheEntity aparcado(int modelo, DyeColor color, boolean ajeno) {
         de(modelo, color);

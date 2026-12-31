@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PLP",
+    "FXF",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje_cromo:placa_cromo"
+    },
+    "L": {
+      "item": "voltaje_cromo:luz_neon_cian"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje_cromo:placa_elevadora",
+    "count": 2
+  }
+}

@@ -5,6 +5,8 @@ import java.util.List;
 import com.voltaje.cromo.CromoBlocks;
 import com.voltaje.cromo.CromoItems;
 import com.voltaje.cromo.VoltajeCromo;
+import com.voltaje.cromo.ciudad.CiudadBlocks;
+import com.voltaje.cromo.ciudad.CiudadItems;
 import com.voltaje.cromo.cuerpo.Calidad;
 import com.voltaje.cromo.cuerpo.Implante;
 import com.voltaje.cromo.item.ImplanteItem;
@@ -60,6 +62,16 @@ public class CromoJeiPlugin implements IModPlugin {
         info(r, CromoItems.KATANA.get(), "Clic derecho: un tajo hacia delante que corta a todos los que pilles de camino. Eso gasta batería de tu cuerpo.");
         info(r, CromoItems.CONTACTO.get(), "Clic derecho: te dice dónde está la clínica clandestina más cercana y te guía. Agachado cambias la pregunta: también busca guaridas de bandas. Solo salen en terreno nuevo.");
         info(r, CromoItems.CONTRATO.get(), "Fírmalo al aire libre con clic derecho: aparece cerca un ciberpsicópata y viene a por ti. Si le ganas, te quedas con implantes de los que llevaba. Se fabrica o se le compra al cirujano.");
+        info(r, CiudadItems.TELEFONO.get(), "Clic derecho para encenderlo. Taxi: baja un aerocoche a por ti y te lleva a la Ciudad de Neón, de un barrio a otro o a casa. Encargos: los trabajos que hay ahora. Perfil: tu fama con las bandas y lo que te busca la policía.");
+        info(r, CiudadItems.CREDITO.get(), "El dinero de la Ciudad de Neón. Los cajeros lo cambian por esmeraldas, y al revés. También se gana con los encargos, y lo hay en los pisos y en las cajas fuertes.");
+        info(r, CiudadItems.AEROCOCHE.get(), "Ponlo en el suelo y móntate con clic derecho. Va hacia donde mires: espacio para subir, y la tecla de correr para bajar. Con un tinte se pinta, con lingotes de hierro se arregla y con un Poste de carga se recarga. El furgón tiene maletero (clic derecho agachado). Se compra en los concesionarios, se fabrica o se roba.");
+        info(r, CiudadItems.PARAGUAS.get(), "Con él en la mano caes despacio, como una pluma.");
+        info(r, CiudadItems.CHIP_DATOS.get(), "Sale de las cajas fuertes de la Ciudad de Neón. En una casa de empeños lo compran muy bien.");
+        info(r, CiudadBlocks.CAJA.get(), "Clic derecho para forzarla: tarda diez segundos y no puedes alejarte. La alarma suena desde el principio, y viene la policía. Se vuelve a llenar a los tres días.");
+        info(r, CiudadBlocks.CAJERO.get(), "Clic derecho con esmeraldas o con créditos en la mano para cambiarlos. Con la Cubierta de hackeo suelta dinero, pero salta la alarma.");
+        info(r, CiudadBlocks.ANUNCIO.get(), "En una pared es una pantalla; en el suelo, un holograma. Clic derecho para cambiar de anuncio, y agachado para cambiar el tamaño.");
+        info(r, CiudadBlocks.ELEVADOR.get(), "Pon una en cada piso, en la misma vertical. Encima de una: salta para subir a la siguiente y agáchate para bajar.");
+        info(r, CiudadBlocks.ASFALTO.get(), "Con la llave de Create le cambias el dibujo: liso, una raya o un paso de cebra.");
         for (var x : CromoItems.IMPLANTES.entrySet()) {
             Implante i = x.getKey();
             List<ItemStack> l = List.of(ImplanteItem.con(i, Calidad.COMUN), ImplanteItem.con(i, Calidad.RARO), ImplanteItem.con(i, Calidad.LEGENDARIO));

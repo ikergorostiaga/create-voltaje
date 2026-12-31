@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:ciudad",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:paquete"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.encargo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.encargo.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

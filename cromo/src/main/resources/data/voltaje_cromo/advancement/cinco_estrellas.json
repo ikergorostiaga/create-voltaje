@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_cromo:ciudad",
+  "display": {
+    "icon": {
+      "id": "voltaje_cromo:refresco"
+    },
+    "title": {
+      "translate": "advancements.voltaje_cromo.cinco_estrellas.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_cromo.cinco_estrellas.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}
