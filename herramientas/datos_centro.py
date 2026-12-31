@@ -104,7 +104,7 @@ escribir(f'{MOD}/worldgen/configured_feature/brotes_sueltos.json', {'type': 'min
         AIRE, debajo('roca_manto', 'minecraft:calcite', 'minecraft:smooth_basalt')]}}]}}})
 puesto('brotes_sueltos', P('brotes_sueltos'), veces(3), CUADRO, alto(52, 118), AL_SUELO, UNO_ARRIBA)
 puesto('geoda', 'minecraft:amethyst_geode', raro(9), CUADRO, alto(10, 50))
-for n, s, h, cada in (('columnas_basalto', [1, 1], [2, 5], 3), ('columnas_basalto_grandes', [2, 3], [5, 11], 2)):
+for n, s, h, cada in (('columnas_basalto', [1, 1], [2, 5], 3), ('columnas_basalto_grandes', [2, 3], [5, 10], 2)):
     U = lambda q: {'type': 'minecraft:uniform', 'min_inclusive': q[0], 'max_inclusive': q[1]} if q[0] != q[1] else q[0]
     rasgo(n, 'minecraft:basalt_columns', {'reach': U(s), 'height': U(h)}, veces(cada), CUADRO, alto(49, 58))
 
