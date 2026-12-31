@@ -272,7 +272,7 @@ def build():
     disp = {'gui': {'rotation': [24, 130, 0], 'translation': [0, -0.4, 0], 'scale': [0.33, 0.33, 0.33]}, 'ground': {'translation': [0, 2, 0], 'scale': [0.24, 0.24, 0.24]}, 'fixed': {'rotation': [0, 90, 0], 'translation': [0, -1, 0], 'scale': [0.32, 0.32, 0.32]},
             'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.2, 0.2, 0.2]}, 'firstperson_righthand': {'rotation': [0, 135, 0], 'translation': [0, 3, 0], 'scale': [0.2, 0.2, 0.2]}}
     for n, (base, pintado, neon, cristal) in MODELOS.items():
-        modelo(f'coche_{n}', T, base()); modelo(f'coche_{n}_pintado', T, pintado()); modelo(f'coche_{n}_neon', T, neon()); modelo(f'coche_{n}_cristal', T, cristal(), rt='minecraft:translucent')
+        modelo(f'coche_{n}', T, base()); modelo(f'coche_{n}_pintado', T, tinte(pintado())); modelo(f'coche_{n}_neon', T, tinte(neon())); modelo(f'coche_{n}_cristal', T, cristal(), rt='minecraft:translucent')
         todo = ac.mover(base() + tinte(pintado(), 1) + tinte(neon(), 2) + cristal(), (0, -10, 0))
         modelo(f'coche_{n}_item', T, todo, rt='minecraft:translucent', display=disp)
     modelo('coche_taxi', T, taxi()); modelo('coche_policia', T, policia()); modelo('coche_conductor', T, conductor())
