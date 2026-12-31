@@ -1,4 +1,4 @@
-ride @a dismount
+ride @a[limit=1] dismount
 kill @e[type=!player]
 effect clear @a
 gamemode survival @a

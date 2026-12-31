@@ -5,7 +5,7 @@ execute in voltaje_espacio:orbita unless block 2 127 18 voltaje_espacio:huerto_e
 execute in voltaje_espacio:orbita if block 0 128 14 air run say OK y se abre el paso otra vez
 execute in voltaje_espacio:orbita unless block 0 128 14 air run say FALLO y se abre el paso otra vez
 execute in voltaje_espacio:orbita run data get block 2 126 5 Cerrada
-execute in voltaje_espacio:orbita run kill @e[type=item]
+execute in voltaje_espacio:orbita positioned 2 128 8 run kill @e[type=item,distance=..200]
 kill @e[tag=corb]
 kill @e[tag=flota]
 execute in voltaje_espacio:orbita run forceload remove all

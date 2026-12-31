@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in jura_*|ponder_jurasico) MODULO=jurasico; ESCENA=escena-jurasico; LEJOS=9 ;; mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in jura_*|ponder_jurasico) MODULO=jurasico; ESCENA=escena-jurasico; LEJOS=9 ;; mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|recoger|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|nave_abajo|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -83,6 +83,9 @@ case $PARTE in
   cromo_moto) PRIMERA=464; LISTA="$(seq 464 467)" ;;
   ponder_cromo3) PRIMERA=472; LISTA=472 ;;
   # mirar a los lados y hacia atrás montado en la moto
+  # recoger un módulo de la estación; y mirar hacia abajo volando en la nave minera
+  recoger) PRIMERA=478; LISTA=478 ;;
+  nave_abajo) PRIMERA=335; LISTA=335 ;;
   moto_camara) PRIMERA=474; LISTA="$(seq 474 478)" ;;
   # Voltaje: Jurásico: los dinosaurios, montarlos y sus gestos; el parque, el laboratorio y los objetos; y sus escenas de Ponder
   jura_dinos) PRIMERA=479; LISTA="$(seq 479 488)" ;;
@@ -495,6 +498,9 @@ for n in $LISTA; do
     # recoger un módulo de la estación con la llave inglesa: agachado y dos clics en la pared
     sleep 5; foto "$N"; xdotool keydown shift; sleep 0.4; xdotool click 3; sleep 0.8; foto "${N}b"; xdotool click 3; for r in c d e f g h; do sleep 0.35; foto "${N}$r"; done
     xdotool keyup shift; sleep 2; foto "${N}i"
+  elif [ $n -eq 335 ]; then
+    sleep 1; foto "$N"; for r in b c d e f; do xdotool mousemove_relative 0 120; sleep 1.6; foto "${N}$r"; done
+    xdotool mousedown 1; sleep 0.8; foto "${N}g"; xdotool mouseup 1; xdotool key F5; sleep 0.8; foto "${N}h"; xdotool key F5; sleep 0.8; foto "${N}i"; xdotool key F5
   elif [ $n -eq 477 ]; then
     # la nave minera: sube y va mirando cada vez más abajo
     xdotool click 3; sleep 1.5; foto "$N"; xdotool keydown space; sleep 2.5; xdotool keyup space; sleep 1; foto "${N}b"
