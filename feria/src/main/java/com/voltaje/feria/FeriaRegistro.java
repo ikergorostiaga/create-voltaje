@@ -1,5 +1,8 @@
 package com.voltaje.feria;
 
+import net.minecraft.world.level.block.Block;
+import net.minecraft.tags.TagKey;
+import com.voltaje.feria.carrera.BolidoEntity;
 import java.util.function.Supplier;
 
 import com.mojang.serialization.Codec;
@@ -34,6 +37,11 @@ public class FeriaRegistro {
     /** El color de un coche de choque o de un globo, y el sabor de un algodón de azúcar. */
     public static final Supplier<DataComponentType<Integer>> COLOR = COMPONENTES.registerComponentType("color", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** El número pintado en un bólido guardado. */
+    public static final Supplier<DataComponentType<Integer>> DORSAL = COMPONENTES.registerComponentType("dorsal", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** El suelo de una pista, donde se corre a tope; y el suelo natural que la torre puede cambiar por asfalto. */
+    public static final TagKey<Block> ASFALTO = TagKey.create(Registries.BLOCK, VoltajeFeria.rl("asfalto")), ASFALTABLE = TagKey.create(Registries.BLOCK, VoltajeFeria.rl("asfaltable"));
+
     // los vagones y las cabinas no se guardan: los pone su estación, y así nunca hay de más
     public static final DeferredHolder<EntityType<?>, EntityType<VagonEntity>> VAGON = ENTIDADES.register("vagon",
             () -> EntityType.Builder.<VagonEntity>of(VagonEntity::new, MobCategory.MISC).sized(1.6f, 1.3f).clientTrackingRange(12).updateInterval(20).fireImmune().noSave().noSummon().build("vagon"));
@@ -43,6 +51,9 @@ public class FeriaRegistro {
             () -> EntityType.Builder.<AutoChoqueEntity>of(AutoChoqueEntity::new, MobCategory.MISC).sized(1.5f, 0.95f).clientTrackingRange(8).updateInterval(1).fireImmune().build("coche_choque"));
     public static final DeferredHolder<EntityType<?>, EntityType<VisitanteEntity>> VISITANTE = ENTIDADES.register("visitante",
             () -> EntityType.Builder.<VisitanteEntity>of(VisitanteEntity::new, MobCategory.MISC).sized(0.6f, 1.85f).eyeHeight(1.62f).ridingOffset(-0.6f).clientTrackingRange(8).updateInterval(3).noSave().build("visitante"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<BolidoEntity>> BOLIDO = ENTIDADES.register("bolido",
+            () -> EntityType.Builder.<BolidoEntity>of(BolidoEntity::new, MobCategory.MISC).sized(1.9f, 0.95f).clientTrackingRange(12).updateInterval(1).fireImmune().build("bolido"));
 
     // ---------------------------------------------------------------- sonidos
 
@@ -64,6 +75,12 @@ public class FeriaRegistro {
     public static final Supplier<SoundEvent> SON_MAZO = sonido("mazo");
     public static final Supplier<SoundEvent> SON_CAMPANA = sonido("campana");
     public static final Supplier<SoundEvent> SON_PELUCHE = sonido("peluche");
+
+    public static final Supplier<SoundEvent> SON_BOLIDO = sonido("bolido");
+    public static final Supplier<SoundEvent> SON_SEMAFORO = sonido("semaforo");
+    public static final Supplier<SoundEvent> SON_GOMA = sonido("goma");
+    public static final Supplier<SoundEvent> SON_DERRAPE = sonido("derrape");
+    public static final Supplier<SoundEvent> SON_LLAVE = sonido("llave");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre, () -> SoundEvent.createVariableRangeEvent(VoltajeFeria.rl(nombre)));
@@ -89,5 +106,7 @@ public class FeriaRegistro {
         energia(e, FeriaBlockEntities.TAQUILLA.get());
         energia(e, FeriaBlockEntities.ALGODON.get());
         energia(e, FeriaBlockEntities.MARTILLO.get());
+        energia(e, FeriaBlockEntities.META.get());
+        energia(e, FeriaBlockEntities.TALLER.get());
     }
 }

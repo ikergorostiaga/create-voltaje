@@ -7,7 +7,7 @@ import net.minecraft.world.phys.Vec3;
 public interface Atraccion {
 
     enum Clase {
-        MONTANA("Montaña rusa"), NORIA("Noria"), CHOQUE("Coches de choque"), PUESTO("Puesto de algodón"), MARTILLO("Martillo de fuerza");
+        MONTANA("Montaña rusa"), NORIA("Noria"), CHOQUE("Coches de choque"), PUESTO("Puesto de algodón"), MARTILLO("Martillo de fuerza"), CARRERAS("Circuito de carreras");
 
         public final String nombre;
 
