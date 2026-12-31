@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.function.Function;
 
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
-import com.voltaje.BloqueConBE;
+import com.voltaje.generador.BloqueConBE;
 import com.voltaje.infeccion.InfeccionBlocks;
 import com.voltaje.infeccion.InfeccionItems;
 import com.voltaje.infeccion.InfeccionRegistro;

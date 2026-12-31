@@ -46,7 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for a in $(gh api repos/${{ github.repository }}/releases/tags/ultima-version --jq '.assets[].id' 2>/dev/null); do
-            gh api -X DELETE repos/${{ github.repository }}/releases/assets/$a
+            gh api -X DELETE repos/${{ github.repository }}/releases/assets/$a || { sleep 3; gh api -X DELETE repos/${{ github.repository }}/releases/assets/$a || true; }
           done
       - name: Publicar el .jar como release "ultima-version"
         if: github.event_name != 'pull_request'
