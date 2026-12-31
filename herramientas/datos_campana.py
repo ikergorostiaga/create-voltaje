@@ -722,3 +722,23 @@ capitulo('voltaje_feria', 'feria', 41, 'Pasen y vean', 'f.peluche_creeper', 'FF4
     m('estrellas', 'Cuatro estrellas', 'm.nether_star', 9, 0, ['taquilla', 'emocion'], [('logro', 'f.estrellas', 'Consigue un parque de cuatro estrellas')], [('m.nether_star', 1), ('m.emerald_block', 4)], 1200,
       'Hacen falta atracciones distintas y emocionantes, luces bonitas y gente que se vaya contenta.', True),
 ])
+
+capitulo('voltaje_feria', 'carreras', 42, 'Se apagan las luces', 'f.copa_oro', 'FF8A2E',
+         'Haz tu propio circuito, tunea lo que conduzcas y gana a los rivales.', [
+    m('torre', 'Por aquí pasa la pista', 'f.torre_meta', 0, 0, [], [('f.torre_meta', 1), ('logro', 'f.circuito', 'Graba un circuito')], [('f.asfalto', 64), ('f.piano', 16)], 200,
+      'Pon la Torre al lado de donde quieras la meta, dale a Grabar y da una vuelta entera en cualquier vehículo. Por donde pases, esa será la pista.', True),
+    m('asfalto', 'Negro como el asfalto', 'f.asfalto', 1.5, 1.5, 'torre', [('f.asfalto', 128)], [('f.valla_anuncios', 12), ('f.barrera_neumaticos', 12)], 120,
+      'En la hierba casi no se corre. Mete Asfalto y Pianos en un cofre pegado a la Torre, dale a Asfaltar y ella pone la pista sola.'),
+    m('bolido', 'Bajito y rapidísimo', 'f.bolido', 1.5, 0, 'torre', [('f.bolido', 1), ('logro', 'f.record', 'Haz el récord de un circuito')], [('m.emerald', 10)], 250,
+      'Corre más que ningún otro, pero solo sobre asfalto. Un tinte le cambia el color y agachado le cambias el número. La torre apunta las cinco mejores vueltas.', True),
+    m('taller', 'Un par de retoques', 'f.taller_carreras', 3, 1.5, 'bolido', [('f.taller_carreras', 1), ('logro', 'f.taller', 'Instala una mejora')], [('v.circuito', 4), ('v.plastico', 8)], 200,
+      'Aparca delante y elige: motor, turbo, ruedas o batería. Vale para el coche, la moto, el rover y el bólido. El turbo va con la tecla de correr.'),
+    m('carrera', 'Cinco luces rojas', 'm.redstone_lamp', 3, 0, 'bolido', [('logro', 'f.carrera', 'Acaba una carrera')], [('m.emerald', 8)], 200,
+      'Colócate detrás de la línea y no te muevas hasta que se apaguen. Empieza en Fácil para aprenderte las curvas.', True),
+    m('ganador', 'El himno y el champán', 'f.copa_plata', 4.5, 0, 'carrera', [('logro', 'f.ganador', 'Gana una carrera con dos rivales o más')], [('m.golden_apple', 3)], 400,
+      'Frena antes de la curva, no dentro. Y pégate al de delante en las rectas: cortando el aire detrás de él se corre más.', True),
+    m('tuneado', 'De serie no queda nada', 'v.mejora_velocidad', 4.5, 1.5, 'taller', [('logro', 'f.tuneado', 'Lleva las cuatro mejoras al máximo')], [('m.diamond', 6)], 500,
+      'Las mejoras se quedan en el vehículo aunque lo recojas.'),
+    m('leyenda', 'Leyenda del asfalto', 'f.copa_oro', 6, 0, ['ganador', 'tuneado'], [('logro', 'f.leyenda', 'Gana una carrera en Difícil')], [('m.netherite_ingot', 1), ('m.emerald_block', 3)], 1000,
+      'Sube la dificultad en la pantalla de la Torre. En Difícil no perdonan ni una curva, y el premio también es mucho mayor.', True),
+])

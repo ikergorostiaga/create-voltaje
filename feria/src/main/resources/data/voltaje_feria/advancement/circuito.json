@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_feria:torre_meta"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.circuito.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.circuito.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

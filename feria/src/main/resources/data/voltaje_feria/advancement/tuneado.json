@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:taller",
+  "display": {
+    "icon": {
+      "id": "voltaje:mejora_velocidad"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.tuneado.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.tuneado.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

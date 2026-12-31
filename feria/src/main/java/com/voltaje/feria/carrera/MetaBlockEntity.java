@@ -727,7 +727,7 @@ public class MetaBlockEntity extends AparatoBlockEntity implements Atraccion {
             p.getInventory().placeItemBackInInventory(new ItemStack(Items.EMERALD, Math.min(64, n)));
             p.displayClientMessage(Component.literal((i == 0 ? "¡Has ganado! " : "¡" + (i + 1) + "º! ") + "Te llevas la copa y " + n + (n == 1 ? " esmeralda" : " esmeraldas")).withStyle(ChatFormatting.GOLD), true);
             if (i == 0) {
-                LogrosFeria.dar(p, "campeon");
+                LogrosFeria.dar(p, "ganador");
                 if (dificultad == 2)
                     LogrosFeria.dar(p, "leyenda");
             }

@@ -264,7 +264,7 @@ public class BolidoEntity extends Entity implements Acelerable, IEnergyStorage, 
     @Override
     protected void positionRider(Entity e, MoveFunction mueve) {
         Vec3 f = Vec3.directionFromRotation(0, getYRot());
-        mueve.accept(e, getX() - f.x * 0.15, getY() - 0.32, getZ() - f.z * 0.15);
+        mueve.accept(e, getX() - f.x * 0.15, getY() - 0.57, getZ() - f.z * 0.15);
         if (e instanceof LivingEntity l && !(e instanceof Player)) {
             l.setYRot(getYRot());
             l.yBodyRot = l.yHeadRot = getYRot();

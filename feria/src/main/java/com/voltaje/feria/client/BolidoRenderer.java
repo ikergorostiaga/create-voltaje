@@ -93,14 +93,14 @@ public class BolidoRenderer extends EntityRenderer<BolidoEntity> {
         // el número: en el morro y a los dos lados de la toma de aire
         String n = String.valueOf(dorsal);
         ms.pushPose();
-        ms.translate(0, 9.62 / 16, 18.6 / 16);
-        ms.mulPose(Axis.XP.rotationDegrees(-90 + 7));
+        ms.translate(0, 9.46 / 16, 18.2 / 16);
+        ms.mulPose(Axis.XP.rotationDegrees(-90));
         ms.mulPose(Axis.ZP.rotationDegrees(180));
         Letrero.poner(ms, b, n, 0.026f, 0.3f, 0xFF10141C, luz);
         ms.popPose();
         for (int k = -1; k <= 1; k += 2) {
             ms.pushPose();
-            ms.translate(k * 2.56 / 16, 12.6 / 16, -12 / 16.0);
+            ms.translate(k * 2.62 / 16, 12.6 / 16, -12 / 16.0);
             ms.mulPose(Axis.YP.rotationDegrees(k * 90));
             Letrero.poner(ms, b, n, 0.028f, 0.36f, 0xFF10141C, luz);
             ms.popPose();

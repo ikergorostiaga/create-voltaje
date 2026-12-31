@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "textures": {"particle": "voltaje_feria:block/asfalto", "up": "voltaje_feria:block/piano", "down": "voltaje_feria:block/asfalto", "north": "voltaje_feria:block/asfalto", "south": "voltaje_feria:block/asfalto", "east": "voltaje_feria:block/asfalto", "west": "voltaje_feria:block/asfalto"}}

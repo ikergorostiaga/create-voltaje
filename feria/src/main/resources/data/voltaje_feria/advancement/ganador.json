@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_feria:carrera",
+  "display": {
+    "icon": {
+      "id": "voltaje_feria:copa_oro"
+    },
+    "title": {
+      "translate": "advancements.voltaje_feria.ganador.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_feria.ganador.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

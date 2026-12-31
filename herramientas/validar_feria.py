@@ -28,7 +28,7 @@ def cargar(p):
 java = {p: open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(RAIZ, 'feria', 'src', 'main', 'java', '**', '*.java'), recursive=True)}
 todo = '\n'.join(java.values())
 de = lambda n: next(t for p, t in java.items() if p.endswith(n))
-bloques = set(re.findall(r'(?:block|peluche)\("([a-z0-9_]+)"', de('FeriaBlocks.java')))
+bloques = set(re.findall(r'(?:block|peluche|pista|copa)\("([a-z0-9_]+)"', de('FeriaBlocks.java')))
 especies = set()
 objetos = set(re.findall(r'item\("([a-z0-9_]+)"', de('FeriaItems.java'))) | {h + '_spawn_egg' for h in re.findall(r'huevo\("([a-z0-9_]+)"', de('FeriaItems.java'))} | set(re.findall(r'jeringa\("([a-z0-9_]+)"', de('FeriaItems.java')))
 registros = set(re.findall(r'(?:TERRENOS|RASGOS|ESTRUCTURAS|COMPONENTES)\.register(?:ComponentType)?\("([a-z0-9_]+)"', de('FeriaRegistro.java')))
@@ -88,7 +88,7 @@ def modelo(ref, donde):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {n: 8 for n in ('estacion_montana', 'noria', 'cabina_choque', 'taquilla', 'puesto_algodon', 'martillo_feria')} | {'poste_luces': 2} | {'peluche_' + n: 4 for n in ('creeper', 'vaca', 'dino', 'pato')}
+ESTADOS = {n: 8 for n in ('estacion_montana', 'noria', 'cabina_choque', 'taquilla', 'puesto_algodon', 'martillo_feria', 'torre_meta', 'taller_carreras')} | {n: 4 for n in ('valla_anuncios', 'copa_oro', 'copa_plata', 'copa_bronce')} | {'poste_luces': 2} | {'peluche_' + n: 4 for n in ('creeper', 'vaca', 'dino', 'pato')}
 SIN_BOTIN = set()
 for n in sorted(bloques):
     v = cargar(os.path.join(A, 'blockstates', n + '.json')).get('variants', {})

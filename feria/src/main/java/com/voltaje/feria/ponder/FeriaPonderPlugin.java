@@ -25,5 +25,7 @@ public class FeriaPonderPlugin implements PonderPlugin {
         h.forComponents(FeriaBlocks.NORIA).addStoryBoard("noria", FeriaPonderScenes::noria);
         h.forComponents(FeriaBlocks.CHOQUE, FeriaBlocks.PISTA, FeriaItems.AUTO).addStoryBoard("choque", FeriaPonderScenes::choque);
         h.forComponents(FeriaBlocks.TAQUILLA, FeriaBlocks.ALGODON, FeriaBlocks.MARTILLO, FeriaBlocks.POSTE, FeriaItems.ALGODON, FeriaItems.GLOBO).addStoryBoard("parque", FeriaPonderScenes::parque);
+        h.forComponents(FeriaBlocks.META, FeriaBlocks.ASFALTO, FeriaBlocks.PIANO, FeriaBlocks.LINEA_META, FeriaBlocks.PARRILLA, FeriaItems.BOLIDO).addStoryBoard("circuito", FeriaPonderScenes::circuito).addStoryBoard("carrera", FeriaPonderScenes::carrera);
+        h.forComponents(FeriaBlocks.TALLER).addStoryBoard("taller", FeriaPonderScenes::taller);
     }
 }

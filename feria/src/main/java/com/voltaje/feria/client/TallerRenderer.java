@@ -66,13 +66,15 @@ public class TallerRenderer extends SafeBlockEntityRenderer<TallerBlockEntity> {
         ms.translate(h.x, h.y, h.z);
         ms.mulPose(Axis.YP.rotation((float) Math.atan2(dx, dz)));
         FeriaPartials.poner(FeriaPartials.TALLER_HOMBRO, ms, b, luz);
-        // los tramos van dibujados hacia +z
+        // los tramos van dibujados con el centro en el origen, a lo largo de z
         ms.mulPose(Axis.XP.rotation((float) -(sube + codo)));
+        ms.translate(0, 0, L1 / 2);
         FeriaPartials.poner(FeriaPartials.TALLER_BRAZO, ms, b, luz);
-        ms.translate(0, 0, L1);
+        ms.translate(0, 0, L1 / 2);
         ms.mulPose(Axis.XP.rotation((float) (Math.PI - dentro)));
+        ms.translate(0, 0, L2 / 2);
         FeriaPartials.poner(FeriaPartials.TALLER_ANTEBRAZO, ms, b, luz);
-        ms.translate(0, 0, L2);
+        ms.translate(0, 0, L2 / 2);
         ms.mulPose(Axis.ZP.rotationDegrees(gira));
         FeriaPartials.poner(FeriaPartials.TALLER_PINZA, ms, b, luz);
         if (f > 0.9f) {
