@@ -13,7 +13,7 @@ execute if score cr prueba matches 21.. run say OK el triceratops va a comer al 
 execute unless score cr prueba matches 21.. run say FALLO el triceratops va a comer al comedero
 execute unless entity @e[tag=vaca] run say OK el raptor caza la vaca
 execute if entity @e[tag=vaca] run say FALLO el raptor caza la vaca
-execute if block 3 -58 24 voltaje_jurasico:hoja_puerta[abierta=false] run say OK la puerta tiene sus hojas, cerradas
-execute unless block 3 -58 24 voltaje_jurasico:hoja_puerta[abierta=false] run say FALLO la puerta tiene sus hojas, cerradas
+execute if block 3 -58 24 voltaje_jurasico:hoja_puerta[open=false] run say OK la puerta tiene sus hojas, cerradas
+execute unless block 3 -58 24 voltaje_jurasico:hoja_puerta[open=false] run say FALLO la puerta tiene sus hojas, cerradas
 setblock 0 -60 25 redstone_block
 setblock 0 -60 23 redstone_block

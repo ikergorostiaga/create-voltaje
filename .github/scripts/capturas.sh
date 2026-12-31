@@ -91,6 +91,7 @@ case $PARTE in
   jura_dinos) PRIMERA=479; LISTA="$(seq 479 488)" ;;
   jura_parque) PRIMERA=490; LISTA="$(seq 490 499)" ;;
   ponder_jurasico) PRIMERA=500; LISTA=500 ;;
+  jura_montar) PRIMERA=501; LISTA="$(seq 501 511)" ;;
   *) PRIMERA=41; LISTA="$(seq 41 62)" ;;
 esac
 sed -i "s/escena:e1 /escena:e$PRIMERA /" $RUN/world/datapacks/$ESCENA/data/escena/function/tick.mcfunction

@@ -608,6 +608,12 @@ public class DinoEntity extends TamableAnimal implements PlayerRideableJumping, 
 
     // ------------------------------------------------------------------ cuidarlo y montarlo
 
+    /** Por su identidad, no buscándolo en el mundo: así también vale para el jugador de mentira de un Deployer. */
+    @Override
+    public boolean isOwnedBy(net.minecraft.world.entity.LivingEntity e) {
+        return e != null && e.getUUID().equals(getOwnerUUID());
+    }
+
     @Override
     public InteractionResult mobInteract(Player p, InteractionHand mano) {
         ItemStack s = p.getItemInHand(mano);

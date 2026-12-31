@@ -31,6 +31,12 @@ public final class DinoCliente {
         return p != null && p.getVehicle() instanceof DinoEntity d && d.getControllingPassenger() == p ? d : null;
     }
 
+    /** Si va montado en él quien mira, y con sus propios ojos: entonces lleva la cabeza baja para que no le tape la vista. */
+    static boolean conSusOjos(DinoEntity d) {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.player != null && mc.player.getVehicle() == d && mc.getCameraEntity() == mc.player && mc.options.getCameraType().isFirstPerson() && !(mc.screen instanceof PantallaDino);
+    }
+
     @SubscribeEvent
     public static void teclas(ClientTickEvent.Pre event) {
         if (espera > 0)

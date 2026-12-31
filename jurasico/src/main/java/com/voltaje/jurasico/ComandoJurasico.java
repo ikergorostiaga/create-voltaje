@@ -79,8 +79,11 @@ public final class ComandoJurasico {
     }
 
     private static int decir(CommandContext<CommandSourceStack> c, List<String> fallos) {
-        for (String f : fallos)
+        for (String f : fallos) {
             c.getSource().sendFailure(Component.literal(f));
+            // desde una función no se ve la respuesta: que quede en el log
+            com.mojang.logging.LogUtils.getLogger().warn("Jurásico: {}", f);
+        }
         c.getSource().sendSuccess(() -> Component.literal(fallos.isEmpty() ? "Jurásico: todo bien" : "Jurásico: " + fallos.size() + " fallos"), false);
         return fallos.size();
     }

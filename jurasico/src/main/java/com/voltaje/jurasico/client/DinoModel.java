@@ -140,6 +140,40 @@ public class DinoModel extends EntityModel<DinoEntity> {
             gira(golaI, 0, -1.25f * (1 - abre), 0);
         }
         gesto(e, t);
+        if (DinoCliente.conSusOjos(e))
+            agachar();
+    }
+
+    /** Lo que baja el cuello y lo que levanta luego la cabeza para que su frente quede unos 20 grados por debajo de los ojos del jinete. */
+    private void agachar() {
+        float baja = 0, sube = 0;
+        switch (especie) {
+            case TREX -> {
+                baja = 1.15f;
+                sube = 0.65f;
+            }
+            case RAPTOR -> baja = 0.2f;
+            case DILOFOSAURIO -> {
+                baja = 1.15f;
+                sube = 0.5f;
+            }
+            case TRICERATOPS -> {
+                baja = 1;
+                sube = 0.2f;
+            }
+            case BRAQUIOSAURIO -> {
+                // el cuello, tendido hacia delante
+                baja = 1.5f;
+                sube = 0.8f;
+                gira(cuello.get(1), 0.15f, 0, 0);
+            }
+            case MOSASAURIO -> baja = 0.25f;
+            default -> {
+            }
+        }
+        if (baja != 0 && !cuello.isEmpty())
+            gira(cuello.get(0), baja, 0, 0);
+        cabeza.xRot -= sube;
     }
 
     private void andar(float f, float cuanto, float aire) {

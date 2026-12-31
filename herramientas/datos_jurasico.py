@@ -242,7 +242,8 @@ for sid, titulo_es, cuerpo in escenas:
     assert len(textos_es) == len(textos_en), (sid, len(textos_es), len(textos_en))
     NOMBRES[f'{MOD}.ponder.{sid}.header'] = (titulo_es, titulo_en)
     for i, par in enumerate(zip(textos_es, textos_en)):
-        NOMBRES[f'{MOD}.ponder.{sid}.text_{i + 1}'] = par
+        # Ponder pasa sus textos por String.format: un % suelto da "Format error"
+        NOMBRES[f'{MOD}.ponder.{sid}.text_{i + 1}'] = tuple(x.replace('%', '%%') for x in par)
 
 for idx, archivo in ((0, 'es_es.json'), (1, 'en_us.json')):
     with open(os.path.join(LANG, archivo), 'w', encoding='utf-8') as f:

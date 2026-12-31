@@ -123,10 +123,10 @@ public class JurasicoPonderScenes {
             be.demo(2, HuevoItem.de(Especie.RAPTOR, 2), 0.95f);
         });
         texto(scene, "La Incubadora calienta hasta tres huevos a la vez. A los cuatro minutos, nacen", util.vector().topOf(inc).add(0, 1, 0), true);
-        particulas(scene, util.vector().centerOf(3, 1, 2), ParticleTypes.HEART, 0.4f, 20);
+        particulas(scene, util.vector().centerOf(1, 1, 3), ParticleTypes.HEART, 0.4f, 20);
         scene.world().modifyBlockEntity(inc, IncubadoraBlockEntity.class, be -> be.demo(2, ItemStack.EMPTY, 0));
-        dino(scene, Especie.RAPTOR, util.vector().topOf(3, 0, 2), 160, d -> d.ponerCrecido(5));
-        texto(scene, "La cría es tuya. Dale de comer, y crecerá", util.vector().centerOf(3, 1, 2), true);
+        dino(scene, Especie.RAPTOR, util.vector().topOf(1, 0, 3), 150, d -> d.ponerCrecido(12));
+        texto(scene, "La cría es tuya. Dale de comer, y crecerá", util.vector().centerOf(1, 1, 3), true);
         scene.markAsFinished();
     }
 
@@ -154,7 +154,7 @@ public class JurasicoPonderScenes {
         cambiar(scene, d, x -> x.handleEntityEvent(DinoEntity.ESPECIAL));
         particulas(scene, util.vector().centerOf(5, 3, 2), ParticleTypes.ELECTRIC_SPARK, 8, 10);
         scene.world().setBlocks(cables, Blocks.AIR.defaultBlockState(), true);
-        scene.idle(30);
+        scene.idle(70);
         clic(scene, util.vector().centerOf(1, 3, 2), new ItemStack(Items.CHAIN));
         scene.world().restoreBlocks(valla);
         texto(scene, "Para arreglar un tramo roto, clic derecho en el poste con cable de cobre o una cadena", util.vector().centerOf(1, 3, 2), true);
