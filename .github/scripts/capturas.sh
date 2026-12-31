@@ -4,7 +4,7 @@ set -u
 # base = lo de siempre; nuevas = lo de la última versión; ponder = sus escenas de Ponder; tanque = solo el tanque, de cerca. Cada una en su propio juego, a la vez
 PARTE=${PARTE:-nuevas}
 # las del espacio van en el juego con los tres mods, con sus escenas aparte
-case $PARTE in carreras_*|ponder_carreras) MODULO=feria; ESCENA=escena-carreras; LEJOS=12 ;; feria_*|ponder_feria) MODULO=feria; ESCENA=escena-feria; LEJOS=12 ;; infec_*|ponder_infeccion) MODULO=infeccion; ESCENA=escena-infeccion; LEJOS=10 ;; centro_*|ponder_centro) MODULO=planeta; ESCENA=escena-centro; LEJOS=12 ;; planeta_*|ponder_planeta) MODULO=planeta; ESCENA=escena-planeta; LEJOS=12 ;; venus_*|ponder_venus) MODULO=espacio; ESCENA=escena-venus; LEJOS=12 ;; ciber_*|ponder_ciber) MODULO=cromo; ESCENA=escena-ciber; LEJOS=10 ;; ciudad_*|ponder_ciudad) MODULO=cromo; ESCENA=escena-ciudad; LEJOS=9 ;; jura_*|ponder_jurasico) MODULO=jurasico; ESCENA=escena-jurasico; LEJOS=9 ;; mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|recoger|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|nave_abajo|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
+case $PARTE in cocina_*|ponder_cocina) MODULO=cocina; ESCENA=escena-cocina; LEJOS=10 ;; carreras_*|ponder_carreras) MODULO=feria; ESCENA=escena-carreras; LEJOS=12 ;; feria_*|ponder_feria) MODULO=feria; ESCENA=escena-feria; LEJOS=12 ;; infec_*|ponder_infeccion) MODULO=infeccion; ESCENA=escena-infeccion; LEJOS=10 ;; centro_*|ponder_centro) MODULO=planeta; ESCENA=escena-centro; LEJOS=12 ;; planeta_*|ponder_planeta) MODULO=planeta; ESCENA=escena-planeta; LEJOS=12 ;; venus_*|ponder_venus) MODULO=espacio; ESCENA=escena-venus; LEJOS=12 ;; ciber_*|ponder_ciber) MODULO=cromo; ESCENA=escena-ciber; LEJOS=10 ;; ciudad_*|ponder_ciudad) MODULO=cromo; ESCENA=escena-ciudad; LEJOS=9 ;; jura_*|ponder_jurasico) MODULO=jurasico; ESCENA=escena-jurasico; LEJOS=9 ;; mar|piratas) MODULO=defensa; ESCENA=escena-mar; LEJOS=9 ;; guerra|ponder6) MODULO=defensa; ESCENA=escena-guerra; LEJOS=8 ;; cromo|ponder_cromo) MODULO=cromo; ESCENA=escena-cromo; LEJOS=6 ;; cromo_armas|cromo_cabeza|ponder_cromo2) MODULO=cromo; ESCENA=escena-cromo2; LEJOS=6 ;; cromo_sitios|cromo_calle|cromo_moto|moto_camara|recoger|ponder_cromo3) MODULO=cromo; ESCENA=escena-cromo3; LEJOS=8 ;; luna|cohete|aparatos|sala|ponder_espacio|rover|base3|ponder_base3|marte|viaje|ponder_marte|orbita|selenitas|ponder_orbita) MODULO=espacio; ESCENA=escena-espacio; LEJOS=10 ;; v22|ponder22) MODULO=espacio; ESCENA=escena-defensa; LEJOS=6 ;; europa|batiscafo|ponder_europa) MODULO=espacio; ESCENA=escena-europa; LEJOS=10 ;; cinturon|nave_abajo|terraformador|portal|ponder_cinturon) MODULO=espacio; ESCENA=escena-cinturon; LEJOS=10 ;; central|argos|genetica|ponder23) MODULO=espacio; ESCENA=escena-v23; LEJOS=10 ;; *) MODULO=defensa; ESCENA=escena-defensa; LEJOS=6 ;; esac
 RUN=$MODULO/run
 mkdir -p $RUN/world/datapacks capturas
 echo "eula=true" > $RUN/eula.txt
@@ -131,6 +131,12 @@ case $PARTE in
   carreras_correr) PRIMERA=702; LISTA="702 703" ;;
   carreras_cosas) PRIMERA=705; LISTA="705 706 708" ;;
   ponder_carreras) PRIMERA=710; LISTA=710 ;;
+  # la cocina: el restaurante, los robots y el crítico; cocinar a mano y las pantallas; los platos y lo que hacen; los objetos; y sus escenas de Ponder
+  cocina_sala) PRIMERA=711; LISTA="$(seq 711 714)" ;;
+  cocina_manos) PRIMERA=717; LISTA="$(seq 717 721)" ;;
+  cocina_platos) PRIMERA=724; LISTA="$(seq 724 730)" ;;
+  cocina_cosas) PRIMERA=732; LISTA=732 ;;
+  ponder_cocina) PRIMERA=734; LISTA=734 ;;
   # el ciberespacio: el sillón y los objetos; un servidor por dentro; las escenas de Ponder; y una partida entera con un jugador de verdad
   ciber_sillon) PRIMERA=558; LISTA="$(seq 558 561)" ;;
   ciber_vistas) PRIMERA=562; LISTA="$(seq 562 571)" ;;
@@ -455,6 +461,48 @@ for n in $LISTA; do
       inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
       for t in $(seq -w 1 34); do sleep 1.3; foto "710_ponder${k}_$t"; done
       [ $k = 1 ] || { xdotool key d; for t in $(seq -w 35 68); do sleep 1.3; foto "710_ponder${k}_$t"; done; }
+    done
+  elif [ $n -eq 711 ]; then
+    rafaga 17 0.9
+  elif [ $n -eq 712 ]; then
+    rafaga 12 0.9
+  elif [ $n -eq 713 ]; then
+    rafaga 46 1
+  elif [ $n -eq 714 ]; then
+    rafaga 44 1
+  elif [ $n -eq 717 ]; then
+    # el tomate a la tabla y el cuchillo; luego, la hamburguesa ingrediente a ingrediente, y el plato
+    foto "$N"; xdotool key 2; sleep 0.4; xdotool click 3; sleep 0.8; foto "${N}b"; xdotool key 1; sleep 0.5; for q in 1 2 3 4 5 6; do xdotool click 3; sleep 0.45; foto "${N}_$q"; done
+    for q in 3 4 5 6 7; do xdotool key $q; sleep 0.4; xdotool click 3; sleep 0.7; foto "${N}m$q"; done; xdotool key 8; sleep 0.4; xdotool click 3; sleep 0.7; foto "${N}c"
+  elif [ $n -eq 718 ]; then
+    for q in 1 2 3 4; do xdotool key $q; sleep 0.4; xdotool click 3; sleep 0.7; foto "${N}m$q"; done; xdotool key 5; rafaga 11 1; xdotool click 3; sleep 0.8; foto "${N}b"
+  elif [ $n -eq 719 ]; then
+    foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; cerrar
+  elif [ $n -eq 720 ]; then
+    xdotool click 3; sleep 1.5; foto "$N"; cerrar
+  elif [ $n -eq 721 ]; then
+    xdotool key 1; xdotool click 3; sleep 1.5; foto "$N"; for p in "480 200" "560 200" "480 260" "560 330"; do xdotool mousemove $p; sleep 0.3; xdotool click 1; sleep 0.8; foto "${N}_${p/ /_}"; done
+    # abajo a la izquierda está Fijar: se prueba en unos cuantos sitios
+    for y in 480 500 520 540; do xdotool mousemove 480 $y click 1; sleep 0.5; foto "${N}f$y"; done; cerrar; sleep 0.8; foto "${N}b"
+  elif [ $n -eq 724 ]; then
+    rafaga 17 0.8
+  elif [ $n -eq 725 ] || [ $n -eq 726 ]; then
+    foto "$N"; xdotool key F5; sleep 0.6; foto "${N}b"; xdotool key F5; sleep 0.6; foto "${N}c"; xdotool keydown s; sleep 0.8; xdotool keyup s; foto "${N}d"; xdotool key F5; sleep 0.4; xdotool keydown space; sleep 0.2; xdotool keyup space; rafaga 7 0.3
+  elif [ $n -eq 727 ]; then
+    xdotool keydown shift; rafaga 6 0.6; xdotool key F5; sleep 0.4; xdotool key F5; sleep 0.4; rafaga2 5 0.6; xdotool key F5; xdotool keyup shift
+  elif [ $n -eq 728 ]; then
+    xdotool key F5; sleep 0.4; xdotool key space; sleep 0.12; xdotool key space; sleep 0.2; xdotool keydown space; sleep 1.2; xdotool keyup space; xdotool keydown w; rafaga 6 0.5; xdotool keyup w; xdotool key F5; sleep 0.4; rafaga2 4 0.5; xdotool key F5
+  elif [ $n -eq 729 ]; then
+    foto "$N"; for q in 1 2 3; do xdotool click 1; for z in a b c d e; do sleep 0.12; foto "${N}_$q$z"; done; sleep 0.8; done
+  elif [ $n -eq 730 ]; then
+    foto "$N"; sleep 2; foto "${N}b"
+  elif [ $n -eq 732 ]; then
+    xdotool key 1; for q in 1 2 3 4 5 6 7 8 9; do xdotool key $q; sleep 0.7; foto "${N}m$q"; done; xdotool key 2; xdotool key F5; sleep 0.6; xdotool key F5; sleep 0.8; foto "${N}p"; xdotool key F5
+    inventario; for k in 0 1 5; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
+  elif [ $n -eq 734 ]; then
+    for k in 0 1 2 3; do
+      inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
+      for t in $(seq -w 1 38); do sleep 1.4; foto "734_ponder${k}_$t"; done
     done
   elif [ $n -ge 624 ] && [ $n -le 630 ]; then
     foto "$N"; sleep 4; foto "${N}b"
