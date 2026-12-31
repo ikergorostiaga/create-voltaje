@@ -71,7 +71,7 @@ public class SetaFeature extends Feature<NoneFeatureConfiguration> {
         if (l.isOutsideBuildHeight(p) || !l.ensureCanWrite(p))
             return;
         BlockState hay = l.getBlockState(p);
-        if (hay.isAir() || encima && !hay.is(net.minecraft.world.level.block.Blocks.BEDROCK) || hay.canBeReplaced() && hay.getFluidState().isEmpty())
+        if (hay.isAir() || encima && !hay.is(net.minecraft.world.level.block.Blocks.BEDROCK) && !hay.is(PlanetaBlocks.CAPULLO.get()) || hay.canBeReplaced() && hay.getFluidState().isEmpty())
             l.setBlock(p, st, 2);
     }
 

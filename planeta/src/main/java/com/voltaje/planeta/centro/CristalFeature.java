@@ -101,7 +101,7 @@ public class CristalFeature extends Feature<NoneFeatureConfiguration> {
             if (lejos > ancho || l.isOutsideBuildHeight(q) || !l.ensureCanWrite(q))
                 continue;
             BlockState hay = l.getBlockState(q);
-            if (hay.isAir() || t < 1 && !hay.is(net.minecraft.world.level.block.Blocks.BEDROCK))
+            if (hay.isAir() || t < 1 && !hay.is(net.minecraft.world.level.block.Blocks.BEDROCK) && !hay.is(PlanetaBlocks.CAPULLO.get()))
                 l.setBlock(q, st, 2);
         }
     }
