@@ -264,7 +264,7 @@ public class PantallaTelefono extends Screen {
     // ------------------------------------------------------------------ pulsar
 
     private void clic() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.6f, 0.4f));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.6f, 0.4f));
     }
 
     @Override
