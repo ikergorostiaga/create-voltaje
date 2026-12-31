@@ -243,9 +243,10 @@ final class PruebaFeria {
         }
         peluche |= l.getEntitiesOfClass(ItemEntity.class, new AABB(MARTILLO).inflate(4)).stream().anyMatch(i -> i.getItem().getDescriptionId().contains("peluche"));
         // las demás pruebas limpian el mundo de bichos sin esta marca
-        for (Entity x : l.getEntitiesOfClass(Entity.class, new AABB(MONTANA).inflate(130), x -> x instanceof VagonEntity || x instanceof CabinaEntity || x instanceof VisitanteEntity))
+        for (Entity x : l.getEntitiesOfClass(Entity.class, new AABB(MONTANA).inflate(130), x -> x instanceof VagonEntity || x instanceof CabinaEntity || x instanceof VisitanteEntity)) {
             x.addTag("luna");
             x.addTag("feria");
+        }
         NoriaBlockEntity n = en(l, NORIA, NoriaBlockEntity.class);
         if (n != null && !enNoria.isPassenger() && altoNoria == 0)
             n.subir(enNoria);
