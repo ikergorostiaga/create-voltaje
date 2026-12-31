@@ -1,2 +1,2 @@
 say ESCENA 524
-schedule function escena:e524b 3s
+schedule function escena:e524b 7s

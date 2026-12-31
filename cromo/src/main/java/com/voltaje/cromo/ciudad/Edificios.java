@@ -76,6 +76,21 @@ final class Edificios {
         p.caja(x, S - 7, z, x + MANZANA - 1, S - 1, z + MANZANA - 1, Blocks.STONE.defaultBlockState());
         calle(p, plano, m, x, z);
         p.caja(a, S, b, a + SOLAR - 1, S, b + SOLAR - 1, CiudadBlocks.ACERA.getDefaultState());
+        solar(p, plano, m, a, b);
+        // los rótulos y los toldos de las fachadas del sur y del este salen a la calle de la manzana siguiente
+        if (Math.floorMod(chunk.x, 3) == 0) {
+            Manzana o = plano.manzana(m.i() - 1, m.j());
+            solar(p, plano, o, o.sx(), o.sz());
+        }
+        if (Math.floorMod(chunk.z, 3) == 0) {
+            Manzana n = plano.manzana(m.i(), m.j() - 1);
+            solar(p, plano, n, n.sx(), n.sz());
+        }
+        if (plano.pasarela(m.i(), m.j()))
+            pasarela(p, m, x, b);
+    }
+
+    private static void solar(Pintor p, Plano plano, Manzana m, int a, int b) {
         switch (m.solar()) {
             case TORRE -> torre(p, plano, m, a, b);
             case SEDE -> sede(p, m, a, b);
@@ -95,8 +110,6 @@ final class Edificios {
             case MERCADO -> mercado(p, m, a, b);
             case APARCAMIENTO -> aparcamiento(p, m, a, b);
         }
-        if (plano.pasarela(m.i(), m.j()))
-            pasarela(p, m, x, b);
     }
 
     /** La calle del oeste y la del norte: acera, calzada, acera; con farolas, rejillas que echan vapor y pasos de cebra. */
@@ -623,7 +636,6 @@ final class Edificios {
             }
         // el mostrador y, detrás, la pared con la puerta a la cámara
         p.caja(a + 13, S + 1, b + 14, a + 20, S + 1, b + 14, marmol);
-        p.caja(a + 13, S + 2, b + 14, a + 20, S + 2, b + 14, losa(Blocks.POLISHED_BLACKSTONE_SLAB, false));
         anuncio(p, a + 17, S + 2, b + 23, Direction.NORTH, 11, 8, 4, false);
         p.caja(a + 1, S + 1, b + 24, x1 - 1, S + BAJO - 1, b + 24, negro);
         p.caja(a + 5, S + 1, b + 24, a + 6, S + 3, b + 24, AIRE);

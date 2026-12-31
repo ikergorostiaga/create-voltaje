@@ -67,10 +67,27 @@ final class Tiendas {
     static void poner(Pintor p, Manzana m, int n, Pintor.Marco f) {
         Local que = m.local(n);
         BlockState muro = switch (que) {
-            case FIDEOS, BAR_NEON, RECREATIVOS -> Blocks.BLACK_CONCRETE.defaultBlockState();
-            case CLINICA, CONCESIONARIO, TIENDA -> Blocks.WHITE_CONCRETE.defaultBlockState();
+            case FIDEOS -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
+            case BAR_NEON -> Blocks.PURPLE_CONCRETE.defaultBlockState();
+            case RECREATIVOS -> Blocks.BLUE_CONCRETE.defaultBlockState();
+            case CLINICA, TIENDA -> Blocks.WHITE_CONCRETE.defaultBlockState();
+            case CONCESIONARIO -> Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
             case BAR_OXIDO, EMPENOS -> CiudadBlocks.CHAPA.getDefaultState();
             default -> CiudadBlocks.PANEL.getDefaultState();
+        }, zocalo = switch (que) {
+            case FIDEOS -> Blocks.CRIMSON_PLANKS.defaultBlockState();
+            case BAR_NEON -> Blocks.PURPUR_BLOCK.defaultBlockState();
+            case RECREATIVOS -> Blocks.BLACK_CONCRETE.defaultBlockState();
+            case CLINICA -> Blocks.LIGHT_BLUE_CONCRETE.defaultBlockState();
+            case TIENDA -> Blocks.LIME_CONCRETE.defaultBlockState();
+            case BAR_OXIDO -> Blocks.CUT_COPPER.defaultBlockState();
+            case EMPENOS -> Blocks.SPRUCE_PLANKS.defaultBlockState();
+            default -> Blocks.POLISHED_DEEPSLATE.defaultBlockState();
+        }, poste = switch (que) {
+            case FIDEOS -> Blocks.STRIPPED_CRIMSON_STEM.defaultBlockState();
+            case BAR_OXIDO, EMPENOS -> Blocks.EXPOSED_CUT_COPPER.defaultBlockState();
+            case CLINICA, TIENDA -> Blocks.QUARTZ_PILLAR.defaultBlockState();
+            default -> Blocks.POLISHED_BLACKSTONE.defaultBlockState();
         }, suelo = switch (que) {
             case FIDEOS, BAR_OXIDO, EMPENOS -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
             case BAR_NEON, RECREATIVOS -> Blocks.BLACK_GLAZED_TERRACOTTA.defaultBlockState();
@@ -95,6 +112,18 @@ final class Tiendas {
         f.caja(1, 6, 1, 10, 6, 9, muro);
         for (int u : new int[] { 3, 8 })
             f.caja(u, 6, 3, u, 6, 7, Edificios.luz(que == Local.BAR_NEON || que == Local.RECREATIVOS ? color + (u == 3 ? 0 : 1) : 7));
+        // el zócalo, los postes y una tira de neón arriba, a los dos lados
+        for (int u : new int[] { 0, 11 }) {
+            f.caja(u, 1, 1, u, 1, 9, zocalo);
+            f.caja(u, 5, 1, u, 5, 9, Edificios.luz(color));
+            for (int v = 1; v <= 9; v += 4)
+                f.caja(u, 1, v, u, 5, v, poste);
+        }
+        f.caja(1, 1, 10, 10, 1, 10, zocalo);
+        // y un anuncio en cada pared
+        if (que != Local.EMPENOS)
+            cartel(f, 1, 6, Direction.EAST, 6 + m.azar(110 + n, 6));
+        cartel(f, 10, 3, Direction.WEST, 6 + m.azar(120 + n, 6));
         // el escaparate y la puerta
         BlockState vidrio = (que == Local.BAR_NEON || que == Local.RECREATIVOS ? Blocks.PURPLE_STAINED_GLASS : Blocks.GLASS).defaultBlockState();
         f.caja(1, 2, 0, 3, 4, 0, vidrio);
@@ -124,14 +153,22 @@ final class Tiendas {
         }
     }
 
-    /** Un mostrador de lado a lado, con hueco para pasar por la derecha. */
-    private static void mostrador(Pintor.Marco f, int v, Block abajo, Block arriba) {
-        f.caja(1, 1, v, 8, 1, v, abajo.defaultBlockState());
-        f.caja(1, 2, v, 8, 2, v, Edificios.losa(arriba, false));
+    private static void cartel(Pintor.Marco f, int u, int v, Direction mira, int cual) {
+        CompoundTag t = new CompoundTag();
+        t.putString("id", "voltaje_cromo:anuncio");
+        t.putInt("Cual", cual);
+        t.putInt("Ancho", 4);
+        t.putInt("Alto", 2);
+        f.b(u, 3, v, CiudadBlocks.ANUNCIO.getDefaultState().setValue(HorizontalDirectionalBlock.FACING, mira).setValue(AnuncioBlock.SUELO, false), t);
+    }
+
+    /** Un mostrador de lado a lado, con hueco para pasar por la derecha. De un bloque de alto, para que se vea a quien atiende. */
+    private static void mostrador(Pintor.Marco f, int v, Block de) {
+        f.caja(1, 1, v, 8, 1, v, de.defaultBlockState());
     }
 
     private static void fideos(Manzana m, Pintor.Marco f) {
-        mostrador(f, 5, Blocks.CRIMSON_PLANKS, Blocks.CRIMSON_SLAB);
+        mostrador(f, 5, Blocks.CRIMSON_PLANKS);
         for (int u = 2; u <= 8; u += 2)
             f.b(u, 1, 4, escalon(Blocks.DARK_OAK_STAIRS, Direction.NORTH));
         for (int u = 1; u <= 4; u++)
@@ -140,10 +177,8 @@ final class Tiendas {
         f.b(7, 1, 9, Blocks.BARREL.defaultBlockState(), cofre("fideos"));
         f.b(8, 1, 9, Blocks.BARREL.defaultBlockState());
         f.b(8, 2, 9, Blocks.BARREL.defaultBlockState());
-        f.b(3, 3, 5, Edificios.AIRE);
         for (int u = 2; u <= 8; u += 3)
             f.b(u, 5, 5, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
-        f.b(4, 3, 5, Edificios.AIRE);
         f.b(5, 2, 5, Blocks.CAKE.defaultBlockState());
         for (int v = 1; v <= 3; v += 2) {
             f.b(10, 1, v, escalon(Blocks.DARK_OAK_STAIRS, Direction.EAST));
@@ -154,7 +189,7 @@ final class Tiendas {
     }
 
     private static void armeria(Manzana m, Pintor.Marco f) {
-        mostrador(f, 5, Blocks.IRON_BLOCK, Blocks.POLISHED_BLACKSTONE_SLAB);
+        mostrador(f, 5, Blocks.IRON_BLOCK);
         for (int u = 1; u <= 10; u++) {
             f.b(u, 2, 9, con(Blocks.IRON_BARS.defaultBlockState(), BlockStateProperties.EAST, true));
             f.b(u, 1, 9, u % 3 == 0 ? Blocks.SMITHING_TABLE : u % 3 == 1 ? Blocks.TARGET : Blocks.BARREL);
@@ -168,7 +203,7 @@ final class Tiendas {
     }
 
     private static void electronica(Manzana m, Pintor.Marco f) {
-        mostrador(f, 5, Blocks.CYAN_CONCRETE, Blocks.SMOOTH_QUARTZ_SLAB);
+        mostrador(f, 5, Blocks.CYAN_CONCRETE);
         BlockState tele = con(de("voltaje:tele"), HorizontalDirectionalBlock.FACING, Direction.NORTH);
         for (int u = 1; u <= 10; u++)
             for (int y = 1; y <= 3; y++)
@@ -188,7 +223,6 @@ final class Tiendas {
         int c = neon ? 1 : 5;
         // la barra, en ele
         f.caja(4, 1, 5, 10, 1, 5, tabla.defaultBlockState());
-        f.caja(4, 2, 5, 10, 2, 5, Edificios.losa(losa, false));
         for (int u = 5; u <= 10; u += 2)
             f.b(u, 1, 4, Blocks.IRON_TRAPDOOR);
         for (int u = 4; u <= 10; u++) {
@@ -226,8 +260,8 @@ final class Tiendas {
                 f.b(8, 1, 6, parte(sillon, p, "pies"), t);
                 f.b(8, 1, 7, parte(sillon, p, "cabecera"));
             }
-        mostrador(f, 3, Blocks.SMOOTH_QUARTZ, Blocks.SMOOTH_QUARTZ_SLAB);
-        f.caja(5, 1, 3, 8, 2, 3, Edificios.AIRE);
+        mostrador(f, 3, Blocks.SMOOTH_QUARTZ);
+        f.caja(5, 1, 3, 8, 1, 3, Edificios.AIRE);
         for (int u = 1; u <= 4; u++)
             f.b(u, 1, 9, u == 2 ? Blocks.BREWING_STAND : Blocks.BARREL);
         f.b(5, 1, 9, Blocks.BARREL.defaultBlockState(), cofre("clinica"));
@@ -246,11 +280,11 @@ final class Tiendas {
     }
 
     private static void tienda(Manzana m, Pintor.Marco f) {
-        mostrador(f, 7, Blocks.LIME_CONCRETE, Blocks.SMOOTH_STONE_SLAB);
+        mostrador(f, 7, Blocks.LIME_CONCRETE);
         for (int u : new int[] { 2, 9 })
             for (int v = 2; v <= 5; v++) {
                 f.b(u, 1, v, Blocks.BARREL);
-                f.b(u, 2, v, v % 3 == 0 ? Blocks.MELON : v % 3 == 1 ? Blocks.PUMPKIN : Blocks.HAY_BLOCK);
+                f.b(u, 2, v, new Block[] { Blocks.MELON, Blocks.PUMPKIN, Blocks.DRIED_KELP_BLOCK, Blocks.HONEYCOMB_BLOCK }[(v + u) % 4]);
             }
         f.b(1, 1, 1, CiudadBlocks.BEBIDAS.getDefaultState().setValue(HorizontalDirectionalBlock.FACING, Direction.EAST));
         f.b(10, 1, 1, CiudadBlocks.CAJERO.getDefaultState().setValue(HorizontalDirectionalBlock.FACING, Direction.WEST));
@@ -279,7 +313,7 @@ final class Tiendas {
     }
 
     private static void empenos(Manzana m, Pintor.Marco f) {
-        mostrador(f, 5, Blocks.OAK_PLANKS, Blocks.OAK_SLAB);
+        mostrador(f, 5, Blocks.OAK_PLANKS);
         f.caja(1, 3, 5, 8, 4, 5, con(con(Blocks.IRON_BARS.defaultBlockState(), BlockStateProperties.EAST, true), BlockStateProperties.WEST, true));
         f.caja(4, 3, 5, 5, 4, 5, Edificios.AIRE);
         Block[] trastos = { Blocks.NOTE_BLOCK, Blocks.CHISELED_BOOKSHELF, Blocks.BELL, Blocks.DECORATED_POT, Blocks.GOLD_BLOCK, Blocks.JUKEBOX, Blocks.LODESTONE, Blocks.COPPER_BULB, Blocks.LOOM, Blocks.CARTOGRAPHY_TABLE };

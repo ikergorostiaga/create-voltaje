@@ -497,7 +497,8 @@ public class AerococheEntity extends Entity implements IEnergyStorage {
     @Override
     public void tick() {
         super.tick();
-        if (isControlledByLocalInstance()) {
+        // sin nadie al volante, isControlledByLocalInstance también dice que sí en el servidor
+        if (getControllingPassenger() != null && isControlledByLocalInstance()) {
             pasosLerp = 0;
             conducir();
         } else if (!level().isClientSide) {

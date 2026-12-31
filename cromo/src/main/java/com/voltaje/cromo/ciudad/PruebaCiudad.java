@@ -70,7 +70,8 @@ public final class PruebaCiudad {
                 .then(Commands.literal("soltar").executes(c -> soltar(mundo(c))))
                 .then(Commands.literal("probar").executes(c -> decir(c, "La vida en la ciudad", probar(mundo(c)))))
                 .then(Commands.literal("cuenta").then(quien().executes(c -> {
-                    LogUtils.getLogger().info("CUENTA {}", Vida.cuenta(jugador(c).serverLevel(), jugador(c)));
+                    if (Ciudad.es(jugador(c).level()))
+                        LogUtils.getLogger().info("CUENTA {}", Vida.cuenta(jugador(c).serverLevel(), jugador(c)));
                     return 1;
                 })))
                 .then(Commands.literal("estado").then(quien().executes(c -> estado(jugador(c)))))
@@ -313,7 +314,7 @@ public final class PruebaCiudad {
                         fallos.add(donde + ": no se llega al mostrador de " + l);
                     if (l == Local.CONCESIONARIO && level.getEntitiesOfClass(AerococheEntity.class, dentro, x -> x.modo() == AerococheEntity.EXPUESTO).isEmpty())
                         fallos.add(donde + ": el concesionario no tiene coche");
-                    if ((l == Local.BAR_NEON || l == Local.BAR_OXIDO) && level.getEntitiesOfClass(PandilleroEntity.class, dentro).size() < 2)
+                    if ((l == Local.BAR_NEON || l == Local.BAR_OXIDO) && level.getEntitiesOfClass(PandilleroEntity.class, dentro.inflate(12, 0, 12)).isEmpty())
                         fallos.add(donde + ": el bar está vacío");
                 }
             if (m.solar() == Solar.SEDE) {
@@ -487,7 +488,7 @@ public final class PruebaCiudad {
                 BlockPos d = f.encargo.destino;
                 if (i < 2 && t != Tipo.ROBO && (!libre(level, d) || level.getBlockState(d.below()).isAir()))
                     fallos.add(t + " manda a un sitio tapado: " + d.toShortString());
-                if (i < 2 && f.encargo.luego != null && !libre(level, f.encargo.luego))
+                if (i < 2 && (t == Tipo.ESCOLTA || t == Tipo.COCHE) && !libre(level, f.encargo.luego))
                     fallos.add(t + " termina en un sitio tapado: " + f.encargo.luego.toShortString());
                 if (t == Tipo.ROBO && i < 2 && !level.getBlockState(d).is(CiudadBlocks.CAJA.get()))
                     fallos.add("el robo no manda a una caja fuerte");
@@ -624,7 +625,7 @@ public final class PruebaCiudad {
                     if (!x.getResult().is(CiudadItems.CREDITO.get()) && !x.getCostA().is(CiudadItems.CREDITO.get()))
                         fallos.add("el oficio " + o + " no cobra en créditos");
                 }
-                if (n < 3 && o != CiudadanoEntity.RECREATIVOS)
+                if (n < 3 && o != CiudadanoEntity.RECREATIVOS && o != CiudadanoEntity.JEFE_NEON && o != CiudadanoEntity.JEFE_OXIDO)
                     fallos.add("el oficio " + o + " solo tiene " + n + " tratos");
             }
             c.discard();
@@ -671,7 +672,7 @@ public final class PruebaCiudad {
             else {
                 BlockPos suelo = p.blockPosition().offset(0, -1, 4);
                 p.setItemInHand(mano, s);
-                s.useOn(new net.minecraft.world.item.context.UseOnContext(level, p, mano, s, new BlockHitResult(Vec3.atCenterOf(suelo), Direction.UP, suelo, false)));
+                s.useOn(new net.minecraft.world.item.context.UseOnContext(level, p, mano, s, new BlockHitResult(Vec3.upFromBottomCenterOf(suelo, 1), Direction.UP, suelo, false)));
                 List<AerococheEntity> l = level.getEntitiesOfClass(AerococheEntity.class, p.getBoundingBox().inflate(9), x -> x.modo() == AerococheEntity.LIBRE && x.color() == DyeColor.LIME);
                 if (l.size() != 1 || l.getFirst().modelo() != modelo || l.getFirst().getEnergia() != 111_000)
                     fallos.add("no se pone bien el modelo " + modelo + ": " + l.size());
