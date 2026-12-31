@@ -242,7 +242,7 @@ for n in $LISTA; do
     for t in $(seq -w 1 40); do sleep 1.3; foto "572_ponder1_$t"; done
   elif [ $n -eq 578 ]; then
     # guarda, sale al menú y vuelve a entrar en el mundo a mitad de la partida
-    foto "$N"; xdotool key Escape; sleep 1.5; foto "${N}b"; xdotool mousemove 630 500; sleep 0.3; xdotool mousemove 639 505; sleep 0.4; foto "${N}c"; xdotool click 1; sleep 14; foto "${N}d"
+    foto "$N"; xdotool key Escape; sleep 1.5; foto "${N}b"; xdotool mousemove 630 450; sleep 0.3; xdotool mousemove 637 456; sleep 0.4; foto "${N}c"; xdotool click 1; sleep 14; foto "${N}d"
     xdotool mousemove 630 350; sleep 0.3; xdotool mousemove 639 355 click 1; sleep 4; foto "${N}e"; xdotool mousemove 600 200; sleep 0.3; xdotool mousemove 610 205 click 1; sleep 0.8; foto "${N}f"; xdotool mousemove 480 590; sleep 0.3; xdotool mousemove 490 595 click 1; sleep 5; foto "${N}g"
     esperar 'VUELTA HECHA' 60; foto "${N}h"
   elif [ $n -eq 31 ]; then

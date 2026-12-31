@@ -240,7 +240,7 @@ public final class Sesiones {
             s.intentos.remove(p.getUUID());
             int d = bien ? s.datos : s.datos / 3;
             c.datos += d;
-            p.sendSystemMessage(Component.literal(bien ? "Te llevas " + d + " datos" : "Has perdido casi todo: te quedan " + d + " datos").withStyle(bien ? ChatFormatting.AQUA : ChatFormatting.GOLD));
+            p.sendSystemMessage(Component.literal(s.datos == 0 ? "Sales sin ningún dato" : bien ? "Te llevas " + d + " datos" : "Has perdido casi todo lo robado: te llevas " + d + " datos").withStyle(bien ? ChatFormatting.AQUA : ChatFormatting.GOLD));
             if (bien && s.ganada)
                 premio(p, c, s);
             if (c.datos >= 1000)

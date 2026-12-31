@@ -14,4 +14,5 @@ execute unless score a prueba matches 1 run say FALLO su cuerpo se queda en el s
 execute store result score a prueba run execute in minecraft:overworld run data get block 2 -60 2 Energia
 execute if score a prueba matches 800000..862000 run say OK y el sillón gasta energía
 execute unless score a prueba matches 800000..862000 run say FALLO y el sillón gasta energía
+effect give @a resistance infinite 4 true
 schedule function escena:e574 2s
