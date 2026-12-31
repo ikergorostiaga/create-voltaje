@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "voltaje_planeta:blocks/losa_hormigon_armado",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_planeta:losa_hormigon_armado",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2,
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "voltaje_planeta:losa_hormigon_armado",
+                  "properties": {
+                    "type": "double"
+                  }
+                }
+              ]
+            },
+            {
+              "function": "minecraft:explosion_decay"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

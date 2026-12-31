@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "RCR",
+    "AXA",
+    "ABA"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    }
+  },
+  "result": {
+    "id": "voltaje_planeta:sonda_tornados",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_planeta:estacion",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.aviso.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.aviso.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "activa=false,alerta=false,facing=south": {
+      "model": "voltaje_planeta:block/estacion_alertas"
+    },
+    "activa=false,alerta=false,facing=west": {
+      "model": "voltaje_planeta:block/estacion_alertas",
+      "y": 90
+    },
+    "activa=false,alerta=false,facing=north": {
+      "model": "voltaje_planeta:block/estacion_alertas",
+      "y": 180
+    },
+    "activa=false,alerta=false,facing=east": {
+      "model": "voltaje_planeta:block/estacion_alertas",
+      "y": 270
+    },
+    "activa=false,alerta=true,facing=south": {
+      "model": "voltaje_planeta:block/estacion_alertas_alerta"
+    },
+    "activa=false,alerta=true,facing=west": {
+      "model": "voltaje_planeta:block/estacion_alertas_alerta",
+      "y": 90
+    },
+    "activa=false,alerta=true,facing=north": {
+      "model": "voltaje_planeta:block/estacion_alertas_alerta",
+      "y": 180
+    },
+    "activa=false,alerta=true,facing=east": {
+      "model": "voltaje_planeta:block/estacion_alertas_alerta",
+      "y": 270
+    },
+    "activa=true,alerta=false,facing=south": {
+      "model": "voltaje_planeta:block/estacion_alertas_activa"
+    },
+    "activa=true,alerta=false,facing=west": {
+      "model": "voltaje_planeta:block/estacion_alertas_activa",
+      "y": 90
+    },
+    "activa=true,alerta=false,facing=north": {
+      "model": "voltaje_planeta:block/estacion_alertas_activa",
+      "y": 180
+    },
+    "activa=true,alerta=false,facing=east": {
+      "model": "voltaje_planeta:block/estacion_alertas_activa",
+      "y": 270
+    },
+    "activa=true,alerta=true,facing=south": {
+      "model": "voltaje_planeta:block/estacion_alertas_alerta"
+    },
+    "activa=true,alerta=true,facing=west": {
+      "model": "voltaje_planeta:block/estacion_alertas_alerta",
+      "y": 90
+    },
+    "activa=true,alerta=true,facing=north": {
+      "model": "voltaje_planeta:block/estacion_alertas_alerta",
+      "y": 180
+    },
+    "activa=true,alerta=true,facing=east": {
+      "model": "voltaje_planeta:block/estacion_alertas_alerta",
+      "y": 270
+    }
+  }
+}

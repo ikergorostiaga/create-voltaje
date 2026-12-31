@@ -6,6 +6,7 @@ import com.voltaje.VoltajeBlocks;
 import com.voltaje.planeta.desastre.Costa;
 import com.voltaje.planeta.desastre.Desastre;
 import com.voltaje.planeta.desastre.Desastres;
+import com.voltaje.planeta.desastre.OlaEntity;
 import com.voltaje.planeta.desastre.Proteccion;
 import com.voltaje.planeta.desastre.Terremoto;
 import com.voltaje.planeta.desastre.Tipo;
@@ -40,6 +41,7 @@ final class PruebaPlaneta {
     private static Terremoto temblor;
     private static int maderaAntes, aguaVista, vacaAntes;
     private static double masAlto = -1000;
+    private static boolean hecho, datos;
 
     private PruebaPlaneta() {
     }
@@ -103,6 +105,7 @@ final class PruebaPlaneta {
         Vec3 meta = CAMPO.getCenter();
         Tornado t = new Tornado(4, 140, meta.subtract(46, 0.5, 0), meta, 0);
         t.cerca();
+        t.seco = true;
         d.poner(t);
         // la meseta: piedra maciza con una casa encima
         for (BlockPos p : BlockPos.betweenClosed(MESETA, MESETA.offset(40, 19, 40)))
@@ -125,15 +128,21 @@ final class PruebaPlaneta {
         z.addTag("planetaz");
         caja(l, CAMPO.offset(17, 0, 47), 2, 2, Blocks.GLASS.defaultBlockState(), false);
         TornadoEntity.soltar(l, Vec3.atBottomCenterOf(CAMPO.offset(12, 0, 44)), 0, null);
+        l.getEntitiesOfClass(TornadoEntity.class, new AABB(CAMPO).inflate(60)).forEach(x -> x.addTag("luna"));
         return 1;
     }
 
     /** A los pocos segundos: el aviso, y el agua que llega. */
     static int mirar(ServerLevel l) {
         aguaVista = Math.max(aguaVista, cuenta(l, PlanetaBlocks.AGUA.get(), PLAYA.offset(-20, 0, -20), 60, 6, 45));
-        for (Entity e : l.getEntities((Entity) null, new AABB(CAMPO).inflate(90, 80, 60), e -> e.getTags().contains("planeta")))
-            if (e.getType() == EntityType.COW)
+        for (Entity e : l.getEntities((Entity) null, new AABB(CAMPO).inflate(130, 90, 130), e -> true)) {
+            if (e.getType() == EntityType.COW && e.getTags().contains("planeta"))
                 masAlto = Math.max(masAlto, e.getY());
+            datos |= e instanceof ItemEntity i && i.getItem().is(PlanetaItems.DATOS.get());
+            // otras pruebas hacen limpieza por todo el mundo, y se salvan los que llevan esta marca
+            if (e instanceof TornadoEntity || e instanceof OlaEntity || e instanceof ItemEntity i && i.getItem().is(PlanetaItems.DATOS.get()))
+                e.addTag("luna");
+        }
         BlockPos p = CAMPO.offset(-34, 0, 30);
         if (l.getBlockEntity(p) instanceof EstacionBlockEntity e && !hecho) {
             hecho = true;
@@ -144,17 +153,12 @@ final class PruebaPlaneta {
         return 1;
     }
 
-    private static boolean hecho = false;
-
     static int fin(ServerLevel l) {
         int madera = cuenta(l, Blocks.OAK_PLANKS, CAMPO.offset(-3, 0, -3), 6, 4, 6);
         decir(l, madera < maderaAntes * 0.6, "el tornado se lleva la casa de madera (" + madera + " de " + maderaAntes + " bloques)");
         decir(l, cuenta(l, PlanetaBlocks.HORMIGON.get(), CAMPO.offset(-3, 0, 10), 5, 3, 5) == 6 * 6 + 20 * 3, "y no puede con el hormigón armado");
         decir(l, cuenta(l, Blocks.OAK_PLANKS, CAMPO.offset(-3, 0, -24), 5, 3, 5) == 6 * 6 + 20 * 3, "ni con la casa del estabilizador");
         decir(l, masAlto > vacaAntes + 5, "la vaca vuela (" + (int) (masAlto - vacaAntes) + " bloques)");
-        boolean datos = false;
-        for (Entity e : l.getAllEntities())
-            datos |= e instanceof ItemEntity i && i.getItem().is(PlanetaItems.DATOS.get());
         decir(l, datos, "la sonda deja sus datos al tragársela el tornado");
         int hueco = cuenta(l, Blocks.AIR, MESETA, 40, 19, 40), cristal = cuenta(l, PlanetaBlocks.CUMULO.get(), MESETA, 40, 19, 40);
         decir(l, hueco > 250, "el terremoto abre grietas (" + hueco + " huecos)");

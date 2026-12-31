@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "YVL",
+    "AXA",
+    "ABA"
+  ],
+  "key": {
+    "Y": {
+      "item": "minecraft:lightning_rod"
+    },
+    "V": {
+      "item": "minecraft:spyglass"
+    },
+    "L": {
+      "item": "minecraft:redstone_lamp"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    }
+  },
+  "result": {
+    "id": "voltaje_planeta:estacion_alertas",
+    "count": 1
+  }
+}

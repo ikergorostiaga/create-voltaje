@@ -48,3 +48,6 @@ execute in voltaje_espacio:luna run forceload add 928 928 1071 1071
 schedule function prueba:central 14s
 # Venus: el cohete, la ciudad flotante y lo de abajo
 schedule function prueba:venus 13s
+# Planeta: un tornado, un terremoto y un tsunami, lejos de todo lo demás
+forceload add 1072 1072 1279 1263
+schedule function prueba:planeta 15s

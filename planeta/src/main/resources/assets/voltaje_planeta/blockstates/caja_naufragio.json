@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "voltaje_planeta:block/caja_naufragio"
+      },
+      {
+        "model": "voltaje_planeta:block/caja_naufragio",
+        "y": 90
+      },
+      {
+        "model": "voltaje_planeta:block/caja_naufragio",
+        "y": 180
+      },
+      {
+        "model": "voltaje_planeta:block/caja_naufragio",
+        "y": 270
+      }
+    ]
+  }
+}

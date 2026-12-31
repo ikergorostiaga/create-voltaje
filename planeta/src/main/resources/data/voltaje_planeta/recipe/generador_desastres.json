@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CTC",
+    "BDB",
+    "AXA"
+  ],
+  "key": {
+    "C": {
+      "item": "voltaje_planeta:cristal_sismico"
+    },
+    "T": {
+      "item": "voltaje_planeta:datos_tormenta"
+    },
+    "B": {
+      "item": "voltaje:bobina_cobre"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    }
+  },
+  "result": {
+    "id": "voltaje_planeta:generador_desastres",
+    "count": 1
+  }
+}

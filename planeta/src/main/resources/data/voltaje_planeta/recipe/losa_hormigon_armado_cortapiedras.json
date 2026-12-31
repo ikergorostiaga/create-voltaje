@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "voltaje_planeta:hormigon_armado"
+  },
+  "result": {
+    "id": "voltaje_planeta:losa_hormigon_armado",
+    "count": 2
+  }
+}

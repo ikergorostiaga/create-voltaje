@@ -1,0 +1,71 @@
+{
+  "values": [
+    "voltaje_planeta:hormigon_armado",
+    "voltaje_planeta:escaleras_hormigon_armado",
+    "voltaje_planeta:losa_hormigon_armado",
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "minecraft:reinforced_deepslate",
+    "minecraft:end_portal_frame",
+    {
+      "id": "voltaje_defensa:muro_blindado",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:cristal_blindado",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:puerta_blindada",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:trampilla_blindada",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:porton_blindado",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:rejilla_blindada",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:casco_bunker",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:puerta_bunker",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:carcasa_silo",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:compuerta_silo",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:estacion_blindada",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:campo_energia",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:aspillera",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:puente_levadizo",
+      "required": false
+    },
+    {
+      "id": "voltaje_defensa:hoja_puente",
+      "required": false
+    }
+  ]
+}

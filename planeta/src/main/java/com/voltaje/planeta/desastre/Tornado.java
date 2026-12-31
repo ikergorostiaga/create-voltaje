@@ -21,6 +21,8 @@ public class Tornado extends Desastre {
     /** Lo que lleva recorrido: se acaba al hacer el camino entero. */
     private double andado = 0;
     private boolean lluvia = false;
+    /** Sin cambiar el tiempo del mundo: para las pruebas, que comparten el cielo con otras. */
+    public boolean seco = false;
 
     public Tornado(int fuerza, int espera, Vec3 sitio, Vec3 meta, double rumbo) {
         super(Tipo.TORNADO, fuerza, espera, sitio, meta, rumbo);
@@ -48,7 +50,7 @@ public class Tornado extends Desastre {
     }
 
     private void tormenta(ServerLevel l) {
-        if (l.dimensionType().hasSkyLight() && l.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+        if (!seco && l.dimensionType().hasSkyLight() && l.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
             l.setWeatherParameters(0, 6000, true, true);
             lluvia = true;
         }

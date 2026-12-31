@@ -1,0 +1,12 @@
+{
+  "values": [
+    "voltaje_planeta:estacion_alertas",
+    "voltaje_planeta:sismografo",
+    "voltaje_planeta:estabilizador",
+    "voltaje_planeta:generador_desastres",
+    "voltaje_planeta:hormigon_armado",
+    "voltaje_planeta:escaleras_hormigon_armado",
+    "voltaje_planeta:losa_hormigon_armado",
+    "voltaje_planeta:cumulo_sismico"
+  ]
+}

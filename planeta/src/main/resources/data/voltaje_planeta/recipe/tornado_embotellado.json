@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FGF",
+    "GTG",
+    "FGF"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "G": {
+      "item": "minecraft:glass_bottle"
+    },
+    "T": {
+      "item": "voltaje_planeta:datos_tormenta"
+    }
+  },
+  "result": {
+    "id": "voltaje_planeta:tornado_embotellado",
+    "count": 4
+  }
+}

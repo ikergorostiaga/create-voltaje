@@ -1,0 +1,65 @@
+{
+  "tornado": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:tornado",
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.tornado"
+  },
+  "ola": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:ola",
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.ola"
+  },
+  "terremoto": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:terremoto",
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.terremoto"
+  },
+  "crujido": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:crujido",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.crujido"
+  },
+  "alerta": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:alerta",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.alerta"
+  },
+  "estabilizador": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:estabilizador",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.estabilizador"
+  },
+  "generador_desastres": {
+    "sounds": [
+      {
+        "name": "voltaje_planeta:generador_desastres",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_planeta.generador_desastres"
+  }
+}

@@ -1,0 +1,405 @@
+{
+ "orden": 47,
+ "titulo": "La Tierra se enfada",
+ "texto": "Tornados, terremotos y tsunamis. Con una estación los ves venir; con un buen refugio, los cuentas.",
+ "icono": "voltaje_planeta:estacion_alertas",
+ "color": "E8792A",
+ "misiones": [
+  {
+   "id": "estacion",
+   "titulo": "Parte del tiempo",
+   "texto": "Los desastres naturales solo pasan cerca de una estación encendida. En su pantalla decides si los quieres y cada cuánto.",
+   "icono": "voltaje_planeta:estacion_alertas",
+   "x": 0,
+   "y": 0,
+   "requiere": [
+    "voltaje:bateria"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_planeta:estacion_alertas",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:sirena",
+     "cantidad": 2
+    },
+    {
+     "id": "minecraft:bread",
+     "cantidad": 8
+    }
+   ],
+   "xp": 60,
+   "grande": true
+  },
+  {
+   "id": "aviso",
+   "titulo": "Esto no es un simulacro",
+   "texto": "Te dirá qué viene, lo fuerte que es y cuánto tarda. ¿No viene nada? Sube el ritmo en su pantalla.",
+   "icono": "minecraft:bell",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "estacion"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:aviso",
+     "texto": "Recibe el aviso de un desastre"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_carrot",
+     "cantidad": 8
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "refugio",
+   "titulo": "A prueba de todo",
+   "texto": "Hormigón de cualquier color y barrotes de hierro. Ningún desastre puede con él.",
+   "icono": "voltaje_planeta:hormigon_armado",
+   "x": 1.5,
+   "y": -1.5,
+   "requiere": [
+    "estacion"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:hormigon_armado",
+     "cantidad": 48
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:iron_door",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:lantern",
+     "cantidad": 4
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "tornado",
+   "titulo": "Tenemos una vaca",
+   "texto": "Los flojos se llevan los cristales. Los fuertes, la casa. No te quedes mirando a cielo abierto.",
+   "icono": "voltaje_planeta:tornado_embotellado",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "aviso"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:tornado",
+     "texto": "Ve un tornado a menos de setenta bloques"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:feather",
+     "cantidad": 16
+    }
+   ],
+   "xp": 120,
+   "grande": true
+  },
+  {
+   "id": "volar",
+   "titulo": "No estamos en Kansas",
+   "texto": "Subir es fácil. Lo de bajar ya es cosa tuya: lleva un jetpack, o un cubo de agua.",
+   "icono": "minecraft:elytra",
+   "x": 3,
+   "y": 1.5,
+   "requiere": [
+    "tornado"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:volar",
+     "texto": "Sube más de doce bloques dentro de un tornado"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:slime_block",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "sonda",
+   "titulo": "Cazatormentas",
+   "texto": "Mira hacia dónde va, déjala en medio de su camino y corre hacia un lado, nunca hacia atrás.",
+   "icono": "voltaje_planeta:sonda_tornados",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "tornado"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:sonda",
+     "texto": "Mete una Sonda en un tornado"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_planeta:datos_tormenta",
+     "cantidad": 2
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "embotellado",
+   "titulo": "Tormenta en un vaso de agua",
+   "texto": "Uno pequeñito y de tu parte. Persigue monstruos y no rompe nada.",
+   "icono": "voltaje_planeta:tornado_embotellado",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "sonda"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:embotellado",
+     "texto": "Lanza un Tornado embotellado"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_planeta:tornado_embotellado",
+     "cantidad": 4
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "ef5",
+   "titulo": "El dedo de Dios",
+   "texto": "De natural casi nunca salen. Con el Generador, siempre que quieras.",
+   "icono": "minecraft:mace",
+   "x": 6,
+   "y": 1.5,
+   "requiere": [
+    "sonda"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:ef5",
+     "texto": "Ve de cerca un tornado EF5"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 6
+    },
+    {
+     "id": "voltaje_planeta:datos_tormenta",
+     "cantidad": 4
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "sismografo",
+   "titulo": "Buen pulso",
+   "texto": "A 16 bloques o menos de la estación. Sin él, los terremotos avisan muy tarde.",
+   "icono": "voltaje_planeta:sismografo",
+   "x": 3,
+   "y": -1.5,
+   "requiere": [
+    "aviso"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_planeta:sismografo",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:paper",
+     "cantidad": 16
+    },
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 1
+    }
+   ],
+   "xp": 80
+  },
+  {
+   "id": "terremoto",
+   "titulo": "Escala de Richter",
+   "texto": "Sal de casa: lo que mata es el techo. Y mira dónde pisas, que se abre el suelo.",
+   "icono": "minecraft:cracked_stone_bricks",
+   "x": 4.5,
+   "y": -1.5,
+   "requiere": [
+    "sismografo"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:terremoto",
+     "texto": "Sobrevive a un terremoto de magnitud 7 o más"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:scaffolding",
+     "cantidad": 32
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 2
+    }
+   ],
+   "xp": 250,
+   "grande": true
+  },
+  {
+   "id": "cristal",
+   "titulo": "Lo que esconde la tierra",
+   "texto": "Asoman en las paredes de las grietas, y brillan. Baja con cuerda, que son hondas.",
+   "icono": "voltaje_planeta:cristal_sismico",
+   "x": 6,
+   "y": -1.5,
+   "requiere": [
+    "terremoto"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_planeta:cristal_sismico",
+     "cantidad": 4
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 2
+    }
+   ],
+   "xp": 120
+  },
+  {
+   "id": "tsunami",
+   "titulo": "A lo más alto",
+   "texto": "Si vives junto al mar y el agua se va de golpe, corre. Luego vuelve a la orilla: deja cajas.",
+   "icono": "minecraft:water_bucket",
+   "x": 4.5,
+   "y": -3,
+   "requiere": [
+    "terremoto"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:tsunami",
+     "texto": "Sobrevive a un tsunami"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:nautilus_shell",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:oak_boat",
+     "cantidad": 1
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "estabilizador",
+   "titulo": "El ojo del huracán",
+   "texto": "Dentro de su zona no se rompe nada. Mientras aguanta gasta seis veces más: que no le falte batería.",
+   "icono": "voltaje_planeta:estabilizador",
+   "x": 7.5,
+   "y": -1.5,
+   "requiere": [
+    "cristal"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_planeta:estabilizador",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_planeta:estabilizador",
+     "texto": "Aguanta un desastre dentro de su zona"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:bateria_portatil",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_planeta:cristal_sismico",
+     "cantidad": 4
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "generador",
+   "titulo": "¿Qué puede salir mal?",
+   "texto": "Elige el desastre, su fuerza y dónde empieza. Apártate de él. Y de tu casa.",
+   "icono": "voltaje_planeta:generador_desastres",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "embotellado",
+    "cristal"
+   ],
+   "tareas": [
+    {
+     "tipo": "poner",
+     "id": "voltaje_planeta:generador_desastres",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    }
+   ],
+   "xp": 600,
+   "grande": true
+  }
+ ]
+}

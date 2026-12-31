@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje_planeta:estacion_alertas"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "voltaje_planeta:textures/block/hormigon_armado.png"
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

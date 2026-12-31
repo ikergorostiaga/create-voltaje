@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "voltaje_planeta:hormigon_armado"
+    }
+  },
+  "result": {
+    "id": "voltaje_planeta:losa_hormigon_armado",
+    "count": 6
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_planeta:aviso",
+  "display": {
+    "icon": {
+      "id": "minecraft:water_bucket"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.tsunami.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.tsunami.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

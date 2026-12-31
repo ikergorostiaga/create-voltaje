@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_planeta:tornado",
+  "display": {
+    "icon": {
+      "id": "minecraft:mace"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.ef5.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.ef5.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

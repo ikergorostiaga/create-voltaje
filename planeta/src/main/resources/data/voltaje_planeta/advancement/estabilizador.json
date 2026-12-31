@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_planeta:cristal",
+  "display": {
+    "icon": {
+      "id": "voltaje_planeta:estabilizador"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.estabilizador.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.estabilizador.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

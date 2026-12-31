@@ -9,9 +9,9 @@ nombre delante (voltaje_defensa:nodriza); si ese mod no está, no cuenta.
 import json, os
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src'}
-V, D, E, M, C, K, J = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:'
-LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J}
+CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src', 'voltaje_planeta': 'planeta/src'}
+V, D, E, M, C, K, J, P = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:', 'voltaje_planeta:'
+LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J, 'p': P}
 
 
 def nombre(s):
@@ -593,4 +593,36 @@ capitulo('voltaje_jurasico', 'jurasico', 45, 'La vida se abre camino', 'j.huevo_
       'Su rugido hace correr a todo lo que tenga delante. A ti también te temblará la pantalla.', True),
     m('arca', 'El arca', 'j.secuenciador_adn', 10.5, 1.5, ['montar', 'huevo_propio'], [('logro', 'j.todos', 'Consigue el ADN o el huevo de los nueve dinosaurios')], [('m.nether_star', 1)], 1000,
       'Los del mar solo salen en los fósiles del fondo del océano, y en el ámbar.', True),
+])
+
+capitulo('voltaje_planeta', 'planeta', 47, 'La Tierra se enfada', 'p.estacion_alertas', 'E8792A',
+         'Tornados, terremotos y tsunamis. Con una estación los ves venir; con un buen refugio, los cuentas.', [
+    m('estacion', 'Parte del tiempo', 'p.estacion_alertas', 0, 0, 'voltaje:bateria', [('poner', 'p.estacion_alertas')], [('v.sirena', 2), ('m.bread', 8)], 60,
+      'Los desastres naturales solo pasan cerca de una estación encendida. En su pantalla decides si los quieres y cada cuánto.', True),
+    m('aviso', 'Esto no es un simulacro', 'm.bell', 1.5, 0, 'estacion', [('logro', 'p.aviso', 'Recibe el aviso de un desastre')], [('m.golden_carrot', 8)], 80,
+      'Te dirá qué viene, lo fuerte que es y cuánto tarda. ¿No viene nada? Sube el ritmo en su pantalla.'),
+    m('refugio', 'A prueba de todo', 'p.hormigon_armado', 1.5, -1.5, 'estacion', [('p.hormigon_armado', 48)], [('m.iron_door', 1), ('m.lantern', 4)], 80,
+      'Hormigón de cualquier color y barrotes de hierro. Ningún desastre puede con él.'),
+    m('tornado', 'Tenemos una vaca', 'p.tornado_embotellado', 3, 0, 'aviso', [('logro', 'p.tornado', 'Ve un tornado a menos de setenta bloques')], [('m.feather', 16)], 120,
+      'Los flojos se llevan los cristales. Los fuertes, la casa. No te quedes mirando a cielo abierto.', True),
+    m('volar', 'No estamos en Kansas', 'm.elytra', 3, 1.5, 'tornado', [('logro', 'p.volar', 'Sube más de doce bloques dentro de un tornado')], [('m.slime_block', 4), ('m.golden_apple', 2)], 200,
+      'Subir es fácil. Lo de bajar ya es cosa tuya: lleva un jetpack, o un cubo de agua.'),
+    m('sonda', 'Cazatormentas', 'p.sonda_tornados', 4.5, 0, 'tornado', [('logro', 'p.sonda', 'Mete una Sonda en un tornado')], [('p.datos_tormenta', 2)], 250,
+      'Mira hacia dónde va, déjala en medio de su camino y corre hacia un lado, nunca hacia atrás.', True),
+    m('embotellado', 'Tormenta en un vaso de agua', 'p.tornado_embotellado', 6, 0, 'sonda', [('logro', 'p.embotellado', 'Lanza un Tornado embotellado')], [('p.tornado_embotellado', 4)], 150,
+      'Uno pequeñito y de tu parte. Persigue monstruos y no rompe nada.'),
+    m('ef5', 'El dedo de Dios', 'm.mace', 6, 1.5, 'sonda', [('logro', 'p.ef5', 'Ve de cerca un tornado EF5')], [('m.diamond', 6), ('p.datos_tormenta', 4)], 500,
+      'De natural casi nunca salen. Con el Generador, siempre que quieras.', True),
+    m('sismografo', 'Buen pulso', 'p.sismografo', 3, -1.5, 'aviso', [('poner', 'p.sismografo')], [('m.paper', 16), ('v.circuito', 1)], 80,
+      'A 16 bloques o menos de la estación. Sin él, los terremotos avisan muy tarde.'),
+    m('terremoto', 'Escala de Richter', 'm.cracked_stone_bricks', 4.5, -1.5, 'sismografo', [('logro', 'p.terremoto', 'Sobrevive a un terremoto de magnitud 7 o más')], [('m.scaffolding', 32), ('m.golden_apple', 2)], 250,
+      'Sal de casa: lo que mata es el techo. Y mira dónde pisas, que se abre el suelo.', True),
+    m('cristal', 'Lo que esconde la tierra', 'p.cristal_sismico', 6, -1.5, 'terremoto', [('p.cristal_sismico', 4)], [('m.diamond', 2)], 120,
+      'Asoman en las paredes de las grietas, y brillan. Baja con cuerda, que son hondas.'),
+    m('tsunami', 'A lo más alto', 'm.water_bucket', 4.5, -3, 'terremoto', [('logro', 'p.tsunami', 'Sobrevive a un tsunami')], [('m.nautilus_shell', 4), ('m.oak_boat', 1)], 300,
+      'Si vives junto al mar y el agua se va de golpe, corre. Luego vuelve a la orilla: deja cajas.', True),
+    m('estabilizador', 'El ojo del huracán', 'p.estabilizador', 7.5, -1.5, 'cristal', [('poner', 'p.estabilizador'), ('logro', 'p.estabilizador', 'Aguanta un desastre dentro de su zona')], [('v.bateria_portatil', 1), ('p.cristal_sismico', 4)], 400,
+      'Dentro de su zona no se rompe nada. Mientras aguanta gasta seis veces más: que no le falte batería.', True),
+    m('generador', '¿Qué puede salir mal?', 'p.generador_desastres', 7.5, 0, ['embotellado', 'cristal'], [('poner', 'p.generador_desastres')], [('m.netherite_ingot', 1)], 600,
+      'Elige el desastre, su fuerza y dónde empieza. Apártate de él. Y de tu casa.', True),
 ])

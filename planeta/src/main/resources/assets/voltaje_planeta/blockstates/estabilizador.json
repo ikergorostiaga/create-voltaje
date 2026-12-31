@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "activa=false,facing=south": {
+      "model": "voltaje_planeta:block/estabilizador"
+    },
+    "activa=false,facing=west": {
+      "model": "voltaje_planeta:block/estabilizador",
+      "y": 90
+    },
+    "activa=false,facing=north": {
+      "model": "voltaje_planeta:block/estabilizador",
+      "y": 180
+    },
+    "activa=false,facing=east": {
+      "model": "voltaje_planeta:block/estabilizador",
+      "y": 270
+    },
+    "activa=true,facing=south": {
+      "model": "voltaje_planeta:block/estabilizador_activo"
+    },
+    "activa=true,facing=west": {
+      "model": "voltaje_planeta:block/estabilizador_activo",
+      "y": 90
+    },
+    "activa=true,facing=north": {
+      "model": "voltaje_planeta:block/estabilizador_activo",
+      "y": 180
+    },
+    "activa=true,facing=east": {
+      "model": "voltaje_planeta:block/estabilizador_activo",
+      "y": 270
+    }
+  }
+}

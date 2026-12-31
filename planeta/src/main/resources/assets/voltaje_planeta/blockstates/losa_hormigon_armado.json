@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "voltaje_planeta:block/losa_hormigon_armado"
+    },
+    "type=top": {
+      "model": "voltaje_planeta:block/losa_hormigon_armado_arriba"
+    },
+    "type=double": {
+      "model": "voltaje_planeta:block/hormigon_armado"
+    }
+  }
+}

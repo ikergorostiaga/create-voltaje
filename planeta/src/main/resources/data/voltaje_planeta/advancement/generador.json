@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_planeta:cristal",
+  "display": {
+    "icon": {
+      "id": "voltaje_planeta:generador_desastres"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.generador.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.generador.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_planeta:generador_desastres"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

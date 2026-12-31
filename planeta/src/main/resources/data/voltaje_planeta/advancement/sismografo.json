@@ -1,0 +1,35 @@
+{
+  "parent": "voltaje_planeta:estacion",
+  "display": {
+    "icon": {
+      "id": "voltaje_planeta:sismografo"
+    },
+    "title": {
+      "translate": "advancements.voltaje_planeta.sismografo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_planeta.sismografo.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "voltaje_planeta:sismografo"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}
