@@ -138,7 +138,7 @@ public final class EfectosCliente {
         Suceso s = new Suceso(Red.RAYO, 0, a, 1, 0x8ACBFF, dura(Red.RAYO));
         s.dueno = z;
         z.fogonazo = 5;
-        z.posa = false;
+        z.posa = null;
         ESCENA.computeIfAbsent(e, x -> new ArrayList<>()).add(s);
     }
 

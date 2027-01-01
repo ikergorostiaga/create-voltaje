@@ -252,16 +252,20 @@ Al empezar una partida nueva te pregunta **qué quieres ser: humano o alien**. E
 - **Masa:** no tienes hambre, tienes masa. Es tu vida, tu comida y tu munición: los golpes te la quitan, los ataques la gastan y absorber la da. Con mucha creces y con poca encoges.
 - **Absorber:** con la mano vacía, mantén la **R** mirando un bloque. También se come lo que lleves en la mano, lo que haya tirado por el suelo y la energía de una máquina de Voltaje. Lo que guarda cosas dentro no se toca.
 - **Materias:** hay 16 (piedra, hierro, cobre, diamante...) y cada bloque u objeto da la suya. Al mirarlo en el inventario pone cuánta. El cuerpo se queda con trocitos de lo que comes.
-- **Evolución:** toca la **C**. Hay 23 habilidades: aguantar más, correr, saltar, ver a oscuras, picar más duro, curarte solo... Cada una se paga con materias.
+- **Evolución:** toca la **C**. Hay 25 habilidades: aguantar más, correr, saltar, ver a oscuras, picar más duro, curarte solo... Cada una se paga con materias.
 - **La rueda:** mantén la **C** para elegir cuánto devoras de una vez (un bloque, 3x3, una veta, un árbol entero o un túnel) y qué ataque usas.
 - **Ataques:** con la mano vacía, el botón derecho. Pinchos que salen del suelo, un tentáculo que agarra y lanza (o te lleva a ti), el brazo martillo y una **nube** que va sola a por un enemigo, se lo come y te trae su masa.
 - **Piel adaptable:** en la evolución, haz clic en una materia para cubrirte de ella. Hay 15 pieles: la obsidiana aguanta las explosiones, el slime las caídas, el fuego quema a quien te pega... Con el segundo nivel cambia sola según lo que te ataque.
 - **Forma líquida:** agáchate dos veces seguidas. Cabes por media rendija, subes por las paredes y, mejorada, te cuelas por puertas, vallas y rejas.
 - **Copiar criaturas:** mantén la **R** mirando a un animal o a un monstruo (también de otros mods) y aprendes a ser como él. Se elige en la rueda: vuelas, trepas o nadas como él, y el botón derecho hace lo suyo (bolas de fuego, teletransporte, explotar...).
 - **Segundo núcleo:** guarda masa aparte. Si te destrozan, no mueres: queda el núcleo y el cuerpo se rehace allí mismo.
+- **Crías:** sácalas de tu masa (rueda, *Crías*). Te siguen y te defienden, y a cada una le das un trabajo: luchar, minar o recoger. Si no encuentran camino se hacen una nube y pasan por donde sea. Mandándolas adentro recuperas su masa.
+- **Nido:** colócalo y haz clic para que sea tuyo. Con energía de Voltaje fabrica masa y te recarga; refina minerales (2 lingotes de cada uno, 3 al final) y admite tubos. En su pantalla lo haces crecer: con el nivel 2 se defiende con pinchos y naces allí si mueres; con el 3 encuentra la otra colmena.
+- **Cazadores:** comer mucho llama la atención (el ojo junto a la masa). Cuando se llena caen del cielo con porras, rifles y redes eléctricas. La piel de cobre protege, hecho un charco te escapas de la red, y con la forma de un animal te pierden el rastro. El capitán suelta un módulo que lo borra un día. Para que no vengan: `/gamerule voltajeEnjambreCazadores false`.
+- **La otra colmena:** está a cientos de bloques, con su reina en el corazón. Los rayos le duelen el doble. Su núcleo enseña a ser un **titán** de casi seis metros: puñetazo con el botón derecho y pisotón agachado, mientras te dure la masa.
 - **Cuidado con los rayos:** la electricidad te hace el doble de daño hasta que aprendes *Conductor*.
 
-Para operadores: `/voltaje_enjambre ser <quién> alien|humano|nuevo`, `masa <quién> <cuánta>`, `materia <quién> <cuál|todas> <cuánta>` `habilidad <quién> <cuál|todas> <nivel>`, `reserva <quién> <cuánta>` y `criatura <quién> <cuál> [ya]`.
+Para operadores: `/voltaje_enjambre ser <quién> alien|humano|nuevo`, `masa <quién> <cuánta>`, `materia <quién> <cuál|todas> <cuánta>` `habilidad <quién> <cuál|todas> <nivel>`, `reserva <quién> <cuánta>` `criatura <quién> <cuál> [ya]`, `atencion <quién> <0 a 100>`, `cazadores <quién>`, `colmena <dónde>`, `reina <ataque>` y `sabe titan <quién>`.
 
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").

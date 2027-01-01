@@ -85,14 +85,14 @@ esc(769, 770, [*ALIEN, DIA, f'tp @a 41.5 {Y} 22.5 0 14', HAB('todas', 9), MASA(4
 # --- el nido: los tres tamaños, su pantalla, crecer y defenderse
 NID = lambda x, n, m: f'setblock {x} {Y} 28 {H}nido{{Nivel:{n},Masa:{m}f,Energia:190000}}'
 esc(770, 0, [*ALIEN, DIA, NID(70, 1, 190), NID(78, 2, 300), NID(87, 3, 760), f'tp @a 78.5 {Y} 18 0 2', HAB('todas', 9), MAT('todas', 90), MASA(300), *mano('air', 'air', 'raw_iron', 'raw_gold')],
-    pasos(770, (8, NOCHE), (12, DIA, f'tp @a 70.5 {Y} 25.2 0 22'), (29, MASA(60), f'tp @a 70.5 {Y} 24 0 6', bicho('husk', 72.5, 27)), (36, f'tp @a 87.5 {Y} 25 0 20')), 4, 56)
+    pasos(770, (6, NOCHE), (9, DIA, f'tp @a 70.5 {Y} 25.2 0 22'), (29, MASA(60), f'tp @a 70.5 {Y} 24 0 6', bicho('husk', 72.5, 27)), (36, f'tp @a 87.5 {Y} 25 0 20')), 4, 56)
 # --- los cazadores: de cerca, y luego una patrulla de verdad
 CAZ = lambda t, x, z, g: f'summon {H}cazador {x} {Y} {z} {{Tags:["bicho"],NoAI:1b,PersistenceRequired:1b,Tipo:{t},Rotation:[{g}f,0f]}}'
-esc(771, 772, [*ALIEN, DIA, 'kill @e[type=voltaje_enjambre:cria]', f'tp @a 78.5 {Y} 16.5 0 4', HAB('todas', 9), MASA(400), O('atencion @s 64'), CAZ(0, 76.3, 20.5, 205), CAZ(1, 78.5, 20.2, 180), CAZ(2, 80.7, 20.5, 155)], pasos(771, (4, f'tp @a 82 {Y} 17.6 38 4'), (7, f'tp @a 78.5 {Y} 24 180 4')), 4, 11)
+esc(771, 772, [*ALIEN, DIA, 'kill @e[type=voltaje_enjambre:cria]', f'tp @a 78.5 {Y} 16.5 0 4', HAB('todas', 9), MASA(400), O('atencion @s 64'), CAZ(0, 76.3, 20.5, 205), CAZ(1, 78.5, 20.2, 180), CAZ(2, 80.7, 20.5, 155)], pasos(771, (4, f'tp @a 82 {Y} 17.6 38 4'), (7, f'tp @a 78.5 {Y} 24 180 4')), 4, 12)
 esc(772, 0, [*ALIEN, TARDE, f'tp @a 78.5 {Y} 22 0 -28', HAB('todas', 9), HAB('conductor', 0), MASA(400)], pasos(772, (1, O('cazadores @s')), (6, MASA(400), f'tp @a 78.5 {Y} 22 0 2'), (9, MASA(400)), (12, MASA(400)), (15, MASA(400)), (18, MASA(400), PIEL(2)), (21, MASA(400)), (24, MASA(400))), 4, 30)
 # --- la otra colmena y su reina
 esc(773, 774, [N('spectator'), TARDE, 'kill @e[type=voltaje_enjambre:cazador]', f'voltaje_enjambre colmena 86 {Y} -26', f'tp @a 86.5 {Y + 15} 0.5 180 32'],
-    pasos(773, (5, f'tp @a 86.5 {Y + 2} -8 180 2'), (8, f'tp @a 80.5 {Y + 3} -19 220 2'), (11, N('creative'), f'tp @a 86.5 {Y} -17.5 180 -4'), (14, N('survival'), SER('alien ya'), HAB('todas', 9), MASA(500), f'tp @a 86.5 {Y} -20.5 180 -8'), (24, MASA(500)), (28, MASA(500)), (32, MASA(500)), (36, MASA(500)), (40, MASA(500))), 7, 46)
+    pasos(773, (5, f'tp @a 86.5 {Y + 2} -8 180 2'), (8, f'tp @a 80.5 {Y + 3} -19 220 2'), (11, N('creative'), f'tp @a 86.5 {Y} -17.5 180 -4'), (14, N('survival'), SER('alien ya'), HAB('todas', 9), MASA(500), f'tp @a 86.5 {Y} -20.8 180 -8'), (24, MASA(500)), (28, MASA(500)), (32, MASA(500)), (36, MASA(500)), (40, MASA(500))), 7, 46)
 esc(774, 0, [*ALIEN, DIA, 'kill @e[type=voltaje_enjambre:reina]', 'kill @e[type=voltaje_enjambre:rival]', f'tp @a 78.5 {Y} 16.5 0 -4', HAB('todas', 9), MASA(400), f'summon {H}reina 78.5 {Y} 23 {{Tags:["bicho"],NoAI:1b,Rotation:[180f,0f]}}', *[f'summon {H}rival {78.5 + a} {Y} 20.5 {{Tags:["bicho"],NoAI:1b,Rotation:[{180 + 12 * a}f,0f]}}' for a in (-3.4, 3.4)]],
     pasos(774, *[(4 + i * 3, f'execute positioned 78.5 {Y} 23 run voltaje_enjambre reina {q}') for i, q in enumerate((1, 2, 3, 4, 5))]), 4, 26)
 # --- el titán

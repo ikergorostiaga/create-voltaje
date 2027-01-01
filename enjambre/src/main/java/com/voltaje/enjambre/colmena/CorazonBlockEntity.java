@@ -99,7 +99,7 @@ public class CorazonBlockEntity extends SmartBlockEntity implements BloqueConBE.
         Player p = Colmena.cerca(l, worldPosition, 30);
         if (p == null)
             return;
-        if (p.distanceToSqr(worldPosition.getCenter()) < 5.5 * 5.5) {
+        if (p.distanceToSqr(worldPosition.getCenter()) < 6.5 * 6.5) {
             despertar(p);
             return;
         }

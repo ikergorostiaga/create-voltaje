@@ -152,7 +152,7 @@ public final class Caza {
 
     /** Cuánto del daño eléctrico le llega. */
     public static float deja(Cuerpo c) {
-        float k = c.nivel(Habilidad.CONDUCTOR) >= 2 ? 0.6f : c.sabe(Habilidad.CONDUCTOR) ? 1 : 1.6f;
+        float k = c.nivel(Habilidad.CONDUCTOR) >= 2 ? 0.6f : c.sabe(Habilidad.CONDUCTOR) ? 1 : 1.4f;
         return c.lleva(com.voltaje.enjambre.ser.Materia.COBRE) ? k * 0.35f : k;
     }
 

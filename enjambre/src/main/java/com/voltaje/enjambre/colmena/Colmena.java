@@ -267,8 +267,10 @@ public final class Colmena {
                 double b = Math.PI * k / 60, x = Math.cos(a) * Math.cos(b) * 8.4, z = Math.sin(a) * Math.cos(b) * 8.4, y = Math.sin(b) * 8.6 - 0.5;
                 BlockPos q = BlockPos.containing(o.getX() + 0.5 + x, piso + y, o.getZ() + 0.5 + z);
                 poner(l, q, k % 8 == 4 ? vena : costra);
-                if (y < 4)
-                    poner(l, q.below(), costra);
+                // gordas, para que no queden bloques sueltos en el aire
+                poner(l, q.below(), costra);
+                if (Math.cos(b) * Math.cos(b) < 0.72)
+                    poner(l, k < 30 ? q.offset(Mth.sign(-Math.cos(a)), 0, 0) : q.offset(Mth.sign(Math.cos(a)), 0, 0), costra);
             }
         }
         // el pedestal y el corazón

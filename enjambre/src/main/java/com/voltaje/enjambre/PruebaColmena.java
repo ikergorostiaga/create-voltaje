@@ -163,18 +163,16 @@ final class PruebaColmena {
                     if (l.getBlockState(CAMPO.offset(7, 0, i - 1)).is(Blocks.IRON_ORE))
                         quedan++;
                 decir(l, quedan == 0 && c.tiene(Materia.HIERRO) > hierro && c.masa > 100, "minan la veta y traen lo que sacan (quedan " + quedan + ", hierro " + hierro + " a " + c.tiene(Materia.HIERRO) + ", masa " + c.masa + ")");
-                ItemEntity d = new ItemEntity(l, CAMPO.getX() - 6.5, CAMPO.getY() + 0.2, CAMPO.getZ() + 3.5, new ItemStack(Items.DIAMOND, 3));
-                d.setDeltaMovement(Vec3.ZERO);
-                d.addTag("luna");
-                d.addTag("feria");
-                l.addFreshEntity(d);
                 Ordenes.cumplir(p, Ordenes.CRIA_TODAS, CriaEntity.RECOGER);
+                diamantes(l);
             }
+            // otras pruebas barren los objetos de todo el mundo: se vuelven a tirar
+            case 420, 460 -> diamantes(l);
             case 500 -> {
-                decir(l, p.getInventory().countItem(Items.DIAMOND) == 3, "recogen lo que hay por el suelo y se lo dan (" + p.getInventory().countItem(Items.DIAMOND) + ")");
+                decir(l, p.getInventory().countItem(Items.DIAMOND) >= 3, "recogen lo que hay por el suelo y se lo dan (" + p.getInventory().countItem(Items.DIAMOND) + ")");
                 p.getInventory().clearContent();
                 antes = c.masa = 100;
-                Ordenes.cumplir(p, Ordenes.CRIA_TODAS, 4);
+                Ordenes.cumplir(p, Ordenes.CRIA_TODAS, Crias.ADENTRO);
                 decir(l, Crias.de(p).isEmpty() && c.masa > antes, "y vuelven adentro con su masa (" + c.masa + ")");
                 nidoNace(l);
             }
@@ -211,8 +209,8 @@ final class PruebaColmena {
             case 1480 -> reinaPelea(l);
             case 1500 -> reinaMuere(l);
             case 1525 -> titan(l);
-            case 1550 -> titanPega(l);
-            case 1580 -> {
+            case 1575 -> titanPega(l);
+            case 1605 -> {
                 decir(l, malo.getHealth() < malo.getMaxHealth() - 15, "el puñetazo del titán hunde a cualquiera (" + malo.getHealth() + ")");
                 malo.setHealth(malo.getMaxHealth());
                 malo.moveTo(campo(4, 0));
@@ -224,7 +222,7 @@ final class PruebaColmena {
                 malo.discard();
                 c.masa = 45.1f;
             }
-            case 1605 -> {
+            case 1655 -> {
                 p.refreshDimensions();
                 decir(l, !c.titan && p.getBbHeight() < 2.6, "sin masa vuelve a su tamaño (" + p.getBbHeight() + ")");
                 Cuerpo otro = new Cuerpo();
@@ -232,7 +230,7 @@ final class PruebaColmena {
                 decir(l, otro.reina && otro.nivel(Habilidad.TITAN) == 1 && otro.hogar != null && otro.hogar.pos().equals(NIDO), "se guarda dónde está el nido y lo que dio la reina");
                 l.setBlockAndUpdate(NIDO, Blocks.AIR.defaultBlockState());
             }
-            case 1650 -> {
+            case 1700 -> {
                 decir(l, c.nido == 0 && c.hogar == null, "si le rompen el nido, se entera");
                 Evolucion.humano(p, c);
                 for (Mob m : hay(l, Mob.class))
@@ -246,6 +244,14 @@ final class PruebaColmena {
                     calambrazo = true;
             }
         }
+    }
+
+    private static void diamantes(ServerLevel l) {
+        ItemEntity d = new ItemEntity(l, CAMPO.getX() - 6.5, CAMPO.getY() + 0.2, CAMPO.getZ() + 3.5, new ItemStack(Items.DIAMOND, 3));
+        d.setDeltaMovement(Vec3.ZERO);
+        d.addTag("luna");
+        d.addTag("feria");
+        l.addFreshEntity(d);
     }
 
     private static void criasNacen(ServerLevel l) {
@@ -347,7 +353,7 @@ final class PruebaColmena {
         m.use(l, p, InteractionHand.MAIN_HAND);
         decir(l, c.atencion == 0 && c.tregua > 0 && m.getCount() == 1, "con el módulo se borra el rastro");
         p.getInventory().clearContent();
-        Ordenes.cumplir(p, Ordenes.CRIA_TODAS, 4);
+        Ordenes.cumplir(p, Ordenes.CRIA_TODAS, Crias.ADENTRO);
     }
 
     private static void colmena(ServerLevel l) {

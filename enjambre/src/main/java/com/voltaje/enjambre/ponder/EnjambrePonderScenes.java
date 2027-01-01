@@ -351,22 +351,22 @@ public class EnjambrePonderScenes {
         scene.idle(5);
         scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
         scene.idle(20);
-        Vec3 cuerpo = util.vector().of(3.5, 2.3, 1.5);
-        ElementLink<EntityElement> e = alien(scene, util.vector().of(3.5, 1, 1.5), 0, true);
+        Vec3 cuerpo = util.vector().of(4.8, 2.3, 0.9);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(4.8, 1, 0.9), 25, true);
         con(scene, e, x -> x.cuerpo.masa = 160);
         scene.idle(25);
-        ElementLink<EntityElement> a = cria(scene, 2.4, 2.2, 0, CriaEntity.SEGUIR), b = cria(scene, 3.5, 2.8, 0, CriaEntity.SEGUIR), c = cria(scene, 4.6, 2.2, 0, CriaEntity.SEGUIR);
+        ElementLink<EntityElement> a = cria(scene, 2.4, 2.4, 0, CriaEntity.SEGUIR), b = cria(scene, 3.6, 2.2, 0, CriaEntity.SEGUIR), c = cria(scene, 5.4, 2.6, 0, CriaEntity.SEGUIR);
         for (int i = 0; i < 3; i++) {
-            double x0 = 2.4 + 1.1 * i;
+            double x0 = 2.4 + 1.4 * i;
             con(scene, e, x -> EfectosCliente.enEscena(x, Red.SALPICA, new Vec3(x0, 1, 2.4), 0.5f));
         }
         con(scene, e, x -> x.cuerpo.masa = 110);
         texto(scene, "Cuando aprendes a tener crías, las sacas de tu propia masa: mantén la C y elige Crías", cuerpo, true);
-        texto(scene, "Te siguen y te defienden. En esa misma pantalla le das un trabajo a cada una, o el mismo a todas", util.vector().of(3.5, 1.5, 2.8), false);
+        texto(scene, "Te siguen y te defienden. En esa misma pantalla le das un trabajo a cada una, o el mismo a todas", util.vector().of(3.6, 1.5, 2.2), false);
         BlockPos veta = util.grid().at(5, 1, 5);
         cria(scene, c, x -> x.escena(CriaEntity.MINAR, false, null, ItemStack.EMPTY));
-        cria(scene, c, x -> girar(x, -25));
-        andar(scene, c, 0.6, 1.9, 24);
+        cria(scene, c, x -> girar(x, 0));
+        andar(scene, c, 0, 1.5, 20);
         cria(scene, c, x -> x.escena(CriaEntity.MINAR, false, veta, ItemStack.EMPTY));
         texto(scene, "Minar: buscan mineral por los alrededores, se lo comen y te traen la masa y las materias", util.vector().centerOf(veta), true);
         scene.world().setBlock(veta, Blocks.AIR.defaultBlockState(), true);
@@ -374,7 +374,7 @@ public class EnjambrePonderScenes {
         ElementLink<EntityElement> cosa = scene.world().createItemEntity(util.vector().of(1.5, 1.2, 5.3), Vec3.ZERO, new ItemStack(Items.DIAMOND));
         cria(scene, a, x -> girar(x, 20));
         cria(scene, a, x -> x.escena(CriaEntity.RECOGER, false, null, ItemStack.EMPTY));
-        andar(scene, a, -0.9, 2.8, 30);
+        andar(scene, a, -0.9, 2.7, 30);
         scene.world().modifyEntity(cosa, x -> x.discard());
         cria(scene, a, x -> {
             x.escena(CriaEntity.RECOGER, false, null, new ItemStack(Items.DIAMOND));
@@ -385,7 +385,7 @@ public class EnjambrePonderScenes {
         ElementLink<EntityElement> z = bicho(scene, EntityType.HUSK, util.vector().of(3.5, 1, 5.5), 180);
         scene.idle(15);
         cria(scene, b, x -> x.escena(CriaEntity.LUCHAR, true, null, ItemStack.EMPTY));
-        andar(scene, b, 0, 2, 12);
+        andar(scene, b, -0.1, 2.3, 12);
         cria(scene, b, x -> x.escena(CriaEntity.LUCHAR, false, null, ItemStack.EMPTY));
         scene.world().modifyEntity(z, x -> ((LivingEntity) x).hurtTime = 10);
         texto(scene, "Luchar: van a por los monstruos. Si algo les corta el paso, se deshacen en una nube y lo atraviesan", util.vector().of(3.5, 2, 5.5), true);
@@ -418,7 +418,7 @@ public class EnjambrePonderScenes {
         scene.idle(20);
         nivel(scene, q, 1, 190);
         texto(scene, "Con la energía de un cable fabrica masa, y te recarga cuando estás cerca", util.vector().of(6.5, 1.5, 5.5), true);
-        ElementLink<EntityElement> e = alien(scene, util.vector().of(2, 1, 2.5), -30, true);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(1.6, 1, 7.4), -124, true);
         con(scene, e, x -> x.cuerpo.masa = 30);
         scene.idle(25);
         for (int i = 0; i < 4; i++) {
@@ -499,7 +499,7 @@ public class EnjambrePonderScenes {
             });
         scene.idle(5);
         texto(scene, "Cuando se llena, los cazadores caen del cielo. Sus armas son eléctricas, y eso es lo que más nos duele", util.vector().of(6.5, 2.4, 6.5), true);
-        scene.world().modifyEntity(r, x -> ((CazadorEntity) x).posa = true);
+        scene.world().modifyEntity(r, x -> ((CazadorEntity) x).posa = new Vec3(4.5, 2, 2));
         scene.idle(CazadorEntity.CARGA + 8);
         scene.world().modifyEntity(r, x -> {
             CazadorEntity z = (CazadorEntity) x;
@@ -544,7 +544,7 @@ public class EnjambrePonderScenes {
         scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
         scene.idle(25);
         texto(scene, "La otra colmena está lejos. Tu nido completo te pone la marca. En el centro late su corazón", util.vector().of(7.5, 4, 8.5), true);
-        ElementLink<EntityElement> e = alien(scene, util.vector().of(3, 1, 2.5), -40, true);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(2.2, 1, 6.5), -103, true);
         con(scene, e, x -> {
             x.cuerpo.masa = 300;
             x.cuerpo.niveles[Habilidad.FILO.ordinal()] = 3;
@@ -562,7 +562,7 @@ public class EnjambrePonderScenes {
             x.setPos(6, 1, 5.6);
             x.setOldPosAndRot();
             x.setOnGround(true);
-            girar(x, 135);
+            girar(x, 115);
             return x;
         });
         scene.idle(20);
@@ -581,12 +581,12 @@ public class EnjambrePonderScenes {
             EfectosCliente.enEscena(x, Red.ONDA, x.position(), 5);
         });
         scene.idle(35);
-        texto(scene, "Con 160 de masa, elígelo en la rueda de la C. Creces hasta casi seis metros y tus golpes levantan el suelo", util.vector().of(3, 6, 2.5), true);
+        texto(scene, "Con 160 de masa, elígelo en la rueda de la C. Creces hasta casi seis metros y tus golpes levantan el suelo", util.vector().of(2.2, 6, 6.5), true);
         con(scene, e, x -> x.cuerpo.golpe = 1);
         scene.idle(Cuerpo.PEGA);
-        con(scene, e, x -> EfectosCliente.enEscena(x, Red.MARTILLO, new Vec3(5, 1, 4.8), 5));
+        con(scene, e, x -> EfectosCliente.enEscena(x, Red.MARTILLO, new Vec3(5.6, 1, 5.7), 5));
         scene.idle(25);
-        texto(scene, "Gasta masa todo el rato: cuando queda poca, vuelves a tu tamaño", util.vector().of(3, 4, 2.5), false);
+        texto(scene, "Gasta masa todo el rato: cuando queda poca, vuelves a tu tamaño", util.vector().of(2.2, 4, 6.5), false);
         scene.markAsFinished();
     }
 }

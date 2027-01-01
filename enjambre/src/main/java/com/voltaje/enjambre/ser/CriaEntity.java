@@ -60,6 +60,8 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
     private double mejor = 999;
     private int atasco = 0, espera = 0, muerde = 0, cargas = 0;
     private float masa = 0;
+    /** Está encima de otra. */
+    private boolean junta = false;
     private final int[] materias = new int[Materia.TODAS.length];
     /** Cuánto camina, para mover las patas (solo para el dibujo). */
     public float anda = 0, andaAntes = 0, nubosa = 0, nubosaAntes = 0;
@@ -268,7 +270,9 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
         }
         // cada una a su sitio alrededor, para que no vayan todas encima
         double a = getId() * 2.4;
-        if (d > 4 * 4 || nube())
+        if (tickCount % 15 == getId() % 15)
+            junta = d <= 4 * 4 && !level().getEntitiesOfClass(CriaEntity.class, getBoundingBox().inflate(0.1, 0.5, 0.1), x -> x != this && x.distanceToSqr(this) < 0.55 * 0.55 && x.getId() > getId()).isEmpty();
+        if (d > 4 * 4 || nube() || junta)
             ir(p.position().add(Math.cos(a) * 1.8, 0, Math.sin(a) * 1.8), 1.3, d > 9 * 9 ? 1.6 : 1.1, false);
         else
             getNavigation().stop();

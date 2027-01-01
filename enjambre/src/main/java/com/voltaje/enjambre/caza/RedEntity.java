@@ -21,7 +21,7 @@ import net.minecraft.world.phys.HitResult;
 public class RedEntity extends ThrowableProjectile {
 
     /** Lo que dura el calambre. */
-    public static final int CALAMBRE = 64;
+    public static final int CALAMBRE = 46;
 
     public RedEntity(EntityType<? extends RedEntity> t, Level l) {
         super(t, l);

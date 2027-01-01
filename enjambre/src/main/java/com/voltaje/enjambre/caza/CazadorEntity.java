@@ -55,11 +55,12 @@ public class CazadorEntity extends Monster {
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(CazadorEntity.class, EntityDataSerializers.INT), APUNTA = SynchedEntityData.defineId(CazadorEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CAE = SynchedEntityData.defineId(CazadorEntity.class, EntityDataSerializers.BOOLEAN), SUBE = SynchedEntityData.defineId(CazadorEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private int aburrido = 0, red = 60;
+    private int aburrido = 0, red = 30;
     /** En el dibujo: cuánto lleva apuntando, y lo que le queda del fogonazo. */
     public int carga = 0, fogonazo = 0;
     /** En las escenas de ayuda no se puede buscar a quién apunta: se le dice. */
-    public boolean posa = false;
+    @Nullable
+    public Vec3 posa = null;
 
     public CazadorEntity(EntityType<? extends CazadorEntity> t, Level l) {
         super(t, l);
@@ -89,7 +90,7 @@ public class CazadorEntity extends Monster {
         boolean jefe = t == CAPITAN;
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(jefe ? 60 : t == RIFLE ? 22 : 30);
         getAttribute(Attributes.ARMOR).setBaseValue(jefe ? 10 : t == RIFLE ? 4 : 8);
-        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(jefe ? 7 : 5);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(jefe ? 6 : 4);
         xpReward = jefe ? 30 : 12;
         setHealth(getMaxHealth());
     }
@@ -231,13 +232,12 @@ public class CazadorEntity extends Monster {
         Ataques.sonar(this, EnjambreRegistro.SON_RAYO.get(), 1.2f, 0.95f + getRandom().nextFloat() * 0.1f);
         if (da) {
             t.invulnerableTime = 0;
-            t.hurt(Caza.electrico(level(), this), 6);
+            t.hurt(Caza.electrico(level(), this), 5);
         }
     }
 
     @Override
     public boolean doHurtTarget(Entity e) {
-        e.invulnerableTime = 0;
         boolean da = e.hurt(Caza.electrico(level(), this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
         swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         if (da) {
@@ -255,7 +255,7 @@ public class CazadorEntity extends Monster {
     public void tick() {
         super.tick();
         if (level().isClientSide) {
-            carga = apunta() != null || posa ? carga + 1 : 0;
+            carga = apunta() != null || posa != null ? carga + 1 : 0;
             fogonazo = Math.max(0, fogonazo - 1);
             if (cae() || sube())
                 for (int i = -1; i <= 1; i += 2) {

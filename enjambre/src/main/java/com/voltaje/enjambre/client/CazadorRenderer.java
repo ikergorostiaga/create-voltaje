@@ -23,6 +23,8 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 
 /** Los cazadores: el uniforme va por piezas encima de un cuerpo que no se ve. Según lo que sean, cambian el color y el arma. */
 public class CazadorRenderer extends LivingEntityRenderer<CazadorEntity, HumanoidModel<CazadorEntity>> {
@@ -156,6 +158,24 @@ public class CazadorRenderer extends LivingEntityRenderer<CazadorEntity, Humanoi
     public void render(CazadorEntity e, float yaw, float pt, PoseStack ms, MultiBufferSource b, int luz) {
         model.setAllVisible(false);
         super.render(e, yaw, pt, ms, b, luz);
+        if (e.carga <= 0)
+            return;
+        // el aviso: una línea fina hasta su blanco, cada vez más viva
+        Entity q = e.apunta();
+        Vec3 a = e.boca(pt), z = q != null ? q.getPosition(pt).add(0, q.getBbHeight() * 0.55, 0) : e.posa;
+        if (z == null)
+            return;
+        Vec3 o = e.getPosition(pt);
+        a = a.subtract(o);
+        z = z.subtract(o);
+        float k = Mth.clamp((e.carga + pt) / CazadorEntity.CARGA, 0, 1), g = 0.012f + 0.02f * k * k, v = (0.45f + 0.55f * k) * (0.85f + 0.15f * Mth.sin((e.tickCount + pt) * 2.4f));
+        Celulas.palo(b.getBuffer(Celulas.tipo()), ms.last(), (float) a.x, (float) a.y, (float) a.z, (float) z.x, (float) z.y, (float) z.z, g, g, Celulas.LUZ + 4, Celulas.mezcla(Celulas.entre(0x6FB8FF, 0xFFFFFF, k * 0.5f), v), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+    }
+
+    /** La línea de tiro se ve aunque él quede fuera de la pantalla. */
+    @Override
+    public boolean shouldRender(CazadorEntity e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z) {
+        return super.shouldRender(e, f, x, y, z) || e.carga > 0 && e.distanceToSqr(x, y, z) < 40 * 40;
     }
 
     @Override

@@ -53,6 +53,8 @@ public final class Crias {
         ServerLevel l = p.serverLevel();
         CriaEntity e = new CriaEntity(EnjambreRegistro.CRIA.get(), l);
         Vec3 d = Ataques.llano(p);
+        // cada una hacia un lado, que no caigan unas encima de otras
+        d = d.yRot((p.getRandom().nextFloat() - 0.5f) * 2.6f);
         e.moveTo(p.getX() + d.x * 0.6, p.getY() + p.getBbHeight() * 0.45, p.getZ() + d.z * 0.6, p.getYRot(), 0);
         e.nace(p, c);
         e.setDeltaMovement(d.x * 0.3, 0.3, d.z * 0.3);
