@@ -252,12 +252,16 @@ Al empezar una partida nueva te pregunta **qué quieres ser: humano o alien**. E
 - **Masa:** no tienes hambre, tienes masa. Es tu vida, tu comida y tu munición: los golpes te la quitan, los ataques la gastan y absorber la da. Con mucha creces y con poca encoges.
 - **Absorber:** con la mano vacía, mantén la **R** mirando un bloque. También se come lo que lleves en la mano, lo que haya tirado por el suelo y la energía de una máquina de Voltaje. Lo que guarda cosas dentro no se toca.
 - **Materias:** hay 16 (piedra, hierro, cobre, diamante...) y cada bloque u objeto da la suya. Al mirarlo en el inventario pone cuánta. El cuerpo se queda con trocitos de lo que comes.
-- **Evolución:** toca la **C**. Hay 18 habilidades: aguantar más, correr, saltar, ver a oscuras, picar más duro, curarte solo... Cada una se paga con materias.
+- **Evolución:** toca la **C**. Hay 23 habilidades: aguantar más, correr, saltar, ver a oscuras, picar más duro, curarte solo... Cada una se paga con materias.
 - **La rueda:** mantén la **C** para elegir cuánto devoras de una vez (un bloque, 3x3, una veta, un árbol entero o un túnel) y qué ataque usas.
-- **Ataques:** con la mano vacía, el botón derecho. Pinchos que salen del suelo, un tentáculo que agarra y lanza (o te lleva a ti), y el brazo martillo.
+- **Ataques:** con la mano vacía, el botón derecho. Pinchos que salen del suelo, un tentáculo que agarra y lanza (o te lleva a ti), el brazo martillo y una **nube** que va sola a por un enemigo, se lo come y te trae su masa.
+- **Piel adaptable:** en la evolución, haz clic en una materia para cubrirte de ella. Hay 15 pieles: la obsidiana aguanta las explosiones, el slime las caídas, el fuego quema a quien te pega... Con el segundo nivel cambia sola según lo que te ataque.
+- **Forma líquida:** agáchate dos veces seguidas. Cabes por media rendija, subes por las paredes y, mejorada, te cuelas por puertas, vallas y rejas.
+- **Copiar criaturas:** mantén la **R** mirando a un animal o a un monstruo (también de otros mods) y aprendes a ser como él. Se elige en la rueda: vuelas, trepas o nadas como él, y el botón derecho hace lo suyo (bolas de fuego, teletransporte, explotar...).
+- **Segundo núcleo:** guarda masa aparte. Si te destrozan, no mueres: queda el núcleo y el cuerpo se rehace allí mismo.
 - **Cuidado con los rayos:** la electricidad te hace el doble de daño hasta que aprendes *Conductor*.
 
-Para operadores: `/voltaje_enjambre ser <quién> alien|humano|nuevo`, `masa <quién> <cuánta>`, `materia <quién> <cuál|todas> <cuánta>` y `habilidad <quién> <cuál|todas> <nivel>`.
+Para operadores: `/voltaje_enjambre ser <quién> alien|humano|nuevo`, `masa <quién> <cuánta>`, `materia <quién> <cuál|todas> <cuánta>` `habilidad <quién> <cuál|todas> <nivel>`, `reserva <quién> <cuánta>` y `criatura <quién> <cuál> [ya]`.
 
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").

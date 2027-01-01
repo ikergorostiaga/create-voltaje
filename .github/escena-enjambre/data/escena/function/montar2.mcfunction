@@ -28,5 +28,9 @@ setblock 45 -59 26 redstone_block
 setblock 41 -58 26 amethyst_block
 setblock 43 -58 26 obsidian
 setblock 45 -58 26 slime_block
+fill 52 -60 30 60 -59 30 iron_bars[east=true,west=true]
+fill 51 -60 30 51 -58 30 stone_bricks
+fill 61 -60 30 61 -58 30 stone_bricks
+fill 51 -58 30 61 -58 30 stone_brick_slab
 fill 64 -61 10 92 -61 46 stone_bricks
 fill 64 -60 47 92 -54 47 deepslate_bricks
