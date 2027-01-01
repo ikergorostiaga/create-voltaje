@@ -210,8 +210,9 @@ for sid in re.findall(r'scene\.title\("([a-z0-9_]+)"', todo):
 # los objetos que piden y dan las misiones, de este mod y de los otros de la casa
 CARPETAS = {'voltaje': '.', 'voltaje_heroe': 'heroe', 'voltaje_defensa': 'defensa', 'voltaje_espacio': 'espacio', 'voltaje_cromo': 'cromo'}
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-mision = open(os.path.join(raiz, 'heroe/src/main/resources/data/voltaje_heroe/campana/heroe.json'), encoding='utf-8').read()
-for m, n in set(re.findall(r'"id": "([a-z_]+):([a-z0-9_]+)"', mision)):
+mision = json.load(open(os.path.join(raiz, 'heroe/src/main/resources/data/voltaje_heroe/campana/heroe.json'), encoding='utf-8'))
+cosas = {x['id'] for q in mision['misiones'] for x in q['tareas'] + q['premios'] if x.get('tipo') != 'logro' and ':' in x.get('id', '')} | {q['icono'] for q in mision['misiones']}
+for m, n in sorted(c.split(':') for c in cosas):
     if m in CARPETAS:
         base = os.path.join(raiz, CARPETAS[m], 'src/main/resources/assets', m)
         if not any(os.path.exists(os.path.join(base, d, n + '.json')) for d in ('models/item', 'blockstates')):
