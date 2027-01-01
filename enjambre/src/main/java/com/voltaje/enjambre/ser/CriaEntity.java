@@ -128,6 +128,14 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
         return entityData.get(LLEVA);
     }
 
+    /** En las escenas de ayuda no hay servidor que mande. */
+    public void escena(int trabajo, boolean nube, @Nullable BlockPos masca, ItemStack lleva) {
+        entityData.set(TRABAJO, trabajo);
+        entityData.set(NUBE, nube);
+        entityData.set(MASCA, Optional.ofNullable(masca));
+        entityData.set(LLEVA, lleva);
+    }
+
     public int cargas() {
         return cargas;
     }

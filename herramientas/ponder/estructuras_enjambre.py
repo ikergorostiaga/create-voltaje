@@ -43,3 +43,37 @@ build('formas', 6, b, lado=7)
 b = suelo(9, 'minecraft:grass_block', 'minecraft:moss_block')
 b[(8, 5, 8)] = AIRE
 build('nube', 6, b, lado=9)
+b = suelo(7, 'minecraft:stone', 'minecraft:andesite')
+for q, n in (((5, 1, 5), 'iron_ore'), ((6, 1, 5), 'stone'), ((6, 1, 6), 'stone'), ((5, 1, 6), 'gold_ore'), ((6, 2, 6), 'stone'), ((6, 1, 4), 'cobblestone')):
+    b[q] = ('minecraft:' + n,)
+b[(6, 5, 6)] = AIRE
+build('crias', 6, b, lado=7)
+b = suelo(9, 'minecraft:polished_deepslate', 'minecraft:deepslate_tiles')
+b[(4, 1, 5)] = (P + 'nido', {}, {'id': P + 'nido', 'Nivel': 1, 'Masa': 60.0})
+for x in range(5, 9):
+    b[(x, 1, 5)] = ('voltaje:cable', {})
+for x in range(9):
+    for z in range(9):
+        d = ((x - 4) ** 2 + (z - 5) ** 2) ** 0.5
+        if 0.5 < d < 3.7 and not (z == 5 and x > 4) and (x * 7 + z * 3) % 5:
+            b[(x, 1, z)] = (P + 'manto',)
+b[(8, 7, 8)] = AIRE
+build('nido', 8, b, lado=9)
+b = suelo(9, 'minecraft:grass_block', 'minecraft:moss_block')
+b[(8, 7, 8)] = AIRE
+build('cazadores', 8, b, lado=9)
+b = suelo(11, P + 'costra', P + 'costra')
+for k in range(1, 8):
+    for x, z in ((7 - k, 8), (7 + k, 8), (7, 8 - k), (7 - k, 8 - k)):
+        if 0 <= x < 11 and 0 <= z < 11:
+            b[(x, 0, z)] = (P + 'vena',)
+for x in range(5, 10):
+    for z in range(6, 11):
+        if abs(x - 7) + abs(z - 8) < 3:
+            b[(x, 1, z)] = (P + 'costra',)
+b[(7, 2, 8)] = (P + 'corazon_colmena', {'late': 'true'}, {'id': P + 'corazon_colmena'})
+for x, z, h in ((10, 4, 5), (3, 10, 6), (10, 10, 4)):
+    for y in range(1, h):
+        b[(x, y, z)] = (P + ('vena' if y == h - 1 else 'costra'),)
+b[(10, 9, 10)] = AIRE
+build('reina', 10, b, lado=11)

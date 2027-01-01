@@ -27,7 +27,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -288,7 +287,7 @@ public final class Colmena {
             if (Math.abs(s.getY() - piso) > 1 || !l.getBlockState(s).isAir())
                 continue;
             l.setBlock(s, Blocks.BARREL.defaultBlockState().setValue(net.minecraft.world.level.block.BarrelBlock.FACING, net.minecraft.core.Direction.UP), 3);
-            RandomizableContainerBlockEntity.setBlockEntityLootTable(l, r, s, BOTIN);
+            net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(l, r, s, BOTIN);
             cofres++;
         }
         return q;

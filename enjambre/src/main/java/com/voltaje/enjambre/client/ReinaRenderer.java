@@ -30,7 +30,7 @@ public class ReinaRenderer extends EntityRenderer<ReinaEntity> {
 
     /** De 0 a 1 entre dos momentos, suave. */
     private static float entre(float t, float a, float b) {
-        return Mth.smoothstep(Mth.clamp((t - a) / (b - a), 0, 1));
+        return (float) Mth.smoothstep(Mth.clamp((t - a) / (b - a), 0, 1));
     }
 
     @Override

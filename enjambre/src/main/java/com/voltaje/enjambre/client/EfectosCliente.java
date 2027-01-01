@@ -133,6 +133,15 @@ public final class EfectosCliente {
         ESCENA.computeIfAbsent(e, x -> new ArrayList<>()).add(s);
     }
 
+    /** El disparo de un cazador. */
+    public static void disparaEnEscena(ReplicaEntity e, CazadorEntity z, Vec3 a) {
+        Suceso s = new Suceso(Red.RAYO, 0, a, 1, 0x8ACBFF, dura(Red.RAYO));
+        s.dueno = z;
+        z.fogonazo = 5;
+        z.posa = false;
+        ESCENA.computeIfAbsent(e, x -> new ArrayList<>()).add(s);
+    }
+
     public static void comeEnEscena(ReplicaEntity e, BlockPos q, BlockState st) {
         Suceso s = new Suceso(BLOQUE, 0, q.getCenter(), 3, tinte(e.level(), q, st), 15);
         s.dueno = e;

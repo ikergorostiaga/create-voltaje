@@ -50,7 +50,7 @@ public class ReplicaRenderer extends LivingEntityRenderer<ReplicaEntity, PlayerM
 
     @Override
     protected void scale(ReplicaEntity e, PoseStack ms, float pt) {
-        float t = 0.9375f * e.cuerpo.talla();
+        float g = net.minecraft.util.Mth.lerp(pt, e.cuerpo.giganteAntes, e.cuerpo.gigante), t = 0.9375f * (e.cuerpo.titan || g > 0 ? net.minecraft.util.Mth.lerp(g * g * (3 - 2 * g), 1, com.voltaje.enjambre.ser.Titan.TALLA) : e.cuerpo.talla());
         ms.scale(t, t, t);
     }
 

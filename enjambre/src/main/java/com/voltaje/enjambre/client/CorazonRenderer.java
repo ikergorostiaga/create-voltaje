@@ -29,7 +29,7 @@ public class CorazonRenderer extends SafeBlockEntityRenderer<CorazonBlockEntity>
         float t = be.ticks + pt, sale = be.despierta > 0 ? Mth.clamp((be.despierta + pt) / CorazonBlockEntity.SALE, 0, 1) : 0;
         boolean late = be.late(), vacio = be.vacio();
         // dos golpes seguidos y una pausa, como un corazón de verdad
-        float q = Mth.frac(t * (sale > 0 ? 0.07f : 0.032f)), golpe = late ? Math.max(pico(q, 0.1f), 0.7f * pico(q, 0.3f)) : 0, abre = vacio ? 1 : Mth.smoothstep(Mth.clamp(sale * 2.2f, 0, 1)), vivo = late ? 1 : 0.25f;
+        float q = Mth.frac(t * (sale > 0 ? 0.07f : 0.032f)), golpe = late ? Math.max(pico(q, 0.1f), 0.7f * pico(q, 0.3f)) : 0, abre = vacio ? 1 : (float) Mth.smoothstep(Mth.clamp(sale * 2.2f, 0, 1)), vivo = late ? 1 : 0.25f;
         int fuego = Celulas.mezcla(Celulas.entre(ROJO, 0xFFC080, 0.5f * golpe), late ? 0.75f + 0.25f * golpe : 0.3f);
         ms.pushPose();
         ms.translate(0.5, 0, 0.5);
@@ -83,7 +83,7 @@ public class CorazonRenderer extends SafeBlockEntityRenderer<CorazonBlockEntity>
         if (sale > 0.3f) {
             // la reina se va juntando encima
             ms.translate(0, 1.1, 0);
-            ReinaRenderer.dibuja(ms, b, l, OverlayTexture.NO_OVERLAY, t, 0, 0, ReinaEntity.NADA, 0, 1, 1 - Mth.smoothstep((sale - 0.3f) / 0.7f), false, 0, 0);
+            ReinaRenderer.dibuja(ms, b, l, OverlayTexture.NO_OVERLAY, t, 0, 0, ReinaEntity.NADA, 0, 1, 1 - (float) Mth.smoothstep((sale - 0.3f) / 0.7f), false, 0, 0);
         }
         ms.popPose();
     }

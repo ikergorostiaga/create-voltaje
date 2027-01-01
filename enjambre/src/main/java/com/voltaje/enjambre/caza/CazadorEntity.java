@@ -58,6 +58,8 @@ public class CazadorEntity extends Monster {
     private int aburrido = 0, red = 60;
     /** En el dibujo: cuánto lleva apuntando, y lo que le queda del fogonazo. */
     public int carga = 0, fogonazo = 0;
+    /** En las escenas de ayuda no se puede buscar a quién apunta: se le dice. */
+    public boolean posa = false;
 
     public CazadorEntity(EntityType<? extends CazadorEntity> t, Level l) {
         super(t, l);
@@ -253,7 +255,7 @@ public class CazadorEntity extends Monster {
     public void tick() {
         super.tick();
         if (level().isClientSide) {
-            carga = apunta() != null ? carga + 1 : 0;
+            carga = apunta() != null || posa ? carga + 1 : 0;
             fogonazo = Math.max(0, fogonazo - 1);
             if (cae() || sube())
                 for (int i = -1; i <= 1; i += 2) {

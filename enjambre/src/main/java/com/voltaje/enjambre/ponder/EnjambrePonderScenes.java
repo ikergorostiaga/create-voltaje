@@ -3,8 +3,13 @@ package com.voltaje.enjambre.ponder;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.voltaje.enjambre.EnjambreItems;
 import com.voltaje.enjambre.EnjambreRegistro;
+import com.voltaje.enjambre.caza.CazadorEntity;
 import com.voltaje.enjambre.client.EfectosCliente;
+import com.voltaje.enjambre.colmena.CorazonBlockEntity;
+import com.voltaje.enjambre.colmena.ReinaEntity;
+import com.voltaje.enjambre.nido.NidoBlockEntity;
 import com.voltaje.enjambre.red.Red;
+import com.voltaje.enjambre.ser.CriaEntity;
 import com.voltaje.enjambre.ser.Cuerpo;
 import com.voltaje.enjambre.ser.Habilidad;
 import com.voltaje.enjambre.ser.Materia;
@@ -20,6 +25,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -316,6 +323,270 @@ public class EnjambrePonderScenes {
             x.cuerpo.masa = 60;
         });
         scene.idle(60);
+        scene.markAsFinished();
+    }
+
+    private static ElementLink<EntityElement> cria(CreateSceneBuilder scene, double x, double z, float giro, int trabajo) {
+        return scene.world().createEntity(l -> {
+            CriaEntity e = new CriaEntity(EnjambreRegistro.CRIA.get(), l);
+            e.setNoGravity(true);
+            e.setPos(x, 1, z);
+            e.setOldPosAndRot();
+            girar(e, giro);
+            e.escena(trabajo, false, null, ItemStack.EMPTY);
+            return e;
+        });
+    }
+
+    private static void cria(CreateSceneBuilder scene, ElementLink<EntityElement> q, java.util.function.Consumer<CriaEntity> que) {
+        scene.world().modifyEntity(q, e -> que.accept((CriaEntity) e));
+    }
+
+    /** Las crías y sus trabajos. */
+    public static void crias(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("crias", "Las crías");
+        scene.configureBasePlate(0, 0, 7);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(20);
+        Vec3 cuerpo = util.vector().of(3.5, 2.3, 1.5);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(3.5, 1, 1.5), 0, true);
+        con(scene, e, x -> x.cuerpo.masa = 160);
+        scene.idle(25);
+        ElementLink<EntityElement> a = cria(scene, 2.4, 2.2, 0, CriaEntity.SEGUIR), b = cria(scene, 3.5, 2.8, 0, CriaEntity.SEGUIR), c = cria(scene, 4.6, 2.2, 0, CriaEntity.SEGUIR);
+        for (int i = 0; i < 3; i++) {
+            double x0 = 2.4 + 1.1 * i;
+            con(scene, e, x -> EfectosCliente.enEscena(x, Red.SALPICA, new Vec3(x0, 1, 2.4), 0.5f));
+        }
+        con(scene, e, x -> x.cuerpo.masa = 110);
+        texto(scene, "Cuando aprendes a tener crías, las sacas de tu propia masa: mantén la C y elige Crías", cuerpo, true);
+        texto(scene, "Te siguen y te defienden. En esa misma pantalla le das un trabajo a cada una, o el mismo a todas", util.vector().of(3.5, 1.5, 2.8), false);
+        BlockPos veta = util.grid().at(5, 1, 5);
+        cria(scene, c, x -> x.escena(CriaEntity.MINAR, false, null, ItemStack.EMPTY));
+        cria(scene, c, x -> girar(x, -25));
+        andar(scene, c, 0.6, 1.9, 24);
+        cria(scene, c, x -> x.escena(CriaEntity.MINAR, false, veta, ItemStack.EMPTY));
+        texto(scene, "Minar: buscan mineral por los alrededores, se lo comen y te traen la masa y las materias", util.vector().centerOf(veta), true);
+        scene.world().setBlock(veta, Blocks.AIR.defaultBlockState(), true);
+        cria(scene, c, x -> x.escena(CriaEntity.MINAR, false, null, ItemStack.EMPTY));
+        ElementLink<EntityElement> cosa = scene.world().createItemEntity(util.vector().of(1.5, 1.2, 5.3), Vec3.ZERO, new ItemStack(Items.DIAMOND));
+        cria(scene, a, x -> girar(x, 20));
+        cria(scene, a, x -> x.escena(CriaEntity.RECOGER, false, null, ItemStack.EMPTY));
+        andar(scene, a, -0.9, 2.8, 30);
+        scene.world().modifyEntity(cosa, x -> x.discard());
+        cria(scene, a, x -> {
+            x.escena(CriaEntity.RECOGER, false, null, new ItemStack(Items.DIAMOND));
+            girar(x, 205);
+        });
+        andar(scene, a, 1.2, -2.9, 30);
+        texto(scene, "Recoger: te traen todo lo que haya tirado por el suelo", util.vector().of(2.7, 1.5, 2.1), true);
+        ElementLink<EntityElement> z = bicho(scene, EntityType.HUSK, util.vector().of(3.5, 1, 5.5), 180);
+        scene.idle(15);
+        cria(scene, b, x -> x.escena(CriaEntity.LUCHAR, true, null, ItemStack.EMPTY));
+        andar(scene, b, 0, 2, 12);
+        cria(scene, b, x -> x.escena(CriaEntity.LUCHAR, false, null, ItemStack.EMPTY));
+        scene.world().modifyEntity(z, x -> ((LivingEntity) x).hurtTime = 10);
+        texto(scene, "Luchar: van a por los monstruos. Si algo les corta el paso, se deshacen en una nube y lo atraviesan", util.vector().of(3.5, 2, 5.5), true);
+        scene.world().modifyEntity(z, x -> x.discard());
+        texto(scene, "Y si las mandas adentro, recuperas casi toda su masa", cuerpo, false);
+        scene.markAsFinished();
+    }
+
+    private static void nivel(CreateSceneBuilder scene, BlockPos q, int n, float masa) {
+        scene.world().modifyBlockEntity(q, NidoBlockEntity.class, be -> {
+            be.nivel = n;
+            be.masa = masa;
+        });
+    }
+
+    /** El nido: masa con energía, refinar, defender y crecer. */
+    public static void nido(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("nido", "El nido");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(0.8f);
+        BlockPos q = util.grid().at(4, 1, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(q), Direction.DOWN);
+        scene.idle(60);
+        Vec3 centro = util.vector().of(4.5, 2.2, 5.5);
+        texto(scene, "El nido es tu casa. Haz clic en él una vez y será tuyo", centro, true);
+        scene.world().showSection(util.select().fromTo(5, 1, 5, 8, 1, 5), Direction.WEST);
+        scene.idle(20);
+        nivel(scene, q, 1, 190);
+        texto(scene, "Con la energía de un cable fabrica masa, y te recarga cuando estás cerca", util.vector().of(6.5, 1.5, 5.5), true);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(2, 1, 2.5), -30, true);
+        con(scene, e, x -> x.cuerpo.masa = 30);
+        scene.idle(25);
+        for (int i = 0; i < 4; i++) {
+            float m = 60 + 40 * i;
+            con(scene, e, x -> {
+                EfectosCliente.enEscena(x, Red.TRAGA, new Vec3(4.5, 2.2, 5.5), 0.5f);
+                x.cuerpo.masa = m;
+            });
+            scene.idle(12);
+        }
+        scene.overlay().showControls(util.vector().of(4.5, 3.4, 5.5), Pointing.DOWN, 50).withItem(new ItemStack(Items.RAW_IRON));
+        scene.world().modifyBlockEntity(q, NidoBlockEntity.class, be -> {
+            be.entra.setStackInSlot(0, new ItemStack(Items.RAW_IRON, 8));
+            be.avance = 1;
+        });
+        texto(scene, "Refina mineral: de cada uno saca dos lingotes, y tres cuando ha crecido. Se le puede meter y sacar con tubos", centro, true);
+        scene.world().modifyBlockEntity(q, NidoBlockEntity.class, be -> {
+            be.entra.setStackInSlot(0, ItemStack.EMPTY);
+            be.avance = 0;
+        });
+        nivel(scene, q, 2, 200);
+        scene.world().showSection(util.select().layer(1).substract(util.select().fromTo(4, 1, 5, 8, 1, 5)), Direction.UP);
+        scene.idle(50);
+        ElementLink<EntityElement> z = bicho(scene, EntityType.HUSK, util.vector().of(6.5, 1, 2.5), 90);
+        scene.idle(15);
+        con(scene, e, x -> EfectosCliente.enEscena(x, Red.PINCHO, new Vec3(6.5, 1, 2.5), 1.3f));
+        scene.world().modifyEntity(z, x -> ((LivingEntity) x).hurtTime = 10);
+        texto(scene, "Ábrelo para hacerlo crecer. Con el segundo nivel se defiende con pinchos, y vuelves aquí si mueres", util.vector().of(6.5, 2, 2.5), true);
+        scene.world().modifyEntity(z, x -> x.discard());
+        nivel(scene, q, 3, 700);
+        scene.idle(60);
+        texto(scene, "Y completo nota dónde se esconde la otra colmena", util.vector().of(4.5, 5, 5.5), true);
+        scene.markAsFinished();
+    }
+
+    private static ElementLink<EntityElement> cazador(CreateSceneBuilder scene, int tipo, double x, double z, float giro) {
+        ElementLink<EntityElement> e = scene.world().createEntity(l -> {
+            CazadorEntity c = new CazadorEntity(EnjambreRegistro.CAZADOR.get(), l);
+            c.tipo(tipo);
+            c.setNoGravity(true);
+            c.setPos(x, 6, z);
+            c.setOldPosAndRot();
+            girar(c, giro);
+            c.cae(true);
+            return c;
+        });
+        return e;
+    }
+
+    /** Los cazadores, la red y el módulo. */
+    public static void cazadores(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("cazadores", "Los cazadores");
+        scene.configureBasePlate(0, 0, 9);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(15);
+        Vec3 cuerpo = util.vector().of(4.5, 2.3, 2);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(4.5, 1, 2), 0, true);
+        con(scene, e, x -> {
+            x.cuerpo.masa = 140;
+            x.cuerpo.niveles[Habilidad.FILO.ordinal()] = 2;
+        });
+        scene.idle(25);
+        texto(scene, "Cuanto más comes, más se te nota: es el ojo que sale junto a la masa. Bajo tierra se nota menos", cuerpo, true);
+        ElementLink<EntityElement> r = cazador(scene, CazadorEntity.RIFLE, 2, 7, 205), k = cazador(scene, CazadorEntity.CAPITAN, 6.5, 6.5, 157);
+        for (int i = 0; i < 20; i++) {
+            for (var q : java.util.List.of(r, k))
+                scene.world().modifyEntity(q, x -> {
+                    x.yo = x.yOld = x.getY();
+                    x.setPos(x.getX(), x.getY() - 0.25, x.getZ());
+                });
+            scene.idle(1);
+        }
+        for (var q : java.util.List.of(r, k))
+            scene.world().modifyEntity(q, x -> {
+                x.setOldPosAndRot();
+                ((CazadorEntity) x).cae(false);
+            });
+        scene.idle(5);
+        texto(scene, "Cuando se llena, los cazadores caen del cielo. Sus armas son eléctricas, y eso es lo que más nos duele", util.vector().of(6.5, 2.4, 6.5), true);
+        scene.world().modifyEntity(r, x -> ((CazadorEntity) x).posa = true);
+        scene.idle(CazadorEntity.CARGA + 8);
+        scene.world().modifyEntity(r, x -> {
+            CazadorEntity z = (CazadorEntity) x;
+            TIRA[0] = z;
+        });
+        con(scene, e, x -> {
+            if (TIRA[0] != null)
+                EfectosCliente.disparaEnEscena(x, TIRA[0], x.position().add(0, 1, 0));
+            TIRA[0] = null;
+            x.hurtTime = 10;
+            x.cuerpo.masa = 100;
+        });
+        scene.idle(12);
+        texto(scene, "El del rifle avisa antes de disparar: se le enciende una línea. Ponte detrás de algo", util.vector().of(2, 2.4, 7), false);
+        con(scene, e, x -> x.cuerpo.calambre = 110);
+        texto(scene, "El capitán lanza una red que te deja clavado. Hecho un charco te escapas de ella", cuerpo, true);
+        con(scene, e, x -> {
+            x.cuerpo.calambre = 0;
+            x.cuerpo.piel = Materia.COBRE.ordinal();
+            x.cuerpo.muda = 0;
+        });
+        texto(scene, "La piel de cobre se lleva la electricidad al suelo. Y con la forma de un animal te pierden el rastro", cuerpo, true);
+        scene.world().modifyEntity(k, x -> x.discard());
+        scene.world().createItemEntity(util.vector().of(6.5, 1.3, 6.5), Vec3.ZERO, EnjambreItems.MODULO.asStack());
+        scene.idle(10);
+        texto(scene, "El capitán suelta su módulo de radio. Úsalo y borras tu rastro durante un día", util.vector().of(6.5, 1.5, 6.5), true);
+        scene.markAsFinished();
+    }
+
+    /** El cazador que dispara, para pasarlo de un paso de la escena al siguiente. */
+    private static final CazadorEntity[] TIRA = new CazadorEntity[1];
+
+    /** La otra colmena, su reina y el titán. */
+    public static void reina(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("reina", "La reina y el titán");
+        scene.configureBasePlate(0, 0, 11);
+        scene.scaleSceneView(0.62f);
+        BlockPos q = util.grid().at(7, 2, 8);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(25);
+        texto(scene, "La otra colmena está lejos. Tu nido completo te pone la marca. En el centro late su corazón", util.vector().of(7.5, 4, 8.5), true);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(3, 1, 2.5), -40, true);
+        con(scene, e, x -> {
+            x.cuerpo.masa = 300;
+            x.cuerpo.niveles[Habilidad.FILO.ordinal()] = 3;
+        });
+        scene.idle(20);
+        for (int i = 0; i < 55; i++) {
+            int n = i + 1;
+            scene.world().modifyBlockEntity(q, CorazonBlockEntity.class, be -> be.despierta = n);
+            scene.idle(1);
+        }
+        scene.world().modifyBlockEntity(q, CorazonBlockEntity.class, be -> be.despierta = 0);
+        ElementLink<EntityElement> r = scene.world().createEntity(l -> {
+            ReinaEntity x = new ReinaEntity(EnjambreRegistro.REINA.get(), l);
+            x.setNoGravity(true);
+            x.setPos(6, 1, 5.6);
+            x.setOldPosAndRot();
+            x.setOnGround(true);
+            girar(x, 135);
+            return x;
+        });
+        scene.idle(20);
+        texto(scene, "Si te acercas o lo golpeas, sale su reina. Ve lleno de masa: pega fuerte, salta y saca crías", util.vector().of(6, 4, 5.6), true);
+        scene.world().modifyEntity(r, x -> ((ReinaEntity) x).atacar(ReinaEntity.TAJO));
+        scene.idle(ReinaEntity.DURA[ReinaEntity.TAJO]);
+        scene.world().modifyEntity(r, x -> ((ReinaEntity) x).atacar(ReinaEntity.NADA));
+        texto(scene, "Los rayos y la electricidad le duelen el doble, igual que a ti", util.vector().of(6, 4, 5.6), false);
+        con(scene, e, x -> EfectosCliente.enEscena(x, Red.REVIENTA, new Vec3(6, 2.6, 5.6), 50));
+        scene.world().modifyEntity(r, x -> x.discard());
+        scene.world().createItemEntity(util.vector().of(6, 1.4, 5.6), Vec3.ZERO, EnjambreItems.NUCLEO_REINA.asStack());
+        scene.idle(30);
+        texto(scene, "Al caer suelta su núcleo. Absórbelo con el botón derecho y podrás aprender a ser un titán", util.vector().of(6, 1.8, 5.6), true);
+        con(scene, e, x -> {
+            x.cuerpo.titan = true;
+            EfectosCliente.enEscena(x, Red.ONDA, x.position(), 5);
+        });
+        scene.idle(35);
+        texto(scene, "Con 160 de masa, elígelo en la rueda de la C. Creces hasta casi seis metros y tus golpes levantan el suelo", util.vector().of(3, 6, 2.5), true);
+        con(scene, e, x -> x.cuerpo.golpe = 1);
+        scene.idle(Cuerpo.PEGA);
+        con(scene, e, x -> EfectosCliente.enEscena(x, Red.MARTILLO, new Vec3(5, 1, 4.8), 5));
+        scene.idle(25);
+        texto(scene, "Gasta masa todo el rato: cuando queda poca, vuelves a tu tamaño", util.vector().of(3, 4, 2.5), false);
         scene.markAsFinished();
     }
 }

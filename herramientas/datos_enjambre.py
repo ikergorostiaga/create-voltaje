@@ -308,6 +308,33 @@ INGLES = {
         'Then it returns with its mass. Upgraded, it jumps from one enemy to another',
         'With Second Core, whatever you have above 60% of the bar is stored apart',
         'If you are destroyed you do not die: the core remains, you can move, and the body rebuilds from that reserve']),
+    'crias': ('The offspring', [
+        'Once you learn to have offspring, you take them out of your own mass: hold C and choose Offspring',
+        'They follow and defend you. On that same screen you give each one a job, or the same job to all',
+        'Mine: they look for ore nearby, eat it and bring you the mass and the materials',
+        'Collect: they bring you everything lying on the ground',
+        'Fight: they go after monsters. If something blocks the way, they melt into a cloud and go through it',
+        'And if you call them back in, you recover almost all their mass']),
+    'nido': ('The nest', [
+        'The nest is your home. Click it once and it is yours',
+        'With power from a cable it makes mass, and it recharges you when you are close',
+        'It refines ore: two ingots from each, and three once it has grown. Pipes can feed and empty it',
+        'Open it to make it grow. At level two it defends itself with spikes, and you come back here if you die',
+        'And once complete it senses where the other hive is hiding']),
+    'cazadores': ('The hunters', [
+        'The more you eat, the more you are noticed: that is the eye next to your mass. Underground you are noticed less',
+        'When it fills up, hunters drop from the sky. Their weapons are electric, and that is what hurts us most',
+        'The rifleman gives a warning before shooting: a line lights up. Get behind something',
+        'The captain throws a net that pins you down. As a puddle you slip out of it',
+        'Copper skin takes the electricity to the ground. And in the shape of an animal they lose your trail',
+        'The captain drops a radio module. Use it and you erase your trail for a day']),
+    'reina': ('The queen and the titan', [
+        'The other hive is far away. Your complete nest sets the marker. Its heart beats in the middle',
+        'If you get close or hit it, the queen comes out. Go full of mass: she hits hard, leaps and releases offspring',
+        'Lightning and electricity hurt her twice as much, just like you',
+        'When she falls she drops her core. Absorb it with right-click and you can learn to be a titan',
+        'With 160 mass, choose it on the C wheel. You grow to almost six metres and your blows lift the ground',
+        'It spends mass all the time: when little is left, you return to your size']),
 }
 ruta = os.path.join(JAVA, 'ponder', 'EnjambrePonderScenes.java')
 escenas = re.findall(r'scene\.title\("([a-z0-9_]+)", "([^"]*)"\);(.*?)\n    }\n', open(ruta, encoding='utf-8').read(), re.S)
