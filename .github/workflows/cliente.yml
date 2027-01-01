@@ -1,27 +1,12 @@
 name: Capturas del juego
 
-# Se lanza al tocar esto o a mano: abre el juego y publica las capturas en la release "capturas".
+# Se lanza solo a mano: abre el juego y publica las capturas en la release "capturas".
 on:
   workflow_dispatch:
     inputs:
       partes:
         description: Qué partes sacar, a la vez (base, nuevas, ponder, tanque, armas4, base4, ponder4, v20, ponder20, luna, cohete, aparatos, sala, ponder_espacio, rover, base3, ponder_base3, marte, viaje, ponder_marte, orbita, selenitas, ponder_orbita, v21, ponder21, ovnis, ovnis2, ponder5, v22, ponder22, europa, batiscafo, ponder_europa, cinturon, terraformador, portal, ponder_cinturon, central, argos, genetica, ponder23, mar, piratas, guerra, ponder6, cromo, ponder_cromo, cromo_armas, cromo_cabeza, ponder_cromo2)
         default: '["nuevas"]'
-  push:
-    paths:
-      - '.github/workflows/cliente.yml'
-      - '.github/scripts/capturas.sh'
-      - '.github/escena-defensa/**'
-      - '.github/escena-espacio/**'
-      - '.github/escena-europa/**'
-      - '.github/escena-cinturon/**'
-      - '.github/escena-v23/**'
-      - '.github/escena-mar/**'
-      - '.github/escena-guerra/**'
-      - '.github/escena-cromo/**'
-      - '.github/escena-cromo2/**'
-      - '.github/escena-cromo3/**'
-      - '.github/escena-ciudad/**'
 
 permissions:
   contents: write
@@ -29,6 +14,8 @@ permissions:
 jobs:
   capturas:
     runs-on: ubuntu-latest
+    # iker no quiere un correo por cada fallo: el trabajo sale en rojo, pero la ejecución no cuenta como fallida
+    continue-on-error: true
     timeout-minutes: 45
     # en el mensaje del commit: [todo] saca las tres partes, [ponder] las nuevas y Ponder, [tanque] solo el tanque; si no, solo las nuevas
     strategy:

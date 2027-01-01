@@ -11,6 +11,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # iker no quiere un correo por cada fallo: el trabajo sale en rojo, pero la ejecución no cuenta como fallida
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
