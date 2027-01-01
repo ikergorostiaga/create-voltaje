@@ -399,21 +399,22 @@ public final class CuerpoDibujo {
         for (int i = 0; i < 120; i++) {
             float r = Mth.sqrt(Celulas.azar(i, 1)), a = Celulas.azar(i, 2) * Mth.TWO_PI + t * 0.012f * (Celulas.azar(i, 6) - 0.5f) * 6, cola = Celulas.azar(i, 3) * 2.6f * r;
             float x = Mth.sin(a) * r * ancho * (1 + 0.1f * Mth.sin(t * 0.17f + a * 3)) - vx * cola, z = Mth.cos(a) * r * ancho * (1 + 0.1f * Mth.cos(t * 0.13f + a * 2)) - vz * cola;
-            float y = 0.03f + 0.13f * (1 - r * r) * talla + 0.03f * Mth.sin(t * 0.25f - r * 7 + i), s = (0.085f + 0.05f * Celulas.azar(i, 4)) * talla * Celulas.fina(p, x, y, z);
+            float y = 0.03f + 0.13f * (1 - r * r) * talla + 0.03f * Mth.sin(t * 0.25f - r * 7 + i), s = (0.085f + 0.05f * Celulas.azar(i, 4)) * talla, f = Math.min(1, Celulas.fina(p, x, y, z) * 2.6f);
             boolean luce = i % 9 == 0;
             Materia m = v.piel;
             int color = luce ? Celulas.mezcla(v.color, 0.7f + 0.3f * Mth.sin(t * 0.2f + i)) : m != null ? Celulas.mezcla(m.color, 0.7f + 0.3f * Celulas.azar(i, 5)) : metal(v, i);
-            Celulas.caja(vc, p, x, y, z, s * 0.62f, 0.035f + 0.02f * Celulas.azar(i, 7), s * 0.62f, a + t * 0.01f, 0.25f * Mth.sin(t * 0.2f + i), (luce ? Celulas.LUZ : m != null ? Celulas.CLARO : Celulas.METAL) + i % (luce ? 4 : 8), color, luce ? LightTexture.FULL_BRIGHT : luz,
+            Celulas.caja(vc, p, x, y, z, s * 0.62f * f, (0.035f + 0.02f * Celulas.azar(i, 7)) * f, s * 0.62f * f, a + t * 0.01f, 0.25f * Mth.sin(t * 0.2f + i), (luce ? Celulas.LUZ : m != null ? Celulas.CLARO : Celulas.METAL) + i % (luce ? 4 : 8), color, luce ? LightTexture.FULL_BRIGHT : luz,
                     OverlayTexture.NO_OVERLAY);
         }
         // los ojos, que miran hacia donde va
         float sx = -Mth.sin(mira), sz = Mth.cos(mira), parpadea = Mth.sin(t * 0.021f) > 0.985f ? 0.2f : 1;
+        float cerca = Math.min(1, Celulas.fina(p, sx * 0.34f, 0.17f, sz * 0.34f) * 3);
         for (int i = -1; i <= 1; i += 2)
-            Celulas.caja(vc, p, sx * 0.34f * k * talla + sz * 0.13f * i * talla, 0.17f * talla + 0.02f * Mth.sin(t * 0.1f), sz * 0.34f * k * talla - sx * 0.13f * i * talla, 0.07f * talla, 0.035f * parpadea * talla, 0.05f * talla, -mira, 0, Celulas.LUZ + 4,
+            Celulas.caja(vc, p, sx * 0.34f * k * talla + sz * 0.13f * i * talla, 0.17f * talla + 0.02f * Mth.sin(t * 0.1f), sz * 0.34f * k * talla - sx * 0.13f * i * talla, 0.07f * talla * cerca, 0.035f * parpadea * talla * cerca, 0.05f * talla * cerca, -mira, 0, Celulas.LUZ + 4,
                     Celulas.entre(v.color, 0xFFFFFF, 0.55f), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         ms.pushPose();
         ms.translate(0, 0.1, 0);
-        LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), 0.4f * k * talla, (v.color >> 16 & 255) / 255f, (v.color >> 8 & 255) / 255f, (v.color & 255) / 255f, 0.35f);
+        LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), 0.4f * k * talla, (v.color >> 16 & 255) / 255f, (v.color >> 8 & 255) / 255f, (v.color & 255) / 255f, 0.35f * cerca);
         ms.popPose();
     }
 
