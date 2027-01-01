@@ -73,7 +73,7 @@ public class RuedaScreen extends Screen {
         float empieza = -paso / 2;
         sobre = lejos < 30 ? -1 : Math.floorMod(Mth.floor((a - empieza) / paso), n);
         if (sobre != antes && antes != -2)
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.9f, 0.1f));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.9f, 0.1f));
         antes = sobre;
         Cuerpo c = Cuerpo.de(minecraft.player);
         for (int i = 0; i < n; i++) {

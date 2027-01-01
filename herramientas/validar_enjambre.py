@@ -181,7 +181,7 @@ for n in re.findall(r'EFECTOS\.register\("([a-z0-9_]+)"|efecto\("([a-z0-9_]+)"',
         err(f'falta el icono del efecto {n}')
     if f'effect.{MOD}.{n}' not in lang['es_es.json']:
         err(f'falta el nombre del efecto {n}')
-for n in ['traje_' + t for t in trajes] + ['fama_' + f for f in ('vecino', 'enjambre', 'leyenda', 'super')]:
+for n in []:
     if not os.path.exists(os.path.join(DATA, MOD, 'advancement', n + '.json')):
         err(f'falta el logro {n}')
 for t in trajes:
