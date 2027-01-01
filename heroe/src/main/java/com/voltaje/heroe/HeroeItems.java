@@ -25,7 +25,7 @@ public class HeroeItems {
     public static final ItemEntry<BrazaleteItem> BRAZALETE = VoltajeHeroe.REGISTRATE.item("brazalete", BrazaleteItem::new).properties(p -> p.stacksTo(1)).register();
     public static final Map<Modulo, ItemEntry<ModuloItem>> MODULOS = modulos();
     public static final ItemEntry<Item> NUCLEO_ARCO = VoltajeHeroe.REGISTRATE.item("nucleo_arco", Item::new).register(), PLACA = VoltajeHeroe.REGISTRATE.item("placa_blindada", Item::new).register(),
-            NUCLEO_INESTABLE = VoltajeHeroe.REGISTRATE.item("nucleo_inestable", NucleoInestable::new).properties(p -> p.stacksTo(16).rarity(Rarity.RARE).fireResistant()).register();
+            NUCLEO_INESTABLE = VoltajeHeroe.REGISTRATE.<Item>item("nucleo_inestable", NucleoInestable::new).properties(p -> p.stacksTo(16).rarity(Rarity.RARE).fireResistant()).register();
 
     /** Dice de dónde sale, que no se fabrica. */
     private static class NucleoInestable extends Item {
