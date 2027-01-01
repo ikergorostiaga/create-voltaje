@@ -103,6 +103,8 @@ public class AvionEntity extends Entity {
                 estado(CAE);
                 return;
             }
+            if (e == CAE)
+                estado(SUJETO);
             // va hacia donde mira quien lo lleva; con W más deprisa y con S casi parado
             float gira = Mth.wrapDegrees(p.getYRot() - getYRot());
             setYRot(getYRot() + Mth.clamp(gira, -2.2f, 2.2f));

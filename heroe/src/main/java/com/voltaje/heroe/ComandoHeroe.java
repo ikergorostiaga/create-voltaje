@@ -71,7 +71,7 @@ public final class ComandoHeroe {
 
     private static int vestir(ServerPlayer p, Modelo m, int como, boolean ya) {
         ItemStack s = HeroeItems.TRAJES.get(m).get().lleno();
-        for (Modulo x : Modulo.TODOS)
+        for (Modulo x : java.util.List.of(Modulo.UNIRRAYO, Modulo.MISILES, Modulo.CENTINELA, Modulo.TURBO, Modulo.ESCUDO, Modulo.REPARACION))
             if (TrajeItem.cuantos(s) < m.modulos)
                 TrajeItem.poner(s, x, true);
         Puesto x = Puesto.de(p);
