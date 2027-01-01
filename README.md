@@ -222,6 +222,7 @@ Todos necesitan Voltaje y Create, y cada uno tiene su propia pestaña del creati
 - **Voltaje: Feria.** Una montaña rusa que diseñas tramo a tramo, noria, coches de choque y visitantes que pagan. También carreras: grabas un circuito dando una vuelta y corres contra rivales.
 - **Voltaje: Cocina.** Diecisiete platos con efectos y un restaurante con clientes, crítico y robots que ayudan.
 - **Voltaje: Héroe.** El traje de superhéroe; abajo está todo.
+- **Voltaje: Enjambre.** Juegas siendo un alien hecho de nanites; también está abajo.
 
 ## Voltaje: Héroe (el décimo mod)
 
@@ -243,6 +244,20 @@ Todos necesitan Voltaje y Create, y cada uno tiene su propia pestaña del creati
 - **Doctor Cortocircuito:** con 40 de fama se le reta desde la central. Suelta los núcleos inestables que hacen falta para el Coloso.
 
 Para operadores: `/voltaje_heroe traje <quién> <modelo|nada>`, `emergencia <central> <cual>` y `fama <quién> <cuánta>`.
+
+## Voltaje: Enjambre (el undécimo mod)
+
+Al empezar una partida nueva te pregunta **qué quieres ser: humano o alien**. El alien cae del cielo en una cápsula y se forma en el cráter, sin nada. En un mundo ya empezado te conviertes con la **Semilla de nanites** (y con ella vuelves a ser humano). Para que no pregunte: `/gamerule voltajeEnjambreElegir false`.
+
+- **Masa:** no tienes hambre, tienes masa. Es tu vida, tu comida y tu munición: los golpes te la quitan, los ataques la gastan y absorber la da. Con mucha creces y con poca encoges.
+- **Absorber:** con la mano vacía, mantén la **R** mirando un bloque. También se come lo que lleves en la mano, lo que haya tirado por el suelo y la energía de una máquina de Voltaje. Lo que guarda cosas dentro no se toca.
+- **Materias:** hay 16 (piedra, hierro, cobre, diamante...) y cada bloque u objeto da la suya. Al mirarlo en el inventario pone cuánta. El cuerpo se queda con trocitos de lo que comes.
+- **Evolución:** toca la **C**. Hay 18 habilidades: aguantar más, correr, saltar, ver a oscuras, picar más duro, curarte solo... Cada una se paga con materias.
+- **La rueda:** mantén la **C** para elegir cuánto devoras de una vez (un bloque, 3x3, una veta, un árbol entero o un túnel) y qué ataque usas.
+- **Ataques:** con la mano vacía, el botón derecho. Pinchos que salen del suelo, un tentáculo que agarra y lanza (o te lleva a ti), y el brazo martillo.
+- **Cuidado con los rayos:** la electricidad te hace el doble de daño hasta que aprendes *Conductor*.
+
+Para operadores: `/voltaje_enjambre ser <quién> alien|humano|nuevo`, `masa <quién> <cuánta>`, `materia <quién> <cuál|todas> <cuánta>` y `habilidad <quién> <cuál|todas> <nivel>`.
 
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").
