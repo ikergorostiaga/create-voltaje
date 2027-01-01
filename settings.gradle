@@ -38,3 +38,6 @@ include 'cocina'
 
 // El décimo mod: Voltaje: Héroe (necesita Voltaje, pero no los otros ocho)
 include 'heroe'
+
+// El undécimo mod: Voltaje: Enjambre (necesita Voltaje, pero no los otros nueve)
+include 'enjambre'

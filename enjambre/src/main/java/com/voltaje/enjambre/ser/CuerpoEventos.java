@@ -1,0 +1,434 @@
+package com.voltaje.enjambre.ser;
+
+import java.util.Iterator;
+import java.util.List;
+
+import com.voltaje.enjambre.EnjambreRegistro;
+import com.voltaje.enjambre.Logros;
+import com.voltaje.enjambre.VoltajeEnjambre;
+import com.voltaje.enjambre.llegada.CapsulaEntity;
+import com.voltaje.enjambre.llegada.Llegada;
+import com.voltaje.enjambre.red.Red;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/** Lo que le pasa al cuerpo del alien: la masa en vez del hambre y de la vida, las fuerzas que da, los golpes y picar con la mano. */
+@EventBusSubscriber(modid = VoltajeEnjambre.MOD_ID)
+public final class CuerpoEventos {
+
+    private static final ResourceLocation ID = VoltajeEnjambre.rl("cuerpo");
+    /** La marca que miran Espacio e Infección para saber que no necesita respirar. */
+    public static final String AIRE = "voltaje_aire_propio", ALIEN = "voltaje_enjambre";
+    private static final float[] VELOCIDAD = { 2, 4, 6, 8, 10 };
+    /** Ya está rompiendo lo de alrededor: que no se llame a sí mismo. */
+    static boolean picando = false;
+
+    private CuerpoEventos() {
+    }
+
+    @SubscribeEvent
+    public static void cadaTick(PlayerTickEvent.Post event) {
+        Player p = event.getEntity();
+        if (p.level().isClientSide) {
+            Cuerpo c = Cuerpo.si(p);
+            if (c != null)
+                com.voltaje.enjambre.client.EnjambreCliente.tick(p, c);
+        } else if (p instanceof ServerPlayer sp)
+            tick(sp, Cuerpo.de(sp));
+    }
+
+    public static void tick(ServerPlayer p, Cuerpo c) {
+        elegir(p, c);
+        for (Iterator<Cuerpo.Frase> i = c.frases.iterator(); i.hasNext();) {
+            Cuerpo.Frase f = i.next();
+            if (f.cuando() <= 0) {
+                i.remove();
+                Cuerpo.decir(p, f.que());
+            }
+        }
+        if (!c.frases.isEmpty())
+            c.frases.replaceAll(f -> new Cuerpo.Frase(f.cuando() - 1, f.que()));
+        if (c.ser != Cuerpo.ALIEN) {
+            if (c.puesto)
+                fuerza(p, c);
+            if (c.cambiado)
+                c.contar(p);
+            return;
+        }
+        if (!p.getTags().contains(ALIEN))
+            p.addTag(ALIEN);
+        if (!p.getTags().contains(AIRE))
+            p.addTag(AIRE);
+        if (!p.isAlive())
+            return;
+        if (c.forma < Cuerpo.FORMAR) {
+            c.forma++;
+            c.cambiado |= c.forma == Cuerpo.FORMAR;
+        }
+        comer(p, c);
+        if (p.tickCount % 3 == 0)
+            fuerza(p, c);
+        Absorber.tick(p, c);
+        Ataques.tick(p, c);
+        int r = c.nivel(Habilidad.REGENERA);
+        if (r > 0 && p.tickCount % (r == 1 ? 100 : r == 2 ? 50 : 20) == 0 && c.masa < c.max() * 0.5f)
+            c.ganar(1);
+        if (c.vista && c.sabe(Habilidad.VISION) && p.tickCount % 20 == 0)
+            p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 420, 0, true, false, false));
+        if (c.cambiado)
+            c.contar(p);
+        else if (p.tickCount % 3 == 0 && Math.abs(c.masa - c.contada) > 0.04f) {
+            c.contada = c.masa;
+            Red.masa(p, c.masa);
+        }
+    }
+
+    /** Al empezar una partida nueva se le pregunta qué quiere ser. Quien ya llevaba tiempo jugando sigue siendo humano. */
+    private static void elegir(ServerPlayer p, Cuerpo c) {
+        if (c.llega != null) {
+            // la cápsula se ha perdido por el camino (ha salido del juego a mitad de caída): llega ya
+            if (p.getVehicle() instanceof CapsulaEntity)
+                c.perdido = 0;
+            else if (++c.perdido > 40)
+                Llegada.estrellar(p.serverLevel(), c.llega, p);
+            return;
+        }
+        if (c.ser != Cuerpo.SIN_ELEGIR || c.preguntado || p.connection == null || p.tickCount < 30)
+            return;
+        if (p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) < 400 && p.serverLevel().getGameRules().getBoolean(EnjambreRegistro.ELEGIR)) {
+            c.preguntado = true;
+            Red.elegir(p);
+        } else
+            c.ser = Cuerpo.HUMANO;
+    }
+
+    /** El hambre no existe: lo que cansa gasta masa, y sin masa no se corre ni se cura. */
+    private static void comer(ServerPlayer p, Cuerpo c) {
+        FoodData f = p.getFoodData();
+        float cansa = f.getExhaustionLevel();
+        if (cansa > 0) {
+            float gasta = cansa / 4 * (1 - 0.2f * c.nivel(Habilidad.METABOLISMO));
+            c.masa = Math.max(0, c.masa - gasta);
+            f.setExhaustion(0);
+        }
+        int come = c.masa >= 1 ? 20 : 6;
+        if (f.getFoodLevel() != come)
+            f.setFoodLevel(come);
+        f.setSaturation(0);
+        if (c.masa < 12 && p.tickCount % 400 == 0)
+            Cuerpo.decir(p, "Nos deshacemos. Necesitamos materia");
+        if (c.masa < 8)
+            Logros.dar(p, "poca_cosa");
+    }
+
+    // ------------------------------------------------------------------ la fuerza
+
+    private static void poner(Player p, Holder<Attribute> a, double v, Operation op) {
+        AttributeInstance i = p.getAttribute(a);
+        if (i == null)
+            return;
+        AttributeModifier ya = i.getModifier(ID);
+        if (v == 0) {
+            if (ya != null)
+                i.removeModifier(ID);
+        } else if (ya == null || ya.amount() != v)
+            i.addOrUpdateTransientModifier(new AttributeModifier(ID, v, op));
+    }
+
+    static void fuerza(ServerPlayer p, Cuerpo c) {
+        boolean si = c.ser == Cuerpo.ALIEN;
+        c.puesto = si;
+        boolean mano = si && p.getMainHandItem().isEmpty();
+        int filo = c.nivel(Habilidad.FILO), agil = c.nivel(Habilidad.AGIL), salta = c.nivel(Habilidad.RESORTE), lejos = c.nivel(Habilidad.ALCANCE);
+        poner(p, Attributes.MAX_HEALTH, si ? -12 : 0, Operation.ADD_VALUE);
+        if (p.getHealth() > p.getMaxHealth())
+            p.setHealth(p.getMaxHealth());
+        poner(p, Attributes.ATTACK_DAMAGE, mano ? 1 + (filo == 0 ? 0 : 1 + filo * 3) : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.MOVEMENT_SPEED, si ? 0.05 + agil * 0.12 : 0, Operation.ADD_MULTIPLIED_BASE);
+        poner(p, Attributes.ATTACK_SPEED, si ? agil * 0.5 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.STEP_HEIGHT, si && agil >= 2 ? 0.5 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.JUMP_STRENGTH, si ? salta * 0.1 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.SAFE_FALL_DISTANCE, si ? 2 + salta * 4 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.BLOCK_INTERACTION_RANGE, si ? lejos * 1.5 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.ENTITY_INTERACTION_RANGE, si ? lejos * 0.8 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.KNOCKBACK_RESISTANCE, si ? c.nivel(Habilidad.DENSIDAD) * 0.1 : 0, Operation.ADD_VALUE);
+        // crece y encoge poco a poco
+        AttributeInstance t = p.getAttribute(Attributes.SCALE);
+        AttributeModifier ya = t == null ? null : t.getModifier(ID);
+        double hay = ya == null ? 0 : ya.amount(), quiere = si ? c.talla() - 1 : 0;
+        double va = Math.abs(quiere - hay) < 0.012 ? hay : hay + Math.clamp(quiere - hay, -0.03, 0.02);
+        poner(p, Attributes.SCALE, si ? Math.round(va * 1000) / 1000.0 : 0, Operation.ADD_VALUE);
+        if (!si) {
+            p.removeTag(ALIEN);
+            p.removeTag(AIRE);
+        }
+    }
+
+    // ------------------------------------------------------------------ los golpes
+
+    @SubscribeEvent
+    public static void alRecibir(LivingIncomingDamageEvent event) {
+        Cuerpo c = Cuerpo.si(event.getEntity());
+        if (c == null || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))
+            return;
+        if (c.llega != null) {
+            event.setCanceled(true);
+            return;
+        }
+        if (c.ser != Cuerpo.ALIEN || !(event.getEntity() instanceof ServerPlayer p))
+            return;
+        DamageSource s = event.getSource();
+        if (!c.formado() || s.is(DamageTypes.STARVE) || s.is(DamageTypes.DROWN)) {
+            event.setCanceled(true);
+            return;
+        }
+        if (s.is(DamageTypeTags.IS_LIGHTNING)) {
+            // la electricidad le revuelve las piezas, hasta que aprende a bebérsela
+            if (c.sabe(Habilidad.CONDUCTOR)) {
+                c.ganar(event.getAmount() * 2);
+                Logros.dar(p, "rayo");
+                event.setCanceled(true);
+            } else
+                event.setAmount(event.getAmount() * 2);
+        }
+    }
+
+    /** La masa se lleva el golpe; solo lo que no pueda parar llega al núcleo. */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void alDoler(LivingDamageEvent.Pre event) {
+        Cuerpo c = Cuerpo.alien(event.getEntity());
+        if (c == null || !(event.getEntity() instanceof ServerPlayer p) || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))
+            return;
+        float d = event.getNewDamage(), para = Math.min(d, c.masa / Cuerpo.POR_GOLPE);
+        if (para <= 0)
+            return;
+        c.masa -= para * Cuerpo.POR_GOLPE;
+        event.setNewDamage(d - para);
+        p.serverLevel().sendParticles(EnjambreRegistro.CHISPA.get(), p.getX(), p.getY() + p.getBbHeight() * 0.55, p.getZ(), Math.min(40, 6 + Math.round(para * 2)), 0.25, 0.35, 0.25, 0.22);
+        Ataques.sonar(p, EnjambreRegistro.SON_DOLOR.get(), 0.7f, 0.9f + p.getRandom().nextFloat() * 0.3f);
+        c.avisar();
+    }
+
+    @SubscribeEvent
+    public static void alCaer(LivingFallEvent event) {
+        Cuerpo c = Cuerpo.alien(event.getEntity());
+        if (c == null)
+            return;
+        event.setDamageMultiplier(c.nivel(Habilidad.RESORTE) >= 2 ? 0 : event.getDamageMultiplier() * 0.5f);
+        if (event.getDistance() > 5 && event.getEntity() instanceof ServerPlayer p)
+            Red.efecto(p.serverLevel(), Red.SALPICA, p, p.position(), Math.min(1, event.getDistance() / 20), c.color);
+    }
+
+    @SubscribeEvent
+    public static void alRespirar(LivingBreatheEvent event) {
+        if (Cuerpo.alien(event.getEntity()) != null)
+            event.setCanBreathe(true);
+    }
+
+    /** Ni hambre ni veneno: no hay estómago. */
+    @SubscribeEvent
+    public static void alEnfermar(MobEffectEvent.Applicable event) {
+        if (event.getEffectInstance() != null && Cuerpo.alien(event.getEntity()) != null && (event.getEffectInstance().is(MobEffects.HUNGER) || event.getEffectInstance().is(MobEffects.POISON)))
+            event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+    }
+
+    /** Lo que mata con el cuerpo, en parte se lo queda. */
+    @SubscribeEvent
+    public static void alMatar(LivingDeathEvent event) {
+        if (!(event.getSource().getDirectEntity() instanceof ServerPlayer p) || event.getEntity() == p || !p.getMainHandItem().isEmpty())
+            return;
+        Cuerpo c = Cuerpo.alien(p);
+        if (c == null)
+            return;
+        float v = event.getEntity().getMaxHealth();
+        Evolucion.recibir(p, c, new Alimento.Da(Math.min(30, v * 0.4f), Materia.ORGANICO, event.getEntity() instanceof Animal ? 3 : 2), 1);
+        Red.efecto(p.serverLevel(), Red.TRAGA, p, event.getEntity().position().add(0, event.getEntity().getBbHeight() / 2, 0), event.getEntity().getBbWidth(), c.color);
+    }
+
+    // ------------------------------------------------------------------ comer de verdad
+
+    @SubscribeEvent
+    public static void alUsar(PlayerInteractEvent.RightClickItem event) {
+        Player p = event.getEntity();
+        Cuerpo c = Cuerpo.alien(p);
+        ItemStack s = event.getItemStack();
+        if (c == null || !s.has(DataComponents.FOOD) || p.isUsingItem() || c.masa >= c.max() - 0.5f)
+            return;
+        p.startUsingItem(event.getHand());
+        event.setCancellationResult(InteractionResult.CONSUME);
+        event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public static void alAcabar(LivingEntityUseItemEvent.Finish event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || !event.getItem().has(DataComponents.FOOD))
+            return;
+        Cuerpo c = Cuerpo.alien(p);
+        Alimento.Da d = c == null ? null : Alimento.de(event.getItem());
+        if (d != null)
+            Evolucion.recibir(p, c, d, 1);
+    }
+
+    // ------------------------------------------------------------------ picar con la mano
+
+    private static Cuerpo garra(Player p) {
+        return p.getMainHandItem().isEmpty() ? Cuerpo.alien(p) : null;
+    }
+
+    @SubscribeEvent
+    public static void alPicar(PlayerEvent.BreakSpeed event) {
+        Cuerpo c = garra(event.getEntity());
+        if (c != null)
+            event.setNewSpeed(event.getNewSpeed() * VELOCIDAD[c.nivel(Habilidad.GARRA)]);
+    }
+
+    @SubscribeEvent
+    public static void alSacar(PlayerEvent.HarvestCheck event) {
+        Cuerpo c = garra(event.getEntity());
+        if (c != null && Absorber.puede(event.getTargetBlock(), c.nivel(Habilidad.GARRA)))
+            event.setCanHarvest(true);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void alRomper(BlockEvent.BreakEvent event) {
+        if (picando || event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer p) || p.isShiftKeyDown() || p.isCreative())
+            return;
+        Cuerpo c = garra(p);
+        Devorar d = c == null ? Devorar.UNO : Devorar.de(c);
+        if (d == Devorar.UNO || !Absorber.puede(event.getState(), c.nivel(Habilidad.GARRA)))
+            return;
+        ServerLevel l = p.serverLevel();
+        BlockPos q = event.getPos();
+        Direction cara = p.pick(p.blockInteractionRange() + 1, 1, false) instanceof BlockHitResult h ? h.getDirection() : Direction.UP;
+        List<BlockPos> zona = d.zona(l, q, cara);
+        picando = true;
+        try {
+            int n = 0;
+            for (BlockPos x : zona) {
+                BlockState st = l.getBlockState(x);
+                if (x.equals(q) || !Devorar.comestible(l, x, st) || !Absorber.puede(st, c.nivel(Habilidad.GARRA)) || c.masa < 1)
+                    continue;
+                if (p.gameMode.destroyBlock(x)) {
+                    c.masa -= 0.12f;
+                    n++;
+                }
+            }
+            if (d == Devorar.TUNEL && n >= 30)
+                Logros.dar(p, "tunel");
+            if (d == Devorar.ARBOL && n >= 4)
+                Logros.dar(p, "arbol");
+        } finally {
+            picando = false;
+        }
+    }
+
+    /** Lo que saca con la mano se le viene al cuerpo. */
+    @SubscribeEvent
+    public static void alSoltar(BlockDropsEvent event) {
+        if (!(event.getBreaker() instanceof ServerPlayer p) || garra(p) == null)
+            return;
+        for (ItemEntity e : event.getDrops()) {
+            e.setPos(p.getX(), p.getY() + 0.3, p.getZ());
+            e.setDeltaMovement(0, 0, 0);
+            e.setNoPickUpDelay();
+        }
+    }
+
+    // ------------------------------------------------------------------ ir y volver
+
+    @SubscribeEvent
+    public static void alVer(PlayerEvent.StartTracking event) {
+        Cuerpo c = Cuerpo.si(event.getTarget());
+        if (c != null && event.getTarget() instanceof ServerPlayer de && event.getEntity() instanceof ServerPlayer a)
+            Red.contar(de, c, a);
+    }
+
+    @SubscribeEvent
+    public static void alEntrar(PlayerEvent.PlayerLoggedInEvent event) {
+        volver(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void alCambiarDeMundo(PlayerEvent.PlayerChangedDimensionEvent event) {
+        volver(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void alRenacer(PlayerEvent.PlayerRespawnEvent event) {
+        Cuerpo c = Cuerpo.alien(event.getEntity());
+        if (c != null && !event.isEndConquered()) {
+            c.masa = Math.max(Cuerpo.AL_VOLVER, c.masa);
+            c.forma = Cuerpo.FORMAR / 2;
+        }
+        volver(event.getEntity());
+    }
+
+    private static void volver(Player p) {
+        if (!(p instanceof ServerPlayer sp))
+            return;
+        Cuerpo c = Cuerpo.de(sp);
+        c.absorbe = false;
+        c.blanco = null;
+        c.golpe = 0;
+        c.presa = -1;
+        c.agarre = null;
+        c.puesto = true;
+        fuerza(sp, c);
+        if (c.ser == Cuerpo.ALIEN)
+            sp.setHealth(Math.min(sp.getHealth(), sp.getMaxHealth()));
+        c.avisar();
+    }
+
+    /** Al morir se pierde la masa. */
+    @SubscribeEvent
+    public static void alMorir(LivingDeathEvent event) {
+        Cuerpo c = Cuerpo.alien(event.getEntity());
+        if (c == null || !(event.getEntity() instanceof ServerPlayer p))
+            return;
+        c.masa = 0;
+        p.serverLevel().sendParticles(EnjambreRegistro.CHISPA.get(), p.getX(), p.getY() + 0.9, p.getZ(), 120, 0.3, 0.6, 0.3, 0.35);
+        p.serverLevel().sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + 0.9, p.getZ(), 12, 0.2, 0.4, 0.2, 0.02);
+    }
+
+}

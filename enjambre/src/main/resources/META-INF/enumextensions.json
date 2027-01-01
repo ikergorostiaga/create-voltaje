@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "VOLTAJE_ENJAMBRE_CUERPO",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "com/voltaje/enjambre/client/Posturas",
+        "field": "CUERPO"
+      }
+    }
+  ]
+}
