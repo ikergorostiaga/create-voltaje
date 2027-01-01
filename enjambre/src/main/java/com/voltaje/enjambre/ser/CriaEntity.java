@@ -146,6 +146,7 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
         entityData.set(TRABAJO, que);
         zona = amo == null ? blockPosition() : amo.blockPosition();
         veta = null;
+        muerde = 0;
         entityData.set(MASCA, Optional.empty());
         setTarget(null);
         mejor = 999;

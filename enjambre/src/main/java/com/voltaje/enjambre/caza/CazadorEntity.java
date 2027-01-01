@@ -55,7 +55,7 @@ public class CazadorEntity extends Monster {
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(CazadorEntity.class, EntityDataSerializers.INT), APUNTA = SynchedEntityData.defineId(CazadorEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CAE = SynchedEntityData.defineId(CazadorEntity.class, EntityDataSerializers.BOOLEAN), SUBE = SynchedEntityData.defineId(CazadorEntity.class, EntityDataSerializers.BOOLEAN);
 
-    private int aburrido = 0, red = 30;
+    private int aburrido = 0, red = 12;
     /** En el dibujo: cuánto lleva apuntando, y lo que le queda del fogonazo. */
     public int carga = 0, fogonazo = 0;
     /** En las escenas de ayuda no se puede buscar a quién apunta: se le dice. */
@@ -319,7 +319,7 @@ public class CazadorEntity extends Monster {
             return;
         }
         aburrido = 0;
-        if (tipo() == CAPITAN && --red <= 0 && t instanceof Player && hasLineOfSight(t) && distanceTo(t) > 3.5 && distanceTo(t) < 20) {
+        if (tipo() == CAPITAN && --red <= 0 && t instanceof Player && hasLineOfSight(t) && distanceTo(t) > 3 && distanceTo(t) < 20) {
             red = 150;
             RedEntity r = new RedEntity(EnjambreRegistro.RED.get(), level());
             r.setOwner(this);

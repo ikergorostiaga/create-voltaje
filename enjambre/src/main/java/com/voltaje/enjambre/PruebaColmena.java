@@ -51,6 +51,7 @@ final class PruebaColmena {
 
     private static final BlockPos CAMPO = new BlockPos(2400, -60, 1270), NIDO = CAMPO.offset(-14, 0, 14), OTRA = new BlockPos(2452, -60, 1318);
     private static int reloj = -1, redes = 0;
+    private static String chivato = "";
     private static FakePlayer p;
     private static Cuerpo c;
     private static NidoBlockEntity nido;
@@ -168,8 +169,9 @@ final class PruebaColmena {
             }
             // otras pruebas barren los objetos de todo el mundo: se vuelven a tirar
             case 420, 460 -> diamantes(l);
+            case 400, 415, 430, 445, 475, 490 -> chivato += " [" + objetos(l, Items.DIAMOND) + " en el suelo; " + String.join(", ", Crias.de(p).stream().map(x -> x.trabajo() + " " + x.lleva() + (x.nube() ? " nube " : " ") + x.position().subtract(campo(0, 0))).toList()) + "]";
             case 500 -> {
-                decir(l, p.getInventory().countItem(Items.DIAMOND) >= 3, "recogen lo que hay por el suelo y se lo dan (" + p.getInventory().countItem(Items.DIAMOND) + ")");
+                decir(l, p.getInventory().countItem(Items.DIAMOND) >= 3, "recogen lo que hay por el suelo y se lo dan (" + p.getInventory().countItem(Items.DIAMOND) + chivato + ")");
                 p.getInventory().clearContent();
                 antes = c.masa = 100;
                 Ordenes.cumplir(p, Ordenes.CRIA_TODAS, Crias.ADENTRO);
@@ -202,6 +204,12 @@ final class PruebaColmena {
                     for (CazadorEntity x : v)
                         if (x.tipo() != CazadorEntity.CAPITAN)
                             x.setTarget(malo);
+                // el capitán, a tiro de red
+                for (CazadorEntity x : v)
+                    if (x.tipo() == CazadorEntity.CAPITAN) {
+                        x.moveTo(campo(0, 9));
+                        x.setTarget(p);
+                    }
             }
             case 1200 -> cazadoresMueren(l);
             case 1202 -> {
