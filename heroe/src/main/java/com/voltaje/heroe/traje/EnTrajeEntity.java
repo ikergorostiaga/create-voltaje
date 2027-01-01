@@ -210,11 +210,6 @@ public abstract class EnTrajeEntity extends PathfinderMob {
     }
 
     @Override
-    public boolean canBreatheUnderwater() {
-        return true;
-    }
-
-    @Override
     public boolean canBeLeashed() {
         return false;
     }
