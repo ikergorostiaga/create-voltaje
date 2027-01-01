@@ -85,7 +85,7 @@ public class CentralScreen extends PantallaHeroe {
         } else {
             g.drawString(font, p.encendida ? "Todo en calma" : "Apagada: no pasará nada", x + 14, y + 28, p.encendida ? VERDE : GRIS, false);
             int yy = y + 40;
-            for (var l : font.split(Component.literal(p.encendida ? "Cuando haya una emergencia sonará la sirena. Siempre ocurre a más de 50 bloques de aquí y nunca rompe tus bloques."
+            for (var l : font.split(Component.literal(p.encendida ? "Cuando haya una emergencia sonará la sirena. Siempre a más de 50 bloques y sin romper nada."
                     : "Enciéndela y llegarán meteoritos, aviones en apuros y atracos."), 222)) {
                 g.drawString(font, l, x + 14, yy, GRIS, false);
                 yy += 10;

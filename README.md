@@ -212,6 +212,38 @@ Implantes al estilo cyberpunk: te cambias trozos del cuerpo por otros de metal. 
 
 Para operadores: `/voltaje_cromo poner <quién> <implante> [comun|raro|legendario]`, `quitar`, `energia`, `camuflar`, `humanidad`, `usar <quién> <arma>` y `calle patrulla|psicopata <quién>`.
 
+## Los otros seis mods
+
+Todos necesitan Voltaje y Create, y cada uno tiene su propia pestaña del creativo. La tecla **J** abre las misiones, que te llevan paso a paso por cada uno, y con **W** sobre un objeto se ve su ayuda animada.
+
+- **Voltaje: Jurásico.** Fósiles y ámbar, ADN, incubadora y nueve dinosaurios que crecen, comen, crían y casi todos se montan. Los grandes tiran las vallas que se quedan sin luz.
+- **Voltaje: Planeta.** Tornados, terremotos y tsunamis, solo cerca de una Estación de alertas y solo si la enciendes. Y el centro de la Tierra, al que se baja conduciendo una tuneladora: cuevas de cristal, un mar de magma y un jefe.
+- **Voltaje: Infección.** Un laboratorio abandonado, una biomasa que se extiende por el terreno natural (nunca por lo que construyes) y todo lo que hace falta para la cura.
+- **Voltaje: Feria.** Una montaña rusa que diseñas tramo a tramo, noria, coches de choque y visitantes que pagan. También carreras: grabas un circuito dando una vuelta y corres contra rivales.
+- **Voltaje: Cocina.** Diecisiete platos con efectos y un restaurante con clientes, crítico y robots que ayudan.
+- **Voltaje: Héroe.** El traje de superhéroe; abajo está todo.
+
+## Voltaje: Héroe (el décimo mod)
+
+- **Los cuatro trajes:** no ocupan los huecos de la armadura. Su **chapa** se lleva los golpes hasta que se acaba, y entonces el traje salta en pedazos y vuelve roto a tu mochila.
+
+| Traje | Cómo es | Módulos |
+|---|---|---|
+| Chatarra | Hecho con lo que había por el taller: un lanzallamas en vez de rayos, y vuela a trompicones | 1 |
+| Relámpago | El equilibrado: rápido, duro y con rayos en las dos manos | 4 |
+| Sombra | El más rápido. Ve a oscuras, y al agacharte te vuelves casi transparente y los monstruos te pierden | 3 |
+| Coloso | Enorme: sus puñetazos mandan a cualquiera a volar y rompen la piedra | 4 |
+
+- **Plataforma de montaje:** guarda cuatro trajes, los carga, los arregla con lingotes de acero, los pinta y les pone módulos. Con *Ponérmelo*, los brazos te lo montan pieza a pieza.
+- **Vitrina y Brazalete de llamada:** la vitrina enseña un traje. Con el brazalete encima, la **Y** llama al traje que tengas guardado y las piezas vienen volando. La misma tecla te lo quita.
+- **Volar:** dos veces espacio. Corriendo hacia delante va a toda velocidad hacia donde mires. Las caídas no hacen daño.
+- **Los rayos:** con la mano vacía, el botón derecho. Mantenlo pulsado para cargarlo; a tope, además estalla.
+- **Módulos:** Unirrayo (mantener **U**), micromisiles (**I**), centinela (**O**: sales y el traje lucha solo), escudo (agacharse), turbo y nanorreparación. La **M** abre la visera.
+- **Central de emergencias:** viene apagada. Encendida, de vez en cuando suena la sirena: un meteorito, un avión en apuros o un atraco, siempre lejos y sin romper nada tuyo. Resolverlas da **fama**, y la fama, regalos.
+- **Doctor Cortocircuito:** con 40 de fama se le reta desde la central. Suelta los núcleos inestables que hacen falta para el Coloso.
+
+Para operadores: `/voltaje_heroe traje <quién> <modelo|nada>`, `emergencia <central> <cual>` y `fama <quién> <cuánta>`.
+
 ## Qué instalar (una sola vez)
 1. **JDK 21**: https://adoptium.net (elige "Temurin 21 LTS").
 2. **IntelliJ IDEA Community**: https://www.jetbrains.com/idea/download

@@ -214,8 +214,12 @@ public final class RayosCliente {
     private static void chorro(PoseStack ms, MultiBufferSource b, LivingEntity e, Vec3 ojo, int color, float pt, float t) {
         Vec3 mira = e.getViewVector(pt), de = e.getPosition(pt).add(0, 1.2 * e.getScale(), 0).add(Vec3.directionFromRotation(0, e.getViewYRot(pt)).scale(0.32 * e.getScale()));
         boolean mia = e == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson();
-        if (mia)
-            de = e.getEyePosition(pt).add(mira.scale(0.8)).add(0, -0.45, 0);
+        if (mia) {
+            // de justo debajo de la vista, para que no se vea dónde empieza
+            Vec3 der = new Vec3(-mira.z, 0, mira.x);
+            der = der.lengthSqr() < 1e-5 ? new Vec3(1, 0, 0) : der.normalize();
+            de = e.getEyePosition(pt).add(mira.scale(0.45)).add(der.cross(mira).scale(-0.55));
+        }
         Vec3 fin = Armas.pecho(e).add(mira.scale(Armas.ALCANCE));
         HitResult h = e.level().clip(new ClipContext(Armas.pecho(e), fin, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, e));
         if (h.getType() != HitResult.Type.MISS)

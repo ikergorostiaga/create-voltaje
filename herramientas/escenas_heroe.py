@@ -72,7 +72,7 @@ esc(738, 739, [N('survival'), TARDE, f'tp @a 50.5 {Y} 34.5 0 2', VESTIR('clasico
 # --- el Unirrayo y los micromisiles
 esc(739, 740, [N('survival'), NOCHE, f'tp @a 50.5 {Y} 34.5 0 2', VESTIR('clasico'), *ZOMBIS], pasos(739, (14, 'kill @e[tag=bicho]', *ZOMBIS)), 5, 30)
 # --- el aterrizaje
-esc(740, 741, [N('survival'), DIA, f'tp @a 50.5 {Y} 34.5 0 2', VESTIR('clasico'), *[bicho('husk', 50.5 + a, 34.5 + b, '') for a, b in ((3, 1), (-3, 0.5), (1, 3.4), (-1.5, -3))]], [f'tp @a 50.5 {Y + 34} 34.5 0 10'], 5, 14)
+esc(740, 741, [N('survival'), DIA, f'tp @a 50.5 {Y} 34.5 0 2', VESTIR('clasico'), *[bicho('husk', 50.5 + a, 34.5 + b) for a, b in ((3, 1), (-3, 0.5), (1.5, 3.4), (-2, -3))]], [f'tp @a 50.5 {Y + 110} 34.5 0 10'], 5, 18)
 # --- llamarlo: las piezas llegan volando; y la maleta
 esc(741, 742, [N('survival'), DIA, f'tp @a 50.5 {Y} 34.5 0 2'], [VESTIR('sombra', 'volando'), *pasos(741, (12, NADA), (14, VESTIR('coloso', 'montar')))], 5, 26)
 # --- el de chatarra con su lanzallamas

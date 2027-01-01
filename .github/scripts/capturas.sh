@@ -530,7 +530,7 @@ for n in $LISTA; do
   elif [ $n -eq 739 ]; then
     xdotool key F5; sleep 0.2; xdotool key F5; sleep 0.3; xdotool keydown u; rafaga 12 0.22; xdotool keyup u; xdotool key F5; sleep 2; xdotool key i; for z in a b c d e f g h; do sleep 0.1; foto "${N}_m$z"; done; sleep 4; xdotool key F5; sleep 0.5; xdotool keydown u; rafaga2 12 0.25; xdotool keyup u; sleep 1; xdotool key i; for z in i j k l m n; do sleep 0.12; foto "${N}_m$z"; done; xdotool key F5; sleep 0.3; xdotool key F5
   elif [ $n -eq 740 ]; then
-    xdotool key F5; rafaga 30 0.1; xdotool key F5; sleep 0.3; xdotool key F5
+    xdotool key F5; rafaga 45 0.05; xdotool key F5; sleep 0.3; xdotool key F5
   elif [ $n -eq 741 ]; then
     rafaga 50 0.3
   elif [ $n -eq 744 ]; then
