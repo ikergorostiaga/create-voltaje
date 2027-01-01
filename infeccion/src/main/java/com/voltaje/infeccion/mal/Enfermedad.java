@@ -57,7 +57,8 @@ public final class Enfermedad {
     /** Si algo le tapa la boca: la máscara de gas, o el traje antirradiación o un casco espacial. */
     public static boolean respiraBien(LivingEntity e) {
         var casco = e.getItemBySlot(EquipmentSlot.HEAD);
-        return casco.is(InfeccionItems.MASCARA.get()) || casco.is(InfeccionItems.TAPA_LA_BOCA);
+        // el traje de Voltaje: Héroe, con la visera cerrada, trae su propio aire
+        return casco.is(InfeccionItems.MASCARA.get()) || casco.is(InfeccionItems.TAPA_LA_BOCA) || e.getTags().contains("voltaje_aire_propio");
     }
 
     /** Las esporas: a quien respira bien no le hacen nada. */

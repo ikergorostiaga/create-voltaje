@@ -1,8 +1,8 @@
 {
-  "parent": "voltaje_heroe:traje_clasico",
+  "parent": "voltaje_heroe:heroe",
   "display": {
     "icon": {
-      "id": "voltaje_heroe:nucleo_arco"
+      "id": "minecraft:lightning_rod"
     },
     "title": {
       "translate": "advancements.voltaje_heroe.rayo.title"
@@ -10,7 +10,7 @@
     "description": {
       "translate": "advancements.voltaje_heroe.rayo.description"
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false

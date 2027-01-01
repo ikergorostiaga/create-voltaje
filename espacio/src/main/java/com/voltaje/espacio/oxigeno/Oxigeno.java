@@ -57,7 +57,14 @@ public final class Oxigeno {
         return !hayAire(v.level(), v.getEyePosition()) || v.isEyeInFluid(FluidTags.WATER);
     }
 
+    /** El traje de Voltaje: Héroe, con la visera cerrada, trae su propio aire y no se acaba. */
+    public static boolean airePropio(LivingEntity v) {
+        return v.getTags().contains("voltaje_aire_propio");
+    }
+
     public static boolean trajeEntero(LivingEntity v) {
+        if (airePropio(v))
+            return true;
         for (EquipmentSlot h : new EquipmentSlot[] { EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET })
             if (!(v.getItemBySlot(h).getItem() instanceof TrajeEspacialItem))
                 return false;
@@ -74,6 +81,8 @@ public final class Oxigeno {
 
     /** El aire de la mochila del traje que lleva puesto, o -1 si no la lleva. */
     public static int aireDe(LivingEntity v) {
+        if (airePropio(v))
+            return TRAJE;
         ItemStack s = v.getItemBySlot(EquipmentSlot.CHEST);
         return s.getItem() instanceof TrajeEspacialItem ? aire(s) : -1;
     }
@@ -122,7 +131,7 @@ public final class Oxigeno {
     @SubscribeEvent
     public static void cadaTick(PlayerTickEvent.Post event) {
         Player p = event.getEntity();
-        if (p.level().isClientSide || p.tickCount % 20 != 0 || p.isCreative() || p.isSpectator() || !p.isAlive() || !trajeEntero(p) || !loNecesita(p))
+        if (p.level().isClientSide || p.tickCount % 20 != 0 || p.isCreative() || p.isSpectator() || !p.isAlive() || airePropio(p) || !trajeEntero(p) || !loNecesita(p))
             return;
         ItemStack s = p.getItemBySlot(EquipmentSlot.CHEST);
         int antes = aire(s);

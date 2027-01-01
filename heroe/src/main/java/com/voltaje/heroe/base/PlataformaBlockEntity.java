@@ -109,6 +109,11 @@ public class PlataformaBlockEntity extends AparatoBlockEntity implements GuardaT
         return true;
     }
 
+    /** Si tiene guardado uno de esos. */
+    public boolean guardado(Modelo m) {
+        return trajes.stream().anyMatch(s -> TrajeItem.modelo(s) == m);
+    }
+
     private int hueco() {
         for (int i = 0; i < HUECOS; i++)
             if (trajes.get(i).isEmpty())

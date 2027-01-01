@@ -41,7 +41,7 @@ final class OxigenoHud {
             texto = "¡Sin traje!";
             color = 0xFFFF5A4A;
         } else {
-            texto = Oxigeno.reloj(aire);
+            texto = Oxigeno.airePropio(p) ? "Aire propio" : Oxigeno.reloj(aire);
             color = aire > 120 ? 0xFF59D8FF : aire > 60 ? 0xFFFFB84A : 0xFFFF5A4A;
         }
         // parpadea cuando corre prisa
@@ -51,7 +51,7 @@ final class OxigenoHud {
         g.fill(x - 1, y - 1, x + w + 1, y + 25, 0xFF8C98A6);
         g.fill(x, y, x + w, y + 24, 0xE0101820);
         ItemStack s = p.getItemBySlot(EquipmentSlot.CHEST);
-        g.renderItem(aire >= 0 ? s : new ItemStack(EspacioItems.PECHERA.get()), x + 3, y + 4);
+        g.renderItem(aire >= 0 && !s.isEmpty() ? s : new ItemStack(EspacioItems.PECHERA.get()), x + 3, y + 4);
         g.drawString(mc.font, texto, x + 23, y + 4, color, false);
         g.fill(x + 23, y + 15, x + w - 5, y + 19, 0xFF26343E);
         if (aire > 0)

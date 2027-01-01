@@ -1,8 +1,8 @@
 {
-  "parent": "voltaje_heroe:modulos",
+  "parent": "voltaje_heroe:traje_clasico",
   "display": {
     "icon": {
-      "id": "voltaje_heroe:modulo_turbo"
+      "id": "voltaje_heroe:nucleo_arco"
     },
     "title": {
       "translate": "advancements.voltaje_heroe.a_tope.title"
@@ -10,7 +10,7 @@
     "description": {
       "translate": "advancements.voltaje_heroe.a_tope.description"
     },
-    "frame": "goal",
+    "frame": "task",
     "show_toast": true,
     "announce_to_chat": true,
     "hidden": false

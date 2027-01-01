@@ -23,11 +23,6 @@
      "tipo": "tener",
      "id": "voltaje_heroe:traje_chatarra",
      "cantidad": 1
-    },
-    {
-     "tipo": "logro",
-     "id": "voltaje_heroe:plataforma",
-     "texto": "Guarda un traje en la plataforma"
     }
    ],
    "premios": [
@@ -54,6 +49,11 @@
     "garaje"
    ],
    "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:plataforma",
+     "texto": "Que la plataforma te ponga un traje"
+    },
     {
      "tipo": "logro",
      "id": "voltaje_heroe:traje_chatarra",
@@ -156,8 +156,8 @@
     },
     {
      "tipo": "logro",
-     "id": "voltaje_heroe:rayo",
-     "texto": "Dispara un rayo"
+     "id": "voltaje_heroe:a_tope",
+     "texto": "Dispara un rayo cargado a tope"
     }
    ],
    "premios": [
@@ -289,11 +289,6 @@
      "tipo": "logro",
      "id": "voltaje_heroe:centinela",
      "texto": "Deja el traje de centinela"
-    },
-    {
-     "tipo": "logro",
-     "id": "voltaje_heroe:misiles",
-     "texto": "Lanza los Micromisiles"
     }
    ],
    "premios": [
@@ -338,7 +333,7 @@
   {
    "id": "surtido",
    "titulo": "De todo un poco",
-   "texto": "Al meteorito, a rayos antes de que caiga. Al avión, ponte debajo del morro y empuja. A los ladrones, sin miramientos.",
+   "texto": "Al meteorito, a rayos antes de que caiga. Al avión, alcánzalo volando, haz clic en él y mira hacia un sitio llano para posarlo. A los ladrones, sin miramientos.",
    "icono": "minecraft:magma_block",
    "x": 6,
    "y": 1.5,
@@ -455,7 +450,7 @@
    "tareas": [
     {
      "tipo": "logro",
-     "id": "voltaje_heroe:a_tope",
+     "id": "voltaje_heroe:modulos",
      "texto": "Llena de módulos un traje de cuatro huecos"
     },
     {

@@ -66,3 +66,6 @@ schedule function prueba:carreras 58s
 # la cocina
 schedule function prueba:cocina_carga 54s
 schedule function prueba:cocina 62s
+# el traje
+schedule function prueba:heroe_carga 58s
+schedule function prueba:heroe 66s
