@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:piel",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.adaptado.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.adaptado.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

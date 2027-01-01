@@ -82,6 +82,7 @@ public final class EfectosCliente {
             case Red.MARTILLO -> 20;
             case Red.SALPICA -> 16;
             case Red.TRAGA -> 20;
+            case Red.ONDA -> 26;
             default -> 34;
         };
     }
@@ -96,7 +97,9 @@ public final class EfectosCliente {
             Temblor.sumar(e.a(), 4, 34, 60);
         if (e.que() == Red.LATIGO && mc.level.getEntity(e.quien()) instanceof Player p && Cuerpo.alien(p) != null)
             Cuerpo.de(p).ataca = 9;
-        SUCESOS.add(new Suceso(e.que(), e.quien(), e.a(), e.fuerza(), e.color(), dura(e.que())));
+        if (e.que() == Red.REVIENTA)
+            Temblor.sumar(e.a(), 2.5f, 16, 24);
+        SUCESOS.add(new Suceso(e.que(), e.quien(), e.a(), e.fuerza(), e.color(), e.que() == Red.REVIENTA ? Math.round(e.fuerza()) + 3 : dura(e.que())));
     }
 
     public static void devorado(Red.Devorado e) {
@@ -121,7 +124,7 @@ public final class EfectosCliente {
 
     /** Lo mismo, pero dentro de una escena de ayuda. */
     public static void enEscena(ReplicaEntity e, int que, Vec3 a, float fuerza) {
-        Suceso s = new Suceso(que, 0, a, fuerza, e.cuerpo.color, dura(que));
+        Suceso s = new Suceso(que, 0, a, fuerza, e.cuerpo.color, que == Red.REVIENTA ? Math.round(fuerza) + 3 : dura(que));
         s.dueno = e;
         ESCENA.computeIfAbsent(e, x -> new ArrayList<>()).add(s);
     }
@@ -207,6 +210,14 @@ public final class EfectosCliente {
             Cuerpo c = Cuerpo.alien(p);
             if (c == null || p.isInvisible())
                 continue;
+            // desde dentro, el charco propio se ve por debajo de los ojos
+            if (p == mc.player && c.charco > 0.02f && mc.options.getCameraType().isFirstPerson()) {
+                Vec3 o = p.getPosition(pt);
+                ms.pushPose();
+                ms.translate(o.x, o.y - 0.04, o.z);
+                JugadorCliente.charco(p, c, ms, b, luz(l, o), pt, Mth.lerp(pt, c.charcoAntes, c.charco));
+                ms.popPose();
+            }
             fuera(ms, b, l, p, c, pt);
         }
         ms.popPose();
@@ -220,6 +231,14 @@ public final class EfectosCliente {
             absorber(ms, b, l, p, c, pt);
         else
             ZONAS.remove(p.getId());
+        if (c.copiado >= 0 && l.getEntity(c.copiado) instanceof LivingEntity v) {
+            // las nanites le recorren mientras aprenden cómo es, y vuelven a la mano con lo que han visto
+            float q = Mth.clamp((c.avance + pt) / c.total, 0, 1), t = p.tickCount + pt;
+            Vec3 a = v.getPosition(pt).add(0, v.getBbHeight() * (0.15 + 0.7 * q), 0);
+            remolino(b.getBuffer(Celulas.tipo()), en(ms, v.getPosition(pt)), v.getBbWidth() * 0.62f + 0.1f, v.getBbHeight() * (0.15f + 0.85f * q), 110, 0.35f + 0.65f * q, t, c.color, luz(l, a));
+            corriente(b.getBuffer(Celulas.tipo()), ms, l, a, mano(p, pt), t, 34, c.color, true, 1);
+            brillo(b, en(ms, a), 0.5f + 0.4f * q, c.color, 0.5f);
+        }
         if (c.presa >= 0 && l.getEntity(c.presa) instanceof LivingEntity v) {
             Vec3 a = v.getPosition(pt).add(0, v.getBbHeight() * 0.55, 0);
             tentaculo(ms, b, l, mano(p, pt), a, 1, c, p.tickCount + pt, v.getBbWidth());
@@ -293,6 +312,14 @@ public final class EfectosCliente {
                     return;
                 vuelve(b.getBuffer(Celulas.tipo()), ms, s, q.getPosition(pt).add(0, q.getBbHeight() * 0.6, 0), k, 60, 0.35f + s.fuerza * 0.5f, 0.09f, 0x9A4038, luz);
             }
+            case Red.REVIENTA -> revienta(ms, b, l, s, t, k, luz, pt);
+            case Red.ONDA -> {
+                for (int i = 0; i < 3; i++) {
+                    float q = Mth.clamp(k * 1.4f - i * 0.2f, 0, 1);
+                    if (q > 0 && q < 1)
+                        aro(b, en(ms, s.a.add(0, 0.1 + i * 0.5, 0)), s.fuerza * 1.6f * q, s.color, (1 - q) * 0.9f);
+                }
+            }
             case BLOQUE -> {
                 LivingEntity q = s.quien(l);
                 Cuerpo c = cuerpo(q);
@@ -307,6 +334,50 @@ public final class EfectosCliente {
                 aro(b, en(ms, s.a.add(0, 1.2, 0)), r * 0.7f, s.color, 1 - k);
                 brillo(b, en(ms, s.a.add(0, 1, 0)), s.fuerza * 0.6f * (1 - k), 0xFFD090, (1 - k) * (1 - k));
             }
+        }
+    }
+
+    /** Piezas que dan vueltas alrededor de algo, cubriéndolo de arriba abajo. Con el origen en sus pies. */
+    static void remolino(VertexConsumer vc, PoseStack.Pose p, float ancho, float alto, int cuantas, float fuerza, float t, int color, int luz) {
+        for (int i = 0; i < cuantas; i++) {
+            float r1 = Celulas.azar(i, 1), y = alto * (Celulas.azar(i, 2) + 0.06f * Mth.sin(t * 0.2f + i)), a = Celulas.azar(i, 3) * Mth.TWO_PI + t * (0.1f + 0.22f * r1) * (i % 3 == 0 ? -1 : 1), q = (y / alto - 0.5f) * 2;
+            // más ancho por el medio, como si lo envolviera
+            float r = ancho * (0.72f + 0.4f * Mth.sqrt(Math.max(0, 1 - q * q))) + 0.07f * Mth.sin(t * 0.3f + i * 2), s = (0.032f + 0.03f * Celulas.azar(i, 4)) * Math.min(1, fuerza * 1.5f);
+            if (Celulas.azar(i, 5) > 0.25f + 0.75f * fuerza)
+                continue;
+            boolean luce = i % 7 == 0;
+            Celulas.caja(vc, p, Mth.cos(a) * r, y, Mth.sin(a) * r, s, s, s, -a + i, t * 0.15f + i, luce ? Celulas.LUZ + i % 4 : Celulas.METAL + i % 8, luce ? Celulas.mezcla(color, 1) : Celulas.mezcla(0xFFFFFF, 0.72f + 0.28f * r1), luce ? LightTexture.FULL_BRIGHT : luz,
+                    OverlayTexture.NO_OVERLAY);
+        }
+    }
+
+    /** El cuerpo salta en pedazos, los pedazos caen al suelo y vuelven arrastrándose al núcleo. */
+    private static void revienta(PoseStack ms, MultiBufferSource b, Level l, Suceso s, float t, float k, int luz, float pt) {
+        LivingEntity q = s.quien(l);
+        Vec3 meta = (q == null ? s.a.add(0, -0.7, 0) : q.getPosition(pt).add(0, 0.2, 0)).subtract(s.a);
+        PoseStack.Pose p = en(ms, s.a);
+        VertexConsumer vc = b.getBuffer(Celulas.tipo());
+        float suelo = -0.84f;
+        for (int i = 0; i < 260; i++) {
+            float a = Celulas.azar(i, 1) * Mth.TWO_PI, v = 0.05f + 0.2f * Celulas.azar(i, 2), y0 = (Celulas.azar(i, 3) - 0.5f) * 1.7f, vy = 0.1f + 0.34f * Celulas.azar(i, 4), g = 0.035f;
+            // cuándo toca el suelo: se queda donde cayó
+            float cae = (vy + Mth.sqrt(vy * vy + 2 * g * (y0 - suelo))) / g, vuela = Math.min(t, cae), r = 0.15f + v * vuela, y = Math.max(suelo + 0.03f, y0 + vy * vuela - g * vuela * vuela / 2);
+            float x = Mth.cos(a) * r, z = Mth.sin(a) * r, lado = 0.045f + 0.035f * Celulas.azar(i, 5), vuelve = Mth.clamp((t - s.dura * (0.32f + 0.42f * Celulas.azar(i, 6))) / (s.dura * 0.24f), 0, 1), e = vuelve * vuelve * (3 - 2 * vuelve);
+            if (vuelve >= 1)
+                continue;
+            if (e > 0) {
+                x = Mth.lerp(e, x, (float) meta.x);
+                y = Mth.lerp(e, y, (float) meta.y) + 0.12f * Math.abs(Mth.sin(e * 14 + i)) * (1 - e);
+                z = Mth.lerp(e, z, (float) meta.z);
+            }
+            boolean luce = i % 8 == 0;
+            float gira = vuela < cae ? t * 0.5f * (Celulas.azar(i, 7) - 0.5f) : i;
+            Celulas.caja(vc, p, x, y, z, lado, lado, lado, gira + e * 6, vuela < cae ? t * 0.4f : 0, luce ? Celulas.LUZ + i % 4 : Celulas.METAL + i % 8, luce ? Celulas.mezcla(s.color, 1) : Celulas.mezcla(0xFFFFFF, 0.7f + 0.3f * Celulas.azar(i, 8)), luce ? LightTexture.FULL_BRIGHT : luz,
+                    OverlayTexture.NO_OVERLAY);
+        }
+        if (t < 14) {
+            brillo(b, p, 2.4f * (1 - t / 14), s.color, 1 - t / 14);
+            aro(b, en(ms, s.a.add(0, -0.8, 0)), 4.5f * t / 14, s.color, 1 - t / 14);
         }
     }
 

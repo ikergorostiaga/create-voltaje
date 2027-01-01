@@ -24,5 +24,7 @@ public class EnjambrePonderPlugin implements PonderPlugin {
         h.forComponents(EnjambreItems.SEMILLA, EnjambreBlocks.CAPSULA).addStoryBoard("despertar", EnjambrePonderScenes::despertar);
         h.forComponents(EnjambreItems.SEMILLA, EnjambreItems.NANITES, EnjambreBlocks.ALEACION).addStoryBoard("absorber", EnjambrePonderScenes::absorber);
         h.forComponents(EnjambreItems.SEMILLA, EnjambreItems.NANITES, EnjambreBlocks.ALEACION).addStoryBoard("ataques", EnjambrePonderScenes::ataques);
+        h.forComponents(EnjambreItems.SEMILLA, EnjambreItems.NANITES, EnjambreBlocks.ALEACION).addStoryBoard("formas", EnjambrePonderScenes::formas);
+        h.forComponents(EnjambreItems.SEMILLA, EnjambreItems.NANITES, EnjambreBlocks.ALEACION).addStoryBoard("nube", EnjambrePonderScenes::nube);
     }
 }

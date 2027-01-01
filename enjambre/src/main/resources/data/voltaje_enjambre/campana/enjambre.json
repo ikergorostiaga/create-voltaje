@@ -281,6 +281,221 @@
    "xp": 500
   },
   {
+   "id": "piel",
+   "titulo": "Traje a medida",
+   "texto": "Aprende Piel adaptable y haz clic en una materia dentro de la evolución. Con el segundo nivel cambia sola cuando algo te hace daño: la lava es una buena maestra.",
+   "icono": "minecraft:gold_ingot",
+   "x": 4.5,
+   "y": -3,
+   "requiere": [
+    "ocho"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:piel",
+     "texto": "Cúbrete de una materia"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:adaptado",
+     "texto": "Deja que tu piel se adapte sola"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 3
+    }
+   ],
+   "xp": 400
+  },
+  {
+   "id": "liquido",
+   "titulo": "Somos un charco",
+   "texto": "Agáchate dos veces seguidas. Empuja contra una pared para subir por ella, y con el segundo nivel, contra una puerta cerrada para pasar al otro lado.",
+   "icono": "minecraft:slime_ball",
+   "x": 4.5,
+   "y": 3,
+   "requiere": [
+    "evolucion"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:liquido",
+     "texto": "Vuélvete líquido"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:rendija",
+     "texto": "Cuélate por una puerta o una reja"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:slime_ball",
+     "cantidad": 12
+    },
+    {
+     "id": "minecraft:ender_pearl",
+     "cantidad": 2
+    }
+   ],
+   "xp": 400
+  },
+  {
+   "id": "copiar",
+   "titulo": "Copia y pega",
+   "texto": "Mantén la R mirando a un animal o a un monstruo hasta que os lo sepáis. Luego mantén la C y elige las criaturas. Hecho un monstruo, los demás te dejan en paz.",
+   "icono": "minecraft:egg",
+   "x": 6,
+   "y": -3,
+   "requiere": [
+    "piel"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:copiar",
+     "texto": "Aprende a ser una criatura"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:criatura",
+     "texto": "Conviértete en ella"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:slime_ball",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:name_tag",
+     "cantidad": 1
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "volar",
+   "titulo": "Ahora tenemos alas",
+   "texto": "Dos saltos seguidos y a volar. Gasta masa, así que mira la barra antes de cruzar un barranco. Lo del creeper, lejos de casa.",
+   "icono": "minecraft:feather",
+   "x": 7.5,
+   "y": -3,
+   "requiere": [
+    "copiar"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:volar",
+     "texto": "Conviértete en algo que vuele"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:explotar",
+     "texto": "Explota hecho un creeper"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:gunpowder",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 4
+    }
+   ],
+   "xp": 600
+  },
+  {
+   "id": "zoo",
+   "titulo": "Zoológico",
+   "texto": "Lo que se come la nube también lo aprendes. Un blaze, un enderman y un golem de hierro no deberían faltar.",
+   "icono": "minecraft:spawner",
+   "x": 9,
+   "y": -3,
+   "requiere": [
+    "volar"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:zoo",
+     "texto": "Aprende a ser diez criaturas"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_scrap",
+     "cantidad": 2
+    }
+   ],
+   "xp": 900,
+   "grande": true
+  },
+  {
+   "id": "nube",
+   "titulo": "No queda ni el hueso",
+   "texto": "Mira a un enemigo y suéltala: va sola, lo persigue y vuelve con su masa. Mientras, tú puedes seguir pegando.",
+   "icono": "voltaje_enjambre:nanites",
+   "x": 7.5,
+   "y": -1.5,
+   "requiere": [
+    "lanzar"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:nube",
+     "texto": "Cómete a un enemigo con la nube"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:iron_block",
+     "cantidad": 2
+    },
+    {
+     "id": "minecraft:gold_block",
+     "cantidad": 1
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "renacer",
+   "titulo": "No es tan fácil matarnos",
+   "texto": "Aprende Segundo núcleo y come hasta que se llene la reserva, la barra dorada que sale debajo de la masa. Después... déjate destrozar. Confía en nosotros.",
+   "icono": "minecraft:totem_of_undying",
+   "x": 9,
+   "y": 1.5,
+   "requiere": [
+    "enorme"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:renacer",
+     "texto": "Rehaz tu cuerpo desde el núcleo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond_block",
+     "cantidad": 1
+    }
+   ],
+   "xp": 900,
+   "grande": true
+  },
+  {
    "id": "enorme",
    "titulo": "Ni por la puerta",
    "texto": "Sube la Densidad hasta el final y come sin parar. Una cápsula con energía ayuda mucho.",

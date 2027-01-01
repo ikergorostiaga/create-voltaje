@@ -33,3 +33,13 @@ build('absorber', 5, b, lado=5)
 b = suelo(9, 'minecraft:stone', 'minecraft:stone_bricks')
 b[(8, 5, 8)] = AIRE
 build('ataques', 6, b, lado=9)
+b = suelo(7, 'minecraft:polished_deepslate', 'minecraft:deepslate_tiles')
+for x in range(7):
+    # de cristal por arriba, para que se vea lo que pasa detrás
+    b[(x, 1, 3)] = ('minecraft:stone_bricks',) if x != 3 else ('minecraft:stone_brick_slab', {'type': 'top', 'waterlogged': 'false'})
+    b[(x, 2, 3)] = ('minecraft:glass',)
+b[(6, 5, 6)] = AIRE
+build('formas', 6, b, lado=7)
+b = suelo(9, 'minecraft:grass_block', 'minecraft:moss_block')
+b[(8, 5, 8)] = AIRE
+build('nube', 6, b, lado=9)

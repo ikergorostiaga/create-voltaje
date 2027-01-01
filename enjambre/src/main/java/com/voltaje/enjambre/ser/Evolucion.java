@@ -105,6 +105,10 @@ public final class Evolucion {
         c.golpe = 0;
         c.presa = -1;
         c.agarre = null;
+        c.liquido = false;
+        c.criatura = "";
+        c.nucleo = 0;
+        c.piel = -1;
         c.forma = Cuerpo.FORMAR;
         c.avisar();
         CuerpoEventos.fuerza(p, c);

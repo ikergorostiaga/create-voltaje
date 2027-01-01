@@ -1,5 +1,8 @@
 package com.voltaje.enjambre.client;
 
+import com.voltaje.enjambre.ser.Forma;
+import com.voltaje.enjambre.ser.Cuerpo;
+import net.minecraft.util.Mth;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.voltaje.enjambre.ser.ReplicaEntity;
 
@@ -28,7 +31,20 @@ public class ReplicaRenderer extends LivingEntityRenderer<ReplicaEntity, PlayerM
     @Override
     public void render(ReplicaEntity e, float yaw, float pt, PoseStack ms, MultiBufferSource b, int luz) {
         model.setAllVisible(false);
-        super.render(e, yaw, pt, ms, b, luz);
+        Cuerpo c = e.cuerpo;
+        Forma f = c.forma(e.level());
+        float k = Mth.lerp(pt, c.charcoAntes, c.charco);
+        if (k > 0.02f)
+            JugadorCliente.charco(e, c, ms, b, luz, pt, k);
+        if (c.nucleo > 0)
+            CuerpoDibujo.nucleo(ms, b, luz, CuerpoDibujo.Vista.de(c, e, pt), (e.tickCount + pt) * 0.04f, 0);
+        else if (k < 0.98f && (f == null || !Disfraz.dibujar(e, c, f, ms, b, luz, pt))) {
+            ms.pushPose();
+            if (k > 0.02f)
+                ms.scale(1 + 0.35f * k, 1 - 0.97f * k, 1 + 0.35f * k);
+            super.render(e, yaw, pt, ms, b, luz);
+            ms.popPose();
+        }
         EfectosCliente.replica(ms, b, e, pt);
     }
 

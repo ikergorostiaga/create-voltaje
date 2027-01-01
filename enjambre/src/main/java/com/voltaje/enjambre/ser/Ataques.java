@@ -80,6 +80,13 @@ public final class Ataques {
 
     public static boolean usar(ServerPlayer p, Cuerpo c) {
         Ataque a = Ataque.TODOS[c.ataque];
+        if (c.nucleo > 0)
+            return false;
+        // hecho un charco sale de golpe, y con la forma de una criatura hace lo suyo
+        if (c.liquido)
+            return Liquido.emerger(p, c);
+        if (!c.criatura.isEmpty())
+            return p.getMainHandItem().isEmpty() && !p.isPassenger() && p.isAlive() && Formas.boton(p, c);
         // con algo cogido, el mismo botón lo lanza
         if (c.presa >= 0) {
             lanzar(p, c);
@@ -100,6 +107,7 @@ public final class Ataques {
                 sonar(p, EnjambreRegistro.SON_FORMAR.get(), 0.5f, 1.6f);
                 yield true;
             }
+            case NUBE -> nube(p, c);
         };
         if (!va) {
             c.ganar(a.masa);
@@ -250,7 +258,7 @@ public final class Ataques {
             herir(p, v, c.nivel(Habilidad.TENTACULO) >= 2 ? 4 : 2, Vec3.ZERO, 0, 0);
     }
 
-    private static void soltar(ServerPlayer p, Cuerpo c) {
+    static void soltar(ServerPlayer p, Cuerpo c) {
         c.presa = -1;
         c.agarre = null;
         c.presaTicks = 0;
@@ -283,6 +291,31 @@ public final class Ataques {
         p.setDeltaMovement(p.getDeltaMovement().lerp(v, 0.5));
         p.hurtMarked = true;
         p.fallDistance = 0;
+    }
+
+    // ------------------------------------------------------------------ la nube
+
+    /** Suelta una nube (o tres) a por lo que mira, o a por lo más cercano que tenga delante. */
+    private static boolean nube(ServerPlayer p, Cuerpo c) {
+        ServerLevel l = p.serverLevel();
+        Vec3 ojo = p.getEyePosition(), mira = p.getLookAngle();
+        List<LivingEntity> a = new ArrayList<>();
+        if (primero(p, ojo, ojo.add(mira.scale(32)), e -> vale(p, e), 0.8f) instanceof net.minecraft.world.phys.EntityHitResult e)
+            a.add((LivingEntity) e.getEntity());
+        int n = c.nivel(Habilidad.NUBE) >= 3 ? 3 : 1;
+        if (a.size() < n)
+            l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(20), v -> v instanceof net.minecraft.world.entity.monster.Enemy && vale(p, v) && !a.contains(v) && p.hasLineOfSight(v)
+                    && v.getBoundingBox().getCenter().subtract(ojo).normalize().dot(mira) > 0.35).stream().sorted((x, y) -> Double.compare(x.distanceToSqr(p), y.distanceToSqr(p))).limit(n - a.size()).forEach(a::add);
+        a.removeIf(v -> NubeEntity.cubierto(l, v));
+        if (a.isEmpty()) {
+            Cuerpo.decir(p, "No vemos a nadie a quien comernos");
+            return false;
+        }
+        Vec3 lado = llano(p).yRot((float) Math.PI / 2);
+        for (int i = 0; i < a.size(); i++)
+            NubeEntity.soltar(p, c, a.get(i), lado.scale(i == 0 ? 0.25 : i == 1 ? -0.6 : 0.6).add(0, 0.35, 0));
+        sonar(p, EnjambreRegistro.SON_NUBE.get(), 1, 1);
+        return true;
     }
 
     // ------------------------------------------------------------------ el martillo

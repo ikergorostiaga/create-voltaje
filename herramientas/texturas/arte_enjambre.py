@@ -98,6 +98,35 @@ def celulas():
     im.save(os.path.join(px.OUT, 'textures/entity/celulas.png'))
 
 
+def disfraces():
+    """Lo que cubre a las criaturas copiadas: las chapas (medio transparentes) y las juntas encendidas. Se repiten cada 64."""
+    w, n = 64, 16; de = -np.ones((n, n), int); fichas = []; ch = np.zeros((w, w, 4), np.uint8); ju = np.zeros((w, w, 4), np.uint8)
+    for y in range(n):
+        for x in range(n):
+            if de[y, x] >= 0:
+                continue
+            for a, b in ((2, 2), (2, 1), (1, 2), (1, 1)) if h2(x, y, 371) > 0.55 else ((1, 2), (2, 1), (1, 1)) if h2(x, y, 374) > 0.5 else ((2, 1), (1, 1)):
+                if x + a <= n and y + b <= n and (de[y:y + b, x:x + a] < 0).all():
+                    de[y:y + b, x:x + a] = len(fichas); fichas.append((x * 4, y * 4, a * 4, b * 4)); break
+    for i, (x0, y0, a, b) in enumerate(fichas):
+        k0 = 140 + 75 * h2(i, 3, 372); raya = h2(i, 4, 372)
+        for y in range(b):
+            for x in range(a):
+                X, Y = x0 + x, y0 + y
+                if x == a - 1 or y == b - 1:
+                    ch[Y, X] = (30, 34, 40, 215)
+                    v = h2(i, 9 if x == a - 1 else 10, 5)
+                    if v > 0.5:
+                        v = 255 if v > 0.68 else 120; ju[Y, X] = (v, v, v, 255)
+                    continue
+                k = k0 - 4 * (x + y) + (h2(X, Y, 373) - 0.5) * 12 + (36 if x == 0 or y == 0 else 0) - (34 if x == a - 2 or y == b - 2 else 0)
+                if a * b > 30 and (raya < 0.3 and y in (2, 4) and 1 < x < a - 2 or 0.3 <= raya < 0.6 and 2 <= x <= 4 and 2 <= y <= 4 or raya >= 0.8 and x == y):
+                    k -= 64
+                k = max(40, min(250, k)); ch[Y, X] = (int(k * 0.97), int(k), int(min(255, k * 1.04)), 168)
+    os.makedirs(os.path.join(px.OUT, 'textures/entity'), exist_ok=True)
+    Image.fromarray(ch, 'RGBA').save(os.path.join(px.OUT, 'textures/entity/chapa.png')); Image.fromarray(ju, 'RGBA').save(os.path.join(px.OUT, 'textures/entity/juntas.png'))
+
+
 # ====================================================================== bloques
 def metal(r, base, seed, ruido=1.0, canto=True, quemado=0):
     t = Tex(); h = len(r) - 1
@@ -377,7 +406,33 @@ def iconos():
         i.p(*[(8 + 7.4 * math.cos(a), 8 - 4.6 * math.sin(a) ** 1) for a in np.linspace(0, 2 * math.pi, 50)]); i.c(8, 8, 3.7, 0); i.c(8, 8, 2.7); i.c(8, 8, 1.2, 60); i.c(9, 7, 0.7)
     def uno(i):
         i.p((8, 1), (14.4, 4.4), (8, 7.8), (1.6, 4.4)); i.p((1.6, 5.4), (7.5, 8.6), (7.5, 15.2), (1.6, 12), v=190); i.p((14.4, 5.4), (8.5, 8.6), (8.5, 15.2), (14.4, 12), v=130)
-    f = dict(densidad=densidad, metabolismo=metabolismo, regenera=regenera, conductor=conductor, garra=garra, area=area, veta=veta, tunel=tunel, voracidad=voracidad, arbol=arbol, alcance=alcance, filo=filo, pinchos=pinchos, tentaculo=tentaculo, martillo=martillo, agil=agil, resorte=resorte, vision=vision,
+    def nucleo(i):
+        i.p((8, 3.6), (11.8, 8), (8, 12.4), (4.2, 8)); i.p((8, 3.6), (11.8, 8), (8, 8), v=190); i.p((8, 8), (8, 12.4), (4.2, 8), v=190)
+        for a in range(4):
+            i.arco(8, 8, 7.2, a * 90 + 18, a * 90 + 72, 1.5)
+        for x, y in ((8, 1), (8, 15), (1, 8), (15, 8)):
+            i.c(x, y, 0.9, 150)
+    def piel(i):
+        i.p((8, 0.8), (14.4, 3), (14, 8.6), (8, 15.4), (2, 8.6), (1.6, 3)); i.p((8, 2.6), (12.8, 4.2), (12.5, 8), (8, 13.2), (3.5, 8), (3.2, 4.2), v=0)
+        for x, y in ((6, 5.2), (10, 5.2), (8, 8.2), (8, 11)):
+            i.hexa(x, y, 1.75, 255 if x == 8 else 170)
+    def copia(i):
+        # una huella
+        i.p(*[(8 + 4 * math.cos(a) * (1 + 0.12 * math.cos(3 * a + math.pi / 2)), 11 + 3.3 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)])
+        for x, y in ((2.6, 6.8), (6, 3), (10, 3), (13.4, 6.8)):
+            i.p(*[(x + 1.55 * math.cos(a), y + 2.2 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 24)])
+        i.hexa(8, 11.2, 1.5, 110)
+    def nube(i):
+        q = np.random.default_rng(5)
+        for k in range(46):
+            a, d = q.uniform(0, 6.3), q.uniform(0, 1) ** 0.7; x, y = 9.4 + 5.6 * d * math.cos(a), 6.6 + 4.7 * d * math.sin(a); r = 0.5 + 0.75 * q.uniform()
+            i.r(x - r, y - r, x + r, y + r, 255 if k % 4 else 140)
+        for k in range(7):
+            i.r(5.6 - k * 0.85 - 0.5, 9.4 + k * 0.85 - 0.5 + 0.5 * math.sin(k * 1.7), 6.6 - k * 0.85, 10.3 + k * 0.85 + 0.5 * math.sin(k * 1.7), 200)
+    def liquido(i):
+        i.p((8, 0.6), *[(8 + 3.9 * math.sin(a), 7 - 3.9 * math.cos(a)) for a in np.linspace(0.9, 2 * math.pi - 0.9, 30)]); i.arco(8, 7, 2.5, 70, 150, 0.9, 110)
+        i.p(*[(8 + 7.2 * math.cos(a), 13.4 + 1.9 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)], v=180); i.p(*[(8 + 4.4 * math.cos(a), 13.2 + 0.9 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)], v=255)
+    f = dict(nucleo=nucleo, piel=piel, copia=copia, nube=nube, liquido=liquido, densidad=densidad, metabolismo=metabolismo, regenera=regenera, conductor=conductor, garra=garra, area=area, veta=veta, tunel=tunel, voracidad=voracidad, arbol=arbol, alcance=alcance, filo=filo, pinchos=pinchos, tentaculo=tentaculo, martillo=martillo, agil=agil, resorte=resorte, vision=vision,
              modo_uno=uno, modo_area=area, modo_veta=veta, modo_arbol=arbol, modo_tunel=tunel)
     for n, q in f.items():
         i = Icono(); q(i); i.guarda(n)
@@ -385,7 +440,7 @@ def iconos():
 
 
 if __name__ == '__main__':
-    celulas()
+    celulas(); disfraces()
     pon('metal', metal(GRAF, 3, 21)); pon('acero', metal(ACERO, 4.6, 22, 0.8)); pon('graf', metal(GRAF, 2.6, 23, 0.8)); pon('chapa', chapa(24)); pon('dentro', dentro()); pon('vidrio', vidrio()); pon('aleacion', aleacion())
     mueve_([vetas(i) for i in range(10)], 'vetas', 4, True); mueve_([luz(i) for i in range(8)], 'luz', 3, True)
     capsula(); bloque_aleacion(); semilla(); f = iconos()

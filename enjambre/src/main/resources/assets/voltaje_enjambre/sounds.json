@@ -164,5 +164,50 @@
       }
     ],
     "subtitle": "subtitles.voltaje_enjambre.capsula"
+  },
+  "nube": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:nube",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.nube"
+  },
+  "piel": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:piel",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.piel"
+  },
+  "liquido": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:liquido",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.liquido"
+  },
+  "transformar": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:transformar",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.transformar"
+  },
+  "nucleo": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:nucleo",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.nucleo"
   }
 }

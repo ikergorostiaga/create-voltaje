@@ -24,6 +24,9 @@ public class RuedaScreen extends Screen {
     private record Trozo(String icono, Component nombre, Component que, int color, boolean sabe, boolean puesto, int orden, int dato) {
     }
 
+    /** En vez de pedirle algo al servidor, abre la pantalla de las criaturas. */
+    private static final int CRIATURAS = -1;
+
     private final List<Trozo> trozos = new ArrayList<>();
     private int ticks = 0, sobre = -1, antes = -2;
 
@@ -41,6 +44,11 @@ public class RuedaScreen extends Screen {
             trozos.add(new Trozo(a.habilidad.id, a.texto(), c.sabe(a.habilidad) ? Component.translatable("rueda.voltaje_enjambre.ataque", (int) a.masa) : sin(), 0xFF6A4C, c.sabe(a.habilidad), c.ataque == a.ordinal(), Ordenes.ELEGIR_ATAQUE, a.ordinal()));
         if (c.sabe(Habilidad.VISION))
             trozos.add(new Trozo("vision", Habilidad.VISION.texto(), Component.translatable(c.vista ? "rueda.voltaje_enjambre.quitar" : "rueda.voltaje_enjambre.poner"), 0xFFE04C, true, c.vista, Ordenes.VISTA, 0));
+        if (c.sabe(Habilidad.LIQUIDO))
+            trozos.add(new Trozo("liquido", Habilidad.LIQUIDO.texto(), Component.translatable(c.liquido ? "rueda.voltaje_enjambre.seco" : "rueda.voltaje_enjambre.liquido"), 0x5C9CFF, true, c.liquido, Ordenes.LIQUIDO, 0));
+        if (c.sabe(Habilidad.COPIA))
+            trozos.add(new Trozo("copia", Component.translatable(c.criatura.isEmpty() ? "rueda.voltaje_enjambre.criaturas" : "rueda.voltaje_enjambre.volver"), Component.translatable(c.criatura.isEmpty() ? "rueda.voltaje_enjambre.criaturas.que" : "rueda.voltaje_enjambre.volver.que"), 0xB0E05C, true,
+                    !c.criatura.isEmpty(), c.criatura.isEmpty() ? CRIATURAS : Ordenes.CRIATURA, -1));
         for (Devorar d : Devorar.TODOS)
             trozos.add(new Trozo("modo_" + d.id, d.texto(), d.sabido(c) ? Component.translatable("devorar.voltaje_enjambre." + d.id + ".que") : sin(), 0x3CE8C8, d.sabido(c), Devorar.de(c) == d, Ordenes.MODO, d.ordinal()));
     }
@@ -111,6 +119,10 @@ public class RuedaScreen extends Screen {
             return;
         }
         Trozo t = trozos.get(sobre);
+        if (t.orden == CRIATURAS) {
+            minecraft.setScreen(new CriaturasScreen());
+            return;
+        }
         if (t.sabe)
             EnjambreCliente.orden(t.orden, t.dato);
         onClose();

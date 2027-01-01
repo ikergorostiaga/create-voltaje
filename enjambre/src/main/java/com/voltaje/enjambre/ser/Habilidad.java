@@ -16,6 +16,7 @@ public enum Habilidad {
     METABOLISMO("metabolismo", 1, 0, "densidad", 1, c(ORGANICO, 24), c(ORGANICO, 64, ORO, 4), c(ORGANICO, 128, ORO, 16)),
     REGENERA("regenera", 2, 0, "metabolismo", 1, c(ORO, 6, CRISTAL, 8), c(ORO, 12, CRISTAL, 24, SLIME, 4), c(ORO, 24, DIAMANTE, 3)),
     CONDUCTOR("conductor", 3, 0, "densidad", 1, c(COBRE, 16, REDSTONE, 8), c(COBRE, 48, REDSTONE, 24)),
+    NUCLEO("nucleo", 4, 0, "regenera", 1, c(ALEACION, 6, ORO, 12), c(DIAMANTE, 4, OBSIDIANA, 12), c(NETHERITA, 1, ENDER, 6)),
     // la mano
     GARRA("garra", 0, 1, null, 0, c(ALEACION, 1, PIEDRA, 16), c(HIERRO, 12), c(DIAMANTE, 3), c(NETHERITA, 1, OBSIDIANA, 8)),
     AREA("area", 1, 1, "garra", 2, c(HIERRO, 24, REDSTONE, 16)),
@@ -25,15 +26,19 @@ public enum Habilidad {
     VORACIDAD("voracidad", 0, 2, null, 0, c(CARBON, 8), c(CARBON, 24, REDSTONE, 12), c(CARBON, 48, FUEGO, 6)),
     ARBOL("arbol", 1, 2, "garra", 1, c(ORGANICO, 32, HIERRO, 4)),
     ALCANCE("alcance", 2, 2, "voracidad", 1, c(SLIME, 4), c(SLIME, 12, COBRE, 24), c(ENDER, 4, SLIME, 12)),
+    PIEL("piel", 3, 2, "voracidad", 1, c(ALEACION, 4, CRISTAL, 12), c(ALEACION, 10, DIAMANTE, 4)),
+    COPIA("copia", 4, 2, "piel", 1, c(ORGANICO, 80, SLIME, 8), c(ORGANICO, 160, ENDER, 4)),
     // atacar
     FILO("filo", 0, 3, null, 0, c(HIERRO, 8), c(ACERO, 8, HIERRO, 24), c(DIAMANTE, 4)),
     PINCHOS("pinchos", 1, 3, "filo", 1, c(HIERRO, 12, PIEDRA, 24), c(ACERO, 12, DIAMANTE, 2)),
     TENTACULO("tentaculo", 2, 3, "filo", 1, c(COBRE, 12, ORGANICO, 32), c(SLIME, 12, ENDER, 3)),
     MARTILLO("martillo", 3, 3, "pinchos", 1, c(ACERO, 10, OBSIDIANA, 2), c(NETHERITA, 1, FUEGO, 8)),
+    NUBE("nube", 4, 3, "tentaculo", 1, c(ALEACION, 4, CARBON, 24), c(ALEACION, 10, ACERO, 16), c(NETHERITA, 1, ENDER, 6)),
     // moverse
     AGIL("agil", 0, 4, null, 0, c(REDSTONE, 12), c(REDSTONE, 32, ORO, 4), c(REDSTONE, 64, ORO, 12)),
     RESORTE("resorte", 1, 4, "agil", 1, c(SLIME, 5), c(SLIME, 16, CRISTAL, 8)),
-    VISION("vision", 2, 4, null, 0, c(CRISTAL, 10));
+    VISION("vision", 2, 4, null, 0, c(CRISTAL, 10)),
+    LIQUIDO("liquido", 3, 4, "resorte", 1, c(SLIME, 12, REDSTONE, 16), c(SLIME, 24, ENDER, 3));
 
     public static final Habilidad[] TODAS = values();
 

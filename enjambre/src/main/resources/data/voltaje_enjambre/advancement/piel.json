@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:evolucion",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_ingot"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.piel.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.piel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

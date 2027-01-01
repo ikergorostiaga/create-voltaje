@@ -8,6 +8,7 @@ import com.voltaje.enjambre.red.Red;
 import com.voltaje.enjambre.ser.Cuerpo;
 import com.voltaje.enjambre.ser.Habilidad;
 import com.voltaje.enjambre.ser.Materia;
+import com.voltaje.enjambre.ser.NubeEntity;
 import com.voltaje.enjambre.ser.ReplicaEntity;
 
 import net.createmod.catnip.math.Pointing;
@@ -191,6 +192,130 @@ public class EnjambrePonderScenes {
         scene.idle(25);
         texto(scene, "El brazo martillo aplasta y empuja a todos los que haya alrededor", cuerpo, true);
         texto(scene, "Mantén la C para elegir el ataque en la rueda", cuerpo, false);
+        scene.markAsFinished();
+    }
+
+    private static void andar(CreateSceneBuilder scene, ElementLink<EntityElement> e, double x, double z, int ticks) {
+        for (int i = 0; i < ticks; i++) {
+            scene.world().modifyEntity(e, q -> {
+                q.setOldPosAndRot();
+                q.setPos(q.getX() + x / ticks, q.getY(), q.getZ() + z / ticks);
+            });
+            scene.idle(1);
+        }
+        scene.world().modifyEntity(e, q -> q.setOldPosAndRot());
+    }
+
+    private static ElementLink<EntityElement> bicho(CreateSceneBuilder scene, EntityType<? extends LivingEntity> t, Vec3 donde, float giro) {
+        return scene.world().createEntity(l -> {
+            LivingEntity h = t.create(l);
+            h.setNoGravity(true);
+            h.setPos(donde);
+            h.setOldPosAndRot();
+            girar(h, giro);
+            return h;
+        });
+    }
+
+    /** La piel, el charco y las criaturas. */
+    public static void formas(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("formas", "Cambiar de forma");
+        scene.configureBasePlate(0, 0, 7);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(20);
+        Vec3 cuerpo = util.vector().of(3.5, 2.3, 1.5), rendija = util.vector().of(3.5, 1.3, 4);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(3.5, 1, 1.5), 0, true);
+        con(scene, e, x -> {
+            x.cuerpo.masa = 120;
+            x.cuerpo.niveles[Habilidad.PIEL.ordinal()] = 2;
+        });
+        scene.idle(20);
+        con(scene, e, x -> {
+            x.cuerpo.piel = Materia.OBSIDIANA.ordinal();
+            x.cuerpo.muda = 0;
+        });
+        texto(scene, "Con Piel adaptable te cubres de una materia: abre la evolución y haz clic en ella", cuerpo, true);
+        con(scene, e, x -> {
+            x.cuerpo.pielAntes = x.cuerpo.piel;
+            x.cuerpo.piel = Materia.FUEGO.ordinal();
+            x.cuerpo.muda = 0;
+        });
+        texto(scene, "Cada una hace algo: la obsidiana aguanta las explosiones, la de slime las caídas y la de fuego quema a quien te pega", cuerpo, false);
+        con(scene, e, x -> {
+            x.cuerpo.pielAntes = x.cuerpo.piel;
+            x.cuerpo.piel = -1;
+            x.cuerpo.muda = 0;
+            x.cuerpo.liquido = true;
+        });
+        scene.idle(15);
+        texto(scene, "Agáchate dos veces seguidas y te vuelves líquido. Así cabes por media rendija", util.vector().of(3.5, 1.2, 1.5), true);
+        andar(scene, e, 0, 4, 40);
+        texto(scene, "También subes por las paredes. Y con el segundo nivel te cuelas por puertas, vallas y rejas", rendija, false);
+        con(scene, e, x -> x.cuerpo.liquido = false);
+        ElementLink<EntityElement> g = bicho(scene, EntityType.BLAZE, util.vector().of(5.5, 1, 1.5), 0);
+        scene.idle(20);
+        texto(scene, "Con Copiar criaturas, mantén la R mirando a un animal o a un monstruo y aprendes a ser como él", util.vector().of(5.5, 2.2, 1.5), true);
+        scene.world().modifyEntity(g, x -> x.discard());
+        con(scene, e, x -> {
+            x.cuerpo.criatura = "minecraft:blaze";
+            x.cuerpo.cambia = 0;
+        });
+        scene.idle(20);
+        texto(scene, "Mantén la C y elige en cuál convertirte. Vuelas, trepas o nadas como ella, y el botón derecho hace lo suyo", util.vector().of(3.5, 2.2, 5.5), true);
+        scene.markAsFinished();
+    }
+
+    /** La nube que come sola y el cuerpo que se rehace. */
+    public static void nube(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("nube", "La nube y el segundo núcleo");
+        scene.configureBasePlate(0, 0, 9);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(15);
+        Vec3 cuerpo = util.vector().of(2.5, 2.3, 2.5), malo = util.vector().of(6.5, 2, 6.5);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(2.5, 1, 2.5), -45, true);
+        con(scene, e, x -> x.cuerpo.masa = 120);
+        ElementLink<EntityElement> z = bicho(scene, EntityType.HUSK, util.vector().of(6.5, 1, 6.5), 135);
+        scene.idle(20);
+        ElementLink<EntityElement> n = scene.world().createEntity(l -> {
+            NubeEntity x = new NubeEntity(EnjambreRegistro.NUBE.get(), l);
+            x.setPos(2.5, 2, 2.5);
+            x.setOldPosAndRot();
+            return x;
+        });
+        for (int i = 1; i <= 24; i++) {
+            double k = i / 24.0;
+            scene.world().modifyEntity(n, x -> ((NubeEntity) x).escena(NubeEntity.IR, 0, new Vec3(2.5 + 4 * k, 1.9 - 0.9 * k * k + Math.sin(k * Math.PI) * 1.2, 2.5 + 4 * k)));
+            scene.idle(1);
+        }
+        scene.world().modifyEntity(n, x -> ((NubeEntity) x).escena(NubeEntity.COMER, 0, new Vec3(6.5, 1, 6.5)));
+        texto(scene, "La nube de nanites sale de tu cuerpo, va sola a por el enemigo y se lo come", malo, true);
+        scene.world().modifyEntity(z, x -> x.discard());
+        scene.idle(10);
+        for (int i = 1; i <= 30; i++) {
+            double k = i / 30.0;
+            scene.world().modifyEntity(n, x -> ((NubeEntity) x).escena(NubeEntity.VOLVER, 30, new Vec3(6.5 - 4 * k, 1.2 + 0.6 * k + Math.sin(k * Math.PI) * 0.8, 6.5 - 4 * k)));
+            scene.idle(1);
+        }
+        scene.world().modifyEntity(n, x -> x.discard());
+        con(scene, e, x -> x.cuerpo.masa = 170);
+        texto(scene, "Luego vuelve con su masa. Mejorada, salta de un enemigo a otro", cuerpo, false);
+        texto(scene, "Con Segundo núcleo, lo que te sobra por encima del 60% de la barra se guarda aparte", cuerpo, true);
+        con(scene, e, x -> {
+            EfectosCliente.enEscena(x, Red.REVIENTA, x.position().add(0, 0.9, 0), 90);
+            x.cuerpo.nucleo = 110;
+        });
+        scene.idle(15);
+        texto(scene, "Si te destrozan, no mueres: queda el núcleo, puedes moverte y el cuerpo se rehace con esa reserva", util.vector().of(2.5, 1.5, 2.5), true);
+        con(scene, e, x -> {
+            x.cuerpo.nucleo = 0;
+            x.cuerpo.forma = Cuerpo.FORMAR / 4;
+            x.cuerpo.masa = 60;
+        });
+        scene.idle(60);
         scene.markAsFinished();
     }
 }

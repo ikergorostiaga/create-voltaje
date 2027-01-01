@@ -11,10 +11,14 @@ import com.voltaje.enjambre.red.Red;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
@@ -75,7 +79,23 @@ public class Cuerpo {
     public boolean preguntado = false;
     float contada = -1;
     int avisada = 0;
+    /** La masa que guarda el segundo núcleo, y los ticks que le quedan de ser solo un núcleo. */
+    public float reserva = 0;
+    public int nucleo = 0;
+    /** La materia que le cubre (o -1), la de antes, y los ticks que hace que se la puso. */
+    public int piel = -1, pielAntes = -1, muda = 999;
+    /** Está hecho un charco. */
+    public boolean liquido = false;
+    /** La criatura de la que tiene la forma (o nada), las que ya sabe copiar y los ticks que hace del cambio. */
+    public String criatura = "";
+    public final List<String> criaturas = new ArrayList<>();
+    public int cambia = 999, enfriaForma = 0;
+    /** La criatura a la que está copiando. */
+    public int copiado = -1;
+    /** La última figura para la que se midió, para saber cuándo hay que volver a medirle. */
+    private String medida = "";
     // lo del dibujo, que solo cambia en el juego de cada uno
+    public float charco = 0, charcoAntes = 0;
     public float brazo = 0, brazoAntes = 0, tira = 0, tiraAntes = 0, pulso = 0, pulsoAntes = 0, ve = AL_NACER, veAntes = AL_NACER;
     public int ataca = 0;
 
@@ -128,7 +148,58 @@ public class Cuerpo {
 
     /** Se encoge al perderla y crece al ganarla. Nunca tanto como para no caber por una puerta. */
     public float talla() {
+        if (nucleo > 0 || !criatura.isEmpty())
+            return 1;
         return Mth.clamp(0.5f + 0.5f * Math.min(1, masa / 100) + 0.08f * Mth.clamp((masa - 100) / 400, 0, 1), 0.5f, 1.08f);
+    }
+
+    private static final float[] RESERVAS = { 0, 60, 120, 200 };
+
+    public float maxReserva() {
+        return RESERVAS[nivel(Habilidad.NUCLEO)];
+    }
+
+    // ------------------------------------------------------------------ las formas
+
+    @Nullable
+    public Materia piel() {
+        return piel < 0 || piel >= Materia.TODAS.length ? null : Materia.TODAS[piel];
+    }
+
+    public boolean lleva(Materia m) {
+        return piel == m.ordinal();
+    }
+
+    @Nullable
+    public Forma forma(net.minecraft.world.level.Level l) {
+        return criatura.isEmpty() || nucleo > 0 || liquido ? null : Forma.de(criatura, l);
+    }
+
+    /** Tiene el cuerpo de siempre: ni charco, ni núcleo, ni criatura. */
+    public boolean entero() {
+        return formado() && nucleo <= 0 && !liquido && criatura.isEmpty();
+    }
+
+    /** Lo que ocupa ahora, o nada si es lo de siempre. */
+    @Nullable
+    public EntityDimensions ocupa(Entity e) {
+        if (ser != ALIEN)
+            return null;
+        if (nucleo > 0)
+            return EntityDimensions.scalable(0.4f, 0.4f).withEyeHeight(0.3f);
+        if (liquido)
+            return EntityDimensions.scalable(0.7f, 0.34f).withEyeHeight(0.27f);
+        Forma f = forma(e.level());
+        return f == null ? null : f.medida;
+    }
+
+    /** Si ha cambiado de figura, se le vuelve a medir. */
+    public void medir(Player p) {
+        String f = ser != ALIEN ? "" : nucleo > 0 ? "nucleo" : liquido ? "charco" : criatura;
+        if (f.equals(medida))
+            return;
+        medida = f;
+        p.refreshDimensions();
     }
 
     // ------------------------------------------------------------------ lo que sabe
@@ -213,6 +284,15 @@ public class Cuerpo {
         t.put("Niveles", n);
         if (llega != null)
             t.putLong("Llega", llega.asLong());
+        t.putFloat("Reserva", reserva);
+        t.putInt("Nucleo", nucleo);
+        t.putInt("Piel", piel);
+        t.putBoolean("Liquido", liquido);
+        t.putString("Criatura", criatura);
+        ListTag k = new ListTag();
+        for (String x : criaturas)
+            k.add(StringTag.valueOf(x));
+        t.put("Criaturas", k);
         if (!todo)
             return t;
         // lo que está haciendo ahora mismo, que no se guarda en el disco
@@ -224,8 +304,10 @@ public class Cuerpo {
             t.putInt("Total", total);
         }
         t.putIntArray("Enfria", enfria);
+        t.putInt("EnfriaForma", enfriaForma);
         t.putInt("Golpe", golpe);
         t.putInt("Presa", presa);
+        t.putInt("Copiado", copiado);
         if (agarre != null) {
             t.putDouble("X", agarre.x);
             t.putDouble("Y", agarre.y);
@@ -250,6 +332,24 @@ public class Cuerpo {
         for (Habilidad x : Habilidad.TODAS)
             niveles[x.ordinal()] = Math.clamp(n.getInt(x.id), 0, x.niveles());
         llega = t.contains("Llega") ? BlockPos.of(t.getLong("Llega")) : null;
+        reserva = t.getFloat("Reserva");
+        nucleo = t.getInt("Nucleo");
+        int cual = t.contains("Piel") ? t.getInt("Piel") : -1;
+        if (cual != piel) {
+            pielAntes = piel;
+            piel = cual;
+            muda = 0;
+        }
+        liquido = t.getBoolean("Liquido");
+        if (!criatura.equals(t.getString("Criatura"))) {
+            criatura = t.getString("Criatura");
+            cambia = 0;
+        }
+        criaturas.clear();
+        for (Tag x : t.getList("Criaturas", Tag.TAG_STRING))
+            criaturas.add(x.getAsString());
+        enfriaForma = t.getInt("EnfriaForma");
+        copiado = t.contains("Copiado") ? t.getInt("Copiado") : -1;
         int si = t.getByte("Si");
         absorbe = (si & 1) != 0;
         comiendo = (si & 2) != 0;

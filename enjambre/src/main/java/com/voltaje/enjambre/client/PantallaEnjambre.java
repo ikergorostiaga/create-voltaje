@@ -98,6 +98,18 @@ abstract class PantallaEnjambre extends Screen {
         return sobre && clic;
     }
 
+    /** Un botón pequeño para la tira de arriba, que lleva a otra pantalla. */
+    protected boolean pestana(GuiGraphics g, int x, int y, String texto, int color) {
+        int w = font.width(texto) + 14;
+        boolean sobre = mx >= x && mx < x + w && my >= y && my < y + 13;
+        g.fill(x, y, x + w, y + 13, sobre ? color : SOMBRA);
+        g.fill(x + 1, y + 1, x + w - 1, y + 12, sobre ? 0xFF34424F : 0xFF1A222C);
+        g.drawString(font, texto, x + 5, y + 3, sobre ? 0xFFFFFFFF : color, false);
+        for (int i = 0; i < 3; i++)
+            g.fill(x + w - 7 + i, y + 4 + i, x + w - 6 + i, y + 9 - i, sobre ? 0xFFFFFFFF : color);
+        return sobre && clic;
+    }
+
     /** Si acaban de hacer clic, esté donde esté el ratón. */
     protected boolean tocado() {
         return clic;

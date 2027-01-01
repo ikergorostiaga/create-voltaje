@@ -37,6 +37,8 @@ public final class BrazosCliente {
         if (c == null)
             return;
         event.setCanceled(true);
+        if (c.nucleo > 0 || c.charco > 0.05f)
+            return;
         boolean der = event.getArm() == HumanoidArm.RIGHT;
         float pt = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
         PoseStack ms = event.getPoseStack();
@@ -57,6 +59,10 @@ public final class BrazosCliente {
         Cuerpo c = Cuerpo.alien(p);
         if (c == null)
             return;
+        if (c.nucleo > 0 || c.charco > 0.05f) {
+            event.setCanceled(true);
+            return;
+        }
         float pt = event.getPartialTick(), tira = Math.max(Mth.lerp(pt, c.brazoAntes, c.brazo), Mth.lerp(pt, c.tiraAntes, c.tira));
         boolean der = (event.getHand() == InteractionHand.MAIN_HAND) == (p.getMainArm() == HumanoidArm.RIGHT);
         if (!der || tira < 0.02f && c.golpe <= 0)

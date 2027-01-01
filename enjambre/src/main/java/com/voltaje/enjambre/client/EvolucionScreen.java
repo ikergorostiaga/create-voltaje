@@ -8,6 +8,7 @@ import com.voltaje.enjambre.ser.Cuerpo;
 import com.voltaje.enjambre.ser.Habilidad;
 import com.voltaje.enjambre.ser.Materia;
 import com.voltaje.enjambre.ser.Ordenes;
+import com.voltaje.enjambre.ser.Piel;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -87,6 +88,11 @@ public class EvolucionScreen extends PantallaEnjambre {
         if (c == null)
             return;
         yo(g, c, x, y);
+        if (c.sabe(Habilidad.COPIA) && pestana(g, x + 176, y + 2, Component.translatable("evolucion.voltaje_enjambre.criaturas").getString(), 0xFF000000 | c.color)) {
+            pulsar();
+            minecraft.setScreen(new CriaturasScreen());
+            return;
+        }
         g.fill(x + ARBOL - 6, y + 20, x + ARBOL - 5, y + alto() - 4, 0xFF2A343E);
         g.fill(x + 270, y + 20, x + 271, y + alto() - 4, 0xFF2A343E);
         arbol(g, c, x + ARBOL, y + 20);
@@ -242,7 +248,13 @@ public class EvolucionScreen extends PantallaEnjambre {
         g.fill(x, y - 3, x + 125, y - 2, 0xFF2A343E);
         for (Materia m : Materia.TODAS) {
             int i = m.ordinal(), px = x + i % 8 * 16, py = y + i / 8 * 27;
-            boolean sobre = mx >= px && mx < px + 15 && my >= py && my < py + 25, si = c.conoce(m);
+            boolean sobre = mx >= px && mx < px + 15 && my >= py && my < py + 25, si = c.conoce(m), pone = si && c.sabe(Habilidad.PIEL) && m != Materia.ALEACION, puesta = c.lleva(m);
+            if (puesta)
+                g.fill(px - 1, py - 1, px + 15, py + 15, 0xFFFFFFFF);
+            if (sobre && pone && tocado()) {
+                pulsar();
+                EnjambreCliente.orden(Ordenes.PIEL, m.ordinal());
+            }
             g.fill(px, py, px + 14, py + 14, sobre ? ACERO : si ? 0xFF000000 | Celulas.entre(0x2A343E, m.color, 0.55f) & 0xFFFFFF : 0xFF222A32);
             g.fill(px + 1, py + 1, px + 13, py + 13, OSCURO);
             if (si)
@@ -251,9 +263,16 @@ public class EvolucionScreen extends PantallaEnjambre {
                 g.drawString(font, "?", px + 5, py + 3, 0xFF46525C, false);
             String t = si ? Trazo.corto(c.tiene(m)) : "-";
             Trazo.texto(g, font, t, px + 7 - font.width(t) * 0.35f, py + 16, 0.7f, si ? 0xFFE0E8EE : 0xFF46525C, false);
-            if (sobre)
-                setTooltipForNextRenderPass(List.of(m.texto().withStyle(net.minecraft.ChatFormatting.AQUA).getVisualOrderText(),
+            if (sobre) {
+                List<FormattedCharSequence> l = new java.util.ArrayList<>(List.of(m.texto().withStyle(net.minecraft.ChatFormatting.AQUA).getVisualOrderText(),
                         Component.translatable("materia.voltaje_enjambre." + m.id + ".de").withStyle(net.minecraft.ChatFormatting.GRAY).getVisualOrderText()));
+                if (pone) {
+                    l.addAll(font.split(Component.translatable("piel.voltaje_enjambre.como", Piel.texto(m)).withStyle(net.minecraft.ChatFormatting.YELLOW), 190));
+                    l.addAll(font.split(Component.translatable("piel.voltaje_enjambre." + m.id + ".que"), 190));
+                    l.add((puesta ? Component.translatable("piel.voltaje_enjambre.quitar") : Component.translatable("piel.voltaje_enjambre.poner", Piel.coste(m), Piel.MASA)).withStyle(net.minecraft.ChatFormatting.GREEN).getVisualOrderText());
+                }
+                setTooltipForNextRenderPass(l);
+            }
         }
     }
 

@@ -10,6 +10,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.voltaje.enjambre.llegada.Llegada;
 import com.voltaje.enjambre.ser.Cuerpo;
 import com.voltaje.enjambre.ser.Evolucion;
+import com.voltaje.enjambre.ser.Forma;
+import com.voltaje.enjambre.ser.Formas;
 import com.voltaje.enjambre.ser.Habilidad;
 import com.voltaje.enjambre.ser.Materia;
 import com.voltaje.enjambre.ser.Ordenes;
@@ -18,6 +20,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -35,6 +38,7 @@ public final class ComandoEnjambre {
     @SubscribeEvent
     public static void cadaTick(ServerTickEvent.Post event) {
         PruebaEnjambre.tick(event.getServer().overworld());
+        PruebaFormas.tick(event.getServer().overworld());
     }
 
     private static ServerPlayer quien(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -44,6 +48,19 @@ public final class ComandoEnjambre {
     private static int listo(ServerPlayer p, Cuerpo c) {
         c.avisar();
         return 1;
+    }
+
+    private static int criatura(CommandContext<CommandSourceStack> q, boolean ya) throws CommandSyntaxException {
+        ServerPlayer p = quien(q);
+        Cuerpo c = Cuerpo.de(p);
+        Forma f = Forma.de(ResourceLocationArgument.getId(q, "cual").toString(), p.level());
+        if (f == null)
+            return 0;
+        if (!c.criaturas.contains(f.id))
+            c.criaturas.add(f.id);
+        boolean bien = !ya || Formas.convertir(p, c, f.id);
+        c.avisar();
+        return bien ? 1 : 0;
     }
 
     @SubscribeEvent
@@ -101,10 +118,19 @@ public final class ComandoEnjambre {
                             x.niveles[h.ordinal()] = Math.min(h.niveles(), IntegerArgumentType.getInteger(c, "nivel"));
                     return listo(p, x);
                 })))));
-        raiz.then(Commands.literal("orden").then(Commands.argument("quien", EntityArgument.player()).then(Commands.argument("que", IntegerArgumentType.integer(0, 20)).then(Commands.argument("dato", IntegerArgumentType.integer(0, 512)).executes(c -> {
+        raiz.then(Commands.literal("orden").then(Commands.argument("quien", EntityArgument.player()).then(Commands.argument("que", IntegerArgumentType.integer(0, 20)).then(Commands.argument("dato", IntegerArgumentType.integer(-1, 512)).executes(c -> {
             Ordenes.cumplir(quien(c), IntegerArgumentType.getInteger(c, "que"), IntegerArgumentType.getInteger(c, "dato"));
             return 1;
         })))));
+        raiz.then(Commands.literal("reserva").then(Commands.argument("quien", EntityArgument.player()).then(Commands.argument("cuanta", FloatArgumentType.floatArg(0)).executes(c -> {
+            ServerPlayer p = quien(c);
+            Cuerpo x = Cuerpo.de(p);
+            x.reserva = Math.min(x.maxReserva(), FloatArgumentType.getFloat(c, "cuanta"));
+            listo(p, x);
+            return Math.round(x.reserva);
+        }))));
+        // que sepa ser una criatura, y con «ya», que lo sea
+        raiz.then(Commands.literal("criatura").then(Commands.argument("quien", EntityArgument.player()).then(Commands.argument("cual", ResourceLocationArgument.id()).suggests(net.minecraft.commands.synchronization.SuggestionProviders.SUMMONABLE_ENTITIES).executes(c -> criatura(c, false)).then(Commands.literal("ya").executes(c -> criatura(c, true))))));
         raiz.then(Commands.literal("caer").then(Commands.argument("quien", EntityArgument.player()).executes(c -> {
             ServerPlayer p = quien(c);
             Llegada.empezar(p, Cuerpo.de(p));

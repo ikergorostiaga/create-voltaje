@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 /** Lo que pide el jugador con las teclas y las pantallas. */
 public final class Ordenes {
 
-    public static final int ABSORBER = 0, ATACAR = 1, EVOLUCIONAR = 2, COLOR = 3, TONO = 4, MODO = 5, ELEGIR_ATAQUE = 6, SER = 7, VISTA = 8;
+    public static final int ABSORBER = 0, ATACAR = 1, EVOLUCIONAR = 2, COLOR = 3, TONO = 4, MODO = 5, ELEGIR_ATAQUE = 6, SER = 7, VISTA = 8, LIQUIDO = 9, PIEL = 10, CRIATURA = 11, FILTRAR = 12;
 
     private Ordenes() {
     }
@@ -25,7 +25,8 @@ public final class Ordenes {
             }
             return;
         }
-        if (c.ser != Cuerpo.ALIEN || p.isSpectator())
+        // mientras no sea más que un núcleo, o se esté juntando, no puede hacer nada
+        if (c.ser != Cuerpo.ALIEN || p.isSpectator() || c.nucleo > 0 && que != ABSORBER)
             return;
         switch (que) {
             case ABSORBER -> c.absorbe = dato != 0;
@@ -49,6 +50,10 @@ public final class Ordenes {
                 if (!c.vista)
                     p.removeEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION);
             }
+            case LIQUIDO -> Liquido.cambiar(p, c);
+            case FILTRAR -> Liquido.filtrar(p, c, net.minecraft.core.Direction.from3DDataValue(dato));
+            case PIEL -> Piel.poner(p, c, dato < 0 || dato >= Materia.TODAS.length ? null : Materia.TODAS[dato]);
+            case CRIATURA -> Formas.convertir(p, c, dato < 0 || dato >= c.criaturas.size() ? "" : c.criaturas.get(dato));
             default -> {
                 return;
             }

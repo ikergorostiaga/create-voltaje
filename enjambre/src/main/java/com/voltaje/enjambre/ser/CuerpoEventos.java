@@ -55,6 +55,17 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.entity.projectile.ProjectileDeflection;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.Entity;
 
 /** Lo que le pasa al cuerpo del alien: la masa en vez del hambre y de la vida, las fuerzas que da, los golpes y picar con la mano. */
 @EventBusSubscriber(modid = VoltajeEnjambre.MOD_ID)
@@ -95,6 +106,7 @@ public final class CuerpoEventos {
         if (c.ser != Cuerpo.ALIEN) {
             if (c.puesto)
                 fuerza(p, c);
+            c.medir(p);
             if (c.cambiado)
                 c.contar(p);
             return;
@@ -109,7 +121,13 @@ public final class CuerpoEventos {
             c.forma++;
             c.cambiado |= c.forma == Cuerpo.FORMAR;
         }
+        c.muda = Math.min(999, c.muda + 1);
+        Nucleo.tick(p, c);
+        Liquido.tick(p, c);
+        Formas.tick(p, c);
+        c.medir(p);
         comer(p, c);
+        piel(p, c);
         if (p.tickCount % 3 == 0)
             fuerza(p, c);
         Absorber.tick(p, c);
@@ -159,6 +177,8 @@ public final class CuerpoEventos {
         if (f.getFoodLevel() != come)
             f.setFoodLevel(come);
         f.setSaturation(0);
+        if (c.nucleo > 0)
+            return;
         if (c.masa < 12 && p.tickCount % 400 == 0)
             Cuerpo.decir(p, "Nos deshacemos. Necesitamos materia");
         if (c.masa < 8)
@@ -184,18 +204,27 @@ public final class CuerpoEventos {
         c.puesto = si;
         boolean mano = si && p.getMainHandItem().isEmpty();
         int filo = c.nivel(Habilidad.FILO), agil = c.nivel(Habilidad.AGIL), salta = c.nivel(Habilidad.RESORTE), lejos = c.nivel(Habilidad.ALCANCE);
+        // lo que cambia con la piel y con la forma que tenga
+        Forma f = si ? c.forma(p.level()) : null;
+        Materia m = si ? c.piel() : null;
+        boolean charco = si && c.liquido, nucleo = si && c.nucleo > 0;
+        double pesa = m == null ? 0 : m == Materia.OBSIDIANA ? -0.1 : m == Materia.ACERO || m == Materia.PIEDRA || m == Materia.NETHERITA ? -0.05 : m == Materia.REDSTONE ? 0.22 : 0;
         poner(p, Attributes.MAX_HEALTH, si ? -12 : 0, Operation.ADD_VALUE);
         if (p.getHealth() > p.getMaxHealth())
             p.setHealth(p.getMaxHealth());
-        poner(p, Attributes.ATTACK_DAMAGE, mano ? 1 + (filo == 0 ? 0 : 1 + filo * 3) : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.MOVEMENT_SPEED, si ? 0.05 + agil * 0.12 : 0, Operation.ADD_MULTIPLIED_BASE);
-        poner(p, Attributes.ATTACK_SPEED, si ? agil * 0.5 : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.STEP_HEIGHT, si && agil >= 2 ? 0.5 : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.JUMP_STRENGTH, si ? salta * 0.1 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.ATTACK_DAMAGE, nucleo || charco ? -0.9 : mano ? 1 + (filo == 0 ? 0 : 1 + filo * 3) + (f == null ? 0 : f.pega * 0.7) : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.MOVEMENT_SPEED, si ? nucleo ? -0.3 : 0.05 + agil * 0.12 + pesa + (f == null ? 0 : f.prisa) + (charco ? c.nivel(Habilidad.LIQUIDO) * 0.15 : 0) : 0, Operation.ADD_MULTIPLIED_BASE);
+        poner(p, Attributes.ATTACK_SPEED, si ? agil * 0.5 + (m == Materia.REDSTONE ? 1 : 0) : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.STEP_HEIGHT, charco ? 0.6 : si && (agil >= 2 || f != null && f.medida.width() > 1.1f) ? 0.5 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.JUMP_STRENGTH, si ? nucleo ? -0.15 : salta * 0.1 + (f == null ? 0 : f.salto) : 0, Operation.ADD_VALUE);
         poner(p, Attributes.SAFE_FALL_DISTANCE, si ? 2 + salta * 4 : 0, Operation.ADD_VALUE);
         poner(p, Attributes.BLOCK_INTERACTION_RANGE, si ? lejos * 1.5 : 0, Operation.ADD_VALUE);
         poner(p, Attributes.ENTITY_INTERACTION_RANGE, si ? lejos * 0.8 : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.KNOCKBACK_RESISTANCE, si ? c.nivel(Habilidad.DENSIDAD) * 0.1 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.KNOCKBACK_RESISTANCE, si ? c.nivel(Habilidad.DENSIDAD) * 0.1 + (m == Materia.OBSIDIANA || m == Materia.NETHERITA ? 0.6 : m == Materia.PIEDRA || m == Materia.ACERO ? 0.25 : 0) + (f != null && f.medida.width() > 1.2f ? 0.5 : 0) : 0, Operation.ADD_VALUE);
+        poner(p, NeoForgeMod.CREATIVE_FLIGHT, f != null && f.sabe(Forma.VUELA) ? 1 : 0, Operation.ADD_VALUE);
+        boolean nada = f != null && f.sabe(Forma.NADA);
+        poner(p, NeoForgeMod.SWIM_SPEED, nada ? 1.3 : charco ? 0.5 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.WATER_MOVEMENT_EFFICIENCY, nada || charco ? 1 : 0, Operation.ADD_VALUE);
         // crece y encoge poco a poco
         AttributeInstance t = p.getAttribute(Attributes.SCALE);
         AttributeModifier ya = t == null ? null : t.getModifier(ID);
@@ -222,10 +251,27 @@ public final class CuerpoEventos {
         if (c.ser != Cuerpo.ALIEN || !(event.getEntity() instanceof ServerPlayer p))
             return;
         DamageSource s = event.getSource();
-        if (!c.formado() || s.is(DamageTypes.STARVE) || s.is(DamageTypes.DROWN)) {
+        if (!c.formado() || c.nucleo > 0 || Formas.explota == p || s.is(DamageTypes.STARVE) || s.is(DamageTypes.DROWN)) {
             event.setCanceled(true);
             return;
         }
+        Piel.adaptar(p, c, s);
+        Forma f = c.forma(p.level());
+        if (f != null && f.sabe(Forma.IGNIFUGA) && s.is(DamageTypeTags.IS_FIRE) || c.lleva(Materia.COBRE) && s.is(DamageTypeTags.IS_LIGHTNING)) {
+            event.setCanceled(true);
+            return;
+        }
+        // con la piel de ender, a veces ya no está donde iba el golpe
+        if (c.lleva(Materia.ENDER) && s.getEntity() != null && s.getEntity() != p && p.getRandom().nextFloat() < 0.35f && esquivar(p)) {
+            event.setCanceled(true);
+            return;
+        }
+        float deja = Piel.deja(c, s) * (c.liquido && s.getDirectEntity() != null && !s.is(DamageTypeTags.IS_EXPLOSION) ? 0.5f : 1);
+        if (deja <= 0) {
+            event.setCanceled(true);
+            return;
+        }
+        event.setAmount(event.getAmount() * deja);
         if (s.is(DamageTypeTags.IS_LIGHTNING)) {
             // la electricidad le revuelve las piezas, hasta que aprende a bebérsela
             if (c.sabe(Habilidad.CONDUCTOR)) {
@@ -258,7 +304,8 @@ public final class CuerpoEventos {
         Cuerpo c = Cuerpo.alien(event.getEntity());
         if (c == null)
             return;
-        event.setDamageMultiplier(c.nivel(Habilidad.RESORTE) >= 2 ? 0 : event.getDamageMultiplier() * 0.5f);
+        Forma f = c.forma(event.getEntity().level());
+        event.setDamageMultiplier(c.nivel(Habilidad.RESORTE) >= 2 || c.liquido || c.nucleo > 0 || f != null && f.sabe(Forma.SIN_CAIDA | Forma.PLANEA | Forma.VUELA) ? 0 : event.getDamageMultiplier() * 0.5f);
         if (event.getDistance() > 5 && event.getEntity() instanceof ServerPlayer p)
             Red.efecto(p.serverLevel(), Red.SALPICA, p, p.position(), Math.min(1, event.getDistance() / 20), c.color);
     }
@@ -287,6 +334,147 @@ public final class CuerpoEventos {
         float v = event.getEntity().getMaxHealth();
         Evolucion.recibir(p, c, new Alimento.Da(Math.min(30, v * 0.4f), Materia.ORGANICO, event.getEntity() instanceof Animal ? 3 : 2), 1);
         Red.efecto(p.serverLevel(), Red.TRAGA, p, event.getEntity().position().add(0, event.getEntity().getBbHeight() / 2, 0), event.getEntity().getBbWidth(), c.color);
+    }
+
+    // ------------------------------------------------------------------ lo que mide
+
+    @SubscribeEvent
+    public static void alMedir(EntityEvent.Size event) {
+        Cuerpo c = event.getEntity() instanceof Player p ? Cuerpo.alien(p) : null;
+        EntityDimensions d = c == null ? null : c.ocupa(event.getEntity());
+        if (d != null)
+            event.setNewSize(d);
+    }
+
+    // ------------------------------------------------------------------ la piel
+
+    private static void piel(ServerPlayer p, Cuerpo c) {
+        Materia m = c.piel();
+        if (m == null)
+            return;
+        switch (m) {
+            case ORGANICO -> {
+                // hace la fotosíntesis
+                if (p.tickCount % 30 == 0 && c.masa < c.max() * 0.8f && p.level().isDay() && !p.level().isRaining() && p.level().canSeeSky(BlockPos.containing(p.getEyePosition())))
+                    c.ganar(1);
+            }
+            case FUEGO, NETHERITA -> {
+                p.clearFire();
+                if (m == Materia.FUEGO && p.isInWaterRainOrBubble() && p.tickCount % 20 == 0) {
+                    c.masa = Math.max(0, c.masa - 1);
+                    p.serverLevel().sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 6, 0.3, 0.5, 0.3, 0.02);
+                }
+            }
+            case ENDER -> {
+                if (p.isInWaterRainOrBubble() && p.tickCount % 20 == 0)
+                    c.masa = Math.max(0, c.masa - 1);
+            }
+            default -> {
+            }
+        }
+    }
+
+    private static boolean esquivar(ServerPlayer p) {
+        for (int i = 0; i < 12; i++) {
+            double x = p.getX() + (p.getRandom().nextDouble() - 0.5) * 10, y = p.getY() + p.getRandom().nextInt(5) - 2, z = p.getZ() + (p.getRandom().nextDouble() - 0.5) * 10;
+            if (p.randomTeleport(x, y, z, true)) {
+                p.level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.1f);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Lo que le pasa al que le pega, y al que pega él, según la piel que lleve. */
+    @SubscribeEvent
+    public static void alHerir(LivingDamageEvent.Post event) {
+        if (saltando || event.getNewDamage() <= 0 && Cuerpo.alien(event.getEntity()) == null)
+            return;
+        Entity de = event.getSource().getDirectEntity();
+        LivingEntity v = event.getEntity();
+        Cuerpo c = Cuerpo.alien(v);
+        saltando = true;
+        try {
+            if (c != null && v instanceof ServerPlayer p && de instanceof LivingEntity malo && malo != v)
+                switch (c.piel() == null ? Materia.ALEACION : c.piel()) {
+                    case FUEGO -> malo.igniteForSeconds(5);
+                    case ACERO -> malo.hurt(p.damageSources().thorns(p), 3);
+                    case SLIME -> malo.knockback(1.2, v.getX() - malo.getX(), v.getZ() - malo.getZ());
+                    default -> {
+                    }
+                }
+            if (de instanceof ServerPlayer p && v != p && (c = garra(p)) != null)
+                switch (c.piel() == null ? Materia.ALEACION : c.piel()) {
+                    case FUEGO -> v.igniteForSeconds(4);
+                    case COBRE -> chispazo(p, v);
+                    default -> {
+                    }
+                }
+        } finally {
+            saltando = false;
+        }
+    }
+
+    private static boolean saltando = false;
+
+    /** El golpe salta a otros dos que estén cerca. */
+    private static void chispazo(ServerPlayer p, LivingEntity v) {
+        ServerLevel l = p.serverLevel();
+        int n = 0;
+        for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, v.getBoundingBox().inflate(5), x -> x != v && Ataques.vale(p, x))) {
+            Vec3 a = v.getBoundingBox().getCenter(), d = x.getBoundingBox().getCenter().subtract(a);
+            for (int i = 0; i <= 12; i++)
+                l.sendParticles(ParticleTypes.ELECTRIC_SPARK, a.x + d.x * i / 12, a.y + d.y * i / 12, a.z + d.z * i / 12, 2, 0.06, 0.06, 0.06, 0.02);
+            x.hurt(p.damageSources().indirectMagic(p, p), 4);
+            if (++n >= 2)
+                break;
+        }
+    }
+
+    /** Las flechas rebotan en el cristal. */
+    @SubscribeEvent
+    public static void alDarle(ProjectileImpactEvent event) {
+        if (!(event.getRayTraceResult() instanceof EntityHitResult h) || !(h.getEntity() instanceof ServerPlayer p))
+            return;
+        Cuerpo c = Cuerpo.alien(p);
+        if (c == null)
+            return;
+        if (c.nucleo > 0)
+            event.setCanceled(true);
+        else if (c.lleva(Materia.CRISTAL) && event.getProjectile().getOwner() != p && p.getRandom().nextFloat() < 0.6f) {
+            event.setCanceled(true);
+            event.getProjectile().deflect(ProjectileDeflection.REVERSE, p, p, true);
+            p.level().playSound(null, p.getX(), p.getY() + 1, p.getZ(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_HIT, net.minecraft.sounds.SoundSource.PLAYERS, 1.2f, 1.3f);
+        }
+    }
+
+    // ------------------------------------------------------------------ lo que ven los demás
+
+    /** Un charco casi no se ve; el carbón, a oscuras, tampoco; y a un núcleo no le hacen caso. */
+    @SubscribeEvent
+    public static void alMirar(LivingEvent.LivingVisibilityEvent event) {
+        Cuerpo c = Cuerpo.alien(event.getEntity());
+        if (c == null)
+            return;
+        if (c.nucleo > 0)
+            event.modifyVisibility(0);
+        else if (c.liquido)
+            event.modifyVisibility(0.15);
+        else if (c.lleva(Materia.CARBON) && event.getEntity().level().getMaxLocalRawBrightness(event.getEntity().blockPosition()) < 8)
+            event.modifyVisibility(0.25);
+    }
+
+    /** Con la forma de un monstruo, los monstruos no le atacan si no empieza él. Y el oro, a los piglins, les basta. */
+    @SubscribeEvent
+    public static void alBuscar(LivingChangeTargetEvent event) {
+        Cuerpo c = Cuerpo.alien(event.getNewAboutToBeSetTarget());
+        if (c == null || !(event.getNewAboutToBeSetTarget() instanceof Player p))
+            return;
+        LivingEntity e = event.getEntity();
+        boolean mosca = e.getLastHurtByMob() == p;
+        Forma f = c.forma(p.level());
+        if (c.nucleo > 0 || !mosca && (f != null && f.sabe(Forma.MONSTRUO) && e instanceof net.minecraft.world.entity.monster.Enemy && e.getMaxHealth() < 200 || c.lleva(Materia.ORO) && e instanceof net.minecraft.world.entity.monster.piglin.AbstractPiglin))
+            event.setCanceled(true);
     }
 
     // ------------------------------------------------------------------ comer de verdad
@@ -439,11 +627,24 @@ public final class CuerpoEventos {
         c.golpe = 0;
         c.presa = -1;
         c.agarre = null;
+        c.copiado = -1;
         c.puesto = true;
+        // si salió a medio rehacerse, acaba de hacerlo al volver
+        if (c.nucleo > 1)
+            c.nucleo = 1;
+        c.medir(sp);
         fuerza(sp, c);
         if (c.ser == Cuerpo.ALIEN)
             sp.setHealth(Math.min(sp.getHealth(), sp.getMaxHealth()));
         c.avisar();
+    }
+
+    /** Antes de morir: con masa guardada en el segundo núcleo, se rehace allí mismo. */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void alCasiMorir(LivingDeathEvent event) {
+        Cuerpo c = Cuerpo.alien(event.getEntity());
+        if (c != null && event.getEntity() instanceof ServerPlayer p && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) && Nucleo.salvar(p, c))
+            event.setCanceled(true);
     }
 
     /** Al morir se pierde la masa. */
@@ -452,6 +653,9 @@ public final class CuerpoEventos {
         Cuerpo c = Cuerpo.alien(event.getEntity());
         if (c == null || !(event.getEntity() instanceof ServerPlayer p))
             return;
+        c.liquido = false;
+        c.criatura = "";
+        c.nucleo = 0;
         c.masa = 0;
         p.serverLevel().sendParticles(EnjambreRegistro.CHISPA.get(), p.getX(), p.getY() + 0.9, p.getZ(), 120, 0.3, 0.6, 0.3, 0.35);
         p.serverLevel().sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + 0.9, p.getZ(), 12, 0.2, 0.4, 0.2, 0.02);

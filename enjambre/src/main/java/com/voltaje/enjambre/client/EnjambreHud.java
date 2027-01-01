@@ -135,8 +135,12 @@ public final class EnjambreHud {
             return;
         mc.gui.leftHeight = Math.max(mc.gui.leftHeight, 54);
         mc.gui.rightHeight = Math.max(mc.gui.rightHeight, 54);
+        if (c.nucleo > 0) {
+            roto(g, mc.font, c, w, h, pt);
+            return;
+        }
         masa(g, mc.font, p, c, w, h, pt);
-        puesto(g, mc.font, c, w, h);
+        puesto(g, mc.font, p, c, w, h);
         if (mc.screen == null && mc.options.getCameraType().isFirstPerson())
             mira(g, p, c, w, h, pt);
         gana(g, mc.font, w, h, pt);
@@ -186,6 +190,13 @@ public final class EnjambreHud {
             Trazo.icono(g, "densidad", ax - 7, y - 6, 9, 0xFFC8D4DE);
             g.drawString(f, a, ax, y - 10, 0xFFC8D4DE, true);
         }
+        // la masa guardada en el segundo núcleo, en una tira fina por debajo
+        float tope = c.maxReserva();
+        if (tope > 0) {
+            boolean vale = c.reserva >= com.voltaje.enjambre.ser.Nucleo.HACE_FALTA;
+            g.fill(x - 1, y + 9, x + 183, y + 12, 0xD0101418);
+            g.fill(x, y + 9, x + Math.round(182 * Mth.clamp(c.reserva / tope, 0, 1)), y + 11, vale ? 0xFFFFD25C : 0xFF8A7440);
+        }
         if (c.puedeEvolucionar()) {
             float late = 0.5f + 0.5f * Mth.sin((reloj + pt) * 0.2f);
             String s = EnjambreCliente.EVOLUCION.getTranslatedKeyMessage().getString().toUpperCase();
@@ -197,10 +208,25 @@ public final class EnjambreHud {
     }
 
     /** El ataque del botón derecho y cuánto se come de una vez, a la derecha de la barra. */
-    private static void puesto(GuiGraphics g, Font f, Cuerpo c, int w, int h) {
+    private static void puesto(GuiGraphics g, Font f, LocalPlayer p, Cuerpo c, int w, int h) {
         int x = w / 2 + 98, y = h - 21;
         Ataque a = Ataque.TODOS[c.ataque];
-        if (c.sabe(a.habilidad)) {
+        com.voltaje.enjambre.ser.Forma forma = c.forma(p.level());
+        if (c.liquido) {
+            caja(g, x, y, 0xFF000000 | c.color);
+            Trazo.icono(g, "liquido", x + 10, y + 10, 16, 0xFFFFFFFF);
+            x += 23;
+        } else if (forma != null) {
+            // la criatura que es, en pequeño, y lo que le falta para repetir lo suyo
+            float falta = Mth.clamp((float) c.enfriaForma / forma.boton.espera, 0, 1);
+            boolean si = falta <= 0 && c.masa > forma.boton.masa;
+            caja(g, x, y, si ? 0xFF000000 | c.color : 0xFF55606C);
+            CriaturasScreen.pintar(g, p, forma, x + 10, y + 18, 15, 15, reloj * 2, true);
+            if (falta > 0)
+                g.fill(x + 1, y + 19 - Math.round(18 * falta), x + 19, y + 19, 0x90101418);
+            g.drawString(f, forma.boton.texto(), x + 24, y + 6, si ? 0xFFFFFFFF : 0xFF7C8894, true);
+            return;
+        } else if (c.sabe(a.habilidad)) {
             float falta = Mth.clamp((float) c.enfria[c.ataque] / a.espera, 0, 1);
             boolean si = falta <= 0 && c.masa >= a.masa;
             caja(g, x, y, si ? 0xFF000000 | c.color : 0xFF55606C);
@@ -214,6 +240,25 @@ public final class EnjambreHud {
             caja(g, x, y, 0xFF77828C);
             Trazo.icono(g, "modo_" + m.id, x + 10, y + 10, 16, 0xFFE8F0F4);
         }
+    }
+
+    /** Sin cuerpo: todo oscuro alrededor, y lo que falta para volver a estar entero. */
+    private static void roto(GuiGraphics g, Font f, Cuerpo c, int w, int h, float pt) {
+        float k = 1 - Mth.clamp((c.nucleo - pt) / com.voltaje.enjambre.ser.Nucleo.DURA, 0, 1);
+        int a = (int) (150 * (1 - 0.6f * k));
+        for (int i = 0; i < 6; i++) {
+            int m = i * 9;
+            g.renderOutline(m, m, w - 2 * m, h - 2 * m, a / (i + 2) << 24 | 0xFF3020);
+        }
+        float cx = w / 2f, cy = h - 62;
+        for (int i = 0; i < 24; i++) {
+            float an = i * Mth.TWO_PI / 24;
+            boolean si = i < k * 24;
+            Trazo.sector(g, cx, cy, 13, si ? 18 : 16, an + 0.03f, an + Mth.TWO_PI / 24 - 0.03f, si ? 0xFF000000 | c.color : 0xA0303840, si ? 0xFF000000 | c.color : 0xA0303840);
+        }
+        Trazo.hexagono(g, cx, cy, 7 + Mth.sin((reloj + pt) * 0.4f), 0xFFFFFFFF);
+        Trazo.hexagono(g, cx, cy, 5.5f, 0xFF000000 | c.color);
+        g.drawCenteredString(f, Component.translatable("hud.voltaje_enjambre.rehaciendo"), w / 2, h - 38, 0xFFFFFFFF);
     }
 
     private static void caja(GuiGraphics g, int x, int y, int borde) {
@@ -235,7 +280,7 @@ public final class EnjambreHud {
             }
             return;
         }
-        if (c.blanco == null)
+        if (c.blanco == null && c.copiado < 0)
             return;
         float k = Mth.clamp((c.avance + pt) / c.total, 0, 1);
         int n = 18;
@@ -244,6 +289,10 @@ public final class EnjambreHud {
             Trazo.sector(g, x, y, 10, 12.5f, an, an + Mth.TWO_PI / n - 0.1f, a * 2 / 5 << 24 | 0x101418, a * 2 / 5 << 24 | 0x101418);
             if (q > 0)
                 Trazo.sector(g, x, y, 10 - 0.8f * q, 12.5f, an, an + Mth.TWO_PI / n - 0.1f, a << 24 | c.color, a << 24 | c.color);
+        }
+        if (c.copiado >= 0) {
+            Trazo.icono(g, "copia", x + 21, y, 12, a << 24 | 0xE8F0F4);
+            return;
         }
         Devorar m = Absorber.modo(p, c);
         if (m != Devorar.UNO)

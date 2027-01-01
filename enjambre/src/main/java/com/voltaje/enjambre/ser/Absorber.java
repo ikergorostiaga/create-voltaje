@@ -62,25 +62,29 @@ public final class Absorber {
     }
 
     private static void parar(Cuerpo c) {
-        if (c.blanco != null || c.comiendo || c.enchufado)
+        if (c.blanco != null || c.comiendo || c.enchufado || c.copiado >= 0)
             c.avisar();
+        c.copiado = -1;
         c.blanco = null;
         c.avance = 0;
         c.comiendo = c.enchufado = false;
     }
 
     static void tick(ServerPlayer p, Cuerpo c) {
-        if (!c.absorbe || !p.isAlive() || p.isSpectator() || !c.formado() || c.golpe > 0) {
+        if (!c.absorbe || !p.isAlive() || p.isSpectator() || !c.formado() || c.golpe > 0 || c.liquido || c.nucleo > 0) {
             parar(c);
             return;
         }
-        if (p.tickCount % 9 == 0 && (c.blanco != null || c.comiendo || c.enchufado))
+        if (p.tickCount % 9 == 0 && (c.blanco != null || c.comiendo || c.enchufado || c.copiado >= 0))
             Ataques.sonar(p, EnjambreRegistro.SON_ABSORBER.get(), 0.5f, 0.9f + p.getRandom().nextFloat() * 0.25f + (c.blanco == null ? 0 : 0.35f * c.avance / c.total));
         if (!p.getMainHandItem().isEmpty()) {
             mano(p, c);
             return;
         }
         ServerLevel l = p.serverLevel();
+        if (c.sabe(Habilidad.COPIA) && copiar(p, c))
+            return;
+        c.copiado = -1;
         HitResult h = p.pick(p.blockInteractionRange(), 1, false);
         ItemEntity suelto = suelto(p, h);
         if (suelto != null) {
@@ -149,6 +153,34 @@ public final class Absorber {
             Logros.dar(p, "arbol");
         if (modo == Devorar.TUNEL && si.size() >= 30)
             Logros.dar(p, "tunel");
+    }
+
+    // ------------------------------------------------------------------ criaturas
+
+    /** Con la mano vacía y una criatura delante, se queda con cómo es. A ella no le pasa nada. */
+    private static boolean copiar(ServerPlayer p, Cuerpo c) {
+        net.minecraft.world.phys.Vec3 ojo = p.getEyePosition();
+        if (!(Ataques.primero(p, ojo, ojo.add(p.getLookAngle().scale(Math.max(4, p.entityInteractionRange() + 1))), e -> e instanceof net.minecraft.world.entity.Mob m && m.isAlive(), 0.3f) instanceof net.minecraft.world.phys.EntityHitResult e))
+            return false;
+        net.minecraft.world.entity.LivingEntity v = (net.minecraft.world.entity.LivingEntity) e.getEntity();
+        Forma f = Forma.de(v.getType(), p.level());
+        if (f == null || c.criaturas.contains(f.id)) {
+            parar(c);
+            aviso(p, c, f == null ? "Eso es demasiado para nosotros" : "Eso ya sabemos serlo");
+            return true;
+        }
+        if (c.copiado != v.getId()) {
+            parar(c);
+            c.copiado = v.getId();
+            c.total = c.nivel(Habilidad.COPIA) >= 2 ? 25 : 55;
+            c.avisar();
+        }
+        if (++c.avance >= c.total) {
+            Formas.aprender(p, c, v, true);
+            Red.efecto(p.serverLevel(), Red.TRAGA, p, v.getBoundingBox().getCenter(), v.getBbWidth(), c.color);
+            parar(c);
+        }
+        return true;
     }
 
     // ------------------------------------------------------------------ objetos

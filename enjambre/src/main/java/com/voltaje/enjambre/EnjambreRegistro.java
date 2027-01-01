@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import com.voltaje.enjambre.llegada.CapsulaEntity;
 import com.voltaje.enjambre.ser.Cuerpo;
+import com.voltaje.enjambre.ser.NubeEntity;
 import com.voltaje.enjambre.ser.ReplicaEntity;
 
 import net.minecraft.core.particles.ParticleType;
@@ -41,11 +42,14 @@ public class EnjambreRegistro {
     public static final DeferredHolder<EntityType<?>, EntityType<ReplicaEntity>> REPLICA = ENTIDADES.register("replica",
             () -> EntityType.Builder.<ReplicaEntity>of(ReplicaEntity::new, MobCategory.MISC).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).updateInterval(2).fireImmune().build("replica"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<NubeEntity>> NUBE = ENTIDADES.register("nube",
+            () -> EntityType.Builder.<NubeEntity>of(NubeEntity::new, MobCategory.MISC).sized(0.8f, 0.8f).clientTrackingRange(8).updateInterval(1).fireImmune().noSave().noSummon().build("nube"));
+
     // ---------------------------------------------------------------- sonidos
 
     public static final Supplier<SoundEvent> SON_FORMAR = sonido("formar"), SON_ABSORBER = sonido("absorber"), SON_DEVORAR = sonido("devorar"), SON_APRENDER = sonido("aprender"), SON_EVOLUCION = sonido("evolucion"), SON_PINCHO = sonido("pincho"),
             SON_TENTACULO = sonido("tentaculo"), SON_MARTILLO = sonido("martillo"), SON_DOLOR = sonido("dolor"), SON_VACIO = sonido("vacio"), SON_CAIDA = sonido("caida"), SON_IMPACTO = sonido("impacto"), SON_VOZ = sonido("voz"),
-            SON_CAPSULA = sonido("capsula");
+            SON_CAPSULA = sonido("capsula"), SON_NUBE = sonido("nube"), SON_PIEL = sonido("piel"), SON_LIQUIDO = sonido("liquido"), SON_TRANSFORMAR = sonido("transformar"), SON_NUCLEO = sonido("nucleo");
 
     private static Supplier<SoundEvent> sonido(String nombre) {
         return SONIDOS.register(nombre, () -> SoundEvent.createVariableRangeEvent(VoltajeEnjambre.rl(nombre)));

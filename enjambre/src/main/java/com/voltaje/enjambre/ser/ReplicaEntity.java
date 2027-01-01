@@ -54,6 +54,7 @@ public class ReplicaEntity extends PathfinderMob {
         if (level().isClientSide) {
             com.voltaje.enjambre.client.EnjambreCliente.mover(this, cuerpo);
             com.voltaje.enjambre.client.EfectosCliente.tickEscena(this);
+            com.voltaje.enjambre.client.Disfraz.tick(this, cuerpo);
         }
     }
 

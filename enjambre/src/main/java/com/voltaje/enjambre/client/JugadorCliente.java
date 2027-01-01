@@ -12,6 +12,8 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
+import com.voltaje.enjambre.ser.Forma;
+import com.mojang.blaze3d.vertex.PoseStack;
 
 /** Un jugador alien: se esconde su cuerpo de siempre (la capa dibuja el de nanites) y se cambia de postura. */
 @EventBusSubscriber(modid = VoltajeEnjambre.MOD_ID, value = Dist.CLIENT)
@@ -19,7 +21,25 @@ public final class JugadorCliente {
 
     private static boolean dentro = false;
 
+    private static float rueda = 0;
+
     private JugadorCliente() {
+    }
+
+    /** El charco, en el suelo o pegado a la pared por la que sube. */
+    static void charco(net.minecraft.world.entity.LivingEntity p, Cuerpo c, PoseStack ms, net.minecraft.client.renderer.MultiBufferSource b, int luz, float pt, float k) {
+        ms.pushPose();
+        if (!p.onGround())
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL)
+                if (p.level().getBlockCollisions(p, p.getBoundingBox().expandTowards(d.getStepX() * 0.12, 0, d.getStepZ() * 0.12)).iterator().hasNext()) {
+                    ms.translate(d.getStepX() * 0.34, 0.25, d.getStepZ() * 0.34);
+                    // de pie sobre la pared: lo de arriba pasa a mirar hacia fuera
+                    ms.mulPose(new org.joml.Quaternionf().rotationTo(0, 1, 0, -d.getStepX(), 0, -d.getStepZ()));
+                    break;
+                }
+        CuerpoDibujo.Vista v = CuerpoDibujo.Vista.de(c, p, pt);
+        CuerpoDibujo.charco(ms, b, luz, v, k, 1, net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot) * net.minecraft.util.Mth.DEG_TO_RAD, (float) (p.getX() - p.xo), (float) (p.getZ() - p.zo));
+        ms.popPose();
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -34,6 +54,33 @@ public final class JugadorCliente {
         Cuerpo c = Cuerpo.alien(p);
         if (c == null || p.isSpectator())
             return;
+        float pt = event.getPartialTick(), k = net.minecraft.util.Mth.lerp(pt, c.charcoAntes, c.charco);
+        PoseStack ms = event.getPoseStack();
+        var b = event.getMultiBufferSource();
+        int luz = event.getPackedLight();
+        if (c.nucleo > 0) {
+            double dx = p.getX() - p.xo, dz = p.getZ() - p.zo;
+            rueda += (float) Math.sqrt(dx * dx + dz * dz) * 0.9f;
+            CuerpoDibujo.nucleo(ms, b, luz, CuerpoDibujo.Vista.de(c, p, pt), rueda, p.getYRot() * net.minecraft.util.Mth.DEG_TO_RAD);
+            event.setCanceled(true);
+            return;
+        }
+        if (k > 0.02f) {
+            charco(p, c, ms, b, luz, pt, k);
+            if (k >= 0.98f) {
+                event.setCanceled(true);
+                return;
+            }
+        }
+        Forma f = c.forma(p.level());
+        if (f != null && Disfraz.dibujar(p, c, f, ms, b, luz, pt)) {
+            event.setCanceled(true);
+            return;
+        }
+        // mientras se derrite, el cuerpo se aplasta
+        ms.pushPose();
+        if (k > 0.02f)
+            ms.scale(1 + 0.35f * k, 1 - 0.97f * k, 1 + 0.35f * k);
         m.setAllVisible(false);
         dentro = true;
         // con las manos ocupadas se queda la postura de siempre; si no, la suya
@@ -48,6 +95,7 @@ public final class JugadorCliente {
         if (!dentro)
             return;
         dentro = false;
+        event.getPoseStack().popPose();
         if (event.getRenderer().getModel() instanceof PlayerModel<?> m)
             m.setAllVisible(true);
     }

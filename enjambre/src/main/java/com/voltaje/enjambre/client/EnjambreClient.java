@@ -32,6 +32,7 @@ public final class EnjambreClient {
     public static void entidades(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(EnjambreRegistro.CAPSULA.get(), CapsulaCayendoRenderer::new);
         event.registerEntityRenderer(EnjambreRegistro.REPLICA.get(), ReplicaRenderer::new);
+        event.registerEntityRenderer(EnjambreRegistro.NUBE.get(), NubeRenderer::new);
     }
 
     @SubscribeEvent

@@ -54,7 +54,8 @@ public final class EnjambreCliente {
 
     public static void tick(Player p, Cuerpo c) {
         if (c.ser != Cuerpo.ALIEN) {
-            c.brazo = c.brazoAntes = 0;
+            c.brazo = c.brazoAntes = c.charco = c.charcoAntes = 0;
+            c.medir(p);
             if (p.removeTag("voltaje_enjambre"))
                 p.removeTag("voltaje_aire_propio");
             if (p == Minecraft.getInstance().player)
@@ -62,13 +63,51 @@ public final class EnjambreCliente {
             return;
         }
         mover(p, c);
+        c.medir(p);
+        Disfraz.tick(p, c);
         // los otros mods miran esta marca también en el juego de cada uno
         if (!p.getTags().contains("voltaje_aire_propio"))
             p.addTag("voltaje_aire_propio");
         if (!p.getTags().contains("voltaje_enjambre"))
             p.addTag("voltaje_enjambre");
-        if (p == Minecraft.getInstance().player)
+        if (p == Minecraft.getInstance().player) {
             camara(Minecraft.getInstance(), c);
+            escurrir((LocalPlayer) p, c);
+        }
+    }
+
+    private static int toque = 0, empuja = 0;
+    private static boolean agachado = false;
+
+    /** Lo que hace el cuerpo propio según la forma: trepar, planear, colarse por las rejas, y las dos veces agacharse. */
+    private static void escurrir(LocalPlayer p, Cuerpo c) {
+        boolean baja = p.input.shiftKeyDown;
+        toque = Math.max(0, toque - 1);
+        if (baja && !agachado && !p.getAbilities().flying && !p.isPassenger()) {
+            if (toque > 0 && (c.liquido || c.sabe(com.voltaje.enjambre.ser.Habilidad.LIQUIDO))) {
+                orden(Ordenes.LIQUIDO, 0);
+                toque = 0;
+            } else
+                toque = 8;
+        }
+        agachado = baja;
+        com.voltaje.enjambre.ser.Forma f = c.forma(p.level());
+        boolean trepa = c.liquido || f != null && f.sabe(com.voltaje.enjambre.ser.Forma.TREPA);
+        net.minecraft.world.phys.Vec3 v = p.getDeltaMovement();
+        if (trepa && p.horizontalCollision && !p.getAbilities().flying)
+            p.setDeltaMovement(v.x, baja ? 0 : c.liquido ? 0.26 : 0.22, v.z);
+        else if (f != null && f.sabe(com.voltaje.enjambre.ser.Forma.PLANEA) && v.y < -0.07 && !baja && !p.onGround() && !p.isInWater())
+            p.setDeltaMovement(v.x, -0.07, v.z);
+        // empujando un rato contra algo con agujeros, se cuela
+        net.minecraft.core.Direction d = p.getDirection();
+        boolean abajo = baja && p.onGround() && com.voltaje.enjambre.ser.Liquido.poroso(p.level().getBlockState(net.minecraft.core.BlockPos.containing(p.getX(), p.getY() - 0.1, p.getZ())));
+        if (c.liquido && c.nivel(com.voltaje.enjambre.ser.Habilidad.LIQUIDO) >= 2 && (abajo || p.horizontalCollision && p.input.forwardImpulse > 0)) {
+            if (++empuja == 7)
+                orden(Ordenes.FILTRAR, (abajo ? net.minecraft.core.Direction.DOWN : d).get3DDataValue());
+            else if (empuja > 16)
+                empuja = 0;
+        } else
+            empuja = 0;
     }
 
     /** Lo que se mueve solo: el brazo que se estira, los ticks de cada postura. */
@@ -79,13 +118,20 @@ public final class EnjambreCliente {
             c.golpe = 0;
         for (int i = 0; i < c.enfria.length; i++)
             c.enfria[i] = Math.max(0, c.enfria[i] - 1);
-        if (c.blanco != null && c.avance < c.total)
+        if ((c.blanco != null || c.copiado >= 0) && c.avance < c.total)
             c.avance++;
+        c.muda = Math.min(999, c.muda + 1);
+        c.cambia = Math.min(999, c.cambia + 1);
+        c.enfriaForma = Math.max(0, c.enfriaForma - 1);
+        if (c.nucleo > 1)
+            c.nucleo--;
+        c.charcoAntes = c.charco;
+        c.charco = Mth.approach(c.charco, c.liquido ? 1 : 0, 0.16f);
         c.brazoAntes = c.brazo;
         c.tiraAntes = c.tira;
         c.pulsoAntes = c.pulso;
         c.veAntes = c.ve;
-        c.brazo = Mth.approach(c.brazo, c.blanco != null || c.comiendo ? 1 : 0, 0.2f);
+        c.brazo = Mth.approach(c.brazo, c.blanco != null || c.comiendo || c.copiado >= 0 ? 1 : 0, 0.2f);
         c.tira = Mth.approach(c.tira, c.presa >= 0 || c.agarre != null || c.ataca > 0 ? 1 : 0, 0.34f);
         if (c.ataca > 0)
             c.ataca--;
@@ -99,13 +145,13 @@ public final class EnjambreCliente {
 
     /** Mientras se junta, la cámara se pone delante para verlo; luego vuelve a donde estaba. */
     private static void camara(Minecraft mc, Cuerpo c) {
-        boolean forma = c.ser == Cuerpo.ALIEN && !c.formado();
-        if (forma && !camara && mc.options.getCameraType() == CameraType.FIRST_PERSON && c.forma < 12) {
-            mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+        boolean nucleo = c.ser == Cuerpo.ALIEN && c.nucleo > 0, forma = c.ser == Cuerpo.ALIEN && !c.formado() || nucleo;
+        if (forma && !camara && mc.options.getCameraType() == CameraType.FIRST_PERSON && (c.forma < 32 || nucleo)) {
+            mc.options.setCameraType(nucleo ? CameraType.THIRD_PERSON_BACK : CameraType.THIRD_PERSON_FRONT);
             camara = true;
             fuera = 0;
         } else if (camara && !forma && ++fuera > 22) {
-            if (mc.options.getCameraType() == CameraType.THIRD_PERSON_FRONT)
+            if (mc.options.getCameraType() != CameraType.FIRST_PERSON)
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
             camara = false;
         }
@@ -120,6 +166,7 @@ public final class EnjambreCliente {
         EnjambreHud.tick(p);
         EfectosCliente.tick();
         if (p == null) {
+            Disfraz.olvidar();
             camara = absorbiendo = false;
             apretada = 0;
             return;
@@ -182,12 +229,20 @@ public final class EnjambreCliente {
         }
         if (c == null || !c.formado())
             return;
+        // sin cuerpo no se pega ni se usa nada; hecho un charco, el derecho es salir de golpe
+        if (c.nucleo > 0 || c.liquido) {
+            if (c.liquido && event.isUseItem() && event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND)
+                orden(Ordenes.ATACAR, 0);
+            event.setCanceled(true);
+            event.setSwingHand(false);
+            return;
+        }
         if (absorbiendo && event.isAttack()) {
             event.setCanceled(true);
             event.setSwingHand(false);
             return;
         }
-        if (!event.isUseItem() || !p.getMainHandItem().isEmpty() || p.isPassenger() || !c.sabe(Ataque.TODOS[c.ataque].habilidad))
+        if (!event.isUseItem() || !p.getMainHandItem().isEmpty() || p.isPassenger() || c.criatura.isEmpty() && !c.sabe(Ataque.TODOS[c.ataque].habilidad))
             return;
         HitResult h = mc.hitResult;
         if (c.presa < 0 && h != null && (h.getType() == HitResult.Type.ENTITY && h instanceof net.minecraft.world.phys.EntityHitResult e && !(e.getEntity() instanceof net.minecraft.world.entity.monster.Enemy)
@@ -224,6 +279,10 @@ public final class EnjambreCliente {
         if (!c.formado()) {
             i.forwardImpulse = i.leftImpulse = 0;
             i.jumping = i.shiftKeyDown = false;
+        } else if (c.liquido && event.getEntity().isVisuallyCrawling()) {
+            // debajo de algo bajo el juego cree que va a gatas: un charco no frena por eso
+            i.forwardImpulse /= 0.3f;
+            i.leftImpulse /= 0.3f;
         } else if (c.golpe > 0) {
             i.forwardImpulse *= 0.35f;
             i.leftImpulse *= 0.35f;

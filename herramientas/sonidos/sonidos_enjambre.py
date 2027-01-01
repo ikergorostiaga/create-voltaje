@@ -152,12 +152,56 @@ def capsula():
     return fundido(np.tanh(x * 1.3), 0.002, 0.25)
 
 
+def nube():
+    """Una nube que sale disparada: un zumbido de avispas de metal que pasa de largo."""
+    t = t_(1.3); n = len(t); e = np.clip(t / 0.08, 0, 1) * np.exp(-np.clip(t - 0.35, 0, None) * 3.2); x = np.zeros(n)
+    for i in range(9):
+        f = r.uniform(150, 330) * (1 + 0.25 * np.exp(-t * 2.5) + 0.04 * np.sin(2 * np.pi * r.uniform(9, 23) * t + r.uniform(0, 6))); x += 0.13 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.6 + 0.4 * np.sin(2 * np.pi * r.uniform(14, 30) * t))
+    x = (x + color(n, (2600, 0.8, 1)) * 0.4) * e + granos(t, 170, 0.0, 0.9, 1600, 5600, 0.16)
+    return fundido(np.tanh(x * 1.1), 0.01, 0.3)
+
+
+def piel():
+    """Las chapas se dan la vuelta una detrás de otra, como una persiana, y la última encaja."""
+    t = t_(0.95); x = tono(t, 0.0, 0.6, 140, 260, 0.2)
+    for i in range(26):
+        t0 = 0.02 + 0.56 * (i / 26) ** 0.85; x += metalico(t, t0, 620 + i * 26, 70, 0.22, PIEZA) + clic(t, t0, 3000 + 60 * i, 0.9, 130, 0.25)
+    x += metalico(t, 0.62, 350, 12, 0.7, PIEZA) + golpe(t, 0.62, 120, 26, 0.5) * 0.5
+    return fundido(np.tanh(x * 1.3), 0.003, 0.2)
+
+
+def liquido():
+    """Se derrite: burbujas que bajan de tono y un chapoteo espeso."""
+    t = t_(0.9); n = len(t); x = color(n, (620, 0.8, 1)) * np.sin(np.pi * np.clip(t / 0.5, 0, 1)) * 0.5
+    for i in range(15):
+        t0 = 0.02 + 0.55 * r.uniform(); u = desde(t, t0); f0 = r.uniform(170, 520); x += (t > t0) * 0.34 * np.exp(-u * 26) * np.sin(2 * np.pi * (f0 * u + f0 * 3.2 * u * u))
+    x += tono(t, 0.0, 0.5, 210, 64, 0.4, 0.8) + granos(t, 60, 0.0, 0.5, 900, 2600, 0.1)
+    return fundido(np.tanh(x * 1.4), 0.006, 0.2)
+
+
+def transformar():
+    """Todo el cuerpo se recoloca: un torbellino de piezas que sube, un vacío y el golpe de encajar."""
+    t = t_(1.25); n = len(t); u = np.clip(t / 0.55, 0, 1); x = (color(n, (1700, 0.9, 1)) * 0.5 + granos(t, 260, 0.0, 0.56, 900, 4600, 0.2)) * u ** 1.5 * (t < 0.56) + tono(t, 0.0, 0.56, 80, 420, 0.4, 1.8)
+    x += (golpe(t, 0.6, 82, 11, 0.5) + metalico(t, 0.6, 265, 8, 0.6, PIEZA)) + nota(t, 0.6, 220, 6, 0.2) + nota(t, 0.6, 330, 6, 0.15)
+    for i in range(7):
+        x += metalico(t, 0.62 + 0.03 * i, 500 + 90 * i, 50, 0.14, PIEZA)
+    return fundido(np.tanh(x * 1.3), 0.006, 0.3)
+
+
+def nucleo():
+    """El cuerpo revienta, llueven piezas, y queda el latido del núcleo."""
+    t = t_(2.6); n = len(t); x = golpe(t, 0.003, 46, 6, 0.8) * 1.5 + color(n, (900, 1, 1), (3600, 0.9, 0.6)) * np.exp(-t * 7) * 1.1 + metalico(t, 0.01, 210, 6, 0.6, PIEZA) + granos(t, 300, 0.05, 1.5, 1100, 5200, 0.2, (60, 220))
+    for t0 in (0.9, 1.12, 1.7, 1.92):
+        x += golpe(t, t0, 56, 15, 0.4) * 0.8 + nota(t, t0, 168, 12, 0.18)
+    return fundido(np.tanh(x * 1.3), 0.001, 0.4)
+
+
 VARIOS = {'absorber': (absorber, 3), 'devorar': (devorar, 3), 'pincho': (pincho, 3), 'dolor': (dolor, 3), 'voz': (voz, 3)}
 TODOS = {f'{n}_{i}': (lambda f=f, i=i: f(i)) for n, (f, c) in VARIOS.items() for i in range(c)}
 LISTA = {n: [f'{n}_{i}' for i in range(c)] for n, (f, c) in VARIOS.items()}
-SUELTOS = {'formar': formar, 'aprender': aprender, 'evolucion': evolucion, 'tentaculo': tentaculo, 'martillo': martillo, 'vacio': vacio, 'caida': caida, 'impacto': impacto, 'capsula': capsula}
+SUELTOS = {'formar': formar, 'aprender': aprender, 'evolucion': evolucion, 'tentaculo': tentaculo, 'martillo': martillo, 'vacio': vacio, 'caida': caida, 'impacto': impacto, 'capsula': capsula, 'nube': nube, 'piel': piel, 'liquido': liquido, 'transformar': transformar, 'nucleo': nucleo}
 TODOS.update(SUELTOS); LISTA.update({n: [n] for n in SUELTOS})
-LEJOS = {'formar': 24, 'caida': 96, 'impacto': 128, 'martillo': 32, 'pincho': 24, 'tentaculo': 24}
+LEJOS = {'formar': 24, 'caida': 96, 'impacto': 128, 'martillo': 32, 'pincho': 24, 'tentaculo': 24, 'nube': 24, 'transformar': 24, 'nucleo': 40}
 
 
 if __name__ == '__main__':

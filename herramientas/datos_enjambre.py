@@ -76,6 +76,17 @@ LOGROS = [
     ('tentaculo', 'evolucion', 'minecraft:lead', 'task', ('Ven aquí', 'Come Here'), ('Agarra a alguien con el tentáculo', 'Grab someone with the tentacle'), JUEGO),
     ('lanzar', 'tentaculo', 'minecraft:feather', 'goal', ('Lanzamiento de zombi', 'Zombie Throw'), ('Lanza por los aires lo que tengas agarrado', 'Throw what you are holding'), JUEGO),
     ('martillo', 'pinchos', 'minecraft:anvil', 'goal', ('Aplastante', 'Crushing'), ('Golpea a tres o más con un solo martillazo', 'Hit three or more with one hammer blow'), JUEGO),
+    ('nube', 'tentaculo', 'nanites', 'goal', ('No queda ni el hueso', 'Not Even the Bones'), ('Cómete a un enemigo entero con la nube', 'Eat a whole enemy with the cloud'), JUEGO),
+    ('piel', 'evolucion', 'minecraft:gold_ingot', 'task', ('Traje a medida', 'Made to Measure'), ('Cúbrete de una materia', 'Cover yourself in a material'), JUEGO),
+    ('adaptado', 'piel', 'minecraft:shield', 'goal', ('Eso ya no duele', 'That No Longer Hurts'), ('Adáptate solo a lo que te está haciendo daño', 'Adapt by yourself to what is hurting you'), JUEGO),
+    ('liquido', 'evolucion', 'minecraft:slime_ball', 'task', ('Somos un charco', 'We Are a Puddle'), ('Vuélvete líquido', 'Turn into liquid'), JUEGO),
+    ('rendija', 'liquido', 'minecraft:iron_bars', 'goal', ('¿Por dónde ha entrado?', 'How Did It Get In?'), ('Cuélate por una puerta, una valla o unas rejas', 'Seep through a door, a fence or iron bars'), JUEGO),
+    ('copiar', 'piel', 'minecraft:egg', 'task', ('Copia y pega', 'Copy and Paste'), ('Aprende a ser una criatura', 'Learn to be a creature'), JUEGO),
+    ('criatura', 'copiar', 'minecraft:carved_pumpkin', 'task', ('Uno más del rebaño', 'One of the Herd'), ('Conviértete en una criatura', 'Turn into a creature'), JUEGO),
+    ('volar', 'criatura', 'minecraft:feather', 'goal', ('Ahora tenemos alas', 'Now We Have Wings'), ('Conviértete en algo que vuele', 'Turn into something that flies'), JUEGO),
+    ('explotar', 'criatura', 'minecraft:tnt', 'goal', ('Aaaaaah... ¡pum!', 'Sssss... Boom!'), ('Explota hecho un creeper y vuelve a juntarte', 'Explode as a creeper and pull yourself together'), JUEGO),
+    ('zoo', 'copiar', 'minecraft:spawner', 'challenge', ('Zoológico', 'Zoo'), ('Aprende a ser diez criaturas distintas', 'Learn to be ten different creatures'), JUEGO),
+    ('renacer', 'evolucion', 'minecraft:totem_of_undying', 'challenge', ('No es tan fácil matarnos', 'We Do Not Die That Easily'), ('Rehaz tu cuerpo desde el segundo núcleo', 'Rebuild your body from the second core'), JUEGO),
 ]
 NOMBRES = {}
 for lid, padre, icono, marco, titulo, desc, criterio in LOGROS:
@@ -92,7 +103,7 @@ for lid, padre, icono, marco, titulo, desc, criterio in LOGROS:
 # ------------------------------------------------------------ traducciones
 SUB = {'formar': ('Las nanites se juntan', 'Nanites assemble'), 'absorber': ('Las nanites mastican', 'Nanites chew'), 'devorar': ('Algo se deshace', 'Something dissolves'), 'aprender': ('El enjambre aprende', 'Swarm learns'), 'evolucion': ('El enjambre evoluciona', 'Swarm evolves'), 'pincho': ('Salen pinchos del suelo', 'Spikes burst out'),
        'tentaculo': ('Un tentáculo de metal', 'Metal tentacle lashes'), 'martillo': ('Un martillazo', 'Hammer slams'), 'dolor': ('Saltan nanites', 'Nanites scatter'), 'vacio': ('El enjambre se queda sin masa', 'Swarm runs dry'), 'caida': ('Algo cae del cielo', 'Something falls from the sky'), 'impacto': ('Un impacto enorme', 'Huge impact'), 'voz': ('El enjambre susurra', 'Swarm whispers'),
-       'capsula': ('La cápsula se vacía', 'Pod drains')}
+       'capsula': ('La cápsula se vacía', 'Pod drains'), 'nube': ('Una nube de nanites', 'Nanite cloud swarms'), 'piel': ('La piel cambia', 'Skin shifts'), 'liquido': ('El enjambre se derrite', 'Swarm melts'), 'transformar': ('El enjambre cambia de forma', 'Swarm changes shape'), 'nucleo': ('El cuerpo revienta', 'Body bursts')}
 MATERIAS = {   # nombre y de dónde sale
     'aleacion': (('Aleación', 'Alloy'), ('Trozos de tu nave y nanites hechas a mano', 'Pieces of your ship and crafted nanites')), 'piedra': (('Piedra', 'Stone'), ('Casi cualquier roca', 'Almost any rock')), 'organico': (('Orgánico', 'Organic'), ('Madera, plantas, comida y lo que caces', 'Wood, plants, food and your prey')),
     'hierro': (('Hierro', 'Iron'), ('Hierro y zinc, en mena, lingote o bloque', 'Iron and zinc: ore, ingot or block')), 'cobre': (('Cobre', 'Copper'), ('Cobre en mena, lingote o bloque', 'Copper: ore, ingot or block')), 'carbon': (('Carbón', 'Coal'), ('Carbón mineral o vegetal', 'Coal or charcoal')),
@@ -116,6 +127,44 @@ HABILIDADES = {   # nombre y lo que hace en cada nivel
     'martillo': (('Brazo martillo', 'Hammer Arm'), [('El brazo crece y aplasta a todos los que haya delante. 13 de daño', 'Your arm grows and crushes everyone ahead. 13 damage'), ('Golpe más ancho, 24 de daño y una corona de pinchos', 'Wider blow, 24 damage and a crown of spikes')]),
     'agil': (('Agilidad', 'Agility'), [('Corres un 12% más y pegas más rápido', 'Run 12% faster and strike quicker'), ('Corres un 24% más y subes bloques sin saltar', 'Run 24% faster and step up blocks without jumping'), ('Corres un 36% más y pegas muy rápido', 'Run 36% faster and strike very quickly')]),
     'resorte': (('Resorte', 'Spring'), [('Saltas más alto y caes mejor', 'Jump higher and land better'), ('Saltas casi tres bloques y las caídas no te hacen nada', 'Jump almost three blocks and falls do nothing to you')]), 'vision': (('Visión', 'Vision'), [('Ves de noche y en las cuevas. Se quita y se pone en la rueda', 'See at night and in caves. Toggle it on the wheel')]),
+    'nucleo': (('Segundo núcleo', 'Second Core'), [('Lo que pasa del 60% de la barra se guarda aparte, hasta 60. Si te destrozan con 20 o más, te rehaces con eso', 'What you have above 60% of the bar is stored apart, up to 60. If you are destroyed with 20 or more stored, you rebuild instead of dying'), ('Guarda 120, y al reventar le haces daño a los de alrededor', 'Stores 120, and bursting hurts everyone around'), ('Guarda 200, revienta mucho más fuerte y te rehaces en la mitad de tiempo', 'Stores 200, bursts much harder and rebuilds in half the time')]),
+    'piel': (('Piel adaptable', 'Adaptive Skin'), [('Cúbrete de una materia que conozcas: haz clic en ella aquí abajo. Cada una hace algo distinto', 'Cover yourself in a material you know: click it below. Each one does something different'), ('Cuando algo te hace daño, tu piel cambia sola a la que mejor lo aguanta', 'When something hurts you, your skin switches by itself to the one that resists it best')]),
+    'copia': (('Copiar criaturas', 'Copy Creatures'), [('Mantén la R mirando a un animal o a un monstruo y aprendes a ser como él. Luego elígelo en la rueda', 'Hold R on an animal or a monster to learn to be like it. Then pick it on the wheel'), ('Aprendes el doble de rápido y puedes ser las criaturas muy grandes', 'Learn twice as fast and become the very large creatures')]),
+    'nube': (('Nube de nanites', 'Nanite Cloud'), [('Sale de tu cuerpo, va sola a por un enemigo, se lo come y te trae su masa', 'Leaves your body, chases an enemy, eats it and brings you its mass'), ('Come más deprisa y salta a otros dos enemigos', 'Eats faster and jumps to two more enemies'), ('Salen tres nubes a la vez y saltan hasta cinco veces', 'Three clouds at once, and they jump up to five times')]),
+    'liquido': (('Forma líquida', 'Liquid Form'), [('Agáchate dos veces: un charco que cabe por media rendija y sube paredes. El clic derecho sale de golpe con pinchos', 'Sneak twice quickly: you are a puddle that fits through half a gap and climbs walls. Right-click bursts out with spikes'), ('Te cuelas por puertas, vallas, rejas y hojas', 'Seep through doors, fences, bars and leaves')]),
+}
+PIELES = {   # nombre de la piel y lo que hace (los números están en ser/Piel y ser/CuerpoEventos)
+    'aleacion': (('Piel de siempre', 'Usual Skin'), ('Nada especial', 'Nothing special')),
+    'piedra': (('Piel de piedra', 'Stone Skin'), ('Aguanta un poco los golpes, las flechas y las bombas. Cuesta más moverte', 'Resists blows, arrows and bombs a little. Harder to push')),
+    'organico': (('Piel viva', 'Living Skin'), ('Al sol recuperas masa sola. Arde con facilidad', 'Regain mass in the sun. Burns easily')),
+    'hierro': (('Piel de hierro', 'Iron Skin'), ('Los golpes y las flechas hacen un 28% menos', 'Blows and arrows deal 28% less')),
+    'cobre': (('Piel de cobre', 'Copper Skin'), ('Los rayos no te hacen nada y tus golpes dan calambre', 'Lightning does nothing and your hits shock')),
+    'carbon': (('Piel de carbón', 'Coal Skin'), ('En lo oscuro casi no te ven. Arde con facilidad', 'Hard to spot in the dark. Burns easily')),
+    'redstone': (('Piel de redstone', 'Redstone Skin'), ('Corres un 22% más y pegas más rápido', 'Run 22% faster and strike quicker')),
+    'oro': (('Piel de oro', 'Golden Skin'), ('La magia hace un 70% menos y los piglins te dejan en paz', 'Magic deals 70% less and piglins leave you alone')),
+    'cristal': (('Piel de cristal', 'Crystal Skin'), ('Muchas flechas rebotan. Los golpes duelen un poco más', 'Many arrows bounce off. Blows hurt a bit more')),
+    'slime': (('Piel de slime', 'Slime Skin'), ('Las caídas no duelen y quien te pega sale rebotado', 'Falls do not hurt and attackers bounce back')),
+    'acero': (('Piel de acero', 'Steel Skin'), ('Golpes y flechas, un 38% menos. Y quien te pega se pincha', 'Blows and arrows deal 38% less. Attackers get pricked')),
+    'diamante': (('Piel de diamante', 'Diamond Skin'), ('Los golpes y las flechas hacen la mitad', 'Blows and arrows deal half')),
+    'obsidiana': (('Piel de obsidiana', 'Obsidian Skin'), ('Las explosiones no te hacen nada y el fuego muy poco. Vas un 10% más lento', 'Explosions do nothing and fire very little. You move 10% slower')),
+    'fuego': (('Piel de fuego', 'Fire Skin'), ('Ni el fuego ni la lava te queman, y prendes a quien te toca. El agua te quita masa', 'Fire and lava do not burn you, and you ignite whoever touches you. Water drains mass')),
+    'ender': (('Piel de ender', 'Ender Skin'), ('A veces esquivas el golpe apareciendo en otro lado. El agua te quita masa', 'Sometimes dodge a blow by blinking away. Water drains mass')),
+    'netherita': (('Piel de netherita', 'Netherite Skin'), ('No ardes, todo duele casi la mitad y nada te mueve', 'You do not burn, everything hurts almost half and nothing moves you')),
+}
+DONES = {
+    'vuela': ('Vuela: dos saltos seguidos', 'Flies: jump twice'), 'trepa': ('Trepa por las paredes', 'Climbs walls'), 'nada': ('Nada y respira bajo el agua', 'Swims and breathes underwater'), 'ignifuga': ('El fuego no le hace nada', 'Immune to fire'),
+    'planea': ('Planea al caer', 'Glides when falling'), 'monstruo': ('Los monstruos la creen suya', 'Monsters take it for one of theirs'), 've': ('Ve en la oscuridad', 'Sees in the dark'), 'sin_caida': ('No le duelen las caídas', 'No fall damage'),
+    'corre': ('Corre mucho', 'Runs fast'), 'salta': ('Salta mucho', 'Jumps high'), 'fuerte': ('Pega muy fuerte', 'Hits very hard'),
+}
+BOTONES = {
+    'voz': (('Hacer su ruido', 'Make Its Noise'), ('Nada más. Pero queda genial', 'That is all. But it looks great')), 'eco': (('Sentidos', 'Senses'), ('Ves brillar a través de las paredes a todos los de alrededor', 'See everyone around glow through walls')),
+    'teleporte': (('Teletransporte', 'Teleport'), ('Apareces donde estés mirando, hasta a 40 bloques', 'Appear where you look, up to 40 blocks away')), 'fuego': (('Bolas de fuego', 'Fireballs'), ('Tres de golpe', 'Three at once')),
+    'bola': (('Bola explosiva', 'Explosive Fireball'), ('Una grande que revienta al chocar', 'A big one that bursts on impact')), 'explota': (('Explotar', 'Explode'), ('Revientas con todo alrededor y te vuelves a juntar', 'Blow up everything around and pull yourself together')),
+    'sonico': (('Rayo sónico', 'Sonic Ray'), ('Atraviesa a todos los que pille en línea', 'Goes through everyone in line')), 'embestida': (('Embestida', 'Charge'), ('Sales disparado y te llevas por delante lo que haya', 'Dash forward and ram whatever is ahead')),
+    'lanza': (('Lanzar por los aires', 'Fling'), ('Al que tengas delante lo mandas al cielo', 'Send whoever is in front of you skyward')), 'tela': (('Telaraña', 'Web'), ('Deja pegado al que le des', 'Sticks whoever it hits')),
+    'huevo': (('Lanzar un huevo', 'Throw an Egg'), ('Con suerte sale un pollito', 'With luck, a chick hatches')), 'tinta': (('Tinta', 'Ink'), ('Ciega a todos los de alrededor y te pierden de vista', 'Blinds everyone around and they lose you')),
+    'mordisco': (('Mordisco', 'Bite'), ('Duele, y te da un poco de masa', 'It hurts, and gives you a little mass')), 'veneno': (('Veneno', 'Poison'), ('Un mordisco que envenena', 'A poisonous bite')),
+    'pasta': (('Pastar', 'Graze'), ('Come hierba, flores y hojas: dan masa', 'Eats grass, flowers and leaves for mass')), 'flecha': (('Disparar', 'Shoot'), ('Una flecha, sin gastar flechas', 'An arrow, without using arrows')),
 }
 MODOS = {'uno': (('Un bloque', 'One Block'), ('Solo el bloque que miras', 'Only the block you look at')), 'area': (('Tres por tres', 'Three by Three'), ('Un hueco de nueve bloques. Agachado, solo uno', 'A nine-block hole. Sneak for just one')), 'veta': (('Veta', 'Vein'), ('Todos los bloques iguales que se toquen', 'All touching blocks of the same kind')),
          'arbol': (('Árbol', 'Tree'), ('Mira un tronco: cae el árbol entero', 'Look at a log: the whole tree goes')), 'tunel': (('Túnel', 'Tunnel'), ('Tres por tres y siete bloques de fondo', 'Three by three and seven blocks deep'))}
@@ -131,8 +180,20 @@ OTROS = {
     f'evolucion.{MOD}.cuerpo': ('CUERPO', 'BODY'), f'evolucion.{MOD}.garra': ('GARRA', 'CLAW'), f'evolucion.{MOD}.comer': ('COMER', 'FEED'), f'evolucion.{MOD}.ataque': ('ATAQUE', 'ATTACK'), f'evolucion.{MOD}.moverse': ('MOVERSE', 'MOVE'),
     f'evolucion.{MOD}.completa': ('Completa', 'Complete'), f'evolucion.{MOD}.antes': ('Antes necesitas %s %s', 'First you need %s %s'), f'evolucion.{MOD}.aprender': ('Aprender', 'Learn'), f'evolucion.{MOD}.mejorar': ('Mejorar', 'Upgrade'),
     f'jei.{MOD}.absorber': ('Absorber', 'Absorb'), f'jei.{MOD}.masa': ('+%s de masa', '+%s mass'), f'tooltip.{MOD}.da': ('Absorber: +%s de masa', 'Absorb: +%s mass'), f'tooltip.{MOD}.materia': (', +%s %s', ', +%s %s'),
+    'entity.nube': ('Nube de nanites', 'Nanite Cloud'), f'hud.{MOD}.rehaciendo': ('Rehaciendo el cuerpo', 'Rebuilding the body'), f'evolucion.{MOD}.criaturas': ('Criaturas', 'Creatures'),
+    f'piel.{MOD}.como': ('%s', '%s'), f'piel.{MOD}.quitar': ('La llevas puesta. Clic para quitarla', 'You are wearing it. Click to remove'), f'piel.{MOD}.poner': ('Clic para ponértela: gasta %s y %s de masa', 'Click to wear it: costs %s and %s mass'),
+    f'criaturas.{MOD}.titulo': ('Criaturas', 'Creatures'), f'criaturas.{MOD}.sabes': ('Sabes ser %s', 'You can be %s'), f'criaturas.{MOD}.ninguna': ('Todavía no sabes ser ninguna. Mantén la R mirando a un animal o a un monstruo, o cómetelo con la nube', 'You cannot be any yet. Hold R on an animal or a monster, or eat it with the cloud'),
+    f'criaturas.{MOD}.evolucion': ('Evolución', 'Evolution'), f'criaturas.{MOD}.volver': ('Volver a tu cuerpo', 'Back to your body'), f'criaturas.{MOD}.grande': ('Muy grande: mejora Copiar', 'Too big: upgrade Copy'), f'criaturas.{MOD}.ser': ('Ser esta (8 de masa)', 'Be this one (8 mass)'),
+    f'rueda.{MOD}.liquido': ('Vuélvete un charco. También con dos toques de agacharte', 'Turn into a puddle. Also by sneaking twice'), f'rueda.{MOD}.seco': ('Vuelve a ponerte de pie', 'Stand up again'), f'rueda.{MOD}.criaturas': ('Criaturas', 'Creatures'), f'rueda.{MOD}.criaturas.que': ('Elige en cuál convertirte', 'Pick one to turn into'),
+    f'rueda.{MOD}.volver': ('Volver a tu cuerpo', 'Back to your body'), f'rueda.{MOD}.volver.que': ('Deja de ser esa criatura', 'Stop being that creature'),
     **{f'subtitles.{MOD}.{e}': n for e, n in SUB.items()},
 }
+for m, (n, q) in PIELES.items():
+    OTROS[f'piel.{MOD}.{m}'] = n; OTROS[f'piel.{MOD}.{m}.que'] = tuple(x.replace('%', '%%') for x in q)
+for d, n in DONES.items():
+    OTROS[f'don.{MOD}.{d}'] = n
+for b, (n, q) in BOTONES.items():
+    OTROS[f'boton.{MOD}.{b}'] = n; OTROS[f'boton.{MOD}.{b}.que'] = q
 for m, (n, de) in MATERIAS.items():
     OTROS[f'materia.{MOD}.{m}'] = n; OTROS[f'materia.{MOD}.{m}.de'] = de
 for h, (n, niveles) in HABILIDADES.items():
@@ -152,6 +213,9 @@ en = lambda f: open(os.path.join(JAVA, 'ser', f), encoding='utf-8').read()
 assert list(MATERIAS) == re.findall(r'[A-Z]+\("([a-z]+)", 0x', en('Materia.java'))
 _h = {m[0]: m[1].count('c(') for m in re.findall(r'^    [A-Z]+\("([a-z]+)", \d, \d, (.*)\)[,;]$', en('Habilidad.java'), re.M)}
 assert _h == {h: len(n) for h, (_, n) in HABILIDADES.items()}, (_h, {h: len(n) for h, (_, n) in HABILIDADES.items()})
+assert list(PIELES) == list(MATERIAS)
+assert set(re.findall(r'\b[A-Z]+\((?=\d+, \d+\))', en('Forma.java').split('public enum Boton')[1].split(';')[0])) == {b.upper() + '(' for b in BOTONES}
+assert set(re.findall(r'"([a-z_]+)"', re.search(r'DONES = \{(.*?)\}', en('Forma.java')).group(1))) <= set(DONES)
 assert list(MODOS) == re.findall(r'[A-Z]+\("([a-z]+)", ', en('Devorar.java'))
 
 # ------------------------------------------------------------ Ponder
@@ -174,6 +238,18 @@ INGLES = {
         'The tentacle grabs an enemy and brings it to you. Click again to throw it through the air',
         'The hammer arm crushes and pushes everyone around',
         'Hold C to choose the attack on the wheel']),
+    'formas': ('Changing shape', [
+        'With Adaptive Skin you cover yourself in a material: open the evolution tree and click it',
+        'Each one does something: obsidian takes explosions, slime takes falls and fire burns whoever hits you',
+        'Sneak twice quickly and you turn into liquid. That way you fit through half a gap',
+        'You also climb walls. And with the second level you seep through doors, fences and bars',
+        'With Copy Creatures, hold R on an animal or a monster and you learn to be like it',
+        'Hold C and choose which one to turn into. You fly, climb or swim like it, and right-click does its thing']),
+    'nube': ('The cloud and the second core', [
+        'The nanite cloud leaves your body, goes after the enemy by itself and eats it',
+        'Then it returns with its mass. Upgraded, it jumps from one enemy to another',
+        'With Second Core, whatever you have above 60% of the bar is stored apart',
+        'If you are destroyed you do not die: the core remains, you can move, and the body rebuilds from that reserve']),
 }
 ruta = os.path.join(JAVA, 'ponder', 'EnjambrePonderScenes.java')
 escenas = re.findall(r'scene\.title\("([a-z0-9_]+)", "([^"]*)"\);(.*?)\n    }\n', open(ruta, encoding='utf-8').read(), re.S)

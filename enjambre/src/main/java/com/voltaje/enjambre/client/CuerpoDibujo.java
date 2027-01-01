@@ -95,6 +95,9 @@ public final class CuerpoDibujo {
         /** Lo que empuja el tentáculo desde el brazo. */
         public float tira = 0;
         public boolean furia = false;
+        /** La materia que le cubre, la de antes, y por dónde va el cambio (de 0 a 1, del pecho a las puntas). */
+        public Materia piel, pielAntes;
+        public float muda = 1;
 
         public static Vista de(Cuerpo c, LivingEntity e, float pt) {
             Vista v = new Vista();
@@ -113,6 +116,9 @@ public final class CuerpoDibujo {
             v.pulso = Mth.lerp(pt, c.pulsoAntes, c.pulso);
             v.martillo = martillo(c, pt);
             v.corta = v.filo > 0 && e.getMainHandItem().isEmpty() ? Mth.sin(Mth.clamp(e.getAttackAnim(pt) * 1.15f, 0, 1) * Mth.PI) : 0;
+            v.piel = c.piel();
+            v.pielAntes = c.pielAntes < 0 ? null : Materia.TODAS[c.pielAntes % Materia.TODAS.length];
+            v.muda = Mth.clamp((c.muda + pt) / 16, 0, 1);
             v.furia = c.golpe > 0 || c.presa >= 0 || e.swinging;
             return v;
         }
@@ -158,7 +164,8 @@ public final class CuerpoDibujo {
     }
 
     private static int metal(Vista v, int n) {
-        int t = Cuerpo.TONOS[v.tono];
+        // los adornos también cogen algo del color de la piel
+        int t = v.piel == null ? Cuerpo.TONOS[v.tono] : Celulas.entre(Cuerpo.TONOS[v.tono], v.piel.color, 0.55f * v.muda);
         float k = 0.72f + 0.28f * Celulas.azar(n, 5);
         return Celulas.mezcla(t, k);
     }
@@ -215,8 +222,27 @@ public final class CuerpoDibujo {
         }
     }
 
+    /** Cuánto le ha llegado el cambio de piel a esa altura: por debajo de 0, nada; cerca de 0, está cambiando. */
+    private static float mudado(Miembro m, Vista v, float y, int n) {
+        if (v.muda >= 1)
+            return 1;
+        float lejos = m == Miembro.CUERPO ? Math.abs(y - 4) : m == Miembro.CABEZA ? 6 - y : m.brazo() ? 6 + Math.abs(y) : 9 + y;
+        return v.muda * 1.5f - lejos / 20 - 0.14f * Celulas.azar(n, 8);
+    }
+
+    /** Las piezas que dan luz propia con cada piel, y el color de esa luz. */
+    private static float brilla(Materia m) {
+        return switch (m) {
+            case FUEGO -> 0.34f;
+            case REDSTONE, ENDER -> 0.17f;
+            case CRISTAL -> 0.13f;
+            case DIAMANTE, ALEACION -> 0.08f;
+            default -> 0.03f;
+        };
+    }
+
     private static void piel(VertexConsumer vc, PoseStack.Pose p, int luz, int tinte, Miembro m, Vista v) {
-        float t = v.tiempo, hay = 0.46f + v.masa / 150;
+        float t = v.tiempo, hay = (v.piel == null ? 0.46f : 0.8f) + v.masa / 150;
         int sabe = Integer.bitCount(v.vistas);
         for (Celula c : PIEL.get(m)) {
             float r = Celulas.azar(c.n, 1);
@@ -234,7 +260,21 @@ public final class CuerpoDibujo {
             x += c.nx * sale;
             y += c.ny * sale;
             z += c.nz * sale;
-            float lado = 1.86f - 0.16f * r, gira = 0, cabecea = 0;
+            float lado = 1.86f - 0.16f * r, gira = 0, cabecea = 0, mud = mudado(m, v, c.y, c.n);
+            Materia cubre = mud > 0 ? v.piel : v.pielAntes;
+            if (cubre == Materia.SLIME) {
+                float tiembla = 0.35f * Mth.sin(t * 0.22f + c.y * 0.8f + r * 3);
+                x += c.nx * tiembla;
+                z += c.nz * tiembla;
+                lado = 2.05f;
+            } else if (cubre == Materia.OBSIDIANA || cubre == Materia.ACERO || cubre == Materia.NETHERITA || cubre == Materia.PIEDRA)
+                lado = 2.06f - 0.12f * r;
+            if (Math.abs(mud) < 0.09f && v.muda < 1) {
+                x += c.nx * 0.7f;
+                y += c.ny * 0.7f;
+                z += c.nz * 0.7f;
+                gira = (r - 0.5f) * 3;
+            }
             if (k < 1) {
                 float f = 1 - k, an = r * Mth.TWO_PI + f * 7 + t * 0.12f, lejos = (10 + 14 * Celulas.azar(c.n, 2)) * f;
                 x += Mth.cos(an) * lejos;
@@ -249,7 +289,20 @@ public final class CuerpoDibujo {
             }
             int ficha = Celulas.METAL + (int) (r * 7.99f), color = metal(v, c.n), l = luz;
             float quien = Celulas.azar(c.n, 7);
-            if (sabe > 0 && quien < 0.01f * sabe + 0.03f) {
+            if (Math.abs(mud) < 0.09f && v.muda < 1) {
+                ficha = Celulas.LUZ + 4;
+                color = Celulas.entre(v.piel == null ? v.color : v.piel.color, 0xFFFFFF, 0.5f);
+                l = LightTexture.FULL_BRIGHT;
+            } else if (cubre != null) {
+                boolean luce = quien < brilla(cubre);
+                ficha = (luce ? Celulas.LUZ : Celulas.CLARO) + c.n % (luce ? 4 : 8);
+                int base = cubre == Materia.CARBON ? 0x2C2C34 : cubre == Materia.OBSIDIANA ? 0x3A2468 : cubre == Materia.PIEDRA ? 0x84848C : cubre.color;
+                if (luce) {
+                    color = Celulas.mezcla(cubre == Materia.FUEGO ? r > 0.5f ? 0xFFD060 : 0xFF7020 : Celulas.entre(base, 0xFFFFFF, 0.25f), 0.7f + 0.3f * Mth.sin(t * (cubre == Materia.FUEGO ? 0.5f : 0.15f) + r * 20));
+                    l = LightTexture.FULL_BRIGHT;
+                } else
+                    color = Celulas.mezcla(cubre == Materia.FUEGO ? 0x5A2A18 : base, 0.68f + 0.32f * Celulas.azar(c.n, 5));
+            } else if (sabe > 0 && quien < 0.01f * sabe + 0.03f) {
                 // un trozo de algo que se comió
                 ficha = Celulas.CLARO + c.n % 8;
                 color = Celulas.mezcla(materia(v.vistas, c.n % sabe).color, 0.95f);
@@ -300,6 +353,86 @@ public final class CuerpoDibujo {
         }
     }
 
+    /** Los cristales que le crecen con la piel de cristal o de diamante, y las brasas de la de fuego. */
+    private static void cristales(VertexConsumer vc, PoseStack.Pose p, int luz, int tinte, Miembro m, Vista v, float k) {
+        if (v.piel != Materia.CRISTAL && v.piel != Materia.DIAMANTE || m.pierna())
+            return;
+        k *= Mth.clamp(v.muda * 2 - 1, 0, 1);
+        if (k <= 0.02f)
+            return;
+        float s = m == Miembro.BRAZO_D ? -1 : 1;
+        int cuantos = m == Miembro.CUERPO ? 6 : 4;
+        for (int i = 0; i < cuantos; i++) {
+            int n = 700 + m.ordinal() * 20 + i;
+            float r = Celulas.azar(n, 1), q = Celulas.azar(n, 2), h = (1.3f + 1.9f * r) * k, x, y, z, gira = (q - 0.5f) * 1.6f, cae;
+            if (m == Miembro.CUERPO) {
+                x = (i % 2 == 0 ? -1 : 1) * (1 + 1.8f * q);
+                y = 0.5f + i * 1.3f;
+                z = 2.3f;
+                cae = -2.1f + 0.5f * r;
+            } else if (m == Miembro.CABEZA) {
+                x = (q - 0.5f) * 6;
+                y = -8;
+                z = 1 + 2 * r;
+                cae = -0.5f;
+            } else {
+                x = m.cx() + s * (1.6f + 0.6f * r);
+                y = -2.2f + i * 2.4f;
+                z = (q - 0.5f) * 2;
+                gira = s * 1.57f;
+                cae = -0.9f;
+            }
+            Celulas.caja(vc, p, x, y, z, 0.55f, h, 0.55f, gira, cae, Celulas.CLARO + i, Celulas.entre(v.piel.color, 0xFFFFFF, 0.2f + 0.3f * q), luz, tinte);
+            Celulas.caja(vc, p, x, y, z, 0.24f, h * 1.25f, 0.24f, gira, cae, Celulas.LUZ + 4, Celulas.entre(v.piel.color, 0xFFFFFF, 0.5f), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        }
+    }
+
+    // ------------------------------------------------------------------ cuando no tiene cuerpo
+
+    /** El charco: piezas planas que hacen olas, con los ojos asomando por delante. Con el origen en el suelo y en bloques. */
+    public static void charco(PoseStack ms, MultiBufferSource b, int luz, Vista v, float k, float talla, float mira, float vx, float vz) {
+        if (k <= 0.02f)
+            return;
+        PoseStack.Pose p = ms.last();
+        VertexConsumer vc = b.getBuffer(Celulas.tipo());
+        float t = v.tiempo, ancho = 0.72f * k * talla;
+        for (int i = 0; i < 120; i++) {
+            float r = Mth.sqrt(Celulas.azar(i, 1)), a = Celulas.azar(i, 2) * Mth.TWO_PI + t * 0.012f * (Celulas.azar(i, 6) - 0.5f) * 6, cola = Celulas.azar(i, 3) * 2.6f * r;
+            float x = Mth.sin(a) * r * ancho * (1 + 0.1f * Mth.sin(t * 0.17f + a * 3)) - vx * cola, z = Mth.cos(a) * r * ancho * (1 + 0.1f * Mth.cos(t * 0.13f + a * 2)) - vz * cola;
+            float y = 0.03f + 0.13f * (1 - r * r) * talla + 0.03f * Mth.sin(t * 0.25f - r * 7 + i), s = (0.085f + 0.05f * Celulas.azar(i, 4)) * talla;
+            boolean luce = i % 9 == 0;
+            Materia m = v.piel;
+            int color = luce ? Celulas.mezcla(v.color, 0.7f + 0.3f * Mth.sin(t * 0.2f + i)) : m != null ? Celulas.mezcla(m.color, 0.7f + 0.3f * Celulas.azar(i, 5)) : metal(v, i);
+            Celulas.caja(vc, p, x, y, z, s * 0.62f, 0.035f + 0.02f * Celulas.azar(i, 7), s * 0.62f, a + t * 0.01f, 0.25f * Mth.sin(t * 0.2f + i), (luce ? Celulas.LUZ : m != null ? Celulas.CLARO : Celulas.METAL) + i % (luce ? 4 : 8), color, luce ? LightTexture.FULL_BRIGHT : luz,
+                    OverlayTexture.NO_OVERLAY);
+        }
+        // los ojos, que miran hacia donde va
+        float sx = -Mth.sin(mira), sz = Mth.cos(mira), parpadea = Mth.sin(t * 0.021f) > 0.985f ? 0.2f : 1;
+        for (int i = -1; i <= 1; i += 2)
+            Celulas.caja(vc, p, sx * 0.34f * k * talla + sz * 0.13f * i * talla, 0.17f * talla + 0.02f * Mth.sin(t * 0.1f), sz * 0.34f * k * talla - sx * 0.13f * i * talla, 0.07f * talla, 0.035f * parpadea * talla, 0.05f * talla, -mira, 0, Celulas.LUZ + 4,
+                    Celulas.entre(v.color, 0xFFFFFF, 0.55f), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        ms.pushPose();
+        ms.translate(0, 0.1, 0);
+        LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), 0.4f * k * talla, (v.color >> 16 & 255) / 255f, (v.color >> 8 & 255) / 255f, (v.color & 255) / 255f, 0.35f);
+        ms.popPose();
+    }
+
+    /** El núcleo solo: un cubo de luz que rueda, con las pocas piezas que le quedan dando vueltas. */
+    public static void nucleo(PoseStack ms, MultiBufferSource b, int luz, Vista v, float rueda, float mira) {
+        PoseStack.Pose p = ms.last();
+        VertexConsumer vc = b.getBuffer(Celulas.tipo());
+        float t = v.tiempo, late = 1 + 0.16f * Mth.sin(t * 0.35f), y = 0.2f + 0.03f * Mth.sin(t * 0.2f);
+        Celulas.caja(vc, p, 0, y, 0, 0.11f * late, 0.11f * late, 0.11f * late, -mira, rueda, Celulas.LUZ + 4, Celulas.entre(v.color, 0xFFFFFF, 0.6f), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        for (int i = 0; i < 14; i++) {
+            float a = i * 2.4f + t * (0.09f + 0.05f * Celulas.azar(i, 1)), r = 0.2f + 0.07f * Celulas.azar(i, 2), h = y + 0.13f * Mth.sin(a * 0.7f + i);
+            Celulas.caja(vc, p, Mth.cos(a) * r, h, Mth.sin(a) * r, 0.03f, 0.03f, 0.03f, a, i, Celulas.METAL + i % 8, metal(v, i), luz, OverlayTexture.NO_OVERLAY);
+        }
+        ms.pushPose();
+        ms.translate(0, y, 0);
+        LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), 0.55f * late, (v.color >> 16 & 255) / 255f, (v.color >> 8 & 255) / 255f, (v.color & 255) / 255f, 0.8f);
+        ms.popPose();
+    }
+
     private static void pieza(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, float hx, float hy, float hz, float gira, float cabecea, int n, int color, int luz, int tinte) {
         Celulas.caja(vc, p, x, y, z, hx, hy, hz, gira, cabecea, Celulas.METAL + n % 8, color, luz, tinte);
     }
@@ -308,6 +441,7 @@ public final class CuerpoDibujo {
     private static void adornos(VertexConsumer vc, PoseStack.Pose p, int luz, int tinte, Miembro m, Vista v, float k) {
         float t = v.tiempo, flota = Mth.sin(t * 0.07f) * 0.25f;
         int brillo = LightTexture.FULL_BRIGHT, nada = OverlayTexture.NO_OVERLAY;
+        cristales(vc, p, luz, tinte, m, v, k);
         switch (m) {
             case CABEZA -> {
                 // cuatro ojos: dos grandes y dos pequeños, que parpadean y se afilan cuando ataca
@@ -432,6 +566,7 @@ public final class CuerpoDibujo {
             case PINCHOS -> 0xFFB8C8D8;
             case TENTACULO -> 0xFF7CE0B0;
             case MARTILLO -> 0xFFFFB45C;
+            case NUBE -> 0xFFB48CFF;
         };
     }
 }

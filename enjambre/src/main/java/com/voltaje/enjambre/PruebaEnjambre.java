@@ -54,11 +54,11 @@ final class PruebaEnjambre {
     private PruebaEnjambre() {
     }
 
-    private static void decir(ServerLevel l, boolean bien, String que) {
+    static void decir(ServerLevel l, boolean bien, String que) {
         l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack(), "say " + (bien ? "OK " : "FALLO ") + que);
     }
 
-    private static <T extends Mob> T bicho(ServerLevel l, EntityType<T> t, Vec3 d) {
+    static <T extends Mob> T bicho(ServerLevel l, EntityType<T> t, Vec3 d) {
         T v = t.create(l);
         v.moveTo(d);
         v.setPersistenceRequired();
@@ -131,7 +131,7 @@ final class PruebaEnjambre {
         for (String n : List.of("nanites", "aleacion_viva", "semilla_nanites"))
             if (l.getRecipeManager().byKey(VoltajeEnjambre.rl(n)).isEmpty())
                 falta.add(n);
-        for (String n : List.of("root", "alien", "absorber", "ocho", "todas", "evolucion", "perfecto", "crecer", "enorme", "poca_cosa", "arbol", "tunel", "energia", "rayo", "pinchos", "tentaculo", "lanzar", "martillo"))
+        for (String n : List.of("root", "alien", "absorber", "ocho", "todas", "evolucion", "perfecto", "crecer", "enorme", "poca_cosa", "arbol", "tunel", "energia", "rayo", "pinchos", "tentaculo", "lanzar", "martillo", "nube", "piel", "adaptado", "liquido", "rendija", "copiar", "criatura", "volar", "explotar", "zoo", "renacer"))
             if (l.getServer().getAdvancements().get(VoltajeEnjambre.rl(n)) == null)
                 falta.add("logro " + n);
         decir(l, falta.isEmpty(), "las recetas y los logros del enjambre están completos " + falta);
@@ -336,6 +336,7 @@ final class PruebaEnjambre {
                 reloj = -1;
                 l.getEntitiesOfClass(Husk.class, new AABB(CAMPO).inflate(60), h -> h.getTags().contains("feria")).forEach(net.minecraft.world.entity.Entity::discard);
                 decir(l, true, "la prueba del enjambre ha llegado al final");
+                PruebaFormas.empezar(l);
             }
             default -> {
             }
