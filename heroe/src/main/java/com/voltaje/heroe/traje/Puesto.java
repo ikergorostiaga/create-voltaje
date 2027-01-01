@@ -52,7 +52,7 @@ public class Puesto {
     boolean cambiado = false;
     int contada = -1, contado = -1;
     // lo del dibujo, que solo cambia en el juego de cada uno
-    public float vuelo = 0, vueloAntes = 0, tumba = 0, tumbaAntes = 0, visera = 0, viseraAntes = 0, brazo = 0, brazoAntes = 0, ladeo = 0, ladeoAntes = 0;
+    public float vuelo = 0, vueloAntes = 0, tumba = 0, tumbaAntes = 0, visera = 0, viseraAntes = 0, brazo = 0, brazoAntes = 0, ladeo = 0, ladeoAntes = 0, oculto = 0, ocultoAntes = 0;
     /** Los ticks que le quedan con el brazo levantado, y cuál es. */
     public int apunta = 0;
     public boolean izquierda = false;

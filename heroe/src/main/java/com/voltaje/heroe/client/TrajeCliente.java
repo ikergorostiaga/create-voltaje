@@ -91,9 +91,12 @@ public final class TrajeCliente {
         x.viseraAntes = x.visera;
         x.brazoAntes = x.brazo;
         x.ladeoAntes = x.ladeo;
+        x.ocultoAntes = x.oculto;
         x.vuelo = Mth.approach(x.vuelo, vuela ? 1 : 0, 0.14f);
         x.tumba = corre ? Mth.lerp(0.16f, x.tumba, 1) : Mth.approach(x.tumba, 0, 0.12f);
         x.visera = Mth.approach(x.visera, x.abierto ? 1 : 0, 0.15f);
+        // agachado, el Sombra se confunde con lo que tiene detrás
+        x.oculto = Mth.approach(x.oculto, listo && x.modelo() == Modelo.SOMBRA && x.energia() > 0 && p.isCrouching() && !vuela ? 1 : 0, 0.1f);
         if (x.apunta > 0)
             x.apunta--;
         x.brazo = Mth.approach(x.brazo, x.apunta > 0 ? 1 : 0, 0.34f);

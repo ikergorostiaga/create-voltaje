@@ -54,6 +54,7 @@ public class TrajeCapa<T extends LivingEntity, M extends HumanoidModel<T>> exten
         v.montaje = x.montaje(pt);
         v.como = x.quitando ? x.como == Puesto.PLATAFORMA ? Puesto.PLATAFORMA : Puesto.MALETA : x.como;
         v.visera = Mth.lerp(pt, x.viseraAntes, x.visera);
+        v.alfa = 1 - 0.8f * Mth.lerp(pt, x.ocultoAntes, x.oculto);
         if (v.montaje < 1 && v.como >= Puesto.VOLANDO)
             v.origen = enElModelo(e, x.origen, pt);
         luz(v, p);

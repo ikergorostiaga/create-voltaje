@@ -522,12 +522,13 @@ for n in $LISTA; do
   elif [ $n -eq 737 ]; then
     # despegar y flotar desde fuera; a toda velocidad por dentro, por fuera y de frente; y la visera
     foto "$N"; xdotool key F5; sleep 0.5; foto "${N}b"; xdotool keydown space; sleep 0.09; xdotool keyup space; sleep 0.09; xdotool keydown space; sleep 0.9; xdotool keyup space; rafaga 4 0.3; xdotool key F5; sleep 0.5; foto "${N}c"; xdotool key F5; sleep 0.4; foto "${N}d"
-    xdotool keydown w; xdotool keydown ctrl; rafaga2 7 0.35; xdotool key F5; sleep 0.3; foto "${N}e"; sleep 0.3; foto "${N}f"; sleep 0.3; foto "${N}g"; xdotool key F5; sleep 0.3; foto "${N}h"; xdotool keyup ctrl; xdotool keyup w; sleep 0.5; foto "${N}i"; xdotool key m; sleep 0.25; foto "${N}j"; sleep 0.6; foto "${N}k"; xdotool key F5
+    # con Ctrl pulsado, F5 no hace nada: se suelta antes de cambiar de cámara
+    xdotool keydown w; xdotool keydown ctrl; rafaga2 4 0.35; xdotool keyup ctrl; xdotool keyup w; xdotool key F5; sleep 0.3; xdotool keydown ctrl; xdotool keydown w; sleep 1.3; foto "${N}e"; sleep 0.3; foto "${N}f"; sleep 0.3; foto "${N}g"; xdotool keyup ctrl; xdotool keyup w; xdotool key F5; sleep 0.3; xdotool keydown ctrl; xdotool keydown w; sleep 1.3; foto "${N}h"; sleep 0.3; foto "${N}h2"; xdotool keyup ctrl; xdotool keyup w; xdotool key F5; sleep 0.5; foto "${N}i"; xdotool key m; sleep 0.25; foto "${N}j"; sleep 0.6; foto "${N}k"; xdotool key F5
   elif [ $n -eq 738 ]; then
     xdotool key 1; foto "$N"; xdotool click 3; for z in a b c d e; do sleep 0.05; foto "${N}_1$z"; done; sleep 0.5; xdotool mousedown 3; sleep 0.9; foto "${N}_2a"; sleep 0.5; foto "${N}_2b"; xdotool mouseup 3; for z in c d e f; do sleep 0.05; foto "${N}_2$z"; done
     sleep 0.7; xdotool key F5; sleep 0.4; xdotool mousedown 3; sleep 1.2; foto "${N}_3a"; xdotool mouseup 3; for z in b c d e f; do sleep 0.05; foto "${N}_3$z"; done; xdotool key F5; sleep 0.5; xdotool mousedown 3; sleep 1.2; foto "${N}_4a"; xdotool mouseup 3; for z in b c d; do sleep 0.05; foto "${N}_4$z"; done; xdotool key F5
   elif [ $n -eq 739 ]; then
-    xdotool keydown u; rafaga 12 0.22; xdotool keyup u; sleep 2; xdotool key i; for z in a b c d e f g h; do sleep 0.1; foto "${N}_m$z"; done; sleep 4; xdotool key F5; sleep 0.5; xdotool keydown u; rafaga2 12 0.25; xdotool keyup u; sleep 1; xdotool key i; for z in i j k l m n; do sleep 0.12; foto "${N}_m$z"; done; xdotool key F5; sleep 0.3; xdotool key F5
+    xdotool key F5; sleep 0.2; xdotool key F5; sleep 0.3; xdotool keydown u; rafaga 12 0.22; xdotool keyup u; xdotool key F5; sleep 2; xdotool key i; for z in a b c d e f g h; do sleep 0.1; foto "${N}_m$z"; done; sleep 4; xdotool key F5; sleep 0.5; xdotool keydown u; rafaga2 12 0.25; xdotool keyup u; sleep 1; xdotool key i; for z in i j k l m n; do sleep 0.12; foto "${N}_m$z"; done; xdotool key F5; sleep 0.3; xdotool key F5
   elif [ $n -eq 740 ]; then
     xdotool key F5; rafaga 30 0.1; xdotool key F5; sleep 0.3; xdotool key F5
   elif [ $n -eq 741 ]; then
@@ -535,7 +536,7 @@ for n in $LISTA; do
   elif [ $n -eq 744 ]; then
     foto "$N"; xdotool mousedown 3; rafaga 5 0.4; xdotool key F5; sleep 0.5; rafaga2 4 0.4; xdotool mouseup 3; sleep 0.4; xdotool key F5; sleep 0.5; foto "${N}b"; xdotool mousedown 3; sleep 0.8; foto "${N}c"; xdotool mouseup 3; xdotool key F5
   elif [ $n -eq 745 ]; then
-    foto "$N"; xdotool key F5; sleep 0.5; foto "${N}b"; xdotool key F5; sleep 0.5; foto "${N}c"; xdotool keydown shift; sleep 0.7; foto "${N}d"; xdotool keyup shift; xdotool key F5
+    foto "$N"; xdotool key F5; sleep 0.5; foto "${N}b"; xdotool key F5; sleep 0.5; foto "${N}c"; xdotool keydown shift; sleep 0.4; foto "${N}d"; sleep 1; foto "${N}e"; xdotool keyup shift; xdotool key F5; sleep 0.4; xdotool keydown shift; sleep 1; foto "${N}f"; xdotool keyup shift
   elif [ $n -eq 746 ]; then
     foto "$N"; xdotool click 1; for z in a b c; do sleep 0.08; foto "${N}_1$z"; done; sleep 0.5; xdotool key F5; sleep 0.5; foto "${N}b"; xdotool click 1; for z in a b c; do sleep 0.08; foto "${N}_2$z"; done; xdotool key F5; sleep 0.5; foto "${N}c"; xdotool key F5; sleep 0.3; xdotool keydown w; sleep 1; foto "${N}d"; xdotool keyup w
   elif [ $n -eq 747 ]; then
@@ -553,11 +554,13 @@ for n in $LISTA; do
     xdotool key 1; for q in 1 2 3 4 5 6 7 8 9; do xdotool key $q; sleep 0.7; foto "${N}m$q"; done; xdotool key 1; xdotool key F5; sleep 0.6; xdotool key F5; sleep 0.8; foto "${N}p"; xdotool key F5
     inventario; for k in 0 1 5; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; cerrar
   elif [ $n -eq 753 ]; then
-    foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; cerrar
+    foto "$N"; xdotool click 3; sleep 1.5; foto "${N}b"; xdotool mousemove 474 341; sleep 0.4; xdotool click 1; sleep 0.8; foto "${N}c"; cerrar; sleep 1; foto "${N}d"
   elif [ $n -eq 754 ]; then
     for k in 0 1 2 3; do
       inventario; xdotool mousemove $((497 + k * 36)) 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w
-      for t in $(seq -w 1 42); do sleep 1.4; foto "754_ponder${k}_$t"; done
+      for t in $(seq -w 1 20); do sleep 1.4; foto "754_ponder${k}_$t"; done
+      # la segunda ayuda del traje: volar y disparar
+      if [ $k -eq 1 ]; then xdotool key d; for t in $(seq -w 21 46); do sleep 1.4; foto "754_ponder${k}_$t"; done; fi
     done
   elif [ $n -ge 624 ] && [ $n -le 630 ]; then
     foto "$N"; sleep 4; foto "${N}b"

@@ -26,7 +26,7 @@ public class PlataformaScreen extends PantallaHeroe {
 
     private static final int[] PALETA = { 0xB81E24, 0xE0702A, 0xE8B030, 0x5AA83A, 0x1E7A6A, 0x2A62C8, 0x5A3AB0, 0xC84A98, 0xE8ECF0, 0x8A949C, 0x3A424A, 0x15181C };
     private static final int[] LUCES = { 0x9AE8FF, 0x4A9AFF, 0x6AFFD8, 0x7CFF4A, 0xFFE27A, 0xFFB04A, 0xFF5A2A, 0xFF4A7A, 0xE05AFF, 0xA88AFF, 0xFFFFFF, 0xFF2020 };
-    private static final String[] PARTES = { "Principal", "Secundario", "Luz" };
+    private static final String[] PARTES = { "Principal", "Detalles", "Luz" };
 
     private final BlockPos pos;
     private float giro = 25;

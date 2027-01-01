@@ -12,7 +12,6 @@ import com.voltaje.heroe.traje.Puesto;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -36,7 +35,7 @@ public final class BrazosCliente {
         for (Pieza p : derecha ? DERECHO : IZQUIERDO)
             // con el brazo estirado, la hombrera taparía la vista
             if (p != Pieza.HOMBRO_D && p != Pieza.HOMBRO_I)
-                TrajeDibujo.pieza(ms, b.getBuffer(RenderType.entityCutoutNoCull(TrajeDibujo.textura(v.modelo))), luz, OverlayTexture.NO_OVERLAY, v, p);
+                TrajeDibujo.pieza(ms, b.getBuffer(TrajeDibujo.tipo(v)), luz, OverlayTexture.NO_OVERLAY, v, p);
     }
 
     /** El brazo en reposo, también cuando sujeta un mapa. */

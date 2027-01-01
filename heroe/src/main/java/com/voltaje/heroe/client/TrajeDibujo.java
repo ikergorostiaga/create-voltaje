@@ -46,6 +46,8 @@ public final class TrajeDibujo {
         public Vec3 origen = Vec3.ZERO;
         /** La visera, de 0 (cerrada) a 1, y lo encendido que está. */
         public float visera = 0, brillo = 1;
+        /** Con el camuflaje del Sombra, casi transparente. */
+        public float alfa = 1;
         /** Las piezas que no lleva (un bit cada una). */
         public int sin = 0;
         /** Los propulsores, el rayo de cada mano y el pecho: de 0 a 1. */
@@ -127,7 +129,7 @@ public final class TrajeDibujo {
     // ------------------------------------------------------------------ el traje entero
 
     public static void dibujar(PoseStack ms, MultiBufferSource b, int luz, int tinte, HumanoidModel<?> m, Vista v) {
-        VertexConsumer vc = b.getBuffer(RenderType.entityCutoutNoCull(TEXTURAS.get(v.modelo)));
+        VertexConsumer vc = b.getBuffer(tipo(v));
         for (Pieza p : Pieza.TODAS) {
             if ((v.sin >> p.ordinal() & 1) != 0)
                 continue;
@@ -153,18 +155,23 @@ public final class TrajeDibujo {
         }
     }
 
+    static RenderType tipo(Vista v) {
+        return v.alfa < 0.99f ? RenderType.entityTranslucent(TEXTURAS.get(v.modelo)) : RenderType.entityCutoutNoCull(TEXTURAS.get(v.modelo));
+    }
+
     /** Una pieza sola, ya colocada. */
     static void pieza(PoseStack ms, VertexConsumer vc, int luz, int tinte, Vista v, Pieza p) {
         Trozos t = piezas(v.modelo).get(p);
+        int alfa = (int) (255 * v.alfa) << 24;
         if (t.m != null)
-            t.m.render(ms, vc, luz, tinte, -1);
+            t.m.render(ms, vc, luz, tinte, alfa | 0xFFFFFF);
         if (t.a != null)
-            t.a.render(ms, vc, luz, tinte, 0xFF000000 | v.a);
+            t.a.render(ms, vc, luz, tinte, alfa | v.a);
         if (t.b != null)
-            t.b.render(ms, vc, luz, tinte, 0xFF000000 | v.b);
+            t.b.render(ms, vc, luz, tinte, alfa | v.b);
         if (t.l != null) {
             float k = v.brillo * (0.85f + 0.15f * Mth.sin(v.tiempo * 0.12f));
-            t.l.render(ms, vc, v.brillo > 0.3f ? 0xF000F0 : luz, OverlayTexture.NO_OVERLAY, 0xFF000000 | mezcla(v.luz, k));
+            t.l.render(ms, vc, v.brillo > 0.3f ? 0xF000F0 : luz, OverlayTexture.NO_OVERLAY, alfa | mezcla(v.luz, k));
         }
     }
 

@@ -157,8 +157,9 @@ public final class RayosCliente {
                 if (q instanceof LivingEntity l)
                     s.de = mano(l, s.e.que() == Red.RAYO_I, pt);
                 rayo(ms, b, s.de, s.e.a(), ojo, 0.34f * f * (0.5f + 0.5f * queda), r, g, az, queda);
-                LuzHeroe.cruz(b.getBuffer(LuzHeroe.BRILLO), en(ms, s.e.a(), ojo), (0.5f + 1.3f * f) * (0.6f + 0.6f * k), r, g, az, queda);
-                LuzHeroe.cruz(b.getBuffer(LuzHeroe.BRILLO), en(ms, s.e.a(), ojo), (0.25f + 0.6f * f) * (0.6f + 0.6f * k), 1, 1, 1, queda);
+                Vec3 luz = s.e.a().add(s.de.subtract(s.e.a()).normalize().scale(0.3));
+                LuzHeroe.cruz(b.getBuffer(LuzHeroe.BRILLO), en(ms, luz, ojo), (0.5f + 1.3f * f) * (0.6f + 0.6f * k), r, g, az, queda);
+                LuzHeroe.cruz(b.getBuffer(LuzHeroe.BRILLO), en(ms, luz, ojo), (0.25f + 0.6f * f) * (0.6f + 0.6f * k), 1, 1, 1, queda);
             }
             case Red.ONDA -> {
                 float t = f * (1 - (1 - k) * (1 - k)) * 1.4f;
@@ -220,10 +221,12 @@ public final class RayosCliente {
         if (h.getType() != HitResult.Type.MISS)
             fin = h.getLocation();
         float r = (color >> 16 & 255) / 255f, g = (color >> 8 & 255) / 255f, az = (color & 255) / 255f, sube = Mth.clamp(t / 5, 0, 1), late = 0.85f + 0.15f * Mth.sin(t * 1.9f);
+        // el resplandor, un poco separado de la pared para que no lo tape
+        Vec3 luz = fin.subtract(mira.scale(0.35));
         rayo(ms, b, de, fin, ojo, 0.75f * sube * late * e.getScale(), r, g, az, 1);
-        float q = 2.2f * sube * late * e.getScale();
-        LuzHeroe.cruz(b.getBuffer(LuzHeroe.BRILLO), en(ms, fin, ojo), q, r, g, az, 1);
-        LuzHeroe.cruz(b.getBuffer(LuzHeroe.BRILLO), en(ms, fin, ojo), q * 0.5f, 1, 1, 1, 1);
+        float q = 2.8f * sube * late * e.getScale();
+        LuzHeroe.cruz(b.getBuffer(LuzHeroe.BRILLO), en(ms, luz, ojo), q, r, g, az, 1);
+        LuzHeroe.cruz(b.getBuffer(LuzHeroe.BRILLO), en(ms, luz, ojo), q * 0.5f, 1, 1, 1, 1);
         if (!mia)
             LuzHeroe.cruz(b.getBuffer(LuzHeroe.BRILLO), en(ms, de, ojo), 0.8f * sube * late * e.getScale(), r, g, az, 1);
     }

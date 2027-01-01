@@ -35,6 +35,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 /** Lo que se ve por dentro del casco: la mira, los blancos, la velocidad y la altura, la batería, la chapa, la brújula y la voz de VOLTIO. */
@@ -54,6 +55,8 @@ public final class HeroeHud {
     private static Red.Marca marca;
     private static int marcaHace = 0, reloj = 0, misiles = 0, unirrayo = 0, antesU = 0, golpe = 0, chapaAntes = -1;
     private static float entra = 0;
+    /** Lo que ocupan arriba las barras de los jefes, para no escribir encima. */
+    private static int jefes = 0;
 
     private HeroeHud() {
     }
@@ -109,6 +112,11 @@ public final class HeroeHud {
         }
     }
 
+    @SubscribeEvent
+    public static void alPintarJefe(CustomizeGuiOverlayEvent.BossEventProgress event) {
+        jefes = event.getY() - 12 + event.getIncrement();
+    }
+
     /** El punto de la pantalla, y en z si está delante (1) o detrás (-1). */
     private static float[] punto(Vec3 a, int w, int h) {
         Vector4f v = camara.transform(new Vector4f((float) (a.x - ojo.x), (float) (a.y - ojo.y), (float) (a.z - ojo.z), 1));
@@ -160,12 +168,13 @@ public final class HeroeHud {
         if (p == null || mc.options.hideGui || p.isSpectator())
             return;
         float pt = reloj2.getGameTimeDeltaPartialTick(false);
-        int w = g.guiWidth(), h = g.guiHeight();
+        int w = g.guiWidth(), h = g.guiHeight(), baja = jefes;
+        jefes = 0;
         voces(g, mc.font, w, h);
         Puesto x = Puesto.si(p);
         if (x != null && x.lleva() && !x.listo())
             montando(g, mc.font, x, w, h, pt);
-        emergencia(g, mc.font, p, w, h);
+        emergencia(g, mc.font, p, w, h, baja);
         if (x == null || !x.listo() || mc.options.getCameraType() == CameraType.THIRD_PERSON_FRONT)
             return;
         int luz = aclarar(TrajeItem.color(x.traje(), 2));
@@ -181,7 +190,10 @@ public final class HeroeHud {
         if (a > 0.03f) {
             marco(g, w, h, luz, a);
             if (x.energia() > 0) {
+                ms.pushPose();
+                ms.translate(0, baja, 0);
                 brujula(g, mc.font, p, w, luz, a, pt);
+                ms.popPose();
                 blancos(g, mc.font, p, w, h, luz, a, pt);
                 mira(g, x, w, h, luz, a, pt);
                 if (x.vuelo > 0.1f)
@@ -230,7 +242,8 @@ public final class HeroeHud {
 
     private static void mira(GuiGraphics g, Puesto x, int w, int h, int c, float a, float pt) {
         float cx = w / 2f, cy = h / 2f, k = TrajeCliente.carga(pt), gira = (reloj + pt) * (1.2f + k * 9);
-        for (int i = 0; i < 3; i++)
+        // por fuera, el juego tampoco enseña la cruz: solo lo que se está cargando
+        for (int i = 0; i < 3 && Minecraft.getInstance().options.getCameraType().isFirstPerson(); i++)
             arco(g, cx, cy, 13 - 3 * k, gira + i * 120, gira + i * 120 + 62, 1, alfa(c, a * 0.55f));
         if (k > 0) {
             arco(g, cx, cy, 17, 0, 360 * k, 2, alfa(k >= 1 ? 0xFFFFFF : c, a));
@@ -363,12 +376,12 @@ public final class HeroeHud {
     }
 
     /** La emergencia: su marca en el sitio, o en el borde si no se ve. */
-    private static void emergencia(GuiGraphics g, Font f, LocalPlayer p, int w, int h) {
+    private static void emergencia(GuiGraphics g, Font f, LocalPlayer p, int w, int h, int baja) {
         if (marca == null)
             return;
         Emergencia e = Emergencia.TODAS[Math.min(marca.tipo(), Emergencia.TODAS.length - 1)];
         int d = (int) Math.round(marca.sitio().distanceTo(p.position())), s = marca.segundos(), c = s < 15 && reloj % 10 < 5 ? 0xFFFFFF : ROJO;
-        texto(g, f, e.nombre + "  " + d + " m  " + s / 60 + ":" + (s % 60 < 10 ? "0" : "") + s % 60, w / 2f, 8, 1, alfa(c, 1), 0);
+        texto(g, f, e.nombre + "  " + d + " m  " + s / 60 + ":" + (s % 60 < 10 ? "0" : "") + s % 60, w / 2f, 8 + baja, 1, alfa(c, 1), 0);
         float[] q = punto(marca.sitio().add(0, 2, 0), w, h);
         float x = q[0], y = q[1];
         if (q[2] < 0) {
@@ -376,7 +389,7 @@ public final class HeroeHud {
             y = h - 30;
         }
         x = Mth.clamp(x, 26, w - 26);
-        y = Mth.clamp(y, 44, h - 60);
+        y = Mth.clamp(y, 44 + baja, h - 60);
         float t = 6 + Mth.sin(reloj * 0.25f);
         linea(g, x, y - t, x + t, y, 1.4f, alfa(ROJO, 1));
         linea(g, x + t, y, x, y + t, 1.4f, alfa(ROJO, 1));

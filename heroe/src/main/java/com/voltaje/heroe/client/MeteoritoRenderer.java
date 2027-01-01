@@ -29,7 +29,7 @@ public class MeteoritoRenderer extends EntityRenderer<MeteoritoEntity> {
         // la cola sale hacia arriba
         for (int i = 0; i < 2; i++) {
             ms.pushPose();
-            ms.mulPose(Axis.ZP.rotationDegrees(180 + 3 * Mth.sin(t * 0.3f)));
+            ms.mulPose(Axis.ZP.rotationDegrees(3 * Mth.sin(t * 0.3f)));
             ms.mulPose(Axis.YP.rotationDegrees(45 * i + t));
             LuzHeroe.chorro(b.getBuffer(LuzHeroe.LLAMA), ms.last().pose(), 3.1f, 15 + 1.5f * Mth.sin(t * 0.9f + i), 1, 0.45f, 0.12f, 0.9f);
             LuzHeroe.chorro(b.getBuffer(LuzHeroe.LLAMA), ms.last().pose(), 1.9f, 9 + Mth.sin(t * 1.3f + i), 1, 0.85f, 0.45f, 0.9f);

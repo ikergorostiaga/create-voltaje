@@ -76,8 +76,12 @@ public final class ComandoHeroe {
                 TrajeItem.poner(s, x, true);
         Puesto x = Puesto.de(p);
         x.poner(p, s, como, como == Puesto.VOLANDO ? p.position().add(Vec3.directionFromRotation(0, p.getYRot()).scale(14)).add(0, 3, 0) : null);
-        if (ya)
+        if (ya) {
+            // quieto en el suelo, aunque viniera volando con otro
+            p.getAbilities().flying = false;
+            p.onUpdateAbilities();
             x.fase = x.total() - 1;
+        }
         return 1;
     }
 

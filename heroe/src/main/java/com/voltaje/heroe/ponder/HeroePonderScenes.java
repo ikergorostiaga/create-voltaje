@@ -56,6 +56,7 @@ public class HeroePonderScenes {
             c.traje(HeroeItems.TRAJES.get(m).get().lleno());
             c.setNoGravity(true);
             c.setPos(donde);
+            c.setOldPosAndRot();
             girar(c, giro);
             return c;
         });
@@ -77,6 +78,8 @@ public class HeroePonderScenes {
             });
             scene.idle(1);
         }
+        // quieto: si no, seguiría moviendo las piernas
+        scene.world().modifyEntity(q, e -> e.setOldPosAndRot());
     }
 
     private static void poner(CreateSceneBuilder scene, ElementLink<EntityElement> q, int cosa, boolean si) {
@@ -212,6 +215,7 @@ public class HeroePonderScenes {
             v.preparar(VillanoEntity.LADRON);
             v.setNoGravity(true);
             v.setPos(util.vector().of(1.4, 1, 1.6));
+            v.setOldPosAndRot();
             girar(v, 200);
             return v;
         });
