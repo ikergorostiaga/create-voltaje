@@ -249,7 +249,7 @@ public final class CuerpoDibujo {
             }
             int ficha = Celulas.METAL + (int) (r * 7.99f), color = metal(v, c.n), l = luz;
             float quien = Celulas.azar(c.n, 7);
-            if (sabe > 0 && quien < 0.032f * sabe + 0.03f) {
+            if (sabe > 0 && quien < 0.01f * sabe + 0.03f) {
                 // un trozo de algo que se comió
                 ficha = Celulas.CLARO + c.n % 8;
                 color = Celulas.mezcla(materia(v.vistas, c.n % sabe).color, 0.95f);
@@ -318,9 +318,9 @@ public final class CuerpoDibujo {
                     Celulas.caja(vc, p, s * 2.95f, -6.9f, -3.98f, 0.42f * k, 0.34f * cierra * k, 0.25f, s * -0.3f, 0, Celulas.LUZ + 4, Celulas.mezcla(v.color, 1), brillo, nada);
                 }
                 for (int i = -2; i <= 2; i++) {
-                    float h = (2.6f - 0.42f * Math.abs(i) + 0.14f * v.denso) * k;
-                    pieza(vc, p, i * 1.45f, -9.1f - h * 0.55f + flota * (i % 2 == 0 ? 1 : -1), 1.6f + 0.5f * Math.abs(i), 0.42f, h, 0.8f, 0, -0.62f, i + 5, metal(v, 40 + i), luz, tinte);
-                    Celulas.caja(vc, p, i * 1.45f, -9.3f - h * 1.35f + flota * (i % 2 == 0 ? 1 : -1), 2.25f + 0.5f * Math.abs(i) + h * 0.5f, 0.2f, 0.34f * h, 0.24f, 0, -0.62f, Celulas.LUZ + 1, Celulas.mezcla(v.color, 0.85f), brillo, nada);
+                    float h = (1.9f - 0.3f * Math.abs(i) + 0.1f * v.denso) * k;
+                    pieza(vc, p, i * (1.35f + 0.12f * h), -8.6f - h * 0.35f + flota * (i % 2 == 0 ? 1 : -1), 2.2f + 0.3f * Math.abs(i) + h * 0.6f, 0.45f, h, 0.75f, i * 0.16f, -1.02f, i + 5, metal(v, 40 + i), luz, tinte);
+                    Celulas.caja(vc, p, i * (1.35f + 0.12f * h) + i * 0.16f * h * 0.9f, -8.7f - h * 0.95f + flota * (i % 2 == 0 ? 1 : -1), 2.3f + 0.3f * Math.abs(i) + h * 1.6f, 0.22f, 0.34f * h, 0.26f, i * 0.16f, -1.02f, Celulas.LUZ + 1, Celulas.mezcla(v.color, 0.85f), brillo, nada);
                 }
             }
             case CUERPO -> {

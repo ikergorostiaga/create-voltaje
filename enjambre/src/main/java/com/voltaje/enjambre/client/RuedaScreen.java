@@ -67,7 +67,7 @@ public class RuedaScreen extends Screen {
         int n = trozos.size();
         if (n == 0)
             return;
-        float cx = width / 2f, cy = height / 2f, abre = Mth.clamp((ticks + pt) / 4, 0, 1), k = 1 - (1 - abre) * (1 - abre), paso = Mth.TWO_PI / n, dx = mx - cx, dy = my - cy, lejos = Mth.sqrt(dx * dx + dy * dy);
+        float cx = width / 2f, cy = height / 2f - 14, abre = Mth.clamp((ticks + pt) / 4, 0, 1), k = 1 - (1 - abre) * (1 - abre), paso = Mth.TWO_PI / n, dx = mx - cx, dy = my - cy, lejos = Mth.sqrt(dx * dx + dy * dy);
         float a = (float) Mth.atan2(dx, -dy);
         // el primer ataque empieza arriba, y los modos siguen dando la vuelta
         float empieza = -paso / 2;
@@ -80,7 +80,7 @@ public class RuedaScreen extends Screen {
             Trozo t = trozos.get(i);
             boolean si = i == sobre;
             float a0 = empieza + i * paso + 0.02f, a1 = a0 + paso - 0.04f, r0 = 36 * k, r1 = (si ? 90 : 84) * k;
-            int base = t.sabe ? si ? 0xE82A3A48 : 0xD81A222C : 0xB0101418;
+            int base = t.sabe ? si ? 0xE82A3A48 : 0xD81A222C : si ? 0xC81A2026 : 0xB0101418;
             Trazo.sector(g, cx, cy, r0, r1, a0, a1, base, base);
             Trazo.sector(g, cx, cy, r1, r1 + 2.5f, a0, a1, 0xFF000000 | (t.sabe ? t.color : 0x3A424A), 0xFF000000 | (t.sabe ? t.color : 0x3A424A));
             if (t.puesto)
@@ -97,9 +97,9 @@ public class RuedaScreen extends Screen {
         }
         Trozo t = trozos.get(sobre);
         Trazo.icono(g, t.icono, cx, cy, 30, t.sabe ? 0xFF000000 | t.color : 0xFF5A646E);
-        g.drawCenteredString(font, t.nombre, (int) cx, (int) cy + 98, t.sabe ? 0xFFFFFFFF : 0xFF9AA8B4);
-        int y = (int) cy + 109;
-        for (FormattedCharSequence s : font.split(t.que, 240)) {
+        g.drawCenteredString(font, t.nombre, (int) cx, (int) cy + 96, t.sabe ? 0xFFFFFFFF : 0xFF9AA8B4);
+        int y = (int) cy + 107;
+        for (FormattedCharSequence s : font.split(t.que, Math.min(420, width - 20))) {
             g.drawCenteredString(font, s, (int) cx, y, 0xFFB8C4CE);
             y += 10;
         }

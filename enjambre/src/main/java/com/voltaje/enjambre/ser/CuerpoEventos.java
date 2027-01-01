@@ -32,6 +32,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.item.ItemStack;
@@ -47,6 +48,8 @@ import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
@@ -372,6 +375,29 @@ public final class CuerpoEventos {
             e.setPos(p.getX(), p.getY() + 0.3, p.getZ());
             e.setDeltaMovement(0, 0, 0);
             e.setNoPickUpDelay();
+        }
+    }
+
+    /** Lo que recoge no le ocupa la mano, que si no se queda sin atacar: va a otro hueco si lo hay. */
+    @SubscribeEvent
+    public static void alRecoger(ItemEntityPickupEvent.Pre event) {
+        ItemEntity e = event.getItemEntity();
+        if (!(event.getPlayer() instanceof ServerPlayer p) || garra(p) == null || e.hasPickUpDelay() || e.isRemoved() || event.canPickup().isFalse() || p.hasInfiniteMaterials())
+            return;
+        Inventory i = p.getInventory();
+        ItemStack s = e.getItem();
+        if (i.getSlotWithRemainingSpace(s) >= 0)
+            return;
+        for (int k = 0; k < 36; k++) {
+            int h = (k + 9) % 36;
+            if (h == i.selected || !i.items.get(h).isEmpty())
+                continue;
+            i.setItem(h, s.copy());
+            p.take(e, s.getCount());
+            p.awardStat(Stats.ITEM_PICKED_UP.get(s.getItem()), s.getCount());
+            e.discard();
+            event.setCanPickup(TriState.FALSE);
+            return;
         }
     }
 

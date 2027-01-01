@@ -18,7 +18,7 @@ import net.minecraft.util.Mth;
 /** El árbol de evolución: a la izquierda el cuerpo, en medio lo que se puede aprender y a la derecha lo que cuesta y las materias. */
 public class EvolucionScreen extends PantallaEnjambre {
 
-    private static final int ARBOL = 100, PASO = 43, FILA = 38, LADO = 22;
+    private static final int ARBOL = 100, PASO = 35, FILA = 41, LADO = 22;
     private static final String[] FILAS = { "cuerpo", "garra", "comer", "ataque", "moverse" };
 
     @Nullable
@@ -42,7 +42,7 @@ public class EvolucionScreen extends PantallaEnjambre {
 
     @Override
     protected int alto() {
-        return 214;
+        return 230;
     }
 
     @Override
@@ -91,31 +91,31 @@ public class EvolucionScreen extends PantallaEnjambre {
         g.fill(x + 270, y + 20, x + 271, y + alto() - 4, 0xFF2A343E);
         arbol(g, c, x + ARBOL, y + 20);
         ficha(g, c, x + 277, y + 21);
-        materias(g, c, x + 277, y + 156);
+        materias(g, c, x + 277, y + 168);
     }
 
     // ------------------------------------------------------------------ el cuerpo
 
     private void yo(GuiGraphics g, Cuerpo c, int x, int y) {
-        g.fill(x + 5, y + 21, x + 91, y + 139, OSCURO);
-        g.fillGradient(x + 6, y + 22, x + 90, y + 138, 0xFF16222C, 0xFF0A1016);
+        g.fill(x + 5, y + 21, x + 91, y + 155, OSCURO);
+        g.fillGradient(x + 6, y + 22, x + 90, y + 154, 0xFF16222C, 0xFF0A1016);
         for (int i = 0; i < 26; i++) {
             float t = ticks * (0.1f + 0.3f * Celulas.azar(i, 1)) + 200 * Celulas.azar(i, 2);
-            Trazo.hexagono(g, x + 9 + 78 * Celulas.azar(i, 3), y + 136 - t % 112, 0.8f + 1.3f * Celulas.azar(i, 4), 0x60000000 | c.color);
+            Trazo.hexagono(g, x + 9 + 78 * Celulas.azar(i, 3), y + 152 - t % 128, 0.8f + 1.3f * Celulas.azar(i, 4), 0x60000000 | c.color);
         }
-        InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 6, y + 22, x + 90, y + 138, 46, 0.0625f, mx, my, minecraft.player);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(g, x + 6, y + 22, x + 90, y + 154, 50, 0.0625f, mx, my, minecraft.player);
         String m = Mth.floor(c.masa) + " / " + Mth.floor(c.max());
-        g.drawString(font, Component.translatable("evolucion.voltaje_enjambre.masa"), x + 6, y + 143, GRIS, false);
-        g.drawString(font, m, x + 90 - font.width(m), y + 143, 0xFFFFFFFF, false);
-        g.fill(x + 6, y + 153, x + 90, y + 158, OSCURO);
-        g.fill(x + 7, y + 154, x + 7 + Math.round(82 * Mth.clamp(c.masa / c.max(), 0, 1)), y + 157, 0xFF000000 | c.color);
-        g.drawString(font, Component.translatable("evolucion.voltaje_enjambre.luz"), x + 6, y + 163, GRIS, false);
+        g.drawString(font, Component.translatable("evolucion.voltaje_enjambre.masa"), x + 6, y + 159, GRIS, false);
+        g.drawString(font, m, x + 90 - font.width(m), y + 159, 0xFFFFFFFF, false);
+        g.fill(x + 6, y + 169, x + 90, y + 174, OSCURO);
+        g.fill(x + 7, y + 170, x + 7 + Math.round(82 * Mth.clamp(c.masa / c.max(), 0, 1)), y + 173, 0xFF000000 | c.color);
+        g.drawString(font, Component.translatable("evolucion.voltaje_enjambre.luz"), x + 6, y + 179, GRIS, false);
         for (int i = 0; i < Cuerpo.COLORES.length; i++)
-            if (muestra(g, x + 6 + i * 10 + i / 2, y + 173, Cuerpo.COLORES[i], c.color == Cuerpo.COLORES[i]))
+            if (muestra(g, x + 6 + i * 10 + i / 2, y + 189, Cuerpo.COLORES[i], c.color == Cuerpo.COLORES[i]))
                 EnjambreCliente.orden(Ordenes.COLOR, i);
-        g.drawString(font, Component.translatable("evolucion.voltaje_enjambre.metal"), x + 6, y + 187, GRIS, false);
+        g.drawString(font, Component.translatable("evolucion.voltaje_enjambre.metal"), x + 6, y + 203, GRIS, false);
         for (int i = 0; i < Cuerpo.TONOS.length; i++)
-            if (muestra(g, x + 6 + i * 12, y + 197, Celulas.entre(0x8A949C, Cuerpo.TONOS[i], 0.6f) & 0xFFFFFF, c.tono == i))
+            if (muestra(g, x + 6 + i * 12, y + 213, Celulas.entre(0x8A949C, Cuerpo.TONOS[i], 0.6f) & 0xFFFFFF, c.tono == i))
                 EnjambreCliente.orden(Ordenes.TONO, i);
     }
 
@@ -135,12 +135,12 @@ public class EvolucionScreen extends PantallaEnjambre {
     }
 
     private static float cy(int y, Habilidad h) {
-        return y + 20 + h.y * FILA;
+        return y + 21 + h.y * FILA;
     }
 
     private void arbol(GuiGraphics g, Cuerpo c, int x, int y) {
         for (int i = 0; i < FILAS.length; i++)
-            Trazo.texto(g, font, Component.translatable("evolucion.voltaje_enjambre." + FILAS[i]).getString(), x + 1, y + 1 + i * FILA, 0.75f, 0xFF6C7A86, false);
+            Trazo.texto(g, font, Component.translatable("evolucion.voltaje_enjambre." + FILAS[i]).getString(), x + 1, y + i * FILA, 0.75f, 0xFF93A3B0, false);
         // primero las ramas, por detrás
         for (Habilidad h : Habilidad.TODAS) {
             Habilidad p = h.padre();
@@ -210,11 +210,11 @@ public class EvolucionScreen extends PantallaEnjambre {
             yy += 9;
         }
         if (toda) {
-            g.drawString(font, Component.translatable("evolucion.voltaje_enjambre.completa"), x, y + 112, 0xFFFFE08A, false);
+            g.drawString(font, Component.translatable("evolucion.voltaje_enjambre.completa"), x, y + 122, 0xFFFFE08A, false);
             return;
         }
         List<Habilidad.Coste> k = h.coste(n);
-        int cy = y + 70;
+        int cy = y + 78;
         for (Habilidad.Coste q : k) {
             int hay = c.tiene(q.materia());
             boolean si = hay >= q.cuanto();
@@ -227,12 +227,12 @@ public class EvolucionScreen extends PantallaEnjambre {
         boolean puede = abierta && (c.alcanza(h) || gratis);
         Component t = !abierta ? Component.translatable("evolucion.voltaje_enjambre.antes", h.padre().texto(), h.nivelPadre) : Component.translatable(n == 0 ? "evolucion.voltaje_enjambre.aprender" : "evolucion.voltaje_enjambre.mejorar");
         if (!abierta) {
-            int ly = y + 110;
+            int ly = y + 120;
             for (FormattedCharSequence s : font.split(t, w)) {
                 g.drawString(font, s, x, ly, NARANJA, false);
                 ly += 9;
             }
-        } else if (boton(g, x, y + 112, w, t.getString(), puede, 0xFF000000 | c.color) && puede) {
+        } else if (boton(g, x, y + 122, w, t.getString(), puede, 0xFF000000 | c.color) && puede) {
             pulsar();
             EnjambreCliente.orden(Ordenes.EVOLUCIONAR, h.ordinal());
         }

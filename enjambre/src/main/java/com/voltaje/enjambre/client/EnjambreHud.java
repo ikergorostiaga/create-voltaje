@@ -82,7 +82,9 @@ public final class EnjambreHud {
             junta += c.masa - masaAntes;
         masaAntes = c.masa;
         if (junta > 0 && reloj % 8 == 0) {
-            GANA.addLast(new Gana(junta, reloj, -1));
+            // lo poquito que se cura solo no se anuncia
+            if (junta >= 1.6f || c.brazo > 0)
+                GANA.addLast(new Gana(junta, reloj, -1));
             junta = 0;
         }
         for (Materia m : Materia.TODAS) {

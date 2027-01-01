@@ -171,6 +171,16 @@ public final class EfectosCliente {
         return e.getEyePosition(pt).add(m.scale(0.72 * t)).add(der.scale(0.33 * t)).add(0, -0.27 * t, 0);
     }
 
+    /** Lo que está pegado a la cámara se afina, para que no tape la vista. */
+    private static float fino(Vec3 a) {
+        return Mth.clamp(0.22f + (float) a.distanceTo(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()) * 0.3f, 0.25f, 1);
+    }
+
+    /** ¿Está la cámara casi dentro de ese bloque? Entonces no se dibuja. */
+    private static boolean encima(Vec3 centro) {
+        return centro.distanceToSqr(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()) < 1.3;
+    }
+
     private static int luz(Level l, Vec3 a) {
         return LevelRenderer.getLightColor(l, BlockPos.containing(a.x, a.y + 0.3, a.z));
     }
@@ -335,6 +345,8 @@ public final class EfectosCliente {
 
     /** El cubo de piezas que queda donde estaba el bloque: se encoge y se va a la mano. */
     private static void deshecho(VertexConsumer vc, PoseStack ms, Suceso s, Vec3 a, float t, int luz) {
+        if (encima(s.a))
+            return;
         PoseStack.Pose p = en(ms, s.a);
         int lado = (int) s.fuerza, n = s.semilla;
         float espera = Math.max(0, s.dura - 15), celda = 1f / lado;
@@ -388,6 +400,8 @@ public final class EfectosCliente {
 
     /** Las piezas que trepan por las caras de un bloque hasta taparlo. */
     private static void cubrir(VertexConsumer vc, PoseStack ms, Level l, BlockPos x, Vec3 toca, float q, int celdas, float t, Cuerpo c, float lejos) {
+        if (encima(x.getCenter()))
+            return;
         PoseStack.Pose p = en(ms, Vec3.atLowerCornerOf(x));
         float celda = 1f / celdas;
         int base = x.hashCode() & 0xFFFF;
@@ -451,7 +465,7 @@ public final class EfectosCliente {
         for (int i = 0; i <= n; i++) {
             float q = (float) i / n, suelto = Mth.sin(q * Mth.PI), w = suelto * (0.22f + 0.3f * (1 - cuanto)), s1 = Mth.sin(q * 9 - t * 0.7f) * w, s2 = Mth.cos(q * 7 - t * 0.55f) * w;
             Vec3 x = d.scale(q).add(lado.scale(s1)).add(alto.scale(s2));
-            float g = 0.125f - 0.06f * q + 0.02f * Mth.sin(q * 30 - t * 1.4f);
+            float g = (0.125f - 0.06f * q + 0.02f * Mth.sin(q * 30 - t * 1.4f)) * fino(de.add(x));
             int luz = i % 6 == 0 ? luz(l, de.add(x)) : ultima;
             ultima = luz;
             boolean junta = i % 5 == 2;

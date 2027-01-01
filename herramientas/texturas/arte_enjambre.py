@@ -239,8 +239,9 @@ def capsula():
 def bloque_aleacion():
     E = [bv((-8, -8, -8), (8, 8, 8), fc('#aleacion')), bv((-8.02, -8.02, -8.02), (8.02, 8.02, 8.02), fc('#vetas', glow=True))]
     for e in E:
-        for lado, c in e['faces'].items():
-            c['uv'] = [0, 0, 16, 16]; c['cullface'] = lado
+        for lado in list(e['faces']):
+            # cada cara con su copia, que fc() usa la misma para las seis
+            e['faces'][lado] = dict(e['faces'][lado], uv=[0, 0, 16, 16], cullface=lado)
     modelo('aleacion_viva', E, particula='aleacion'); estado('aleacion_viva', {'variants': {'': B('aleacion_viva')}}); objeto('aleacion_viva', {'parent': N + 'aleacion_viva'})
 
 

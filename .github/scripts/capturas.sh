@@ -572,7 +572,7 @@ for n in $LISTA; do
     sleep 3; xdotool mousemove 300 300; sleep 1.2; foto "$N"; xdotool mousemove 960 320; sleep 1.5; foto "${N}b"; xdotool mousemove 960 702; sleep 1; foto "${N}c"; xdotool click 1; rafaga 48 0.16; sleep 3; foto "${N}d"; xdotool key F5; sleep 0.5; foto "${N}e"; xdotool key F5; sleep 0.5; foto "${N}f"; xdotool key F5; sleep 0.3
     xdotool keydown s; sleep 2; xdotool keyup s; foto "${N}g"; sleep 3; foto "${N}h"; sleep 5; foto "${N}i"
   elif [ $n -eq 756 ]; then
-    foto "$N"; xdotool key F5; sleep 0.5; foto "${N}b"; xdotool keydown w; sleep 0.9; foto "${N}c"; xdotool keyup w; xdotool key F5; sleep 0.5; foto "${N}d"; xdotool click 1; sleep 0.1; foto "${N}e"; sleep 5.5; rafaga 12 2.1
+    foto "$N"; xdotool key F5; sleep 0.5; foto "${N}b"; xdotool keydown w; sleep 0.9; foto "${N}c"; xdotool keyup w; xdotool key F5; sleep 0.5; foto "${N}d"; xdotool click 1; sleep 0.1; foto "${N}e"; sleep 5.5; rafaga 12 2.1; xdotool key F5
   elif [ $n -eq 757 ]; then
     foto "$N"; xdotool keydown r; rafaga 16 0.18; xdotool keyup r; sleep 0.5; xdotool key F5; xdotool keydown r; rafaga2 14 0.25; xdotool keyup r; xdotool key F5; sleep 0.3; xdotool key F5; sleep 3; foto "${N}b"; esperar "NADA" 7; xdotool keydown r; for z in a b c d e f g h i j k l m n; do foto "${N}_t$z"; sleep 0.3; done; xdotool keyup r
   elif [ $n -eq 758 ]; then
