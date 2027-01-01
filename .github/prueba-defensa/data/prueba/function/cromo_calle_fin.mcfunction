@@ -3,6 +3,12 @@ execute unless block -15 -54 9 voltaje:neon_magenta[encendido=true] run say FALL
 execute if entity @e[type=voltaje_cromo:cirujano] run say OK y el cirujano sigue en su sitio
 execute unless entity @e[type=voltaje_cromo:cirujano] run say FALLO y el cirujano sigue en su sitio
 execute as @e[type=item,x=-22,y=-62,z=-10,dx=110,dy=26,dz=52] run say se ha caido
+# las semillas de la hierba no cuentan
+kill @e[type=item,nbt={Item:{id:"minecraft:wheat_seeds"}}]
+kill @e[type=item,nbt={Item:{id:"voltaje_cocina:semillas_tomate"}}]
+kill @e[type=item,nbt={Item:{id:"voltaje_cocina:semillas_lechuga"}}]
+kill @e[type=item,nbt={Item:{id:"voltaje_cocina:cebolla"}}]
+kill @e[type=item,nbt={Item:{id:"voltaje_cocina:arroz"}}]
 execute unless entity @e[type=item,x=-22,y=-62,z=-10,dx=110,dy=26,dz=52] run say OK no se cae nada al poner los edificios
 execute if entity @e[type=item,x=-22,y=-62,z=-10,dx=110,dy=26,dz=52] run say FALLO no se cae nada al poner los edificios: @e[type=item]
 kill @e[tag=!luna,type=!voltaje_espacio:cohete_carga,type=!voltaje_espacio:colono_venus,type=!voltaje_espacio:gondola,type=!player]

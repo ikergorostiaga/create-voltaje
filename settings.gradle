@@ -35,3 +35,6 @@ include 'feria'
 
 // El noveno mod: Voltaje: Cocina (necesita Voltaje, pero no los otros siete)
 include 'cocina'
+
+// El décimo mod: Voltaje: Héroe (necesita Voltaje, pero no los otros ocho)
+include 'heroe'

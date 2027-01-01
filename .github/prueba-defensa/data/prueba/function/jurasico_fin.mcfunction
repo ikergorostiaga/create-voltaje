@@ -1,4 +1,10 @@
 execute as @e[type=item,x=-22,y=-62,z=-10,dx=94,dy=24,dz=56] run say se ha caido
+# las semillas de la hierba no cuentan
+kill @e[type=item,nbt={Item:{id:"minecraft:wheat_seeds"}}]
+kill @e[type=item,nbt={Item:{id:"voltaje_cocina:semillas_tomate"}}]
+kill @e[type=item,nbt={Item:{id:"voltaje_cocina:semillas_lechuga"}}]
+kill @e[type=item,nbt={Item:{id:"voltaje_cocina:cebolla"}}]
+kill @e[type=item,nbt={Item:{id:"voltaje_cocina:arroz"}}]
 execute unless entity @e[type=item,x=-22,y=-62,z=-10,dx=94,dy=24,dz=56] run say OK no se cae nada al poner el parque
 execute if entity @e[type=item,x=-22,y=-62,z=-10,dx=94,dy=24,dz=56] run say FALLO no se cae nada al poner el parque: @e[type=item]
 execute if block 0 -58 44 voltaje_jurasico:hoja_puerta run say OK la puerta del parque se monta sola
