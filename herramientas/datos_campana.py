@@ -777,7 +777,7 @@ capitulo('voltaje_cocina', 'cocina', 43, '¡Oído, cocina!', 'g.gorro_chef', 'FF
 
 capitulo('voltaje_heroe', 'heroe', 44, 'El traje', 'h.nucleo_arco', 'E0403A',
          'Móntate tu propio garaje, hazte cuatro trajes que vuelan y disparan, y acude cuando suene la sirena.', [
-    m('garaje', 'El garaje', 'h.plataforma_montaje', 0, 0, [], [('h.plataforma_montaje', 1), ('h.traje_chatarra', 1)], [('v.lingote_acero', 16), ('v.cable_cobre', 16)], 100,
+    m('garaje', 'El garaje', 'h.plataforma_montaje', 0, 0, [], [('h.plataforma_montaje', 1), ('h.traje_chatarra', 1)], [('v.lingote_acero', 16), ('v.cable', 16)], 100,
       'Haz clic en la plataforma con el traje en la mano para guardarlo, y dale energía para que lo cargue.', True),
     m('puesto', 'Cada pieza en su sitio', 'h.traje_chatarra', 1.5, 0, 'garaje', [('logro', 'h.plataforma', 'Que la plataforma te ponga un traje'), ('logro', 'h.traje_chatarra', 'Ponte el Traje de chatarra')], [('m.iron_ingot', 16), ('m.copper_ingot', 16)], 150,
       'Con la mano vacía se abre la pantalla: pulsa Ponérmelo. Dos veces la barra espaciadora para volar, y el botón derecho para el lanzallamas. No ocupa los huecos de la armadura.', True),

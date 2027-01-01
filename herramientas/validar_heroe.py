@@ -207,6 +207,16 @@ for sid in re.findall(r'scene\.title\("([a-z0-9_]+)"', todo):
     if f'{MOD}.ponder.{sid}.header' not in lang['en_us.json']:
         err(f'falta la traducción de la escena {sid}')
 
+# los objetos que piden y dan las misiones, de este mod y de los otros de la casa
+CARPETAS = {'voltaje': '.', 'voltaje_heroe': 'heroe', 'voltaje_defensa': 'defensa', 'voltaje_espacio': 'espacio', 'voltaje_cromo': 'cromo'}
+raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+mision = open(os.path.join(raiz, 'heroe/src/main/resources/data/voltaje_heroe/campana/heroe.json'), encoding='utf-8').read()
+for m, n in set(re.findall(r'"id": "([a-z_]+):([a-z0-9_]+)"', mision)):
+    if m in CARPETAS:
+        base = os.path.join(raiz, CARPETAS[m], 'src/main/resources/assets', m)
+        if not any(os.path.exists(os.path.join(base, d, n + '.json')) for d in ('models/item', 'blockstates')):
+            err(f'las misiones nombran {m}:{n}, que no existe')
+
 for e in errores:
     print('ERROR', e)
 print(f'{len(errores)} errores; {len(bloques)} bloques, {len(objetos)} objetos, {len(sonidos)} sonidos, {len(vistos)} modelos')
