@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PEP",
+    "PNP",
+    "MPM"
+  ],
+  "key": {
+    "P": {
+      "item": "voltaje_heroe:placa_blindada"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "N": {
+      "item": "voltaje_heroe:nucleo_arco"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    }
+  },
+  "result": {
+    "id": "voltaje_heroe:traje_sombra",
+    "count": 1
+  }
+}

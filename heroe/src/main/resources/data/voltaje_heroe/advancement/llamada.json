@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:heroe",
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:brazalete"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.llamada.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.llamada.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

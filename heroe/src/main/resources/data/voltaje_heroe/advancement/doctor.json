@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:fama_vecino",
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:nucleo_inestable"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.doctor.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.doctor.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

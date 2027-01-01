@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "voltaje_heroe:blocks/vitrina_traje",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "voltaje_heroe:vitrina_traje"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "voltaje_heroe:vitrina_traje",
+          "properties": {
+            "half": "lower"
+          }
+        }
+      ]
+    }
+  ]
+}

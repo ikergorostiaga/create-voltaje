@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:root",
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:plataforma_montaje"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.plataforma.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.plataforma.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

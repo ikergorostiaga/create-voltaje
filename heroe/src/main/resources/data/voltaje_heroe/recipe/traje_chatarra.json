@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "IXI",
+    "CMC",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "M": {
+      "item": "voltaje:motor_electrico"
+    }
+  },
+  "result": {
+    "id": "voltaje_heroe:traje_chatarra",
+    "count": 1
+  }
+}

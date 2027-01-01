@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "activa=false,facing=south,half=lower": {
+      "model": "voltaje_heroe:block/vitrina_traje"
+    },
+    "activa=false,facing=west,half=lower": {
+      "model": "voltaje_heroe:block/vitrina_traje",
+      "y": 90
+    },
+    "activa=false,facing=north,half=lower": {
+      "model": "voltaje_heroe:block/vitrina_traje",
+      "y": 180
+    },
+    "activa=false,facing=east,half=lower": {
+      "model": "voltaje_heroe:block/vitrina_traje",
+      "y": 270
+    },
+    "activa=false,facing=south,half=upper": {
+      "model": "voltaje_heroe:block/vitrina_traje_alta"
+    },
+    "activa=false,facing=west,half=upper": {
+      "model": "voltaje_heroe:block/vitrina_traje_alta",
+      "y": 90
+    },
+    "activa=false,facing=north,half=upper": {
+      "model": "voltaje_heroe:block/vitrina_traje_alta",
+      "y": 180
+    },
+    "activa=false,facing=east,half=upper": {
+      "model": "voltaje_heroe:block/vitrina_traje_alta",
+      "y": 270
+    },
+    "activa=true,facing=south,half=lower": {
+      "model": "voltaje_heroe:block/vitrina_traje_activa"
+    },
+    "activa=true,facing=west,half=lower": {
+      "model": "voltaje_heroe:block/vitrina_traje_activa",
+      "y": 90
+    },
+    "activa=true,facing=north,half=lower": {
+      "model": "voltaje_heroe:block/vitrina_traje_activa",
+      "y": 180
+    },
+    "activa=true,facing=east,half=lower": {
+      "model": "voltaje_heroe:block/vitrina_traje_activa",
+      "y": 270
+    },
+    "activa=true,facing=south,half=upper": {
+      "model": "voltaje_heroe:block/vitrina_traje_alta_activa"
+    },
+    "activa=true,facing=west,half=upper": {
+      "model": "voltaje_heroe:block/vitrina_traje_alta_activa",
+      "y": 90
+    },
+    "activa=true,facing=north,half=upper": {
+      "model": "voltaje_heroe:block/vitrina_traje_alta_activa",
+      "y": 180
+    },
+    "activa=true,facing=east,half=upper": {
+      "model": "voltaje_heroe:block/vitrina_traje_alta_activa",
+      "y": 270
+    }
+  }
+}

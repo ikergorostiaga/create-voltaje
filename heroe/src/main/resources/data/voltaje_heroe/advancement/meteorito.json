@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:emergencia",
+  "display": {
+    "icon": {
+      "id": "minecraft:magma_block"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.meteorito.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.meteorito.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

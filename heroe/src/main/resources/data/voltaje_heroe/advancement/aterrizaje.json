@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:heroe",
+  "display": {
+    "icon": {
+      "id": "minecraft:cracked_stone_bricks"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.aterrizaje.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.aterrizaje.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:nucleo_arco"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.root.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "voltaje_heroe:textures/block/he_rojop.png"
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

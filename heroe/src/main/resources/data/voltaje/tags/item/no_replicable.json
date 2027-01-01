@@ -1,0 +1,9 @@
+{
+  "values": [
+    "voltaje_heroe:traje_chatarra",
+    "voltaje_heroe:traje_clasico",
+    "voltaje_heroe:traje_sombra",
+    "voltaje_heroe:traje_coloso",
+    "voltaje_heroe:nucleo_inestable"
+  ]
+}

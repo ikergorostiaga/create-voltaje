@@ -57,7 +57,7 @@ public class CentralRenderer extends SafeBlockEntityRenderer<CentralBlockEntity>
             // la pantalla va inclinada, como un atril
             ms.pushPose();
             ms.translate(0, 0.86, 0.17);
-            ms.mulPose(Axis.XP.rotationDegrees(-38));
+            ms.mulPose(Axis.XP.rotationDegrees(-45));
             ms.translate(0, 0, 0.012);
             Matrix4f m = ms.last().pose();
             int a = (int) (255 * f) << 24, verde = alarma ? 0xFF5A4A : 0x4AE8A0;

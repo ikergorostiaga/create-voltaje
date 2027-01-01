@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:emergencia",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.fama_vecino.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.fama_vecino.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

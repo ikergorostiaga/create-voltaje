@@ -1,0 +1,481 @@
+{
+ "orden": 44,
+ "titulo": "El traje",
+ "texto": "Móntate tu propio garaje, hazte cuatro trajes que vuelan y disparan, y acude cuando suene la sirena.",
+ "icono": "voltaje_heroe:nucleo_arco",
+ "color": "E0403A",
+ "misiones": [
+  {
+   "id": "garaje",
+   "titulo": "El garaje",
+   "texto": "Haz clic en la plataforma con el traje en la mano para guardarlo, y dale energía para que lo cargue.",
+   "icono": "voltaje_heroe:plataforma_montaje",
+   "x": 0,
+   "y": 0,
+   "requiere": [],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:plataforma_montaje",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:traje_chatarra",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:plataforma",
+     "texto": "Guarda un traje en la plataforma"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 16
+    },
+    {
+     "id": "voltaje:cable_cobre",
+     "cantidad": 16
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "puesto",
+   "titulo": "Cada pieza en su sitio",
+   "texto": "Con la mano vacía se abre la pantalla: pulsa Ponérmelo. Dos veces la barra espaciadora para volar, y el botón derecho para el lanzallamas. No ocupa los huecos de la armadura.",
+   "icono": "voltaje_heroe:traje_chatarra",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "garaje"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:traje_chatarra",
+     "texto": "Ponte el Traje de chatarra"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:iron_ingot",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:copper_ingot",
+     "cantidad": 16
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "llamada",
+   "titulo": "Ven aquí, guapo",
+   "texto": "Lleva el Brazalete encima y pulsa la Y: las piezas salen volando de la plataforma. La misma tecla te lo quita, y vuelve él solo.",
+   "icono": "voltaje_heroe:brazalete",
+   "x": 1.5,
+   "y": -1.5,
+   "requiere": [
+    "puesto"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:brazalete",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:llamada",
+     "texto": "Llama al traje desde lejos"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:ender_pearl",
+     "cantidad": 8
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "aterrizaje",
+   "titulo": "Malo para las rodillas",
+   "texto": "Sube muy alto, deja de volar y cae. El traje amortigua el golpe y los de abajo salen despedidos.",
+   "icono": "minecraft:cracked_stone_bricks",
+   "x": 3,
+   "y": -1.5,
+   "requiere": [
+    "puesto"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:aterrizaje",
+     "texto": "Haz un aterrizaje de héroe"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 12
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "relampago",
+   "titulo": "Visto y no visto",
+   "texto": "Rápido, duro y con rayos en las dos manos: un toque para uno rápido, y mantenlo pulsado para uno cargado que estalla.",
+   "icono": "voltaje_heroe:traje_clasico",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "puesto"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:nucleo_arco",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:placa_blindada",
+     "cantidad": 4
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:traje_clasico",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:rayo",
+     "texto": "Dispara un rayo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_heroe:placa_blindada",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:redstone",
+     "cantidad": 32
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "pintura",
+   "titulo": "Con mis colores",
+   "texto": "En la plataforma eliges los tres colores. Lo que guardes en la Vitrina se abre solo cuando te acercas, y también acude si lo llamas.",
+   "icono": "voltaje_heroe:vitrina_traje",
+   "x": 3,
+   "y": 1.5,
+   "requiere": [
+    "relampago"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:pintado",
+     "texto": "Pinta un traje"
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:vitrina_traje",
+     "cantidad": 1
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_heroe:estatua_heroe",
+     "cantidad": 1
+    }
+   ],
+   "xp": 150
+  },
+  {
+   "id": "modulos",
+   "titulo": "Extras de serie",
+   "texto": "Ponle el módulo en la pantalla de la plataforma. Mantén la U un segundo y aparta a los amigos de delante.",
+   "icono": "voltaje_heroe:modulo_unirrayo",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "relampago"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:modulo_unirrayo",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:unirrayo",
+     "texto": "Dispara el Unirrayo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_heroe:nucleo_arco",
+     "cantidad": 1
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "sombra",
+   "titulo": "Nadie me ha visto",
+   "texto": "El Sombra ve a oscuras y, agachado, es invisible. Para romper la barrera del sonido, ponle el Módulo turbo y vuela a tope.",
+   "icono": "voltaje_heroe:traje_sombra",
+   "x": 4.5,
+   "y": -1.5,
+   "requiere": [
+    "relampago"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:traje_sombra",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:sonido",
+     "texto": "Rompe la barrera del sonido"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_heroe:placa_blindada",
+     "cantidad": 6
+    }
+   ],
+   "xp": 500
+  },
+  {
+   "id": "centinela",
+   "titulo": "Tú solo puedes",
+   "texto": "Con la O sales del traje y lucha él solo. Con la I salen seis micromisiles de los hombros.",
+   "icono": "voltaje_heroe:modulo_centinela",
+   "x": 6,
+   "y": -1.5,
+   "requiere": [
+    "modulos"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:modulo_centinela",
+     "cantidad": 1
+    },
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:modulo_misiles",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:centinela",
+     "texto": "Deja el traje de centinela"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:misiles",
+     "texto": "Lanza los Micromisiles"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_heroe:modulo_reparacion",
+     "cantidad": 1
+    }
+   ],
+   "xp": 500
+  },
+  {
+   "id": "central",
+   "titulo": "Alguien tenía que hacerlo",
+   "texto": "Enciéndela y espera a la sirena. El casco te marca dónde es y cuánto tiempo queda. Apagada, no pasa nada.",
+   "icono": "voltaje_heroe:central_emergencias",
+   "x": 4.5,
+   "y": 1.5,
+   "requiere": [
+    "relampago"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:central_emergencias",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:emergencia",
+     "texto": "Resuelve una emergencia"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 16
+    }
+   ],
+   "xp": 400,
+   "grande": true
+  },
+  {
+   "id": "surtido",
+   "titulo": "De todo un poco",
+   "texto": "Al meteorito, a rayos antes de que caiga. Al avión, ponte debajo del morro y empuja. A los ladrones, sin miramientos.",
+   "icono": "minecraft:magma_block",
+   "x": 6,
+   "y": 1.5,
+   "requiere": [
+    "central"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:meteorito",
+     "texto": "Destruye un meteorito"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:avion",
+     "texto": "Salva un avión"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:atraco",
+     "texto": "Para un atraco"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_heroe:placa_blindada",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 4
+    }
+   ],
+   "xp": 700
+  },
+  {
+   "id": "doctor",
+   "titulo": "Se te han cruzado los cables",
+   "texto": "Con 40 de fama puedes retarlo desde la pantalla de la Central. Tiene tres fases, y en la última no para quieto.",
+   "icono": "voltaje_heroe:nucleo_inestable",
+   "x": 7.5,
+   "y": 1.5,
+   "requiere": [
+    "surtido"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:fama_vecino",
+     "texto": "Consigue 25 de fama"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:doctor",
+     "texto": "Vence al Doctor Cortocircuito"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_heroe:nucleo_inestable",
+     "cantidad": 2
+    }
+   ],
+   "xp": 1000,
+   "grande": true
+  },
+  {
+   "id": "coloso",
+   "titulo": "Talla XXL",
+   "texto": "Tres bloques y pico de traje. Sus puñetazos mandan a cualquiera a volar y rompen la piedra.",
+   "icono": "voltaje_heroe:traje_coloso",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "doctor",
+    "modulos"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_heroe:traje_coloso",
+     "cantidad": 1
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:traje_coloso",
+     "texto": "Ponte el Traje Coloso"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_heroe:modulo_escudo",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    }
+   ],
+   "xp": 1200,
+   "grande": true
+  },
+  {
+   "id": "leyenda",
+   "titulo": "No todos llevan capa",
+   "texto": "Cuanta más fama, más emergencias te confían. Ya puedes dejar hueco para tu estatua en la plaza.",
+   "icono": "voltaje_heroe:estatua_heroe",
+   "x": 9,
+   "y": 0,
+   "requiere": [
+    "coloso",
+    "centinela"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:a_tope",
+     "texto": "Llena de módulos un traje de cuatro huecos"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_heroe:fama_super",
+     "texto": "Llega a 300 de fama"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:nether_star",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:emerald_block",
+     "cantidad": 8
+    }
+   ],
+   "xp": 1500,
+   "grande": true
+  }
+ ]
+}

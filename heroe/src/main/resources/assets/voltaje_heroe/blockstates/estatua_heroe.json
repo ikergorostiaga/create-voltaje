@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "activa=false,facing=south": {
+      "model": "voltaje_heroe:block/estatua_heroe"
+    },
+    "activa=false,facing=west": {
+      "model": "voltaje_heroe:block/estatua_heroe",
+      "y": 90
+    },
+    "activa=false,facing=north": {
+      "model": "voltaje_heroe:block/estatua_heroe",
+      "y": 180
+    },
+    "activa=false,facing=east": {
+      "model": "voltaje_heroe:block/estatua_heroe",
+      "y": 270
+    },
+    "activa=true,facing=south": {
+      "model": "voltaje_heroe:block/estatua_heroe_activa"
+    },
+    "activa=true,facing=west": {
+      "model": "voltaje_heroe:block/estatua_heroe_activa",
+      "y": 90
+    },
+    "activa=true,facing=north": {
+      "model": "voltaje_heroe:block/estatua_heroe_activa",
+      "y": 180
+    },
+    "activa=true,facing=east": {
+      "model": "voltaje_heroe:block/estatua_heroe_activa",
+      "y": 270
+    }
+  }
+}

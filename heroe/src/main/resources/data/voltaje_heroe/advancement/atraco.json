@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:emergencia",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_block"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.atraco.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.atraco.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

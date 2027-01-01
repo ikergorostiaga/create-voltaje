@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:traje_chatarra",
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:traje_clasico"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.traje_clasico.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.traje_clasico.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

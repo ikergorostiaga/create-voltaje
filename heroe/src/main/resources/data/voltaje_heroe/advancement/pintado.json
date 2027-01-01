@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:plataforma",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_dye"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.pintado.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.pintado.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

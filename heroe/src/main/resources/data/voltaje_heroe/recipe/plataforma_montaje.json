@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MXM",
+    "AGA",
+    "AAA"
+  ],
+  "key": {
+    "M": {
+      "item": "voltaje:motor_electrico"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "G": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "voltaje_heroe:plataforma_montaje",
+    "count": 1
+  }
+}

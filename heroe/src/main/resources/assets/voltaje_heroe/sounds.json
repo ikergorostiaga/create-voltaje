@@ -1,0 +1,290 @@
+{
+  "pieza": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:pieza_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_heroe:pieza_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_heroe:pieza_2",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_heroe:pieza_3",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.pieza"
+  },
+  "rayo": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:rayo_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "voltaje_heroe:rayo_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "voltaje_heroe:rayo_2",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.rayo"
+  },
+  "misil": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:misil_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "voltaje_heroe:misil_1",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.misil"
+  },
+  "golpe": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:golpe_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_heroe:golpe_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_heroe:golpe_2",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.golpe"
+  },
+  "brazo": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:brazo_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_heroe:brazo_1",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.brazo"
+  },
+  "maleta": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:maleta",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.maleta"
+  },
+  "listo": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:listo",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.listo"
+  },
+  "quitar": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:quitar",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.quitar"
+  },
+  "llamada": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:llamada",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.llamada"
+  },
+  "propulsor": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:propulsor",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.propulsor"
+  },
+  "despegue": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:despegue",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.despegue"
+  },
+  "boom": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:boom",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.boom"
+  },
+  "aterrizaje": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:aterrizaje",
+        "attenuation_distance": 40
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.aterrizaje"
+  },
+  "carga": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:carga",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.carga"
+  },
+  "rayo_fuerte": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:rayo_fuerte",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.rayo_fuerte"
+  },
+  "llama": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:llama",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.llama"
+  },
+  "unirrayo_carga": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:unirrayo_carga",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.unirrayo_carga"
+  },
+  "unirrayo": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:unirrayo",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.unirrayo"
+  },
+  "estalla": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:estalla",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.estalla"
+  },
+  "escudo": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:escudo",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.escudo"
+  },
+  "aviso": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:aviso",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.aviso"
+  },
+  "visera": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:visera",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.visera"
+  },
+  "roto": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:roto",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.roto"
+  },
+  "alarma": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:alarma",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.alarma"
+  },
+  "meteorito": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:meteorito",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.meteorito"
+  },
+  "avion": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:avion",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.avion"
+  },
+  "villano": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:villano",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.villano"
+  },
+  "fama": {
+    "sounds": [
+      {
+        "name": "voltaje_heroe:fama",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_heroe.fama"
+  }
+}

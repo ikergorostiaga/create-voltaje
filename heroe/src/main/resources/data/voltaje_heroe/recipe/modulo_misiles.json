@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OXO",
+    "AQA",
+    "OAO"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:gold_nugget"
+    },
+    "X": {
+      "item": "voltaje:circuito"
+    },
+    "A": {
+      "item": "voltaje:lingote_acero"
+    },
+    "Q": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "result": {
+    "id": "voltaje_heroe:modulo_misiles",
+    "count": 1
+  }
+}

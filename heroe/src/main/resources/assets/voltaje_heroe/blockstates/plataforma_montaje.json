@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "activa=false,facing=south": {
+      "model": "voltaje_heroe:block/plataforma_montaje"
+    },
+    "activa=false,facing=west": {
+      "model": "voltaje_heroe:block/plataforma_montaje",
+      "y": 90
+    },
+    "activa=false,facing=north": {
+      "model": "voltaje_heroe:block/plataforma_montaje",
+      "y": 180
+    },
+    "activa=false,facing=east": {
+      "model": "voltaje_heroe:block/plataforma_montaje",
+      "y": 270
+    },
+    "activa=true,facing=south": {
+      "model": "voltaje_heroe:block/plataforma_montaje_activa"
+    },
+    "activa=true,facing=west": {
+      "model": "voltaje_heroe:block/plataforma_montaje_activa",
+      "y": 90
+    },
+    "activa=true,facing=north": {
+      "model": "voltaje_heroe:block/plataforma_montaje_activa",
+      "y": 180
+    },
+    "activa=true,facing=east": {
+      "model": "voltaje_heroe:block/plataforma_montaje_activa",
+      "y": 270
+    }
+  }
+}

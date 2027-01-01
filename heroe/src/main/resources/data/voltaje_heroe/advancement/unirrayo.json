@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:modulos",
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:modulo_unirrayo"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.unirrayo.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.unirrayo.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

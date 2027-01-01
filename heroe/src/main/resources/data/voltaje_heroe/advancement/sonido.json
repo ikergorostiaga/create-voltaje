@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:heroe",
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:modulo_turbo"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.sonido.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.sonido.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

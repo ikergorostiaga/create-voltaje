@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:fama_vecino",
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:estatua_heroe"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.fama_heroe.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.fama_heroe.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

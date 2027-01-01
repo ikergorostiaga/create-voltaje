@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:traje_clasico",
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:traje_sombra"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.traje_sombra.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.traje_sombra.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

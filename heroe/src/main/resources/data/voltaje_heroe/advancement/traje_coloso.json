@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_heroe:traje_clasico",
+  "display": {
+    "icon": {
+      "id": "voltaje_heroe:traje_coloso"
+    },
+    "title": {
+      "translate": "advancements.voltaje_heroe.traje_coloso.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_heroe.traje_coloso.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}
