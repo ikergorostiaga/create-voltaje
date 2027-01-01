@@ -56,7 +56,7 @@ public class ReinaEntity extends PathfinderMob implements Enemy {
     private final ServerBossEvent barra = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
     private final List<Brote> brotes = new ArrayList<>();
     private BlockPos casa = BlockPos.ZERO;
-    private int espera = 40, sola = 0, antes = NADA;
+    private int espera = 40, sola = 0, parada = 0, antes = NADA;
     private boolean vuela = false;
     /** Los ticks que lleva de este ataque, y lo que ha andado (para las patas). */
     public int ticks = 0;
@@ -168,6 +168,15 @@ public class ReinaEntity extends PathfinderMob implements Enemy {
         double d = distanceTo(t) - t.getBbWidth() / 2;
         if (d > 3)
             getNavigation().moveTo(t, fase() == 3 ? 1.35 : 1.1);
+        // si no encuentra por dónde ir (es muy ancha para bajar escalones sueltos), salta
+        parada = d > 4 && getNavigation().isDone() ? parada + 1 : 0;
+        if (parada > 30) {
+            parada = 0;
+            antes = SALTO;
+            mirar(t);
+            atacar(SALTO);
+            return;
+        }
         if (--espera > 0)
             return;
         elegir(l, t, d);

@@ -204,8 +204,13 @@ final class PruebaColmena {
                             x.setTarget(malo);
             }
             case 1200 -> cazadoresMueren(l);
-            case 1205 -> colmena(l);
-            case 1290 -> reinaSale(l);
+            case 1202 -> {
+                // como si la hubiera encontrado desde el nido: se hace sola al acercarse
+                Colmena.apuntar(l, OTRA);
+                c.colmena = OTRA;
+            }
+            case 1225 -> colmena(l);
+            case 1300 -> reinaSale(l);
             case 1480 -> reinaPelea(l);
             case 1500 -> reinaMuere(l);
             case 1525 -> titan(l);
@@ -357,7 +362,7 @@ final class PruebaColmena {
     }
 
     private static void colmena(ServerLevel l) {
-        corazon = Colmena.plantar(l, OTRA);
+        corazon = c.colmena;
         int costra = 0, vena = 0, cofres = 0;
         for (BlockPos q : BlockPos.betweenClosed(corazon.offset(-18, -6, -18), corazon.offset(18, 20, 18))) {
             var st = l.getBlockState(q);
@@ -396,6 +401,7 @@ final class PruebaColmena {
         if (reina == null)
             return;
         decir(l, malo.getHealth() < 900 - 15, "la reina ataca (" + malo.getHealth() + ")");
+        decir(l, reina.position().subtract(corazon.getBottomCenter()).horizontalDistance() > 1.5, "y se baja de su trono (" + reina.position().subtract(corazon.getBottomCenter()) + ")");
         reina.invulnerableTime = 0;
         reina.setHealth(reina.getMaxHealth() * 0.5f);
         float v = reina.getHealth();

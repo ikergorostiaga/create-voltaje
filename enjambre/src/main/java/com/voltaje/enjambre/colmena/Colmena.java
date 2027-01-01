@@ -148,6 +148,13 @@ public final class Colmena {
         return q;
     }
 
+    /** Una que se hará cuando alguien se acerque, como las que se encuentran desde el nido. */
+    public static void apuntar(ServerLevel l, BlockPos en) {
+        Datos d = Datos.de(l);
+        d.todas.add(new Datos.Una(en, SIN_HACER));
+        d.setDirty();
+    }
+
     public static boolean viva(ServerLevel l, BlockPos q) {
         Datos.Una u = Datos.de(l).en(q, 3);
         return u != null && u.como == VIVA;
@@ -260,11 +267,11 @@ public final class Colmena {
                             poner(l, BlockPos.containing(cx + ex, base + k, cz + ez), ex == 0 && ez == 0 && k % 3 == 1 && k > 1 || k == alto ? vena : costra);
             }
         }
-        // las costillas: tres arcos que se cruzan por encima del corazón
+        // las costillas: tres arcos que se cruzan por encima del corazón, altos para que la reina quepa de pie en su trono y pueda saltar
         for (int i = 0; i < 3; i++) {
             double a = Math.PI * i / 3 + 0.3;
             for (int k = 0; k <= 60; k++) {
-                double b = Math.PI * k / 60, x = Math.cos(a) * Math.cos(b) * 8.4, z = Math.sin(a) * Math.cos(b) * 8.4, y = Math.sin(b) * 8.6 - 0.5;
+                double b = Math.PI * k / 60, x = Math.cos(a) * Math.cos(b) * 8.4, z = Math.sin(a) * Math.cos(b) * 8.4, y = Math.sin(b) * 13.4 - 0.5;
                 BlockPos q = BlockPos.containing(o.getX() + 0.5 + x, piso + y, o.getZ() + 0.5 + z);
                 poner(l, q, k % 8 == 4 ? vena : costra);
                 // gordas, para que no queden bloques sueltos en el aire

@@ -113,6 +113,8 @@ public class CorazonBlockEntity extends SmartBlockEntity implements BloqueConBE.
         r.moveTo(worldPosition.getX() + 0.5, worldPosition.getY() + 1.1, worldPosition.getZ() + 0.5, l.random.nextFloat() * 360, 0);
         r.casa(worldPosition);
         r.setTarget(Colmena.cerca(l, worldPosition, 40));
+        // baja del trono de un salto
+        r.atacar(ReinaEntity.SALTO);
         l.addFreshEntity(r);
         reina = r.getUUID();
         l.playSound(null, worldPosition, EnjambreRegistro.SON_REINA.get(), SoundSource.HOSTILE, 3, 1);
