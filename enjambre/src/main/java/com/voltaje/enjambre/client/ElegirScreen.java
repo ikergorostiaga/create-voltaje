@@ -77,7 +77,7 @@ public class ElegirScreen extends Screen {
     }
 
     private void lado(GuiGraphics g, int x, int mx, int my, float pt, String cual, int color, LivingEntity e, float k, float giro) {
-        int pie = height - 92, talla = Math.round(Math.min(58, (height - 130) / 2f) * (0.92f + 0.12f * k));
+        int pie = height - 92, talla = Math.round(Math.min(96, (height - 150) / 2f) * (0.92f + 0.12f * k));
         g.fill(x - 34, pie + 1, x + 34, pie + 3, (int) (60 + 150 * k) << 24 | color & 0xFFFFFF);
         if (e != null) {
             float yb = e.yBodyRot, yr = e.getYRot(), xr = e.getXRot(), yh = e.yHeadRot, yo = e.yHeadRotO, ybo = e.yBodyRotO;

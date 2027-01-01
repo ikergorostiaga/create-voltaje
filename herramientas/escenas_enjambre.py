@@ -48,7 +48,8 @@ DIA, TARDE, NOCHE = 'time set 4000', 'time set 12700', 'time set 15000'
 bicho = lambda t, x, z, nbt=',NoAI:1b,Rotation:[180f,0f]': f'summon {t} {x} {Y} {z} {{Tags:["bicho"]{nbt}}}'
 ALIEN = [N('survival'), SER('nuevo'), SER('alien ya')]
 # --- elegir al empezar, caer en la cápsula y formarse
-esc(755, 0, [N('survival'), TARDE, f'tp @a 0.5 {Y} 0.5 0 0', SER('nuevo'), 'gamerule voltajeEnjambreElegir true'], [], 3, 60)
+# (la pantalla para el mundo, así que se pregunta después de avisar de la escena)
+esc(755, 0, [N('survival'), TARDE, f'tp @a 0.5 {Y} 0.5 0 0'], [SER('nuevo'), 'gamerule voltajeEnjambreElegir true'], 1, 60)
 # --- el cuerpo: de delante, de lado y andando; con materias, grande y pequeño
 esc(756, 757, [*ALIEN, DIA, f'tp @a 0.5 {Y} 12.5 0 6', MASA(90)], pasos(756, (9, MAT('todas'), HAB('densidad', 3), MASA(300)), (15, HAB('densidad', 5), HAB('filo', 2), HAB('pinchos', 1), MASA(500), ORDEN(3, 2)), (21, MASA(12)), (27, MASA(200), ORDEN(3, 3), ORDEN(4, 1)), (33, NOCHE, ORDEN(3, 0), ORDEN(4, 0))), 4, 42)
 # --- absorber: por dentro y por fuera; el modo de tres por tres
