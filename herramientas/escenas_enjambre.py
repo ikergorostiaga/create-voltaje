@@ -79,6 +79,26 @@ esc(765, 766, [*ALIEN, DIA, f'tp @a 0.5 {Y} 12.5 0 6', HAB('todas', 9), MASA(400
 esc(766, 0, [*ALIEN, TARDE, f'tp @a 78.5 {Y} 16.5 0 4', HAB('todas', 9), MASA(400), CRI('blaze'), *FILA], pasos(766, (9, 'kill @e[tag=bicho]', f'tp @a 41.5 {Y} 23 0 12', CRI('spider')), (17, f'tp @a 78.5 {Y} 16.5 0 8', CRI('creeper'), *[bicho('husk', 78.5 + a, 16.5 + b) for a, b in ((2.5, 1), (-2.4, 1.6), (0.2, 3.3))])), 4, 30)
 # --- la nube, y el cuerpo que se rehace
 esc(767, 0, [*ALIEN, TARDE, f'tp @a 78.5 {Y} 16.5 0 4', HAB('todas', 9), MASA(200), ORDEN(6, 3), *[bicho('husk', 78.5 + a, z) for a, z in ((0, 26), (4, 28), (-4, 29))]], pasos(767, (14, 'kill @e[tag=bicho]', f'tp @a 78.5 {Y} 16.5 0 10', MASA(150), O('reserva @s 120'), bicho('husk', 80.3, 17.5)), (17, 'damage @a[limit=1] 400 generic'), (30, 'time set 4000')), 4, 40)
+# --- las crías: salen, su pantalla, luchan, minan y recogen
+esc(769, 770, [*ALIEN, DIA, f'tp @a 41.5 {Y} 22.5 0 14', HAB('todas', 9), MASA(400), *[f'setblock {x} {Y} 26 {b}' for x, b in ((39, 'iron_ore'), (38, 'iron_ore'), (38, 'gold_ore'))]],
+    pasos(769, (19, *[bicho('husk', 41.5 + a, 22.5 + b, ',Rotation:[180f,0f]') for a, b in ((-3, 2), (2.6, 1.6))], ORDEN(14, 1)), (26, 'kill @e[tag=bicho]', f'setblock 39 {Y} 25 iron_ore', f'setblock 40 {Y} 25 gold_ore', f'setblock 44 {Y} 25 iron_ore', ORDEN(14, 2)), (35, *[f'summon item {41.5 + a} {Y} {22.5 + b} {{Item:{{id:"minecraft:{q}",count:1}}}}' for a, b, q in ((-2, 1.6, 'diamond'), (1.8, 1.2, 'emerald'), (0.2, 2.4, 'apple'))], ORDEN(14, 3))), 4, 46)
+# --- el nido: los tres tamaños, su pantalla, crecer y defenderse
+NID = lambda x, n, m: f'setblock {x} {Y} 28 {H}nido{{Nivel:{n},Masa:{m}f,Energia:190000}}'
+esc(770, 0, [*ALIEN, DIA, NID(70, 1, 190), NID(78, 2, 300), NID(87, 3, 760), f'tp @a 78.5 {Y} 18 0 2', HAB('todas', 9), MAT('todas', 90), MASA(300), *mano('air', 'air', 'raw_iron', 'raw_gold')],
+    pasos(770, (8, NOCHE), (12, DIA, f'tp @a 70.5 {Y} 25.2 0 22'), (29, MASA(60), f'tp @a 70.5 {Y} 24 0 6', bicho('husk', 72.5, 27)), (36, f'tp @a 87.5 {Y} 25 0 20')), 4, 56)
+# --- los cazadores: de cerca, y luego una patrulla de verdad
+CAZ = lambda t, x, z, g: f'summon {H}cazador {x} {Y} {z} {{Tags:["bicho"],NoAI:1b,PersistenceRequired:1b,Tipo:{t},Rotation:[{g}f,0f]}}'
+esc(771, 772, [*ALIEN, DIA, 'kill @e[type=voltaje_enjambre:cria]', f'tp @a 78.5 {Y} 16.5 0 4', HAB('todas', 9), MASA(400), O('atencion @s 64'), CAZ(0, 76.3, 20.5, 205), CAZ(1, 78.5, 20.2, 180), CAZ(2, 80.7, 20.5, 155)], pasos(771, (4, f'tp @a 82 {Y} 17.6 38 4'), (7, f'tp @a 78.5 {Y} 24 180 4')), 4, 11)
+esc(772, 0, [*ALIEN, TARDE, f'tp @a 78.5 {Y} 22 0 -28', HAB('todas', 9), HAB('conductor', 0), MASA(400)], pasos(772, (1, O('cazadores @s')), (6, MASA(400), f'tp @a 78.5 {Y} 22 0 2'), (9, MASA(400)), (12, MASA(400)), (15, MASA(400)), (18, MASA(400), PIEL(2)), (21, MASA(400)), (24, MASA(400))), 4, 30)
+# --- la otra colmena y su reina
+esc(773, 774, [N('spectator'), TARDE, 'kill @e[type=voltaje_enjambre:cazador]', f'voltaje_enjambre colmena 86 {Y} -26', f'tp @a 86.5 {Y + 15} 0.5 180 32'],
+    pasos(773, (5, f'tp @a 86.5 {Y + 2} -8 180 2'), (8, f'tp @a 80.5 {Y + 3} -19 220 2'), (11, N('creative'), f'tp @a 86.5 {Y} -17.5 180 -4'), (14, N('survival'), SER('alien ya'), HAB('todas', 9), MASA(500), f'tp @a 86.5 {Y} -20.5 180 -8'), (24, MASA(500)), (28, MASA(500)), (32, MASA(500)), (36, MASA(500)), (40, MASA(500))), 7, 46)
+esc(774, 0, [*ALIEN, DIA, 'kill @e[type=voltaje_enjambre:reina]', 'kill @e[type=voltaje_enjambre:rival]', f'tp @a 78.5 {Y} 16.5 0 -4', HAB('todas', 9), MASA(400), f'summon {H}reina 78.5 {Y} 23 {{Tags:["bicho"],NoAI:1b,Rotation:[180f,0f]}}', *[f'summon {H}rival {78.5 + a} {Y} 20.5 {{Tags:["bicho"],NoAI:1b,Rotation:[{180 + 12 * a}f,0f]}}' for a in (-3.4, 3.4)]],
+    pasos(774, *[(4 + i * 3, f'execute positioned 78.5 {Y} 23 run voltaje_enjambre reina {q}') for i, q in enumerate((1, 2, 3, 4, 5))]), 4, 26)
+# --- el titán
+esc(775, 0, [*ALIEN, DIA, O('sabe titan @s'), 'kill @e[type=voltaje_enjambre:cazador]', f'tp @a 78.5 {Y} 16.5 0 6', HAB('todas', 9), MASA(500), *FILA], pasos(775, (2, ORDEN(16)), (12, MASA(500), *FILA), (20, 'kill @e[tag=bicho]', MASA(500), *[bicho('husk', 78.5 + a, 16.5 + b) for a, b in ((4, 2), (-4, 3), (1, 5))]), (28, f'tp @a 0.5 {Y} 12.5 0 6', MASA(500)), (38, ORDEN(16))), 4, 46)
+esc(776, 777, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'semilla_nanites', H + 'nido', H + 'modulo_cazador', H + 'nucleo_reina', H + 'costra', H + 'vena')], [], 3, 170)
+esc(777, 0, [N('survival'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'semilla_nanites')], [], 3, 170)
 esc(764, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'semilla_nanites', H + 'nanites')], [], 3, 260)
 esc(768, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'semilla_nanites', H + 'nanites')], [], 3, 200)
 print(len(os.listdir(D)), 'funciones')

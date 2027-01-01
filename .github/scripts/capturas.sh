@@ -154,6 +154,12 @@ case $PARTE in
   enj_bichos) PRIMERA=765; LISTA="765 766" ;;
   enj_nube) PRIMERA=767; LISTA=767 ;;
   ponder_enjambre2) PRIMERA=768; LISTA=768 ;;
+  enj_crias) PRIMERA=769; LISTA="769 770" ;;
+  enj_caza) PRIMERA=771; LISTA="771 772" ;;
+  enj_colmena) PRIMERA=773; LISTA="773 774" ;;
+  enj_titan) PRIMERA=775; LISTA=775 ;;
+  ponder_enjambre3) PRIMERA=776; LISTA=776 ;;
+  ponder_enjambre4) PRIMERA=777; LISTA=777 ;;
   # el ciberespacio: el sillón y los objetos; un servidor por dentro; las escenas de Ponder; y una partida entera con un jugador de verdad
   ciber_sillon) PRIMERA=558; LISTA="$(seq 558 561)" ;;
   ciber_vistas) PRIMERA=562; LISTA="$(seq 562 571)" ;;
@@ -241,7 +247,7 @@ for n in $LISTA; do
   T=60; [ $n -eq 20 ] && T=240
   esperar "ESCENA $n\$" $T || break
   N=$(printf '%02d' $n)
-  case $n in 755|756|757|758|760|762|763|765|766|767|46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320|327|328|329|331|338|341|342|346|347|363|364|365|366|367|368|387|388|389|393|395|396|397|401|402|403|404|405|408|409|413|415|419|420|421|423|426|427|428|429|430|431|432|433|435|436|437|438|439|457|458|459|465|466|467|480|482|484|485|487|495|497|498) ;; *) sleep 3 ;; esac
+  case $n in 769|770|771|772|773|774|775|755|756|757|758|760|762|763|765|766|767|46|53|54|55|56|57|61|90|91|92|98|102|128|134|135|285|286|287|288|289|291|299|300|307|308|309|320|327|328|329|331|338|341|342|346|347|363|364|365|366|367|368|387|388|389|393|395|396|397|401|402|403|404|405|408|409|413|415|419|420|421|423|426|427|428|429|430|431|432|433|435|436|437|438|439|457|458|459|465|466|467|480|482|484|485|487|495|497|498) ;; *) sleep 3 ;; esac
   if [ $n -ge 512 ] && [ $n -le 533 ]; then
     foto "$N"; esperar "SEGUNDA $n\$" 40; foto "${N}b"
   elif [ $n -eq 535 ]; then
@@ -606,6 +612,28 @@ for n in $LISTA; do
     foto "$N"; xdotool key F5; sleep 0.6; xdotool click 3; for z in a b c d e f; do sleep 0.12; foto "${N}_1$z"; done; sleep 3.2; xdotool keydown w; for z in a b c d e f g h i; do sleep 0.3; foto "${N}_2$z"; done; xdotool keyup w; esperar "NADA" 7; foto "${N}b"; xdotool click 3; for z in a b c d e f g h i j k l; do sleep 0.14; foto "${N}_3$z"; done; sleep 2; foto "${N}c"
   elif [ $n -eq 767 ]; then
     foto "$N"; xdotool click 3; rafaga 24 0.2; xdotool key F5; esperar "NADA" 6; foto "${N}b"; rafaga2 48 0.16; sleep 2; foto "${N}c"
+  elif [ $n -eq 769 ]; then
+    # la rueda (las crías quedan justo abajo), su pantalla, hacer cinco y mandarlas
+    foto "$N"; xdotool keydown c; sleep 1.2; foto "${N}b"; xdotool mousemove 640 462; sleep 0.5; foto "${N}c"; xdotool keyup c; sleep 1; foto "${N}d"; for z in 1 2 3 4 5; do xdotool mousemove 386 336 click 1; sleep 0.5; xdotool mousemove 386 300; sleep 0.2; done; sleep 0.6; foto "${N}e"
+    xdotool mousemove 664 236; sleep 0.7; foto "${N}f"; cerrar; sleep 0.6; foto "${N}g"; xdotool key F5; sleep 0.4; foto "${N}h"; xdotool key F5; sleep 0.4; foto "${N}i"; xdotool key F5; esperar "NADA" 2; rafaga 34 0.7
+  elif [ $n -eq 770 ]; then
+    foto "$N"; sleep 3.5; foto "${N}b"; sleep 3; foto "${N}c"; sleep 3; foto "${N}d"; xdotool click 3; sleep 1.5; foto "${N}e"; xdotool mousemove 540 512 click 1; sleep 2.5; foto "${N}f"; sleep 3; xdotool mousemove 540 316 click 1; sleep 0.8; xdotool mousemove 876 530; sleep 0.6; foto "${N}g"; xdotool click 1; sleep 1; foto "${N}h"; sleep 2; foto "${N}i"; cerrar
+    esperar "NADA" 2; rafaga 8 1.2; esperar "NADA" 3; xdotool click 3; sleep 1.5; foto "${N}j"; xdotool mousemove 876 530 click 1; sleep 1.5; foto "${N}k"; cerrar; sleep 1; foto "${N}l"
+  elif [ $n -eq 771 ]; then
+    foto "$N"; sleep 4; foto "${N}b"; sleep 3; foto "${N}c"
+  elif [ $n -eq 772 ]; then
+    rafaga 16 0.35; xdotool key F5; rafaga2 40 0.35; xdotool key F5; sleep 0.2; xdotool key F5; sleep 0.4; foto "${N}b"; sleep 1; foto "${N}c"
+  elif [ $n -eq 773 ]; then
+    foto "$N"; sleep 4.5; foto "${N}b"; sleep 3; foto "${N}c"; sleep 3; foto "${N}d"; sleep 1; rafaga 16 0.5; rafaga2 40 0.45
+  elif [ $n -eq 774 ]; then
+    foto "$N"; sleep 2; rafaga 44 0.35
+  elif [ $n -eq 775 ]; then
+    xdotool key F5; rafaga 10 0.3; sleep 1; xdotool click 3; for z in a b c d e f g h; do sleep 0.12; foto "${N}_1$z"; done; xdotool keydown w; sleep 0.8; foto "${N}b"; xdotool keyup w; esperar "NADA" 3; xdotool key F5; sleep 0.2; xdotool key F5; sleep 0.5; foto "${N}c"; xdotool click 3; for z in a b c d e f g; do sleep 0.12; foto "${N}_2$z"; done
+    esperar "NADA" 4; xdotool key F5; xdotool keydown Shift_L; sleep 0.3; xdotool click 3; for z in a b c d e f g h; do sleep 0.12; foto "${N}_3$z"; done; xdotool keyup Shift_L; esperar "NADA" 4; xdotool key F5; sleep 0.8; foto "${N}d"; xdotool keydown w; sleep 0.9; foto "${N}e"; xdotool keyup w; xdotool click 1; sleep 0.15; foto "${N}f"; sleep 1; xdotool keydown c; sleep 1; foto "${N}g"; xdotool keyup c; sleep 0.4; rafaga2 14 0.5
+    xdotool key F5
+  elif [ $n -eq 776 ] || [ $n -eq 777 ]; then
+    inventario; for k in 0 1 2 3 4 5; do xdotool mousemove $((497 + k * 36)) 502; sleep 0.6; foto "${N}_$k"; done; xdotool mousemove 497 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w; for q in $(seq 1 $(((n - 776) * 2 + 5))); do xdotool key d; sleep 1.5; done
+    for t in $(seq -w 1 46); do sleep 1; foto "${N}_ponder1_$t"; done; xdotool key d; for t in $(seq -w 1 46); do sleep 1.1; foto "${N}_ponder2_$t"; done
   elif [ $n -eq 768 ]; then
     inventario; xdotool mousemove 497 502; sleep 1; xdotool keydown w; sleep 4; xdotool keyup w; for q in 1 2 3; do xdotool key d; sleep 1.5; done
     for t in $(seq -w 1 46); do sleep 1.2; foto "768_ponder3_$t"; done; xdotool key d; for t in $(seq -w 1 44); do sleep 0.9; foto "768_ponder4_$t"; done
