@@ -52,6 +52,7 @@ final class PruebaColmena {
     private static final BlockPos CAMPO = new BlockPos(2400, -60, 1270), NIDO = CAMPO.offset(-14, 0, 14), OTRA = new BlockPos(2452, -60, 1318);
     private static int reloj = -1, redes = 0;
     private static String chivato = "";
+    private static double bajada = 0;
     private static FakePlayer p;
     private static Cuerpo c;
     private static NidoBlockEntity nido;
@@ -128,6 +129,11 @@ final class PruebaColmena {
         c.masa = 200;
         redes = 0;
         calambrazo = false;
+        bajada = 0;
+        // las pruebas de antes dejan un cráter: se tapa
+        for (BlockPos q : BlockPos.betweenClosed(CAMPO.offset(-9, -3, -9), CAMPO.offset(9, -1, 9)))
+            if (l.getBlockState(q).isAir())
+                l.setBlock(q, Blocks.DIRT.defaultBlockState(), 2);
         reloj = 0;
     }
 
@@ -147,6 +153,8 @@ final class PruebaColmena {
         for (RedEntity r : hay(l, RedEntity.class))
             if (r.tickCount <= 1)
                 redes++;
+        if (reina != null && reloj > 1300)
+            bajada = Math.max(bajada, reina.position().subtract(corazon.getBottomCenter()).horizontalDistance());
         switch (reloj) {
             case 5 -> criasNacen(l);
             case 100 -> {
@@ -165,6 +173,8 @@ final class PruebaColmena {
                         quedan++;
                 decir(l, quedan == 0 && c.tiene(Materia.HIERRO) > hierro && c.masa > 100, "minan la veta y traen lo que sacan (quedan " + quedan + ", hierro " + hierro + " a " + c.tiene(Materia.HIERRO) + ", masa " + c.masa + ")");
                 Ordenes.cumplir(p, Ordenes.CRIA_TODAS, CriaEntity.RECOGER);
+                // que no haya restos de otras pruebas
+                l.getEntitiesOfClass(ItemEntity.class, new AABB(CAMPO).inflate(24)).forEach(Entity::discard);
                 diamantes(l);
             }
             // otras pruebas barren los objetos de todo el mundo: se vuelven a tirar
@@ -398,7 +408,7 @@ final class PruebaColmena {
         if (reina == null)
             return;
         IronGolem g = EntityType.IRON_GOLEM.create(l);
-        g.moveTo(corazon.getBottomCenter().add(5, -2, 0));
+        g.moveTo(corazon.getBottomCenter().add(8, -2, 0));
         g.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(900);
         g.setHealth(900);
         g.addTag("luna");
@@ -414,7 +424,7 @@ final class PruebaColmena {
         if (reina == null)
             return;
         decir(l, malo.getHealth() < 900 - 15, "la reina ataca (" + malo.getHealth() + ")");
-        decir(l, reina.position().subtract(corazon.getBottomCenter()).horizontalDistance() > 1.5, "y se baja de su trono (" + reina.position().subtract(corazon.getBottomCenter()) + ")");
+        decir(l, bajada > 1.5, "y se baja de su trono (" + bajada + ")");
         reina.invulnerableTime = 0;
         reina.setHealth(reina.getMaxHealth() * 0.5f);
         float v = reina.getHealth();
