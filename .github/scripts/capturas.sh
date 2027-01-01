@@ -601,7 +601,7 @@ for n in $LISTA; do
   elif [ $n -eq 765 ]; then
     foto "$N"; xdotool key F5; rafaga 10 1.4; xdotool key F5; sleep 0.3; rafaga2 10 1.4; xdotool key F5; sleep 2.5; foto "${N}b"
     xdotool key c; sleep 1.2; foto "${N}c"; xdotool mousemove 640 158 click 1; sleep 1; foto "${N}d"; xdotool mousemove 380 250 click 1; sleep 0.8; foto "${N}e"; xdotool mousemove 480 340 click 1; sleep 0.8; foto "${N}f"; cerrar
-    sleep 0.5; xdotool keydown c; sleep 1.2; foto "${N}g"; xdotool keyup c; sleep 0.6; foto "${N}h"
+    sleep 0.5; xdotool keydown c; sleep 1.2; foto "${N}g"; xdotool keyup c; sleep 0.6; foto "${N}h"; cerrar
   elif [ $n -eq 766 ]; then
     foto "$N"; xdotool key F5; sleep 0.6; xdotool click 3; for z in a b c d e f; do sleep 0.12; foto "${N}_1$z"; done; sleep 3.2; xdotool keydown w; for z in a b c d e f g h i; do sleep 0.3; foto "${N}_2$z"; done; xdotool keyup w; esperar "NADA" 7; foto "${N}b"; xdotool click 3; for z in a b c d e f g h i j k l; do sleep 0.14; foto "${N}_3$z"; done; sleep 2; foto "${N}c"
   elif [ $n -eq 767 ]; then

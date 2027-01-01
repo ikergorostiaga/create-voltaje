@@ -410,7 +410,8 @@ public final class EfectosCliente {
                 continue;
             double x = d.x * e + Mth.cos(an) * (ancho * f * Celulas.azar(i, 3) + arco * 0.4f), y = d.y * e + (Celulas.azar(i, 4) - 0.5f) * 2 * ancho * f + arco, z = d.z * e + Mth.sin(an) * (ancho * f * Celulas.azar(i, 3) + arco * 0.4f);
             boolean suyo = i % 3 == 0;
-            Celulas.caja(vc, p, (float) x, (float) y, (float) z, lado / 2, lado / 2, lado / 2, an, q * 6, (suyo ? Celulas.CLARO : Celulas.METAL) + i % 8, suyo ? Celulas.mezcla(color, 1) : Celulas.mezcla(0xFFFFFF, 0.9f), luz, OverlayTexture.NO_OVERLAY);
+            float h = lado / 2 * Celulas.fina(p, (float) x, (float) y, (float) z);
+            Celulas.caja(vc, p, (float) x, (float) y, (float) z, h, h, h, an, q * 6, (suyo ? Celulas.CLARO : Celulas.METAL) + i % 8, suyo ? Celulas.mezcla(color, 1) : Celulas.mezcla(0xFFFFFF, 0.9f), luz, OverlayTexture.NO_OVERLAY);
         }
     }
 

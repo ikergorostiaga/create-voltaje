@@ -70,6 +70,11 @@ public final class Celulas {
         }
     }
 
+    /** Cuánto hay que afinar una pieza que pasa pegada a la cámara, para que no tape la vista. */
+    public static float fina(PoseStack.Pose p, float x, float y, float z) {
+        return Mth.clamp((p.pose().transformPosition(x, y, z, new org.joml.Vector3f()).length() - 0.2f) * 0.42f, 0, 1);
+    }
+
     /** Un color más oscuro o más claro. */
     public static int mezcla(int c, float k) {
         k = Mth.clamp(k, 0, 1);

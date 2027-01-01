@@ -399,7 +399,7 @@ public final class CuerpoDibujo {
         for (int i = 0; i < 120; i++) {
             float r = Mth.sqrt(Celulas.azar(i, 1)), a = Celulas.azar(i, 2) * Mth.TWO_PI + t * 0.012f * (Celulas.azar(i, 6) - 0.5f) * 6, cola = Celulas.azar(i, 3) * 2.6f * r;
             float x = Mth.sin(a) * r * ancho * (1 + 0.1f * Mth.sin(t * 0.17f + a * 3)) - vx * cola, z = Mth.cos(a) * r * ancho * (1 + 0.1f * Mth.cos(t * 0.13f + a * 2)) - vz * cola;
-            float y = 0.03f + 0.13f * (1 - r * r) * talla + 0.03f * Mth.sin(t * 0.25f - r * 7 + i), s = (0.085f + 0.05f * Celulas.azar(i, 4)) * talla;
+            float y = 0.03f + 0.13f * (1 - r * r) * talla + 0.03f * Mth.sin(t * 0.25f - r * 7 + i), s = (0.085f + 0.05f * Celulas.azar(i, 4)) * talla * Celulas.fina(p, x, y, z);
             boolean luce = i % 9 == 0;
             Materia m = v.piel;
             int color = luce ? Celulas.mezcla(v.color, 0.7f + 0.3f * Mth.sin(t * 0.2f + i)) : m != null ? Celulas.mezcla(m.color, 0.7f + 0.3f * Celulas.azar(i, 5)) : metal(v, i);

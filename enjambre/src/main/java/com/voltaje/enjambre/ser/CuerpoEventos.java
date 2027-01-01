@@ -255,12 +255,13 @@ public final class CuerpoEventos {
             event.setCanceled(true);
             return;
         }
-        Piel.adaptar(p, c, s);
         Forma f = c.forma(p.level());
         if (f != null && f.sabe(Forma.IGNIFUGA) && s.is(DamageTypeTags.IS_FIRE) || c.lleva(Materia.COBRE) && s.is(DamageTypeTags.IS_LIGHTNING)) {
             event.setCanceled(true);
             return;
         }
+        // lo que ya no le hace nada no le hace mudar de piel
+        Piel.adaptar(p, c, s);
         // con la piel de ender, a veces ya no está donde iba el golpe
         if (c.lleva(Materia.ENDER) && s.getEntity() != null && s.getEntity() != p && p.getRandom().nextFloat() < 0.35f && esquivar(p)) {
             event.setCanceled(true);

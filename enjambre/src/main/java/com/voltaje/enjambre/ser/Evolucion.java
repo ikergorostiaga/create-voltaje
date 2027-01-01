@@ -112,6 +112,8 @@ public final class Evolucion {
         c.forma = Cuerpo.FORMAR;
         c.avisar();
         CuerpoEventos.fuerza(p, c);
+        c.medir(p);
+        p.refreshDimensions();
         p.setHealth(p.getMaxHealth());
         p.getFoodData().setFoodLevel(20);
         p.getFoodData().setSaturation(5);
