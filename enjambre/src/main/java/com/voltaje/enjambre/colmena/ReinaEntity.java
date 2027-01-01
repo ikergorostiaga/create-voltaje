@@ -169,8 +169,8 @@ public class ReinaEntity extends PathfinderMob implements Enemy {
         if (d > 3)
             getNavigation().moveTo(t, fase() == 3 ? 1.35 : 1.1);
         // si no encuentra por dónde ir (es muy ancha para bajar escalones sueltos), salta
-        parada = d > 4 && getNavigation().isDone() ? parada + 1 : 0;
-        if (parada > 30) {
+        parada = (d > 4 || getY() - t.getY() > 1.5) && getNavigation().isDone() && onGround() ? parada + 1 : 0;
+        if (parada > 8) {
             parada = 0;
             antes = SALTO;
             mirar(t);
@@ -259,7 +259,10 @@ public class ReinaEntity extends PathfinderMob implements Enemy {
                 if (ticks == 12 && t != null) {
                     Vec3 d = t.position().subtract(position());
                     double h = Math.min(18, d.horizontalDistance());
-                    Vec3 n = h < 0.1 ? Vec3.ZERO : new Vec3(d.x, 0, d.z).normalize();
+                    Vec3 n = h < 0.1 ? delante() : new Vec3(d.x, 0, d.z).normalize();
+                    // desde su trono, aunque le tenga justo debajo
+                    if (d.y < -1.5)
+                        h = Math.max(h, 5);
                     setDeltaMovement(n.x * h / 15, 0.95 + Math.clamp(d.y * 0.06, 0, 0.5), n.z * h / 15);
                     vuela = true;
                     Ataques.sonar(this, EnjambreRegistro.SON_LIQUIDO.get(), 1.5f, 0.6f);

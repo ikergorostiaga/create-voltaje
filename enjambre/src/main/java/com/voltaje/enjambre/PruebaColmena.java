@@ -169,9 +169,14 @@ final class PruebaColmena {
             }
             // otras pruebas barren los objetos de todo el mundo: se vuelven a tirar
             case 420, 460 -> diamantes(l);
-            case 400, 415, 430, 445, 475, 490 -> chivato += " [" + objetos(l, Items.DIAMOND) + " en el suelo; " + String.join(", ", Crias.de(p).stream().map(x -> x.trabajo() + " " + x.lleva() + (x.nube() ? " nube " : " ") + x.position().subtract(campo(0, 0))).toList()) + "]";
+            case 385, 400, 415, 440, 475 -> {
+                // corto, que "say" no admite más de 256 letras
+                chivato += " |" + objetos(l, Items.DIAMOND);
+                for (CriaEntity x : Crias.de(p))
+                    chivato += " " + x.trabajo() + (x.lleva().isEmpty() ? "-" : "+") + (x.nube() ? "n" : "") + Math.round(x.getX() - campo(0, 0).x) + "," + Math.round(x.getY() - CAMPO.getY()) + "," + Math.round(x.getZ() - campo(0, 0).z);
+            }
             case 500 -> {
-                decir(l, p.getInventory().countItem(Items.DIAMOND) >= 3, "recogen lo que hay por el suelo y se lo dan (" + p.getInventory().countItem(Items.DIAMOND) + chivato + ")");
+                decir(l, p.getInventory().countItem(Items.DIAMOND) >= 3 && p.getMainHandItem().isEmpty(), "recogen lo que hay por el suelo y se lo dan (" + p.getInventory().countItem(Items.DIAMOND) + chivato + ")");
                 p.getInventory().clearContent();
                 antes = c.masa = 100;
                 Ordenes.cumplir(p, Ordenes.CRIA_TODAS, Crias.ADENTRO);

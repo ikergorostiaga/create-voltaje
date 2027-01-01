@@ -431,7 +431,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
                     ItemStack s = sale.getStackInSlot(i).copy();
                     if (s.isEmpty())
                         continue;
-                    p.getInventory().add(s);
+                    com.voltaje.enjambre.ser.CuerpoEventos.guardar(p, s);
                     sale.setStackInSlot(i, s);
                 }
             }

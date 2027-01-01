@@ -590,21 +590,43 @@ public final class CuerpoEventos {
         ItemEntity e = event.getItemEntity();
         if (!(event.getPlayer() instanceof ServerPlayer p) || garra(p) == null || e.hasPickUpDelay() || e.isRemoved() || event.canPickup().isFalse() || p.hasInfiniteMaterials())
             return;
-        Inventory i = p.getInventory();
         ItemStack s = e.getItem();
-        if (i.getSlotWithRemainingSpace(s) >= 0)
+        int h = hueco(p.getInventory(), s);
+        if (h < 0)
             return;
+        p.getInventory().setItem(h, s.copy());
+        p.take(e, s.getCount());
+        p.awardStat(Stats.ITEM_PICKED_UP.get(s.getItem()), s.getCount());
+        e.discard();
+        event.setCanPickup(TriState.FALSE);
+    }
+
+    /** Un hueco libre que no sea el de la mano, o -1 si no lo hay o si cabe con lo que ya tiene. */
+    private static int hueco(Inventory i, ItemStack s) {
+        if (i.getSlotWithRemainingSpace(s) >= 0)
+            return -1;
         for (int k = 0; k < 36; k++) {
             int h = (k + 9) % 36;
-            if (h == i.selected || !i.items.get(h).isEmpty())
-                continue;
-            i.setItem(h, s.copy());
-            p.take(e, s.getCount());
-            p.awardStat(Stats.ITEM_PICKED_UP.get(s.getItem()), s.getCount());
-            e.discard();
-            event.setCanPickup(TriState.FALSE);
-            return;
+            if (h != i.selected && i.items.get(h).isEmpty())
+                return h;
         }
+        return -1;
+    }
+
+    /** Le guarda algo sin ocuparle la mano si la tiene libre. En la pila queda lo que no cabe. */
+    public static void guardar(ServerPlayer p, ItemStack s) {
+        int h = garra(p) == null ? -1 : hueco(p.getInventory(), s);
+        if (h >= 0)
+            p.getInventory().setItem(h, s.copyAndClear());
+        else
+            p.getInventory().add(s);
+    }
+
+    /** Se lo guarda, y lo que no cabe cae a sus pies. */
+    public static void dar(ServerPlayer p, ItemStack s) {
+        guardar(p, s);
+        if (!s.isEmpty())
+            p.drop(s, false);
     }
 
     // ------------------------------------------------------------------ ir y volver

@@ -411,8 +411,7 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
                 return;
             ItemStack s = lleva().copy();
             entityData.set(LLEVA, ItemStack.EMPTY);
-            if (!p.getInventory().add(s) && !s.isEmpty())
-                spawnAtLocation(s);
+            CuerpoEventos.dar(p, s);
             level().playSound(null, getX(), getY(), getZ(), net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.PLAYERS, 0.3f, 1.6f);
             Logros.dar(p, "cria_recoge");
             return;

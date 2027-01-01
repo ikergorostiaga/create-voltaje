@@ -96,8 +96,7 @@ public final class Crias {
             return;
         }
         c.ganar(e.vale());
-        if (!e.lleva().isEmpty() && !p.getInventory().add(e.lleva().copy()))
-            e.spawnAtLocation(e.lleva().copy());
+        CuerpoEventos.dar(p, e.lleva().copy());
         Red.efecto(p.serverLevel(), Red.TRAGA, p, e.position().add(0, 0.2, 0), 0.7f, c.color);
         e.discard();
         c.avisar();
