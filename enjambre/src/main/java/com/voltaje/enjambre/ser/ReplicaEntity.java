@@ -51,8 +51,10 @@ public class ReplicaEntity extends PathfinderMob {
     @Override
     public void tick() {
         super.tick();
-        if (level().isClientSide)
+        if (level().isClientSide) {
             com.voltaje.enjambre.client.EnjambreCliente.mover(this, cuerpo);
+            com.voltaje.enjambre.client.EfectosCliente.tickEscena(this);
+        }
     }
 
     @Override

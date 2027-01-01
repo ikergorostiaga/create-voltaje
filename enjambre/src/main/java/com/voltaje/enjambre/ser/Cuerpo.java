@@ -223,6 +223,7 @@ public class Cuerpo {
             t.putInt("Avance", avance);
             t.putInt("Total", total);
         }
+        t.putIntArray("Enfria", enfria);
         t.putInt("Golpe", golpe);
         t.putInt("Presa", presa);
         if (agarre != null) {
@@ -257,6 +258,9 @@ public class Cuerpo {
         cara = t.getInt("Cara");
         avance = t.getInt("Avance");
         total = Math.max(1, t.getInt("Total"));
+        int[] f = t.getIntArray("Enfria");
+        for (int i = 0; i < enfria.length; i++)
+            enfria[i] = i < f.length ? f[i] : 0;
         golpe = t.getInt("Golpe");
         presa = t.contains("Presa") ? t.getInt("Presa") : -1;
         agarre = t.contains("X") ? new Vec3(t.getDouble("X"), t.getDouble("Y"), t.getDouble("Z")) : null;

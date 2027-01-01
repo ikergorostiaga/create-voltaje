@@ -29,6 +29,7 @@ public class ReplicaRenderer extends LivingEntityRenderer<ReplicaEntity, PlayerM
     public void render(ReplicaEntity e, float yaw, float pt, PoseStack ms, MultiBufferSource b, int luz) {
         model.setAllVisible(false);
         super.render(e, yaw, pt, ms, b, luz);
+        EfectosCliente.replica(ms, b, e, pt);
     }
 
     @Override

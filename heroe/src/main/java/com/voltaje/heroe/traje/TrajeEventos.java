@@ -53,6 +53,12 @@ public final class TrajeEventos {
     public static final int FE_QUIETO = 1, FE_VUELO = 12, FE_RAPIDO = 45, FE_TURBO = 90;
     private static final ResourceLocation ID = VoltajeHeroe.rl("traje");
 
+    /** El alien de Voltaje: Enjambre tampoco respira: si lo es, la marca se le deja. */
+    private static void quitarAire(Player p) {
+        if (!p.getTags().contains("voltaje_enjambre"))
+            p.removeTag(AIRE);
+    }
+
     private TrajeEventos() {
     }
 
@@ -102,14 +108,14 @@ public final class TrajeEventos {
             if (aire)
                 p.addTag(AIRE);
             else
-                p.removeTag(AIRE);
+                quitarAire(p);
         com.voltaje.heroe.client.TrajeCliente.tick(p, x, listo);
     }
 
     public static void tick(ServerPlayer p, Puesto x) {
         if (!x.lleva()) {
-            if (p.getTags().contains(AIRE)) {
-                p.removeTag(AIRE);
+            if (p.getTags().contains(AIRE) && (!p.getTags().contains("voltaje_enjambre") || p.tickCount % 20 == 0)) {
+                quitarAire(p);
                 fuerza(p, x);
             }
             if (x.cambiado)
@@ -185,7 +191,7 @@ public final class TrajeEventos {
             if (aire)
                 p.addTag(AIRE);
             else
-                p.removeTag(AIRE);
+                quitarAire(p);
         if (p.tickCount % 10 == 0)
             fuerza(p, x);
         // lo que gasta

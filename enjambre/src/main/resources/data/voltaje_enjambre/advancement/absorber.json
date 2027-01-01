@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:alien",
+  "display": {
+    "icon": {
+      "id": "voltaje_enjambre:nanites"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.absorber.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.absorber.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

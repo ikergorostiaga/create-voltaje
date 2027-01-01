@@ -69,3 +69,6 @@ schedule function prueba:cocina 62s
 # el traje
 schedule function prueba:heroe_carga 58s
 schedule function prueba:heroe 66s
+# el enjambre
+schedule function prueba:enjambre_carga 62s
+schedule function prueba:enjambre 70s

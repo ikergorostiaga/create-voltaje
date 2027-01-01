@@ -1,0 +1,28 @@
+package com.voltaje.enjambre.ponder;
+
+import com.tterrag.registrate.util.entry.ItemProviderEntry;
+import com.tterrag.registrate.util.entry.RegistryEntry;
+import com.voltaje.enjambre.EnjambreBlocks;
+import com.voltaje.enjambre.EnjambreItems;
+import com.voltaje.enjambre.VoltajeEnjambre;
+
+import net.createmod.ponder.api.registration.PonderPlugin;
+import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
+import net.minecraft.resources.ResourceLocation;
+
+/** Las escenas de ayuda de Enjambre (mantén la W sobre un objeto). Estructuras en assets/voltaje_enjambre/ponder/*.nbt */
+public class EnjambrePonderPlugin implements PonderPlugin {
+
+    @Override
+    public String getModId() {
+        return VoltajeEnjambre.MOD_ID;
+    }
+
+    @Override
+    public void registerScenes(PonderSceneRegistrationHelper<ResourceLocation> helper) {
+        PonderSceneRegistrationHelper<ItemProviderEntry<?, ?>> h = helper.withKeyFunction(RegistryEntry::getId);
+        h.forComponents(EnjambreItems.SEMILLA, EnjambreBlocks.CAPSULA).addStoryBoard("despertar", EnjambrePonderScenes::despertar);
+        h.forComponents(EnjambreItems.SEMILLA, EnjambreItems.NANITES, EnjambreBlocks.ALEACION).addStoryBoard("absorber", EnjambrePonderScenes::absorber);
+        h.forComponents(EnjambreItems.SEMILLA, EnjambreItems.NANITES, EnjambreBlocks.ALEACION).addStoryBoard("ataques", EnjambrePonderScenes::ataques);
+    }
+}

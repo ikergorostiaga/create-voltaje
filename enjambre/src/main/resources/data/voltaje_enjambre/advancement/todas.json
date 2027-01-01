@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:ocho",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_ingot"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.todas.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.todas.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

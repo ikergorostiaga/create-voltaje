@@ -55,6 +55,8 @@ public final class EnjambreCliente {
     public static void tick(Player p, Cuerpo c) {
         if (c.ser != Cuerpo.ALIEN) {
             c.brazo = c.brazoAntes = 0;
+            if (p.removeTag("voltaje_enjambre"))
+                p.removeTag("voltaje_aire_propio");
             if (p == Minecraft.getInstance().player)
                 camara(Minecraft.getInstance(), c);
             return;
@@ -63,6 +65,8 @@ public final class EnjambreCliente {
         // los otros mods miran esta marca también en el juego de cada uno
         if (!p.getTags().contains("voltaje_aire_propio"))
             p.addTag("voltaje_aire_propio");
+        if (!p.getTags().contains("voltaje_enjambre"))
+            p.addTag("voltaje_enjambre");
         if (p == Minecraft.getInstance().player)
             camara(Minecraft.getInstance(), c);
     }
@@ -73,6 +77,8 @@ public final class EnjambreCliente {
             c.forma++;
         if (c.golpe > 0 && ++c.golpe > Cuerpo.GOLPE)
             c.golpe = 0;
+        for (int i = 0; i < c.enfria.length; i++)
+            c.enfria[i] = Math.max(0, c.enfria[i] - 1);
         if (c.blanco != null && c.avance < c.total)
             c.avance++;
         c.brazoAntes = c.brazo;
@@ -191,6 +197,21 @@ public final class EnjambreCliente {
             orden(Ordenes.ATACAR, 0);
         event.setCanceled(true);
         event.setSwingHand(false);
+    }
+
+    /** Lo que daría cada cosa al absorberla. */
+    @SubscribeEvent
+    public static void alMirar(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent event) {
+        if (Cuerpo.alien(event.getEntity()) == null)
+            return;
+        com.voltaje.enjambre.ser.Alimento.Da d = com.voltaje.enjambre.ser.Alimento.de(event.getItemStack());
+        if (d == null)
+            return;
+        String m = d.masa() == Math.round(d.masa()) ? "" + Math.round(d.masa()) : String.format("%.1f", d.masa()).replace('.', ',');
+        var t = net.minecraft.network.chat.Component.translatable("tooltip.voltaje_enjambre.da", m);
+        if (d.materia() != null)
+            t.append(net.minecraft.network.chat.Component.translatable("tooltip.voltaje_enjambre.materia", d.cuanta(), d.materia().texto()));
+        event.getToolTip().add(t.withStyle(net.minecraft.ChatFormatting.DARK_AQUA));
     }
 
     /** Mientras se junta, quieto. Y con el martillo en alto, casi. */

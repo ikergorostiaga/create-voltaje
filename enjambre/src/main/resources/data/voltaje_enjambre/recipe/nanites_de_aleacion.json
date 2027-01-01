@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "voltaje_enjambre:aleacion_viva"
+    }
+  ],
+  "result": {
+    "id": "voltaje_enjambre:nanites",
+    "count": 4
+  }
+}

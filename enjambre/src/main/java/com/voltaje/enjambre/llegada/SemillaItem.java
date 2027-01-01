@@ -56,7 +56,7 @@ public class SemillaItem extends Item {
             c.decir(75, "Ahora somos muchos, y somos tú");
             c.decir(190, "Mantén la R mirando un bloque para absorberlo. Con la C verás en qué podemos convertirnos");
         }
-        s.consume(1, p);
+        p.getCooldowns().addCooldown(this, 100);
         return s;
     }
 

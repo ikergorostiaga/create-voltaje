@@ -1,0 +1,406 @@
+"""Las texturas y los modelos de Voltaje: Enjambre: piezas de metal, la cápsula, la aleación viva, los objetos y los dibujos de las pantallas.
+    python3 arte_enjambre.py [ver X.png]
+"""
+import json
+import math
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+import px
+import arte_planeta as ap
+
+px.OUT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'enjambre', 'src', 'main', 'resources', 'assets', 'voltaje_enjambre'))
+for _d in ('textures/block', 'textures/item', 'textures/entity', 'textures/luz', 'textures/particle', 'textures/gui/icono', 'models/block', 'models/item', 'blockstates', 'particles'):
+    os.makedirs(os.path.join(px.OUT, _d), exist_ok=True)
+from arte_planeta import ENT, bv, estado, modelo, objeto, oct_y, sv, tira
+from geo import fc
+from px import R, Tex, h2, ramp, save
+
+N = ap.N = 'voltaje_enjambre:block/'
+B = ap.B
+ACERO = ramp('#1d2228', '#2c333b', '#3f4953', '#56626e', '#707d8a', '#8f9ca8', '#b2bdc7', '#d6dee4')
+GRAF = ramp('#090b0e', '#11151a', '#1a2027', '#252d36', '#323c47', '#43505d', '#586777', '#718294')
+LUZ = ramp('#06323c', '#0a5a6a', '#12889c', '#22b8cc', '#4ce0f0', '#98f6ff', '#e6feff')
+T = ap.T
+T.clear()
+
+
+def pon(n, t):
+    T[n] = 'en_' + n; save(t, 'en_' + n)
+
+
+def mueve_(fs, n, tiempo, inter=False):
+    T[n] = 'en_' + n; tira(fs, 'en_' + n, tiempo, inter)
+
+
+def tenir(E):
+    for e in E:
+        for k in e['faces'].values():
+            k['tintindex'] = 0
+    return E
+
+
+def brilla(tex):
+    return fc(tex, **ENT, glow=True)
+
+
+# ====================================================================== las piezas del cuerpo
+def celula(n, r, base, luz=False):
+    """Una ficha de 16x16: la cara de una nanite, con su bisel y un dibujo distinto cada una."""
+    t = Tex(); h = len(r) - 1; k = lambda v: R(r, max(0, min(h, v)))
+    for y in range(16):
+        for x in range(16):
+            t.px(x, y, k(base + 0.5 * (1 - (x + y) / 15) + (h2(x // 3, y // 2, n) - 0.5) * 0.5))
+    if luz:
+        for y in range(16):
+            for x in range(16):
+                d = max(abs(x - 7.5), abs(y - 7.5)); t.px(x, y, k(h - 0.34 * max(0, d - 2)))
+        t.border(0, 0, 15, 15, k(h - 3.6), k(h - 3.9))
+        return t
+    for i, (a, b) in enumerate(((1.9, -2.4), (1.1, -1.5))):
+        t.border(i, i, 15 - i, 15 - i, k(base + a), k(base + b))
+    d = n % 8
+    osc, cla = k(base - 2), k(base + 2.1)
+    if d == 0:
+        for x, y in ((4, 4), (10, 4), (4, 10), (10, 10)):
+            t.rect(x, y, x + 1, y + 1, osc); t.px(x + 2, y + 2, cla)
+    elif d == 1:
+        t.rect(5, 5, 10, 10, osc); t.border(5, 5, 10, 10, k(base - 2.6), cla)
+    elif d == 2:
+        t.hline(3, 12, 7, osc); t.hline(3, 12, 8, cla); t.vline(7, 9, 12, osc)
+    elif d == 3:
+        for i in range(4, 12):
+            t.px(i, i, osc); t.px(i + 1, i, cla)
+    elif d == 4:
+        for y in (4, 7, 10):
+            t.hline(4, 11, y, osc); t.hline(4, 11, y + 1, cla)
+    elif d == 5:
+        for y in range(16):
+            for x in range(16):
+                q = math.hypot(x - 7.5, y - 7.5)
+                if 2.6 < q < 3.9:
+                    t.px(x, y, osc)
+                elif q <= 1.4:
+                    t.px(x, y, cla)
+    elif d == 6:
+        t.vline(5, 3, 12, osc); t.vline(6, 3, 12, cla); t.hline(7, 12, 6, osc); t.px(12, 7, cla)
+    return t
+
+
+def celulas():
+    im = Image.new('RGBA', (128, 128))
+    claro = ramp('#5c5c5c', '#787878', '#949494', '#aeaeae', '#c6c6c6', '#dcdcdc', '#f0f0f0', '#ffffff')
+    for i in range(8):
+        im.paste(celula(i, ACERO, 3.9).img(), (i * 16, 0)); im.paste(celula(i + 8, claro, 5.2).img(), (i * 16, 16)); im.paste(celula(i + 16, claro, 6, True).img(), (i * 16, 32))
+    im.save(os.path.join(px.OUT, 'textures/entity/celulas.png'))
+
+
+# ====================================================================== bloques
+def metal(r, base, seed, ruido=1.0, canto=True, quemado=0):
+    t = Tex(); h = len(r) - 1
+    for y in range(16):
+        for x in range(16):
+            k = base + (h2(x // 4, y, seed) - 0.5) * ruido + 0.7 * max(0, 1 - abs((x + y * 0.7) % 18 - 8) / 4) - 0.2
+            k -= quemado * max(0, h2(x // 3, y // 3, seed + 7) - 0.45) * 4
+            t.px(x, y, R(r, max(0, min(h, k))))
+    if canto:
+        t.hline(0, 15, 0, R(r, min(h, base + 1.8))); t.vline(0, 0, 15, R(r, min(h, base + 1))); t.hline(0, 15, 15, R(r, max(0, base - 1.8))); t.vline(15, 0, 15, R(r, max(0, base - 1)))
+    return t
+
+
+def chapa(seed):
+    """La chapa de la cápsula: losas que encajan en escalón, chamuscadas."""
+    t = metal(GRAF, 4, seed, 0.9, True, 0.55)
+    for a, b, c in (((3, 0), (3, 6), 1), ((3, 6), (11, 6), 0), ((11, 6), (11, 15), 1)):
+        for i in range(max(b[0] - a[0], b[1] - a[1]) + 1):
+            x, y = (a[0], a[1] + i) if c else (a[0] + i, a[1])
+            t.px(x, y, R(GRAF, 1)); t.px(min(15, x + c), min(15, y + 1 - c), R(GRAF, 6))
+    for x, y in ((1, 2), (13, 2), (1, 12), (13, 13)):
+        t.px(x, y, R(GRAF, 7)); t.px(x + 1, y + 1, R(GRAF, 1))
+    return t
+
+
+def voronoi(n, seed, w):
+    return [(h2(i, 1, seed) * w, h2(i, 2, seed) * w) for i in range(n)]
+
+
+def aleacion(w=32):
+    """Escamas de metal que encajan, como un mosaico vivo."""
+    t = Tex(w, w); P = voronoi(15, 91, w)
+    for y in range(w):
+        for x in range(w):
+            ds = sorted((math.hypot((x - a + w / 2) % w - w / 2, (y - b + w / 2) % w - w / 2), i) for i, (a, b) in enumerate(P)); q = ds[1][0] - ds[0][0]; i = ds[0][1]
+            a, b = P[i]; dx, dy = (x - a + w / 2) % w - w / 2, (y - b + w / 2) % w - w / 2
+            k = 2.6 + 2.2 * h2(i, 3, 92) - 0.16 * (dx + dy) + (h2(x, y, 93) - 0.5) * 0.5
+            t.px(x, y, R(ACERO, max(0, min(7, k if q > 1.7 else 0.5))))
+    return t
+
+
+def vetas(fr, n=10, w=32):
+    """La luz que corre entre las escamas."""
+    t = Tex(w, w); P = voronoi(15, 91, w)
+    for y in range(w):
+        for x in range(w):
+            ds = sorted(math.hypot((x - a + w / 2) % w - w / 2, (y - b + w / 2) % w - w / 2) for a, b in P); q = ds[1] - ds[0]
+            if q < 1.5:
+                ola = 0.5 + 0.5 * math.sin(2 * math.pi * (fr / n + x / w + y / w * 2)); t.px(x, y, R(LUZ, max(0, min(6, 1.6 + 4 * ola - q * 1.1))))
+    return t
+
+
+def luz(fr, n=8):
+    t = Tex()
+    for y in range(16):
+        for x in range(16):
+            t.px(x, y, R(LUZ, max(0, min(6, 4.3 + 1.2 * math.sin(2 * math.pi * (y / 16 - fr / n)) + 0.4 * (1 - abs(x - 7.5) / 8)))))
+    return t
+
+
+def dentro():
+    """El hueco donde venía: costillas y tubos."""
+    t = metal(GRAF, 2, 33, 0.6, False)
+    for y in range(16):
+        for x in range(16):
+            if y % 4 == 0:
+                t.px(x, y, R(GRAF, 0.4))
+            elif y % 4 == 1:
+                t.px(x, y, R(GRAF, 3.6))
+    for x in (3, 12):
+        t.vline(x, 0, 15, R(ACERO, 4)); t.vline(x + 1, 0, 15, R(ACERO, 1.6))
+    return t
+
+
+def vidrio():
+    t = Tex()
+    for y in range(16):
+        for x in range(16):
+            d = (x + y) % 20; t.px(x, y, (20, 52, 62, 255) if d not in (5, 6, 7, 10) else (90, 190, 206, 255))
+    t.border(0, 0, 15, 15, R(ACERO, 2), R(ACERO, 1))
+    return t
+
+
+def capsula():
+    """El frente, por donde sale, es el norte (-z)."""
+    casco, lucir, puerta = [], [], []
+    def lado(r, y0, y1, g, tex, a=None, salta=True, E=casco):
+        w = (r * math.tan(math.pi / 8) + 0.02) if a is None else a
+        for z0, z1, eje, q in ((-r, -r + g, 'z', 0), (r - g, r, 'z', 1), (-r, -r + g, 'x', 2), (r - g, r, 'x', 3)):
+            for giro in (0, 45):
+                if salta and q == 0 and giro == 0:
+                    continue
+                f, t = ((-w, y0, z0), (w, y1, z1)) if eje == 'z' else ((z0, y0, -w), (z1, y1, w))
+                E.append(sv(f, t, tex, rot=('y', giro, (0, 0, 0)) if giro else None))
+    # la tobera y el suelo
+    casco += oct_y(sv, 7, -8, -5, '#graf') + oct_y(sv, 10, -5, -3, '#acero') + oct_y(sv, 12, -3, 0, '#chapa')
+    lucir += oct_y(sv, 5.4, -8.3, -7.9, brilla('#luz'))
+    # la pared, abierta por delante
+    lado(12, 0, 21, 1.4, '#chapa')
+    lado(12.5, 5, 6.4, 1, '#acero'); lado(12.5, 14.6, 16, 1, '#acero')
+    lado(10.7, 0, 21, 0.3, '#dentro')
+    # las costillas de las esquinas
+    for giro in (22.5, -22.5):
+        for f, t in (((-0.9, -3.4, -13.7), (0.9, 22, -11.6)), ((-0.9, -3.4, 11.6), (0.9, 22, 13.7)), ((-13.7, -3.4, -0.9), (-11.6, 22, 0.9)), ((11.6, -3.4, -0.9), (13.7, 22, 0.9))):
+            casco.append(sv(f, t, '#acero', rot=('y', giro, (0, 0, 0))))
+    # el morro
+    casco += oct_y(sv, 12.3, 21, 23, '#acero') + oct_y(sv, 11, 23, 25.4, '#chapa') + oct_y(sv, 8.6, 25.4, 27.6, '#chapa') + oct_y(sv, 5.6, 27.6, 29.2, '#chapa') + oct_y(sv, 2.4, 29.2, 30.6, '#acero')
+    casco.append(sv((-0.4, 30.6, -0.4), (0.4, 32, 0.4), '#acero'))
+    lucir += oct_y(sv, 8.9, 25.2, 25.7, brilla('#luz'))
+    # el marco de la puerta
+    for x in (-5.6, 4.4):
+        casco.append(sv((x, 0, -12.9), (x + 1.2, 21, -11.2), '#acero'))
+    casco.append(sv((-5.6, 19.6, -12.9), (5.6, 21.4, -11.2), '#acero')); casco.append(sv((-5.6, -0.6, -12.9), (5.6, 0.8, -11.2), '#acero'))
+    for x in (-4.5, 4.1):
+        lucir.append(sv((x, 1, -12.2), (x + 0.4, 19.4, -11.4), brilla('#luz')))
+    # los tubos de luz de las caras torcidas, y los de dentro
+    for f, t in (((-0.6, 7.4, -12.5), (0.6, 13.6, -11.8)), ((-0.6, 7.4, 11.8), (0.6, 13.6, 12.5)), ((-12.5, 7.4, -0.6), (-11.8, 13.6, 0.6)), ((11.8, 7.4, -0.6), (12.5, 13.6, 0.6))):
+        lucir.append(sv(f, t, brilla('#luz'), rot=('y', 45, (0, 0, 0))))
+    for y in (4, 9, 14):
+        lucir.append(sv((-3.4, y, 10), (3.4, y + 0.8, 10.45), brilla('#luz')))
+    # cuatro aletas
+    for f, t in (((-0.7, -7, -15.4), (0.7, 4, -12)), ((-0.7, -7, 12), (0.7, 4, 15.4)), ((-15.4, -7, -0.7), (-12, 4, 0.7)), ((12, -7, -0.7), (15.4, 4, 0.7))):
+        casco.append(sv(f, t, '#graf', rot=('y', 45, (0, 0, 0))))
+    # la tapa: una losa con su ventanilla
+    puerta.append(sv((-4.5, 0.8, -12.6), (4.5, 19.6, -11.2), '#chapa'))
+    for x in (-4.5, 3.5):
+        puerta.append(sv((x, 0.8, -13), (x + 1, 19.6, -11), '#acero'))
+    for y in (0.8, 9, 18.6):
+        puerta.append(sv((-4.5, y, -13), (4.5, y + 1, -11), '#acero'))
+    puerta.append(sv((-3.2, 10.6, -12.9), (3.2, 18, -11.1), '#vidrio')); puerta.append(sv((-2.2, 4, -12.9), (2.2, 5.2, -12.5), '#graf'))
+    for n, E in (('capsula_casco', casco), ('capsula_tapa', puerta), ('capsula_luces', lucir)):
+        modelo(n, tenir(E), particula='chapa')
+    d = {'gui': {'rotation': [22, 205, 0], 'translation': [0, -1.5, 0], 'scale': [0.36] * 3}, 'ground': {'translation': [0, 2, 0], 'scale': [0.22] * 3}, 'fixed': {'rotation': [0, 180, 0], 'scale': [0.35] * 3},
+         'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2, 0], 'scale': [0.25] * 3}, 'firstperson_righthand': {'rotation': [0, 205, 0], 'scale': [0.28] * 3}, 'firstperson_lefthand': {'rotation': [0, 205, 0], 'scale': [0.28] * 3}}
+    modelo('capsula_objeto', casco + puerta + lucir, display=d); objeto('capsula_estrellada', {'parent': N + 'capsula_objeto'})
+    json.dump({'textures': {'particle': N + 'en_chapa'}}, open(f'{px.OUT}/models/block/capsula_estrellada.json', 'w')); estado('capsula_estrellada', {'variants': {'': B('capsula_estrellada')}})
+
+
+def bloque_aleacion():
+    E = [bv((-8, -8, -8), (8, 8, 8), fc('#aleacion')), bv((-8.02, -8.02, -8.02), (8.02, 8.02, 8.02), fc('#vetas', glow=True))]
+    for e in E:
+        for lado, c in e['faces'].items():
+            c['uv'] = [0, 0, 16, 16]; c['cullface'] = lado
+    modelo('aleacion_viva', E, particula='aleacion'); estado('aleacion_viva', {'variants': {'': B('aleacion_viva')}}); objeto('aleacion_viva', {'parent': N + 'aleacion_viva'})
+
+
+# ====================================================================== objetos
+def nanites(fr, n=8):
+    """Un montoncito de piezas que no paran quietas."""
+    t = Tex()
+    P = [(4, 10), (7, 11), (10, 10), (5, 8), (8, 8), (11, 12), (3, 12), (7, 6), (9, 13), (6, 13), (12, 9), (9, 5), (2, 9), (5, 5)]
+    for i, (x, y) in enumerate(P):
+        a = 2 * math.pi * (fr / n + h2(i, 1, 5)); x += round(0.7 * math.cos(a)); y += round(0.7 * math.sin(a)); k = 2.6 + 3 * h2(i, 2, 5)
+        if i % 4 == 1:
+            b = 3 + 2.4 * (0.5 + 0.5 * math.sin(a * 1)); c = (R(LUZ, min(6, b + 1)), R(LUZ, b), R(LUZ, b - 1.4))
+        else:
+            c = (R(ACERO, min(7, k + 2)), R(ACERO, k), R(ACERO, k - 1.8))
+        t.px(x, y, c[0]); t.px(x + 1, y, c[1]); t.px(x, y + 1, c[1]); t.px(x + 1, y + 1, c[2])
+    return t
+
+
+def semilla():
+    """Una bola de placas con el núcleo encendido dentro."""
+    E = []
+    E.append(bv((-2.4, -2.4, -2.4), (2.4, 2.4, 2.4), brilla('#luz'))); E.append(bv((-2.4, -2.4, -2.4), (2.4, 2.4, 2.4), brilla('#luz'), rot=('y', 45, (0, 0, 0))))
+    for s in (-1, 1):
+        for g in (0, 45):
+            r = ('y', g, (0, 0, 0)) if g else None
+            lo, hi = sorted((s * 4.2, s * 3.2))
+            E.append(bv((-1.5, -2.6, lo), (1.5, 2.6, hi), '#acero', rot=r)); E.append(bv((lo, -2.6, -1.5), (hi, 2.6, 1.5), '#graf', rot=r))
+        lo, hi = sorted((s * 4.8, s * 3.6)); E.append(bv((-2, lo, -2), (2, hi, 2), '#acero')); E.append(bv((-2, lo, -2), (2, hi, 2), '#graf', rot=('y', 45, (0, 0, 0))))
+        lo, hi = sorted((s * 5.6, s * 4.8)); E.append(bv((-0.9, lo, -0.9), (0.9, hi, 0.9), brilla('#luz')))
+        for g in (22.5, -22.5):
+            lo, hi = sorted((s * 3.6, s * 3)); E.append(bv((-2.6, lo, -2.6), (2.6, hi, 2.6), '#graf', rot=('y', g, (0, 0, 0))))
+    d = {'gui': {'rotation': [25, 30, 0], 'scale': [1.25] * 3}, 'ground': {'translation': [0, 3, 0], 'scale': [0.6] * 3}, 'fixed': {'scale': [1.1] * 3}, 'thirdperson_righthand': {'rotation': [0, 30, 0], 'translation': [0, 2.5, 1], 'scale': [0.6] * 3},
+         'firstperson_righthand': {'rotation': [0, 30, 0], 'translation': [0, 3, 0], 'scale': [0.75] * 3}, 'firstperson_lefthand': {'rotation': [0, 30, 0], 'translation': [0, 3, 0], 'scale': [0.75] * 3}}
+    modelo('semilla_objeto', E, display=d); objeto('semilla_nanites', {'parent': N + 'semilla_objeto'})
+
+
+# ====================================================================== dibujos de las pantallas (blancos, el color lo pone el juego)
+S = 16      # cada unidad del dibujo de 16x16, en puntos
+
+
+class Icono:
+    def __init__(self):
+        self.im = Image.new('L', (16 * S, 16 * S), 0); self.d = ImageDraw.Draw(self.im)
+
+    def p(self, *q, v=255):
+        self.d.polygon([(x * S, y * S) for x, y in q], fill=v)
+
+    def l(self, *q, w=1.4, v=255):
+        self.d.line([(x * S, y * S) for x, y in q], fill=v, width=round(w * S), joint='curve')
+        for x, y in (q[0], q[-1]):
+            self.c(x, y, w / 2, v)
+
+    def c(self, x, y, r, v=255):
+        self.d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=v)
+
+    def r(self, x0, y0, x1, y1, v=255):
+        self.d.rectangle([x0 * S, y0 * S, x1 * S - 1, y1 * S - 1], fill=v)
+
+    def arco(self, x, y, r, a, b, w=1.4, v=255):
+        self.d.arc([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], a, b, fill=v, width=round(w * S))
+
+    def hexa(self, x, y, r, v=255):
+        self.p(*[(x + r * math.sin(i * math.pi / 3), y - r * math.cos(i * math.pi / 3)) for i in range(6)], v=v)
+
+    def guarda(self, n):
+        a = self.im.resize((64, 64), Image.LANCZOS); im = Image.new('RGBA', (64, 64), (255, 255, 255, 0)); b = np.array(a).astype(float)
+        # las medias tintas son más oscuras, no más transparentes
+        m = Image.new('L', self.im.size); m.putdata([255 if v else 0 for v in self.im.getdata()]); al = np.array(m.resize((64, 64), Image.LANCZOS)).astype(float)
+        g = np.where(al > 4, np.clip(b / np.maximum(al, 1) * 255, 0, 255), 255).astype(np.uint8); Image.fromarray(np.dstack([g, g, g, al.astype(np.uint8)]), 'RGBA').save(os.path.join(px.OUT, 'textures/gui/icono', n + '.png')); return im
+
+
+def iconos():
+    def densidad(i):
+        i.hexa(8, 8, 7); i.hexa(8, 8, 5.3, 0); i.hexa(8, 8, 3.9); i.hexa(8, 8, 1.7, 120)
+    def metabolismo(i):
+        i.p(*[(8 + 5.2 * math.sin(a) * math.sin(a / 2) ** 0.4, 2 + 5.6 * (1 - math.cos(a))) for a in np.linspace(0, math.pi, 30)], (8, 13.4), *[(8 - 5.2 * math.sin(a) * math.sin(a / 2) ** 0.4, 2 + 5.6 * (1 - math.cos(a))) for a in np.linspace(math.pi, 0, 30)])
+        i.l((8, 5), (8, 15), w=1, v=110)
+        for y in (7.5, 10):
+            i.l((8, y + 1.6), (10.6, y), w=0.8, v=110); i.l((8, y + 1.6), (5.4, y), w=0.8, v=110)
+    def regenera(i):
+        i.arco(8, 8, 6.6, 20, 290, 1.7); i.p((8.6, 0.2), (13.6, 2.4), (9.4, 5.6)); i.r(7.1, 5, 8.9, 11); i.r(5, 7.1, 11, 8.9)
+    def conductor(i):
+        i.p((9.4, 0.8), (3.6, 9), (7.4, 9), (6.2, 15.2), (12.6, 6.4), (8.6, 6.4))
+    def garra(i):
+        for x in (3.2, 7.2, 11.2):
+            i.p((x + 2.6, 1.6), (x + 1.5, 9), (x - 1.6, 14.6), (x - 0.3, 8))
+        i.p((1, 1.4), (4, 1.4), (2.4, 3.4), v=120)
+    def area(i):
+        for y in range(3):
+            for x in range(3):
+                i.r(1.6 + x * 4.5, 1.6 + y * 4.5, 5.4 + x * 4.5, 5.4 + y * 4.5, 255 if (x + y) % 2 == 0 else 165)
+    def veta(i):
+        for a, b in (((4, 5), (8.4, 7.4)), ((8.4, 7.4), (12, 3.8)), ((8.4, 7.4), (6.4, 12)), ((8.4, 7.4), (12.4, 11))):
+            i.l(a, b, w=0.9, v=130)
+        for x, y, r in ((4, 5, 2.8), (8.4, 7.4, 2.5), (12, 3.8, 2.3), (6.4, 12, 2.6), (12.4, 11, 2.8)):
+            i.p((x, y - r), (x + r * 0.85, y), (x, y + r), (x - r * 0.85, y))
+    def tunel(i):
+        for k, v in ((0, 255), (2.4, 0), (3.4, 190), (5, 0), (5.6, 130), (6.5, 0)):
+            i.p((1 + k, 15), (1 + k, 6 + k * 0.5), (4.4 + k * 0.55, 1.4 + k), (11.6 - k * 0.55, 1.4 + k), (15 - k, 6 + k * 0.5), (15 - k, 15), v=v)
+    def voracidad(i):
+        i.p((0.8, 1.6), (15.2, 1.6), (14, 4.6), (2, 4.6)); i.p((0.8, 14.4), (15.2, 14.4), (14, 11.4), (2, 11.4))
+        for k in range(4):
+            i.p((2 + k * 3, 4.4), (5 + k * 3, 4.4), (3.5 + k * 3, 8.2)); i.p((2 + k * 3, 11.6), (5 + k * 3, 11.6), (3.5 + k * 3 + (0.9 if k < 3 else -0.4), 8.4), v=190)
+    def arbol(i):
+        i.r(7, 9, 9, 15.2, 150); i.p((8, 0.6), (12, 5.4), (4, 5.4)); i.p((8, 3.4), (13.2, 9), (2.8, 9)); i.p((8, 6.6), (14.4, 12.4), (1.6, 12.4))
+    def alcance(i):
+        i.l((1.8, 14.2), (10.6, 5.4), w=1.9); i.p((14.8, 1.2), (13.4, 7.6), (8.4, 2.6))
+        for k in (0, 1, 2):
+            i.c(2.6 + k * 2.4, 5.4 - k * 1.5, 0.8, 130)
+    def filo(i):
+        i.p((15, 1), (13.6, 5.4), (5.4, 13), (3, 10.6), (10.6, 2.4)); i.p((15, 1), (13.6, 5.4), (5.4, 13), (4.2, 11.8), v=170); i.l((1.6, 9.2), (6.8, 14.4), w=1.5); i.l((3, 13), (1.4, 14.6), w=1.8, v=170)
+    def pinchos(i):
+        for x, h, w in ((3.2, 8, 2.1), (8, 13, 2.7), (12.8, 9.4, 2.2)):
+            i.p((x, 14.2 - h), (x + w, 14.2), (x - w, 14.2)); i.p((x, 14.2 - h), (x + w, 14.2), (x, 14.2), v=170)
+        i.r(0.6, 14, 15.4, 15.4, 130)
+    def tentaculo(i):
+        q = [(2 + 9 * k, 14 - 8.5 * k - 3.4 * math.sin(k * 6.6)) for k in np.linspace(0, 1, 40)]
+        for a, (x, y) in enumerate(q):
+            i.c(x, y, 1.9 - a * 0.022)
+        i.arco(11.6, 3.9, 2.9, 130, 380, 1.3)
+        for a in (6, 15, 24, 33):
+            i.c(*q[a], 0.55, 90)
+    def martillo(i):
+        i.l((3, 14), (9, 8), w=2.4, v=170); i.p((6, 4.4), (10.6, 0.8), (15.2, 5.4), (11.6, 10)); i.p((6, 4.4), (7.4, 3.2), (13, 8.8), (11.6, 10), v=190)
+        for a, b in (((1, 6), (3, 7)), ((10, 13), (9, 15)), ((2.4, 2.4), (4, 4.2))):
+            i.l(a, b, w=0.8, v=120)
+    def agil(i):
+        for x, v in ((0.6, 130), (5, 190), (9.4, 255)):
+            i.p((x, 2), (x + 2.6, 2), (x + 6, 8), (x + 2.6, 14), (x, 14), (x + 3.4, 8), v=v)
+    def resorte(i):
+        i.l((4, 14.6), (12, 12.8), (4, 11), (12, 9.2), (4, 7.6), (8, 6.6), w=1.3); i.p((8, 0.4), (11.6, 4.6), (4.4, 4.6)); i.r(7, 4, 9, 6.8)
+    def vision(i):
+        i.p(*[(8 + 7.4 * math.cos(a), 8 - 4.6 * math.sin(a) ** 1) for a in np.linspace(0, 2 * math.pi, 50)]); i.c(8, 8, 3.7, 0); i.c(8, 8, 2.7); i.c(8, 8, 1.2, 60); i.c(9, 7, 0.7)
+    def uno(i):
+        i.p((8, 1), (14.4, 4.4), (8, 7.8), (1.6, 4.4)); i.p((1.6, 5.4), (7.5, 8.6), (7.5, 15.2), (1.6, 12), v=190); i.p((14.4, 5.4), (8.5, 8.6), (8.5, 15.2), (14.4, 12), v=130)
+    f = dict(densidad=densidad, metabolismo=metabolismo, regenera=regenera, conductor=conductor, garra=garra, area=area, veta=veta, tunel=tunel, voracidad=voracidad, arbol=arbol, alcance=alcance, filo=filo, pinchos=pinchos, tentaculo=tentaculo, martillo=martillo, agil=agil, resorte=resorte, vision=vision,
+             modo_uno=uno, modo_area=area, modo_veta=veta, modo_arbol=arbol, modo_tunel=tunel)
+    for n, q in f.items():
+        i = Icono(); q(i); i.guarda(n)
+    return f
+
+
+if __name__ == '__main__':
+    celulas()
+    pon('metal', metal(GRAF, 3, 21)); pon('acero', metal(ACERO, 4.6, 22, 0.8)); pon('graf', metal(GRAF, 2.6, 23, 0.8)); pon('chapa', chapa(24)); pon('dentro', dentro()); pon('vidrio', vidrio()); pon('aleacion', aleacion())
+    mueve_([vetas(i) for i in range(10)], 'vetas', 4, True); mueve_([luz(i) for i in range(8)], 'luz', 3, True)
+    capsula(); bloque_aleacion(); semilla(); f = iconos()
+    fs = [nanites(i) for i in range(8)]; im = Image.new('RGBA', (16, 128))
+    for i, t in enumerate(fs):
+        im.paste(t.img(), (0, 16 * i))
+    im.save(f'{px.OUT}/textures/item/nanites.png'); json.dump({'animation': {'frametime': 3}}, open(f'{px.OUT}/textures/item/nanites.png.mcmeta', 'w'))
+    objeto('nanites', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'voltaje_enjambre:item/nanites'}})
+    for i in range(4):
+        t = celula(i * 2, ACERO, 4.4).img().resize((8, 8), Image.BOX) if i < 3 else Image.new('RGBA', (8, 8), (150, 246, 255, 255)); t.save(f'{px.OUT}/textures/particle/nanite_{i}.png')
+    json.dump({'textures': [f'voltaje_enjambre:nanite_{i}' for i in range(4)]}, open(f'{px.OUT}/particles/nanite.json', 'w'))
+    if len(sys.argv) > 2 and sys.argv[1] == 'ver':
+        hoja = Image.new('RGBA', (1100, 620), (30, 38, 46, 255)); k = 0
+        for n in f:
+            a = Image.open(f'{px.OUT}/textures/gui/icono/{n}.png').resize((88, 88)); hoja.alpha_composite(a, (4 + k % 11 * 100, 4 + k // 11 * 100)); k += 1
+        hoja.paste(Image.open(f'{px.OUT}/textures/entity/celulas.png').crop((0, 0, 128, 48)).resize((768, 288), 0), (4, 320))
+        for j, n in enumerate(('chapa', 'aleacion', 'dentro')):
+            hoja.paste(Image.open(f'{px.OUT}/textures/block/en_{n}.png').resize((96, 96), 0), (790 + j * 100, 320))
+        hoja.paste(Image.open(f'{px.OUT}/textures/block/en_vetas.png').crop((0, 0, 32, 32)).resize((96, 96), 0), (790, 430)); hoja.paste(Image.open(f'{px.OUT}/textures/item/nanites.png').crop((0, 0, 16, 16)).resize((96, 96), 0), (890, 430)); hoja.save(sys.argv[2])

@@ -46,7 +46,7 @@ public class CapsulaCayendoRenderer extends EntityRenderer<CapsulaEntity> {
         }
         LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), 3.4f + 0.2f * Mth.sin(t * 0.8f), 1, 0.45f, 0.15f, 0.7f * arde);
         ms.mulPose(Axis.YP.rotationDegrees(t * 7));
-        ms.translate(0, -1.3, 0);
+        ms.translate(0, -0.75, 0);
         EnjambrePartials.dibujar(EnjambrePartials.CASCO, ms, b, LightTexture.pack(11, 15), Celulas.entre(0xFFFFFF, 0xFFA070, arde * 0.6f));
         ms.pushPose();
         ms.translate(0, 0, -0.06);

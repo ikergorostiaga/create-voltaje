@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:evolucion",
+  "display": {
+    "icon": {
+      "id": "minecraft:deepslate"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.tunel.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.tunel.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NN",
+    "NN"
+  ],
+  "key": {
+    "N": {
+      "item": "voltaje_enjambre:nanites"
+    }
+  },
+  "result": {
+    "id": "voltaje_enjambre:aleacion_viva",
+    "count": 1
+  }
+}

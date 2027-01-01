@@ -1,0 +1,168 @@
+{
+  "absorber": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:absorber_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_enjambre:absorber_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_enjambre:absorber_2",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.absorber"
+  },
+  "devorar": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:devorar_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_enjambre:devorar_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_enjambre:devorar_2",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.devorar"
+  },
+  "pincho": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:pincho_0",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "voltaje_enjambre:pincho_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "voltaje_enjambre:pincho_2",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.pincho"
+  },
+  "dolor": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:dolor_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_enjambre:dolor_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_enjambre:dolor_2",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.dolor"
+  },
+  "voz": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:voz_0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_enjambre:voz_1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "voltaje_enjambre:voz_2",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.voz"
+  },
+  "formar": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:formar",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.formar"
+  },
+  "aprender": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:aprender",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.aprender"
+  },
+  "evolucion": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:evolucion",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.evolucion"
+  },
+  "tentaculo": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:tentaculo",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.tentaculo"
+  },
+  "martillo": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:martillo",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.martillo"
+  },
+  "vacio": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:vacio",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.vacio"
+  },
+  "caida": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:caida",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.caida"
+  },
+  "impacto": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:impacto",
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.impacto"
+  },
+  "capsula": {
+    "sounds": [
+      {
+        "name": "voltaje_enjambre:capsula",
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.voltaje_enjambre.capsula"
+  }
+}

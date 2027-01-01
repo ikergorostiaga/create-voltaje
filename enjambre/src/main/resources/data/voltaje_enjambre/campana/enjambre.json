@@ -1,0 +1,346 @@
+{
+ "orden": 45,
+ "titulo": "El enjambre",
+ "texto": "Un alien de nanites que cae del cielo sin nada. Absorbe materiales, aprende de ellos y conviértete en lo que quieras.",
+ "icono": "voltaje_enjambre:semilla_nanites",
+ "color": "3CE8FF",
+ "misiones": [
+  {
+   "id": "despertar",
+   "titulo": "Somos muchos",
+   "texto": "En un mundo nuevo se elige al empezar. En uno ya empezado, fabrica la Semilla de nanites y mantén pulsado el clic derecho.",
+   "icono": "voltaje_enjambre:semilla_nanites",
+   "x": 0,
+   "y": 0,
+   "requiere": [],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:alien",
+     "texto": "Conviértete en un enjambre"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_enjambre:nanites",
+     "cantidad": 8
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "comer",
+   "titulo": "Ñam",
+   "texto": "Mano vacía, mira un bloque y mantén la R. También vale con lo que lleves en la mano o esté en el suelo. La masa es tu vida: no la dejes a cero.",
+   "icono": "voltaje_enjambre:nanites",
+   "x": 1.5,
+   "y": 0,
+   "requiere": [
+    "despertar"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:absorber",
+     "texto": "Absorbe algo que enseñe una materia"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:crecer",
+     "texto": "Llega a 100 de masa"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_enjambre:aleacion_viva",
+     "cantidad": 2
+    }
+   ],
+   "xp": 100,
+   "grande": true
+  },
+  {
+   "id": "evolucion",
+   "titulo": "Primer paso",
+   "texto": "Un toque a la C abre el árbol. Empieza por Densidad para que te quepa más masa, o por Garra para picar con la mano.",
+   "icono": "voltaje_enjambre:aleacion_viva",
+   "x": 3,
+   "y": 0,
+   "requiere": [
+    "comer"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:evolucion",
+     "texto": "Aprende algo en el árbol"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:iron_ingot",
+     "cantidad": 12
+    },
+    {
+     "id": "minecraft:copper_ingot",
+     "cantidad": 12
+    }
+   ],
+   "xp": 150,
+   "grande": true
+  },
+  {
+   "id": "ocho",
+   "titulo": "De todo un poco",
+   "texto": "Cada materia nueva te dice para qué sirve. En JEI tienes la lista de lo que da cada cosa.",
+   "icono": "minecraft:amethyst_shard",
+   "x": 3,
+   "y": -1.5,
+   "requiere": [
+    "comer"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:ocho",
+     "texto": "Conoce ocho materias"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:slime_ball",
+     "cantidad": 6
+    },
+    {
+     "id": "minecraft:gold_ingot",
+     "cantidad": 6
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "arbol",
+   "titulo": "Termitas de metal",
+   "texto": "Aprende Talador, mantén la C para poner el modo Árbol en la rueda y absorbe un tronco. Las hojas también cuentan.",
+   "icono": "minecraft:oak_log",
+   "x": 4.5,
+   "y": -1.5,
+   "requiere": [
+    "evolucion"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:arbol",
+     "texto": "Devora un árbol entero"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:coal",
+     "cantidad": 24
+    }
+   ],
+   "xp": 200
+  },
+  {
+   "id": "pinchos",
+   "titulo": "Cuidado dónde pisas",
+   "texto": "Con la mano vacía, el clic derecho lanza el ataque que tengas puesto. Los pinchos van en línea recta: haz que vengan en fila.",
+   "icono": "minecraft:pointed_dripstone",
+   "x": 4.5,
+   "y": 0,
+   "requiere": [
+    "evolucion"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:pinchos",
+     "texto": "Alcanza a tres con los pinchos"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 16
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "energia",
+   "titulo": "Enchúfame",
+   "texto": "Con la habilidad Conductor, mantén la R mirando una batería: cada 1.000 FE son un punto de masa. Y los rayos dejan de dolerte.",
+   "icono": "voltaje:bateria",
+   "x": 4.5,
+   "y": 1.5,
+   "requiere": [
+    "evolucion"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:energia",
+     "texto": "Bebe energía de una máquina"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:redstone",
+     "cantidad": 32
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "lanzar",
+   "titulo": "Lanzamiento de zombi",
+   "texto": "El primer clic lo agarra y te lo trae. El segundo lo lanza hacia donde mires. Un barranco ayuda.",
+   "icono": "minecraft:lead",
+   "x": 6,
+   "y": -1.5,
+   "requiere": [
+    "pinchos"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:tentaculo",
+     "texto": "Agarra a alguien"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:lanzar",
+     "texto": "Y lánzalo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:ender_pearl",
+     "cantidad": 6
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "martillo",
+   "titulo": "Aplastante",
+   "texto": "El brazo tarda un momento en bajar: espera a tenerlos cerca.",
+   "icono": "minecraft:anvil",
+   "x": 6,
+   "y": 0,
+   "requiere": [
+    "pinchos"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:martillo",
+     "texto": "Golpea a tres de un martillazo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:obsidian",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 2
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "tunel",
+   "titulo": "Por aquí, en línea recta",
+   "texto": "Necesitas Mordisco y luego Túnel. Si te agachas, absorbes de uno en uno aunque tengas puesto otro modo.",
+   "icono": "minecraft:deepslate",
+   "x": 6,
+   "y": 1.5,
+   "requiere": [
+    "pinchos"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:tunel",
+     "texto": "Devora un túnel"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 3
+    }
+   ],
+   "xp": 500
+  },
+  {
+   "id": "enorme",
+   "titulo": "Ni por la puerta",
+   "texto": "Sube la Densidad hasta el final y come sin parar. Una cápsula con energía ayuda mucho.",
+   "icono": "minecraft:obsidian",
+   "x": 7.5,
+   "y": 0,
+   "requiere": [
+    "martillo",
+    "tunel"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:enorme",
+     "texto": "Llega a 400 de masa"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_scrap",
+     "cantidad": 2
+    }
+   ],
+   "xp": 800,
+   "grande": true
+  },
+  {
+   "id": "perfecto",
+   "titulo": "El ser perfecto",
+   "texto": "Todas las ramas, todos los niveles. Ya no queda nada que no sepas hacer. Por ahora.",
+   "icono": "minecraft:nether_star",
+   "x": 9,
+   "y": 0,
+   "requiere": [
+    "enorme"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:todas",
+     "texto": "Conoce las dieciséis materias"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:perfecto",
+     "texto": "Completa el árbol"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:nether_star",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_enjambre:aleacion_viva",
+     "cantidad": 16
+    }
+   ],
+   "xp": 1500,
+   "grande": true
+  }
+ ]
+}

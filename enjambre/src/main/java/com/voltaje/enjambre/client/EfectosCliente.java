@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -12,6 +13,8 @@ import com.voltaje.enjambre.VoltajeEnjambre;
 import com.voltaje.enjambre.red.Red;
 import com.voltaje.enjambre.ser.Absorber;
 import com.voltaje.enjambre.ser.Cuerpo;
+import com.voltaje.enjambre.ser.Devorar;
+import com.voltaje.enjambre.ser.ReplicaEntity;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -22,9 +25,9 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -42,6 +45,8 @@ public final class EfectosCliente {
         final Vec3 a;
         final float fuerza;
         int edad = 0;
+        /** Quién lo hace, cuando es de una escena de ayuda y no se le puede buscar en el mundo. */
+        LivingEntity dueno;
 
         Suceso(int que, int quien, Vec3 a, float fuerza, int color, int dura) {
             this.que = que;
@@ -51,6 +56,10 @@ public final class EfectosCliente {
             this.color = color;
             this.dura = dura;
             this.semilla = Mth.floor(a.x * 31 + a.y * 7 + a.z * 17) & 0xFFFF;
+        }
+
+        LivingEntity quien(Level l) {
+            return dueno != null ? dueno : l.getEntity(quien) instanceof LivingEntity e ? e : null;
         }
     }
 
@@ -66,11 +75,8 @@ public final class EfectosCliente {
     private EfectosCliente() {
     }
 
-    public static void nuevo(Red.Efecto e) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null)
-            return;
-        int dura = switch (e.que()) {
+    private static int dura(int que) {
+        return switch (que) {
             case Red.PINCHO -> 26;
             case Red.LATIGO -> 11;
             case Red.MARTILLO -> 20;
@@ -78,13 +84,19 @@ public final class EfectosCliente {
             case Red.TRAGA -> 20;
             default -> 34;
         };
+    }
+
+    public static void nuevo(Red.Efecto e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null)
+            return;
         if (e.que() == Red.MARTILLO)
             Temblor.sumar(e.a(), 1.5f, 12, 18);
         if (e.que() == Red.IMPACTO)
             Temblor.sumar(e.a(), 4, 34, 60);
         if (e.que() == Red.LATIGO && mc.level.getEntity(e.quien()) instanceof Player p && Cuerpo.alien(p) != null)
             Cuerpo.de(p).ataca = 9;
-        SUCESOS.add(new Suceso(e.que(), e.quien(), e.a(), e.fuerza(), e.color(), dura));
+        SUCESOS.add(new Suceso(e.que(), e.quien(), e.a(), e.fuerza(), e.color(), dura(e.que())));
     }
 
     public static void devorado(Red.Devorado e) {
@@ -98,9 +110,43 @@ public final class EfectosCliente {
         }
     }
 
-    private static int tinte(ClientLevel l, BlockPos q, BlockState st) {
+    private static int tinte(Level l, BlockPos q, BlockState st) {
         int c = st.getMapColor(l, q).col;
         return c == 0 ? 0xB0B0B0 : Celulas.entre(c, 0xFFFFFF, 0.25f) & 0xFFFFFF;
+    }
+
+    // ------------------------------------------------------------------ en las escenas de ayuda
+
+    private static final Map<ReplicaEntity, List<Suceso>> ESCENA = new WeakHashMap<>();
+
+    /** Lo mismo, pero dentro de una escena de ayuda. */
+    public static void enEscena(ReplicaEntity e, int que, Vec3 a, float fuerza) {
+        Suceso s = new Suceso(que, 0, a, fuerza, e.cuerpo.color, dura(que));
+        s.dueno = e;
+        ESCENA.computeIfAbsent(e, x -> new ArrayList<>()).add(s);
+    }
+
+    public static void comeEnEscena(ReplicaEntity e, BlockPos q, BlockState st) {
+        Suceso s = new Suceso(BLOQUE, 0, q.getCenter(), 3, tinte(e.level(), q, st), 15);
+        s.dueno = e;
+        ESCENA.computeIfAbsent(e, x -> new ArrayList<>()).add(s);
+    }
+
+    public static void tickEscena(ReplicaEntity e) {
+        List<Suceso> l = ESCENA.get(e);
+        if (l != null)
+            l.removeIf(s -> ++s.edad > s.dura);
+    }
+
+    /** Lo que hace fuera del cuerpo uno que no es un jugador. La matriz viene puesta en sus pies. */
+    static void replica(PoseStack ms, MultiBufferSource b, ReplicaEntity e, float pt) {
+        Vec3 o = e.getPosition(pt);
+        ms.pushPose();
+        ms.translate(-o.x, -o.y, -o.z);
+        for (Suceso s : ESCENA.getOrDefault(e, List.of()))
+            suceso(ms, b, e.level(), s, pt);
+        fuera(ms, b, e.level(), e, e.cuerpo, pt);
+        ms.popPose();
     }
 
     static void tick() {
@@ -125,7 +171,7 @@ public final class EfectosCliente {
         return e.getEyePosition(pt).add(m.scale(0.72 * t)).add(der.scale(0.33 * t)).add(0, -0.27 * t, 0);
     }
 
-    private static int luz(ClientLevel l, Vec3 a) {
+    private static int luz(Level l, Vec3 a) {
         return LevelRenderer.getLightColor(l, BlockPos.containing(a.x, a.y + 0.3, a.z));
     }
 
@@ -151,21 +197,25 @@ public final class EfectosCliente {
             Cuerpo c = Cuerpo.alien(p);
             if (c == null || p.isInvisible())
                 continue;
-            if (c.blanco != null && c.formado())
-                absorber(ms, b, l, p, c, pt);
-            else
-                ZONAS.remove(p.getId());
-            if (c.presa >= 0 && l.getEntity(c.presa) instanceof LivingEntity v) {
-                Vec3 a = v.getPosition(pt).add(0, v.getBbHeight() * 0.55, 0);
-                tentaculo(ms, b, l, mano(p, pt), a, 1, c, p.tickCount + pt, v.getBbWidth());
-                enroscado(ms, b, l, v, c, pt);
-            } else if (c.agarre != null)
-                tentaculo(ms, b, l, mano(p, pt), c.agarre, Mth.lerp(pt, c.tiraAntes, c.tira), c, p.tickCount + pt, 0.4f);
+            fuera(ms, b, l, p, c, pt);
         }
         ms.popPose();
         b.endBatch(Celulas.tipo());
         b.endBatch(LuzEnjambre.BRILLO);
         b.endBatch(LuzEnjambre.ONDA);
+    }
+
+    private static void fuera(PoseStack ms, MultiBufferSource b, Level l, LivingEntity p, Cuerpo c, float pt) {
+        if (c.blanco != null && c.formado())
+            absorber(ms, b, l, p, c, pt);
+        else
+            ZONAS.remove(p.getId());
+        if (c.presa >= 0 && l.getEntity(c.presa) instanceof LivingEntity v) {
+            Vec3 a = v.getPosition(pt).add(0, v.getBbHeight() * 0.55, 0);
+            tentaculo(ms, b, l, mano(p, pt), a, 1, c, p.tickCount + pt, v.getBbWidth());
+            enroscado(ms, b, l, v, c, pt);
+        } else if (c.agarre != null)
+            tentaculo(ms, b, l, mano(p, pt), c.agarre, Mth.lerp(pt, c.tiraAntes, c.tira), c, p.tickCount + pt, 0.4f);
     }
 
     private static PoseStack.Pose en(PoseStack ms, Vec3 a) {
@@ -184,7 +234,11 @@ public final class EfectosCliente {
         LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), p.pose(), t, (color >> 16 & 255) / 255f, (color >> 8 & 255) / 255f, (color & 255) / 255f, a);
     }
 
-    private static void suceso(PoseStack ms, MultiBufferSource b, ClientLevel l, Suceso s, float pt) {
+    private static Cuerpo cuerpo(LivingEntity e) {
+        return e instanceof ReplicaEntity r ? r.cuerpo : Cuerpo.alien(e);
+    }
+
+    private static void suceso(PoseStack ms, MultiBufferSource b, Level l, Suceso s, float pt) {
         float t = s.edad + pt, k = Mth.clamp(t / s.dura, 0, 1);
         PoseStack.Pose p = en(ms, s.a);
         int luz = luz(l, s.a);
@@ -200,8 +254,10 @@ public final class EfectosCliente {
                     brillo(b, en(ms, s.a.add(0, 0.4, 0)), 0.9f * s.fuerza, s.color, 0.8f * (1 - t / 7));
             }
             case Red.LATIGO -> {
-                if (l.getEntity(s.quien) instanceof Player q && Cuerpo.alien(q) != null)
-                    tentaculo(ms, b, l, mano(q, pt), s.a, Mth.sin(k * Mth.PI), Cuerpo.de(q), q.tickCount + pt, 0);
+                LivingEntity q = s.quien(l);
+                Cuerpo c = cuerpo(q);
+                if (c != null)
+                    tentaculo(ms, b, l, mano(q, pt), s.a, Mth.sin(k * Mth.PI), c, q.tickCount + pt, 0);
             }
             case Red.MARTILLO -> {
                 float r = s.fuerza * (1 - (1 - k) * (1 - k)), baja = 1 - k;
@@ -222,16 +278,18 @@ public final class EfectosCliente {
                 aro(b, en(ms, s.a.add(0, 0.05, 0)), 2.2f * k, s.color, (1 - k) * 0.6f);
             }
             case Red.TRAGA -> {
-                if (!(l.getEntity(s.quien) instanceof LivingEntity q))
+                LivingEntity q = s.quien(l);
+                if (q == null)
                     return;
                 vuelve(b.getBuffer(Celulas.tipo()), ms, s, q.getPosition(pt).add(0, q.getBbHeight() * 0.6, 0), k, 60, 0.35f + s.fuerza * 0.5f, 0.09f, 0x9A4038, luz);
             }
             case BLOQUE -> {
-                Entity q = l.getEntity(s.quien);
-                Vec3 a = q instanceof LivingEntity v ? mano(v, pt) : s.a;
+                LivingEntity q = s.quien(l);
+                Cuerpo c = cuerpo(q);
+                Vec3 a = q != null ? mano(q, pt) : s.a;
                 deshecho(b.getBuffer(Celulas.tipo()), ms, s, a, t, luz);
                 if (k < 0.5f)
-                    brillo(b, p, 0.7f * (1 - k), Cuerpo.alien(q) == null ? 0x3CE8FF : Cuerpo.de((Player) q).color, 0.5f * (1 - k * 2));
+                    brillo(b, p, 0.7f * (1 - k), c == null ? 0x3CE8FF : c.color, 0.5f * (1 - k * 2));
             }
             default -> {
                 float r = 2 + s.fuerza * (1 - (1 - k) * (1 - k));
@@ -299,23 +357,24 @@ public final class EfectosCliente {
 
     // ------------------------------------------------------------------ absorber
 
-    private static void absorber(PoseStack ms, MultiBufferSource b, ClientLevel l, Player p, Cuerpo c, float pt) {
+    private static void absorber(PoseStack ms, MultiBufferSource b, Level l, LivingEntity p, Cuerpo c, float pt) {
         BlockState st = l.getBlockState(c.blanco);
         float q = Mth.clamp((c.avance + pt) / c.total, 0, 1), t = p.tickCount + pt;
         Vec3 mano = mano(p, pt), centro = c.blanco.getCenter(), toca = centro.relative(Direction.from3DDataValue(c.cara), 0.5);
         VertexConsumer vc = b.getBuffer(Celulas.tipo());
         if (c.enchufado) {
             // la energía sale a chorro hacia la mano
-            corriente(vc, ms, b, toca, mano, t, 34, c.color, true, 1);
+            corriente(vc, ms, l, toca, mano, t, 34, c.color, true, 1);
             brillo(b, en(ms, toca), 0.45f + 0.08f * Mth.sin(t * 1.7f), c.color, 0.8f);
             return;
         }
         if (st.isAir())
             return;
-        int modo = Absorber.modo(p, c).ordinal();
+        Devorar como = p instanceof Player x ? Absorber.modo(x, c) : Devorar.UNO;
+        int modo = como.ordinal();
         Zona z = ZONAS.get(p.getId());
         if (z == null || !z.blanco.equals(c.blanco) || z.modo != modo || z.cara != c.cara)
-            ZONAS.put(p.getId(), z = new Zona(c.blanco, c.cara, modo, Absorber.modo(p, c).zona(l, c.blanco, Direction.from3DDataValue(c.cara))));
+            ZONAS.put(p.getId(), z = new Zona(c.blanco, c.cara, modo, como.zona(l, c.blanco, Direction.from3DDataValue(c.cara))));
         int n = z.bloques.size(), celdas = n > 30 ? 2 : n > 9 ? 3 : 4;
         double lejos = 1;
         for (BlockPos x : z.bloques)
@@ -323,12 +382,12 @@ public final class EfectosCliente {
         for (BlockPos x : z.bloques)
             cubrir(vc, ms, l, x, toca, q, celdas, t, c, (float) (Math.sqrt(x.distSqr(c.blanco)) / lejos));
         // y lo que ya se ha soltado va entrando por la mano
-        corriente(vc, ms, b, toca, mano, t, 26, tinte(l, c.blanco, st), false, Mth.clamp(q * 4, 0, 1));
+        corriente(vc, ms, l, toca, mano, t, 26, tinte(l, c.blanco, st), false, Mth.clamp(q * 4, 0, 1));
         brillo(b, en(ms, toca), 0.3f + 0.25f * q, c.color, 0.45f);
     }
 
     /** Las piezas que trepan por las caras de un bloque hasta taparlo. */
-    private static void cubrir(VertexConsumer vc, PoseStack ms, ClientLevel l, BlockPos x, Vec3 toca, float q, int celdas, float t, Cuerpo c, float lejos) {
+    private static void cubrir(VertexConsumer vc, PoseStack ms, Level l, BlockPos x, Vec3 toca, float q, int celdas, float t, Cuerpo c, float lejos) {
         PoseStack.Pose p = en(ms, Vec3.atLowerCornerOf(x));
         float celda = 1f / celdas;
         int base = x.hashCode() & 0xFFFF;
@@ -360,12 +419,11 @@ public final class EfectosCliente {
     }
 
     /** Piezas en fila, en curva, del bloque a la mano. */
-    private static void corriente(VertexConsumer vc, PoseStack ms, MultiBufferSource b, Vec3 de, Vec3 a, float t, int cuantas, int color, boolean luz, float fuerza) {
+    private static void corriente(VertexConsumer vc, PoseStack ms, Level l, Vec3 de, Vec3 a, float t, int cuantas, int color, boolean luz, float fuerza) {
         if (fuerza <= 0.01f)
             return;
         PoseStack.Pose p = en(ms, de);
         Vec3 d = a.subtract(de);
-        ClientLevel l = Minecraft.getInstance().level;
         int claro = luz(l, a);
         for (int i = 0; i < cuantas; i++) {
             float q = Mth.frac(t * 0.055f * (0.8f + 0.4f * Celulas.azar(i, 1)) + Celulas.azar(i, 2)), ab = Mth.sin(q * Mth.PI), an = q * 9 + Celulas.azar(i, 3) * 6.3f + t * 0.05f, r = ab * (0.05f + 0.16f * Celulas.azar(i, 4));
@@ -378,7 +436,7 @@ public final class EfectosCliente {
 
     // ------------------------------------------------------------------ el tentáculo
 
-    private static void tentaculo(PoseStack ms, MultiBufferSource b, ClientLevel l, Vec3 de, Vec3 a, float cuanto, Cuerpo c, float t, float punta) {
+    private static void tentaculo(PoseStack ms, MultiBufferSource b, Level l, Vec3 de, Vec3 a, float cuanto, Cuerpo c, float t, float punta) {
         if (cuanto <= 0.02f)
             return;
         Vec3 d = a.subtract(de).scale(cuanto);
@@ -418,7 +476,7 @@ public final class EfectosCliente {
     private static int ultima = LightTexture.FULL_BRIGHT;
 
     /** El trozo que se enrosca en lo que ha cogido. */
-    private static void enroscado(PoseStack ms, MultiBufferSource b, ClientLevel l, LivingEntity v, Cuerpo c, float pt) {
+    private static void enroscado(PoseStack ms, MultiBufferSource b, Level l, LivingEntity v, Cuerpo c, float pt) {
         PoseStack.Pose p = en(ms, v.getPosition(pt));
         VertexConsumer vc = b.getBuffer(Celulas.tipo());
         int luz = luz(l, v.position()), n = Mth.clamp((int) (v.getBbWidth() * 60), 30, 110);

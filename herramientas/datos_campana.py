@@ -9,9 +9,9 @@ nombre delante (voltaje_defensa:nodriza); si ese mod no está, no cuenta.
 import json, os
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src', 'voltaje_planeta': 'planeta/src', 'voltaje_infeccion': 'infeccion/src', 'voltaje_feria': 'feria/src', 'voltaje_cocina': 'cocina/src', 'voltaje_heroe': 'heroe/src'}
-V, D, E, M, C, K, J, P, I, F, G, H = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:', 'voltaje_planeta:', 'voltaje_infeccion:', 'voltaje_feria:', 'voltaje_cocina:', 'voltaje_heroe:'
-LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J, 'p': P, 'i': I, 'f': F, 'g': G, 'h': H}
+CARPETAS = {'voltaje': 'src', 'voltaje_defensa': 'defensa/src', 'voltaje_espacio': 'espacio/src', 'voltaje_cromo': 'cromo/src', 'voltaje_jurasico': 'jurasico/src', 'voltaje_planeta': 'planeta/src', 'voltaje_infeccion': 'infeccion/src', 'voltaje_feria': 'feria/src', 'voltaje_cocina': 'cocina/src', 'voltaje_heroe': 'heroe/src', 'voltaje_enjambre': 'enjambre/src'}
+V, D, E, M, C, K, J, P, I, F, G, H, N = 'voltaje:', 'voltaje_defensa:', 'voltaje_espacio:', 'minecraft:', 'create:', 'voltaje_cromo:', 'voltaje_jurasico:', 'voltaje_planeta:', 'voltaje_infeccion:', 'voltaje_feria:', 'voltaje_cocina:', 'voltaje_heroe:', 'voltaje_enjambre:'
+LARGO = {'v': V, 'd': D, 'e': E, 'm': M, 'c': C, 'k': K, 'j': J, 'p': P, 'i': I, 'f': F, 'g': G, 'h': H, 'n': N}
 
 
 def nombre(s):
@@ -805,4 +805,32 @@ capitulo('voltaje_heroe', 'heroe', 44, 'El traje', 'h.nucleo_arco', 'E0403A',
       'Tres bloques y pico de traje. Sus puñetazos mandan a cualquiera a volar y rompen la piedra.', True),
     m('leyenda', 'No todos llevan capa', 'h.estatua_heroe', 9, 0, ['coloso', 'centinela'], [('logro', 'h.modulos', 'Llena de módulos un traje de cuatro huecos'), ('logro', 'h.fama_super', 'Llega a 300 de fama')], [('m.nether_star', 1), ('m.emerald_block', 8)], 1500,
       'Cuanta más fama, más emergencias te confían. Ya puedes dejar hueco para tu estatua en la plaza.', True),
+])
+
+capitulo('voltaje_enjambre', 'enjambre', 45, 'El enjambre', 'n.semilla_nanites', '3CE8FF',
+         'Un alien de nanites que cae del cielo sin nada. Absorbe materiales, aprende de ellos y conviértete en lo que quieras.', [
+    m('despertar', 'Somos muchos', 'n.semilla_nanites', 0, 0, [], [('logro', 'n.alien', 'Conviértete en un enjambre')], [('n.nanites', 8)], 100,
+      'En un mundo nuevo se elige al empezar. En uno ya empezado, fabrica la Semilla de nanites y mantén pulsado el clic derecho.', True),
+    m('comer', 'Ñam', 'n.nanites', 1.5, 0, 'despertar', [('logro', 'n.absorber', 'Absorbe algo que enseñe una materia'), ('logro', 'n.crecer', 'Llega a 100 de masa')], [('n.aleacion_viva', 2)], 100,
+      'Mano vacía, mira un bloque y mantén la R. También vale con lo que lleves en la mano o esté en el suelo. La masa es tu vida: no la dejes a cero.', True),
+    m('evolucion', 'Primer paso', 'n.aleacion_viva', 3, 0, 'comer', [('logro', 'n.evolucion', 'Aprende algo en el árbol')], [('m.iron_ingot', 12), ('m.copper_ingot', 12)], 150,
+      'Un toque a la C abre el árbol. Empieza por Densidad para que te quepa más masa, o por Garra para picar con la mano.', True),
+    m('ocho', 'De todo un poco', 'm.amethyst_shard', 3, -1.5, 'comer', [('logro', 'n.ocho', 'Conoce ocho materias')], [('m.slime_ball', 6), ('m.gold_ingot', 6)], 200,
+      'Cada materia nueva te dice para qué sirve. En JEI tienes la lista de lo que da cada cosa.'),
+    m('arbol', 'Termitas de metal', 'm.oak_log', 4.5, -1.5, 'evolucion', [('logro', 'n.arbol', 'Devora un árbol entero')], [('m.coal', 24)], 200,
+      'Aprende Talador, mantén la C para poner el modo Árbol en la rueda y absorbe un tronco. Las hojas también cuentan.'),
+    m('pinchos', 'Cuidado dónde pisas', 'm.pointed_dripstone', 4.5, 0, 'evolucion', [('logro', 'n.pinchos', 'Alcanza a tres con los pinchos')], [('v.lingote_acero', 16)], 300,
+      'Con la mano vacía, el clic derecho lanza el ataque que tengas puesto. Los pinchos van en línea recta: haz que vengan en fila.', True),
+    m('energia', 'Enchúfame', 'v.bateria', 4.5, 1.5, 'evolucion', [('logro', 'n.energia', 'Bebe energía de una máquina')], [('m.redstone', 32)], 300,
+      'Con la habilidad Conductor, mantén la R mirando una batería: cada 1.000 FE son un punto de masa. Y los rayos dejan de dolerte.'),
+    m('lanzar', 'Lanzamiento de zombi', 'm.lead', 6, -1.5, 'pinchos', [('logro', 'n.tentaculo', 'Agarra a alguien'), ('logro', 'n.lanzar', 'Y lánzalo')], [('m.ender_pearl', 6)], 300,
+      'El primer clic lo agarra y te lo trae. El segundo lo lanza hacia donde mires. Un barranco ayuda.'),
+    m('martillo', 'Aplastante', 'm.anvil', 6, 0, 'pinchos', [('logro', 'n.martillo', 'Golpea a tres de un martillazo')], [('m.obsidian', 8), ('m.diamond', 2)], 500,
+      'El brazo tarda un momento en bajar: espera a tenerlos cerca.', True),
+    m('tunel', 'Por aquí, en línea recta', 'm.deepslate', 6, 1.5, 'pinchos', [('logro', 'n.tunel', 'Devora un túnel')], [('m.diamond', 3)], 500,
+      'Necesitas Mordisco y luego Túnel. Si te agachas, absorbes de uno en uno aunque tengas puesto otro modo.'),
+    m('enorme', 'Ni por la puerta', 'm.obsidian', 7.5, 0, ['martillo', 'tunel'], [('logro', 'n.enorme', 'Llega a 400 de masa')], [('m.netherite_scrap', 2)], 800,
+      'Sube la Densidad hasta el final y come sin parar. Una cápsula con energía ayuda mucho.', True),
+    m('perfecto', 'El ser perfecto', 'm.nether_star', 9, 0, 'enorme', [('logro', 'n.todas', 'Conoce las dieciséis materias'), ('logro', 'n.perfecto', 'Completa el árbol')], [('m.nether_star', 1), ('n.aleacion_viva', 16)], 1500,
+      'Todas las ramas, todos los niveles. Ya no queda nada que no sepas hacer. Por ahora.', True),
 ])
