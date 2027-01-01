@@ -94,6 +94,8 @@ public final class CuerpoDibujo {
         public float masa = 100, formado = 1, tiempo = 0, dolor = 0, come = 0, martillo = 0, corta = 0, pulso = 0;
         /** Lo que empuja el tentáculo desde el brazo. */
         public float tira = 0;
+        /** De 0 a 1, lo que se ha hecho titán. */
+        public float titan = 0;
         public boolean furia = false;
         /** La materia que le cubre, la de antes, y por dónde va el cambio (de 0 a 1, del pecho a las puntas). */
         public Materia piel, pielAntes;
@@ -119,7 +121,8 @@ public final class CuerpoDibujo {
             v.piel = c.piel();
             v.pielAntes = c.pielAntes < 0 ? null : Materia.TODAS[c.pielAntes % Materia.TODAS.length];
             v.muda = Mth.clamp((c.muda + pt) / 16, 0, 1);
-            v.furia = c.golpe > 0 || c.presa >= 0 || e.swinging;
+            v.titan = Mth.lerp(pt, c.giganteAntes, c.gigante);
+            v.furia = c.golpe > 0 || c.presa >= 0 || e.swinging || c.titan;
             return v;
         }
     }
@@ -192,6 +195,8 @@ public final class CuerpoDibujo {
         hormigas(vc, p, luz, tinte, m, v);
         if (v.formado > 0.8f)
             adornos(vc, p, luz, tinte, m, v, Mth.clamp((v.formado - 0.8f) * 5, 0, 1));
+        if (v.titan > 0.02f)
+            titan(vc, p, luz, tinte, m, v, v.titan * v.titan * (3 - 2 * v.titan));
         if (m == Miembro.BRAZO_D && v.martillo > 0.01f)
             martillo(vc, p, luz, tinte, v);
         if (m == Miembro.BRAZO_D && v.corta > 0.02f && v.martillo <= 0)
@@ -326,7 +331,7 @@ public final class CuerpoDibujo {
     private static void hormigas(VertexConsumer vc, PoseStack.Pose p, int luz, int tinte, Miembro m, Vista v) {
         if (v.formado < 0.75f)
             return;
-        int cuantas = Math.round((m == Miembro.CUERPO ? 22 : m == Miembro.CABEZA ? 12 : 11) * Mth.clamp(0.4f + v.masa / 160, 0.4f, 1.5f));
+        int cuantas = Math.round((m == Miembro.CUERPO ? 22 : m == Miembro.CABEZA ? 12 : 11) * Mth.clamp(0.4f + v.masa / 160, 0.4f, 1.5f) * (1 + 1.6f * v.titan));
         float prisa = m == Miembro.BRAZO_D ? 1 + 3 * v.come : 1;
         for (int i = 0; i < cuantas; i++) {
             int n = 1000 + m.ordinal() * 100 + i;
@@ -346,7 +351,7 @@ public final class CuerpoDibujo {
             }
             if (m == Miembro.CABEZA && cara == 2 && y > -6.4f && y < -3.6f)
                 continue;
-            float l = (0.62f + 0.5f * Celulas.azar(n, 5)) * Mth.clamp(Math.min(q, 1 - q) * 9, 0, 1);
+            float l = (0.62f + 0.5f * Celulas.azar(n, 5)) * Mth.clamp(Math.min(q, 1 - q) * 9, 0, 1) * (1 - 0.35f * v.titan);
             boolean brilla = Celulas.azar(n, 6) > 0.72f;
             Celulas.caja(vc, p, m.cx() + x, y, m.cz() + z + atras(m, y, z), l / 2, l / 2, l / 2, v.tiempo * 0.03f * (r - 0.5f), 0, brilla ? Celulas.LUZ + n % 4 : Celulas.METAL + n % 8, brilla ? Celulas.mezcla(v.color, 0.9f) : metal(v, n),
                     brilla ? LightTexture.FULL_BRIGHT : luz, tinte);
@@ -498,6 +503,77 @@ public final class CuerpoDibujo {
         }
     }
 
+    /** Una pieza alargada de un punto a otro, en píxeles. */
+    private static void palo(VertexConsumer vc, PoseStack.Pose p, float ax, float ay, float az, float bx, float by, float bz, float gordo, float plano, int n, int color, int luz, int tinte) {
+        Celulas.palo(vc, p, ax, ay, az, bx, by, bz, gordo, plano, n, color, luz, tinte);
+    }
+
+    /** Lo que le crece al titán: cuernos, hombreras con púas, una fila de cuchillas por la espalda, puños de piedra de molino y grietas de luz. */
+    private static void titan(VertexConsumer vc, PoseStack.Pose p, int luz, int tinte, Miembro m, Vista v, float k) {
+        float t = v.tiempo, late = 0.6f + 0.4f * Mth.sin(t * 0.12f);
+        int brillo = LightTexture.FULL_BRIGHT, nada = OverlayTexture.NO_OVERLAY, fuego = Celulas.mezcla(Celulas.entre(v.color, 0xFFFFFF, 0.25f * late), 0.7f + 0.3f * late);
+        switch (m) {
+            case CABEZA -> {
+                for (int s = -1; s <= 1; s += 2)
+                    for (int i = 0; i < 3; i++) {
+                        float x = s * (1.6f + 1.1f * i), y = -7.6f + 0.9f * i, l = (4.6f - 1.1f * i) * k;
+                        palo(vc, p, x, y, 0.2f + i, x + s * l * 0.45f, y - l * 0.75f, 1.2f + i + l * 0.4f, 1.1f - 0.2f * i, 1.2f - 0.2f * i, i + 2, metal(v, 400 + i), luz, tinte);
+                        palo(vc, p, x + s * l * 0.45f, y - l * 0.75f, 1.2f + i + l * 0.4f, x + s * l * 0.55f, y - l * 1.35f, 0.4f + i + l * 0.2f, 0.6f, 0.7f, Celulas.CLARO + i, 0xFFC8D0DA, luz, tinte);
+                    }
+                // la mandíbula
+                for (int i = -2; i <= 2; i++)
+                    palo(vc, p, i * 1.1f, -0.6f, -3.3f, i * 0.95f, 1.1f * k - 0.3f * Math.abs(i), -4.3f, 0.7f, 0.8f, Celulas.CLARO + i + 2, 0xFFC8D0DA, luz, tinte);
+            }
+            case CUERPO -> {
+                for (int i = 0; i < 6; i++) {
+                    float y = 0.2f + i * 1.9f, l = (5 - Math.abs(i - 1.5f) * 0.75f) * k;
+                    palo(vc, p, 0, y, 2, 0, y - l * 0.75f, 2.4f + l, 0.8f, 1.6f, i, metal(v, 410 + i), luz, tinte);
+                    palo(vc, p, 0, y - l * 0.6f, 2.3f + l * 0.8f, 0, y - l * 1.15f, 2.6f + l * 1.15f, 0.45f, 0.8f, Celulas.LUZ + 4, fuego, brillo, nada);
+                    for (int s = -1; s <= 1; s += 2)
+                        palo(vc, p, s * 2.1f, y + 0.6f, 1.9f, s * 3.1f, y - l * 0.3f, 2.4f + l * 0.5f, 0.6f, 1, i + 1, metal(v, 420 + i), luz, tinte);
+                }
+                // las grietas del pecho, que salen del núcleo
+                float[][] g = { { -1, 3, -3.6f, 1.2f }, { -3.6f, 1.2f, -4.3f, -0.4f }, { 1, 3, 3.4f, 1 }, { 3.4f, 1, 4.3f, -0.3f }, { -1, 5, -2.6f, 7.4f }, { -2.6f, 7.4f, -1.6f, 10 }, { 1, 5, 2.5f, 7 }, { 2.5f, 7, 1.4f, 9.8f }, { 0, 5.4f, 0.1f, 8.6f } };
+                for (float[] q : g)
+                    palo(vc, p, q[0], q[1], -2.62f, q[2], q[3], -2.5f, 0.42f * k, 0.3f, Celulas.LUZ + 4, fuego, brillo, nada);
+                for (int s = -1; s <= 1; s += 2)
+                    for (int i = 0; i < 2; i++)
+                        pieza(vc, p, s * (2.3f + 0.3f * i), 0.9f + 1.9f * i, -2.5f, 1.7f * k, 0.8f * k, 0.55f, s * -0.14f, 0.12f, i + 4, metal(v, 430 + i), luz, tinte);
+            }
+            case BRAZO_D, BRAZO_I -> {
+                float s = m == Miembro.BRAZO_D ? -1 : 1, cx = m.cx();
+                pieza(vc, p, cx + s * 0.9f, -2.6f, 0, 3 * k, 1.1f * k, 3.1f * k, 0, 0, 2, metal(v, 440), luz, tinte);
+                pieza(vc, p, cx + s * 2.6f, -0.6f, 0, 0.6f * k, 2 * k, 2.6f * k, 0, 0, 3, metal(v, 441), luz, tinte);
+                for (int i = 0; i < 3; i++) {
+                    float z = (i - 1) * 1.9f, l = (4.4f - 1.1f * Math.abs(i - 1)) * k;
+                    palo(vc, p, cx + s, -3, z, cx + s * (1 + l * 0.55f), -3 - l, z * 1.35f, 1, 1.1f, i + 3, metal(v, 445 + i), luz, tinte);
+                    palo(vc, p, cx + s * (1 + l * 0.45f), -3 - l * 0.85f, z * 1.3f, cx + s * (1 + l * 0.75f), -3 - l * 1.3f, z * 1.45f, 0.5f, 0.5f, Celulas.LUZ + 4, fuego, brillo, nada);
+                    // las cuchillas del antebrazo
+                    palo(vc, p, cx + s * 2, 7.4f - 1.9f * i, 0.4f, cx + s * (2.4f + l * 0.4f), 5.2f - 1.9f * i - l * 0.35f, 1.6f, 0.6f, 1.1f, Celulas.CLARO + i, 0xFFB4BEC8, luz, tinte);
+                }
+                // el puño: un bloque de piezas apretadas con la luz asomando entre ellas
+                Celulas.caja(vc, p, cx, 9.6f, 0, 2.35f * k, 2 * k, 2.35f * k, 0, 0, Celulas.LUZ + 2, fuego, brillo, nada);
+                for (int i = -1; i <= 1; i++)
+                    for (int j = -1; j <= 1; j++)
+                        for (int q = -1; q <= 1; q++) {
+                            if (i == 0 && q == 0 && j == 0)
+                                continue;
+                            int n = 450 + (i + 1) * 9 + (j + 1) * 3 + q + 1;
+                            float r = 0.78f + 0.1f * Celulas.azar(n, 1);
+                            pieza(vc, p, cx + i * 1.75f * k, 9.6f + j * 1.55f * k, q * 1.75f * k, r * k, r * 0.92f * k, r * k, 0, 0, n, metal(v, n), luz, tinte);
+                        }
+            }
+            default -> {
+                pieza(vc, p, 0, 5, -2.4f, 1.7f * k, 2 * k, 0.8f * k, 0, 0.1f, 4, metal(v, 480), luz, tinte);
+                palo(vc, p, 0, 4.6f, -2.8f, 0, 2.6f, -2.8f - 2.6f * k, 0.9f, 1, 5, metal(v, 481), luz, tinte);
+                palo(vc, p, 0, 7.4f, -2.45f, 0, 10.6f, -2.35f, 0.4f * k, 0.3f, Celulas.LUZ + 4, fuego, brillo, nada);
+                for (int i = -1; i <= 1; i++)
+                    palo(vc, p, i * 1.4f, 11, -1.8f, i * 1.9f, 11.7f, -2.4f - 2.2f * k, 1.1f, 0.8f, Celulas.CLARO + i + 1, 0xFFB4BEC8, luz, tinte);
+                pieza(vc, p, 0, 10.4f, 0, 2.5f * k, 1.5f * k, 2.5f * k, 0, 0, 6, metal(v, 482), luz, tinte);
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ las armas del brazo
 
     /** El brazo se hincha y se vuelve un bloque macizo con las juntas al rojo. */
@@ -551,6 +627,13 @@ public final class CuerpoDibujo {
         ms.translate(0, -0.31, -0.25);
         LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), v.furia ? 0.26f : 0.18f, r, g, z, v.furia ? 0.55f : 0.3f);
         ms.popPose();
+        if (v.titan > 0.05f) {
+            ms.pushPose();
+            m.body.translateAndRotate(ms);
+            ms.translate(0, 0.25, -0.2);
+            LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), (0.52f + 0.06f * Mth.sin(v.tiempo * 0.12f)) * v.titan, r, g, z, 0.5f * v.titan);
+            ms.popPose();
+        }
         float mano = Math.max(v.come, Math.max(v.tira * 0.6f, v.martillo));
         if (mano > 0.03f) {
             ms.pushPose();

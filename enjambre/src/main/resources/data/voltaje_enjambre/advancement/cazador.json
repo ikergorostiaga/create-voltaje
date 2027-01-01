@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:cazados",
+  "display": {
+    "icon": {
+      "id": "voltaje_enjambre:modulo_cazador"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.cazador.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.cazador.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

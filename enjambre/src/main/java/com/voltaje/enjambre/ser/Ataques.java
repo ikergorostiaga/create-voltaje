@@ -82,11 +82,13 @@ public final class Ataques {
 
     public static boolean usar(ServerPlayer p, Cuerpo c) {
         Ataque a = Ataque.TODOS[c.ataque];
-        if (c.nucleo > 0)
+        if (c.nucleo > 0 || c.calambre > 0)
             return false;
         // hecho un charco sale de golpe, y con la forma de una criatura hace lo suyo
         if (c.liquido)
             return Liquido.emerger(p, c);
+        if (c.titan)
+            return Titan.boton(p, c);
         if (!c.criatura.isEmpty())
             return p.getMainHandItem().isEmpty() && !p.isPassenger() && p.isAlive() && Formas.boton(p, c);
         // con algo cogido, el mismo botón lo lanza
@@ -138,7 +140,9 @@ public final class Ataques {
         if (c.brotes.isEmpty())
             c.pinchados = 0;
         if (c.golpe > 0) {
-            if (c.golpe == Cuerpo.PEGA)
+            if (c.golpe == Cuerpo.PEGA && c.titan)
+                Titan.golpear(p, c, p.position().add(llano(p).scale(6)), 6.5, 30, false);
+            else if (c.golpe == Cuerpo.PEGA)
                 martillazo(l, p, c);
             if (++c.golpe > Cuerpo.GOLPE) {
                 c.golpe = 0;
@@ -177,7 +181,7 @@ public final class Ataques {
 
     /** La altura del suelo cerca de esa altura, o nada si no lo hay. */
     @Nullable
-    private static Double suelo(ServerLevel l, double x, double y, double z) {
+    public static Double suelo(ServerLevel l, double x, double y, double z) {
         for (int k = 2; k >= -4; k--) {
             BlockPos q = BlockPos.containing(x, y + k, z);
             var f = l.getBlockState(q).getCollisionShape(l, q);

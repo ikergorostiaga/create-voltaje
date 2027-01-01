@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HRH",
+    "CNC",
+    "HRH"
+  ],
+  "key": {
+    "H": {
+      "tag": "c:ingots/copper"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "C": {
+      "item": "voltaje:circuito"
+    },
+    "N": {
+      "item": "voltaje_enjambre:nanites"
+    }
+  },
+  "result": {
+    "id": "voltaje_enjambre:modulo_cazador",
+    "count": 1
+  }
+}

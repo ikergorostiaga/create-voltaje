@@ -139,7 +139,12 @@ public final class EnjambreHud {
             roto(g, mc.font, c, w, h, pt);
             return;
         }
+        if (c.calambre > 0)
+            calambre(g, w, h, pt);
         masa(g, mc.font, p, c, w, h, pt);
+        atencion(g, mc.font, c, w, h, pt);
+        if (c.colmena != null)
+            colmena(g, mc.font, p, c, w, h, pt);
         puesto(g, mc.font, p, c, w, h);
         if (mc.screen == null && mc.options.getCameraType().isFirstPerson())
             mira(g, p, c, w, h, pt);
@@ -212,6 +217,16 @@ public final class EnjambreHud {
         int x = w / 2 + 98, y = h - 21;
         Ataque a = Ataque.TODOS[c.ataque];
         com.voltaje.enjambre.ser.Forma forma = c.forma(p.level());
+        if (c.titan) {
+            // el puñetazo, y lo que aguanta de titán con la masa que queda
+            float falta = Mth.clamp(c.enfriaForma / 45f, 0, 1);
+            caja(g, x, y, falta <= 0 ? 0xFF000000 | c.color : 0xFF55606C);
+            Trazo.icono(g, "titan", x + 10, y + 10, 16, falta <= 0 ? 0xFFFFFFFF : 0xFF7C8894);
+            if (falta > 0)
+                g.fill(x + 1, y + 19 - Math.round(18 * falta), x + 19, y + 19, 0x90101418);
+            g.drawString(f, com.voltaje.enjambre.ser.Habilidad.TITAN.texto(), x + 24, y + 6, c.masa < com.voltaje.enjambre.ser.Titan.MINIMA + 15 && reloj / 5 % 2 == 0 ? 0xFFFF5A4A : 0xFFFFFFFF, true);
+            return;
+        }
         if (c.liquido) {
             caja(g, x, y, 0xFF000000 | c.color);
             Trazo.icono(g, "liquido", x + 10, y + 10, 16, 0xFFFFFFFF);
@@ -259,6 +274,65 @@ public final class EnjambreHud {
         Trazo.hexagono(g, cx, cy, 7 + Mth.sin((reloj + pt) * 0.4f), 0xFFFFFFFF);
         Trazo.hexagono(g, cx, cy, 5.5f, 0xFF000000 | c.color);
         g.drawCenteredString(f, Component.translatable("hud.voltaje_enjambre.rehaciendo"), w / 2, h - 38, 0xFFFFFFFF);
+    }
+
+    /** Chispazos por los bordes mientras dura el calambre. */
+    private static void calambre(GuiGraphics g, int w, int h, float pt) {
+        float t = reloj + pt;
+        for (int i = 0; i < 5; i++)
+            g.renderOutline(i * 5, i * 5, w - i * 10, h - i * 10, (int) ((70 + 40 * Mth.sin(t * 1.9f)) / (i + 1)) << 24 | 0x8CD0FF);
+        for (int i = 0; i < 9; i++) {
+            int n = reloj / 2 * 11 + i * 37, lado = i % 4;
+            float q = Celulas.azar(n, 1), x = lado == 0 ? 0 : lado == 1 ? w : q * w, y = lado == 2 ? 0 : lado == 3 ? h : q * h, dx = lado == 0 ? 1 : lado == 1 ? -1 : 0, dy = lado == 2 ? 1 : lado == 3 ? -1 : 0;
+            for (int k = 1; k <= 7; k++) {
+                float largo = 7 + 9 * Celulas.azar(n + k, 2), s = (Celulas.azar(n + k, 3) - 0.5f) * 26, bx = x + dx * largo + (dx == 0 ? s : 0), by = y + dy * largo + (dy == 0 ? s : 0);
+                Trazo.linea(g, x, y, bx, by, 2.6f - 0.3f * k, (210 - 24 * k) << 24 | 0x9CD8FF);
+                Trazo.linea(g, x, y, bx, by, 1, (230 - 24 * k) << 24 | 0xFFFFFF);
+                x = bx;
+                y = by;
+            }
+        }
+    }
+
+    /** El ojo de los cazadores: se va abriendo y llenando según la atención que se llama. */
+    private static void atencion(GuiGraphics g, Font f, Cuerpo c, int w, int h, float pt) {
+        float k = Mth.clamp(c.atencion / 100, 0, 1);
+        if (k < 0.12f)
+            return;
+        float x = w / 2f - 104, y = h - 37, t = reloj + pt, a = Mth.clamp((k - 0.12f) * 8, 0.1f, 1);
+        boolean ya = k >= 0.8f;
+        int al = (int) (255 * a) << 24, color = Celulas.entre(0xFFE04C, 0xFF4030, (k - 0.3f) * 1.6f) & 0xFFFFFF;
+        Trazo.hexagono(g, x, y, 10, (int) (200 * a) << 24 | 0x101418);
+        for (int i = 0; i < 12; i++) {
+            float an = i * Mth.TWO_PI / 12 + 0.05f;
+            int q = i < k * 12 ? al | (ya && reloj / 5 % 2 == 0 ? 0xFFFFFF : color) : al | 0x30383F;
+            Trazo.sector(g, x, y, 10, 12, an, an + Mth.TWO_PI / 12 - 0.1f, q, q);
+        }
+        Trazo.icono(g, "ojo", x, y, 14 + (ya ? 1.5f * Mth.sin(t * 0.5f) : 0), al | color);
+    }
+
+    /** Hacia dónde queda la colmena rival y a cuánto. */
+    private static void colmena(GuiGraphics g, Font f, LocalPlayer p, Cuerpo c, int w, int h, float pt) {
+        if (p.level().dimension() != net.minecraft.world.level.Level.OVERWORLD)
+            return;
+        var o = p.getPosition(pt);
+        double dx = c.colmena.getX() + 0.5 - o.x, dz = c.colmena.getZ() + 0.5 - o.z, lejos = Math.sqrt(dx * dx + dz * dz);
+        if (lejos < 24)
+            return;
+        float a = (float) Mth.atan2(-dx, dz) - p.getViewYRot(pt) * Mth.DEG_TO_RAD;
+        String s = Component.translatable("hud.voltaje_enjambre.colmena", (int) (lejos / 10) * 10).getString();
+        int ancho = f.width(s) + 30, x = w - ancho - 6, y = h - 26;
+        g.fill(x, y, x + ancho, y + 20, 0xB0101418);
+        g.fill(x, y, x + 2, y + 20, 0xFFFF3A28);
+        float cx = x + 13, cy = y + 10, sa = Mth.sin(a), ca = -Mth.cos(a);
+        Trazo.hexagono(g, cx, cy, 8.5f, 0xFF2A1416);
+        // una flecha: el palo y las dos alas
+        Trazo.linea(g, cx - sa * 5, cy - ca * 5, cx + sa * 5, cy + ca * 5, 2, 0xFFFF6A50);
+        for (int i = -1; i <= 1; i += 2) {
+            float b = a + Mth.PI + i * 0.7f;
+            Trazo.linea(g, cx + sa * 6, cy + ca * 6, cx + sa * 6 + Mth.sin(b) * 5, cy + ca * 6 - Mth.cos(b) * 5, 2, 0xFFFF6A50);
+        }
+        g.drawString(f, s, x + 25, y + 6, 0xFFFFC0B4, true);
     }
 
     private static void caja(GuiGraphics g, int x, int y, int borde) {

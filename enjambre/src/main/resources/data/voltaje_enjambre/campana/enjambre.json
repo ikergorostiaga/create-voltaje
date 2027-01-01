@@ -523,6 +523,313 @@
    "grande": true
   },
   {
+   "id": "crias",
+   "titulo": "Papá enjambre",
+   "texto": "Aprende Crías (detrás de Vetas). En la rueda de la C se abre su pantalla: hazlas ahí y dile a cada una si te sigue, pelea, mina o recoge.",
+   "icono": "minecraft:spider_eye",
+   "x": 3,
+   "y": 1.5,
+   "requiere": [
+    "evolucion"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:cria",
+     "texto": "Suelta tu primera cría"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:cria_mina",
+     "texto": "Que una te traiga mineral"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:iron_ingot",
+     "cantidad": 16
+    },
+    {
+     "id": "voltaje_enjambre:nanites",
+     "cantidad": 12
+    }
+   ],
+   "xp": 300,
+   "grande": true
+  },
+  {
+   "id": "camada",
+   "titulo": "Familia numerosa",
+   "texto": "Cada nivel de la habilidad deja tener dos más, y cada nivel de tu nido, otra.",
+   "icono": "voltaje_enjambre:aleacion_viva",
+   "x": 3,
+   "y": 3,
+   "requiere": [
+    "crias"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:cria_lucha",
+     "texto": "Que una cría acabe con un enemigo"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:camada",
+     "texto": "Ten seis crías a la vez"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_enjambre:aleacion_viva",
+     "cantidad": 6
+    },
+    {
+     "id": "minecraft:gold_ingot",
+     "cantidad": 8
+    }
+   ],
+   "xp": 400
+  },
+  {
+   "id": "nido",
+   "titulo": "Hogar, pegajoso hogar",
+   "texto": "Dale energía de Voltaje con un cable: la convierte en masa, te recarga si estás cerca y saca el doble de los minerales. El suelo se va llenando de manto.",
+   "icono": "voltaje_enjambre:nido",
+   "x": 4.5,
+   "y": 4.5,
+   "requiere": [
+    "crias"
+   ],
+   "tareas": [
+    {
+     "tipo": "tener",
+     "id": "voltaje_enjambre:nido"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:nido",
+     "texto": "Planta tu nido"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:refinar",
+     "texto": "Refina un mineral dentro"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 24
+    },
+    {
+     "id": "minecraft:amethyst_shard",
+     "cantidad": 16
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "nido_grande",
+   "titulo": "La torre viva",
+   "texto": "Pide masa del nido y materias tuyas. Con el segundo nivel se defiende solo y, si mueres, vuelves a nacer aquí.",
+   "icono": "minecraft:beacon",
+   "x": 6,
+   "y": 4.5,
+   "requiere": [
+    "nido"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:nido_grande",
+     "texto": "Haz crecer el nido hasta el tercer nivel"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_scrap",
+     "cantidad": 2
+    },
+    {
+     "id": "minecraft:ender_pearl",
+     "cantidad": 4
+    }
+   ],
+   "xp": 700,
+   "grande": true
+  },
+  {
+   "id": "cazados",
+   "titulo": "Nos han visto",
+   "texto": "El ojo que sale al lado de la masa se llena según comes. Sus armas eléctricas son tu punto flaco: la piel de cobre las aguanta, y hecho un charco te escapas de la red.",
+   "icono": "minecraft:ender_eye",
+   "x": 6,
+   "y": 3,
+   "requiere": [
+    "liquido"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:cazados",
+     "texto": "Que vengan a por ti"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:cazador",
+     "texto": "Acaba con un cazador"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_enjambre:modulo_cazador",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 3
+    }
+   ],
+   "xp": 600,
+   "grande": true
+  },
+  {
+   "id": "patrulla",
+   "titulo": "Patrulla perdida",
+   "texto": "Si no dejas a ninguno, tardarán en mandar otra. El módulo que sueltan borra tu rastro con el clic derecho.",
+   "icono": "voltaje_enjambre:modulo_cazador",
+   "x": 7.5,
+   "y": 3,
+   "requiere": [
+    "cazados"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:patrulla",
+     "texto": "Acaba con una patrulla entera"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:borrar",
+     "texto": "Borra tu rastro"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 8
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 3
+    }
+   ],
+   "xp": 700
+  },
+  {
+   "id": "colmena",
+   "titulo": "No estamos solos",
+   "texto": "Con el nido completo, su pantalla tiene un botón para buscarla. Una flecha abajo a la derecha te dice hacia dónde queda.",
+   "icono": "voltaje_enjambre:corazon_colmena",
+   "x": 7.5,
+   "y": 4.5,
+   "requiere": [
+    "nido_grande"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:buscar",
+     "texto": "Busca la colmena desde el nido"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:colmena",
+     "texto": "Llega hasta ella"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 3
+    },
+    {
+     "id": "minecraft:ender_pearl",
+     "cantidad": 6
+    }
+   ],
+   "xp": 600,
+   "grande": true
+  },
+  {
+   "id": "reina",
+   "titulo": "Jaque a la reina",
+   "texto": "Despierta cuando te acercas al corazón. Ve con la masa llena y el segundo núcleo cargado. Cuando se agache va a saltar encima de ti, y los rayos le hacen el doble de daño.",
+   "icono": "voltaje_enjambre:nucleo_reina",
+   "x": 9,
+   "y": 4.5,
+   "requiere": [
+    "colmena"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:reina",
+     "texto": "Vence a la reina"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:diamond_block",
+     "cantidad": 1
+    }
+   ],
+   "xp": 1500,
+   "grande": true
+  },
+  {
+   "id": "titan",
+   "titulo": "Ahora somos ENORMES",
+   "texto": "Absorbe el núcleo de la reina, aprende Titán y elígelo en la rueda. Hacen falta 160 de masa y se va gastando sin parar.",
+   "icono": "minecraft:netherite_block",
+   "x": 9,
+   "y": 3,
+   "requiere": [
+    "reina"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:titan",
+     "texto": "Conviértete en titán"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:aplastar",
+     "texto": "Aplasta a un enemigo de un pisotón"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_block",
+     "cantidad": 1
+    },
+    {
+     "id": "voltaje_enjambre:aleacion_viva",
+     "cantidad": 16
+    }
+   ],
+   "xp": 1500,
+   "grande": true
+  },
+  {
    "id": "perfecto",
    "titulo": "El ser perfecto",
    "texto": "Todas las ramas, todos los niveles. Ya no queda nada que no sepas hacer. Por ahora.",

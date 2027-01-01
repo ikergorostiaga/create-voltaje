@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:alien",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.cazados.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.cazados.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

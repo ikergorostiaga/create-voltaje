@@ -93,6 +93,11 @@ public class EvolucionScreen extends PantallaEnjambre {
             minecraft.setScreen(new CriaturasScreen());
             return;
         }
+        if (c.sabe(Habilidad.CRIAS) && pestana(g, x + 96, y + 2, Component.translatable("evolucion.voltaje_enjambre.crias").getString(), 0xFF000000 | c.color)) {
+            pulsar();
+            minecraft.setScreen(new CriasScreen());
+            return;
+        }
         g.fill(x + ARBOL - 6, y + 20, x + ARBOL - 5, y + alto() - 4, 0xFF2A343E);
         g.fill(x + 270, y + 20, x + 271, y + alto() - 4, 0xFF2A343E);
         arbol(g, c, x + ARBOL, y + 20);

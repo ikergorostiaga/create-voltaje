@@ -45,6 +45,7 @@ public final class Liquido {
         }
         Ataques.soltar(p, c);
         c.criatura = "";
+        c.titan = false;
         c.liquido = true;
         c.absorbe = false;
         p.getAbilities().flying &= p.isCreative();

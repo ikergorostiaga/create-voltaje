@@ -1,5 +1,8 @@
 {
   "values": [
-    "voltaje_enjambre:semilla_nanites"
+    "voltaje_enjambre:semilla_nanites",
+    "voltaje_enjambre:nido",
+    "voltaje_enjambre:nucleo_reina",
+    "voltaje_enjambre:corazon_colmena"
   ]
 }

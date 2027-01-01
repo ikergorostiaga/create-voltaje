@@ -7,7 +7,10 @@ import com.voltaje.enjambre.EnjambreRegistro;
 import com.voltaje.enjambre.Logros;
 import com.voltaje.enjambre.VoltajeEnjambre;
 import com.voltaje.enjambre.llegada.CapsulaEntity;
+import com.voltaje.enjambre.caza.Caza;
+import com.voltaje.enjambre.colmena.Colmena;
 import com.voltaje.enjambre.llegada.Llegada;
+import com.voltaje.enjambre.nido.NidoBlockEntity;
 import com.voltaje.enjambre.red.Red;
 
 import net.minecraft.core.BlockPos;
@@ -60,7 +63,9 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
+import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.entity.player.PlayerRespawnPositionEvent;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.entity.LivingEntity;
@@ -94,6 +99,7 @@ public final class CuerpoEventos {
 
     public static void tick(ServerPlayer p, Cuerpo c) {
         elegir(p, c);
+        Colmena.tick(p, c.ser == Cuerpo.ALIEN ? c : null);
         for (Iterator<Cuerpo.Frase> i = c.frases.iterator(); i.hasNext();) {
             Cuerpo.Frase f = i.next();
             if (f.cuando() <= 0) {
@@ -125,6 +131,9 @@ public final class CuerpoEventos {
         Nucleo.tick(p, c);
         Liquido.tick(p, c);
         Formas.tick(p, c);
+        Titan.tick(p, c);
+        Crias.tick(p, c);
+        Caza.tick(p, c);
         c.medir(p);
         comer(p, c);
         piel(p, c);
@@ -207,20 +216,20 @@ public final class CuerpoEventos {
         // lo que cambia con la piel y con la forma que tenga
         Forma f = si ? c.forma(p.level()) : null;
         Materia m = si ? c.piel() : null;
-        boolean charco = si && c.liquido, nucleo = si && c.nucleo > 0;
+        boolean charco = si && c.liquido, nucleo = si && c.nucleo > 0, titan = si && c.titan;
         double pesa = m == null ? 0 : m == Materia.OBSIDIANA ? -0.1 : m == Materia.ACERO || m == Materia.PIEDRA || m == Materia.NETHERITA ? -0.05 : m == Materia.REDSTONE ? 0.22 : 0;
         poner(p, Attributes.MAX_HEALTH, si ? -12 : 0, Operation.ADD_VALUE);
         if (p.getHealth() > p.getMaxHealth())
             p.setHealth(p.getMaxHealth());
-        poner(p, Attributes.ATTACK_DAMAGE, nucleo || charco ? -0.9 : mano ? 1 + (filo == 0 ? 0 : 1 + filo * 3) + (f == null ? 0 : f.pega * 0.7) : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.MOVEMENT_SPEED, si ? nucleo ? -0.3 : 0.05 + agil * 0.12 + pesa + (f == null ? 0 : f.prisa) + (charco ? c.nivel(Habilidad.LIQUIDO) * 0.15 : 0) : 0, Operation.ADD_MULTIPLIED_BASE);
+        poner(p, Attributes.ATTACK_DAMAGE, nucleo || charco ? -0.9 : mano ? 1 + (filo == 0 ? 0 : 1 + filo * 3) + (f == null ? 0 : f.pega * 0.7) + (titan ? 14 : 0) : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.MOVEMENT_SPEED, si ? nucleo ? -0.3 : 0.05 + agil * 0.12 + pesa + (f == null ? 0 : f.prisa) + (charco ? c.nivel(Habilidad.LIQUIDO) * 0.15 : 0) + (titan ? 0.5 : 0) : 0, Operation.ADD_MULTIPLIED_BASE);
         poner(p, Attributes.ATTACK_SPEED, si ? agil * 0.5 + (m == Materia.REDSTONE ? 1 : 0) : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.STEP_HEIGHT, charco ? 0.6 : si && (agil >= 2 || f != null && f.medida.width() > 1.1f) ? 0.5 : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.JUMP_STRENGTH, si ? nucleo ? -0.15 : salta * 0.1 + (f == null ? 0 : f.salto) : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.SAFE_FALL_DISTANCE, si ? 2 + salta * 4 : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.BLOCK_INTERACTION_RANGE, si ? lejos * 1.5 : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.ENTITY_INTERACTION_RANGE, si ? lejos * 0.8 : 0, Operation.ADD_VALUE);
-        poner(p, Attributes.KNOCKBACK_RESISTANCE, si ? c.nivel(Habilidad.DENSIDAD) * 0.1 + (m == Materia.OBSIDIANA || m == Materia.NETHERITA ? 0.6 : m == Materia.PIEDRA || m == Materia.ACERO ? 0.25 : 0) + (f != null && f.medida.width() > 1.2f ? 0.5 : 0) : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.STEP_HEIGHT, titan ? 1.6 : charco ? 0.6 : si && (agil >= 2 || f != null && f.medida.width() > 1.1f) ? 0.5 : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.JUMP_STRENGTH, si ? nucleo ? -0.15 : salta * 0.1 + (f == null ? 0 : f.salto) + (titan ? 0.35 : 0) : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.SAFE_FALL_DISTANCE, si ? 2 + salta * 4 + (titan ? 20 : 0) : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.BLOCK_INTERACTION_RANGE, si ? lejos * 1.5 + (titan ? 4 : 0) : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.ENTITY_INTERACTION_RANGE, si ? lejos * 0.8 + (titan ? 4 : 0) : 0, Operation.ADD_VALUE);
+        poner(p, Attributes.KNOCKBACK_RESISTANCE, si ? c.nivel(Habilidad.DENSIDAD) * 0.1 + (m == Materia.OBSIDIANA || m == Materia.NETHERITA ? 0.6 : m == Materia.PIEDRA || m == Materia.ACERO ? 0.25 : 0) + (f != null && f.medida.width() > 1.2f ? 0.5 : 0) + (titan ? 1 : 0) : 0, Operation.ADD_VALUE);
         poner(p, NeoForgeMod.CREATIVE_FLIGHT, f != null && f.sabe(Forma.VUELA) ? 1 : 0, Operation.ADD_VALUE);
         boolean nada = f != null && f.sabe(Forma.NADA);
         poner(p, NeoForgeMod.SWIM_SPEED, nada ? 1.3 : charco ? 0.5 : 0, Operation.ADD_VALUE);
@@ -229,7 +238,7 @@ public final class CuerpoEventos {
         AttributeInstance t = p.getAttribute(Attributes.SCALE);
         AttributeModifier ya = t == null ? null : t.getModifier(ID);
         double hay = ya == null ? 0 : ya.amount(), quiere = si ? c.talla() - 1 : 0;
-        double va = Math.abs(quiere - hay) < 0.012 ? hay : hay + Math.clamp(quiere - hay, -0.03, 0.02);
+        double va = Math.abs(quiere - hay) < 0.012 ? hay : hay + Math.clamp(quiere - hay, hay > 0.15 ? -0.22 : -0.03, titan ? 0.16 : 0.02);
         poner(p, Attributes.SCALE, si ? Math.round(va * 1000) / 1000.0 : 0, Operation.ADD_VALUE);
         if (!si) {
             p.removeTag(ALIEN);
@@ -272,7 +281,12 @@ public final class CuerpoEventos {
             event.setCanceled(true);
             return;
         }
-        event.setAmount(event.getAmount() * deja);
+        event.setAmount(event.getAmount() * deja * (c.titan ? 0.6f : 1));
+        // las armas de los cazadores
+        if (s.is(Caza.ELECTRICO)) {
+            event.setAmount(event.getAmount() * Caza.deja(c));
+            return;
+        }
         if (s.is(DamageTypeTags.IS_LIGHTNING)) {
             // la electricidad le revuelve las piezas, hasta que aprende a bebérsela
             if (c.sabe(Habilidad.CONDUCTOR)) {
@@ -333,6 +347,9 @@ public final class CuerpoEventos {
         if (c == null)
             return;
         float v = event.getEntity().getMaxHealth();
+        // comerse a un aldeano no pasa desapercibido
+        if (event.getEntity() instanceof net.minecraft.world.entity.npc.AbstractVillager && !p.isCreative() && c.tregua <= 0)
+            Caza.llamar(p, c, 8);
         Evolucion.recibir(p, c, new Alimento.Da(Math.min(30, v * 0.4f), Materia.ORGANICO, event.getEntity() instanceof Animal ? 3 : 2), 1);
         Red.efecto(p.serverLevel(), Red.TRAGA, p, event.getEntity().position().add(0, event.getEntity().getBbHeight() / 2, 0), event.getEntity().getBbWidth(), c.color);
     }
@@ -615,8 +632,33 @@ public final class CuerpoEventos {
         if (c != null && !event.isEndConquered()) {
             c.masa = Math.max(Cuerpo.AL_VOLVER, c.masa);
             c.forma = Cuerpo.FORMAR / 2;
+            // en casa se vuelve con más cuerpo
+            if (event.getEntity() instanceof ServerPlayer p) {
+                NidoBlockEntity n = NidoBlockEntity.cerca(p.level(), p.blockPosition(), p, 9);
+                if (n != null && n.nivel >= 2) {
+                    float m = Math.min(n.masa, 80);
+                    n.ganar(-m);
+                    c.ganar(m);
+                }
+            }
         }
         volver(event.getEntity());
+    }
+
+    /** Con un nido de segundo nivel se vuelve a nacer allí. */
+    @SubscribeEvent
+    public static void alElegirSitio(PlayerRespawnPositionEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p))
+            return;
+        Cuerpo c = Cuerpo.alien(p);
+        if (c == null || c.hogar == null || c.nido < 2)
+            return;
+        ServerLevel l = p.server.getLevel(c.hogar.dimension());
+        if (l == null || !(l.getBlockEntity(c.hogar.pos()) instanceof NidoBlockEntity n) || !n.es(p) || n.nivel < 2)
+            return;
+        Vec3 v = n.sitio(p);
+        if (v != null)
+            event.setDimensionTransition(new DimensionTransition(l, v, Vec3.ZERO, p.getYRot(), 0, false, DimensionTransition.DO_NOTHING));
     }
 
     private static void volver(Player p) {
@@ -654,10 +696,11 @@ public final class CuerpoEventos {
         Cuerpo c = Cuerpo.alien(event.getEntity());
         if (c == null || !(event.getEntity() instanceof ServerPlayer p))
             return;
-        c.liquido = false;
+        c.liquido = c.titan = false;
         c.criatura = "";
-        c.nucleo = 0;
+        c.nucleo = c.calambre = 0;
         c.masa = 0;
+        c.atencion = Math.min(c.atencion, 40);
         p.serverLevel().sendParticles(EnjambreRegistro.CHISPA.get(), p.getX(), p.getY() + 0.9, p.getZ(), 120, 0.3, 0.6, 0.3, 0.35);
         p.serverLevel().sendParticles(ParticleTypes.SMOKE, p.getX(), p.getY() + 0.9, p.getZ(), 12, 0.2, 0.4, 0.2, 0.02);
     }

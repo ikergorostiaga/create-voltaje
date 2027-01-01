@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:nido_grande",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.buscar.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.buscar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:cazador",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_helmet"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.patrulla.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.patrulla.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

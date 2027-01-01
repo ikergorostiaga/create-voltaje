@@ -70,6 +70,14 @@ public final class Celulas {
         }
     }
 
+    /** Una caja alargada de un punto a otro. */
+    public static void palo(VertexConsumer vc, PoseStack.Pose p, float ax, float ay, float az, float bx, float by, float bz, float gordo, float plano, int ficha, int color, int luz, int tinte) {
+        float dx = bx - ax, dy = by - ay, dz = bz - az, l = Mth.sqrt(dx * dx + dy * dy + dz * dz);
+        if (l < 1e-4f)
+            return;
+        caja(vc, p, (ax + bx) / 2, (ay + by) / 2, (az + bz) / 2, gordo / 2, plano / 2, l / 2, (float) Mth.atan2(dx, dz), -(float) Math.asin(Mth.clamp(dy / l, -1, 1)), ficha, color, luz, tinte);
+    }
+
     /** Cuánto hay que afinar una pieza que pasa pegada a la cámara, para que no tape la vista. */
     public static float fina(PoseStack.Pose p, float x, float y, float z) {
         return Mth.clamp((p.pose().transformPosition(x, y, z, new org.joml.Vector3f()).length() - 0.2f) * 0.42f, 0, 1);

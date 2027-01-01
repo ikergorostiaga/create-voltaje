@@ -48,6 +48,22 @@ public final class Posturas {
                 m.leftArm.xRot -= 0.1f;
             }
         }
+        float ti = Mth.lerp(pt, c.giganteAntes, c.gigante);
+        if (ti > 0 && c.golpe <= 0) {
+            // el titán anda despacio, con los puños por delante y los brazos muy abiertos
+            m.rightArm.zRot += 0.22f * ti;
+            m.leftArm.zRot -= 0.22f * ti;
+            m.rightArm.xRot = Mth.lerp(ti * 0.4f, m.rightArm.xRot, -0.35f);
+            m.leftArm.xRot = Mth.lerp(ti * 0.4f, m.leftArm.xRot, -0.35f);
+        }
+        if (c.calambre > 0) {
+            // tieso, con los brazos pegados y temblando
+            float q = Mth.sin(t * 4.1f) * 0.06f;
+            a(m.rightArm, 1, -0.5f + q, -0.3f, -0.05f);
+            a(m.leftArm, 1, -0.5f - q, 0.3f, 0.05f);
+            m.head.xRot = 0.35f + q;
+            m.head.zRot = q;
+        }
         float f = c.formado(pt);
         if (f < 1) {
             float k = Mth.clamp(Math.min(f * 5, (1 - f) * 5), 0, 1);

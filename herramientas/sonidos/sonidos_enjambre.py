@@ -196,12 +196,96 @@ def nucleo():
     return fundido(np.tanh(x * 1.3), 0.001, 0.4)
 
 
-VARIOS = {'absorber': (absorber, 3), 'devorar': (devorar, 3), 'pincho': (pincho, 3), 'dolor': (dolor, 3), 'voz': (voz, 3)}
+def cria(v):
+    """Una cría: patitas que repiquetean y un gorjeo de metal que pregunta."""
+    t = t_(0.5); x = granos(t, 34, 0.0, 0.3, 2600, 6400, 0.14); f = (720, 880, 640)[v]
+    for i in range(3 + v % 2):
+        t0 = 0.03 + i * 0.085; x += tono(t, t0, 0.07, f * (1 + 0.14 * i), f * (1.35 + 0.16 * i), 0.34)
+    for i in range(7):
+        x += metalico(t, 0.01 + 0.045 * i, 1500 + 130 * (i % 3), 90, 0.12, PIEZA)
+    return fundido(np.tanh(x * 1.3), 0.002, 0.15)
+
+
+def nido():
+    """El nido respira y crece: algo enorme y blando que se estira, y costillas que encajan."""
+    t = t_(2.2); n = len(t); x = tono(t, 0.0, 1.7, 52, 112, 0.5, 1.4) * (1 + 0.3 * np.sin(2 * np.pi * 5 * t)) + color(n, (460, 0.9, 1)) * np.sin(np.pi * np.clip(t / 1.8, 0, 1)) * 0.5 + granos(t, 300, 0.1, 1.6, 700, 3600, 0.14)
+    for i in range(8):
+        t0 = 0.3 + 1.2 * (i / 8) ** 0.8; x += metalico(t, t0, 190 + 24 * i, 14, 0.34, PIEZA) + golpe(t, t0, 92, 26, 0.5) * 0.3
+    for f, k in ((147, 0.3), (220, 0.22), (330, 0.16)):
+        x += nota(t, 1.6, f, 5, k)
+    return fundido(np.tanh(x * 1.25), 0.02, 0.4)
+
+
+def carga():
+    """El rifle se carga: un silbido que sube y chispas cada vez más juntas."""
+    t = t_(1.3); n = len(t); k = np.clip(t / 1.2, 0, 1); x = tono(t, 0.0, 1.28, 180, 1500, 0.34, 1.7) * (0.3 + 0.7 * k) + color(n, (5200, 0.8, 1)) * k ** 2 * 0.22
+    for t0 in 1.2 * np.sqrt(r.uniform(0, 1, 60)):
+        x += clic(t, t0, r.uniform(2400, 5200), 0.9, 160, 0.3)
+    return fundido(np.tanh(x * 1.2), 0.02, 0.04)
+
+
+def rayo(v):
+    """¡Zzzak! Una descarga que restalla y se queda crepitando."""
+    t = t_(0.75); n = len(t); u = np.exp(-t * (11 + 2 * v)); f = 118 + 14 * v; z = np.sign(np.sin(2 * np.pi * f * t + 3 * np.sin(2 * np.pi * 37 * t))) * (0.4 + 0.6 * (np.sin(2 * np.pi * (61 + 9 * v) * t) > 0))
+    x = color(n, (6200, 1, 1), (2300, 1, 0.9)) * u * 1.3 + 0.34 * z * np.exp(-t * 6) + golpe(t, 0.002, 130, 26, 0.7) * 0.8
+    for t0 in r.uniform(0.05, 0.55, 26):
+        x += clic(t, t0, r.uniform(3000, 7000), 0.9, 190, 0.5 * np.exp(-t0 * 3))
+    return fundido(np.tanh(x * 1.5), 0.001, 0.15)
+
+
+def red():
+    """El lanzador: un corcho de aire y la red que se abre silbando."""
+    t = t_(0.8); n = len(t); x = golpe(t, 0.003, 105, 18, 0.7) * 1.2 + color(n, (900, 0.9, 1)) * np.exp(-t * 16) * 1.1 + color(n, (2700, 0.7, 1)) * np.sin(np.pi * np.clip((t - 0.06) / 0.45, 0, 1)) * (0.6 + 0.4 * np.sin(2 * np.pi * 27 * t)) * 0.5
+    for i in range(6):
+        x += metalico(t, 0.1 + 0.05 * i, 900 + 160 * i, 40, 0.14, PIEZA)
+    return fundido(np.tanh(x * 1.4), 0.001, 0.2)
+
+
+def radio():
+    """Un walkie: el pitido, estática y una voz que no se entiende."""
+    t = t_(1.5); n = len(t); x = tono(t, 0.0, 0.08, 1250, 1250, 0.4) + tono(t, 1.34, 0.1, 980, 980, 0.4) + color(n, (1900, 0.6, 1)) * (t > 0.08) * (t < 1.34) * 0.14
+    for i, t0 in enumerate((0.16, 0.34, 0.5, 0.74, 0.9, 1.08)):
+        d = 0.13 + 0.05 * (i % 2); u = desde(t, t0); e = (t > t0) * np.clip(u / 0.02, 0, 1) * np.clip((d - u) / 0.04, 0, 1); f = (128, 118, 134, 126, 112, 104)[i] * np.ones(n)
+        x += e * garganta(t, f, (((520, 700, 400, 640, 480, 560)[i], 0.25, 1), ((1500, 1150, 1900, 1300, 1700, 1000)[i], 0.2, 0.9), (2600, 0.3, 0.3)), 0.5, 0.5) * 0.9
+    # por un altavoz pequeño: sin graves y roto
+    x = np.clip(np.tanh(x * 2.4), -0.72, 0.72); b = np.zeros(n); q = 14
+    suma = np.cumsum(np.concatenate([np.zeros(q), x])); b = (suma[q:] - suma[:-q]) / q
+    return fundido((x - b) * 0.9, 0.002, 0.03)
+
+
+def alarma():
+    """La alarma de los cazadores: dos tonos que se clavan, cada vez más encima."""
+    t = t_(2.2); n = len(t); x = np.zeros(n)
+    for i, t0 in enumerate(np.arange(0.0, 2.0, 0.34)):
+        u = desde(t, t0); f = 620 if i % 2 == 0 else 466; e = (t > t0) * np.clip(u / 0.01, 0, 1) * np.clip((0.3 - u) / 0.04, 0, 1); x += 0.3 * e * (np.sign(np.sin(2 * np.pi * f * u)) * 0.6 + np.sin(2 * np.pi * f * 2 * u) * 0.5 + 0.4 * np.sin(2 * np.pi * f * 0.5 * u)) * (0.65 + 0.06 * i)
+    eco = np.zeros(n); q = int(0.17 * SR); eco[q:] = x[:-q] * 0.4
+    return fundido(np.tanh((x + eco) * 1.2), 0.003, 0.2)
+
+
+def reina():
+    """El chillido de la reina: una garganta de metal enorme, con miles de piezas temblando dentro."""
+    t = t_(2.6); n = len(t); u = np.clip(t / 2.3, 0, 1); f = 88 + 150 * np.sin(np.pi * np.clip(u * 1.1, 0, 1)) ** 2 + 7 * np.sin(2 * np.pi * 31 * t); e = np.clip(t / 0.06, 0, 1) * np.clip((2.4 - t) / 0.7, 0, 1)
+    x = garganta(t, f, ((760, 0.25, 1), (1650, 0.2, 1), (3300, 0.25, 0.8)), 0.8, 0.7) * e * 1.1 + 0.26 * e * np.sin(2 * np.pi * np.cumsum(f * 6.3) / SR) * (0.5 + 0.5 * np.sin(2 * np.pi * 43 * t)) + 0.3 * e * np.sin(2 * np.pi * np.cumsum(f * 0.5) / SR)
+    x += granos(t, 420, 0.0, 2.1, 1500, 6200, 0.12) + golpe(t, 0.003, 52, 7, 0.6) * 0.7; eco = np.zeros(n); q = int(0.19 * SR); eco[q:] = x[:-q] * 0.42
+    return fundido(np.tanh((x + eco) * 1.3), 0.004, 0.45)
+
+
+def titan():
+    """El titán se pone en pie: placas enormes que suben, un rugido grave y el pie que cae."""
+    t = t_(3.0); n = len(t); u = np.clip(t / 1.7, 0, 1); x = tono(t, 0.0, 1.8, 34, 96, 0.6, 1.5) + color(n, (210, 1, 1), (900, 0.9, 0.5)) * u * (t < 1.75) * 0.6 + granos(t, 420, 0.0, 1.7, 500, 3200, 0.16)
+    for i in range(11):
+        t0 = 0.1 + 1.5 * (i / 11) ** 0.8; x += metalico(t, t0, 120 + 17 * i, 9, 0.4, PIEZA) + golpe(t, t0, 74, 20, 0.6) * 0.35
+    e = np.clip((t - 0.9) / 0.2, 0, 1) * np.clip((2.6 - t) / 0.7, 0, 1); x += e * garganta(t, (62 + 22 * np.sin(np.pi * np.clip((t - 0.9) / 1.6, 0, 1))) * np.ones(n), ((330, 0.3, 1), (780, 0.25, 0.8), (1900, 0.3, 0.3)), 0.7, 0.6) * 1.0
+    x += golpe(t, 1.78, 30, 3.2, 0.8) * 1.8 + color(n, (380, 1, 1)) * np.exp(-desde(t, 1.78) * 5) * (t > 1.78) * 0.9 + metalico(t, 1.78, 96, 3, 0.6, PIEZA)
+    return fundido(np.tanh(x * 1.35), 0.01, 0.6)
+
+
+VARIOS = {'cria': (cria, 3), 'rayo': (rayo, 2), 'absorber': (absorber, 3), 'devorar': (devorar, 3), 'pincho': (pincho, 3), 'dolor': (dolor, 3), 'voz': (voz, 3)}
 TODOS = {f'{n}_{i}': (lambda f=f, i=i: f(i)) for n, (f, c) in VARIOS.items() for i in range(c)}
 LISTA = {n: [f'{n}_{i}' for i in range(c)] for n, (f, c) in VARIOS.items()}
-SUELTOS = {'formar': formar, 'aprender': aprender, 'evolucion': evolucion, 'tentaculo': tentaculo, 'martillo': martillo, 'vacio': vacio, 'caida': caida, 'impacto': impacto, 'capsula': capsula, 'nube': nube, 'piel': piel, 'liquido': liquido, 'transformar': transformar, 'nucleo': nucleo}
+SUELTOS = {'nido': nido, 'carga': carga, 'red': red, 'radio': radio, 'alarma': alarma, 'reina': reina, 'titan': titan, 'formar': formar, 'aprender': aprender, 'evolucion': evolucion, 'tentaculo': tentaculo, 'martillo': martillo, 'vacio': vacio, 'caida': caida, 'impacto': impacto, 'capsula': capsula, 'nube': nube, 'piel': piel, 'liquido': liquido, 'transformar': transformar, 'nucleo': nucleo}
 TODOS.update(SUELTOS); LISTA.update({n: [n] for n in SUELTOS})
-LEJOS = {'formar': 24, 'caida': 96, 'impacto': 128, 'martillo': 32, 'pincho': 24, 'tentaculo': 24, 'nube': 24, 'transformar': 24, 'nucleo': 40}
+LEJOS = {'carga': 28, 'rayo': 40, 'red': 32, 'radio': 20, 'alarma': 64, 'reina': 64, 'titan': 64, 'nido': 24, 'formar': 24, 'caida': 96, 'impacto': 128, 'martillo': 32, 'pincho': 24, 'tentaculo': 24, 'nube': 24, 'transformar': 24, 'nucleo': 40}
 
 
 if __name__ == '__main__':

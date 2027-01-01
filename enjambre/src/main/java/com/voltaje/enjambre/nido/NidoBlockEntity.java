@@ -1,0 +1,532 @@
+package com.voltaje.enjambre.nido;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
+
+import javax.annotation.Nullable;
+
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.voltaje.TieneEnergia;
+import com.voltaje.enjambre.EnjambreBlocks;
+import com.voltaje.enjambre.EnjambreRegistro;
+import com.voltaje.enjambre.Logros;
+import com.voltaje.enjambre.colmena.Colmena;
+import com.voltaje.enjambre.red.Red;
+import com.voltaje.enjambre.ser.Absorber;
+import com.voltaje.enjambre.ser.Ataques;
+import com.voltaje.enjambre.ser.Cuerpo;
+import com.voltaje.enjambre.ser.Habilidad.Coste;
+import com.voltaje.enjambre.ser.Materia;
+import com.voltaje.generador.BloqueConBE;
+import com.voltaje.motor.MotorElectricoBlockEntity.MotorEnergyStorage;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
+
+/** El nido: guarda masa, la fabrica con energía, refina minerales, recarga a su dueño, se defiende y crece. */
+public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usable, TieneEnergia, IHaveGoggleInformation {
+
+    public static final int NIVELES = 3, HUECOS = 6, FE_REFINAR = 1_200;
+    private static final int[] CABE = { 200, 400, 800 }, TARDA = { 100, 60, 35 };
+    private static final float[] SACA = { 2, 2.5f, 3 };
+    /** Lo que cuesta pasar al segundo y al tercer nivel: la masa del nido y las materias del dueño. */
+    public static final int[] MASA_CRECER = { 120, 300 };
+    public static final List<List<Coste>> CRECER = List.of(List.of(new Coste(Materia.HIERRO, 32), new Coste(Materia.CRISTAL, 16)), List.of(new Coste(Materia.ACERO, 24), new Coste(Materia.DIAMANTE, 6), new Coste(Materia.ENDER, 4)));
+    /** Lo que se le puede pedir desde su pantalla. */
+    public static final int DAR = 0, COGER = 1, METER = 2, SACAR = 3, SUBIR = 4, BUSCAR = 5;
+    private static final Map<Level, Set<NidoBlockEntity>> VIVOS = new WeakHashMap<>();
+
+    private final MotorEnergyStorage energia = new MotorEnergyStorage(200_000, 8_000);
+    public final ItemStackHandler entra = new ItemStackHandler(HUECOS) {
+        @Override
+        public boolean isItemValid(int i, ItemStack s) {
+            return refina(s);
+        }
+
+        @Override
+        protected void onContentsChanged(int i) {
+            setChanged();
+        }
+    }, sale = new ItemStackHandler(HUECOS) {
+        @Override
+        protected void onContentsChanged(int i) {
+            setChanged();
+        }
+    };
+    /** Por los tubos entra mineral y salen lingotes. */
+    public final IItemHandler tubos = new IItemHandler() {
+        @Override
+        public int getSlots() {
+            return HUECOS * 2;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int i) {
+            return i < HUECOS ? entra.getStackInSlot(i) : sale.getStackInSlot(i - HUECOS);
+        }
+
+        @Override
+        public ItemStack insertItem(int i, ItemStack s, boolean prueba) {
+            return i < HUECOS ? entra.insertItem(i, s, prueba) : s;
+        }
+
+        @Override
+        public ItemStack extractItem(int i, int n, boolean prueba) {
+            return i < HUECOS ? ItemStack.EMPTY : sale.extractItem(i - HUECOS, n, prueba);
+        }
+
+        @Override
+        public int getSlotLimit(int i) {
+            return 64;
+        }
+
+        @Override
+        public boolean isItemValid(int i, ItemStack s) {
+            return i < HUECOS && refina(s);
+        }
+    };
+    @Nullable
+    public UUID dueno;
+    public String nombre = "";
+    public int nivel = 1, color = Cuerpo.COLORES[0], avance = 0, ticks = 0;
+    public float masa = 30;
+    /** Lo que se ve de crecido, que va poco a poco (solo para el dibujo). */
+    public float crecido = 0, crecidoAntes = 0;
+
+    public NidoBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    @Override
+    public void addBehaviours(List<BlockEntityBehaviour> l) {
+    }
+
+    @Override
+    public IEnergyStorage getEnergyStorage() {
+        return energia;
+    }
+
+    // ------------------------------------------------------------------ encontrarlo
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide)
+            VIVOS.computeIfAbsent(level, x -> Collections.newSetFromMap(new WeakHashMap<>())).add(this);
+    }
+
+    @Override
+    public void invalidate() {
+        super.invalidate();
+        if (level != null)
+            VIVOS.getOrDefault(level, Set.of()).remove(this);
+    }
+
+    private static Iterable<NidoBlockEntity> vivos(Level l) {
+        return List.copyOf(VIVOS.getOrDefault(l, Set.of()));
+    }
+
+    public static boolean hay(Level l, BlockPos q, double lejos) {
+        for (NidoBlockEntity n : vivos(l))
+            if (!n.isRemoved() && n.worldPosition.distSqr(q) < lejos * lejos)
+                return true;
+        return false;
+    }
+
+    /** El nido de ese jugador, si está a menos de esa distancia. */
+    @Nullable
+    public static NidoBlockEntity cerca(Level l, BlockPos q, Player p, double lejos) {
+        for (NidoBlockEntity n : vivos(l))
+            if (!n.isRemoved() && n.es(p) && n.worldPosition.distSqr(q) < lejos * lejos)
+                return n;
+        return null;
+    }
+
+    /** Su nido, si está cargado. */
+    @Nullable
+    public static NidoBlockEntity suyo(ServerPlayer p, Cuerpo c) {
+        if (c.hogar == null)
+            return null;
+        ServerLevel l = p.server.getLevel(c.hogar.dimension());
+        if (l == null || !l.isLoaded(c.hogar.pos()))
+            return null;
+        if (l.getBlockEntity(c.hogar.pos()) instanceof NidoBlockEntity n && n.es(p))
+            return n;
+        // ya no está: se lo han roto
+        c.hogar = null;
+        c.nido = 0;
+        c.avisar();
+        return null;
+    }
+
+    public boolean es(Player p) {
+        return p.getUUID().equals(dueno);
+    }
+
+    public int cabe() {
+        return CABE[Math.clamp(nivel, 1, NIVELES) - 1];
+    }
+
+    public int tarda() {
+        return TARDA[Math.clamp(nivel, 1, NIVELES) - 1];
+    }
+
+    public float saca() {
+        return SACA[Math.clamp(nivel, 1, NIVELES) - 1];
+    }
+
+    public int radio() {
+        return 4 + 2 * nivel;
+    }
+
+    public void ganar(float n) {
+        masa = Math.clamp(masa + n, 0, cabe());
+        setChanged();
+    }
+
+    void plantar(ServerPlayer p) {
+        Cuerpo c = Cuerpo.alien(p);
+        if (c == null) {
+            p.displayClientMessage(Component.literal("Se queda quieto. Solo obedece a un enjambre").withStyle(ChatFormatting.DARK_AQUA), true);
+            return;
+        }
+        dueno = p.getUUID();
+        nombre = p.getGameProfile().getName();
+        color = c.color;
+        c.hogar = GlobalPos.of(level.dimension(), worldPosition);
+        c.nido = nivel;
+        c.avisar();
+        level.playSound(null, worldPosition, EnjambreRegistro.SON_NIDO.get(), SoundSource.BLOCKS, 1, 1);
+        Cuerpo.decir(p, "Este es nuestro hogar. Dale energía y crecerá con nosotros");
+        Logros.dar(p, "nido");
+        sendData();
+    }
+
+    @Override
+    public void usar(Player p, boolean agachado) {
+        if (!(p instanceof ServerPlayer sp))
+            return;
+        if (Cuerpo.alien(p) == null) {
+            p.displayClientMessage(Component.literal("El nido se encoge al tocarlo. No parece para humanos").withStyle(ChatFormatting.DARK_AQUA), true);
+            return;
+        }
+        if (dueno == null)
+            plantar(sp);
+        sendData();
+        Red.nido(sp, worldPosition);
+    }
+
+    // ------------------------------------------------------------------ refinar
+
+    public static boolean refina(ItemStack s) {
+        return s.is(Tags.Items.ORES) || s.is(Tags.Items.RAW_MATERIALS);
+    }
+
+    /** Lo que sale de uno: lo del horno, multiplicado. */
+    public static ItemStack refinado(Level l, ItemStack s, float saca) {
+        if (!refina(s))
+            return ItemStack.EMPTY;
+        var r = l.getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(s.copyWithCount(1)), l);
+        ItemStack q = r.map(x -> x.value().getResultItem(l.registryAccess()).copy()).orElse(ItemStack.EMPTY);
+        if (q.isEmpty())
+            return q;
+        // las menas que sueltan a puñados, a puñados
+        float k = s.is(Tags.Items.ORES) && (q.is(Tags.Items.DUSTS) || q.is(net.minecraft.world.item.Items.LAPIS_LAZULI)) ? 3 : 1;
+        q.setCount(Math.max(1, (int) Math.floor(q.getCount() * saca * k + (l.random.nextBoolean() ? 0.5f : 0))));
+        return q;
+    }
+
+    private void refinar() {
+        int i = 0;
+        while (i < HUECOS && entra.getStackInSlot(i).isEmpty())
+            i++;
+        if (i == HUECOS || energia.getEnergyStored() < FE_REFINAR) {
+            avance = 0;
+            return;
+        }
+        if (++avance < tarda())
+            return;
+        avance = 0;
+        ItemStack q = refinado(level, entra.getStackInSlot(i), saca());
+        if (q.isEmpty() || !ItemHandlerHelper.insertItemStacked(sale, q, true).isEmpty())
+            return;
+        entra.extractItem(i, 1, false);
+        ItemHandlerHelper.insertItemStacked(sale, q, false);
+        energia.consume(FE_REFINAR);
+        level.playSound(null, worldPosition, EnjambreRegistro.SON_DEVORAR.get(), SoundSource.BLOCKS, 0.35f, 1.5f);
+        if (level instanceof ServerLevel l && dueno != null && l.getServer().getPlayerList().getPlayer(dueno) instanceof ServerPlayer p)
+            Logros.dar(p, "refinar");
+        sendData();
+    }
+
+    /** El mineral que está deshaciendo ahora, para dibujarlo. */
+    public ItemStack dentro() {
+        for (int i = 0; i < HUECOS; i++)
+            if (!entra.getStackInSlot(i).isEmpty())
+                return entra.getStackInSlot(i);
+        return ItemStack.EMPTY;
+    }
+
+    public boolean trabaja() {
+        return avance > 0;
+    }
+
+    // ------------------------------------------------------------------ vivir
+
+    @Override
+    public void tick() {
+        super.tick();
+        ticks++;
+        if (level.isClientSide) {
+            crecidoAntes = crecido;
+            crecido = net.minecraft.util.Mth.approach(crecido, nivel, 0.02f);
+            if (avance > 0 && avance < tarda())
+                avance++;
+            return;
+        }
+        ServerLevel l = (ServerLevel) level;
+        refinar();
+        // la energía se vuelve masa
+        if (ticks % 4 == 0 && masa < cabe() && energia.getEnergyStored() >= Absorber.FE) {
+            int n = Math.min(nivel, energia.getEnergyStored() / Absorber.FE);
+            energia.consume(n * Absorber.FE);
+            ganar(n);
+        }
+        if (ticks % 5 == 0)
+            recargar(l);
+        if (nivel >= 2 && ticks % 25 == 0)
+            defender(l);
+        if (ticks % 50 == 0)
+            extender(l);
+        if (ticks % 20 == 0)
+            sendData();
+    }
+
+    private void recargar(ServerLevel l) {
+        for (Player p : l.players())
+            recargar(l, p);
+    }
+
+    public void recargar(ServerLevel l, Player p) {
+        Cuerpo c = Cuerpo.alien(p);
+        if (c == null || masa < 1 || !es(p) || !p.isAlive() || c.nucleo > 0 || p.distanceToSqr(worldPosition.getCenter()) > radio() * radio() || c.masa >= c.max() - 0.5f)
+            return;
+        float n = Math.min(Math.min(nivel, masa), c.max() - c.masa);
+        masa -= n;
+        c.ganar(n);
+        if (ticks % 10 == 0)
+            Red.efecto(l, Red.TRAGA, p, worldPosition.getCenter().add(0, 0.6, 0), 0.35f, color);
+        if (ticks % 30 == 0)
+            l.playSound(null, worldPosition, EnjambreRegistro.SON_ABSORBER.get(), SoundSource.BLOCKS, 0.3f, 0.8f);
+    }
+
+    private void defender(ServerLevel l) {
+        if (masa < 5 || dueno == null)
+            return;
+        LivingEntity v = null;
+        double mejor = radio() * radio();
+        for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(radio(), 4, radio()), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && x.onGround()))
+            if (x.distanceToSqr(worldPosition.getCenter()) < mejor) {
+                mejor = x.distanceToSqr(worldPosition.getCenter());
+                v = x;
+            }
+        if (v == null)
+            return;
+        masa -= 2;
+        Red.efecto(l, Red.PINCHO, v, v.position(), 0.9f + 0.15f * nivel, color);
+        v.invulnerableTime = 0;
+        v.hurt(l.damageSources().stalagmite(), nivel >= 3 ? 12 : 7);
+        v.setDeltaMovement(v.getDeltaMovement().add(0, 0.45, 0));
+        l.playSound(null, v.blockPosition(), EnjambreRegistro.SON_PINCHO.get(), SoundSource.BLOCKS, 0.8f, 1);
+    }
+
+    /** El manto se va extendiendo por el suelo, una baldosa cada vez. */
+    private void extender(ServerLevel l) {
+        int r = 1 + 2 * nivel;
+        double a = l.random.nextDouble() * Math.PI * 2, d = 1 + Math.sqrt(l.random.nextDouble()) * (r - 0.5);
+        BlockPos q = worldPosition.offset((int) Math.round(Math.cos(a) * d), 2, (int) Math.round(Math.sin(a) * d));
+        BlockState m = EnjambreBlocks.MANTO.getDefaultState();
+        for (int i = 0; i < 5; i++, q = q.below()) {
+            BlockState st = l.getBlockState(q);
+            if (st.is(m.getBlock()))
+                return;
+            if ((st.isAir() || st.canBeReplaced() && st.getFluidState().isEmpty()) && m.canSurvive(l, q)) {
+                l.setBlockAndUpdate(q, m);
+                return;
+            }
+            if (!st.isAir() && !st.canBeReplaced())
+                return;
+        }
+    }
+
+    // ------------------------------------------------------------------ lo que se le pide
+
+    public boolean alcanza(Cuerpo c) {
+        if (nivel >= NIVELES || masa < MASA_CRECER[nivel - 1])
+            return false;
+        for (Coste k : CRECER.get(nivel - 1))
+            if (c.tiene(k.materia()) < k.cuanto())
+                return false;
+        return true;
+    }
+
+    public void pedir(ServerPlayer p, Cuerpo c, int que) {
+        if (!es(p) || p.distanceToSqr(worldPosition.getCenter()) > 10 * 10)
+            return;
+        switch (que) {
+            case DAR -> {
+                float n = Math.min(Math.min(25, c.masa - 10), cabe() - masa);
+                if (n > 0) {
+                    c.masa -= n;
+                    ganar(n);
+                    Red.efecto((ServerLevel) level, Red.SALPICA, p, worldPosition.getCenter(), 0.5f, color);
+                }
+            }
+            case COGER -> {
+                float n = Math.min(Math.min(50, masa), c.max() - c.masa);
+                if (n > 0) {
+                    masa -= n;
+                    c.ganar(n);
+                    Red.efecto((ServerLevel) level, Red.TRAGA, p, worldPosition.getCenter(), 0.6f, color);
+                }
+            }
+            case METER -> {
+                for (int i = 0; i < p.getInventory().items.size(); i++) {
+                    ItemStack s = p.getInventory().items.get(i);
+                    if (refina(s) && !refinado(level, s, 1).isEmpty())
+                        p.getInventory().items.set(i, ItemHandlerHelper.insertItemStacked(entra, s, false));
+                }
+            }
+            case SACAR -> {
+                for (int i = 0; i < HUECOS; i++) {
+                    ItemStack s = sale.getStackInSlot(i).copy();
+                    if (s.isEmpty())
+                        continue;
+                    p.getInventory().add(s);
+                    sale.setStackInSlot(i, s);
+                }
+            }
+            case SUBIR -> {
+                if (nivel >= NIVELES || !alcanza(c) && !p.hasInfiniteMaterials())
+                    return;
+                if (!p.hasInfiniteMaterials()) {
+                    masa -= MASA_CRECER[nivel - 1];
+                    for (Coste k : CRECER.get(nivel - 1))
+                        c.materias[k.materia().ordinal()] -= k.cuanto();
+                }
+                nivel++;
+                c.nido = nivel;
+                level.playSound(null, worldPosition, EnjambreRegistro.SON_NIDO.get(), SoundSource.BLOCKS, 1.3f, 0.8f);
+                Red.efecto((ServerLevel) level, Red.ONDA, p, worldPosition.getBottomCenter(), 5, color);
+                Cuerpo.decir(p, nivel == NIVELES ? "El nido está completo. Desde aquí notamos a otra colmena. Y no es amiga" : "El nido crece. Ahora también nos defiende, y volveremos aquí si morimos");
+                if (nivel == NIVELES)
+                    Logros.dar(p, "nido_grande");
+            }
+            case BUSCAR -> {
+                if (nivel >= NIVELES)
+                    Colmena.buscar(p, c);
+            }
+            default -> {
+            }
+        }
+        c.avisar();
+        setChanged();
+        sendData();
+    }
+
+    /** Dónde vuelve a nacer su dueño: el primer sitio libre de alrededor. */
+    @Nullable
+    public Vec3 sitio(ServerPlayer p) {
+        for (int r = 2; r <= 4; r++)
+            for (int i = 0; i < 12; i++) {
+                double a = i * Math.PI / 6;
+                BlockPos q = worldPosition.offset((int) Math.round(Math.cos(a) * r), 0, (int) Math.round(Math.sin(a) * r));
+                for (int y = 2; y >= -2; y--) {
+                    Vec3 v = q.above(y).getBottomCenter();
+                    if (level.getBlockState(q.above(y - 1)).isFaceSturdy(level, q.above(y - 1), net.minecraft.core.Direction.UP) && level.noCollision(p.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(v)))
+                        return v;
+                }
+            }
+        return null;
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> t, boolean agachado) {
+        t.add(Component.literal("    Nido de nanites").withStyle(ChatFormatting.WHITE));
+        t.add(Component.literal("    Nivel " + nivel + (nombre.isEmpty() ? "" : ", de " + nombre)).withStyle(ChatFormatting.AQUA));
+        t.add(Component.literal("    Masa: " + Math.round(masa) + " / " + cabe()).withStyle(ChatFormatting.AQUA));
+        t.add(Component.literal("    Energía: " + energia.getEnergyStored() + " / " + energia.getMaxEnergyStored() + " FE").withStyle(ChatFormatting.GRAY));
+        return true;
+    }
+
+    public int fe() {
+        return energia.getEnergyStored();
+    }
+
+    public int feMax() {
+        return energia.getMaxEnergyStored();
+    }
+
+    @Override
+    protected AABB createRenderBoundingBox() {
+        return new AABB(worldPosition).inflate(4, 7, 4);
+    }
+
+    @Override
+    protected void write(CompoundTag t, HolderLookup.Provider r, boolean cliente) {
+        super.write(t, r, cliente);
+        t.putInt("Energia", energia.getEnergyStored());
+        t.putFloat("Masa", masa);
+        t.putInt("Nivel", nivel);
+        t.putInt("Color", color);
+        t.putInt("Avance", avance);
+        t.putString("Nombre", nombre);
+        if (dueno != null)
+            t.putUUID("Dueno", dueno);
+        t.put("Entra", entra.serializeNBT(r));
+        t.put("Sale", sale.serializeNBT(r));
+    }
+
+    @Override
+    protected void read(CompoundTag t, HolderLookup.Provider r, boolean cliente) {
+        super.read(t, r, cliente);
+        energia.setEnergy(t.getInt("Energia"));
+        masa = t.contains("Masa") ? t.getFloat("Masa") : 30;
+        nivel = Math.clamp(t.getInt("Nivel"), 1, NIVELES);
+        color = t.contains("Color") ? t.getInt("Color") : Cuerpo.COLORES[0];
+        avance = t.getInt("Avance");
+        nombre = t.getString("Nombre");
+        dueno = t.hasUUID("Dueno") ? t.getUUID("Dueno") : null;
+        entra.deserializeNBT(r, t.getCompound("Entra"));
+        sale.deserializeNBT(r, t.getCompound("Sale"));
+    }
+}

@@ -19,6 +19,7 @@ public enum Habilidad {
     NUCLEO("nucleo", 4, 0, "regenera", 1, c(ALEACION, 6, ORO, 12), c(DIAMANTE, 4, OBSIDIANA, 12), c(NETHERITA, 1, ENDER, 6)),
     // la mano
     GARRA("garra", 0, 1, null, 0, c(ALEACION, 1, PIEDRA, 16), c(HIERRO, 12), c(DIAMANTE, 3), c(NETHERITA, 1, OBSIDIANA, 8)),
+    CRIAS("crias", 4, 1, "veta", 1, c(ALEACION, 6, REDSTONE, 24), c(ALEACION, 12, ORO, 12), c(NETHERITA, 1, ALEACION, 20)),
     AREA("area", 1, 1, "garra", 2, c(HIERRO, 24, REDSTONE, 16)),
     VETA("veta", 2, 1, "garra", 2, c(COBRE, 24, CRISTAL, 12)),
     TUNEL("tunel", 3, 1, "area", 1, c(DIAMANTE, 3, OBSIDIANA, 4)),
@@ -38,7 +39,8 @@ public enum Habilidad {
     AGIL("agil", 0, 4, null, 0, c(REDSTONE, 12), c(REDSTONE, 32, ORO, 4), c(REDSTONE, 64, ORO, 12)),
     RESORTE("resorte", 1, 4, "agil", 1, c(SLIME, 5), c(SLIME, 16, CRISTAL, 8)),
     VISION("vision", 2, 4, null, 0, c(CRISTAL, 10)),
-    LIQUIDO("liquido", 3, 4, "resorte", 1, c(SLIME, 12, REDSTONE, 16), c(SLIME, 24, ENDER, 3));
+    LIQUIDO("liquido", 3, 4, "resorte", 1, c(SLIME, 12, REDSTONE, 16), c(SLIME, 24, ENDER, 3)),
+    TITAN("titan", 4, 4, "densidad", 3, c(NETHERITA, 2, ALEACION, 24), c(NETHERITA, 4, DIAMANTE, 16));
 
     public static final Habilidad[] TODAS = values();
 

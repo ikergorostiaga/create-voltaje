@@ -3,13 +3,17 @@ package com.voltaje.enjambre;
 import java.util.List;
 
 import com.tterrag.registrate.util.entry.BlockEntry;
+import com.voltaje.enjambre.colmena.CorazonBlock;
 import com.voltaje.enjambre.llegada.CapsulaBlock;
+import com.voltaje.enjambre.nido.MantoBlock;
+import com.voltaje.enjambre.nido.NidoBlock;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 /** Los bloques de Enjambre. */
 public class EnjambreBlocks {
@@ -19,8 +23,20 @@ public class EnjambreBlocks {
             .item(BlockItem::new).properties(p -> p.stacksTo(1).rarity(Rarity.RARE).fireResistant()).build().register();
     public static final BlockEntry<Block> ALEACION = VoltajeEnjambre.REGISTRATE.block("aleacion_viva", Block::new).properties(p -> p.mapColor(MapColor.WARPED_WART_BLOCK).strength(2, 30).sound(SoundType.NETHERITE_BLOCK).lightLevel(st -> 7)).item().build().register();
 
+    public static final BlockEntry<NidoBlock> NIDO = VoltajeEnjambre.REGISTRATE.block("nido", NidoBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK).strength(5, 1200).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(st -> 10).isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false))
+            .item(BlockItem::new).properties(p -> p.stacksTo(1).rarity(Rarity.RARE).fireResistant()).build().register();
+    /** El suelo que va cubriendo el nido. */
+    public static final BlockEntry<MantoBlock> MANTO = VoltajeEnjambre.REGISTRATE.block("manto", MantoBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK).strength(0.3f).sound(SoundType.SCULK_VEIN).noOcclusion().noCollission().randomTicks().pushReaction(PushReaction.DESTROY).lightLevel(st -> 3)).item().build().register();
+    public static final BlockEntry<Block> COSTRA = VoltajeEnjambre.REGISTRATE.block("costra", Block::new).properties(p -> p.mapColor(MapColor.COLOR_BLACK).strength(2.5f, 30).sound(SoundType.NETHERITE_BLOCK)).item().build().register();
+    public static final BlockEntry<Block> VENA = VoltajeEnjambre.REGISTRATE.block("vena", Block::new).properties(p -> p.mapColor(MapColor.COLOR_RED).strength(2.5f, 30).sound(SoundType.NETHERITE_BLOCK).lightLevel(st -> 9)).item().build().register();
+    public static final BlockEntry<CorazonBlock> CORAZON = VoltajeEnjambre.REGISTRATE.block("corazon_colmena", CorazonBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_RED).strength(6, 1200).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(st -> st.getValue(CorazonBlock.LATE) ? 12 : 0).isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false))
+            .item(BlockItem::new).properties(p -> p.rarity(Rarity.RARE)).build().register();
+
     public static List<BlockEntry<?>> todos() {
-        return List.of(ALEACION, CAPSULA);
+        return List.of(NIDO, ALEACION, MANTO, COSTRA, VENA, CORAZON, CAPSULA);
     }
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

@@ -33,6 +33,16 @@ public final class EnjambreClient {
         event.registerEntityRenderer(EnjambreRegistro.CAPSULA.get(), CapsulaCayendoRenderer::new);
         event.registerEntityRenderer(EnjambreRegistro.REPLICA.get(), ReplicaRenderer::new);
         event.registerEntityRenderer(EnjambreRegistro.NUBE.get(), NubeRenderer::new);
+        event.registerEntityRenderer(EnjambreRegistro.CRIA.get(), CriaRenderer::new);
+        event.registerEntityRenderer(EnjambreRegistro.RIVAL.get(), CriaRenderer::new);
+        event.registerEntityRenderer(EnjambreRegistro.CAZADOR.get(), CazadorRenderer::new);
+        event.registerEntityRenderer(EnjambreRegistro.RED.get(), RedRenderer::new);
+        event.registerEntityRenderer(EnjambreRegistro.REINA.get(), ReinaRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void mallas(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(CazadorRenderer.CAPA, MallasCazador::cazador);
     }
 
     @SubscribeEvent

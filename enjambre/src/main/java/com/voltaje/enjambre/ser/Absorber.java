@@ -71,7 +71,7 @@ public final class Absorber {
     }
 
     static void tick(ServerPlayer p, Cuerpo c) {
-        if (!c.absorbe || !p.isAlive() || p.isSpectator() || !c.formado() || c.golpe > 0 || c.liquido || c.nucleo > 0) {
+        if (!c.absorbe || !p.isAlive() || p.isSpectator() || !c.formado() || c.golpe > 0 || c.liquido || c.nucleo > 0 || c.calambre > 0) {
             parar(c);
             return;
         }

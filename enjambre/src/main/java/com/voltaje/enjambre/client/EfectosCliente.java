@@ -10,6 +10,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.voltaje.client.Temblor;
 import com.voltaje.enjambre.VoltajeEnjambre;
+import com.voltaje.enjambre.caza.CazadorEntity;
 import com.voltaje.enjambre.red.Red;
 import com.voltaje.enjambre.ser.Absorber;
 import com.voltaje.enjambre.ser.Cuerpo;
@@ -83,6 +84,7 @@ public final class EfectosCliente {
             case Red.SALPICA -> 16;
             case Red.TRAGA -> 20;
             case Red.ONDA -> 26;
+            case Red.RAYO -> 9;
             default -> 34;
         };
     }
@@ -97,6 +99,8 @@ public final class EfectosCliente {
             Temblor.sumar(e.a(), 4, 34, 60);
         if (e.que() == Red.LATIGO && mc.level.getEntity(e.quien()) instanceof Player p && Cuerpo.alien(p) != null)
             Cuerpo.de(p).ataca = 9;
+        if (e.que() == Red.RAYO && mc.level.getEntity(e.quien()) instanceof CazadorEntity z)
+            z.fogonazo = 5;
         if (e.que() == Red.REVIENTA)
             Temblor.sumar(e.a(), 2.5f, 16, 24);
         SUCESOS.add(new Suceso(e.que(), e.quien(), e.a(), e.fuerza(), e.color(), e.que() == Red.REVIENTA ? Math.round(e.fuerza()) + 3 : dura(e.que())));
@@ -224,9 +228,12 @@ public final class EfectosCliente {
         b.endBatch(Celulas.tipo());
         b.endBatch(LuzEnjambre.BRILLO);
         b.endBatch(LuzEnjambre.ONDA);
+        b.endBatch(LuzEnjambre.HAZ);
     }
 
     private static void fuera(PoseStack ms, MultiBufferSource b, Level l, LivingEntity p, Cuerpo c, float pt) {
+        if (c.calambre > 0 && !(p == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson()))
+            calambre(ms, b, p, pt);
         if (c.blanco != null && c.formado())
             absorber(ms, b, l, p, c, pt);
         else
@@ -312,6 +319,17 @@ public final class EfectosCliente {
                     return;
                 vuelve(b.getBuffer(Celulas.tipo()), ms, s, q.getPosition(pt).add(0, q.getBbHeight() * 0.6, 0), k, 60, 0.35f + s.fuerza * 0.5f, 0.09f, 0x9A4038, luz);
             }
+            case Red.RAYO -> {
+                LivingEntity q = s.quien(l);
+                Vec3 de = q instanceof CazadorEntity z ? z.boca(pt) : q != null ? mano(q, pt) : s.a.add(0, 2, 0);
+                float baja = (1 - k) * (1 - k * 0.5f);
+                relampago(ms, b, de, s.a, 0.3f, 0.13f * baja, s.semilla + s.edad / 2 * 31, s.color, 1);
+                relampago(ms, b, de, s.a, 0.14f, 0.06f * baja, s.semilla + s.edad / 2 * 17, 0xFFFFFF, 1);
+                if (s.edad < 4)
+                    relampago(ms, b, de, s.a, 0.75f, 0.05f * baja, s.semilla + s.edad * 13, s.color, 0.8f);
+                brillo(b, en(ms, de), 0.75f * baja, s.color, 0.9f * baja);
+                brillo(b, p, 1.1f * baja, s.color, 0.9f * baja);
+            }
             case Red.REVIENTA -> revienta(ms, b, l, s, t, k, luz, pt);
             case Red.ONDA -> {
                 for (int i = 0; i < 3; i++) {
@@ -335,6 +353,45 @@ public final class EfectosCliente {
                 brillo(b, en(ms, s.a.add(0, 1, 0)), s.fuerza * 0.6f * (1 - k), 0xFFD090, (1 - k) * (1 - k));
             }
         }
+    }
+
+    /** Un rayo en zigzag de un sitio a otro. Cada semilla da un camino distinto. */
+    static void relampago(PoseStack ms, MultiBufferSource b, Vec3 de, Vec3 a, float salta, float ancho, int semilla, int color, float alfa) {
+        Vec3 d = a.subtract(de), ojo = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        int n = Mth.clamp((int) (d.length() * 1.6), 4, 24);
+        VertexConsumer vc = b.getBuffer(LuzEnjambre.HAZ);
+        Vec3 antes = de;
+        for (int i = 1; i <= n; i++) {
+            double k = (double) i / n, s = i == n ? 0 : salta * Math.min(1, d.length() / 4 + 0.3);
+            Vec3 q = de.add(d.scale(k)).add((Celulas.azar(semilla + i, 1) - 0.5) * 2 * s, (Celulas.azar(semilla + i, 2) - 0.5) * 2 * s, (Celulas.azar(semilla + i, 3) - 0.5) * 2 * s);
+            LuzEnjambre.haz(vc, ms.last().pose(), antes, q, ojo, ancho, (color >> 16 & 255) / 255f, (color >> 8 & 255) / 255f, (color & 255) / 255f, alfa);
+            antes = q;
+        }
+    }
+
+    /** El calambre: los cables de la red le aprietan y los rayos le recorren de arriba abajo. */
+    static void calambre(PoseStack ms, MultiBufferSource b, LivingEntity p, float pt) {
+        Vec3 o = p.getPosition(pt);
+        float t = p.tickCount + pt, h = p.getBbHeight(), r = p.getBbWidth() * 0.72f;
+        PoseStack.Pose q = en(ms, o);
+        VertexConsumer vc = b.getBuffer(Celulas.tipo());
+        for (int i = 0; i < 5; i++) {
+            float y = h * (0.14f + 0.18f * i), ax = 0, ay = 0, az = 0;
+            for (int j = 0; j <= 10; j++) {
+                float a = j * Mth.TWO_PI / 10 + i, x = Mth.cos(a) * r, yy = y + 0.07f * Mth.sin(a * 2 + i * 1.7f), z = Mth.sin(a) * r;
+                if (j > 0)
+                    Celulas.palo(vc, q, ax, ay, az, x, yy, z, 0.03f, 0.03f, Celulas.LUZ + 4, Celulas.mezcla(0x9CE0FF, 0.55f + 0.45f * Mth.sin(t * 1.3f + j + i * 2)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                ax = x;
+                ay = yy;
+                az = z;
+            }
+        }
+        for (int i = 0; i < 6; i++) {
+            int n = (int) (t / 2) * 7 + i * 41;
+            float a = Celulas.azar(n, 1) * Mth.TWO_PI, c = a + 1.2f + Celulas.azar(n, 2);
+            relampago(ms, b, o.add(Mth.cos(a) * r, h * Celulas.azar(n, 3), Mth.sin(a) * r), o.add(Mth.cos(c) * r, h * Celulas.azar(n, 4), Mth.sin(c) * r), 0.2f, 0.035f, n, 0x9CD8FF, 0.9f);
+        }
+        brillo(b, en(ms, o.add(0, h * 0.55, 0)), 1.1f + 0.2f * Mth.sin(t * 1.7f), 0x6CB8FF, 0.35f);
     }
 
     /** Piezas que dan vueltas alrededor de algo, cubriéndolo de arriba abajo. Con el origen en sus pies. */

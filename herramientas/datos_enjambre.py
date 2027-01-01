@@ -45,12 +45,29 @@ forma('nanites', ['IRI', 'RAR', 'IRI'], {'I': '#c:nuggets/iron', 'R': '#c:dusts/
 forma('aleacion_viva', ['NN', 'NN'], {'N': 'nanites'}, 'building')
 receta('nanites_de_aleacion', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I('aleacion_viva')], 'result': {'id': P('nanites'), 'count': 4}})
 forma('semilla_nanites', ['ANA', 'NDN', 'ANA'], {'A': 'minecraft:amethyst_shard', 'N': 'aleacion_viva', 'D': 'minecraft:diamond'}, 'equipment')
+forma('nido', ['ANA', 'NSN', 'ABA'], {'A': 'aleacion_viva', 'N': 'nanites', 'S': ACE, 'B': 'voltaje:bateria'}, 'building')
+forma('modulo_cazador', ['HRH', 'CNC', 'HRH'], {'H': '#c:ingots/copper', 'R': '#c:dusts/redstone', 'C': CIR, 'N': 'nanites'})
+for n in ('costra', 'vena'):
+    receta(f'nanites_de_{n}', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I(n)], 'result': {'id': P('nanites'), 'count': 1 if n == 'costra' else 2}})
 
 # ------------------------------------------------------------ etiquetas y botín
-BLOQUES = ['capsula_estrellada', 'aleacion_viva']
-etiqueta('minecraft/tags/block/mineable/pickaxe.json', *[P(b) for b in BLOQUES])
-etiqueta('voltaje/tags/item/no_replicable.json', P('semilla_nanites'))
-etiqueta('minecraft/tags/entity_type/can_breathe_under_water.json', P('replica'))
+BLOQUES = ['capsula_estrellada', 'aleacion_viva', 'costra', 'vena', 'corazon_colmena']
+SIN_BOTIN = ['nido', 'manto']   # el nido se lleva puesto lo que ha crecido, y del manto no queda nada
+etiqueta('minecraft/tags/block/mineable/pickaxe.json', *[P(b) for b in BLOQUES], P('nido'))
+etiqueta('voltaje/tags/item/no_replicable.json', *[P(x) for x in ('semilla_nanites', 'nido', 'nucleo_reina', 'corazon_colmena')])
+etiqueta('minecraft/tags/entity_type/can_breathe_under_water.json', *[P(x) for x in ('replica', 'cria', 'rival', 'reina')])
+etiqueta('minecraft/tags/entity_type/fall_damage_immune.json', *[P(x) for x in ('cria', 'rival', 'reina', 'cazador')])
+etiqueta('c/tags/entity_type/bosses.json', P('reina'))
+etiqueta('minecraft/tags/block/wither_immune.json', P('corazon_colmena'))
+etiqueta('minecraft/tags/block/dragon_immune.json', P('corazon_colmena'))
+# la electricidad de los cazadores no mira la armadura: es el punto flaco del enjambre
+escribir(f'{MOD}/damage_type/electrico.json', {'message_id': f'{MOD}.electrico', 'scaling': 'when_caused_by_living_non_player', 'exhaustion': 0.1})
+etiqueta('minecraft/tags/damage_type/bypasses_armor.json', P('electrico'))
+# los barriles que hay entre las paredes de la colmena
+CARGA = lambda x, a, b, peso=1: {'type': 'minecraft:item', 'name': R(x), 'weight': peso, 'functions': [{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': a, 'max': b}}]}
+escribir(f'{MOD}/loot_table/colmena.json', {'type': 'minecraft:chest', 'random_sequence': P('colmena'), 'pools': [
+    {'rolls': {'type': 'minecraft:uniform', 'min': 3, 'max': 5}, 'entries': [CARGA('nanites', 6, 18, 10), CARGA('aleacion_viva', 2, 5, 6), CARGA(ACE, 3, 9, 6), CARGA(CIR, 1, 4, 5), CARGA('minecraft:iron_ingot', 5, 14, 6), CARGA('minecraft:redstone', 8, 20, 5)]},
+    {'rolls': 1, 'entries': [CARGA('minecraft:diamond', 2, 5, 5), CARGA('minecraft:netherite_scrap', 1, 2, 3), CARGA('minecraft:ender_pearl', 2, 5, 4), CARGA('minecraft:echo_shard', 1, 3, 2)]}]})
 for b in BLOQUES:
     escribir(f'{MOD}/loot_table/blocks/{b}.json', {'type': 'minecraft:block', 'random_sequence': P(f'blocks/{b}'), 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': P(b)}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 
@@ -86,6 +103,23 @@ LOGROS = [
     ('volar', 'criatura', 'minecraft:feather', 'goal', ('Ahora tenemos alas', 'Now We Have Wings'), ('Conviértete en algo que vuele', 'Turn into something that flies'), JUEGO),
     ('explotar', 'criatura', 'minecraft:tnt', 'goal', ('Aaaaaah... ¡pum!', 'Sssss... Boom!'), ('Explota hecho un creeper y vuelve a juntarte', 'Explode as a creeper and pull yourself together'), JUEGO),
     ('zoo', 'copiar', 'minecraft:spawner', 'challenge', ('Zoológico', 'Zoo'), ('Aprende a ser diez criaturas distintas', 'Learn to be ten different creatures'), JUEGO),
+    ('cria', 'evolucion', 'minecraft:spider_eye', 'task', ('Papá enjambre', 'Proud Parent'), ('Suelta tu primera cría', 'Release your first spawnling'), JUEGO),
+    ('cria_lucha', 'cria', 'minecraft:iron_sword', 'task', ('Ataca, pequeñín', 'Get Them, Little One'), ('Que una cría acabe con un enemigo', 'Have a spawnling finish off an enemy'), JUEGO),
+    ('cria_mina', 'cria', 'minecraft:iron_pickaxe', 'task', ('Trabajo infantil', 'Child Labor'), ('Que una cría te traiga mineral', 'Have a spawnling bring you ore'), JUEGO),
+    ('cria_recoge', 'cria', 'minecraft:hopper', 'task', ('Ordena tu cuarto', 'Tidy Your Room'), ('Que una cría recoja algo del suelo', 'Have a spawnling pick something up'), JUEGO),
+    ('camada', 'cria', 'aleacion_viva', 'goal', ('Familia numerosa', 'Big Family'), ('Ten seis crías a la vez', 'Have six spawnlings at once'), JUEGO),
+    ('nido', 'cria', 'nido', 'task', ('Hogar, pegajoso hogar', 'Home, Sticky Home'), ('Planta tu nido', 'Plant your nest'), JUEGO),
+    ('refinar', 'nido', 'minecraft:raw_iron', 'task', ('Digestión de minerales', 'Ore Digestion'), ('Refina un mineral en el nido', 'Refine an ore in the nest'), JUEGO),
+    ('nido_grande', 'nido', 'minecraft:beacon', 'challenge', ('La torre viva', 'The Living Tower'), ('Haz crecer el nido hasta el tercer nivel', 'Grow the nest to level three'), JUEGO),
+    ('cazados', 'alien', 'minecraft:ender_eye', 'task', ('Nos han visto', 'They Have Seen Us'), ('Llama tanto la atención que vengan a por ti', 'Draw so much attention that they come for you'), JUEGO),
+    ('cazador', 'cazados', 'modulo_cazador', 'task', ('El cazador cazado', 'The Hunter Hunted'), ('Acaba con un cazador', 'Defeat a hunter'), JUEGO),
+    ('patrulla', 'cazador', 'minecraft:iron_helmet', 'goal', ('Patrulla perdida', 'Patrol Lost'), ('Acaba con una patrulla entera', 'Defeat a whole patrol'), JUEGO),
+    ('borrar', 'cazador', 'modulo_cazador', 'goal', ('Aquí no hay nadie', 'Nobody Here'), ('Borra tu rastro con un módulo de cazador', 'Erase your trail with a hunter module'), JUEGO),
+    ('buscar', 'nido_grande', 'minecraft:compass', 'task', ('No estamos solos', 'We Are Not Alone'), ('Encuentra la colmena rival desde el nido', 'Find the rival hive from your nest'), JUEGO),
+    ('colmena', 'buscar', 'corazon_colmena', 'goal', ('En la boca del lobo', 'Into the Lion\'s Den'), ('Llega a la colmena rival', 'Reach the rival hive'), JUEGO),
+    ('reina', 'colmena', 'nucleo_reina', 'challenge', ('Jaque a la reina', 'Queen Down'), ('Vence a la reina de la colmena', 'Defeat the hive queen'), JUEGO),
+    ('titan', 'reina', 'minecraft:netherite_block', 'challenge', ('Ahora somos ENORMES', 'Now We Are HUGE'), ('Conviértete en titán', 'Become a titan'), JUEGO),
+    ('aplastar', 'titan', 'minecraft:leather_boots', 'goal', ('Perdón, no te había visto', 'Sorry, Did Not See You'), ('Aplasta a un enemigo de un pisotón, siendo titán', 'Crush an enemy underfoot as a titan'), JUEGO),
     ('renacer', 'evolucion', 'minecraft:totem_of_undying', 'challenge', ('No es tan fácil matarnos', 'We Do Not Die That Easily'), ('Rehaz tu cuerpo desde el segundo núcleo', 'Rebuild your body from the second core'), JUEGO),
 ]
 NOMBRES = {}
@@ -103,7 +137,9 @@ for lid, padre, icono, marco, titulo, desc, criterio in LOGROS:
 # ------------------------------------------------------------ traducciones
 SUB = {'formar': ('Las nanites se juntan', 'Nanites assemble'), 'absorber': ('Las nanites mastican', 'Nanites chew'), 'devorar': ('Algo se deshace', 'Something dissolves'), 'aprender': ('El enjambre aprende', 'Swarm learns'), 'evolucion': ('El enjambre evoluciona', 'Swarm evolves'), 'pincho': ('Salen pinchos del suelo', 'Spikes burst out'),
        'tentaculo': ('Un tentáculo de metal', 'Metal tentacle lashes'), 'martillo': ('Un martillazo', 'Hammer slams'), 'dolor': ('Saltan nanites', 'Nanites scatter'), 'vacio': ('El enjambre se queda sin masa', 'Swarm runs dry'), 'caida': ('Algo cae del cielo', 'Something falls from the sky'), 'impacto': ('Un impacto enorme', 'Huge impact'), 'voz': ('El enjambre susurra', 'Swarm whispers'),
-       'capsula': ('La cápsula se vacía', 'Pod drains'), 'nube': ('Una nube de nanites', 'Nanite cloud swarms'), 'piel': ('La piel cambia', 'Skin shifts'), 'liquido': ('El enjambre se derrite', 'Swarm melts'), 'transformar': ('El enjambre cambia de forma', 'Swarm changes shape'), 'nucleo': ('El cuerpo revienta', 'Body bursts')}
+       'capsula': ('La cápsula se vacía', 'Pod drains'), 'nube': ('Una nube de nanites', 'Nanite cloud swarms'), 'piel': ('La piel cambia', 'Skin shifts'), 'liquido': ('El enjambre se derrite', 'Swarm melts'), 'transformar': ('El enjambre cambia de forma', 'Swarm changes shape'), 'nucleo': ('El cuerpo revienta', 'Body bursts'),
+       'cria': ('Una cría chasquea', 'Spawnling clicks'), 'nido': ('El nido crece', 'Nest grows'), 'carga': ('Un arma se carga', 'Weapon charges'), 'rayo': ('Una descarga', 'Electric discharge'), 'red': ('Lanzan una red', 'Net launches'), 'radio': ('Voces por radio', 'Radio chatter'), 'alarma': ('Una alarma', 'Alarm blares'),
+       'reina': ('La reina chilla', 'Queen screeches'), 'titan': ('El titán se levanta', 'Titan rises')}
 MATERIAS = {   # nombre y de dónde sale
     'aleacion': (('Aleación', 'Alloy'), ('Trozos de tu nave y nanites hechas a mano', 'Pieces of your ship and crafted nanites')), 'piedra': (('Piedra', 'Stone'), ('Casi cualquier roca', 'Almost any rock')), 'organico': (('Orgánico', 'Organic'), ('Madera, plantas, comida y lo que caces', 'Wood, plants, food and your prey')),
     'hierro': (('Hierro', 'Iron'), ('Hierro y zinc, en mena, lingote o bloque', 'Iron and zinc: ore, ingot or block')), 'cobre': (('Cobre', 'Copper'), ('Cobre en mena, lingote o bloque', 'Copper: ore, ingot or block')), 'carbon': (('Carbón', 'Coal'), ('Carbón mineral o vegetal', 'Coal or charcoal')),
@@ -130,6 +166,8 @@ HABILIDADES = {   # nombre y lo que hace en cada nivel
     'nucleo': (('Segundo núcleo', 'Second Core'), [('Lo que pasa del 60% de la barra se guarda aparte, hasta 60. Si te destrozan con 20 o más, te rehaces con eso', 'What you have above 60% of the bar is stored apart, up to 60. If you are destroyed with 20 or more stored, you rebuild instead of dying'), ('Guarda 120, y al reventar le haces daño a los de alrededor', 'Stores 120, and bursting hurts everyone around'), ('Guarda 200, revienta mucho más fuerte y te rehaces en la mitad de tiempo', 'Stores 200, bursts much harder and rebuilds in half the time')]),
     'piel': (('Piel adaptable', 'Adaptive Skin'), [('Cúbrete de una materia que conozcas: haz clic en ella aquí abajo. Cada una hace algo distinto', 'Cover yourself in a material you know: click it below. Each one does something different'), ('Cuando algo te hace daño, tu piel cambia sola a la que mejor lo aguanta', 'When something hurts you, your skin switches by itself to the one that resists it best')]),
     'copia': (('Copiar criaturas', 'Copy Creatures'), [('Mantén la R mirando a un animal o a un monstruo y aprendes a ser como él. Luego elígelo en la rueda', 'Hold R on an animal or a monster to learn to be like it. Then pick it on the wheel'), ('Aprendes el doble de rápido y puedes ser las criaturas muy grandes', 'Learn twice as fast and become the very large creatures')]),
+    'crias': (('Crías', 'Spawnlings'), [('Gasta 20 de masa y suelta una cría que te sigue, pelea, mina o recoge. Dos a la vez', 'Spend 20 mass to release a spawnling that follows, fights, mines or collects. Two at once'), ('Cuatro a la vez, y una más por cada nivel de tu nido', 'Four at once, plus one per level of your nest'), ('Seis a la vez, y una más por cada nivel de tu nido', 'Six at once, plus one per level of your nest')]),
+    'titan': (('Titán', 'Titan'), [('Solo con el núcleo de una reina. Casi seis bloques de alto: el clic derecho revienta el suelo y agachado da un pisotón', 'Needs a queen core. Almost six blocks tall: right-click smashes the ground and sneaking stomps'), ('Aguantas de titán casi el doble, y pegas un 40% más', 'Stay a titan almost twice as long and hit 40% harder')]),
     'nube': (('Nube de nanites', 'Nanite Cloud'), [('Sale de tu cuerpo, va sola a por un enemigo, se lo come y te trae su masa', 'Leaves your body, chases an enemy, eats it and brings you its mass'), ('Come más deprisa y salta a otros dos enemigos', 'Eats faster and jumps to two more enemies'), ('Salen tres nubes a la vez y saltan hasta cinco veces', 'Three clouds at once, and they jump up to five times')]),
     'liquido': (('Forma líquida', 'Liquid Form'), [('Agáchate dos veces: un charco que cabe por media rendija y sube paredes. El clic derecho sale de golpe con pinchos', 'Sneak twice quickly: you are a puddle that fits through half a gap and climbs walls. Right-click bursts out with spikes'), ('Te cuelas por puertas, vallas, rejas y hojas', 'Seep through doors, fences, bars and leaves')]),
 }
@@ -187,6 +225,26 @@ OTROS = {
     f'rueda.{MOD}.liquido': ('Vuélvete un charco. También con dos toques de agacharte', 'Turn into a puddle. Also by sneaking twice'), f'rueda.{MOD}.seco': ('Vuelve a ponerte de pie', 'Stand up again'), f'rueda.{MOD}.criaturas': ('Criaturas', 'Creatures'), f'rueda.{MOD}.criaturas.que': ('Elige en cuál convertirte', 'Pick one to turn into'),
     f'rueda.{MOD}.volver': ('Volver a tu cuerpo', 'Back to your body'), f'rueda.{MOD}.volver.que': ('Deja de ser esa criatura', 'Stop being that creature'),
     **{f'subtitles.{MOD}.{e}': n for e, n in SUB.items()},
+    'gamerule.voltajeEnjambreCazadores': ('Voltaje: los cazadores van a por los aliens', 'Voltaje: hunters go after aliens'), 'gamerule.voltajeEnjambreCazadores.description': ('Cuando un alien llama mucho la atención, cae una patrulla', 'A patrol drops in when an alien draws too much attention'),
+    'block.nido': ('Nido de nanites', 'Nanite Nest'), 'block.manto': ('Manto de nanites', 'Nanite Carpet'), 'block.costra': ('Costra de colmena', 'Hive Crust'), 'block.vena': ('Vena de colmena', 'Hive Vein'), 'block.corazon_colmena': ('Corazón de colmena', 'Hive Heart'),
+    'item.modulo_cazador': ('Módulo de cazador', 'Hunter Module'), 'item.nucleo_reina': ('Núcleo de reina', 'Queen Core'),
+    'entity.cria': ('Cría', 'Spawnling'), 'entity.rival': ('Cría rival', 'Rival Spawnling'), 'entity.red': ('Red electrificada', 'Electric Net'), 'entity.reina': ('Reina de la colmena', 'Hive Queen'), 'entity.cazador': ('Cazador', 'Hunter'),
+    'entity.cazador.porra': ('Cazador con porra', 'Baton Hunter'), 'entity.cazador.rifle': ('Cazador con rifle', 'Rifle Hunter'), 'entity.cazador.capitan': ('Capitán de los cazadores', 'Hunter Captain'),
+    f'tooltip.{MOD}.nido': ('Nivel %s', 'Level %s'), f'tooltip.{MOD}.modulo': ('Clic derecho: borra tu rastro y los cazadores te pierden', 'Right-click: erases your trail and hunters lose you'), f'tooltip.{MOD}.nucleo_reina': ('Clic derecho: absórbelo y sabrás ser un titán', 'Right-click: absorb it and learn to be a titan'),
+    f'death.attack.{MOD}.electrico': ('%1$s se ha quedado frito', '%1$s got fried'), f'death.attack.{MOD}.electrico.player': ('%2$s ha frito a %1$s', '%1$s was fried by %2$s'),
+    f'hud.{MOD}.colmena': ('Colmena: %s m', 'Hive: %s m'), f'evolucion.{MOD}.crias': ('Crías', 'Spawnlings'),
+    f'rueda.{MOD}.crias': ('Haz crías y mándales trabajo', 'Make spawnlings and give them jobs'), f'rueda.{MOD}.titan': ('Crece hasta casi seis bloques. Hacen falta %s de masa, y se gasta sin parar', 'Grow to almost six blocks. Needs %s mass, which drains constantly'), f'rueda.{MOD}.encoger': ('Vuelve a tu tamaño', 'Return to your size'),
+    f'crias.{MOD}.titulo': ('Tus crías', 'Your Spawnlings'), f'crias.{MOD}.hacer': ('Hacer una cría', 'Make a spawnling'), f'crias.{MOD}.cuesta': ('Gasta %s de masa', 'Costs %s mass'), f'crias.{MOD}.llenas': ('No caben más', 'No room for more'), f'crias.{MOD}.todas': ('Todas a la vez:', 'All at once:'),
+    f'crias.{MOD}.ayuda': ('Mejora la habilidad o haz crecer el nido y podrás tener más', 'Upgrade the skill or grow your nest to have more'), f'crias.{MOD}.ninguna': ('No tienes ninguna cría cerca. Haz una y dile en qué trabajar', 'You have no spawnlings nearby. Make one and give it a job'),
+    f'crias.{MOD}.seguir': ('Te sigue', 'Following'), f'crias.{MOD}.luchar': ('Pelea', 'Fighting'), f'crias.{MOD}.minar': ('Mina', 'Mining'), f'crias.{MOD}.recoger': ('Recoge', 'Collecting'),
+    f'crias.{MOD}.seguir.que': ('Seguirme', 'Follow me'), f'crias.{MOD}.luchar.que': ('Pelear: ataca a los monstruos que se acerquen', 'Fight: attacks monsters that come close'), f'crias.{MOD}.minar.que': ('Minar: busca minerales alrededor y te los trae', 'Mine: looks for ores around and brings them to you'), f'crias.{MOD}.recoger.que': ('Recoger: te trae lo que haya por el suelo', 'Collect: brings you whatever is on the ground'), f'crias.{MOD}.adentro.que': ('Volver a mi cuerpo: recuperas su masa', 'Back into my body: regain its mass'),
+    f'crias.{MOD}.seguir.todas': ('Que me sigan todas', 'Everyone follow me'), f'crias.{MOD}.luchar.todas': ('Todas a pelear', 'Everyone fight'), f'crias.{MOD}.minar.todas': ('Todas a minar', 'Everyone mine'), f'crias.{MOD}.recoger.todas': ('Todas a recoger', 'Everyone collect'), f'crias.{MOD}.adentro.todas': ('Todas a mi cuerpo', 'Everyone back into my body'),
+    f'nido.{MOD}.titulo': ('Nido de nanites', 'Nanite Nest'), f'nido.{MOD}.nivel': ('Nivel %s', 'Level %s'), f'nido.{MOD}.ajeno': ('Es de %s', 'Belongs to %s'), f'nido.{MOD}.masa': ('Masa', 'Mass'), f'nido.{MOD}.energia': ('Energía', 'Power'), f'nido.{MOD}.dar': ('Dar 25', 'Give 25'), f'nido.{MOD}.coger': ('Coger 50', 'Take 50'),
+    f'nido.{MOD}.refina': ('Refina: da por %s', 'Refines: times %s'), f'nido.{MOD}.meter': ('Meter', 'Insert'), f'nido.{MOD}.sacar': ('Sacar', 'Take out'), f'nido.{MOD}.sin_energia': ('Le falta energía', 'Needs power'), f'nido.{MOD}.refinando': ('Refinando…', 'Refining…'),
+    f'nido.{MOD}.siguiente': ('Si crece:', 'If it grows:'), f'nido.{MOD}.completo': ('Está completo', 'Fully grown'), f'nido.{MOD}.masa_nido': ('Masa del nido', 'Nest mass'), f'nido.{MOD}.crecer': ('Hacer crecer', 'Grow'), f'nido.{MOD}.buscar': ('Buscar la colmena', 'Find the hive'), f'nido.{MOD}.otra': ('Buscar otra vez', 'Search again'),
+    f'nido.{MOD}.colmena': ('Colmena rival en:', 'Rival hive at:'), f'nido.{MOD}.radio': ('Te recarga a %s bloques', 'Recharges you within %s blocks'),
+    f'nido.{MOD}.gana1': ('Pincha a los monstruos, vuelves aquí al morir, caben 400 de masa y una cría más', 'Spikes monsters, you return here when you die, holds 400 mass and one more spawnling'), f'nido.{MOD}.gana2': ('Refina casi el doble de rápido, caben 800 de masa y encuentra la colmena rival', 'Refines almost twice as fast, holds 800 mass and finds the rival hive'),
+    f'nido.{MOD}.gana3': ('Ya no puede crecer más. Desde aquí notas dónde está la otra colmena. Ve preparado: su reina es muy fuerte', 'It cannot grow further. From here you can sense the other hive. Go prepared: its queen is very strong'),
 }
 for m, (n, q) in PIELES.items():
     OTROS[f'piel.{MOD}.{m}'] = n; OTROS[f'piel.{MOD}.{m}.que'] = tuple(x.replace('%', '%%') for x in q)

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:cria",
+  "display": {
+    "icon": {
+      "id": "voltaje_enjambre:nido"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.nido.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.nido.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

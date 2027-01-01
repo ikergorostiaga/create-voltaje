@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 /** Lo que pide el jugador con las teclas y las pantallas. */
 public final class Ordenes {
 
-    public static final int ABSORBER = 0, ATACAR = 1, EVOLUCIONAR = 2, COLOR = 3, TONO = 4, MODO = 5, ELEGIR_ATAQUE = 6, SER = 7, VISTA = 8, LIQUIDO = 9, PIEL = 10, CRIATURA = 11, FILTRAR = 12;
+    public static final int ABSORBER = 0, ATACAR = 1, EVOLUCIONAR = 2, COLOR = 3, TONO = 4, MODO = 5, ELEGIR_ATAQUE = 6, SER = 7, VISTA = 8, LIQUIDO = 9, PIEL = 10, CRIATURA = 11, FILTRAR = 12, CRIA_HACER = 13, CRIA_TODAS = 14, CRIA_UNA = 15, TITAN = 16;
 
     private Ordenes() {
     }
@@ -29,7 +29,11 @@ public final class Ordenes {
         if (c.ser != Cuerpo.ALIEN || p.isSpectator() || c.nucleo > 0 && que != ABSORBER)
             return;
         switch (que) {
-            case ABSORBER -> c.absorbe = dato != 0;
+            case ABSORBER -> c.absorbe = dato != 0 && c.calambre <= 0;
+            case CRIA_HACER -> Crias.hacer(p, c);
+            case CRIA_TODAS -> Crias.todas(p, c, dato);
+            case CRIA_UNA -> Crias.una(p, c, dato);
+            case TITAN -> Titan.cambiar(p, c);
             case ATACAR -> Ataques.usar(p, c);
             case EVOLUCIONAR -> {
                 if (dato >= 0 && dato < Habilidad.TODAS.length)

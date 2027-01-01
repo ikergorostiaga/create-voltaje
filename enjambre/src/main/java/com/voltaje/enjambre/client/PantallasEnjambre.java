@@ -11,4 +11,8 @@ public final class PantallasEnjambre {
     public static void elegir() {
         Minecraft.getInstance().setScreen(new ElegirScreen());
     }
+
+    public static void nido(net.minecraft.core.BlockPos q) {
+        Minecraft.getInstance().setScreen(new NidoScreen(q));
+    }
 }

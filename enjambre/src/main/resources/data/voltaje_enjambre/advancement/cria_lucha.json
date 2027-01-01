@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:cria",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.cria_lucha.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.cria_lucha.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

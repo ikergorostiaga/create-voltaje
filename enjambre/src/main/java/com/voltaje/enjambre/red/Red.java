@@ -74,7 +74,7 @@ public final class Red {
         }
     }
 
-    public static final int PINCHO = 0, LATIGO = 1, MARTILLO = 2, SALPICA = 3, TRAGA = 4, IMPACTO = 5, REVIENTA = 6, ONDA = 7;
+    public static final int PINCHO = 0, LATIGO = 1, MARTILLO = 2, SALPICA = 3, TRAGA = 4, IMPACTO = 5, REVIENTA = 6, ONDA = 7, RAYO = 8;
 
     /** Un dibujo: de quién sale, dónde y con cuánta fuerza. El color es el de la luz del cuerpo. */
     public record Efecto(int que, int quien, Vec3 a, float fuerza, int color) implements CustomPacketPayload {
@@ -109,6 +109,33 @@ public final class Red {
         public Type<? extends CustomPacketPayload> type() {
             return TYPE;
         }
+    }
+
+    /** Abre la pantalla de un nido. */
+    public record AbreNido(BlockPos donde) implements CustomPacketPayload {
+        public static final Type<AbreNido> TYPE = new Type<>(VoltajeEnjambre.rl("abre_nido"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, AbreNido> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, AbreNido::donde, AbreNido::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Un botón de la pantalla de un nido. */
+    public record PideNido(BlockPos donde, int que) implements CustomPacketPayload {
+        public static final Type<PideNido> TYPE = new Type<>(VoltajeEnjambre.rl("pide_nido"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, PideNido> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, PideNido::donde, ByteBufCodecs.VAR_INT, PideNido::que, PideNido::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public static void nido(ServerPlayer p, BlockPos q) {
+        if (p.connection != null)
+            PacketDistributor.sendToPlayer(p, new AbreNido(q));
     }
 
     public static void contar(ServerPlayer p, Cuerpo c) {
@@ -147,6 +174,11 @@ public final class Red {
                     if (ctx.player() instanceof ServerPlayer p)
                         Ordenes.cumplir(p, msg.que(), msg.dato());
                 }))
+                .playToServer(PideNido.TYPE, PideNido.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p && Cuerpo.alien(p) != null && p.level().isLoaded(msg.donde()) && p.level().getBlockEntity(msg.donde()) instanceof com.voltaje.enjambre.nido.NidoBlockEntity n)
+                        n.pedir(p, Cuerpo.de(p), msg.que());
+                }))
+                .playToClient(AbreNido.TYPE, AbreNido.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> com.voltaje.enjambre.client.PantallasEnjambre.nido(msg.donde())))
                 .playToClient(Estado.TYPE, Estado.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player().level().getEntity(msg.quien()) instanceof Player p)
                         Cuerpo.de(p).leer(msg.que());

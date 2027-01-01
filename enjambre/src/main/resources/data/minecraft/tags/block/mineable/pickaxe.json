@@ -1,6 +1,10 @@
 {
   "values": [
     "voltaje_enjambre:capsula_estrellada",
-    "voltaje_enjambre:aleacion_viva"
+    "voltaje_enjambre:aleacion_viva",
+    "voltaje_enjambre:costra",
+    "voltaje_enjambre:vena",
+    "voltaje_enjambre:corazon_colmena",
+    "voltaje_enjambre:nido"
   ]
 }

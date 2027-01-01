@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "voltaje_enjambre:block/vena"
+    }
+  }
+}

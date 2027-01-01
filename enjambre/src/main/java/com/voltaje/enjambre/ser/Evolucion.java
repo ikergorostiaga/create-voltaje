@@ -18,6 +18,7 @@ public final class Evolucion {
         float antes = c.masa;
         boolean carne = d.materia() == Materia.ORGANICO;
         c.ganar(d.masa() * veces * (carne ? 1 + 0.35f * c.nivel(Habilidad.METABOLISMO) : 1));
+        com.voltaje.enjambre.caza.Caza.comer(p, c, d.masa() * veces);
         if (antes < 100 && c.masa >= 100)
             Logros.dar(p, "crecer");
         if (antes < 400 && c.masa >= 400)
@@ -109,6 +110,8 @@ public final class Evolucion {
         c.criatura = "";
         c.nucleo = 0;
         c.piel = -1;
+        c.titan = false;
+        c.calambre = 0;
         c.forma = Cuerpo.FORMAR;
         c.avisar();
         CuerpoEventos.fuerza(p, c);

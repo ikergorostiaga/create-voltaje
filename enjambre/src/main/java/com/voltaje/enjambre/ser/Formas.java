@@ -108,7 +108,7 @@ public final class Formas {
             return false;
         }
         Ataques.soltar(p, c);
-        c.liquido = false;
+        c.liquido = c.titan = false;
         c.criatura = id;
         if (!p.hasInfiniteMaterials())
             c.masa -= COSTE;

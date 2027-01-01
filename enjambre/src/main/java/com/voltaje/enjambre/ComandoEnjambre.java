@@ -16,6 +16,8 @@ import com.voltaje.enjambre.ser.Habilidad;
 import com.voltaje.enjambre.ser.Materia;
 import com.voltaje.enjambre.ser.Ordenes;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -39,6 +41,7 @@ public final class ComandoEnjambre {
     public static void cadaTick(ServerTickEvent.Post event) {
         PruebaEnjambre.tick(event.getServer().overworld());
         PruebaFormas.tick(event.getServer().overworld());
+        PruebaColmena.tick(event.getServer().overworld());
     }
 
     private static ServerPlayer quien(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -131,6 +134,32 @@ public final class ComandoEnjambre {
         }))));
         // que sepa ser una criatura, y con «ya», que lo sea
         raiz.then(Commands.literal("criatura").then(Commands.argument("quien", EntityArgument.player()).then(Commands.argument("cual", ResourceLocationArgument.id()).suggests(net.minecraft.commands.synchronization.SuggestionProviders.SUMMONABLE_ENTITIES).executes(c -> criatura(c, false)).then(Commands.literal("ya").executes(c -> criatura(c, true))))));
+        // lo que han notado los cazadores, y que vengan ya
+        raiz.then(Commands.literal("atencion").then(Commands.argument("quien", EntityArgument.player()).then(Commands.argument("cuanta", FloatArgumentType.floatArg(0, 100)).executes(c -> {
+            ServerPlayer p = quien(c);
+            Cuerpo x = Cuerpo.de(p);
+            x.atencion = FloatArgumentType.getFloat(c, "cuanta");
+            x.tregua = 0;
+            return listo(p, x);
+        }))));
+        raiz.then(Commands.literal("cazadores").then(Commands.argument("quien", EntityArgument.player()).executes(c -> com.voltaje.enjambre.caza.Caza.venir(quien(c), Cuerpo.de(quien(c))).size())));
+        // otra colmena, aquí mismo
+        raiz.then(Commands.literal("colmena").then(Commands.argument("donde", BlockPosArgument.blockPos()).executes(c -> {
+            BlockPos q = com.voltaje.enjambre.colmena.Colmena.plantar(c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "donde"));
+            c.getSource().sendSuccess(() -> Component.literal("El corazón está en " + q.toShortString()), true);
+            return q.getY();
+        })));
+        // el ataque que empieza la reina que esté más cerca
+        raiz.then(Commands.literal("reina").then(Commands.argument("ataque", IntegerArgumentType.integer(0, 5)).executes(c -> {
+            var v = c.getSource().getLevel().getEntitiesOfClass(com.voltaje.enjambre.colmena.ReinaEntity.class, net.minecraft.world.phys.AABB.ofSize(c.getSource().getPosition(), 80, 80, 80));
+            v.forEach(r -> r.atacar(IntegerArgumentType.getInteger(c, "ataque")));
+            return v.size();
+        })));
+        raiz.then(Commands.literal("sabe").then(Commands.literal("titan").then(Commands.argument("quien", EntityArgument.player()).executes(c -> {
+            ServerPlayer p = quien(c);
+            Cuerpo.de(p).reina = true;
+            return listo(p, Cuerpo.de(p));
+        }))));
         raiz.then(Commands.literal("caer").then(Commands.argument("quien", EntityArgument.player()).executes(c -> {
             ServerPlayer p = quien(c);
             Llegada.empezar(p, Cuerpo.de(p));

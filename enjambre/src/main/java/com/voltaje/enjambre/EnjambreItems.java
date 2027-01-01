@@ -1,6 +1,8 @@
 package com.voltaje.enjambre;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
+import com.voltaje.enjambre.caza.ModuloItem;
+import com.voltaje.enjambre.colmena.NucleoReinaItem;
 import com.voltaje.enjambre.llegada.SemillaItem;
 
 import net.minecraft.world.item.Item;
@@ -11,6 +13,9 @@ public class EnjambreItems {
 
     public static final ItemEntry<Item> NANITES = VoltajeEnjambre.REGISTRATE.item("nanites", Item::new).register();
     public static final ItemEntry<SemillaItem> SEMILLA = VoltajeEnjambre.REGISTRATE.item("semilla_nanites", SemillaItem::new).properties(p -> p.stacksTo(1).rarity(Rarity.EPIC).fireResistant()).register();
+
+    public static final ItemEntry<ModuloItem> MODULO = VoltajeEnjambre.REGISTRATE.item("modulo_cazador", ModuloItem::new).properties(p -> p.stacksTo(16)).register();
+    public static final ItemEntry<NucleoReinaItem> NUCLEO_REINA = VoltajeEnjambre.REGISTRATE.item("nucleo_reina", NucleoReinaItem::new).properties(p -> p.stacksTo(4).rarity(Rarity.EPIC).fireResistant()).register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */
     public static void register() {

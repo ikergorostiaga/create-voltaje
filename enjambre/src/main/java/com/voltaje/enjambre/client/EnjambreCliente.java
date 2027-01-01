@@ -125,6 +125,9 @@ public final class EnjambreCliente {
         c.enfriaForma = Math.max(0, c.enfriaForma - 1);
         if (c.nucleo > 1)
             c.nucleo--;
+        c.calambre = Math.max(0, c.calambre - 1);
+        c.giganteAntes = c.gigante;
+        c.gigante = Mth.approach(c.gigante, c.titan ? 1 : 0, 0.05f);
         c.charcoAntes = c.charco;
         c.charco = Mth.approach(c.charco, c.liquido ? 1 : 0, 0.16f);
         c.brazoAntes = c.brazo;
@@ -242,7 +245,7 @@ public final class EnjambreCliente {
             event.setSwingHand(false);
             return;
         }
-        if (!event.isUseItem() || !p.getMainHandItem().isEmpty() || p.isPassenger() || c.criatura.isEmpty() && !c.sabe(Ataque.TODOS[c.ataque].habilidad))
+        if (!event.isUseItem() || !p.getMainHandItem().isEmpty() || p.isPassenger() || c.criatura.isEmpty() && !c.titan && !c.sabe(Ataque.TODOS[c.ataque].habilidad))
             return;
         HitResult h = mc.hitResult;
         if (c.presa < 0 && h != null && (h.getType() == HitResult.Type.ENTITY && h instanceof net.minecraft.world.phys.EntityHitResult e && !(e.getEntity() instanceof net.minecraft.world.entity.monster.Enemy)
@@ -276,9 +279,11 @@ public final class EnjambreCliente {
         if (c == null)
             return;
         var i = event.getInput();
-        if (!c.formado()) {
+        if (!c.formado() || c.calambre > 0 && !event.getEntity().getAbilities().flying) {
             i.forwardImpulse = i.leftImpulse = 0;
-            i.jumping = i.shiftKeyDown = false;
+            i.jumping = false;
+            // enredado en una red sí puede agacharse: hecho un charco se escapa
+            i.shiftKeyDown &= c.formado();
         } else if (c.liquido && event.getEntity().isVisuallyCrawling()) {
             // debajo de algo bajo el juego cree que va a gatas: un charco no frena por eso
             i.forwardImpulse /= 0.3f;

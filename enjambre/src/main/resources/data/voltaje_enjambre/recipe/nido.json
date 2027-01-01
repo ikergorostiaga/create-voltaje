@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ANA",
+    "NSN",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "voltaje_enjambre:aleacion_viva"
+    },
+    "N": {
+      "item": "voltaje_enjambre:nanites"
+    },
+    "S": {
+      "item": "voltaje:lingote_acero"
+    },
+    "B": {
+      "item": "voltaje:bateria"
+    }
+  },
+  "result": {
+    "id": "voltaje_enjambre:nido",
+    "count": 1
+  }
+}

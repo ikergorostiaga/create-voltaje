@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:cria",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.cria_mina.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.cria_mina.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:titan",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_boots"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.aplastar.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.aplastar.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

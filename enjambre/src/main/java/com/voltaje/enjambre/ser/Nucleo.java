@@ -30,7 +30,8 @@ public final class Nucleo {
         p.clearFire();
         p.removeAllEffects();
         p.stopRiding();
-        c.liquido = c.absorbe = false;
+        c.liquido = c.absorbe = c.titan = false;
+        c.calambre = 0;
         c.criatura = "";
         c.golpe = 0;
         c.masa = 0;

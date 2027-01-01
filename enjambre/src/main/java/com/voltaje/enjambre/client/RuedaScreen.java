@@ -25,7 +25,7 @@ public class RuedaScreen extends Screen {
     }
 
     /** En vez de pedirle algo al servidor, abre la pantalla de las criaturas. */
-    private static final int CRIATURAS = -1;
+    private static final int CRIATURAS = -1, CRIAS = -2;
 
     private final List<Trozo> trozos = new ArrayList<>();
     private int ticks = 0, sobre = -1, antes = -2;
@@ -49,6 +49,10 @@ public class RuedaScreen extends Screen {
         if (c.sabe(Habilidad.COPIA))
             trozos.add(new Trozo("copia", Component.translatable(c.criatura.isEmpty() ? "rueda.voltaje_enjambre.criaturas" : "rueda.voltaje_enjambre.volver"), Component.translatable(c.criatura.isEmpty() ? "rueda.voltaje_enjambre.criaturas.que" : "rueda.voltaje_enjambre.volver.que"), 0xB0E05C, true,
                     !c.criatura.isEmpty(), c.criatura.isEmpty() ? CRIATURAS : Ordenes.CRIATURA, -1));
+        if (c.sabe(Habilidad.CRIAS))
+            trozos.add(new Trozo("crias", Habilidad.CRIAS.texto(), Component.translatable("rueda.voltaje_enjambre.crias"), 0x8CC8FF, true, false, CRIAS, 0));
+        if (c.sabe(Habilidad.TITAN))
+            trozos.add(new Trozo("titan", Habilidad.TITAN.texto(), Component.translatable(c.titan ? "rueda.voltaje_enjambre.encoger" : "rueda.voltaje_enjambre.titan", (int) com.voltaje.enjambre.ser.Titan.HACE_FALTA), 0xFF8A3C, true, c.titan, Ordenes.TITAN, 0));
         for (Devorar d : Devorar.TODOS)
             trozos.add(new Trozo("modo_" + d.id, d.texto(), d.sabido(c) ? Component.translatable("devorar.voltaje_enjambre." + d.id + ".que") : sin(), 0x3CE8C8, d.sabido(c), Devorar.de(c) == d, Ordenes.MODO, d.ordinal()));
     }
@@ -121,6 +125,10 @@ public class RuedaScreen extends Screen {
         Trozo t = trozos.get(sobre);
         if (t.orden == CRIATURAS) {
             minecraft.setScreen(new CriaturasScreen());
+            return;
+        }
+        if (t.orden == CRIAS) {
+            minecraft.setScreen(new CriasScreen());
             return;
         }
         if (t.sabe)

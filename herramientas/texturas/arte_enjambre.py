@@ -24,6 +24,8 @@ B = ap.B
 ACERO = ramp('#1d2228', '#2c333b', '#3f4953', '#56626e', '#707d8a', '#8f9ca8', '#b2bdc7', '#d6dee4')
 GRAF = ramp('#090b0e', '#11151a', '#1a2027', '#252d36', '#323c47', '#43505d', '#586777', '#718294')
 LUZ = ramp('#06323c', '#0a5a6a', '#12889c', '#22b8cc', '#4ce0f0', '#98f6ff', '#e6feff')
+SANGRE = ramp('#120708', '#1e0c0e', '#2e1416', '#452022', '#5e2e2e', '#7c4240', '#9c5c56', '#c08478')
+FUEGO = ramp('#3c0806', '#6e120c', '#a82014', '#dc3820', '#ff5c38', '#ff9a68', '#ffe4cc')
 T = ap.T
 T.clear()
 
@@ -156,7 +158,7 @@ def voronoi(n, seed, w):
     return [(h2(i, 1, seed) * w, h2(i, 2, seed) * w) for i in range(n)]
 
 
-def aleacion(w=32):
+def aleacion(w=32, ramp_=None, baja=0):
     """Escamas de metal que encajan, como un mosaico vivo."""
     t = Tex(w, w); P = voronoi(15, 91, w)
     for y in range(w):
@@ -164,26 +166,26 @@ def aleacion(w=32):
             ds = sorted((math.hypot((x - a + w / 2) % w - w / 2, (y - b + w / 2) % w - w / 2), i) for i, (a, b) in enumerate(P)); q = ds[1][0] - ds[0][0]; i = ds[0][1]
             a, b = P[i]; dx, dy = (x - a + w / 2) % w - w / 2, (y - b + w / 2) % w - w / 2
             k = 2.6 + 2.2 * h2(i, 3, 92) - 0.16 * (dx + dy) + (h2(x, y, 93) - 0.5) * 0.5
-            t.px(x, y, R(ACERO, max(0, min(7, k if q > 1.7 else 0.5))))
+            t.px(x, y, R(ramp_ or ACERO, max(0, min(7, k - baja if q > 1.7 else 0.3))))
     return t
 
 
-def vetas(fr, n=10, w=32):
+def vetas(fr, n=10, w=32, r=None, gordo=1.5):
     """La luz que corre entre las escamas."""
     t = Tex(w, w); P = voronoi(15, 91, w)
     for y in range(w):
         for x in range(w):
             ds = sorted(math.hypot((x - a + w / 2) % w - w / 2, (y - b + w / 2) % w - w / 2) for a, b in P); q = ds[1] - ds[0]
-            if q < 1.5:
-                ola = 0.5 + 0.5 * math.sin(2 * math.pi * (fr / n + x / w + y / w * 2)); t.px(x, y, R(LUZ, max(0, min(6, 1.6 + 4 * ola - q * 1.1))))
+            if q < gordo:
+                ola = 0.5 + 0.5 * math.sin(2 * math.pi * (fr / n + x / w + y / w * 2)); t.px(x, y, R(r or LUZ, max(0, min(6, 1.6 + 4 * ola - q * 1.1))))
     return t
 
 
-def luz(fr, n=8):
+def luz(fr, n=8, r=None):
     t = Tex()
     for y in range(16):
         for x in range(16):
-            t.px(x, y, R(LUZ, max(0, min(6, 4.3 + 1.2 * math.sin(2 * math.pi * (y / 16 - fr / n)) + 0.4 * (1 - abs(x - 7.5) / 8)))))
+            t.px(x, y, R(r or LUZ, max(0, min(6, 4.3 + 1.2 * math.sin(2 * math.pi * (y / 16 - fr / n)) + 0.4 * (1 - abs(x - 7.5) / 8)))))
     return t
 
 
@@ -272,6 +274,123 @@ def bloque_aleacion():
             # cada cara con su copia, que fc() usa la misma para las seis
             e['faces'][lado] = dict(e['faces'][lado], uv=[0, 0, 16, 16], cullface=lado)
     modelo('aleacion_viva', E, particula='aleacion'); estado('aleacion_viva', {'variants': {'': B('aleacion_viva')}}); objeto('aleacion_viva', {'parent': N + 'aleacion_viva'})
+
+
+# ====================================================================== el nido y la colmena
+def suelo(seed, w=32):
+    """El manto: piezas de muchos tamaños apretadas, con huecos por los que se ve la luz."""
+    t = Tex(w, w); P = voronoi(46, seed, w)
+    for y in range(w):
+        for x in range(w):
+            ds = sorted((max(abs((x - a + w / 2) % w - w / 2), abs((y - b + w / 2) % w - w / 2)), i) for i, (a, b) in enumerate(P)); q = ds[1][0] - ds[0][0]; i = ds[0][1]
+            a, b = P[i]; dx, dy = (x - a + w / 2) % w - w / 2, (y - b + w / 2) % w - w / 2
+            t.px(x, y, R(GRAF, max(0, min(7, 2.4 + 3 * h2(i, 3, seed) - 0.35 * (dx + dy) + (h2(x, y, seed + 1) - 0.5) * 0.6))) if q > 0.9 else R(GRAF, 0))
+    return t
+
+
+def suelo_luz(fr, seed, n=10, w=32):
+    t = Tex(w, w); P = voronoi(46, seed, w)
+    for y in range(w):
+        for x in range(w):
+            ds = sorted((max(abs((x - a + w / 2) % w - w / 2), abs((y - b + w / 2) % w - w / 2)), i) for i, (a, b) in enumerate(P)); i = ds[0][1]
+            if h2(i, 9, seed) > 0.95 or ds[1][0] - ds[0][0] <= 0.9 and h2(i, 4, seed) > 0.8:
+                t.px(x, y, R(LUZ, max(0, min(6, 1.6 + 3.2 * (0.5 + 0.5 * math.sin(2 * math.pi * (fr / n + h2(i, 5, seed))))))))
+    return t
+
+
+def manto():
+    for k, s in ((1, 61), (2, 67)):
+        pon(f'manto_{k}', suelo(s)); mueve_([suelo_luz(i, s) for i in range(10)], f'manto_luz_{k}', 5, True)
+        E = []
+        for y, tex in ((0.5, f'#manto_{k}'), (0.56, f'#manto_luz_{k}')):
+            e = sv((-8, 0, -8), (8, y, 8), fc(tex, uv=[0, 0, 16, 16], glow='luz' in tex)); e['faces'] = {l: dict(f, uv=[0, 0, 16, 16] if l == 'up' else [0, 0, 16, 1]) for l, f in e['faces'].items() if l == 'up' or y == 0.5 and l != 'down'}; E.append(e)
+        # unas cuantas piezas que sobresalen
+        for i in range(7):
+            x, z, l = -6.6 + 13 * h2(i, 1, s), -6.6 + 13 * h2(i, 2, s), 0.5 + 0.8 * h2(i, 3, s)
+            E.append(sv((x - l, 0, z - l), (x + l, 0.7 + 0.7 * h2(i, 4, s), z + l), brilla('#luz') if i % 4 == 3 else '#acero' if i % 2 else '#graf', rot=('y', (-22.5, 0, 22.5, 45)[i % 4], (x, 0, z))))
+        modelo(f'manto_{k}', E, particula='graf')
+    estado('manto', {'variants': {'': [B(f'manto_{k}', y=y) for k in (1, 2) for y in (0, 90, 180, 270)]}})
+    objeto('manto', {'parent': N + 'manto_1', 'display': {'gui': {'rotation': [45, 45, 0], 'translation': [0, 3, 0], 'scale': [0.66] * 3}}})
+
+
+def cubo(n, tex, encima=None):
+    E = [bv((-8, -8, -8), (8, 8, 8), fc('#' + tex))] + ([bv((-8.02, -8.02, -8.02), (8.02, 8.02, 8.02), fc('#' + encima, glow=True))] if encima else [])
+    for e in E:
+        for lado in list(e['faces']):
+            e['faces'][lado] = dict(e['faces'][lado], uv=[0, 0, 16, 16], cullface=lado)
+    modelo(n, E, particula=tex); estado(n, {'variants': {'': B(n)}}); objeto(n, {'parent': N + n})
+
+
+def garras(E, tex, luz_, n=4, r0=7.2, alto=12, gira=0):
+    """Cuñas que se abrazan a la base, en los cuatro lados y en las esquinas."""
+    for g in (0, 45):
+        for f, t_ in (((-1.1, 0, -r0), (1.1, alto, -r0 + 2)), ((-1.1, 0, r0 - 2), (1.1, alto, r0)), ((-r0, 0, -1.1), (-r0 + 2, alto, 1.1)), ((r0 - 2, 0, -1.1), (r0, alto, 1.1))):
+            q = (lambda v: v) if g == 0 else (lambda v: (v[0], v[1] * 0.72, v[2]))
+            rot = ('y', g, (0, 0, 0)) if g else None
+            E.append(sv(f, q(t_), tex, rot=rot))
+            a, b = [list(f), list(q(t_))]; k = 2 if f[0] == -1.1 else 0; s = 1 if f[k] > 0 else -1
+            a[k], b[k] = (b[k], b[k] + 0.35) if s > 0 else (a[k] - 0.35, a[k]); a[2 - k], b[2 - k] = -0.35, 0.35; a[1] = 1; b[1] -= 1.5
+            E.append(sv(tuple(a), tuple(b), luz_, rot=rot))
+
+
+def nido():
+    base = oct_y(sv, 7.4, 0, 3, '#graf') + oct_y(sv, 6.4, 3, 7, '#metal') + oct_y(sv, 6.8, 7, 8.4, '#acero') + oct_y(sv, 5, 8.4, 11, '#graf') + oct_y(sv, 6.55, 4.6, 5.4, brilla('#luz')) + oct_y(sv, 3.6, 11, 11.6, brilla('#luz'))
+    garras(base, '#acero', brilla('#luz'))
+    modelo('nido', base, particula='graf'); estado('nido', {'variants': {'': B('nido')}})
+    # en la mano lleva ya el núcleo y unas costillas
+    E = list(base) + [sv((-2.2, 14, -2.2), (2.2, 18.4, 2.2), brilla('#luz'), rot=('y', 45, (0, 0, 0))), sv((-2.2, 14, -2.2), (2.2, 18.4, 2.2), brilla('#luz'))]
+    for g in (0, 45):
+        rot = ('y', g, (0, 0, 0)) if g else None
+        for s in (-1, 1):
+            for tex, a, b in (('#acero', (6.6, 8, -0.9), (8.6, 17, 0.9)), ('#graf', (5, 16.4, -0.8), (7.8, 20.6, 0.8)), ('#acero', (3, 20, -0.7), (5.8, 22.4, 0.7))):
+                x0, x1 = sorted((s * a[0], s * b[0])); E.append(sv((x0, a[1], a[2]), (x1, b[1], b[2]), tex, rot=rot)); E.append(sv((a[2], a[1], x0), (b[2], b[1], x1), tex, rot=rot))
+    modelo('nido_objeto', E, particula='graf', display={'gui': {'rotation': [25, 35, 0], 'translation': [0, -2.4, 0], 'scale': [0.56] * 3}, 'ground': {'translation': [0, 2, 0], 'scale': [0.3] * 3}, 'fixed': {'translation': [0, -3, 0], 'scale': [0.55] * 3},
+           'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2, 0], 'scale': [0.36] * 3}, 'firstperson_righthand': {'rotation': [0, 45, 0], 'scale': [0.38] * 3}, 'firstperson_lefthand': {'rotation': [0, 225, 0], 'scale': [0.38] * 3}})
+    objeto('nido', {'parent': N + 'nido_objeto'})
+
+
+def corazon():
+    for n, viva in (('corazon_colmena', True), ('corazon_muerto', False)):
+        L = brilla('#luz_roja') if viva else '#sangre'
+        E = oct_y(sv, 8, 0, 3.4, '#costra') + oct_y(sv, 6.8, 3.4, 8, '#sangre') + oct_y(sv, 7.2, 8, 9.4, '#costra') + oct_y(sv, 5.4, 9.4, 12.6, '#sangre') + oct_y(sv, 6.95, 5, 6, L) + oct_y(sv, 4, 12.6, 13.2, L)
+        garras(E, '#costra', L, r0=8, alto=14)
+        modelo(n, E, particula='costra')
+    estado('corazon_colmena', {'variants': {'late=true': B('corazon_colmena'), 'late=false': B('corazon_muerto')}}); objeto('corazon_colmena', {'parent': N + 'corazon_colmena'})
+
+
+def nucleo_reina():
+    """Un cristal rojo dentro de una corona de cuchillas."""
+    E = [bv((-2.6, -2.6, -2.6), (2.6, 2.6, 2.6), brilla('#luz_roja')), bv((-2.6, -2.6, -2.6), (2.6, 2.6, 2.6), brilla('#luz_roja'), rot=('y', 45, (0, 0, 0))), bv((-1.6, -4.4, -1.6), (1.6, 4.4, 1.6), brilla('#luz_roja'))]
+    E += oct_y(bv, 4.6, -3.4, -1.8, '#sangre') + oct_y(bv, 5, -5, -3.4, '#costra') + oct_y(bv, 3.2, -6.2, -5, '#sangre')
+    for g in (0, 45):
+        rot = ('y', g, (0, 0, 0)) if g else None; al = 7 if g == 0 else 4.4
+        for s in (-1, 1):
+            for a, b, w, tex in ((4, 5.6, 1, '#sangre'), (4.4, 5.4, 0.6, '#acero')):
+                y1 = al - 2.4 if tex == '#sangre' else al; x0, x1 = sorted((s * a, s * b)); E.append(bv((x0, -3, -w), (x1, y1, w), tex, rot=rot)); E.append(bv((-w, -3, x0), (w, y1, x1), tex, rot=rot))
+    d = {'gui': {'rotation': [22, 30, 0], 'translation': [0, -0.4, 0], 'scale': [1.02] * 3}, 'ground': {'translation': [0, 3, 0], 'scale': [0.6] * 3}, 'fixed': {'scale': [1] * 3}, 'thirdperson_righthand': {'rotation': [0, 30, 0], 'translation': [0, 3, 1], 'scale': [0.6] * 3},
+         'firstperson_righthand': {'rotation': [0, 30, 0], 'translation': [0, 3, 0], 'scale': [0.7] * 3}, 'firstperson_lefthand': {'rotation': [0, 30, 0], 'translation': [0, 3, 0], 'scale': [0.7] * 3}}
+    modelo('nucleo_reina_objeto', E, display=d); objeto('nucleo_reina', {'parent': N + 'nucleo_reina_objeto'})
+
+
+def pantalla(fr, n=8):
+    """La pantallita del módulo: una onda y un punto que parpadea."""
+    t = Tex(); t.rect(0, 0, 15, 15, (24, 12, 4, 255))
+    for x in range(1, 15):
+        y = round(8 + 4.4 * math.sin(x * 0.9 + 2 * math.pi * fr / n) * (0.4 + 0.6 * abs(math.sin(x * 0.5)))); t.px(x, y, (255, 190, 90, 255)); t.px(x, min(15, y + 1), (170, 96, 30, 255))
+    if fr % 4 < 2:
+        t.rect(12, 1, 14, 3, (255, 90, 60, 255))
+    return t
+
+
+def modulo():
+    E = [bv((-3.6, -5.6, -1.4), (3.6, 5, 1.4), '#naranja'), bv((-4, -6, -1), (4, -4.6, 1.8), '#graf'), bv((-4, 4, -1), (4, 5.6, 1.8), '#graf'), bv((-2.9, -0.4, 1.3), (2.9, 3.6, 1.7), '#graf'), bv((-2.5, 0, 1.6), (2.5, 3.2, 1.85), fc('#pantalla', uv=[0, 0, 16, 16], glow=True)),
+         bv((2, 5.4, -0.5), (3, 10, 0.5), '#acero'), bv((1.8, 9.6, -0.7), (3.2, 10.8, 0.7), brilla('#luz_naranja')), bv((-3, 5.4, -0.8), (-0.6, 6.8, 0.8), '#acero'), bv((-4.4, -3.4, -0.8), (-3.5, 2.6, 0.8), '#acero'), bv((3.5, -3.4, -0.8), (4.4, 2.6, 0.8), '#acero')]
+    for i in range(3):
+        for j in range(2):
+            E.append(bv((-2.6 + i * 1.9, -3.8 + j * 1.7, 1.3), (-1.2 + i * 1.9, -2.7 + j * 1.7, 1.9), brilla('#luz_naranja') if (i, j) == (2, 1) else '#acero'))
+    d = {'gui': {'rotation': [12, -28, 8], 'translation': [0, -1, 0], 'scale': [1.05] * 3}, 'ground': {'translation': [0, 3, 0], 'scale': [0.6] * 3}, 'fixed': {'scale': [1] * 3}, 'thirdperson_righthand': {'rotation': [0, 180, 0], 'translation': [0, 3, 1], 'scale': [0.6] * 3},
+         'firstperson_righthand': {'rotation': [0, 160, 0], 'translation': [0, 3, 0], 'scale': [0.7] * 3}, 'firstperson_lefthand': {'rotation': [0, 200, 0], 'translation': [0, 3, 0], 'scale': [0.7] * 3}}
+    modelo('modulo_objeto', E, display=d); objeto('modulo_cazador', {'parent': N + 'modulo_objeto'})
 
 
 # ====================================================================== objetos
@@ -432,7 +551,36 @@ def iconos():
     def liquido(i):
         i.p((8, 0.6), *[(8 + 3.9 * math.sin(a), 7 - 3.9 * math.cos(a)) for a in np.linspace(0.9, 2 * math.pi - 0.9, 30)]); i.arco(8, 7, 2.5, 70, 150, 0.9, 110)
         i.p(*[(8 + 7.2 * math.cos(a), 13.4 + 1.9 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)], v=180); i.p(*[(8 + 4.4 * math.cos(a), 13.2 + 0.9 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)], v=255)
-    f = dict(nucleo=nucleo, piel=piel, copia=copia, nube=nube, liquido=liquido, densidad=densidad, metabolismo=metabolismo, regenera=regenera, conductor=conductor, garra=garra, area=area, veta=veta, tunel=tunel, voracidad=voracidad, arbol=arbol, alcance=alcance, filo=filo, pinchos=pinchos, tentaculo=tentaculo, martillo=martillo, agil=agil, resorte=resorte, vision=vision,
+    def bicho(i, x, y, r):
+        i.hexa(x, y, r)
+        for s in (-1, 1):
+            for k in (-1, 0, 1):
+                i.l((x + s * r * 0.8, y + k * r * 0.4), (x + s * r * 1.5, y - r * 0.7 + k * r * 0.8), (x + s * r * 1.95, y + r * 0.7 + k * r * 0.8), w=0.3 * r ** 0.6 + 0.25, v=190)
+        i.c(x - r * 0.34, y - r * 0.2, r * 0.22, 60); i.c(x + r * 0.34, y - r * 0.2, r * 0.22, 60)
+    def crias(i):
+        bicho(i, 8, 4.8, 3.1); bicho(i, 4, 11.8, 1.9); bicho(i, 12, 11.8, 1.9)
+    def titan(i):
+        i.p((5.6, 0.6), (10.4, 0.6), (10.8, 4.4), (8, 5.6), (5.2, 4.4)); i.p((0.6, 5.4), (4.8, 4.4), (8, 6.4), (11.2, 4.4), (15.4, 5.4), (14.6, 9), (11.4, 9), (10.6, 12.4), (5.4, 12.4), (4.6, 9), (1.4, 9), v=225)
+        i.r(0.4, 9.6, 4, 13.2); i.r(12, 9.6, 15.6, 13.2); i.p((5.2, 13), (7.6, 13), (7.2, 15.6), (4, 15.6), v=190); i.p((8.4, 13), (10.8, 13), (12, 15.6), (8.8, 15.6), v=190); i.hexa(8, 8.8, 1.5, 0)
+    def ojo(i):
+        i.p(*[(8 + 7.6 * math.cos(a), 8 - 4.4 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 50)]); i.c(8, 8, 3.5, 0); i.c(8, 8, 2.4); i.r(7.3, 5.6, 8.7, 10.4, 0)
+        for a in range(-2, 3):
+            i.l((8 + 5.4 * math.sin(a * 0.42), 8 - 6.1 * math.cos(a * 0.42)), (8 + 6.9 * math.sin(a * 0.42), 8 - 7.6 * math.cos(a * 0.42)), w=0.9, v=190)
+    def seguir(i):
+        bicho(i, 4.6, 10.6, 2.3); i.l((8, 6.6), (10, 4.6), w=1.5); i.p((9.4, 1.2), (15, 1), (14.8, 6.6)); i.c(8.6, 13.6, 0.8, 150); i.c(11, 11.4, 0.8, 190); i.c(13, 9, 0.8)
+    def luchar(i):
+        for s in (-1, 1):
+            X = lambda x: 8 + s * (x - 8)
+            i.p((X(1.4), 1.2), (X(4), 1.8), (X(11.2), 9.8), (X(9.4), 11.6), (X(2), 4), v=255 if s > 0 else 200); i.l((X(8.2), 12.6), (X(12.4), 8.6), w=1.4); i.l((X(11.2), 11.4), (X(14), 14.2), w=1.8, v=190)
+    def minar(i):
+        i.l((3, 14), (10.6, 6.4), w=1.9, v=170); i.p((3.4, 2.4), (8, 1), (13, 3), (15, 8), (13.6, 12.6), (12.4, 8), (10.8, 5.2), (8, 3.6))
+    def recoger(i):
+        i.p((1.2, 7.4), (14.8, 7.4), (13, 15), (3, 15)); i.r(3.6, 9.2, 12.4, 10.4, 120); i.r(4, 11.8, 12, 13, 120); i.r(7, 0.6, 9, 3.6); i.p((4.4, 3.2), (11.6, 3.2), (8, 6.6))
+    def adentro(i):
+        i.hexa(8, 8, 2.6); i.arco(8, 8, 7, 30, 150, 1.3, 170); i.arco(8, 8, 7, 210, 330, 1.3, 170)
+        for s in (-1, 1):
+            i.p((8 + s * 7.6, 6), (8 + s * 7.6, 10), (8 + s * 3.8, 8))
+    f = dict(crias=crias, titan=titan, ojo=ojo, cria_seguir=seguir, cria_luchar=luchar, cria_minar=minar, cria_recoger=recoger, cria_adentro=adentro, nucleo=nucleo, piel=piel, copia=copia, nube=nube, liquido=liquido, densidad=densidad, metabolismo=metabolismo, regenera=regenera, conductor=conductor, garra=garra, area=area, veta=veta, tunel=tunel, voracidad=voracidad, arbol=arbol, alcance=alcance, filo=filo, pinchos=pinchos, tentaculo=tentaculo, martillo=martillo, agil=agil, resorte=resorte, vision=vision,
              modo_uno=uno, modo_area=area, modo_veta=veta, modo_arbol=arbol, modo_tunel=tunel)
     for n, q in f.items():
         i = Icono(); q(i); i.guarda(n)
@@ -443,7 +591,10 @@ if __name__ == '__main__':
     celulas(); disfraces()
     pon('metal', metal(GRAF, 3, 21)); pon('acero', metal(ACERO, 4.6, 22, 0.8)); pon('graf', metal(GRAF, 2.6, 23, 0.8)); pon('chapa', chapa(24)); pon('dentro', dentro()); pon('vidrio', vidrio()); pon('aleacion', aleacion())
     mueve_([vetas(i) for i in range(10)], 'vetas', 4, True); mueve_([luz(i) for i in range(8)], 'luz', 3, True)
-    capsula(); bloque_aleacion(); semilla(); f = iconos()
+    pon('sangre', metal(SANGRE, 3.2, 41)); pon('costra', aleacion(32, SANGRE, 0.6)); pon('naranja', metal(ramp('#3a1c08', '#5e2e0c', '#8a4410', '#b85e16', '#dc7c22', '#f09c44', '#ffc27c', '#ffe2b8'), 4, 43, 0.7))
+    mueve_([vetas(i, r=FUEGO, gordo=2.3) for i in range(10)], 'vetas_rojas', 4, True); mueve_([luz(i, r=FUEGO) for i in range(8)], 'luz_roja', 3, True); mueve_([luz(i, r=ramp('#4a2206', '#7c3c0a', '#b86414', '#f09428', '#ffb850', '#ffd890', '#fff4da')) for i in range(8)], 'luz_naranja', 3, True)
+    mueve_([pantalla(i) for i in range(8)], 'pantalla', 3)
+    capsula(); bloque_aleacion(); semilla(); manto(); cubo('costra', 'costra'); cubo('vena', 'costra', 'vetas_rojas'); nido(); corazon(); nucleo_reina(); modulo(); f = iconos()
     fs = [nanites(i) for i in range(8)]; im = Image.new('RGBA', (16, 128))
     for i, t in enumerate(fs):
         im.paste(t.img(), (0, 16 * i))
@@ -453,10 +604,12 @@ if __name__ == '__main__':
         t = celula(i * 2, ACERO, 4.4).img().resize((8, 8), Image.BOX) if i < 3 else Image.new('RGBA', (8, 8), (150, 246, 255, 255)); t.save(f'{px.OUT}/textures/particle/nanite_{i}.png')
     json.dump({'textures': [f'voltaje_enjambre:nanite_{i}' for i in range(4)]}, open(f'{px.OUT}/particles/nanite.json', 'w'))
     if len(sys.argv) > 2 and sys.argv[1] == 'ver':
-        hoja = Image.new('RGBA', (1100, 620), (30, 38, 46, 255)); k = 0
+        hoja = Image.new('RGBA', (1100, 840), (30, 38, 46, 255)); k = 0
         for n in f:
             a = Image.open(f'{px.OUT}/textures/gui/icono/{n}.png').resize((88, 88)); hoja.alpha_composite(a, (4 + k % 11 * 100, 4 + k // 11 * 100)); k += 1
-        hoja.paste(Image.open(f'{px.OUT}/textures/entity/celulas.png').crop((0, 0, 128, 48)).resize((768, 288), 0), (4, 320))
+        hoja.paste(Image.open(f'{px.OUT}/textures/entity/celulas.png').crop((0, 0, 128, 48)).resize((768, 288), 0), (4, 420))
+        for j, n in enumerate(('manto_1', 'manto_2', 'manto_luz_1', 'costra', 'vetas_rojas', 'sangre', 'naranja', 'pantalla', 'luz_roja')):
+            a = Image.open(f'{px.OUT}/textures/block/en_{n}.png'); hoja.paste(a.crop((0, 0, a.width, a.width)).resize((116, 116), 0), (4 + j * 120, 716))
         for j, n in enumerate(('chapa', 'aleacion', 'dentro')):
             hoja.paste(Image.open(f'{px.OUT}/textures/block/en_{n}.png').resize((96, 96), 0), (790 + j * 100, 320))
         hoja.paste(Image.open(f'{px.OUT}/textures/block/en_vetas.png').crop((0, 0, 32, 32)).resize((96, 96), 0), (790, 430)); hoja.paste(Image.open(f'{px.OUT}/textures/item/nanites.png').crop((0, 0, 16, 16)).resize((96, 96), 0), (890, 430)); hoja.save(sys.argv[2])

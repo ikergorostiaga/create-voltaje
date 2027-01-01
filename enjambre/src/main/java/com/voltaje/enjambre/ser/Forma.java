@@ -157,7 +157,7 @@ public final class Forma {
     }
 
     private static boolean vale(Entity e) {
-        return e instanceof Mob m && !(e instanceof ArmorStand) && !(e instanceof Player) && !(e instanceof ReplicaEntity) && m.getMaxHealth() <= 500 && m.getType().getDimensions().height() > 0.1f;
+        return e instanceof Mob m && !(e instanceof ArmorStand) && !(e instanceof Player) && !(e instanceof ReplicaEntity) && !(e instanceof CriaEntity) && m.getMaxHealth() <= 500 && m.getType().getDimensions().height() > 0.1f;
     }
 
     public boolean sabe(int don) {

@@ -9,6 +9,10 @@ import com.voltaje.enjambre.EnjambreRegistro;
 import com.voltaje.enjambre.red.Red;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -94,7 +98,23 @@ public class Cuerpo {
     public int copiado = -1;
     /** La última figura para la que se midió, para saber cuándo hay que volver a medirle. */
     private String medida = "";
+    /** Dónde está su nido (y en qué mundo), y el nivel que tiene, mirado de vez en cuando. */
+    @Nullable
+    public GlobalPos hogar;
+    public int nido = 0;
+    /** Lo que ha llamado la atención, de 0 a 100: al llegar arriba vienen los cazadores. Y los ticks de tregua que quedan. */
+    public float atencion = 0;
+    public int tregua = 0;
+    /** Le han dado un calambre: los ticks que le quedan sin poder atacar ni absorber. */
+    public int calambre = 0;
+    /** Dónde está la colmena rival que ha encontrado, y si ya ha vencido a una reina. */
+    @Nullable
+    public BlockPos colmena;
+    public boolean reina = false;
+    /** Está hecho un titán. */
+    public boolean titan = false;
     // lo del dibujo, que solo cambia en el juego de cada uno
+    public float gigante = 0, giganteAntes = 0;
     public float charco = 0, charcoAntes = 0;
     public float brazo = 0, brazoAntes = 0, tira = 0, tiraAntes = 0, pulso = 0, pulsoAntes = 0, ve = AL_NACER, veAntes = AL_NACER;
     public int ataca = 0;
@@ -150,6 +170,8 @@ public class Cuerpo {
     public float talla() {
         if (nucleo > 0 || !criatura.isEmpty())
             return 1;
+        if (titan)
+            return Titan.TALLA;
         return Mth.clamp(0.5f + 0.5f * Math.min(1, masa / 100) + 0.08f * Mth.clamp((masa - 100) / 400, 0, 1), 0.5f, 1.08f);
     }
 
@@ -177,7 +199,7 @@ public class Cuerpo {
 
     /** Tiene el cuerpo de siempre: ni charco, ni núcleo, ni criatura. */
     public boolean entero() {
-        return formado() && nucleo <= 0 && !liquido && criatura.isEmpty();
+        return formado() && nucleo <= 0 && !liquido && criatura.isEmpty() && !titan;
     }
 
     /** Lo que ocupa ahora, o nada si es lo de siempre. */
@@ -223,6 +245,9 @@ public class Cuerpo {
     /** ¿Ya se puede aprender? (aunque no llegue para pagarlo) */
     public boolean abierta(Habilidad h) {
         Habilidad p = h.padre();
+        // cómo se hace un titán solo lo sabe una reina
+        if (h == Habilidad.TITAN && !reina)
+            return false;
         return p == null || nivel(p) >= h.nivelPadre;
     }
 
@@ -293,6 +318,17 @@ public class Cuerpo {
         for (String x : criaturas)
             k.add(StringTag.valueOf(x));
         t.put("Criaturas", k);
+        if (hogar != null) {
+            t.putLong("Hogar", hogar.pos().asLong());
+            t.putString("HogarMundo", hogar.dimension().location().toString());
+        }
+        t.putInt("Nido", nido);
+        t.putFloat("Atencion", atencion);
+        t.putInt("Tregua", tregua);
+        if (colmena != null)
+            t.putLong("Colmena", colmena.asLong());
+        t.putBoolean("Reina", reina);
+        t.putBoolean("Titan", titan);
         if (!todo)
             return t;
         // lo que está haciendo ahora mismo, que no se guarda en el disco
@@ -306,6 +342,7 @@ public class Cuerpo {
         t.putIntArray("Enfria", enfria);
         t.putInt("EnfriaForma", enfriaForma);
         t.putInt("Golpe", golpe);
+        t.putInt("Calambre", calambre);
         t.putInt("Presa", presa);
         t.putInt("Copiado", copiado);
         if (agarre != null) {
@@ -362,6 +399,14 @@ public class Cuerpo {
         for (int i = 0; i < enfria.length; i++)
             enfria[i] = i < f.length ? f[i] : 0;
         golpe = t.getInt("Golpe");
+        calambre = t.getInt("Calambre");
+        hogar = t.contains("Hogar") ? GlobalPos.of(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(t.getString("HogarMundo"))), BlockPos.of(t.getLong("Hogar"))) : null;
+        nido = t.getInt("Nido");
+        atencion = t.getFloat("Atencion");
+        tregua = t.getInt("Tregua");
+        colmena = t.contains("Colmena") ? BlockPos.of(t.getLong("Colmena")) : null;
+        reina = t.getBoolean("Reina");
+        titan = t.getBoolean("Titan");
         presa = t.contains("Presa") ? t.getInt("Presa") : -1;
         agarre = t.contains("X") ? new Vec3(t.getDouble("X"), t.getDouble("Y"), t.getDouble("Z")) : null;
     }

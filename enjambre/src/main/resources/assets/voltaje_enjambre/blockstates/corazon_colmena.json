@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "late=true": {
+      "model": "voltaje_enjambre:block/corazon_colmena"
+    },
+    "late=false": {
+      "model": "voltaje_enjambre:block/corazon_muerto"
+    }
+  }
+}

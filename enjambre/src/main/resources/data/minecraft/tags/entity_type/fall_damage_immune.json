@@ -1,0 +1,8 @@
+{
+  "values": [
+    "voltaje_enjambre:cria",
+    "voltaje_enjambre:rival",
+    "voltaje_enjambre:reina",
+    "voltaje_enjambre:cazador"
+  ]
+}

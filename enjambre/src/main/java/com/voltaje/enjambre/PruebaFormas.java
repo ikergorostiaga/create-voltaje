@@ -189,6 +189,7 @@ final class PruebaFormas {
                 limpiar();
                 reloj = -1;
                 PruebaEnjambre.decir(l, true, "la prueba de las formas ha llegado al final");
+                PruebaColmena.empezar(l);
             }
             default -> {
             }
@@ -275,7 +276,7 @@ final class PruebaFormas {
             }
         }
         PruebaEnjambre.decir(l, si > 70 && mal.isEmpty(), "se pueden copiar " + si + " criaturas " + mal);
-        PruebaEnjambre.decir(l, Forma.de(EntityType.ENDER_DRAGON, l) == null && Forma.de(EntityType.WITHER, l) == null && Forma.de(EntityType.ARMOR_STAND, l) == null, "pero ni los jefes ni un soporte de armadura");
+        PruebaEnjambre.decir(l, Forma.de(EntityType.ENDER_DRAGON, l) == null && Forma.de(EntityType.WITHER, l) == null && Forma.de(EntityType.ARMOR_STAND, l) == null && Forma.de(EnjambreRegistro.REINA.get(), l) == null && Forma.de(EnjambreRegistro.CRIA.get(), l) == null, "pero ni los jefes ni un soporte de armadura");
     }
 
     private static void copiar(ServerLevel l) {

@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:colmena",
+  "display": {
+    "icon": {
+      "id": "voltaje_enjambre:nucleo_reina"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.reina.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.reina.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}
