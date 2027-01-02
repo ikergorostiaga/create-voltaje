@@ -61,8 +61,14 @@ public final class Guerra {
         barra.removeAllPlayers();
     }
 
+    /** El jugador de mentira de las pruebas, que no está en la lista de los conectados. */
+    @Nullable
+    public static ServerPlayer ensayo = null;
+
     @Nullable
     private ServerPlayer dueno(ServerLevel l) {
+        if (ensayo != null && ensayo.getUUID().equals(nido.dueno))
+            return ensayo;
         return nido.dueno == null ? null : l.getServer().getPlayerList().getPlayer(nido.dueno);
     }
 

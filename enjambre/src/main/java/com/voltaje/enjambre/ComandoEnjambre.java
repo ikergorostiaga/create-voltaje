@@ -44,6 +44,7 @@ public final class ComandoEnjambre {
         PruebaColmena.tick(event.getServer().overworld());
         PruebaBase.tick(event.getServer().overworld());
         PruebaVida.tick(event.getServer().overworld());
+        PruebaCorte.tick(event.getServer().overworld());
     }
 
     private static ServerPlayer quien(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

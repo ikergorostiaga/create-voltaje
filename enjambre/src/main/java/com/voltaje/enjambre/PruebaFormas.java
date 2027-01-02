@@ -192,6 +192,7 @@ final class PruebaFormas {
                 PruebaColmena.empezar(l);
                 PruebaBase.empezar(l);
                 PruebaVida.empezar(l);
+                PruebaCorte.empezar(l);
             }
             default -> {
             }

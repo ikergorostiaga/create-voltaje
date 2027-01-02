@@ -1295,7 +1295,7 @@
   {
    "id": "conquista",
    "titulo": "Cambio de dueño",
-   "texto": "Con la reina vencida, toca el corazón y aguanta a las que quedan. Después esa colmena es tuya y manda masa y materias a tu nido cada minuto.",
+   "texto": "Con la reina vencida, clic derecho en el corazón apagado. La colmena entera cambia a tu color y manda mineral, masa y energía a tu nido cada minuto.",
    "icono": "voltaje_enjambre:corazon_colmena",
    "x": 10.5,
    "y": 3,

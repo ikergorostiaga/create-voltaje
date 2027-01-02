@@ -66,7 +66,7 @@ final class PruebaEnjambre {
             decir(l, true, "ENJAMBRE TERMINADO");
     }
 
-    private static final int ULTIMAS = 3;
+    private static final int ULTIMAS = 4;
 
     static <T extends Mob> T bicho(ServerLevel l, EntityType<T> t, Vec3 d) {
         T v = t.create(l);
