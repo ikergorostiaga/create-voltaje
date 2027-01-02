@@ -293,7 +293,7 @@ final class PruebaVida {
         k.setItem(5, new ItemStack(Items.COBBLESTONE, 64));
         ItemStack f = new ItemStack(EnjambreItems.FEROMONA.get());
         f.onItemUseFirst(en(l, f, CASA.offset(-9, -1, 2), Direction.UP));
-        boolean nada = !f.isFoil();
+        boolean nada = !f.hasFoil();
         f.onItemUseFirst(en(l, f, COFRE_A, Direction.UP));
         f.onItemUseFirst(en(l, f, COFRE_B, Direction.UP));
         decir(l, nada && f.isEmpty() && hormiguero.rutas.size() == 1, "con la feromona se marca de dónde a dónde van las hormigas (" + hormiguero.rutas.size() + ")");

@@ -30,6 +30,8 @@ public class EnjambrePonderPlugin implements PonderPlugin {
         h.forComponents(EnjambreItems.SEMILLA, EnjambreBlocks.NIDO, EnjambreItems.NUCLEO_REINA).addStoryBoard("nido", EnjambrePonderScenes::nido);
         h.forComponents(EnjambreBlocks.NIDO, EnjambreBlocks.MANTO, EnjambreItems.NANITES, EnjambreBlocks.EXTRACTOR, EnjambreBlocks.MANANTIAL, EnjambreBlocks.FABRICA).addStoryBoard("base", EnjambrePonderScenes::base);
         h.forComponents(EnjambreBlocks.FABRICA, EnjambreBlocks.NIDO).addStoryBoard("fabrica", EnjambrePonderScenes::fabrica);
+        h.forComponents(EnjambreBlocks.HORMIGUERO, EnjambreItems.FEROMONA, EnjambreBlocks.ESTOMAGO, EnjambreBlocks.NIDO).addStoryBoard("hormigas", EnjambrePonderScenes::hormigas);
+        h.forComponents(EnjambreBlocks.MURO, EnjambreBlocks.PUERTA, EnjambreBlocks.TENTACULO, EnjambreBlocks.ESCUPIDOR, EnjambreBlocks.NIDO).addStoryBoard("defensas", EnjambrePonderScenes::defensas);
         h.forComponents(EnjambreItems.SEMILLA, EnjambreItems.MODULO).addStoryBoard("cazadores", EnjambrePonderScenes::cazadores);
         h.forComponents(EnjambreItems.SEMILLA, EnjambreItems.NUCLEO_REINA, EnjambreBlocks.CORAZON, EnjambreBlocks.COSTRA, EnjambreBlocks.VENA).addStoryBoard("reina", EnjambrePonderScenes::reina);
     }

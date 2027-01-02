@@ -449,6 +449,22 @@ INGLES = {
         'It also knows the Create recipes. If one needs water or lava, plant a spring nearby',
         'If something is missing, it tells you in red what and how many. What it makes is stored in the nest',
         'With Keep, it makes more whenever you run low']),
+    'hormigas': ('The stomach and the anthill', [
+        'The stomach eats whatever falls nearby: it gives mass and power to the nest, and keeps the materials for you',
+        'You can also fill it with pipes. And if a monster comes close, it takes a bite',
+        'The anthill carries things from one place to another without pipes',
+        'With the Pheromone, right-click the chest they take things from...',
+        '... and click again on the chest or machine where they drop them',
+        'They find the way by themselves: they climb walls and go around whatever is in between',
+        'On its screen you choose what each row carries, stop it or turn it around']),
+    'defensas': ('Defending the base', [
+        'The living wall is bought in the nest. Place it wherever you want, close to it',
+        'If someone breaks it, the nest remembers and it grows back by itself. Each piece uses a little mass',
+        'The living door only opens for you and your spawnlings. Several together make one big door',
+        'Right-click it to keep it always open, or closed to everyone',
+        'The tentacle rises from the ground and crushes monsters that come close',
+        'The spitter hits from afar and slows down whoever it hits. It needs a level 2 nest',
+        'On the Map tab of the nest you see the whole base and give orders to every building from there']),
     'cazadores': ('The hunters', [
         'The more you eat, the more you are noticed: that is the eye next to your mass. Underground you are noticed less',
         'When it fills up, hunters drop from the sky. Their weapons are electric, and that is what hurts us most',

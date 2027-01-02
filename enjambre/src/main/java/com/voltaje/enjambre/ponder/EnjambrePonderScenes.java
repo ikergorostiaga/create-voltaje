@@ -1,5 +1,13 @@
 package com.voltaje.enjambre.ponder;
 
+import com.voltaje.enjambre.EnjambreBlocks;
+import com.voltaje.enjambre.base.DefensaBlockEntity;
+import com.voltaje.enjambre.base.EstomagoBlockEntity;
+import com.voltaje.enjambre.base.HormigueroBlockEntity;
+import com.voltaje.enjambre.base.MuroBlock;
+import com.voltaje.enjambre.base.PuertaBlock;
+import com.voltaje.enjambre.base.Rastro;
+import net.minecraft.core.particles.ParticleTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
@@ -536,6 +544,156 @@ public class EnjambrePonderScenes {
         scene.idle(15);
         scene.world().modifyBlockEntity(tanque, FluidTankBlockEntity.class, be -> be.getTankInventory().setFluid(new FluidStack(Fluids.WATER, 7_000)));
         texto(scene, "El manantial saca agua, lava o petróleo, y llena los tanques y tuberías que toque", util.vector().of(6.5, 2, 2.5), true);
+        scene.markAsFinished();
+    }
+
+    private static void chispas(CreateSceneBuilder scene, Vec3 donde, int cuantas) {
+        scene.effects().emitParticles(donde, scene.effects().simpleParticleEmitter(ParticleTypes.CRIT, new Vec3(0, 0.15, 0)), cuantas, 2);
+    }
+
+    /** El estómago y las filas de hormigas. */
+    public static void hormigas(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("hormigas", "El estómago y el hormiguero");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(0.8f);
+        BlockPos casa = util.grid().at(7, 1, 7), tripa = util.grid().at(3, 1, 7), nido = util.grid().at(7, 1, 3), de = util.grid().at(1, 1, 4), a = util.grid().at(5, 1, 0);
+        edificio(scene, tripa, e -> {
+            e.crecido = EdificioBlockEntity.CRECER;
+            e.camino = camino(tripa, tripa.east(), tripa.east(2), tripa.east(3), casa);
+        });
+        edificio(scene, nido, e -> {
+            e.crecido = EdificioBlockEntity.CRECER;
+            e.camino = camino(nido, nido.south(), nido.south(2), nido.south(3), casa);
+        });
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(2, 1, 6, 8, 2, 8), Direction.DOWN);
+        scene.idle(25);
+        Vec3 boca = util.vector().of(3.5, 2.5, 7.5);
+        for (ItemStack s : new ItemStack[] { new ItemStack(Items.ROTTEN_FLESH), new ItemStack(Items.COBBLESTONE), new ItemStack(Items.IRON_INGOT) }) {
+            ElementLink<EntityElement> cosa = scene.world().createItemEntity(boca.add(0, 1.6, 0), Vec3.ZERO, s);
+            scene.idle(9);
+            scene.world().modifyEntity(cosa, net.minecraft.world.entity.Entity::discard);
+            edificio(scene, tripa, e -> {
+                ((EstomagoBlockEntity) e).entra.setStackInSlot(0, s);
+                ((EstomagoBlockEntity) e).mordiscos++;
+                e.trabaja = true;
+            });
+            scene.idle(12);
+        }
+        texto(scene, "El estómago se come lo que caiga cerca: da masa y energía al nido, y las materias te las guarda a ti", boca, true);
+        edificio(scene, tripa, e -> e.llega(0xA8FF60, true));
+        texto(scene, "También puedes llenarlo con tubos. Y si un monstruo se arrima, le pega un mordisco", boca, false);
+        edificio(scene, tripa, e -> {
+            ((EstomagoBlockEntity) e).entra.setStackInSlot(0, ItemStack.EMPTY);
+            e.trabaja = false;
+        });
+        scene.world().showSection(util.select().fromTo(6, 1, 2, 8, 2, 5), Direction.DOWN);
+        scene.idle(8);
+        scene.world().showSection(util.select().fromTo(0, 1, 0, 5, 3, 4), Direction.DOWN);
+        scene.idle(20);
+        texto(scene, "El hormiguero lleva cosas de un sitio a otro sin tubos", util.vector().of(7.5, 2.2, 3.5), true);
+        scene.overlay().showControls(util.vector().topOf(de), Pointing.DOWN, 60).rightClick().withItem(EnjambreItems.FEROMONA.asStack());
+        texto(scene, "Con la Feromona, haz clic derecho en el cofre de donde cogen las cosas...", util.vector().topOf(de), false);
+        scene.overlay().showControls(util.vector().topOf(a), Pointing.DOWN, 60).rightClick().withItem(EnjambreItems.FEROMONA.asStack());
+        texto(scene, "... y otro clic en el cofre o la máquina donde lo dejan", util.vector().topOf(a), false);
+        edificio(scene, nido, e -> {
+            HormigueroBlockEntity h = (HormigueroBlockEntity) e;
+            h.nivel = 2;
+            HormigueroBlockEntity.Ruta r = new HormigueroBlockEntity.Ruta(de, Direction.UP, a, Direction.UP);
+            r.camino = Rastro.busca(h.getLevel(), de, a, nido, 16);
+            h.rutas.add(r);
+            h.trabaja = true;
+            for (int i = 0; i < 9; i++) {
+                HormigueroBlockEntity.Hormiga x = new HormigueroBlockEntity.Hormiga();
+                x.ruta = r;
+                x.sale = h.ticks + i * 2L * h.tarda(r) / 9;
+                x.lleva = new ItemStack(i % 3 == 0 ? Items.RAW_COPPER : i % 3 == 1 ? Items.COAL : Items.RAW_GOLD);
+                h.hormigas.add(x);
+            }
+        });
+        scene.idle(60);
+        texto(scene, "Ellas solas encuentran el camino: suben paredes y rodean lo que haya en medio", util.vector().of(3.5, 2.5, 2.5), true);
+        texto(scene, "En su pantalla eliges qué lleva cada fila, la paras o le das la vuelta", util.vector().of(7.5, 2.2, 3.5), false);
+        scene.markAsFinished();
+    }
+
+    /** Lo que protege la base: los muros que se curan, la puerta, el tentáculo y el escupidor. */
+    public static void defensas(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("defensas", "Defender la base");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(0.8f);
+        BlockPos casa = util.grid().at(6, 1, 6), brazo = util.grid().at(3, 1, 5), tira = util.grid().at(6, 1, 3);
+        for (BlockPos q : new BlockPos[] { brazo, tira })
+            edificio(scene, q, e -> {
+                e.crecido = EdificioBlockEntity.CRECER;
+                e.camino = camino(q, casa);
+            });
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(4, 1, 4, 8, 2, 8), Direction.DOWN);
+        scene.idle(20);
+        var muro = util.select().fromTo(0, 1, 1, 8, 3, 1);
+        ElementLink<net.createmod.ponder.api.element.WorldSectionElement> pared = scene.world().showIndependentSection(muro, Direction.DOWN);
+        scene.idle(25);
+        texto(scene, "El muro vivo se compra en el nido. Ponlo donde quieras, cerca de él", util.vector().of(1.5, 2.5, 1), true);
+        BlockPos[] rotos = { util.grid().at(1, 2, 1), util.grid().at(2, 2, 1), util.grid().at(1, 1, 1), util.grid().at(2, 3, 1), util.grid().at(0, 2, 1) };
+        scene.effects().emitParticles(util.vector().of(1.5, 2.5, 0.5), scene.effects().simpleParticleEmitter(ParticleTypes.EXPLOSION, Vec3.ZERO), 3, 3);
+        for (BlockPos q : rotos)
+            scene.world().destroyBlock(q);
+        scene.idle(35);
+        for (int i = 0; i < 4; i++) {
+            int b = i;
+            for (BlockPos q : rotos)
+                scene.world().setBlock(q, EnjambreBlocks.MURO.getDefaultState().setValue(MuroBlock.BROTE, b), i == 0);
+            scene.idle(12);
+        }
+        texto(scene, "Si alguien lo rompe, el nido se acuerda y vuelve a crecer solo. Cada trozo gasta un poco de masa", util.vector().of(1.5, 2.5, 1), true);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(5, 1, -0.6), 0, true);
+        scene.idle(10);
+        var puerta = util.select().fromTo(4, 1, 1, 5, 2, 1);
+        scene.world().modifyBlocks(puerta, st -> st.setValue(PuertaBlock.ABIERTA, true), false);
+        scene.idle(14);
+        andar(scene, e, 0, 3.4, 26);
+        scene.idle(8);
+        scene.world().modifyBlocks(puerta, st -> st.setValue(PuertaBlock.ABIERTA, false), false);
+        texto(scene, "La puerta viva solo se abre para ti y para tus crías. Varias juntas hacen una puerta grande", util.vector().of(5, 2.5, 1), true);
+        scene.overlay().showControls(util.vector().of(5, 2, 1), Pointing.RIGHT, 50).rightClick();
+        texto(scene, "Con un clic derecho la dejas siempre abierta, o cerrada para todos", util.vector().of(5, 2.5, 1), false);
+        scene.world().hideIndependentSection(pared, Direction.UP);
+        andar(scene, e, 3.1, 1.2, 20);
+        scene.world().showSection(util.select().fromTo(2, 1, 2, 7, 3, 3).add(util.select().fromTo(2, 1, 4, 3, 3, 6)), Direction.DOWN);
+        scene.idle(25);
+        Vec3 sitio = util.vector().of(2.5, 1, 1.8);
+        ElementLink<EntityElement> malo = bicho(scene, EntityType.HUSK, sitio, 0);
+        scene.idle(15);
+        edificio(scene, brazo, x -> {
+            ((DefensaBlockEntity) x).apunta(sitio.add(0, 1, 0));
+            ((DefensaBlockEntity) x).serie++;
+            x.trabaja = true;
+        });
+        scene.idle(12);
+        scene.world().modifyEntity(malo, x -> ((LivingEntity) x).hurtTime = ((LivingEntity) x).hurtDuration = 10);
+        chispas(scene, sitio.add(0, 1, 0), 10);
+        scene.idle(25);
+        texto(scene, "El tentáculo sale del suelo y aplasta a los monstruos que se acerquen", util.vector().of(3.5, 2.5, 5.5), true);
+        for (int i = 0; i < 2; i++) {
+            edificio(scene, tira, x -> {
+                ((DefensaBlockEntity) x).apunta(sitio.add(0, 1, 0));
+                ((DefensaBlockEntity) x).serie++;
+                x.trabaja = true;
+            });
+            scene.idle(13);
+            scene.world().modifyEntity(malo, x -> ((LivingEntity) x).hurtTime = ((LivingEntity) x).hurtDuration = 10);
+            chispas(scene, sitio.add(0, 1.2, 0), 8);
+            scene.idle(22);
+        }
+        scene.world().modifyEntity(malo, net.minecraft.world.entity.Entity::discard);
+        scene.effects().emitParticles(sitio.add(0, 0.8, 0), scene.effects().simpleParticleEmitter(ParticleTypes.POOF, new Vec3(0, 0.05, 0)), 8, 3);
+        texto(scene, "El escupidor acierta desde lejos, y a quien le da lo deja lento. Pide un nido de nivel 2", util.vector().of(6.5, 2.5, 3.5), true);
+        texto(scene, "En la pestaña Mapa del nido ves toda la base, y desde ahí mandas a cada edificio", util.vector().of(6.5, 2.6, 6.5), false);
         scene.markAsFinished();
     }
 

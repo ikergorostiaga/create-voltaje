@@ -138,6 +138,14 @@ public abstract class DefensaBlockEntity extends EdificioBlockEntity {
         cabecea += (c - cabecea) * 0.25f;
     }
 
+    /** En las ayudas con dibujos: mira hacia ahí de golpe. */
+    public void apunta(Vec3 a) {
+        sitio = a;
+        Vec3 d = a.subtract(boca());
+        gira = giraAntes = (float) Math.atan2(d.x, d.z);
+        cabecea = cabeceaAntes = (float) Math.atan2(d.y, d.horizontalDistance());
+    }
+
     /** Por dónde va el ataque, de 0 a 1. */
     public float golpe(float pt) {
         return dibujo < 0 ? 0 : Math.clamp((dibujo + pt) / dura(), 0, 1);

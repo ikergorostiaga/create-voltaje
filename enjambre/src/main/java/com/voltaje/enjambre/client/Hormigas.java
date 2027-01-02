@@ -47,7 +47,9 @@ final class Hormigas {
                     r.pisa[i] = antes = Rastro.pisa(l, BlockPos.of(r.camino[i]), antes);
             }
         Vec3 ojo = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().subtract(de.getX() + 0.5, de.getY(), de.getZ() + 0.5);
-        long ya = l.getGameTime();
+        // en las ayudas con dibujos el mundo está parado: dan vueltas con su propio reloj
+        boolean ayuda = h.isVirtual();
+        long ya = ayuda ? h.ticks : l.getGameTime();
         Vector3f a = new Vector3f(), c = new Vector3f(), va = new Vector3f(), arriba = new Vector3f(), lado = new Vector3f();
         for (int k = 0; k < h.hormigas.size(); k++) {
             Hormiga x = h.hormigas.get(k);
@@ -55,7 +57,15 @@ final class Hormigas {
             int n = r.camino.length;
             if (n < 1)
                 continue;
-            float q = Mth.clamp((ya - x.sale + pt) / h.tarda(r), 0, 1) * (n - 1);
+            float q = (ya - x.sale + pt) / h.tarda(r);
+            if (ayuda) {
+                if (q < 0)
+                    continue;
+                q %= 2;
+                x.vuelve = q > 1;
+                q -= x.vuelve ? 1 : 0;
+            }
+            q = Mth.clamp(q, 0, 1) * (n - 1);
             if (x.vuelve)
                 q = n - 1 - q;
             int i = Mth.clamp((int) q, 0, Math.max(0, n - 2)), j = Math.min(n - 1, i + 1);
@@ -89,8 +99,8 @@ final class Hormigas {
             ms.pushPose();
             ms.translate(a.x, a.y, a.z);
             ms.mulPose(new Quaternionf().setFromNormalized(new Matrix3f(lado, arriba, va)));
-            Obras.hormiga(b.getBuffer(Celulas.tipo()), ms, luz, t + k * 11, h.color, 1, !x.lleva.isEmpty());
-            if (!x.lleva.isEmpty()) {
+            Obras.hormiga(b.getBuffer(Celulas.tipo()), ms, luz, t + k * 11, h.color, 1, !x.lleva.isEmpty() && !(ayuda && x.vuelve));
+            if (!x.lleva.isEmpty() && !(ayuda && x.vuelve)) {
                 ms.translate(0, 0.42f + 0.015f * Mth.sin(t * 0.65f + k), 0.1f);
                 ms.scale(0.36f, 0.36f, 0.36f);
                 Minecraft.getInstance().getItemRenderer().renderStatic(x.lleva, ItemDisplayContext.FIXED, luz, OverlayTexture.NO_OVERLAY, ms, b, l, 0);

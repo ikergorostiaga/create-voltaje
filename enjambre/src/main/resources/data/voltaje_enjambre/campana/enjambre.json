@@ -760,6 +760,143 @@
    "grande": true
   },
   {
+   "id": "estomago",
+   "titulo": "Nada se tira",
+   "texto": "Tírale lo que te sobre: da masa y energía al nido, y las materias te las guarda a ti.",
+   "icono": "voltaje_enjambre:estomago",
+   "x": 1.5,
+   "y": 7.5,
+   "requiere": [
+    "edificio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:estomago",
+     "texto": "Planta un estómago"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:digerir",
+     "texto": "Que digiera algo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_enjambre:nanites",
+     "cantidad": 24
+    },
+    {
+     "id": "minecraft:slime_ball",
+     "cantidad": 8
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "hormigas",
+   "titulo": "En fila india",
+   "texto": "Con la Feromona, un clic en el cofre de donde cogen y otro en donde lo dejan. Ellas buscan el camino, por paredes y techos si hace falta.",
+   "icono": "voltaje_enjambre:hormiguero",
+   "x": 3,
+   "y": 9,
+   "requiere": [
+    "edificio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:hormiguero",
+     "texto": "Planta un hormiguero"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:hormigas",
+     "texto": "Que lleven algo de un cofre a otro"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:gold_ingot",
+     "cantidad": 12
+    },
+    {
+     "id": "minecraft:redstone",
+     "cantidad": 24
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "defensas",
+   "titulo": "No te acerques",
+   "texto": "Gastan un poco de masa y de energía del nido con cada golpe. El escupidor pide un nido de nivel 2.",
+   "icono": "voltaje_enjambre:tentaculo",
+   "x": 1.5,
+   "y": 9,
+   "requiere": [
+    "estomago"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:planta_tentaculo",
+     "texto": "Planta un tentáculo guardián"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:escupidor",
+     "texto": "Planta un escupidor"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 16
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 2
+    }
+   ],
+   "xp": 600
+  },
+  {
+   "id": "muros",
+   "titulo": "Paredes con vida",
+   "texto": "Si los rompen, vuelven a crecer solos mientras el nido tenga masa. Las puertas se juntan para hacer una grande.",
+   "icono": "voltaje_enjambre:muro_vivo",
+   "x": 4.5,
+   "y": 9,
+   "requiere": [
+    "fabrica"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:muro",
+     "texto": "Pon veinte muros vivos"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:puerta",
+     "texto": "Que una puerta viva se te abra"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:obsidian",
+     "cantidad": 12
+    },
+    {
+     "id": "voltaje_enjambre:nanites",
+     "cantidad": 32
+    }
+   ],
+   "xp": 500
+  },
+  {
    "id": "nido_grande",
    "titulo": "La torre viva",
    "texto": "Pide masa del nido y materias tuyas. Con el segundo nivel se defiende solo y, si mueres, vuelves a nacer aquí.",
