@@ -94,7 +94,8 @@ public class EstomagoBlockEntity extends EdificioBlockEntity {
                 continue;
             Vec3 d = b.subtract(x.position());
             double plano = d.horizontalDistance();
-            if (plano < 0.75 && Math.abs(d.y) < 1.2) {
+            // a la que se queda dando vueltas por el borde la acaba atrapando
+            if (plano < 0.75 && Math.abs(d.y) < 1.2 || plano < 2.6 && ticks % 60 == 0) {
                 ItemStack r = ItemHandlerHelper.insertItem(entra, x.getItem().copy(), false);
                 l.playSound(null, worldPosition, EnjambreRegistro.SON_ABSORBER.get(), SoundSource.BLOCKS, 0.4f, 0.7f);
                 mordiscos++;

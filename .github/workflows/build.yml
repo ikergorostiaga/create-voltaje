@@ -9,6 +9,10 @@ on:
         description: Probar también el servidor (se puede quitar si solo cambia el dibujo)
         type: boolean
         default: true
+      solo:
+        description: Probar solo un mod (enjambre), para no esperar a los demás
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -29,6 +33,8 @@ jobs:
         run: ./gradlew build --no-daemon --stacktrace
       - name: Probar que un servidor arranca con el mod
         if: github.event_name != 'workflow_dispatch' || inputs.pruebas
+        env:
+          SOLO: ${{ inputs.solo }}
         run: .github/scripts/probar-servidor.sh
       - name: Guardar el log del servidor
         if: always()

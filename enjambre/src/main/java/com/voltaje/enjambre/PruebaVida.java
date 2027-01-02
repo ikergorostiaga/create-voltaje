@@ -241,6 +241,7 @@ final class PruebaVida {
                         l.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
                 l.getEntitiesOfClass(ItemEntity.class, new AABB(CASA).inflate(40)).forEach(ItemEntity::discard);
                 reloj = -1;
+                PruebaEnjambre.acaba(l);
             }
             default -> {
             }

@@ -171,6 +171,7 @@ final class PruebaBase {
                     if (!l.getBlockState(q).isAir())
                         l.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
                 reloj = -1;
+                PruebaEnjambre.acaba(l);
             }
             default -> {
             }

@@ -75,7 +75,7 @@ final class Hormigas {
             va.set(c).sub(a);
             if (x.vuelve)
                 va.negate();
-            if (ojo.distanceToSqr(a.x, a.y, a.z) > LEJOS * LEJOS)
+            if (!ayuda && ojo.distanceToSqr(a.x, a.y, a.z) > LEJOS * LEJOS)
                 continue;
             a.lerp(c, f);
             // de un suelo a otro se va tumbando poco a poco
