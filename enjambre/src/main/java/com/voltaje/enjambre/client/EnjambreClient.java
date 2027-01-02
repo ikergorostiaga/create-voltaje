@@ -67,8 +67,9 @@ public final class EnjambreClient {
     @SubscribeEvent
     public static void objetos(RegisterClientExtensionsEvent event) {
         for (Edificio e : Edificio.TODOS)
-            if (e != Edificio.MURO)
+            if (e != Edificio.MURO && e != Edificio.MEMBRANA && !e.obra())
                 event.registerItem(EdificioObjeto.EXTENSION, e.bloque().asItem());
+        event.registerItem(EdificioObjeto.EXTENSION, com.voltaje.enjambre.EnjambreBlocks.BROTE.asItem());
     }
 
     @SubscribeEvent

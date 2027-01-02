@@ -1061,6 +1061,298 @@
    "grande": true
   },
   {
+   "id": "andante",
+   "titulo": "La casa a cuestas",
+   "texto": "Pide nido de nivel 4 y está en su pestaña Base. WASD para andar y clic para dar un pisotón. Agachado y clic derecho, se planta. Los edificios vienen contigo con todo lo que llevan dentro.",
+   "icono": "minecraft:saddle",
+   "x": 6,
+   "y": 6,
+   "requiere": [
+    "nido_grande"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:andante",
+     "texto": "Haz que la base eche a andar"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:plantar",
+     "texto": "Plántala en un sitio nuevo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_scrap",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_enjambre:aleacion_viva",
+     "cantidad": 8
+    }
+   ],
+   "xp": 1200,
+   "grande": true
+  },
+  {
+   "id": "gigante",
+   "titulo": "Somos la colmena",
+   "texto": "La colmena gigante sale en la pestaña Edificios del nido. Va creciendo costilla a costilla, y dentro hay sitio de sobra para vivir.",
+   "icono": "voltaje_enjambre:membrana_viva",
+   "x": 7.5,
+   "y": 6,
+   "requiere": [
+    "nido_grande"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:nido_gigante",
+     "texto": "Haz crecer el nido hasta el quinto nivel"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:cupula",
+     "texto": "Levanta la colmena gigante y entra"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 2
+    },
+    {
+     "id": "minecraft:diamond_block",
+     "cantidad": 2
+    }
+   ],
+   "xp": 2000,
+   "grande": true
+  },
+  {
+   "id": "muralla",
+   "titulo": "De aquí no pasa nadie",
+   "texto": "Pide nido de nivel 2. Tú eliges el radio en el nido y él la levanta solo, con almenas y cuatro puertas.",
+   "icono": "voltaje_enjambre:muro_vivo",
+   "x": 6,
+   "y": 9,
+   "requiere": [
+    "muros"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:muralla",
+     "texto": "Que el nido levante la muralla"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 6
+    },
+    {
+     "id": "voltaje_enjambre:nanites",
+     "cantidad": 48
+    }
+   ],
+   "xp": 800
+  },
+  {
+   "id": "guerra",
+   "titulo": "Primera oleada",
+   "texto": "La otra colmena no se queda quieta: ataca tu nido cada cierto tiempo y planta brotes cerca. En la pestaña Base pone cuándo viene el próximo ataque.",
+   "icono": "minecraft:iron_sword",
+   "x": 9,
+   "y": 6,
+   "requiere": [
+    "colmena"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:asalto",
+     "texto": "Aguanta un ataque al nido"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:brote",
+     "texto": "Arranca un brote rival"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:lingote_acero",
+     "cantidad": 32
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 6
+    }
+   ],
+   "xp": 1000,
+   "grande": true
+  },
+  {
+   "id": "guerra5",
+   "titulo": "Hueso duro de roer",
+   "texto": "Cada ataque trae a más gente, y desde el segundo vienen brutas. Muralla, tentáculos, escupidores y una buena tropa de soldados.",
+   "icono": "minecraft:netherite_sword",
+   "x": 10.5,
+   "y": 6,
+   "requiere": [
+    "guerra"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:asalto5",
+     "texto": "Aguanta cinco ataques"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:golden_apple",
+     "cantidad": 6
+    }
+   ],
+   "xp": 1500
+  },
+  {
+   "id": "trono",
+   "titulo": "Larga vida a la reina",
+   "texto": "Se planta sobre el manto, como los demás edificios, y pide el núcleo de una reina vencida. En su pantalla eliges cuántas hijas quieres de cada oficio.",
+   "icono": "voltaje_enjambre:trono",
+   "x": 10.5,
+   "y": 4.5,
+   "requiere": [
+    "reina"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:trono",
+     "texto": "Planta el trono"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:hija",
+     "texto": "Que ponga su primera hija"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:gold_block",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_enjambre:aleacion_viva",
+     "cantidad": 12
+    }
+   ],
+   "xp": 1200,
+   "grande": true
+  },
+  {
+   "id": "corte",
+   "titulo": "La corte entera",
+   "texto": "Las mineras traen mineral al nido, las constructoras curan los muros y las soldados patrullan alrededor de la base.",
+   "icono": "minecraft:golden_helmet",
+   "x": 12,
+   "y": 4.5,
+   "requiere": [
+    "trono"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:corte",
+     "texto": "Ten minera, constructora y soldado a la vez"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:hija_mina",
+     "texto": "Que una minera traiga mineral"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_scrap",
+     "cantidad": 3
+    },
+    {
+     "id": "minecraft:emerald",
+     "cantidad": 16
+    }
+   ],
+   "xp": 1000
+  },
+  {
+   "id": "conquista",
+   "titulo": "Cambio de dueño",
+   "texto": "Con la reina vencida, toca el corazón y aguanta a las que quedan. Después esa colmena es tuya y manda masa y materias a tu nido cada minuto.",
+   "icono": "voltaje_enjambre:corazon_colmena",
+   "x": 10.5,
+   "y": 3,
+   "requiere": [
+    "reina"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:conquista",
+     "texto": "Quédate con una colmena sin reina"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_ingot",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_enjambre:aleacion_viva",
+     "cantidad": 16
+    }
+   ],
+   "xp": 1500,
+   "grande": true
+  },
+  {
+   "id": "imperio",
+   "titulo": "El imperio",
+   "texto": "Cada colmena que conquistas hace más fuerte a la reina de la siguiente.",
+   "icono": "minecraft:beacon",
+   "x": 12,
+   "y": 3,
+   "requiere": [
+    "conquista"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:conquista3",
+     "texto": "Ten tres colmenas conquistadas"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:nether_star",
+     "cantidad": 1
+    },
+    {
+     "id": "minecraft:netherite_block",
+     "cantidad": 1
+    }
+   ],
+   "xp": 2500,
+   "grande": true
+  },
+  {
    "id": "titan",
    "titulo": "Ahora somos ENORMES",
    "texto": "Absorbe el núcleo de la reina, aprende Titán y elígelo en la rueda. Hacen falta 160 de masa y se va gastando sin parar.",
