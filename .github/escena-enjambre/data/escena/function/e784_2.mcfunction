@@ -1,3 +1,2 @@
-tp @a 82.5 -60 23.4 0 20
-data merge block 78 -60 32 {Energia:200000,Masa:760f}
-say P784c
+data merge block 74 -60 41 {Items:[{Slot:0b,id:"raw_iron",count:64},{Slot:1b,id:"raw_copper",count:64},{Slot:2b,id:"coal",count:64},{Slot:3b,id:"raw_gold",count:64},{Slot:4b,id:"raw_iron",count:64},{Slot:5b,id:"raw_copper",count:64},{Slot:6b,id:"coal",count:64},{Slot:7b,id:"raw_gold",count:64},{Slot:8b,id:"raw_iron",count:64},{Slot:9b,id:"raw_copper",count:64},{Slot:10b,id:"coal",count:64},{Slot:11b,id:"raw_gold",count:64},{Slot:12b,id:"raw_iron",count:64},{Slot:13b,id:"raw_copper",count:64},{Slot:14b,id:"coal",count:64},{Slot:15b,id:"raw_gold",count:64}]}
+data merge block 89 -60 20 {Items:[{Slot:0b,id:"oak_log",count:64},{Slot:1b,id:"cobblestone",count:64},{Slot:2b,id:"wheat",count:64},{Slot:3b,id:"oak_log",count:64},{Slot:4b,id:"cobblestone",count:64},{Slot:5b,id:"wheat",count:64},{Slot:6b,id:"oak_log",count:64},{Slot:7b,id:"cobblestone",count:64},{Slot:8b,id:"wheat",count:64},{Slot:9b,id:"oak_log",count:64},{Slot:10b,id:"cobblestone",count:64},{Slot:11b,id:"wheat",count:64}]}
