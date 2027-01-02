@@ -50,7 +50,7 @@ forma('modulo_cazador', ['HRH', 'CNC', 'HRH'], {'H': '#c:ingots/copper', 'R': '#
 for n in ('costra', 'vena'):
     receta(f'nanites_de_{n}', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I(n)], 'result': {'id': P('nanites'), 'count': 1 if n == 'costra' else 2}})
 
-EDIFICIOS = ['extractor', 'manantial', 'fabrica', 'estomago', 'hormiguero', 'tentaculo', 'escupidor']
+EDIFICIOS = ['extractor', 'manantial', 'fabrica', 'estomago', 'hormiguero', 'tentaculo', 'escupidor', 'trono']
 forma('feromona', [' N ', 'NAN', ' N '], {'N': 'nanites', 'A': 'minecraft:sugar'})
 # ------------------------------------------------------------ los edificios: el bloque no se ve (lo dibuja EdificioRenderer) y el objeto lo dibuja EdificioObjeto
 for n in EDIFICIOS:
@@ -58,10 +58,11 @@ for n in EDIFICIOS:
         with open(os.path.join(LANG, '..', ruta + '.json'), 'w', encoding='utf-8') as f:
             json.dump(d, f, indent=2)
             f.write('\n')
-# la puerta también se dibuja aparte, pero su bloque tiene su propio estado (lo hace arte_enjambre.py)
-with open(os.path.join(LANG, '..', 'models/item/puerta_viva.json'), 'w', encoding='utf-8') as f:
-    json.dump({'parent': f'{MOD}:item/edificio'}, f, indent=2)
-    f.write('\n')
+# la puerta y el brote también se dibujan aparte, pero sus bloques tienen su propio estado (lo hace arte_enjambre.py)
+for n in ('puerta_viva', 'brote_rival'):
+    with open(os.path.join(LANG, '..', f'models/item/{n}.json'), 'w', encoding='utf-8') as f:
+        json.dump({'parent': f'{MOD}:item/edificio'}, f, indent=2)
+        f.write('\n')
 V = lambda t, g, e: {'translation': t, 'rotation': g, 'scale': [e] * 3}
 for ruta, d in (('models/block/edificio', {'textures': {'particle': f'{MOD}:block/en_metal'}}),
                 ('models/item/edificio', {'parent': 'minecraft:builtin/entity', 'gui_light': 'front', 'textures': {'particle': f'{MOD}:block/en_metal'}, 'display': {
@@ -73,12 +74,12 @@ for ruta, d in (('models/block/edificio', {'textures': {'particle': f'{MOD}:bloc
         f.write('\n')
 
 # ------------------------------------------------------------ etiquetas y botín
-BLOQUES = ['capsula_estrellada', 'aleacion_viva', 'costra', 'vena', 'corazon_colmena', *EDIFICIOS, 'muro_vivo', 'puerta_viva']
-SIN_BOTIN = ['nido', 'manto']   # el nido se lleva puesto lo que ha crecido, y del manto no queda nada
-etiqueta('minecraft/tags/block/mineable/pickaxe.json', *[P(b) for b in BLOQUES], P('nido'))
-etiqueta('voltaje/tags/item/no_replicable.json', *[P(x) for x in ('semilla_nanites', 'nido', 'nucleo_reina', 'corazon_colmena')])
-etiqueta('minecraft/tags/entity_type/can_breathe_under_water.json', *[P(x) for x in ('replica', 'cria', 'rival', 'reina')])
-etiqueta('minecraft/tags/entity_type/fall_damage_immune.json', *[P(x) for x in ('cria', 'rival', 'reina', 'cazador')])
+BLOQUES = ['capsula_estrellada', 'aleacion_viva', 'costra', 'vena', 'corazon_colmena', *EDIFICIOS, 'muro_vivo', 'membrana_viva', 'puerta_viva']
+SIN_BOTIN = ['nido', 'manto', 'manto_rival', 'brote_rival']   # el nido se lleva puesto lo que ha crecido, del manto no queda nada y lo del brote va aparte
+etiqueta('minecraft/tags/block/mineable/pickaxe.json', *[P(b) for b in BLOQUES], P('nido'), P('brote_rival'))
+etiqueta('voltaje/tags/item/no_replicable.json', *[P(x) for x in ('semilla_nanites', 'nido', 'nucleo_reina', 'corazon_colmena', 'trono', 'brote_rival')])
+etiqueta('minecraft/tags/entity_type/can_breathe_under_water.json', *[P(x) for x in ('replica', 'cria', 'hija', 'rival', 'reina')])
+etiqueta('minecraft/tags/entity_type/fall_damage_immune.json', *[P(x) for x in ('cria', 'hija', 'rival', 'reina', 'cazador')])
 etiqueta('c/tags/entity_type/bosses.json', P('reina'))
 etiqueta('minecraft/tags/block/wither_immune.json', P('corazon_colmena'))
 etiqueta('minecraft/tags/block/dragon_immune.json', P('corazon_colmena'))
@@ -92,6 +93,10 @@ escribir(f'{MOD}/loot_table/colmena.json', {'type': 'minecraft:chest', 'random_s
     {'rolls': 1, 'entries': [CARGA('minecraft:diamond', 2, 5, 5), CARGA('minecraft:netherite_scrap', 1, 2, 3), CARGA('minecraft:ender_pearl', 2, 5, 4), CARGA('minecraft:echo_shard', 1, 3, 2)]}]})
 for b in BLOQUES:
     escribir(f'{MOD}/loot_table/blocks/{b}.json', {'type': 'minecraft:block', 'random_sequence': P(f'blocks/{b}'), 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': P(b)}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+
+# lo que se saca al arrancar un brote de la otra colmena
+escribir(f'{MOD}/loot_table/blocks/brote_rival.json', {'type': 'minecraft:block', 'random_sequence': P('blocks/brote_rival'), 'pools': [
+    {'rolls': 1, 'entries': [CARGA('nanites', 8, 16)]}, {'rolls': 2, 'entries': [CARGA('aleacion_viva', 2, 4, 5), CARGA(ACE, 3, 8, 5), CARGA('minecraft:gold_ingot', 3, 7, 4), CARGA('minecraft:diamond', 1, 2, 2), CARGA('minecraft:netherite_scrap', 1, 1, 1)]}]})
 
 # ------------------------------------------------------------ logros
 JUEGO = {'trigger': 'minecraft:impossible'}
@@ -155,6 +160,21 @@ LOGROS = [
     ('buscar', 'nido_grande', 'minecraft:compass', 'task', ('No estamos solos', 'We Are Not Alone'), ('Encuentra la colmena rival desde el nido', 'Find the rival hive from your nest'), JUEGO),
     ('colmena', 'buscar', 'corazon_colmena', 'goal', ('En la boca del lobo', 'Into the Lion\'s Den'), ('Llega a la colmena rival', 'Reach the rival hive'), JUEGO),
     ('reina', 'colmena', 'nucleo_reina', 'challenge', ('Jaque a la reina', 'Queen Down'), ('Vence a la reina de la colmena', 'Defeat the hive queen'), JUEGO),
+    ('nido_gigante', 'nido_grande', 'nido', 'challenge', ('Somos la colmena', 'We Are the Hive'), ('Haz crecer el nido hasta el quinto nivel', 'Grow the nest to level five'), JUEGO),
+    ('muralla', 'muro', 'muro_vivo', 'goal', ('De aquí no pasa nadie', 'None Shall Pass'), ('Que el nido levante una muralla alrededor de la base', 'Have the nest raise a wall around the base'), JUEGO),
+    ('cupula', 'nido_gigante', 'membrana_viva', 'challenge', ('Dentro de la colmena', 'Inside the Hive'), ('Levanta la colmena gigante y entra en ella', 'Raise the giant hive and walk in'), JUEGO),
+    ('trono', 'reina', 'trono', 'goal', ('Larga vida a la reina', 'Long Live the Queen'), ('Planta el trono con el núcleo de una reina', 'Plant the throne with a queen core'), JUEGO),
+    ('hija', 'trono', 'minecraft:spider_eye', 'task', ('Ya es madre', 'She Is a Mother'), ('Que tu reina ponga su primera hija', 'Have your queen lay her first daughter'), JUEGO),
+    ('hija_mina', 'hija', 'minecraft:diamond_pickaxe', 'task', ('Sale a su madre', 'Just Like Her Mother'), ('Que una minera traiga mineral al nido', 'Have a miner bring ore to the nest'), JUEGO),
+    ('corte', 'hija', 'minecraft:golden_helmet', 'goal', ('La corte entera', 'The Whole Court'), ('Ten a la vez minera, constructora y soldado', 'Have a miner, a builder and a soldier at once'), JUEGO),
+    ('asalto', 'buscar', 'minecraft:iron_sword', 'goal', ('Primera oleada', 'First Wave'), ('Aguanta un ataque de la otra colmena', 'Survive an attack from the other hive'), JUEGO),
+    ('asalto5', 'asalto', 'minecraft:netherite_sword', 'challenge', ('Hueso duro de roer', 'A Tough Nut'), ('Aguanta cinco ataques de la otra colmena', 'Survive five attacks from the other hive'), JUEGO),
+    ('brote', 'asalto', 'brote_rival', 'task', ('De raíz', 'Root and All'), ('Arranca un brote de la otra colmena', 'Tear out a sprout of the other hive'), JUEGO),
+    ('conquista', 'reina', 'corazon_colmena', 'challenge', ('Cambio de dueño', 'Under New Management'), ('Quédate con una colmena que ya no tiene reina', 'Take over a hive that has no queen'), JUEGO),
+    ('conquista3', 'conquista', 'corazon_colmena', 'challenge', ('El imperio', 'The Empire'), ('Ten tres colmenas conquistadas', 'Own three conquered hives'), JUEGO),
+    ('andante', 'nido_grande', 'minecraft:saddle', 'challenge', ('La casa a cuestas', 'Home on the Move'), ('Haz que la base se levante y eche a andar', 'Make the base stand up and walk'), JUEGO),
+    ('andante_lejos', 'andante', 'minecraft:compass', 'goal', ('Mudanza', 'Moving Day'), ('Lleva la base a más de 400 bloques', 'Take the base more than 400 blocks away'), JUEGO),
+    ('plantar', 'andante', 'manto', 'task', ('Aquí estamos bien', 'This Will Do'), ('Planta la base en un sitio nuevo', 'Plant the base somewhere new'), JUEGO),
     ('titan', 'reina', 'minecraft:netherite_block', 'challenge', ('Ahora somos ENORMES', 'Now We Are HUGE'), ('Conviértete en titán', 'Become a titan'), JUEGO),
     ('aplastar', 'titan', 'minecraft:leather_boots', 'goal', ('Perdón, no te había visto', 'Sorry, Did Not See You'), ('Aplasta a un enemigo de un pisotón, siendo titán', 'Crush an enemy underfoot as a titan'), JUEGO),
     ('renacer', 'evolucion', 'minecraft:totem_of_undying', 'challenge', ('No es tan fácil matarnos', 'We Do Not Die That Easily'), ('Rehaz tu cuerpo desde el segundo núcleo', 'Rebuild your body from the second core'), JUEGO),
@@ -282,7 +302,9 @@ OTROS = {
     f'nido.{MOD}.siguiente': ('Si crece:', 'If it grows:'), f'nido.{MOD}.completo': ('Está completo', 'Fully grown'), f'nido.{MOD}.masa_nido': ('Masa', 'Mass'), f'nido.{MOD}.crecer': ('Hacer crecer', 'Grow'), f'nido.{MOD}.buscar': ('Buscar la colmena', 'Find the hive'), f'nido.{MOD}.otra': ('Buscar otra vez', 'Search again'),
     f'nido.{MOD}.colmena': ('Colmena rival en:', 'Rival hive at:'), f'nido.{MOD}.radio': ('Te recarga a %s bloques', 'Recharges you within %s blocks'),
     f'nido.{MOD}.gana1': ('Pincha a los monstruos, vuelves aquí al morir, caben 400 de masa y una cría más', 'Spikes monsters, you return here when you die, holds 400 mass and one more spawnling'), f'nido.{MOD}.gana2': ('Refina casi el doble de rápido, caben 800 de masa y encuentra la colmena rival', 'Refines almost twice as fast, holds 800 mass and finds the rival hive'),
-    f'nido.{MOD}.gana3': ('Ya no puede crecer más. Desde aquí notas dónde está la otra colmena. Ve preparado: su reina es muy fuerte', 'It cannot grow further. From here you can sense the other hive. Go prepared: its queen is very strong'),
+    f'nido.{MOD}.gana3': ('Echa unas costillas enormes, caben 1600 de masa y la base puede levantarse y echar a andar', 'Grows huge ribs, holds 1600 mass and the base can stand up and walk'),
+    f'nido.{MOD}.gana4': ('Le sale la corona, caben 3200 de masa y puede levantar la colmena gigante, para entrar en ella', 'Grows its crown, holds 3200 mass and can raise the giant hive, which you can walk into'),
+    f'nido.{MOD}.gana5': ('Ya no puede crecer más. Ahora es la colmena más grande de todas', 'It cannot grow further. It is now the greatest hive of all'),
 }
 
 # ------------------------------------------------------------ la base: edificios, despensa y fábrica
@@ -360,6 +382,31 @@ _t('manantial', {'informe': ('%s, %s cubos por minuto', '%s, %s buckets per minu
 _t('fabrica', {'haciendo': ('Haciendo %s', 'Making %s'), 'esperando': ('Espera materiales', 'Waiting for materials')})
 _t('nido', {'hoja_mapa': ('Mapa', 'Map'), 'ajuste_puas': ('Pinchos en el manto', 'Carpet spikes'), 'mapa_hay': ('Edificios: %s · Muros: %s', 'Buildings: %s · Walls: %s'), 'mapa_lejos': ('Está lejos', 'Too far away'), 'mapa_abrir': ('Abrir', 'Open'),
     'mapa_nota': ('Pulsa un edificio, aquí o en el mapa, para darle órdenes desde donde estés. La rueda acerca y aleja.', 'Click a building, here or on the map, to give it orders from wherever you are. The wheel zooms.')})
+
+OTROS.update({'block.trono': ('Trono de la reina', 'Queen Throne'), 'block.membrana_viva': ('Membrana viva', 'Living Membrane'), 'block.brote_rival': ('Brote de colmena', 'Hive Sprout'), 'block.manto_rival': ('Manto rival', 'Rival Carpet'),
+              'entity.hija': ('Hija de la reina', 'Queen Daughter'), 'entity.base_andante': ('Base andante', 'Walking Base')})
+_t('edificio', {
+    'trono': ('Tu propia reina. Pone crías con oficio: mineras, constructoras y soldados. Pide el núcleo de una reina vencida', 'Your own queen. She lays spawnlings with a trade: miners, builders and soldiers. Needs the core of a defeated queen'),
+    'membrana': ('Deja ver y pasar la luz. También vuelve a crecer si la rompen', 'Lets you see and light through. It also grows back if broken'),
+    'muralla': ('El nido levanta él solo una muralla redonda, con almenas y cuatro puertas', 'The nest raises a round wall by itself, with battlements and four doors'),
+    'cupula': ('La colmena gigante: una cúpula de costillas y membrana alrededor del nido, con sitio para vivir dentro', 'The giant hive: a dome of ribs and membrane around the nest, with room to live inside'),
+    'muralla.nombre': ('Muralla', 'Great Wall'), 'cupula.nombre': ('Colmena gigante', 'Giant Hive')})
+_t('trono', {'corte': ('La corte', 'The court'), 'van': ('%s de %s', '%s of %s'), 'casta0': ('Mineras', 'Miners'), 'casta1': ('Constructoras', 'Builders'), 'casta2': ('Soldados', 'Soldiers'),
+    'hace0': ('Buscan vetas y traen el mineral', 'Find veins and bring the ore'), 'hace1': ('Curan muros y aceleran las obras', 'Heal walls and speed up works'), 'hace2': ('Patrullan y te defienden', 'Patrol and defend you'),
+    'pone0': ('Está poniendo una minera', 'Laying a miner'), 'pone1': ('Está poniendo una constructora', 'Laying a builder'), 'pone2': ('Está poniendo una soldado', 'Laying a soldier'), 'tiene': ('Hijas: %s de %s', 'Daughters: %s of %s'),
+    'nota': ('Dile cuántas quieres de cada. Si cae alguna, pone otra.', 'Tell her how many of each. If one falls, she lays another.')})
+_t('nido', {'colmena_no': ('Sin encontrar', 'Not found'), 'guerra_falta': ('Atacan en %s', 'Attack in %s'), 'guerra_quedan': ('¡Quedan %s!', '%s left!'),
+    'guerra_ayuda': ('Ataques aguantados: %s. Brotes plantados cerca: %s. Cada ataque es más fuerte, y los brotes traen más gente. Si su reina cae, se acaba.', 'Attacks survived: %s. Sprouts nearby: %s. Each attack is stronger, and sprouts bring more of them. It ends when their queen falls.'),
+    'brote': ('Brote rival en X %s, Z %s', 'Rival sprout at X %s, Z %s'), 'radio_muralla': ('Radio: %s', 'Radius: %s'), 'obra_va': ('Levantando: %s %%', 'Building: %s %%'), 'obra_recoge': ('Recogiendo: %s %%', 'Taking down: %s %%'),
+    'obra_seca': ('Falta masa (%s %%)', 'Needs mass (%s %%)'), 'obra_ocupado': ('Hay otra obra', 'Busy building'), 'recoger': ('Recoger', 'Take down'), 'andar': ('Echar a andar', 'Make it walk'),
+    'andar_ayuda': ('La base entera se levanta sobre seis patas y te lleva encima, con todo lo que hay dentro de los edificios. La muralla se queda aquí.', 'The whole base stands up on six legs and carries you, with everything inside its buildings. The great wall stays here.')})
+_t('guerra', {'llega': ('La otra colmena ataca en %s', 'The other hive attacks in %s'), 'quedan': ('Ataque al nido: quedan %s', 'Nest under attack: %s left')})
+_t('colmena', {'de': ('Esta colmena es de %s. Manda un tributo a su nido cada minuto', 'This hive belongs to %s. It sends tribute to their nest every minute')})
+_t('andante', {'titulo': ('Base andante (%s)', 'Walking base (%s)'), 'tecla0': ('Clic: pisotón', 'Click: stomp'), 'tecla1': ('Mayús: bajarse', 'Shift: get off'), 'tecla2': ('Mayús+clic: plantar', 'Shift+click: plant'),
+    'ayuda': ('WASD para andar, clic para pisar. Abajo, agachado y clic derecho, se planta', 'WASD to walk, click to stomp. On the ground, sneak and right-click to plant it'),
+    'seca': ('Sin energía ni masa no puede andar', 'It cannot walk without power or mass'), 'no_sitio': ('Aquí no hay sitio para plantarla', 'There is no room to plant it here'), 'no_nivel': ('El nido tiene que ser de nivel 4', 'The nest must be level 4'),
+    'no_masa': ('El nido necesita 60 de masa para levantarse', 'The nest needs 60 mass to stand up'), 'no_cupula': ('Dentro de la colmena gigante no cabe de pie. Recógela antes', 'It cannot stand up inside the giant hive. Take it down first'),
+    'no_obra': ('Espera a que acabe la obra', 'Wait until the work is finished'), 'no_ataque': ('¡En mitad de un ataque, no!', 'Not in the middle of an attack!'), 'no_techo': ('Hay algo encima que no la deja levantarse', 'Something above keeps it from standing up')})
 
 for m, (n, q) in PIELES.items():
     OTROS[f'piel.{MOD}.{m}'] = n; OTROS[f'piel.{MOD}.{m}.que'] = tuple(x.replace('%', '%%') for x in q)

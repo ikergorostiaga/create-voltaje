@@ -145,6 +145,8 @@ public final class EnjambreHud {
         atencion(g, mc.font, c, w, h, pt);
         if (c.colmena != null)
             colmena(g, mc.font, p, c, w, h, pt);
+        if (p.getVehicle() instanceof com.voltaje.enjambre.nido.AndanteEntity b)
+            andante(g, mc.font, b, w, h);
         puesto(g, mc.font, p, c, w, h);
         if (mc.screen == null && mc.options.getCameraType().isFirstPerson())
             mira(g, p, c, w, h, pt);
@@ -309,6 +311,23 @@ public final class EnjambreHud {
             Trazo.sector(g, x, y, 10, 12, an, an + Mth.TWO_PI / 12 - 0.1f, q, q);
         }
         Trazo.icono(g, "ojo", x, y, 14 + (ya ? 1.5f * Mth.sin(t * 0.5f) : 0), al | color);
+    }
+
+    /** Cómo va la base andante: su masa, su energía y lo que se puede hacer desde la proa. */
+    private static void andante(GuiGraphics g, Font f, com.voltaje.enjambre.nido.AndanteEntity b, int w, int h) {
+        int ancho = 112, x = w - ancho - 6, y = h / 2 - 34, luz = 0xFF000000 | b.color();
+        g.fill(x, y, x + ancho, y + 72, 0xB0101418);
+        g.fill(x, y, x + 2, y + 72, luz);
+        g.drawString(f, Component.translatable("andante.voltaje_enjambre.titulo", b.edificios().length), x + 7, y + 4, 0xFFFFFFFF, true);
+        float[] v = { Mth.clamp(b.masa() / b.cabe(), 0, 1), Mth.clamp(b.fe() / 200_000f, 0, 1) };
+        for (int i = 0; i < 2; i++) {
+            int yy = y + 16 + i * 10, color = i == 0 ? luz : 0xFFFFD24A;
+            g.fill(x + 7, yy, x + 68, yy + 6, 0xFF1C242C);
+            g.fill(x + 7, yy, x + 7 + Math.round(61 * v[i]), yy + 6, v[i] < 0.12f && reloj / 6 % 2 == 0 ? 0xFFFF4030 : color);
+            g.drawString(f, i == 0 ? Trazo.corto(Mth.floor(b.masa())) : Trazo.corto(b.fe()) + " FE", x + 72, yy - 1, 0xFFC8D4DE, true);
+        }
+        for (int i = 0; i < 3; i++)
+            g.drawString(f, Component.translatable("andante.voltaje_enjambre.tecla" + i), x + 7, y + 39 + i * 10, 0xFF9AA8B4, true);
     }
 
     /** Hacia dónde queda la colmena rival y a cuánto. */

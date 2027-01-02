@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:andante",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.andante_lejos.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.andante_lejos.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

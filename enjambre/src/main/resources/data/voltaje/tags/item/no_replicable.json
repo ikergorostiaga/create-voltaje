@@ -3,6 +3,8 @@
     "voltaje_enjambre:semilla_nanites",
     "voltaje_enjambre:nido",
     "voltaje_enjambre:nucleo_reina",
-    "voltaje_enjambre:corazon_colmena"
+    "voltaje_enjambre:corazon_colmena",
+    "voltaje_enjambre:trono",
+    "voltaje_enjambre:brote_rival"
   ]
 }

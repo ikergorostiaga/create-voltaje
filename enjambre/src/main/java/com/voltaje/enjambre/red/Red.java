@@ -75,7 +75,7 @@ public final class Red {
         }
     }
 
-    public static final int PINCHO = 0, LATIGO = 1, MARTILLO = 2, SALPICA = 3, TRAGA = 4, IMPACTO = 5, REVIENTA = 6, ONDA = 7, RAYO = 8;
+    public static final int PINCHO = 0, LATIGO = 1, MARTILLO = 2, SALPICA = 3, TRAGA = 4, IMPACTO = 5, REVIENTA = 6, ONDA = 7, RAYO = 8, PISA = 9;
 
     /** Un dibujo: de quién sale, dónde y con cuánta fuerza. El color es el de la luz del cuerpo. */
     public record Efecto(int que, int quien, Vec3 a, float fuerza, int color) implements CustomPacketPayload {

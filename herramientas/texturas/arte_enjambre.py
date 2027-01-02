@@ -295,6 +295,60 @@ def muro():
     estado('puerta_viva', {'variants': {'': B('puerta_viva')}})
 
 
+PANAL = [(8 * i + 4 * (j % 2), 8 * j + 4, i + 4 * j) for j in range(4) for i in range(4)]
+
+
+def membrana_cara(up, down, left, right, esq=(True,) * 4):
+    """Una cara de membrana: celdas de panal por las que se ve, con las paredes encendidas, y un marco fino donde acaba."""
+    a, b = Tex(32, 32), Tex(32, 32); tl, tr, bl, br = esq; v = lambda d: (d + 16) % 32 - 16
+    for y in range(32):
+        for x in range(32):
+            ds = sorted((math.hypot(v(x + 0.5 - p), v(y + 0.5 - q) * 1.06), i) for p, q, i in PANAL); q = ds[1][0] - ds[0][0]; i = ds[0][1]
+            d = min([x] * left + [31 - x] * right + [y] * up + [31 - y] * down + [99])
+            for hay, cx, cy in ((not tl, x, y), (not tr, 31 - x, y), (not bl, x, 31 - y), (not br, 31 - x, 31 - y)):
+                if hay:
+                    d = min(d, max(cx, cy))
+            if d < 3:
+                a.a[y, x] = tuple(R(ACERO, (6.2, 4.6, 1.2)[d] + (h2(x, y, 351) - 0.5) * 0.6))
+            elif q < 1.05:
+                a.a[y, x] = (14, 60, 74, 235); k = 2.6 + 2.2 * h2(i, 3, 353); b.px(x, y, R(LUZ, k))
+            else:
+                # más turbia hacia la pared de la celda, con un brillo arriba
+                t = min(1, ds[0][0] / 4.6); c = R(LUZ, 1.4 + 1.6 * h2(i, 1, 355) + 0.8 * t); brillo = v(x + 0.5 - PANAL[i][0]) < -0.5 and v(y + 0.5 - PANAL[i][1]) < -1.2 and t < 0.75
+                a.a[y, x] = (190, 246, 255, 120) if brillo else (c[0], c[1], c[2], int(58 + 70 * t * t))
+    return a, b
+
+
+def membrana():
+    a, b = membrana_cara(True, True, True, True); save(a, 'membrana_viva'); save(b, 'membrana_viva_luz')
+    A, B_ = Tex(256, 256), Tex(256, 256)
+    for n in range(256):
+        up, down, left, right, tl, tr, bl, br = (bool((n >> i) & 1) for i in range(8))
+        if (tl and not (up and left)) or (tr and not (up and right)) or (bl and not (down and left)) or (br and not (down and right)):
+            continue
+        i = indice_ct(up, down, left, right, tl, tr, bl, br); y, x = i // 8 * 32, i % 8 * 32
+        t, l = membrana_cara(not up, not down, not left, not right, (tl or not (up and left), tr or not (up and right), bl or not (down and left), br or not (down and right)))
+        A.a[y:y + 32, x:x + 32] = t.a; B_.a[y:y + 32, x:x + 32] = l.a
+    save(A, 'membrana_viva_unida'); save(B_, 'membrana_viva_luz_unida')
+    T['membrana_viva'] = 'membrana_viva'; T['membrana_viva_luz'] = 'membrana_viva_luz'
+    cubo('membrana_viva', 'membrana_viva', 'membrana_viva_luz')
+    for k, (cuantos, alto) in enumerate(((14, 4), (24, 8), (34, 12))):
+        E = []
+        for i in range(cuantos):
+            x, z, y, l = -6.4 + 12.8 * h2(i, 1, 361), -6.4 + 12.8 * h2(i, 2, 361), alto * h2(i, 3, 361) ** 0.8, 0.8 + 1.1 * h2(i, 4, 361)
+            E.append(sv((max(-8, x - l), max(0, y - l), max(-8, z - l)), (min(8, x + l), y + l, min(8, z + l)), brilla('#luz') if i % 3 else '#graf', rot=('y', (-22.5, 0, 22.5, 45)[i % 4], (x, 0, z))))
+        modelo(f'membrana_brote_{k}', E, particula='muro_brote')
+    estado('membrana_viva', {'variants': {f'brote={k}': B(f'membrana_brote_{k}') for k in range(3)} | {'brote=3': B('membrana_viva')}})
+    f = os.path.join(px.OUT, 'models/block/membrana_viva.json'); m = json.load(open(f)); m['render_type'] = 'minecraft:translucent'; json.dump(m, open(f, 'w'), indent=1)
+
+
+def rival():
+    """Lo que dejan los de la otra colmena: su manto rojo y, del brote, solo lo que suelta al romperse (lo dibuja el juego)."""
+    manto('manto_rival', SANGRE, FUEGO, '#sangre', '#luz_roja')
+    json.dump({'textures': {'particle': N + 'en_costra'}}, open(os.path.join(px.OUT, 'models/block/brote_rival.json'), 'w'))
+    estado('brote_rival', {'variants': {'': B('brote_rival')}})
+
+
 def metal(r, base, seed, ruido=1.0, canto=True, quemado=0):
     t = Tex(); h = len(r) - 1
     for y in range(16):
@@ -442,40 +496,40 @@ def bloque_aleacion():
 
 
 # ====================================================================== el nido y la colmena
-def suelo(seed, w=32):
+def suelo(seed, w=32, rampa=GRAF):
     """El manto: piezas de muchos tamaños apretadas, con huecos por los que se ve la luz."""
     t = Tex(w, w); P = voronoi(46, seed, w)
     for y in range(w):
         for x in range(w):
             ds = sorted((max(abs((x - a + w / 2) % w - w / 2), abs((y - b + w / 2) % w - w / 2)), i) for i, (a, b) in enumerate(P)); q = ds[1][0] - ds[0][0]; i = ds[0][1]
             a, b = P[i]; dx, dy = (x - a + w / 2) % w - w / 2, (y - b + w / 2) % w - w / 2
-            t.px(x, y, R(GRAF, max(0, min(7, 2.4 + 3 * h2(i, 3, seed) - 0.35 * (dx + dy) + (h2(x, y, seed + 1) - 0.5) * 0.6))) if q > 0.9 else R(GRAF, 0))
+            t.px(x, y, R(rampa, max(0, min(7, 2.4 + 3 * h2(i, 3, seed) - 0.35 * (dx + dy) + (h2(x, y, seed + 1) - 0.5) * 0.6))) if q > 0.9 else R(rampa, 0))
     return t
 
 
-def suelo_luz(fr, seed, n=10, w=32):
+def suelo_luz(fr, seed, n=10, w=32, rampa=LUZ):
     t = Tex(w, w); P = voronoi(46, seed, w)
     for y in range(w):
         for x in range(w):
             ds = sorted((max(abs((x - a + w / 2) % w - w / 2), abs((y - b + w / 2) % w - w / 2)), i) for i, (a, b) in enumerate(P)); i = ds[0][1]
             if h2(i, 9, seed) > 0.95 or ds[1][0] - ds[0][0] <= 0.9 and h2(i, 4, seed) > 0.8:
-                t.px(x, y, R(LUZ, max(0, min(6, 1.6 + 3.2 * (0.5 + 0.5 * math.sin(2 * math.pi * (fr / n + h2(i, 5, seed))))))))
+                t.px(x, y, R(rampa, max(0, min(6, 1.6 + 3.2 * (0.5 + 0.5 * math.sin(2 * math.pi * (fr / n + h2(i, 5, seed))))))))
     return t
 
 
-def manto():
+def manto(n='manto', rampa=GRAF, brillo=LUZ, graf='#graf', luz_='#luz'):
     for k, s in ((1, 61), (2, 67)):
-        pon(f'manto_{k}', suelo(s)); mueve_([suelo_luz(i, s) for i in range(10)], f'manto_luz_{k}', 5, True)
+        pon(f'{n}_{k}', suelo(s, rampa=rampa)); mueve_([suelo_luz(i, s, rampa=brillo) for i in range(10)], f'{n}_luz_{k}', 5, True)
         E = []
-        for y, tex in ((0.5, f'#manto_{k}'), (0.56, f'#manto_luz_{k}')):
+        for y, tex in ((0.5, f'#{n}_{k}'), (0.56, f'#{n}_luz_{k}')):
             e = sv((-8, 0, -8), (8, y, 8), fc(tex, uv=[0, 0, 16, 16], glow='luz' in tex)); e['faces'] = {l: dict(f, uv=[0, 0, 16, 16] if l == 'up' else [0, 0, 16, 1]) for l, f in e['faces'].items() if l == 'up' or y == 0.5 and l != 'down'}; E.append(e)
         # unas cuantas piezas que sobresalen
         for i in range(7):
             x, z, l = -6.6 + 13 * h2(i, 1, s), -6.6 + 13 * h2(i, 2, s), 0.5 + 0.8 * h2(i, 3, s)
-            E.append(sv((x - l, 0, z - l), (x + l, 0.7 + 0.7 * h2(i, 4, s), z + l), brilla('#luz') if i % 4 == 3 else '#acero' if i % 2 else '#graf', rot=('y', (-22.5, 0, 22.5, 45)[i % 4], (x, 0, z))))
-        modelo(f'manto_{k}', E, particula='graf')
-    estado('manto', {'variants': {'': [B(f'manto_{k}', y=y) for k in (1, 2) for y in (0, 90, 180, 270)]}})
-    objeto('manto', {'parent': N + 'manto_1', 'display': {'gui': {'rotation': [45, 45, 0], 'translation': [0, 3, 0], 'scale': [0.66] * 3}}})
+            E.append(sv((x - l, 0, z - l), (x + l, 0.7 + 0.7 * h2(i, 4, s), z + l), brilla(luz_) if i % 4 == 3 else ('#acero' if n == 'manto' else '#graf') if i % 2 else graf, rot=('y', (-22.5, 0, 22.5, 45)[i % 4], (x, 0, z))))
+        modelo(f'{n}_{k}', E, particula='graf')
+    estado(n, {'variants': {'': [B(f'{n}_{k}', y=y) for k in (1, 2) for y in (0, 90, 180, 270)]}})
+    objeto(n, {'parent': N + n + '_1', 'display': {'gui': {'rotation': [45, 45, 0], 'translation': [0, 3, 0], 'scale': [0.66] * 3}}})
 
 
 def cubo(n, tex, encima=None):
@@ -788,7 +842,7 @@ if __name__ == '__main__':
     pon('sangre', metal(SANGRE, 3.2, 41)); pon('costra', aleacion(32, SANGRE, 0.6)); pon('naranja', metal(ramp('#3a1c08', '#5e2e0c', '#8a4410', '#b85e16', '#dc7c22', '#f09c44', '#ffc27c', '#ffe2b8'), 4, 43, 0.7))
     mueve_([vetas(i, r=FUEGO, gordo=2.3) for i in range(10)], 'vetas_rojas', 4, True); mueve_([luz(i, r=FUEGO) for i in range(8)], 'luz_roja', 3, True); mueve_([luz(i, r=ramp('#4a2206', '#7c3c0a', '#b86414', '#f09428', '#ffb850', '#ffd890', '#fff4da')) for i in range(8)], 'luz_naranja', 3, True)
     mueve_([pantalla(i) for i in range(8)], 'pantalla', 3)
-    capsula(); bloque_aleacion(); semilla(); manto(); cubo('costra', 'costra'); cubo('vena', 'costra', 'vetas_rojas'); muro(); nido(); corazon(); nucleo_reina(); modulo(); f = iconos()
+    capsula(); bloque_aleacion(); semilla(); manto(); cubo('costra', 'costra'); cubo('vena', 'costra', 'vetas_rojas'); muro(); membrana(); rival(); nido(); corazon(); nucleo_reina(); modulo(); f = iconos()
     fs = [nanites(i) for i in range(8)]; im = Image.new('RGBA', (16, 128))
     for i, t in enumerate(fs):
         im.paste(t.img(), (0, 16 * i))

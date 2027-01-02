@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:asalto",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.asalto5.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.asalto5.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

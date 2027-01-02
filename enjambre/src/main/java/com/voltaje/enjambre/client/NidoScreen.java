@@ -184,6 +184,11 @@ public class NidoScreen extends PantallaEnjambre {
         // desde el tercer nivel, debajo del dibujo va lo de la otra colmena
         boolean nota = n.nivel >= NidoBlockEntity.NOTA;
         dibujo(g, n, x + 6, y + 22, 92, nota ? 122 : 168);
+        if (n.nivel >= com.voltaje.enjambre.nido.AndanteEntity.NIVEL) {
+            pide(g, x + 10, y + 124, 84, t("andar"), mio && n.masa >= com.voltaje.enjambre.nido.AndanteEntity.MASA, NidoBlockEntity.LEVANTAR, luz);
+            if (sobre(x + 10, y + 124, 84, 16))
+                setTooltipForNextRenderPass(font.split(Component.translatable("nido.voltaje_enjambre.andar_ayuda"), 200));
+        }
         if (nota) {
             boolean sabe = c.colmena != null;
             var gue = n.guerra;

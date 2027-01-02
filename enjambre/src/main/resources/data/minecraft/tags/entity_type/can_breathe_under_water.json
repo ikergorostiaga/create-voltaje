@@ -2,6 +2,7 @@
   "values": [
     "voltaje_enjambre:replica",
     "voltaje_enjambre:cria",
+    "voltaje_enjambre:hija",
     "voltaje_enjambre:rival",
     "voltaje_enjambre:reina"
   ]

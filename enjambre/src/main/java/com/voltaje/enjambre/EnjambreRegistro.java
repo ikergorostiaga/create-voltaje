@@ -59,6 +59,8 @@ public class EnjambreRegistro {
     public static final DeferredHolder<EntityType<?>, EntityType<CazadorEntity>> CAZADOR = ENTIDADES.register("cazador",
             () -> EntityType.Builder.<CazadorEntity>of(CazadorEntity::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).updateInterval(2).build("cazador"));
     public static final DeferredHolder<EntityType<?>, EntityType<RedEntity>> RED = ENTIDADES.register("red", () -> EntityType.Builder.<RedEntity>of(RedEntity::new, MobCategory.MISC).sized(0.9f, 0.6f).clientTrackingRange(6).updateInterval(1).noSave().noSummon().build("red"));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.voltaje.enjambre.nido.AndanteEntity>> ANDANTE = ENTIDADES.register("base_andante",
+            () -> EntityType.Builder.<com.voltaje.enjambre.nido.AndanteEntity>of(com.voltaje.enjambre.nido.AndanteEntity::new, MobCategory.MISC).sized(4.6f, 3.4f).clientTrackingRange(14).updateInterval(1).fireImmune().noSummon().build("base_andante"));
     public static final DeferredHolder<EntityType<?>, EntityType<ReinaEntity>> REINA = ENTIDADES.register("reina",
             () -> EntityType.Builder.<ReinaEntity>of(ReinaEntity::new, MobCategory.MONSTER).sized(2.2f, 4.3f).eyeHeight(3.5f).clientTrackingRange(12).updateInterval(1).fireImmune().build("reina"));
 

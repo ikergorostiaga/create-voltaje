@@ -120,6 +120,17 @@ public final class Colonia {
         return mejor;
     }
 
+    /** Las que están a menos de esa distancia, de la más cercana a la más lejana. */
+    public List<BlockPos> cerca(int r) {
+        BlockPos casa = nido.getBlockPos();
+        List<BlockPos> l = new ArrayList<>();
+        for (int i = 0; i < baldosas.size(); i++)
+            if (dentro(BlockPos.of(baldosas.getLong(i)), casa, r))
+                l.add(BlockPos.of(baldosas.getLong(i)));
+        l.sort(java.util.Comparator.comparingDouble(q -> q.distSqr(casa)));
+        return l;
+    }
+
     public int baldosas() {
         return baldosas.size();
     }

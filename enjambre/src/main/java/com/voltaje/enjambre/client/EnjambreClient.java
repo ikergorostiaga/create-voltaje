@@ -28,6 +28,7 @@ public final class EnjambreClient {
     @SubscribeEvent
     public static void alArrancar(FMLClientSetupEvent event) {
         PonderIndex.addPlugin(new EnjambrePonderPlugin());
+        com.voltaje.enjambre.nido.AndanteEntity.alPisar = AndanteRenderer::cae;
     }
 
     @SubscribeEvent
@@ -41,6 +42,7 @@ public final class EnjambreClient {
         event.registerEntityRenderer(EnjambreRegistro.CAZADOR.get(), CazadorRenderer::new);
         event.registerEntityRenderer(EnjambreRegistro.RED.get(), RedRenderer::new);
         event.registerEntityRenderer(EnjambreRegistro.REINA.get(), ReinaRenderer::new);
+        event.registerEntityRenderer(EnjambreRegistro.ANDANTE.get(), AndanteRenderer::new);
     }
 
     @SubscribeEvent

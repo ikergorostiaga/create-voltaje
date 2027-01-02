@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:andante",
+  "display": {
+    "icon": {
+      "id": "voltaje_enjambre:manto"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.plantar.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.plantar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

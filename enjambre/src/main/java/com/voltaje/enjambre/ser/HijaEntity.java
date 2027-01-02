@@ -323,6 +323,13 @@ public class HijaEntity extends CriaEntity {
 
     // ------------------------------------------------------------------ lo demás
 
+    /** Lo que llevaba encima, que se queda quien la recoge. */
+    public List<ItemStack> vaciar() {
+        List<ItemStack> l = new ArrayList<>(bolsa);
+        bolsa.clear();
+        return l;
+    }
+
     @Override
     public void die(DamageSource s) {
         super.die(s);

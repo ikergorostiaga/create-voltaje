@@ -26,6 +26,11 @@ public class NidoRenderer extends SafeBlockEntityRenderer<NidoBlockEntity> {
     @Override
     protected void renderSafe(NidoBlockEntity be, float pt, PoseStack ms, MultiBufferSource b, int luz, int tapa) {
         int l = be.isVirtual() || be.getLevel() == null ? LightTexture.FULL_BRIGHT : LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos().above());
+        dibuja(be, pt, ms, b, l);
+    }
+
+    /** El nido con esa luz, esté en el mundo o encima de la base andante. */
+    static void dibuja(NidoBlockEntity be, float pt, PoseStack ms, MultiBufferSource b, int l) {
         float t = be.ticks + pt, n = be.isVirtual() ? be.nivel : Mth.lerp(pt, be.crecidoAntes, be.crecido);
         float uno = crece(n, 0), dos = crece(n, 1), tres = crece(n, 2), late = 0.5f + 0.5f * Mth.sin(t * (be.trabaja() ? 0.24f : 0.09f)), lleno = Mth.clamp(be.masa / be.cabe(), 0, 1);
         int c = be.color;

@@ -65,7 +65,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
     public static final List<List<Coste>> CRECER = List.of(List.of(new Coste(Materia.HIERRO, 32), new Coste(Materia.CRISTAL, 16)), List.of(new Coste(Materia.ACERO, 24), new Coste(Materia.DIAMANTE, 6), new Coste(Materia.ENDER, 4)),
             List.of(new Coste(Materia.OBSIDIANA, 16), new Coste(Materia.ORO, 24), new Coste(Materia.DIAMANTE, 10)), List.of(new Coste(Materia.NETHERITA, 4), new Coste(Materia.ACERO, 48), new Coste(Materia.CRISTAL, 48)));
     /** Lo que se le puede pedir desde su pantalla. */
-    public static final int DAR = 0, COGER = 1, METER = 2, SACAR = 3, SUBIR = 4, BUSCAR = 5;
+    public static final int DAR = 0, COGER = 1, METER = 2, SACAR = 3, SUBIR = 4, BUSCAR = 5, LEVANTAR = 6;
     /** Desde qué nivel nota dónde está la otra colmena. */
     public static final int NOTA = 3;
     private static final Map<Level, Set<NidoBlockEntity>> VIVOS = new WeakHashMap<>();
@@ -629,6 +629,17 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             sendData();
     }
 
+    /** Va encima de la base andante, no en el suelo. */
+    boolean suelto = false;
+
+    /** Lo que sigue haciendo mientras anda: refinar y guardar. La energía no la vuelve masa, que hace falta para las patas. */
+    void andar() {
+        ticks++;
+        refinar();
+        if (ticks % 10 == 0)
+            ordenar();
+    }
+
     private void recargar(ServerLevel l) {
         for (Player p : l.players())
             recargar(l, p);
@@ -669,7 +680,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
 
     /** Con edificios a su cargo, guarda lo refinado en la despensa, y lo que quedó sin refinar vuelve a la cola. */
     private void ordenar() {
-        if (ajuste(GUARDA) && !colonia.edificios.isEmpty())
+        if (ajuste(GUARDA) && (suelto || !colonia.edificios.isEmpty()))
             for (int i = 0; i < HUECOS; i++)
                 if (!sale.getStackInSlot(i).isEmpty())
                     sale.setStackInSlot(i, almacen.mete(sale.getStackInSlot(i), false));
@@ -746,6 +757,10 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
                     Logros.dar(p, "nido_grande");
                 if (nivel == NIVELES)
                     Logros.dar(p, "nido_gigante");
+            }
+            case LEVANTAR -> {
+                AndanteEntity.levantar((ServerLevel) level, this, p);
+                return;
             }
             case BUSCAR -> {
                 if (nivel >= NOTA)

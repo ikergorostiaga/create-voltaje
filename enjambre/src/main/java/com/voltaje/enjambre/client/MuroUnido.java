@@ -17,7 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Los muros vivos pegados se dibujan como una sola pared: la viga va solo por fuera, y la luz corre de uno a otro. */
 public final class MuroUnido extends ConnectedTextureBehaviour.Base {
 
-    private static final CTSpriteShiftEntry PIEL = entre("muro_vivo", "muro_vivo_unido"), LUZ = entre("muro_vivo_luz", "muro_vivo_luz_unido");
+    private static final CTSpriteShiftEntry PIEL = entre("muro_vivo", "muro_vivo_unido"), LUZ = entre("muro_vivo_luz", "muro_vivo_luz_unido"), MEMBRANA = entre("membrana_viva", "membrana_viva_unida"),
+            MEMBRANA_LUZ = entre("membrana_viva_luz", "membrana_viva_luz_unida");
 
     private MuroUnido() {
     }
@@ -33,7 +34,11 @@ public final class MuroUnido extends ConnectedTextureBehaviour.Base {
     @Nullable
     @Override
     public CTSpriteShiftEntry getShift(BlockState st, Direction d, @Nullable TextureAtlasSprite s) {
-        return s != null && s == LUZ.getOriginal() ? LUZ : s != null && s == PIEL.getOriginal() ? PIEL : null;
+        if (s != null)
+            for (CTSpriteShiftEntry e : new CTSpriteShiftEntry[] { PIEL, LUZ, MEMBRANA, MEMBRANA_LUZ })
+                if (s == e.getOriginal())
+                    return e;
+        return null;
     }
 
     @Override

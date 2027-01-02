@@ -260,6 +260,10 @@ public final class CuerpoEventos {
         if (c.ser != Cuerpo.ALIEN || !(event.getEntity() instanceof ServerPlayer p))
             return;
         DamageSource s = event.getSource();
+        if (p.getVehicle() instanceof com.voltaje.enjambre.nido.AndanteEntity && (s.is(DamageTypes.IN_WALL) || s.is(DamageTypes.CRAMMING))) {
+            event.setCanceled(true);
+            return;
+        }
         if (!c.formado() || c.nucleo > 0 || Formas.explota == p || s.is(DamageTypes.STARVE) || s.is(DamageTypes.DROWN)) {
             event.setCanceled(true);
             return;

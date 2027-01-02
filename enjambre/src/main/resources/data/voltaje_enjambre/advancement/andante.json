@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:nido_grande",
+  "display": {
+    "icon": {
+      "id": "minecraft:saddle"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.andante.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.andante.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

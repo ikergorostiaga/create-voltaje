@@ -161,6 +161,14 @@ public final class EnjambreCliente {
         }
     }
 
+    /** En tercera persona, la base andante no cabe si la cámara no se aleja. */
+    @SubscribeEvent
+    public static void lejos(net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent event) {
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (p != null && p.getVehicle() instanceof com.voltaje.enjambre.nido.AndanteEntity)
+            event.setDistance(Math.max(event.getDistance(), 17));
+    }
+
     // ------------------------------------------------------------------ las teclas
 
     @SubscribeEvent
@@ -227,6 +235,14 @@ public final class EnjambreCliente {
         LocalPlayer p = mc.player;
         Cuerpo c = Cuerpo.alien(p);
         if (p != null && p.getVehicle() instanceof CapsulaEntity) {
+            event.setCanceled(true);
+            event.setSwingHand(false);
+            return;
+        }
+        if (p != null && p.getVehicle() instanceof com.voltaje.enjambre.nido.AndanteEntity) {
+            // desde la proa, los dos botones clavan una pata donde se mira
+            if (c != null && event.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND)
+                orden(Ordenes.PISAR, 0);
             event.setCanceled(true);
             event.setSwingHand(false);
             return;

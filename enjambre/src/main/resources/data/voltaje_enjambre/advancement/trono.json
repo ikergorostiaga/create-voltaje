@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:reina",
+  "display": {
+    "icon": {
+      "id": "voltaje_enjambre:trono"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.trono.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.trono.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

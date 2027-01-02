@@ -12,8 +12,11 @@
     "voltaje_enjambre:hormiguero",
     "voltaje_enjambre:tentaculo",
     "voltaje_enjambre:escupidor",
+    "voltaje_enjambre:trono",
     "voltaje_enjambre:muro_vivo",
+    "voltaje_enjambre:membrana_viva",
     "voltaje_enjambre:puerta_viva",
-    "voltaje_enjambre:nido"
+    "voltaje_enjambre:nido",
+    "voltaje_enjambre:brote_rival"
   ]
 }

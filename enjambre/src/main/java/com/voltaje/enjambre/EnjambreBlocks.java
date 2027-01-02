@@ -87,7 +87,8 @@ public class EnjambreBlocks {
     /** Piel de colmena que deja pasar la luz. Se cura igual que el muro. */
     public static final BlockEntry<com.voltaje.enjambre.base.MembranaBlock> MEMBRANA = VoltajeEnjambre.REGISTRATE.block("membrana_viva", com.voltaje.enjambre.base.MembranaBlock::new)
             .properties(p -> p.mapColor(MapColor.COLOR_CYAN).strength(1.5f, 6).sound(SoundType.SLIME_BLOCK).noOcclusion().lightLevel(st -> 9).pushReaction(PushReaction.BLOCK).isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false)
-                    .isValidSpawn((st, l, pos, e) -> false).isRedstoneConductor((st, l, pos) -> false)).item().build().register();
+                    .isValidSpawn((st, l, pos, e) -> false).isRedstoneConductor((st, l, pos) -> false))
+            .onRegister(com.simibubi.create.foundation.data.CreateRegistrate.connectedTextures(() -> com.voltaje.enjambre.client.MuroUnido.crear())).item().build().register();
     public static final BlockEntry<PuertaBlock> PUERTA = VoltajeEnjambre.REGISTRATE.block("puerta_viva", PuertaBlock::new)
             .properties(p -> p.mapColor(MapColor.COLOR_BLACK).strength(2.5f, 9).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(st -> 7).pushReaction(PushReaction.BLOCK).isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false)).item().build().register();
 

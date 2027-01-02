@@ -11,6 +11,7 @@ import javax.annotation.Nullable;
 import com.voltaje.enjambre.EnjambreRegistro;
 import com.voltaje.enjambre.Logros;
 import com.voltaje.enjambre.nido.NidoBlockEntity;
+import com.voltaje.enjambre.red.Red;
 import com.voltaje.enjambre.ser.HijaEntity;
 
 import net.minecraft.ChatFormatting;
@@ -100,6 +101,30 @@ public class TronoBlockEntity extends EdificioBlockEntity {
     public void entrega() {
         if (dueno != null && level != null && level.getServer().getPlayerList().getPlayer(dueno) instanceof ServerPlayer p)
             Logros.dar(p, "hija_mina");
+    }
+
+    /** La base se va: las que estén por aquí se meten dentro. Dice cuántas de cada casta. */
+    public int[] recoger(ServerLevel l) {
+        int[] n = new int[HijaEntity.CASTAS];
+        for (UUID u : List.copyOf(hijas.keySet()))
+            if (l.getEntity(u) instanceof HijaEntity e && e.isAlive()) {
+                n[Math.floorMod(e.casta(), n.length)]++;
+                NidoBlockEntity k = nido();
+                if (k != null)
+                    e.vaciar().forEach(k::recibe);
+                Red.efecto(l, Red.SALPICA, e, e.position(), 0.4f, color);
+                e.discard();
+            }
+        hijas.clear();
+        return n;
+    }
+
+    /** Y al plantarse vuelven a salir. */
+    public void sacar(ServerLevel l, int[] n) {
+        hijas.clear();
+        for (int i = 0; i < Math.min(n.length, HijaEntity.CASTAS); i++)
+            for (int j = 0; j < n[i]; j++)
+                presente(HijaEntity.nacer(l, this, i));
     }
 
     private void contar() {

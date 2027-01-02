@@ -93,6 +93,11 @@ public final class EfectosCliente {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null)
             return;
+        if (e.que() == Red.PISA) {
+            if (mc.level.getEntity(e.quien()) instanceof com.voltaje.enjambre.nido.AndanteEntity b)
+                b.golpea(e.a());
+            return;
+        }
         if (e.que() == Red.MARTILLO)
             Temblor.sumar(e.a(), 1.5f, 12, 18);
         if (e.que() == Red.IMPACTO)
@@ -331,7 +336,7 @@ public final class EfectosCliente {
             }
             case Red.RAYO -> {
                 LivingEntity q = s.quien(l);
-                Vec3 de = q instanceof CazadorEntity z ? z.boca(pt) : q != null ? mano(q, pt) : s.a.add(0, 2, 0);
+                Vec3 de = q instanceof CazadorEntity z ? z.boca(pt) : q != null ? mano(q, pt) : l.getEntity(s.quien) instanceof com.voltaje.enjambre.nido.AndanteEntity a ? a.boca() : s.a.add(0, 2, 0);
                 float baja = (1 - k) * (1 - k * 0.5f);
                 relampago(ms, b, de, s.a, 0.3f, 0.13f * baja, s.semilla + s.edad / 2 * 31, s.color, 1);
                 relampago(ms, b, de, s.a, 0.14f, 0.06f * baja, s.semilla + s.edad / 2 * 17, 0xFFFFFF, 1);
