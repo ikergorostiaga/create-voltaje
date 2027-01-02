@@ -129,11 +129,11 @@ public final class Postura {
     }
 
     private static void anda(Datos d, float t) {
-        float k = Mth.clamp(d.ritmo * 1.7f, 0, 1), r = Mth.clamp((d.ritmo - 0.45f) / 0.55f, 0, 1), c = d.corre, p = d.paso * Mth.TWO_PI;
+        float k = Mth.clamp(d.ritmo * 3.4f, 0, 1), r = Mth.clamp((d.ritmo - 0.45f) / 0.55f, 0, 1), c = d.corre, p = d.paso * Mth.TWO_PI;
         if (k <= 0)
             return;
         // lo que dura cada pie en el suelo, y lo que da de sí la zancada
-        float suelo = Mth.lerp(r, 0.6f, 0.43f) - 0.05f * c, largo = (Mth.lerp(r, 4.6f, 7) + 1.1f * c) * Mth.clamp(d.ritmo * 2.2f, 0.25f, 1), alza = 1.3f + 1.7f * r + 1.5f * c;
+        float suelo = Mth.lerp(r, 0.6f, 0.43f) - 0.05f * c, largo = (Mth.lerp(r, 4.6f, 7) + 1.1f * c) * Mth.clamp(d.ritmo * 4, 0.25f, 1), alza = 1.3f + 1.7f * r + 1.5f * c;
         for (int i = 0; i < 2; i++) {
             float f = Mth.frac(d.paso + i * 0.5f), z, y, punta;
             if (f < suelo) {

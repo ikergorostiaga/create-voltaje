@@ -19,6 +19,7 @@ final class Metal {
 
     /** El charco: una piel de escamas que hace olas y se queda atrás al moverse, con nanites nadando por encima y dos ojos delante. */
     static void charco(VertexConsumer vc, PoseStack.Pose p, int luz, Vista v, float k, float talla, float mira, float vx, float vz, float cerca) {
+        Anatomia.mira(p);
         float t = v.tiempo, ancho = 0.66f * k * talla;
         for (int j = 0; j <= AROS; j++)
             for (int i = 0; i <= VUELTA; i++) {
@@ -95,6 +96,7 @@ final class Metal {
 
     /** Un tramo de tentáculo entre dos puntos, redondo y con escamas. Las direcciones de lado y alto son las del principio: así un tramo casa con el siguiente. */
     static void tubo(VertexConsumer vc, PoseStack.Pose p, float ax, float ay, float az, float ra, float bx, float by, float bz, float rb, float lx, float ly, float lz, float hx, float hy, float hz, int n, int color, int canto, int vena, float giro, int luz) {
+        Anatomia.mira(p);
         for (int e = 0; e < 2; e++) {
             float x = e == 0 ? ax : bx, y = e == 0 ? ay : by, z = e == 0 ? az : bz, r = e == 0 ? ra : rb;
             float[][] o = e == 0 ? A : B;
@@ -134,6 +136,7 @@ final class Metal {
 
     /** Una púa de metal curvada, con los filos encendidos: del suelo (o de donde salga) a la punta. */
     static void pua(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, float dx, float dy, float dz, float gordo, float curva, int n, int color, int luz) {
+        Anatomia.mira(p);
         float giro = Celulas.azar(n, 1) * Mth.TWO_PI, hx = Mth.cos(giro), hz = Mth.sin(giro), l = Mth.sqrt(dx * dx + dy * dy + dz * dz);
         if (l < 0.02f)
             return;

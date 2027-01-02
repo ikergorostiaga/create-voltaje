@@ -247,7 +247,11 @@ public final class Anatomia {
     static float canto(PoseStack.Pose p, float x, float y, float z, float ax, float ay, float az) {
         Matrix4f m = p.pose();
         Matrix3f n = p.normal();
-        m.transformPosition(x, y, z, V);
+        // en una pantalla se mira siempre de frente; en el mundo, desde la cámara, que está en el origen
+        if (pantalla)
+            V.set(0, 0, 1);
+        else
+            m.transformPosition(x, y, z, V);
         n.transform(ax, ay, az, N);
         float l = V.length() * N.length();
         float q = l < 1e-5f ? 1 : Math.abs(V.dot(N)) / l;
@@ -269,13 +273,23 @@ public final class Anatomia {
 
     /** Hay que llamarlo antes de los miembros, con el cuerpo de pie (o sin nada, para lo que va pegado a la cámara). */
     public static void cielo(PoseStack ms) {
+        pantalla = false;
         if (ms == null)
             CIELO.set(0, 1, 0);
         else {
+            mira(ms.last());
             ms.last().transformNormal(0, -1, 0, CIELO);
             raiz = ms.last().copy();
             raiz.pose().invert(DE_VUELTA);
         }
+    }
+
+    private static boolean pantalla = false;
+
+    /** Mira si se está dibujando en una pantalla (o en una escena de ayuda), donde un bloque mide muchos puntos. */
+    static void mira(PoseStack.Pose p) {
+        Matrix4f m = p.pose();
+        pantalla = m.m00() * m.m00() + m.m01() * m.m01() + m.m02() * m.m02() > 64;
     }
 
     /** El cuerpo entero, de pie y en bloques, y cómo volver a él desde donde esté cada miembro: el remolino al formarse da vueltas a todo él. */
@@ -714,8 +728,10 @@ public final class Anatomia {
                 A4[j % 2][0] = px;
                 A4[j % 2][1] = py;
                 A4[j % 2][2] = pz;
-                if (j > 1)
-                    cara(vc, p, A4[(j + 1) % 2], CH[j - 1][i], CH[j][i], A4[j % 2], t, s == 0 ? 0 : 0.94f, (j - 2f) / filas, s == 0 ? 0.06f : 1, k, Celulas.mezcla(color, 0.8f), luz, tinte);
+                if (j > 1 && s == 0)
+                    cara(vc, p, A4[(j + 1) % 2], CH[j - 1][i], CH[j][i], A4[j % 2], t, 0, (j - 2f) / filas, 0.06f, k, Celulas.mezcla(color, 0.8f), luz, tinte);
+                else if (j > 1)
+                    cara(vc, p, CH[j - 1][i], A4[(j + 1) % 2], A4[j % 2], CH[j][i], t, 0.94f, (j - 2f) / filas, 1, k, Celulas.mezcla(color, 0.8f), luz, tinte);
             }
         }
     }
