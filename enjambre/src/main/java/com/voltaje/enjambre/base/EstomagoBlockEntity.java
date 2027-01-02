@@ -113,7 +113,7 @@ public class EstomagoBlockEntity extends EdificioBlockEntity {
     }
 
     private void morder(ServerLevel l, NidoBlockEntity n) {
-        for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(1.3, 2, 1.3), v -> v instanceof Enemy && v.isAlive() && !v.isInvulnerable() && !(v instanceof CriaEntity) && Cuerpo.alien(v) == null)) {
+        for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(1.3, 2, 1.3), v -> v instanceof Enemy && v.isAlive() && !v.isInvulnerable() && Cuerpo.alien(v) == null)) {
             v.invulnerableTime = 0;
             v.hurt(l.damageSources().stalagmite(), 6 + 3 * nivel);
             v.setDeltaMovement(worldPosition.getBottomCenter().subtract(v.position()).multiply(0.12, 0, 0.12).add(0, 0.25, 0));

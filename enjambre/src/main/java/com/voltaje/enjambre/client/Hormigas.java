@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 /** Las filas del hormiguero: cada porteadora sigue su rastro pegada al suelo, a la pared o al techo, con lo que lleva a cuestas. */
 final class Hormigas {
 
-    private static final float LEJOS = 48;
+    private static final float LEJOS = 48, TALLA = 1.5f;
 
     private Hormigas() {
     }
@@ -92,17 +92,17 @@ final class Hormigas {
             lado.normalize();
             va.set(lado).cross(arriba).normalize();
             // van en dos hileras: las que van por un lado y las que vuelven por el otro
-            float menea = 0.15f + 0.04f * Mth.sin(t * 0.11f + k * 2);
+            float menea = 0.22f + 0.04f * Mth.sin(t * 0.11f + k * 2);
             a.add(lado.x * menea, lado.y * menea, lado.z * menea);
             BlockPos sitio = BlockPos.of(r.camino[f > 0.5f ? j : i]);
             int luz = h.isVirtual() ? LightTexture.FULL_BRIGHT : LevelRenderer.getLightColor(l, sitio);
             ms.pushPose();
             ms.translate(a.x, a.y, a.z);
             ms.mulPose(new Quaternionf().setFromNormalized(new Matrix3f(lado, arriba, va)));
-            Obras.hormiga(b.getBuffer(Celulas.tipo()), ms, luz, t + k * 11, h.color, 1, !x.lleva.isEmpty() && !(ayuda && x.vuelve));
+            Obras.hormiga(b.getBuffer(Celulas.tipo()), ms, luz, t + k * 11, h.color, TALLA, !x.lleva.isEmpty() && !(ayuda && x.vuelve));
             if (!x.lleva.isEmpty() && !(ayuda && x.vuelve)) {
-                ms.translate(0, 0.42f + 0.015f * Mth.sin(t * 0.65f + k), 0.1f);
-                ms.scale(0.36f, 0.36f, 0.36f);
+                ms.translate(0, 0.42f * TALLA + 0.015f * Mth.sin(t * 0.65f + k), 0.1f * TALLA);
+                ms.scale(0.5f, 0.5f, 0.5f);
                 Minecraft.getInstance().getItemRenderer().renderStatic(x.lleva, ItemDisplayContext.FIXED, luz, OverlayTexture.NO_OVERLAY, ms, b, l, 0);
             }
             ms.popPose();

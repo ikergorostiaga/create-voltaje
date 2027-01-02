@@ -220,7 +220,9 @@ final class PruebaVida {
                 masa = enCofre(l, COFRE_A);
                 // un muro en medio del camino: que den un rodeo
                 long[] k = hormiguero.rutas.get(0).camino;
-                l.setBlockAndUpdate(BlockPos.of(k[k.length / 2]), Blocks.STONE.defaultBlockState());
+                // (no en la mitad: ahí está el manto que une el hormiguero con el nido)
+                l.setBlockAndUpdate(BlockPos.of(k[k.length - 3]), Blocks.STONE.defaultBlockState());
+                nido.masa = Math.max(nido.masa, 200);
                 nido.ajustes |= NidoBlockEntity.PUAS;
                 malo = bicho(l, CASA.offset(0, 0, -7).getBottomCenter());
             }

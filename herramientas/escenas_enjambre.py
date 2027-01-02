@@ -129,6 +129,8 @@ MUROS = [(x, y, 14) for x in range(65, 92) for y in range(Y, Y + 3)] + [(x, y, z
 PUERTAS = [(x, y, 14) for x in (77, 78, 79) for y in range(Y, Y + 3)]
 MUROS = [q for q in MUROS if q not in PUERTAS]
 COFRE = lambda x, y, z, *c: f'setblock {x} {y} {z} chest{{Items:[' + ','.join(f'{{Slot:{i}b,id:"{q}",count:64}}' for i, q in enumerate(c)) + ']}'
+LLENA = lambda x, y, z, *c: f'data merge block {x} {y} {z} {{Items:[' + ','.join(f'{{Slot:{i}b,id:"{q}",count:64}}' for i, q in enumerate(c * 4)) + ']}'
+CARGAS = [LLENA(74, Y, 41, 'raw_iron', 'raw_copper', 'coal', 'raw_gold'), LLENA(89, Y, 20, 'oak_log', 'cobblestone', 'wheat')]
 FILA_H = lambda a, b: f'{{De:{L(*a)}L,A:{L(*b)}L,Cara:1b,CaraA:1b,MuestraDe:{{id:"minecraft:chest",count:1}},MuestraA:{{id:"minecraft:chest",count:1}},Activa:1b}}'
 VIDA = [caja(65, Y, 14, 91, Y + 2, 14, H + 'muro_vivo'), caja(65, Y, 15, 65, Y + 2, 26, H + 'muro_vivo'), caja(91, Y, 15, 91, Y + 2, 26, H + 'muro_vivo'), caja(77, Y, 14, 79, Y + 2, 14, H + 'puerta_viva[axis=z]'),
     *[f'data modify block {x} {y} {z} Dueno set from entity @p UUID' for x, y, z in PUERTAS],
@@ -141,9 +143,9 @@ COMIDA = [f'summon item {74.5 + a} {Y + 1} {26.5 + b} {{Item:{{id:"minecraft:{q}
 esc(783, 0, [*ALIEN, DIA, *BASE, *EDI(200), *VIDA, N('spectator'), f'tp @a 78.5 {Y + 9} 1 0 32'], pasos(783,
     (6, f'tp @a 74.5 {Y + 1.4} 8 20 6', CARGA, DI('783b')), (14, f'summon tnt 70.5 {Y + 1} 13 {{fuse:1}}', DI('783c')), (27, f'tp @a 78.5 {Y} 9 0 2', N('survival'), 'clear @a', CARGA, DI('783d')), (30, f'tp @a 78.5 {Y} 11.9 0 2'),
     (38, N('spectator'), f'tp @a 70.4 {Y + 1.2} 16.2 -62 8', CARGA, MALO(76.2, 17.3, 60), DI('783e')), (47, 'kill @e[tag=bicho]', f'tp @a 85.4 {Y + 1.4} 23 130 6', MALO(75.5, 16, 80), f'data merge block 74 {Y} 19 {{Parado:1b}}', CARGA, DI('783f')),
-    (56, 'kill @e[tag=bicho]', f'tp @a 75.4 {Y + 1.6} 22.6 15 34', CARGA, *COMIDA, DI('783g')), (66, f'tp @a 86.2 {Y + 0.6} 26 -50 22', CARGA, DI('783h')), (74, f'tp @a 76.2 {Y + 1} 41.2 -32 -8', CARGA, DI('783i')), (82, NOCHE, f'tp @a 78.5 {Y + 7} 3 0 26', CARGA, DI('783j'))), 7, 92)
+    (56, *CARGAS, 'kill @e[tag=bicho]', f'tp @a 75.4 {Y + 1.6} 22.6 15 34', CARGA, *COMIDA, DI('783g')), (66, f'tp @a 86.2 {Y + 0.6} 31.5 -115 30', CARGA, DI('783h')), (74, f'tp @a 76.2 {Y + 1} 41.2 -32 -8', CARGA, DI('783i')), (82, NOCHE, f'tp @a 78.5 {Y + 7} 3 0 26', CARGA, DI('783j'))), 7, 92)
 esc(784, 0, [*ALIEN, DIA, *BASE, *EDI(200), *VIDA, 'clear @a', HAB('todas', 9), MAT('todas', 90), MASA(300), MALO(76.5, 10.5), MALO(86.5, 8.5), f'tp @a 78.5 {Y} 29 0 20'], pasos(784, (1, CARGA),
-    (40, f'tp @a 74.5 {Y} 23.4 0 20', CARGA, *COMIDA, DI('784b')), (50, f'tp @a 82.5 {Y} 23.4 0 20', CARGA, DI('784c')), (62, f'tp @a 74.5 {Y} 16.4 0 20', MALO(78.5, 16.5, 100), CARGA, DI('784d')), (72, f'tp @a 77.5 {Y} 16 180 0', CARGA, DI('784e'))), 7, 80)
+    (40, f'tp @a 74.5 {Y} 23.4 0 20', CARGA, *COMIDA, DI('784b')), (46, *CARGAS), (50, f'tp @a 82.5 {Y} 23.4 0 20', CARGA, DI('784c')), (62, f'tp @a 74.5 {Y} 16.4 0 20', MALO(78.5, 16.5, 100), CARGA, DI('784d')), (72, f'tp @a 77.5 {Y} 16 180 0', CARGA, DI('784e'))), 7, 80)
 # sus dos ayudas
 esc(785, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'hormiguero', H + 'muro_vivo')], [], 3, 150)
 print(len(os.listdir(D)), 'funciones')

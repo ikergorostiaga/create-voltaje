@@ -488,7 +488,9 @@ public class NidoScreen extends PantallaEnjambre {
             String que = minecraft.level.getBlockEntity(BlockPos.of(sitios[i])) instanceof EdificioBlockEntity b ? (b.pega() != null ? b.pega() : b.informe()).getString() : t("mapa_lejos"), nombre = e.texto().getString();
             g.drawString(font, nombre, px + 18, fy + 3, este || s ? 0xFFFFFFFF : 0xFFD0DAE2, false);
             int libre = w - 26 - font.width(nombre);
-            Trazo.texto(g, font, font.plainSubstrByWidth(que, (int) (libre / 0.75f)), px + w - 3 - Math.min(libre, font.width(que) * 0.75f), fy + 4, 0.75f, tono(sitios[i]), false);
+            if (font.width(que) * 0.75f > libre)
+                que = font.plainSubstrByWidth(que, (int) (libre / 0.75f) - font.width("…")).strip() + "…";
+            Trazo.texto(g, font, que, px + w - 3 - Math.min(libre, font.width(que) * 0.75f), fy + 4, 0.75f, tono(sitios[i]), false);
             if (s && clic) {
                 pulsar();
                 mirado = sitios[i];

@@ -266,7 +266,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
     /** Púas: cualquier enemigo que pise el manto, esté donde esté, se lleva un pinchazo. */
     private void pinchar(ServerLevel l) {
         int r = colonia.lejos(), n = 0;
-        for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(r, Math.min(r, 24), r), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && !(x instanceof com.voltaje.enjambre.ser.CriaEntity) && x.onGround())) {
+        for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(r, Math.min(r, 24), r), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && x.getY() - Math.floor(x.getY()) < 0.3)) {
             if (masa < 8 || n >= 6)
                 return;
             if (Cuerpo.alien(v) != null || !l.getBlockState(v.blockPosition()).is(com.voltaje.enjambre.EnjambreBlocks.MANTO.get()) || !colonia.tiene(v.blockPosition()))
@@ -363,6 +363,8 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             p.displayClientMessage(Component.literal("Se queda quieto. Solo obedece a un enjambre").withStyle(ChatFormatting.DARK_AQUA), true);
             return;
         }
+        // si viene de otro sitio, lo que dejó levantado allí ya no es cosa suya
+        muros.keySet().removeIf(k -> !colonia.cabe(BlockPos.of(k)));
         dueno = p.getUUID();
         nombre = p.getGameProfile().getName();
         color = c.color;
@@ -503,7 +505,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             return;
         LivingEntity v = null;
         double mejor = radio() * radio();
-        for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(radio(), 4, radio()), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && x.onGround()))
+        for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(radio(), 4, radio()), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && x.getY() - Math.floor(x.getY()) < 0.3))
             if (x.distanceToSqr(worldPosition.getCenter()) < mejor) {
                 mejor = x.distanceToSqr(worldPosition.getCenter());
                 v = x;
