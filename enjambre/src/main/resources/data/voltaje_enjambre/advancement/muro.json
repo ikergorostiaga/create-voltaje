@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:nido",
+  "display": {
+    "icon": {
+      "id": "voltaje_enjambre:muro_vivo"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.muro.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.muro.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

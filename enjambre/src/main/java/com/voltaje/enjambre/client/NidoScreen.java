@@ -3,6 +3,8 @@ package com.voltaje.enjambre.client;
 import java.util.List;
 
 import com.mojang.blaze3d.platform.Lighting;
+import com.voltaje.enjambre.base.HormigueroBlockEntity;
+import com.voltaje.enjambre.base.EdificioBlockEntity;
 import com.voltaje.enjambre.base.Edificio;
 import com.voltaje.enjambre.nido.NidoBlockEntity;
 import com.voltaje.enjambre.red.Red;
@@ -30,6 +32,11 @@ public class NidoScreen extends PantallaEnjambre {
     private int ticks = 0, elegido = 0, fila = 0;
     private String busca = "";
     private Red.Base base;
+    private Mapa mapa;
+    /** El edificio que se está mirando en el mapa, desde qué fila se ve la lista y cuántos bloques caben a cada lado. */
+    private long mirado = 0;
+    private int lista = 0;
+    private float zoom = 0;
 
     public NidoScreen(BlockPos donde) {
         super(Component.translatable("nido.voltaje_enjambre.titulo"));
@@ -72,6 +79,11 @@ public class NidoScreen extends PantallaEnjambre {
         if (hoja > 0 && ticks % 10 == 1)
             pedir(NidoBlockEntity.VER, 0, ItemStack.EMPTY, false);
         NidoBlockEntity n = nido();
+        if (n != null && hoja == 3) {
+            if (mapa == null)
+                mapa = new Mapa();
+            mapa.tick(minecraft.level, donde, n.colonia.lejos(), n.color);
+        }
         if (n == null || Cuerpo.alien(minecraft.player) == null || minecraft.player.distanceToSqr(donde.getCenter()) > 10 * 10)
             onClose();
     }
@@ -112,7 +124,22 @@ public class NidoScreen extends PantallaEnjambre {
     }
 
     @Override
+    public void removed() {
+        super.removed();
+        if (mapa != null)
+            mapa.cerrar();
+        mapa = null;
+    }
+
+    @Override
     public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        if (hoja == 3) {
+            if (x < (width - ancho()) / 2f + 180)
+                zoom = Mth.clamp(zoom - (float) Math.signum(dy) * 4, 8, Mapa.R);
+            else
+                lista = Math.max(0, lista - (int) Math.signum(dy));
+            return true;
+        }
         fila = Math.max(0, fila - (int) Math.signum(dy));
         return true;
     }
@@ -134,7 +161,7 @@ public class NidoScreen extends PantallaEnjambre {
             return;
         boolean mio = n.es(minecraft.player);
         int luz = 0xFF000000 | n.color, sx = x + 14 + font.width(title);
-        String[] hojas = { "hoja_nido", "hoja_edificios", "hoja_despensa" };
+        String[] hojas = { "hoja_nido", "hoja_edificios", "hoja_despensa", "hoja_mapa" };
         for (int i = 0; i < hojas.length; i++) {
             int cual = i;
             sx = solapa(g, sx, y + 2, t(hojas[i]), hoja == i, luz, () -> {
@@ -148,6 +175,10 @@ public class NidoScreen extends PantallaEnjambre {
         }
         if (hoja == 2) {
             despensa(g, n, x, y, mio, luz);
+            return;
+        }
+        if (hoja == 3) {
+            mapa(g, n, x, y, mio, luz);
             return;
         }
         dibujo(g, n, x + 6, y + 22, 92, 168);
@@ -258,6 +289,14 @@ public class NidoScreen extends PantallaEnjambre {
             EdificioObjeto.tinte(e, o);
             o.trabaja = Mth.clamp((t % 300 - 90) / 30f, 0, 1);
             o.paso = (int) (t / 300) % 6;
+            // cada uno enseña lo que sabe hacer
+            o.avance = e == Edificio.PUERTA ? Mth.clamp(1.5f - Math.abs(t % 300 - 190) / 40f, 0, 1) : 0;
+            o.golpe = e == Edificio.ESTOMAGO ? Math.max(0, Mth.sin(t * 0.12f)) * o.trabaja : t % 300 > 130 ? (t % 300 - 130) % 60 / 30f : 0;
+            o.golpe = o.golpe > 1 ? 0 : o.golpe;
+            o.gira = 0.8f;
+            o.ax = 1.3f;
+            o.ay = 0.4f;
+            o.az = 1.3f;
             EdificioRenderer.cuerpo(e, g.bufferSource().getBuffer(Celulas.tipo()), ms, LightTexture.FULL_BRIGHT, o);
             EdificioRenderer.luces(ms, g.bufferSource(), o);
         });
@@ -282,6 +321,8 @@ public class NidoScreen extends PantallaEnjambre {
     /** Cuántos hay ya levantados de esos. */
     private int hay(int cual) {
         int n = 0;
+        if (base != null && Edificio.TODOS[cual] == Edificio.MURO)
+            return base.que().getInt("Muros");
         if (base != null)
             for (int i : base.que().getIntArray("Edificios"))
                 if (i == cual)
@@ -351,17 +392,156 @@ public class NidoScreen extends PantallaEnjambre {
         barra(g, px, y + 22, w, t("guardado"), Trazo.corto(total) + " / " + Trazo.corto(cabe), (float) total / cabe, luz);
         if (boton(g, px, y + 44, w, t("guardar_todo"), mio, luz) && mio)
             pedir(NidoBlockEntity.GUARDAR, -1, ItemStack.EMPTY, true);
-        String[] a = { "ajuste_refina", "ajuste_guarda", "ajuste_abierto", "ajuste_crece" };
+        String[] a = { "ajuste_refina", "ajuste_guarda", "ajuste_abierto", "ajuste_crece", "ajuste_puas" };
         for (int i = 0; i < a.length; i++)
             if (interruptor(g, px, y + 68 + i * 14, w, t(a[i]), n.ajuste(1 << i), luz) && mio)
                 pedir(NidoBlockEntity.AJUSTE, 1 << i, ItemStack.EMPTY, true);
-        parrafo(g, Component.translatable("nido.voltaje_enjambre.nota_despensa"), px, y + 130, w, 0xFF7C8A96);
+        parrafo(g, Component.translatable("nido.voltaje_enjambre.nota_despensa"), px, y + 144, w, 0xFF7C8A96);
         if (!encima.isEmpty()) {
             java.util.List<Component> l = new java.util.ArrayList<>();
             l.add(encima.getHoverName());
             if (cuantos > 0)
                 l.add(Component.literal(num(cuantos)).withStyle(net.minecraft.ChatFormatting.GRAY));
             g.renderComponentTooltip(font, l, mx, my);
+        }
+    }
+
+    // ------------------------------------------------------------------ el mapa de la base
+
+    private void mapa(GuiGraphics g, NidoBlockEntity n, int x, int y, boolean mio, int luz) {
+        int lado = 168, gx = x + 6, gy = y + 22, lejos = n.colonia.lejos();
+        float pt = minecraft.getTimer().getGameTimeDeltaPartialTick(false);
+        if (zoom == 0)
+            zoom = Math.min(lejos + 3, 26);
+        zoom = Math.min(zoom, lejos + 3);
+        g.fill(gx, gy, gx + lado, gy + lado, SOMBRA);
+        g.fill(gx + 1, gy + 1, gx + lado - 1, gy + lado - 1, OSCURO);
+        float k = (lado - 2) / (2 * zoom + 1), cx = gx + lado / 2f, cy = gy + lado / 2f;
+        g.enableScissor(gx + 1, gy + 1, gx + lado - 1, gy + lado - 1);
+        if (mapa != null) {
+            g.pose().pushPose();
+            g.pose().translate(cx, cy, 0);
+            g.pose().scale(k, k, 1);
+            g.pose().translate(-Mapa.R - 0.5f, -Mapa.R - 0.5f, 0);
+            g.blit(mapa.dibujo(), 0, 0, 0, 0, Mapa.LADO, Mapa.LADO, Mapa.LADO, Mapa.LADO);
+            g.pose().popPose();
+        }
+        long[] sitios = base == null ? new long[0] : base.que().getLongArray("Sitios");
+        int[] cuales = base == null ? new int[0] : base.que().getIntArray("Edificios");
+        // las venas y las filas de hormigas
+        for (long s : sitios)
+            if (minecraft.level.getBlockEntity(BlockPos.of(s)) instanceof EdificioBlockEntity e) {
+                camino(g, e.camino, cx, cy, k, 0xB0000000 | n.color, 0);
+                if (e instanceof HormigueroBlockEntity h)
+                    for (HormigueroBlockEntity.Ruta r : h.rutas)
+                        camino(g, r.camino, cx, cy, k, r.activa && r.estado == HormigueroBlockEntity.ANDA ? 0xFFFFE08A : 0xFF8A7A5A, 1);
+            }
+        // los bichos, los nuestros y los que no
+        for (var v : minecraft.level.entitiesForRendering()) {
+            float ex = cx + (float) (Mth.lerp(pt, v.xo, v.getX()) - donde.getX() - 0.5) * k, ey = cy + (float) (Mth.lerp(pt, v.zo, v.getZ()) - donde.getZ() - 0.5) * k;
+            if (ex < gx || ex > gx + lado || ey < gy || ey > gy + lado || !v.isAlive())
+                continue;
+            if (v instanceof com.voltaje.enjambre.ser.CriaEntity)
+                Trazo.hexagono(g, ex, ey, 1.8f, luz);
+            else if (v instanceof net.minecraft.world.entity.monster.Enemy)
+                Trazo.hexagono(g, ex, ey, 2.2f + 0.4f * Mth.sin(ticks * 0.4f), ROJO);
+            else if (v instanceof net.minecraft.world.entity.player.Player) {
+                float a = -v.getYRot() * Mth.DEG_TO_RAD, sx = Mth.sin(a), sz = Mth.cos(a);
+                Trazo.linea(g, ex - sx * 2, ey - sz * 2, ex + sx * 5, ey + sz * 5, 2, 0xFFFFFFFF);
+                Trazo.hexagono(g, ex, ey, 2.6f, 0xFFFFFFFF);
+            }
+        }
+        Trazo.hexagono(g, cx, cy, 6, luz);
+        Trazo.hexagono(g, cx, cy, 4.2f, OSCURO);
+        Trazo.hexagono(g, cx, cy, 2.4f, luz);
+        for (int i = 0; i < Math.min(sitios.length, cuales.length); i++) {
+            BlockPos q = BlockPos.of(sitios[i]);
+            float ix = cx + (q.getX() - donde.getX()) * k, iy = cy + (q.getZ() - donde.getZ()) * k;
+            if (ix < gx - 8 || ix > gx + lado + 8 || iy < gy - 8 || iy > gy + lado + 8)
+                continue;
+            boolean este = sitios[i] == mirado, s = sobre((int) ix - 7, (int) iy - 7, 15, 15) && sobre(gx, gy, lado, lado);
+            Trazo.hexagono(g, ix, iy, este ? 10 : 8.5f, tono(sitios[i]));
+            Trazo.hexagono(g, ix, iy, este ? 8.5f : 7.2f, s ? 0xFF2F4250 : 0xFF141C26);
+            Trazo.objeto(g, Edificio.TODOS[cuales[i]].pila().copyWithCount(1), ix - 6, iy - 6, 12);
+            if (s && clic) {
+                pulsar();
+                mirado = sitios[i];
+            }
+        }
+        g.disableScissor();
+
+        // la lista
+        int px = x + 180, w = 186, filas = 7;
+        g.drawString(font, t("mapa_hay", sitios.length, base == null ? 0 : base.que().getInt("Muros")), px, y + 23, GRIS, false);
+        lista = Mth.clamp(lista, 0, Math.max(0, sitios.length - filas));
+        int cual = -1;
+        for (int i = 0; i < sitios.length; i++)
+            if (sitios[i] == mirado)
+                cual = i;
+        for (int i = lista; i < Math.min(sitios.length, lista + filas); i++) {
+            int fy = y + 34 + (i - lista) * 14;
+            boolean s = sobre(px, fy, w, 13), este = i == cual;
+            g.fill(px, fy, px + w, fy + 13, este ? 0xFF2A3A48 : s ? 0xFF222E3A : 0xFF10161E);
+            g.fill(px, fy, px + 2, fy + 13, tono(sitios[i]));
+            Edificio e = Edificio.TODOS[cuales[i]];
+            Trazo.objeto(g, e.pila().copyWithCount(1), px + 4, fy + 1, 11);
+            String que = minecraft.level.getBlockEntity(BlockPos.of(sitios[i])) instanceof EdificioBlockEntity b ? (b.pega() != null ? b.pega() : b.informe()).getString() : t("mapa_lejos"), nombre = e.texto().getString();
+            g.drawString(font, nombre, px + 18, fy + 3, este || s ? 0xFFFFFFFF : 0xFFD0DAE2, false);
+            int libre = w - 26 - font.width(nombre);
+            Trazo.texto(g, font, font.plainSubstrByWidth(que, (int) (libre / 0.75f)), px + w - 3 - Math.min(libre, font.width(que) * 0.75f), fy + 4, 0.75f, tono(sitios[i]), false);
+            if (s && clic) {
+                pulsar();
+                mirado = sitios[i];
+            }
+        }
+        g.fill(px, y + 134, px + w, y + 135, 0xFF2A343E);
+        if (cual < 0) {
+            parrafo(g, Component.translatable("nido.voltaje_enjambre.mapa_nota"), px, y + 140, w, 0xFF7C8A96);
+            return;
+        }
+        // el elegido: qué hace y qué se le puede mandar
+        Edificio e = Edificio.TODOS[cuales[cual]];
+        BlockPos q = BlockPos.of(mirado);
+        Trazo.objeto(g, e.pila().copyWithCount(1), px, y + 138, 30);
+        g.drawString(font, e.texto(), px + 36, y + 140, 0xFFFFFFFF, false);
+        String sitio = q.getX() + ", " + q.getY() + ", " + q.getZ();
+        Trazo.texto(g, font, sitio, px + w - font.width(sitio) * 0.75f, y + 141, 0.75f, 0xFF7C8A96, false);
+        if (!(minecraft.level.getBlockEntity(q) instanceof EdificioBlockEntity b)) {
+            parrafo(g, Component.translatable("nido.voltaje_enjambre.mapa_lejos"), px + 36, y + 152, w - 36, GRIS);
+            return;
+        }
+        parrafo(g, b.pega() != null ? b.pega() : b.informe(), px + 36, y + 152, w - 36, tono(mirado));
+        if (boton(g, px, y + 174, 91, t("mapa_abrir"), mio, luz) && mio) {
+            pulsar();
+            PantallasEnjambre.nido(q);
+            return;
+        }
+        if (boton(g, px + 95, y + 174, 91, Component.translatable("edificio.voltaje_enjambre." + (b.parado ? "seguir" : "parar")).getString(), b.parado, NARANJA) && mio) {
+            pulsar();
+            PacketDistributor.sendToServer(new Red.PideBase(q, EdificioBlockEntity.PARAR, 0, ItemStack.EMPTY));
+        }
+    }
+
+    /** El color de cómo le va a un edificio: verde si trabaja, gris si espera, naranja si está parado o creciendo y rojo si le pasa algo. */
+    private int tono(long s) {
+        if (!(minecraft.level.getBlockEntity(BlockPos.of(s)) instanceof EdificioBlockEntity e))
+            return 0xFF5A6672;
+        return e.parado || !e.listo() ? NARANJA : e.pega() != null ? ROJO : e.trabaja ? VERDE : GRIS;
+    }
+
+    /** Un camino en el mapa. Las filas de hormigas van a puntos, y los puntos andan. */
+    private void camino(GuiGraphics g, long[] por, float cx, float cy, float k, int color, int puntos) {
+        float ax = 0, ay = 0;
+        for (int i = 0; i < por.length; i++) {
+            BlockPos q = BlockPos.of(por[i]);
+            float px = cx + (q.getX() - donde.getX()) * k, py = cy + (q.getZ() - donde.getZ()) * k;
+            if (puntos == 1) {
+                if ((i * 3 - ticks) % 9 == 0 || (i * 3 - ticks) % 9 == -3)
+                    Trazo.hexagono(g, px, py, 1.6f, color);
+            } else if (i > 0)
+                Trazo.linea(g, ax, ay, px, py, 1.4f, color);
+            ax = px;
+            ay = py;
         }
     }
 

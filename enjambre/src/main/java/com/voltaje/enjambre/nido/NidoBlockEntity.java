@@ -85,11 +85,14 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         }
     };
     private static final int[] GUARDA_CABE = { 2_000, 8_000, 24_000 };
-    /** Lo que se puede encender y apagar: refinar lo que trae el extractor, guardar lo refinado, dejar que los tubos saquen de la despensa y extenderse. */
-    public static final int REFINA = 1, GUARDA = 2, ABIERTO = 4, CRECE = 8;
-    public int ajustes = REFINA | GUARDA | ABIERTO | CRECE;
+    /** Lo que se puede encender y apagar: refinar lo que trae el extractor, guardar lo refinado, dejar que los tubos saquen de la despensa, extenderse y sacar púas del manto. */
+    public static final int REFINA = 1, GUARDA = 2, ABIERTO = 4, CRECE = 8, PUAS = 16, TODOS = 31;
+    public int ajustes = TODOS;
     public final Almacen almacen = new Almacen(() -> GUARDA_CABE[Math.clamp(this.nivel, 1, NIVELES) - 1], this::setChanged);
     public final Colonia colonia = new Colonia(this);
+    /** Los muros y las puertas que tiene apuntados: dónde, y de qué clase (0 muro, 1 y 2 puerta según hacia dónde se cruza). */
+    private final it.unimi.dsi.fastutil.longs.Long2ByteLinkedOpenHashMap muros = new it.unimi.dsi.fastutil.longs.Long2ByteLinkedOpenHashMap();
+    private static final int MUROS = 4_000;
     /** Por los tubos entra mineral y salen lingotes, y detrás va la despensa. */
     public final IItemHandler tubos = new IItemHandler() {
         @Override
@@ -177,6 +180,110 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             if (!n.isRemoved() && n.colonia.toca(q))
                 return n;
         return null;
+    }
+
+    /** El nido de ese jugador que llega hasta ahí. */
+    @Nullable
+    public static NidoBlockEntity alcanza(Level l, BlockPos q, Player p) {
+        for (NidoBlockEntity n : vivos(l))
+            if (!n.isRemoved() && n.es(p) && n.colonia.cabe(q))
+                return n;
+        return null;
+    }
+
+    /** El nido que tiene apuntado ese muro. */
+    @Nullable
+    public static NidoBlockEntity recuerda(Level l, BlockPos q) {
+        for (NidoBlockEntity n : vivos(l))
+            if (!n.isRemoved() && n.muros.containsKey(q.asLong()))
+                return n;
+        return null;
+    }
+
+    /** El edificio de ese jugador más cercano que valga. */
+    @Nullable
+    public static <T extends com.voltaje.enjambre.base.EdificioBlockEntity> T edificio(ServerLevel l, Player p, Class<T> clase, BlockPos q, java.util.function.Predicate<T> vale) {
+        T mejor = null;
+        for (NidoBlockEntity n : vivos(l))
+            if (!n.isRemoved() && n.es(p))
+                for (var e : n.colonia.edificios)
+                    if (clase.isInstance(e) && !e.isRemoved() && e.listo() && vale.test(clase.cast(e)) && (mejor == null || e.getBlockPos().distSqr(q) < mejor.getBlockPos().distSqr(q)))
+                        mejor = clase.cast(e);
+        return mejor;
+    }
+
+    public void recordar(BlockPos q, BlockState st, ServerPlayer p) {
+        if (muros.size() >= MUROS)
+            return;
+        muros.put(q.asLong(), (byte) (st.getBlock() instanceof com.voltaje.enjambre.base.PuertaBlock ? st.getValue(com.voltaje.enjambre.base.PuertaBlock.EJE) == net.minecraft.core.Direction.Axis.X ? 1 : 2 : 0));
+        setChanged();
+        if (muros.size() == 20)
+            Logros.dar(p, "muro");
+    }
+
+    public void olvidar(BlockPos q) {
+        muros.remove(q.asLong());
+        setChanged();
+    }
+
+    public int muros() {
+        return muros.size();
+    }
+
+    /** Repasa los muros, unos cuantos cada vez, y hace brotar los que falten. */
+    private void curar(ServerLevel l) {
+        for (int i = Math.min(80, muros.size()), brotan = 0; i > 0 && brotan < 4; i--) {
+            long k = muros.firstLongKey();
+            byte que = muros.getAndMoveToLast(k);
+            BlockPos q = BlockPos.of(k);
+            if (!l.isLoaded(q))
+                continue;
+            BlockState st = l.getBlockState(q);
+            if (st.getBlock() instanceof com.voltaje.enjambre.base.MuroBlock || st.getBlock() instanceof com.voltaje.enjambre.base.PuertaBlock || !st.canBeReplaced())
+                continue;
+            BlockState nuevo = que == 0 ? com.voltaje.enjambre.EnjambreBlocks.MURO.getDefaultState().setValue(com.voltaje.enjambre.base.MuroBlock.BROTE, 0)
+                    : com.voltaje.enjambre.EnjambreBlocks.PUERTA.getDefaultState().setValue(com.voltaje.enjambre.base.PuertaBlock.EJE, que == 1 ? net.minecraft.core.Direction.Axis.X : net.minecraft.core.Direction.Axis.Z);
+            if (masa < 2 || !l.isUnobstructed(nuevo, q, net.minecraft.world.phys.shapes.CollisionContext.empty()))
+                continue;
+            masa -= 1;
+            brotan++;
+            l.setBlockAndUpdate(q, nuevo);
+            if (que != 0 && l.getBlockEntity(q) instanceof com.voltaje.enjambre.base.PuertaBlockEntity e) {
+                e.dueno = dueno;
+                e.color = color;
+                e.sendData();
+            }
+            if (brotan == 1) {
+                l.playSound(null, q, EnjambreRegistro.SON_DEVORAR.get(), SoundSource.BLOCKS, 0.6f, 0.9f + l.random.nextFloat() * 0.3f);
+                l.sendParticles(EnjambreRegistro.CHISPA.get(), q.getX() + 0.5, q.getY() + 0.4, q.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.02);
+                setChanged();
+                if (dueno != null && l.getServer().getPlayerList().getPlayer(dueno) instanceof ServerPlayer p)
+                    Logros.dar(p, "curar");
+            }
+        }
+    }
+
+    /** Púas: cualquier enemigo que pise el manto, esté donde esté, se lleva un pinchazo. */
+    private void pinchar(ServerLevel l) {
+        int r = colonia.lejos(), n = 0;
+        for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(r, Math.min(r, 24), r), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && !(x instanceof com.voltaje.enjambre.ser.CriaEntity) && x.onGround())) {
+            if (masa < 8 || n >= 6)
+                return;
+            if (Cuerpo.alien(v) != null || !l.getBlockState(v.blockPosition()).is(com.voltaje.enjambre.EnjambreBlocks.MANTO.get()) || !colonia.tiene(v.blockPosition()))
+                continue;
+            masa -= 0.5f;
+            n++;
+            Red.efecto(l, Red.PINCHO, v, v.position(), 0.7f, color);
+            v.invulnerableTime = 0;
+            v.hurt(l.damageSources().stalagmite(), 2 + 1.5f * nivel);
+            l.playSound(null, v.blockPosition(), EnjambreRegistro.SON_PINCHO.get(), SoundSource.BLOCKS, 0.5f, 1.2f);
+        }
+    }
+
+    /** Energía que le llega por dentro, de sus propios edificios. */
+    public void meter(int fe) {
+        energia.setEnergy(Math.min(energia.getMaxEnergyStored(), energia.getEnergyStored() + fe));
+        setChanged();
     }
 
     public boolean ajuste(int cual) {
@@ -362,6 +469,10 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             recargar(l);
         if (nivel >= 2 && ticks % 25 == 0)
             defender(l);
+        if (ajuste(PUAS) && ticks % 20 == 7)
+            pinchar(l);
+        if (ticks % 5 == 0 && !muros.isEmpty())
+            curar(l);
         colonia.tick(l);
         if (ticks % 10 == 0)
             ordenar();
@@ -538,7 +649,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
                 for (int i = dato < 0 ? 9 : Math.min(dato, l.size() - 1); i < (dato < 0 ? l.size() : Math.min(dato, l.size() - 1) + 1); i++)
                     l.set(i, almacen.mete(l.get(i), false));
             }
-            case AJUSTE -> ajustes ^= dato & 15;
+            case AJUSTE -> ajustes ^= dato & TODOS;
             default -> {
             }
         }
@@ -561,6 +672,8 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         t.putInt("Baldosas", colonia.baldosas());
         t.putInt("Lejos", colonia.lejos());
         t.putIntArray("Edificios", colonia.edificios.stream().mapToInt(x -> x.que().ordinal()).toArray());
+        t.putLongArray("Sitios", colonia.edificios.stream().mapToLong(x -> x.getBlockPos().asLong()).toArray());
+        t.putInt("Muros", muros.size());
         Red.base(p, worldPosition, t, cosas, cuantas);
     }
 
@@ -616,8 +729,11 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         t.put("Entra", entra.serializeNBT(r));
         t.put("Sale", sale.serializeNBT(r));
         t.putInt("Ajustes", ajustes);
-        if (!cliente)
-            t.put("Despensa", almacen.guardar(r));
+        if (cliente)
+            return;
+        t.put("Despensa", almacen.guardar(r));
+        t.putLongArray("Muros", muros.keySet().toLongArray());
+        t.putByteArray("MurosQue", muros.values().toByteArray());
     }
 
     @Override
@@ -632,8 +748,14 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         dueno = t.hasUUID("Dueno") ? t.getUUID("Dueno") : null;
         entra.deserializeNBT(r, t.getCompound("Entra"));
         sale.deserializeNBT(r, t.getCompound("Sale"));
-        ajustes = t.contains("Ajustes") ? t.getInt("Ajustes") : REFINA | GUARDA | ABIERTO | CRECE;
-        if (!cliente)
-            almacen.leer(r, t.getList("Despensa", net.minecraft.nbt.Tag.TAG_COMPOUND));
+        ajustes = t.contains("Ajustes") ? t.getInt("Ajustes") : TODOS;
+        if (cliente)
+            return;
+        almacen.leer(r, t.getList("Despensa", net.minecraft.nbt.Tag.TAG_COMPOUND));
+        muros.clear();
+        long[] donde = t.getLongArray("Muros");
+        byte[] que = t.getByteArray("MurosQue");
+        for (int i = 0; i < Math.min(donde.length, que.length); i++)
+            muros.put(donde[i], que[i]);
     }
 }

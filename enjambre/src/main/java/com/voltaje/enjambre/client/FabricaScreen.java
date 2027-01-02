@@ -83,7 +83,7 @@ public class FabricaScreen extends PantallaEnjambre {
     @Override
     public void tick() {
         ticks++;
-        if (fabrica() == null || Cuerpo.alien(minecraft.player) == null || minecraft.player.distanceToSqr(donde.getCenter()) > 10 * 10)
+        if (fabrica() == null || Cuerpo.alien(minecraft.player) == null || !fabrica().alcance(minecraft.player))
             onClose();
     }
 

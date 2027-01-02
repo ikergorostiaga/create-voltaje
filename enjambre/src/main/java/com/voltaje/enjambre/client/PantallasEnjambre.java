@@ -19,7 +19,7 @@ public final class PantallasEnjambre {
     public static void nido(net.minecraft.core.BlockPos q) {
         Minecraft mc = Minecraft.getInstance();
         var be = mc.level == null ? null : mc.level.getBlockEntity(q);
-        mc.setScreen(be instanceof FabricaBlockEntity ? new FabricaScreen(q) : be instanceof EdificioBlockEntity ? new EdificioScreen(q) : new NidoScreen(q));
+        mc.setScreen(be instanceof FabricaBlockEntity ? new FabricaScreen(q) : be instanceof com.voltaje.enjambre.base.HormigueroBlockEntity ? new HormigueroScreen(q) : be instanceof EdificioBlockEntity ? new EdificioScreen(q) : new NidoScreen(q));
     }
 
     /** Lo que hay en la despensa del nido que se está mirando. */

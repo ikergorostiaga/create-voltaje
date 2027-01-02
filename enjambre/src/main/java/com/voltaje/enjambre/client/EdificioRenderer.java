@@ -4,6 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.simibubi.create.foundation.blockEntity.renderer.SafeBlockEntityRenderer;
+import com.voltaje.enjambre.base.EscupidorBlockEntity;
+import com.voltaje.enjambre.base.HormigueroBlockEntity;
+import com.voltaje.enjambre.base.DefensaBlockEntity;
+import com.voltaje.enjambre.base.EstomagoBlockEntity;
 import com.voltaje.enjambre.base.Edificio;
 import com.voltaje.enjambre.base.EdificioBlockEntity;
 import com.voltaje.enjambre.base.ExtractorBlockEntity;
@@ -28,6 +32,7 @@ import net.minecraft.world.phys.Vec3;
 public class EdificioRenderer extends SafeBlockEntityRenderer<EdificioBlockEntity> {
 
     private static final Obras.Obra O = new Obras.Obra();
+    private static final int[] SUELTA = { 0, 0, 0, 0 };
 
     public EdificioRenderer(BlockEntityRendererProvider.Context c) {
     }
@@ -36,7 +41,7 @@ public class EdificioRenderer extends SafeBlockEntityRenderer<EdificioBlockEntit
     static Obras.Obra obra(float t, float k, int color) {
         O.tiempo = t;
         O.k = k;
-        O.trabaja = O.avance = 0;
+        O.trabaja = O.avance = O.golpe = O.gira = O.cabecea = 0;
         O.lleno = 0.7f;
         O.color = color;
         O.tinta = 0xE2DED6;
@@ -52,6 +57,12 @@ public class EdificioRenderer extends SafeBlockEntityRenderer<EdificioBlockEntit
             case EXTRACTOR -> Obras.extractor(vc, ms, luz, o);
             case MANANTIAL -> Obras.manantial(vc, ms, luz, o);
             case FABRICA -> Obras.fabrica(vc, ms, luz, o);
+            case ESTOMAGO -> Obras.estomago(vc, ms, luz, o);
+            case HORMIGUERO -> Obras.hormiguero(vc, ms, luz, o);
+            case TENTACULO -> Obras.tentaculo(vc, ms, luz, o);
+            case ESCUPIDOR -> Obras.escupidor(vc, ms, luz, o);
+            case MURO -> Obras.muro(vc, ms, luz, o);
+            case PUERTA -> Obras.puerta(vc, ms, luz, o, SUELTA);
         }
     }
 
@@ -99,6 +110,16 @@ public class EdificioRenderer extends SafeBlockEntityRenderer<EdificioBlockEntit
         } else if (be instanceof FabricaBlockEntity f) {
             o.paso = f.dibujo();
             o.avance = Mth.clamp((f.avance + pt) / f.tarda, 0, 1);
+        } else if (be instanceof EstomagoBlockEntity e) {
+            o.tinta = 0xA8FF60;
+            o.golpe = e.muerde > 9 ? 0 : Mth.sin(Mth.clamp((e.muerde + pt) / 10, 0, 1) * Mth.PI);
+        } else if (be instanceof DefensaBlockEntity d) {
+            o.golpe = d.golpe(pt);
+            o.gira = giro(pt, d.giraAntes, d.gira);
+            o.cabecea = Mth.lerp(pt, d.cabeceaAntes, d.cabecea);
+            o.ax = (float) (d.sitio.x - be.getBlockPos().getX() - 0.5);
+            o.ay = (float) (d.sitio.y - be.getBlockPos().getY());
+            o.az = (float) (d.sitio.z - be.getBlockPos().getZ() - 0.5);
         }
         ms.pushPose();
         ms.translate(0.5, 0, 0.5);
@@ -107,8 +128,46 @@ public class EdificioRenderer extends SafeBlockEntityRenderer<EdificioBlockEntit
             vena(be, l, pt, t, ms, b);
         if (be.listo())
             dentro(be, l, o, ms, b, lz, t, ritmo);
+        if (be instanceof HormigueroBlockEntity h && l != null)
+            Hormigas.dibujar(h, l, pt, t, ms, b);
+        if (be instanceof EscupidorBlockEntity e && e.dibujo >= 0)
+            bola(e, pt, t, ms, b.getBuffer(Celulas.tipo()), o);
         luces(ms, b, o);
         ms.popPose();
+    }
+
+    /** De un giro a otro por el lado corto. */
+    private static float giro(float pt, float a, float b) {
+        return a + (float) Math.IEEEremainder(b - a, Math.PI * 2) * pt;
+    }
+
+    /** La bola de nanites que va por el aire hacia su blanco, con su estela. */
+    private static void bola(EscupidorBlockEntity e, float pt, float t, PoseStack ms, VertexConsumer vc, Obras.Obra o) {
+        float d = Mth.sqrt(o.ax * o.ax + (o.ay - Obras.CUELLO) * (o.ay - Obras.CUELLO) + o.az * o.az), va = (e.dibujo + pt - e.dura() / 2f) * EscupidorBlockEntity.VEL / Math.max(0.5f, d);
+        if (va < 0 || va > 1.15f)
+            return;
+        PoseStack.Pose p = ms.last();
+        Anatomia.mira(p);
+        for (int i = 0; i < 16; i++) {
+            float q = Math.min(1, va) - i * 0.035f * Math.min(1, 5 / Math.max(1, d)), sube = Mth.sin(Mth.clamp(q, 0, 1) * Mth.PI) * d * 0.05f, r = i == 0 ? 0 : 0.05f + 0.012f * i;
+            if (q < 0)
+                break;
+            float x = o.ax * q + r * Mth.sin(t * 0.9f + i * 2.1f), y = Mth.lerp(q, Obras.CUELLO, o.ay) + sube + r * Mth.cos(t * 0.8f + i * 1.7f), z = o.az * q + r * Mth.cos(t * 0.9f + i * 2.6f);
+            if (va > 1) {
+                // al dar, se abre
+                float k = (va - 1) / 0.15f * 0.9f, a = i * 2.4f;
+                x = o.ax + Mth.sin(a) * k;
+                y = o.ay + (Celulas.azar(i, 4) - 0.4f) * k;
+                z = o.az + Mth.cos(a) * k;
+            }
+            if (i == 0 && va <= 1) {
+                Obras.bola(vc, p, x, y, z, 0.2f, t, 0.08f, Celulas.entre(o.color, 0xFFFFFF, 0.35f), Anatomia.BRILLO);
+                o.luz(x, y, z, 0.9f, 0.7f, o.color);
+            } else {
+                float g = 0.075f - 0.0035f * i;
+                Celulas.caja(vc, p, x, y, z, g, g, g, t * 0.3f + i, 0.6f, Celulas.LUZ + 4, i % 3 == 0 ? 0xFFB8C2CC : o.color, Anatomia.BRILLO, Anatomia.LIMPIO);
+            }
+        }
     }
 
     /** Las cosas de verdad que se ven en cada uno. */

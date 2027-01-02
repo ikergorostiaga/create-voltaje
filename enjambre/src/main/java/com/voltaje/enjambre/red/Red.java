@@ -179,13 +179,16 @@ public final class Red {
     }
 
     private static void pedirBase(ServerPlayer p, PideBase m) {
-        if (Cuerpo.alien(p) == null || !p.level().isLoaded(m.donde()) || p.distanceToSqr(m.donde().getCenter()) > 10 * 10)
+        if (Cuerpo.alien(p) == null || !p.level().isLoaded(m.donde()))
             return;
         var be = p.level().getBlockEntity(m.donde());
         if (be instanceof com.voltaje.enjambre.nido.NidoBlockEntity n)
             n.pedir(p, Cuerpo.de(p), m.que(), m.dato(), m.cosa());
-        else if (be instanceof com.voltaje.enjambre.base.EdificioBlockEntity e && e.es(p))
-            e.pedir(p, m.que(), m.dato(), m.cosa());
+        else if (be instanceof com.voltaje.enjambre.base.EdificioBlockEntity e && e.es(p) && e.alcance(p))
+            if (m.que() == com.voltaje.enjambre.base.EdificioBlockEntity.PARAR)
+                e.parar();
+            else
+                e.pedir(p, m.que(), m.dato(), m.cosa());
     }
 
     public static void nido(ServerPlayer p, BlockPos q) {

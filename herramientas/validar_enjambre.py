@@ -33,7 +33,7 @@ trajes, modulos = [], []
 especies, CULTIVOS = set(), set()
 objetos = set(re.findall(r'item\("([a-z0-9_]+)"', de('EnjambreItems.java'))) | {'traje_' + t for t in trajes} | {'modulo_' + m for m in modulos}
 objetos -= {'traje_', 'modulo_'}
-assert len(bloques) == 10, (bloques, trajes, modulos)
+assert len(bloques) == 16, (bloques, trajes, modulos)
 registros = set()
 sonidos = set(re.findall(r'sonido\("([a-z0-9_]+)"\)', de('EnjambreRegistro.java')))
 entidades = set(re.findall(r'ENTIDADES\.register\("([a-z0-9_]+)"', de('EnjambreRegistro.java'))) | especies
@@ -91,7 +91,7 @@ def modelo(ref, donde):
                 err(f'{ref}: uv fuera de la textura {fc["uv"]}')
 
 
-ESTADOS = {n: 1 for n in bloques}
+ESTADOS = {n: 1 for n in bloques} | {"muro_vivo": 4}
 ESTADOS['corazon_colmena'] = 2
 # el nido suelta lo suyo con lo que lleva dentro, el manto nada
 SIN_BOTIN = {'nido', 'manto', 'corazon_colmena'}
@@ -168,7 +168,7 @@ for f in glob.glob(os.path.join(DATA, '**', '*.json'), recursive=True):
     for n in re.findall(r'"voltaje:([a-z0-9_]+)"', txt):
         if n not in voltaje:
             err(f'{rel} nombra voltaje:{n}, que no existe')
-NATURALES = {'extractor', 'manantial', 'fabrica', 'capsula_estrellada', 'corazon_colmena', 'costra', 'vena', 'manto', 'nucleo_reina'}      # caen del cielo, crecen solos o son de la otra colmena
+NATURALES = {'extractor', 'manantial', 'fabrica', 'estomago', 'hormiguero', 'tentaculo', 'escupidor', 'muro_vivo', 'puerta_viva', 'capsula_estrellada', 'corazon_colmena', 'costra', 'vena', 'manto', 'nucleo_reina'}      # caen del cielo, crecen solos o son de la otra colmena
 for n in sorted((bloques | objetos) - con_receta - NATURALES):
     err(f'{n} no tiene receta')
 for n in re.findall(r'Logros\.dar\(\w+, "([a-z0-9_]+)"', todo):

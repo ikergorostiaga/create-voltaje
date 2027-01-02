@@ -1,5 +1,8 @@
 package com.voltaje.enjambre.client;
 
+import com.voltaje.enjambre.ser.Alimento;
+import com.voltaje.enjambre.base.DefensaBlockEntity;
+import com.voltaje.enjambre.base.EstomagoBlockEntity;
 import com.voltaje.enjambre.base.EdificioBlockEntity;
 import com.voltaje.enjambre.base.ExtractorBlockEntity;
 import com.voltaje.enjambre.base.ManantialBlockEntity;
@@ -61,7 +64,7 @@ public class EdificioScreen extends PantallaEnjambre {
     @Override
     public void tick() {
         ticks++;
-        if (edificio() == null || Cuerpo.alien(minecraft.player) == null || minecraft.player.distanceToSqr(donde.getCenter()) > 10 * 10)
+        if (edificio() == null || Cuerpo.alien(minecraft.player) == null || !edificio().alcance(minecraft.player))
             onClose();
     }
 
@@ -78,7 +81,7 @@ public class EdificioScreen extends PantallaEnjambre {
         long[] c = e.camino;
         e.camino = new long[0];
         if (r != null)
-            maqueta(g, x, y, w, h, e instanceof ManantialBlockEntity ? 34 : 25, 30, (ticks + pt) * 0.012f, ms -> {
+            maqueta(g, x, y, w, h, 82 / EdificioObjeto.alto(e.que()), 42, (ticks + pt) * 0.012f, ms -> {
                 ms.translate(-0.5, 0, -0.5);
                 r.render(e, pt, ms, g.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             });
@@ -91,10 +94,16 @@ public class EdificioScreen extends PantallaEnjambre {
         if (e == null)
             return;
         modelo(g, e, x + 6, y + 22, 92, alto() - 28);
+        if (boton(g, x + 12, y + alto() - 25, 80, t(e.parado ? "edificio:seguir" : "edificio:parar"), e.parado, NARANJA))
+            pedir(EdificioBlockEntity.PARAR, 0);
         if (e instanceof ExtractorBlockEntity m)
             extractor(g, m, x + 106, y + 22, 178);
         else if (e instanceof ManantialBlockEntity m)
             manantial(g, m, x + 106, y + 22, 178);
+        else if (e instanceof EstomagoBlockEntity m)
+            estomago(g, m, x + 106, y + 22, 178);
+        else if (e instanceof DefensaBlockEntity m)
+            defensa(g, m, x + 106, y + 22, 178);
     }
 
     private static String t(String que, Object... a) {
@@ -192,5 +201,59 @@ public class EdificioScreen extends PantallaEnjambre {
         dato(g, dx, ty + 14, dw, t("manantial:saca"), String.format("%.1f", e.cuanto() * 20f / ManantialBlockEntity.CADA / 1000).replace('.', ','));
         dato(g, dx, ty + 26, dw, t("edificio:gasta"), num(e.liquido.fe * 20 / ManantialBlockEntity.CADA) + " FE/s");
         parrafo(g, Component.translatable("manantial.voltaje_enjambre.nota"), dx, ty + 42, dw, 0xFF7C8A96);
+    }
+
+    private void estomago(GuiGraphics g, EstomagoBlockEntity e, int x, int y, int w) {
+        int luz = 0xFF000000 | e.color;
+        ItemStack s = e.ahora();
+        g.drawString(font, t("estomago:dentro"), x, y, 0xFFFFFFFF, false);
+        for (int i = 0; i < EstomagoBlockEntity.HUECOS; i++)
+            celda(g, x + i * 19, y + 12, e.entra.getStackInSlot(i), e.entra.getStackInSlot(i).getCount(), !s.isEmpty() && e.entra.getStackInSlot(i) == s, luz);
+        float q = s.isEmpty() ? 0 : Mth.clamp((float) e.avance / e.tarda(), 0, 1);
+        for (int k = 0; k < 29; k++) {
+            float ola = 0.7f + 0.3f * Mth.sin(ticks * 0.3f - k * 0.6f);
+            Trazo.hexagono(g, x + 4 + k * 6.05f, y + 39, 3, k < q * 29 ? Celulas.mezcla(0xA8FF60, ola) : 0xFF26303A);
+        }
+        int yy = y + 49;
+        g.drawString(font, s.isEmpty() ? t("estomago:vacio") : t("estomago:come", s.getHoverName()), x, yy, s.isEmpty() ? GRIS : 0xFFD8FFB0, false);
+        Alimento.Da d = s.isEmpty() ? null : Alimento.de(s);
+        int n = Math.min(e.bocado(), Math.max(1, s.getCount()));
+        if (!s.isEmpty()) {
+            dato(g, x, yy + 12, w, t("estomago:masa"), "+" + String.format("%.1f", (d == null ? 0.1f : Math.max(0.1f, d.masa() * 0.7f)) * n).replace('.', ','));
+            dato(g, x, yy + 23, w, t("estomago:energia"), "+" + num(EstomagoBlockEntity.fe(s) * n) + " FE");
+            if (d != null && d.materia() != null)
+                dato(g, x, yy + 34, w, d.materia().texto().getString(), "+" + d.cuanta() * n);
+        } else
+            parrafo(g, Component.translatable("estomago.voltaje_enjambre.nota"), x, yy + 12, w, 0xFF7C8A96);
+        g.fill(x, yy + 50, x + w, yy + 51, 0xFF2A343E);
+        if (interruptor(g, x, yy + 56, w, t("estomago:traga"), e.ajuste(EstomagoBlockEntity.TRAGA), luz))
+            pedir(EstomagoBlockEntity.AJUSTE, EstomagoBlockEntity.TRAGA);
+        if (interruptor(g, x, yy + 70, w, t("estomago:muerde"), e.ajuste(EstomagoBlockEntity.MUERDE), luz))
+            pedir(EstomagoBlockEntity.AJUSTE, EstomagoBlockEntity.MUERDE);
+    }
+
+    private void defensa(GuiGraphics g, DefensaBlockEntity e, int x, int y, int w) {
+        // un radar: los enemigos que tiene a tiro
+        int r = 50, cx = x + w / 2, cy = y + r + 2, luz = 0xFF000000 | e.color;
+        Trazo.hexagono(g, cx, cy, r, 0xFF0C1218);
+        Trazo.marcoHexagono(g, cx, cy, r, 1.5f, Celulas.mezcla(e.color, 0.7f));
+        Trazo.marcoHexagono(g, cx, cy, r * 0.6f, 1, 0x50000000 | e.color);
+        float a = ticks * 0.08f;
+        Trazo.linea(g, cx, cy, cx + Mth.sin(a) * r * 0.9f, cy - Mth.cos(a) * r * 0.9f, 1, 0x90000000 | e.color);
+        int cuantos = 0;
+        for (var v : minecraft.level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(donde).inflate(e.alcance()), v -> v instanceof net.minecraft.world.entity.monster.Enemy && v.isAlive())) {
+            float dx = (float) (v.getX() - donde.getX() - 0.5) / e.alcance(), dz = (float) (v.getZ() - donde.getZ() - 0.5) / e.alcance();
+            if (dx * dx + dz * dz > 1)
+                continue;
+            cuantos++;
+            boolean este = v.getId() == e.blanco;
+            Trazo.hexagono(g, cx + dx * r * 0.85f, cy + dz * r * 0.85f, este ? 4 + Mth.sin(ticks * 0.4f) : 2.5f, este ? ROJO : NARANJA);
+        }
+        Trazo.hexagono(g, cx, cy, 4, luz);
+        int yy = y + 2 * r + 8;
+        g.drawCenteredString(font, t(cuantos == 0 ? "defensa:nadie" : "defensa:hay", cuantos), cx, yy, cuantos == 0 ? GRIS : ROJO);
+        dato(g, x, yy + 13, w, t("defensa:alcance"), t("defensa:bloques", e.alcance()));
+        dato(g, x, yy + 23, w, t("defensa:dano"), String.format("%.0f", e.dano()));
+        dato(g, x, yy + 33, w, t("defensa:cuesta"), String.format("%.1f", e.masaPorGolpe()).replace('.', ',').replace(",0", "") + " + 400 FE");
     }
 }

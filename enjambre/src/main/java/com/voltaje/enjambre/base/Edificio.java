@@ -15,16 +15,28 @@ import net.minecraft.world.level.block.Block;
 public enum Edificio {
     EXTRACTOR(1, 60, new Coste(Materia.HIERRO, 24), new Coste(Materia.COBRE, 12), new Coste(Materia.PIEDRA, 32)),
     MANANTIAL(1, 40, new Coste(Materia.COBRE, 24), new Coste(Materia.CRISTAL, 8), new Coste(Materia.SLIME, 4)),
-    FABRICA(2, 150, new Coste(Materia.ACERO, 16), new Coste(Materia.REDSTONE, 24), new Coste(Materia.ORO, 8), new Coste(Materia.CRISTAL, 12));
+    FABRICA(2, 150, new Coste(Materia.ACERO, 16), new Coste(Materia.REDSTONE, 24), new Coste(Materia.ORO, 8), new Coste(Materia.CRISTAL, 12)),
+    ESTOMAGO(1, 50, new Coste(Materia.PIEDRA, 24), new Coste(Materia.SLIME, 6), new Coste(Materia.ORGANICO, 16)),
+    HORMIGUERO(1, 60, new Coste(Materia.HIERRO, 16), new Coste(Materia.REDSTONE, 8), new Coste(Materia.ORGANICO, 12)),
+    TENTACULO(1, 45, new Coste(Materia.HIERRO, 20), new Coste(Materia.SLIME, 6)),
+    ESCUPIDOR(2, 80, new Coste(Materia.ACERO, 10), new Coste(Materia.SLIME, 10), new Coste(Materia.REDSTONE, 12)),
+    MURO(1, 16, 16, new Coste(Materia.PIEDRA, 24), new Coste(Materia.HIERRO, 4)),
+    PUERTA(1, 12, 4, new Coste(Materia.HIERRO, 8), new Coste(Materia.REDSTONE, 4));
 
     public static final Edificio[] TODOS = values();
 
-    public final int nivel, masa;
+    /** El nivel de nido que pide, la masa que se lleva y cuántos salen de una vez. */
+    public final int nivel, masa, cuantos;
     public final List<Coste> cuesta;
 
     Edificio(int nivel, int masa, Coste... cuesta) {
+        this(nivel, masa, 1, cuesta);
+    }
+
+    Edificio(int nivel, int masa, int cuantos, Coste... cuesta) {
         this.nivel = nivel;
         this.masa = masa;
+        this.cuantos = cuantos;
         this.cuesta = List.of(cuesta);
     }
 
@@ -37,11 +49,22 @@ public enum Edificio {
             case EXTRACTOR -> EnjambreBlocks.EXTRACTOR.get();
             case MANANTIAL -> EnjambreBlocks.MANANTIAL.get();
             case FABRICA -> EnjambreBlocks.FABRICA.get();
+            case ESTOMAGO -> EnjambreBlocks.ESTOMAGO.get();
+            case HORMIGUERO -> EnjambreBlocks.HORMIGUERO.get();
+            case TENTACULO -> EnjambreBlocks.TENTACULO.get();
+            case ESCUPIDOR -> EnjambreBlocks.ESCUPIDOR.get();
+            case MURO -> EnjambreBlocks.MURO.get();
+            case PUERTA -> EnjambreBlocks.PUERTA.get();
         };
     }
 
+    /** Los muros y las puertas van sueltos: no crecen sobre el manto ni tienen vena. */
+    public boolean suelto() {
+        return this == MURO || this == PUERTA;
+    }
+
     public ItemStack pila() {
-        return new ItemStack(bloque());
+        return new ItemStack(bloque(), cuantos);
     }
 
     public Component texto() {

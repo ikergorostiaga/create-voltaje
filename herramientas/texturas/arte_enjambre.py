@@ -210,6 +210,91 @@ def disfraces():
 
 
 # ====================================================================== bloques
+
+# ====================================================================== el muro y la puerta vivos
+ESCAMAS = [(8 * i + 4 * (j % 2) + 1.5 * (h2(i, j, 303) - 0.5), 8 * j + 4 + 1.5 * (h2(i, j, 305) - 0.5), i + 4 * j) for j in range(4) for i in range(4)]
+ENCENDIDAS = {1, 2, 5, 9, 15}
+
+
+def piel_muro(x, y):
+    """El tono y la luz de un punto de la pared: escamas de seis lados que encajan, y una vena de luz que serpentea entre ellas. Casa por los cuatro lados."""
+    v = lambda d: (d + 16) % 32 - 16
+    ds = sorted((math.hypot(v(x - a), v(y - b) * 1.04), v(x - a), v(y - b), i) for a, b, i in ESCAMAS); q = ds[1][0] - ds[0][0]; _, dx, dy, i = ds[0]
+    if q < 1.15:
+        return 0.3, (1 if (i in ENCENDIDAS) != (ds[1][3] in ENCENDIDAS) else 0)
+    k = 2.7 + 1.7 * h2(i, 1, 311) - 0.34 * (dx * 0.7 + dy) + (h2(x, y, 313) - 0.5) * 0.5
+    if i % 3 == 0 and math.hypot(dx, dy) < 1.3:
+        # el ojo de la nanite
+        k = 0.6 if math.hypot(dx - 0.4, dy - 0.4) < 0.9 else 6.5
+    return max(0, min(7, k)), 0
+
+
+def muro_cara(up, down, left, right, esq=(True,) * 4):
+    """Una cara de 32x32: viga de acero donde acaba la pared y piel de placas por dentro. Devuelve la base y la luz."""
+    a, b = Tex(32, 32), Tex(32, 32); tl, tr, bl, br = esq
+    for y in range(32):
+        for x in range(32):
+            k, l = piel_muro(x, y); d = min([x] * left + [31 - x] * right + [y] * up + [31 - y] * down + [99])
+            for hay, cx, cy in ((not tl, x, y), (not tr, 31 - x, y), (not bl, x, 31 - y), (not br, 31 - x, 31 - y)):
+                if hay:
+                    d = min(d, max(cx, cy))
+            if d < 5:
+                # la viga: clara por fuera, oscura por dentro, con un hilo de luz
+                k = (6.4, 5.2, 4.3, 3.2, 0.6)[d] + (h2(x, y, 331) - 0.5) * 0.5; l = 0
+                if d == 2 and ((x % 16 in (7, 8)) if (up and y == 2 or down and y == 29) else (y % 16 in (7, 8))):
+                    l = 1
+            a.px(x, y, R(ACERO if d < 5 else GRAF, max(0, min(7, k + (0 if d < 5 else 0.6)))))
+            if l:
+                b.px(x, y, R(LUZ, 3.2 + 1.6 * h2(x // 3, y // 3, 337)))
+    return a, b
+
+
+def indice_ct(up, down, left, right, tl, tr, bl, br):
+    """La casilla que elige Create para cada combinación de vecinos (AllCTTypes.OMNIDIRECTIONAL)."""
+    x = up * 1 + down * 2
+    y = left * 1 + right * 2
+    b = 4 - (up + down + left + right)
+    if b == 0:
+        x += tr + 2 * tl; y += 2 * br + bl
+    if b == 1:
+        if not right and (tl or bl): y, x = 4, -1 + bl + tl * 2
+        if not left and (tr or br): y, x = 5, -1 + br + tr * 2
+        if not down and (tl or tr): y, x = 6, -1 + tl + tr * 2
+        if not up and (bl or br): y, x = 7, -1 + bl + br * 2
+    if b == 2 and ((up and left and tl) or (down and left and bl) or (up and right and tr) or (down and right and br)):
+        x += 3
+    return x + 8 * y
+
+
+def muro():
+    a, b = muro_cara(True, True, True, True); save(a, 'muro_vivo'); save(b, 'muro_vivo_luz')
+    A, B_ = Tex(256, 256), Tex(256, 256)
+    for n in range(256):
+        up, down, left, right, tl, tr, bl, br = (bool((n >> i) & 1) for i in range(8))
+        if (tl and not (up and left)) or (tr and not (up and right)) or (bl and not (down and left)) or (br and not (down and right)):
+            continue
+        i = indice_ct(up, down, left, right, tl, tr, bl, br); y, x = i // 8 * 32, i % 8 * 32
+        # una esquina solo cuenta si hay pared a sus dos lados
+        t, l = muro_cara(not up, not down, not left, not right, (tl or not (up and left), tr or not (up and right), bl or not (down and left), br or not (down and right)))
+        A.a[y:y + 32, x:x + 32] = t.a; B_.a[y:y + 32, x:x + 32] = l.a
+    save(A, 'muro_vivo_unido'); save(B_, 'muro_vivo_luz_unido')
+    p, q = muro_cara(False, False, False, False); save(p, 'muro_brote'); save(q, 'muro_brote_luz')
+    T['muro_vivo'] = 'muro_vivo'; T['muro_vivo_luz'] = 'muro_vivo_luz'; T['muro_brote'] = 'muro_brote'; T['muro_brote_luz'] = 'muro_brote_luz'
+    cubo('muro_vivo', 'muro_vivo', 'muro_vivo_luz')
+    for k, (cuantos, alto) in enumerate(((16, 4.5), (30, 8.5), (46, 12.5))):
+        E = []
+        for i in range(cuantos):
+            x, z, y, l = -6.4 + 12.8 * h2(i, 1, 341), -6.4 + 12.8 * h2(i, 2, 341), alto * h2(i, 3, 341) ** 0.8, 1.3 + 1.5 * h2(i, 4, 341)
+            e = sv((max(-8, x - l), max(0, y - l), max(-8, z - l)), (min(8, x + l), y + l, min(8, z + l)), brilla('#luz') if i % 5 == 4 else '#acero' if i % 2 else '#graf', rot=('y', (-22.5, 0, 22.5, 45)[i % 4], (x, 0, z)))
+            E.append(e)
+        modelo(f'muro_brote_{k}', E, particula='muro_brote')
+    estado('muro_vivo', {'variants': {f'brote={k}': B(f'muro_brote_{k}') for k in range(3)} | {'brote=3': B('muro_vivo')}})
+    # la puerta la dibuja el juego: aquí solo lo que suelta al romperse
+    with open(os.path.join(px.OUT, 'models/block/puerta_viva.json'), 'w') as f:
+        json.dump({'textures': {'particle': N + 'muro_brote'}}, f)
+    estado('puerta_viva', {'variants': {'': B('puerta_viva')}})
+
+
 def metal(r, base, seed, ruido=1.0, canto=True, quemado=0):
     t = Tex(); h = len(r) - 1
     for y in range(16):
@@ -488,6 +573,35 @@ def nanites(fr, n=8):
     return t
 
 
+AMBAR = ramp('#3a1c04', '#6a3608', '#a85a0e', '#e08a1c', '#ffb83c', '#ffdc80', '#fff6d0')
+
+
+def feromona(fr, n=8):
+    """Una ampolla de metal con una gota de ámbar que late, y las motas que va soltando."""
+    t = Tex(); w = 2 * math.pi * fr / n
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - 7.5, y - 9
+            r = math.hypot(dx, dy * (1 if dy > 0 else 0.86))
+            if r < 4.6:      # la gota, con un brillo que da vueltas por dentro
+                k = 4.6 + 0.5 * math.sin(w) - r * 0.45 + 1.5 * max(0, 1 - math.hypot(dx + 1.6 - math.cos(w), dy + 1.8 - 0.5 * math.sin(w)) / 2.2)
+                t.px(x, y, R(AMBAR, k))
+            elif r < 5.7:    # el cristal
+                t.px(x, y, R(ACERO, 6.5 if dx + dy < -4 else 3.2 if dx + dy > 3 else 4.6))
+    for x in range(5, 11):   # el cuello y el tapón
+        t.px(x, 4, R(GRAF, 5 - abs(x - 7))); t.px(x, 3, R(ACERO, 6.4 - 0.7 * abs(x - 6)))
+    for x in range(6, 10):
+        t.px(x, 2, R(ACERO, 5 - 0.8 * (x - 6))); t.px(x, 14, R(GRAF, 4)); t.px(x, 15, R(GRAF, 2))
+    for s in (1, 14):        # las dos garras que la sujetan
+        for y in (7, 8, 9, 10, 11):
+            t.px(s, y, R(ACERO if y != 9 else LUZ, 5.4 - 0.5 * abs(y - 9)))
+    for i, (x, y) in enumerate(((3, 3), (12, 2), (13, 5), (2, 6))):
+        k = math.sin(w + i * 1.7)
+        if k > -0.2:
+            t.px(x, max(0, round(y - 1.2 * k)), R(AMBAR, 3.4 + 2 * k))
+    return t
+
+
 def semilla():
     """Una bola de placas con el núcleo encendido dentro."""
     E = []
@@ -674,12 +788,17 @@ if __name__ == '__main__':
     pon('sangre', metal(SANGRE, 3.2, 41)); pon('costra', aleacion(32, SANGRE, 0.6)); pon('naranja', metal(ramp('#3a1c08', '#5e2e0c', '#8a4410', '#b85e16', '#dc7c22', '#f09c44', '#ffc27c', '#ffe2b8'), 4, 43, 0.7))
     mueve_([vetas(i, r=FUEGO, gordo=2.3) for i in range(10)], 'vetas_rojas', 4, True); mueve_([luz(i, r=FUEGO) for i in range(8)], 'luz_roja', 3, True); mueve_([luz(i, r=ramp('#4a2206', '#7c3c0a', '#b86414', '#f09428', '#ffb850', '#ffd890', '#fff4da')) for i in range(8)], 'luz_naranja', 3, True)
     mueve_([pantalla(i) for i in range(8)], 'pantalla', 3)
-    capsula(); bloque_aleacion(); semilla(); manto(); cubo('costra', 'costra'); cubo('vena', 'costra', 'vetas_rojas'); nido(); corazon(); nucleo_reina(); modulo(); f = iconos()
+    capsula(); bloque_aleacion(); semilla(); manto(); cubo('costra', 'costra'); cubo('vena', 'costra', 'vetas_rojas'); muro(); nido(); corazon(); nucleo_reina(); modulo(); f = iconos()
     fs = [nanites(i) for i in range(8)]; im = Image.new('RGBA', (16, 128))
     for i, t in enumerate(fs):
         im.paste(t.img(), (0, 16 * i))
     im.save(f'{px.OUT}/textures/item/nanites.png'); json.dump({'animation': {'frametime': 3}}, open(f'{px.OUT}/textures/item/nanites.png.mcmeta', 'w'))
     objeto('nanites', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'voltaje_enjambre:item/nanites'}})
+    fs = [feromona(i) for i in range(8)]; im = Image.new('RGBA', (16, 128))
+    for i, t in enumerate(fs):
+        im.paste(t.img(), (0, 16 * i))
+    im.save(f'{px.OUT}/textures/item/feromona.png'); json.dump({'animation': {'frametime': 3, 'interpolate': True}}, open(f'{px.OUT}/textures/item/feromona.png.mcmeta', 'w'))
+    objeto('feromona', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'voltaje_enjambre:item/feromona'}})
     for i in range(4):
         t = celula(i * 2, ACERO, 4.4).img().resize((8, 8), Image.BOX) if i < 3 else Image.new('RGBA', (8, 8), (150, 246, 255, 255)); t.save(f'{px.OUT}/textures/particle/nanite_{i}.png')
     json.dump({'textures': [f'voltaje_enjambre:nanite_{i}' for i in range(4)]}, open(f'{px.OUT}/particles/nanite.json', 'w'))

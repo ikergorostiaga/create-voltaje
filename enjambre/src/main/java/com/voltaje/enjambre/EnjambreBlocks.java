@@ -1,5 +1,12 @@
 package com.voltaje.enjambre;
 
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import com.voltaje.enjambre.base.PuertaBlock;
+import com.voltaje.enjambre.base.MuroBlock;
+import com.voltaje.enjambre.base.EscupidorBlockEntity;
+import com.voltaje.enjambre.base.TentaculoBlockEntity;
+import com.voltaje.enjambre.base.HormigueroBlockEntity;
+import com.voltaje.enjambre.base.EstomagoBlockEntity;
 import java.util.List;
 
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -53,8 +60,28 @@ public class EnjambreBlocks {
             .properties(p -> p.mapColor(MapColor.COLOR_BLACK).strength(3, 1200).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 12 : 7).isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false))
             .item(EdificioItem::new).properties(p -> p.stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant()).build().register();
 
+    public static final BlockEntry<EdificioBlock<EstomagoBlockEntity>> ESTOMAGO = VoltajeEnjambre.REGISTRATE.<EdificioBlock<EstomagoBlockEntity>>block("estomago", p -> new EdificioBlock<>(p, EstomagoBlockEntity.class, () -> EnjambreBlockEntities.ESTOMAGO.get(), () -> Edificio.ESTOMAGO, 16))
+            .properties(EnjambreBlocks::edificio).item(EdificioItem::new).properties(p -> p.stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant()).build().register();
+    public static final BlockEntry<EdificioBlock<HormigueroBlockEntity>> HORMIGUERO = VoltajeEnjambre.REGISTRATE.<EdificioBlock<HormigueroBlockEntity>>block("hormiguero", p -> new EdificioBlock<>(p, HormigueroBlockEntity.class, () -> EnjambreBlockEntities.HORMIGUERO.get(), () -> Edificio.HORMIGUERO, 16))
+            .properties(EnjambreBlocks::edificio).item(EdificioItem::new).properties(p -> p.stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant()).build().register();
+    public static final BlockEntry<EdificioBlock<TentaculoBlockEntity>> TENTACULO = VoltajeEnjambre.REGISTRATE.<EdificioBlock<TentaculoBlockEntity>>block("tentaculo", p -> new EdificioBlock<>(p, TentaculoBlockEntity.class, () -> EnjambreBlockEntities.TENTACULO.get(), () -> Edificio.TENTACULO, 12))
+            .properties(EnjambreBlocks::edificio).item(EdificioItem::new).properties(p -> p.stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant()).build().register();
+    public static final BlockEntry<EdificioBlock<EscupidorBlockEntity>> ESCUPIDOR = VoltajeEnjambre.REGISTRATE.<EdificioBlock<EscupidorBlockEntity>>block("escupidor", p -> new EdificioBlock<>(p, EscupidorBlockEntity.class, () -> EnjambreBlockEntities.ESCUPIDOR.get(), () -> Edificio.ESCUPIDOR, 16))
+            .properties(EnjambreBlocks::edificio).item(EdificioItem::new).properties(p -> p.stacksTo(16).rarity(Rarity.UNCOMMON).fireResistant()).build().register();
+
+    // los muros y las puertas, que el nido vuelve a levantar si se los rompen
+    public static final BlockEntry<MuroBlock> MURO = VoltajeEnjambre.REGISTRATE.block("muro_vivo", MuroBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK).strength(2.5f, 9).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(st -> st.getValue(MuroBlock.BROTE) == 3 ? 4 : 8).pushReaction(PushReaction.BLOCK))
+            .onRegister(com.simibubi.create.foundation.data.CreateRegistrate.connectedTextures(() -> com.voltaje.enjambre.client.MuroUnido.crear())).item().build().register();
+    public static final BlockEntry<PuertaBlock> PUERTA = VoltajeEnjambre.REGISTRATE.block("puerta_viva", PuertaBlock::new)
+            .properties(p -> p.mapColor(MapColor.COLOR_BLACK).strength(2.5f, 9).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(st -> 7).pushReaction(PushReaction.BLOCK).isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false)).item().build().register();
+
+    private static BlockBehaviour.Properties edificio(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.COLOR_BLACK).strength(3, 1200).sound(SoundType.NETHERITE_BLOCK).noOcclusion().lightLevel(st -> st.getValue(BloqueConBE.ACTIVA) ? 12 : 7).isViewBlocking((st, l, pos) -> false).isSuffocating((st, l, pos) -> false);
+    }
+
     public static List<BlockEntry<?>> todos() {
-        return List.of(NIDO, EXTRACTOR, MANANTIAL, FABRICA, ALEACION, MANTO, COSTRA, VENA, CORAZON, CAPSULA);
+        return List.of(NIDO, EXTRACTOR, MANANTIAL, FABRICA, ESTOMAGO, HORMIGUERO, TENTACULO, ESCUPIDOR, MURO, PUERTA, ALEACION, MANTO, COSTRA, VENA, CORAZON, CAPSULA);
     }
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */

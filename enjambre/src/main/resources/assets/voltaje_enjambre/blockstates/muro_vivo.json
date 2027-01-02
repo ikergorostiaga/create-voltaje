@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "brote=0": {
+      "model": "voltaje_enjambre:block/muro_brote_0"
+    },
+    "brote=1": {
+      "model": "voltaje_enjambre:block/muro_brote_1"
+    },
+    "brote=2": {
+      "model": "voltaje_enjambre:block/muro_brote_2"
+    },
+    "brote=3": {
+      "model": "voltaje_enjambre:block/muro_vivo"
+    }
+  }
+}

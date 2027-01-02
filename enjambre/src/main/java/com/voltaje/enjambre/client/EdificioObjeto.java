@@ -39,6 +39,12 @@ public class EdificioObjeto extends BlockEntityWithoutLevelRenderer {
             case EXTRACTOR -> 3.5f;
             case MANANTIAL -> 2.3f;
             case FABRICA -> 3.3f;
+            case ESTOMAGO -> 2.5f;
+            case HORMIGUERO -> 2.7f;
+            case TENTACULO -> 3.6f;
+            case ESCUPIDOR -> 2.6f;
+            case MURO -> 2.4f;
+            case PUERTA -> 1.3f;
         };
     }
 
@@ -55,9 +61,9 @@ public class EdificioObjeto extends BlockEntityWithoutLevelRenderer {
 
     @Override
     public void renderByItem(ItemStack s, ItemDisplayContext donde, PoseStack ms, MultiBufferSource b, int luz, int tapa) {
-        if (!(s.getItem() instanceof EdificioItem i))
+        Edificio e = s.getItem() instanceof EdificioItem i ? i.que() : s.is(com.voltaje.enjambre.EnjambreBlocks.PUERTA.get().asItem()) ? Edificio.PUERTA : null;
+        if (e == null)
             return;
-        Edificio e = i.que();
         boolean gui = donde == ItemDisplayContext.GUI;
         float t = gui ? 30 : Minecraft.getInstance().level == null ? 0 : Minecraft.getInstance().level.getGameTime() % 24000, k = 1 / alto(e);
         ms.pushPose();

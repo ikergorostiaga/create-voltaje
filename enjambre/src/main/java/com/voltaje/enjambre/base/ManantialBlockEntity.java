@@ -163,6 +163,11 @@ public class ManantialBlockEntity extends EdificioBlockEntity {
     }
 
     @Override
+    public Component informe() {
+        return Component.translatable(trabaja ? "manantial.voltaje_enjambre.informe" : "manantial.voltaje_enjambre.lleno", liquido.texto(), Math.round(cuanto() * 1_200f / CADA / 1_000));
+    }
+
+    @Override
     protected void gafas(List<Component> t) {
         t.add(Component.literal("    ").append(liquido.texto().copy().withStyle(ChatFormatting.AQUA)).append(Component.literal(": " + tanque.getFluidAmount() / 1000f + " / " + CABE / 1000 + " cubos").withStyle(ChatFormatting.AQUA)));
     }

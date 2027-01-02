@@ -1,5 +1,6 @@
 package com.voltaje.enjambre;
 
+import com.voltaje.enjambre.base.FeromonaItem;
 import com.voltaje.enjambre.base.NanitesItem;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import com.voltaje.enjambre.caza.ModuloItem;
@@ -13,6 +14,7 @@ import net.minecraft.world.item.Rarity;
 public class EnjambreItems {
 
     public static final ItemEntry<NanitesItem> NANITES = VoltajeEnjambre.REGISTRATE.item("nanites", NanitesItem::new).register();
+    public static final ItemEntry<FeromonaItem> FEROMONA = VoltajeEnjambre.REGISTRATE.item("feromona", FeromonaItem::new).properties(p -> p.stacksTo(1)).register();
     public static final ItemEntry<SemillaItem> SEMILLA = VoltajeEnjambre.REGISTRATE.item("semilla_nanites", SemillaItem::new).properties(p -> p.stacksTo(1).rarity(Rarity.EPIC).fireResistant()).register();
 
     public static final ItemEntry<ModuloItem> MODULO = VoltajeEnjambre.REGISTRATE.item("modulo_cazador", ModuloItem::new).properties(p -> p.stacksTo(16)).register();

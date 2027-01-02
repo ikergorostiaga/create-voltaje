@@ -8,6 +8,12 @@
     "voltaje_enjambre:extractor",
     "voltaje_enjambre:manantial",
     "voltaje_enjambre:fabrica",
+    "voltaje_enjambre:estomago",
+    "voltaje_enjambre:hormiguero",
+    "voltaje_enjambre:tentaculo",
+    "voltaje_enjambre:escupidor",
+    "voltaje_enjambre:muro_vivo",
+    "voltaje_enjambre:puerta_viva",
     "voltaje_enjambre:nido"
   ]
 }

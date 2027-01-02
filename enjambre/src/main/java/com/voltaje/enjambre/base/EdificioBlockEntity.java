@@ -57,7 +57,7 @@ public abstract class EdificioBlockEntity extends SmartBlockEntity implements Bl
     protected BlockPos nido;
     /** De aquí al nido, baldosa a baldosa. */
     public long[] camino = {};
-    public boolean trabaja = false, sinEnergia = false;
+    public boolean trabaja = false, sinEnergia = false, parado = false;
     /** Solo para el dibujo: cuánto se mueve, y lo que va por la vena. */
     public float ritmo = 0, ritmoAntes = 0;
     public final List<Bulto> bultos = new ArrayList<>();
@@ -178,7 +178,7 @@ public abstract class EdificioBlockEntity extends SmartBlockEntity implements Bl
             trabaja = false;
             crecer(l);
         } else
-            trabaja = n != null && trabajar(l, n);
+            trabaja = n != null && !parado && trabajar(l, n);
         if (antes != trabaja || secoAntes != sinEnergia || ticks % 20 == 0) {
             BloqueConBE.activa(level, worldPosition, trabaja);
             sendData();
@@ -195,7 +195,7 @@ public abstract class EdificioBlockEntity extends SmartBlockEntity implements Bl
         if (dueno != null && l.getServer().getPlayerList().getPlayer(dueno) instanceof ServerPlayer p) {
             Red.efecto(l, Red.ONDA, p, worldPosition.getBottomCenter(), 2.5f, color);
             Logros.dar(p, "edificio");
-            Logros.dar(p, que().id());
+            Logros.dar(p, que() == Edificio.TENTACULO ? "planta_tentaculo" : que().id());
         }
         setChanged();
     }
@@ -212,6 +212,20 @@ public abstract class EdificioBlockEntity extends SmartBlockEntity implements Bl
         Red.nido(sp, worldPosition);
     }
 
+    /** Lo que se le puede pedir a cualquiera: que pare o que siga. */
+    public static final int PARAR = 100;
+
+    /** ¿Está ese jugador junto a él, o junto a su nido, que también sirve para mandarle? */
+    public boolean alcance(Player p) {
+        return p.distanceToSqr(worldPosition.getCenter()) < 10 * 10 || nido != null && unido() && p.distanceToSqr(nido.getCenter()) < 10 * 10;
+    }
+
+    public void parar() {
+        parado = !parado;
+        setChanged();
+        sendData();
+    }
+
     /** Un botón de su pantalla. */
     public abstract void pedir(ServerPlayer p, int que, int dato, ItemStack cosa);
 
@@ -224,8 +238,13 @@ public abstract class EdificioBlockEntity extends SmartBlockEntity implements Bl
             return Component.translatable("edificio.voltaje_enjambre.creciendo", crecido * 100 / CRECER);
         if (!unido())
             return Component.translatable("edificio.voltaje_enjambre.suelto");
+        if (parado)
+            return Component.translatable("edificio.voltaje_enjambre.parado");
         return sinEnergia ? Component.translatable("edificio.voltaje_enjambre.sin_energia") : null;
     }
+
+    /** En una línea, lo que está haciendo y a qué ritmo. Es lo que sale en el mapa de la base. */
+    public abstract Component informe();
 
     protected abstract void gafas(List<Component> t);
 
@@ -267,6 +286,7 @@ public abstract class EdificioBlockEntity extends SmartBlockEntity implements Bl
         t.putLongArray("Camino", camino);
         t.putBoolean("Trabaja", trabaja);
         t.putBoolean("Seco", sinEnergia);
+        t.putBoolean("Parado", parado);
     }
 
     @Override
@@ -287,5 +307,6 @@ public abstract class EdificioBlockEntity extends SmartBlockEntity implements Bl
         }
         trabaja = t.getBoolean("Trabaja");
         sinEnergia = t.getBoolean("Seco");
+        parado = t.getBoolean("Parado");
     }
 }

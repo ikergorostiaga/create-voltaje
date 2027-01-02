@@ -656,6 +656,112 @@ public final class Obras {
         ms.popPose();
     }
 
+    // ------------------------------------------------------------------ las puertas y los muros
+
+    private static final float[][] DELANTE = new float[4][3], MEDIO = new float[4][3], DETRAS = new float[4][3];
+
+    /** Una placa maciza con los cantos matados, girada sobre z. */
+    static void placa(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, float w, float h, float g, float canto, float gira, Tela t, int color, int luz) {
+        float s = Mth.sin(gira), c = Mth.cos(gira);
+        for (int i = 0; i < 4; i++) {
+            float a = i == 0 || i == 3 ? -1 : 1, b = i < 2 ? -1 : 1;
+            for (int j = 0; j < 3; j++) {
+                float[] q = (j == 0 ? DETRAS : j == 1 ? MEDIO : DELANTE)[i];
+                float u = a * (j == 1 ? w : w - canto), v = b * (j == 1 ? h : h - canto);
+                q[0] = x + u * c + v * s;
+                q[1] = y - u * s + v * c;
+                q[2] = z + (j - 1) * g;
+            }
+        }
+        cara(vc, p, DELANTE[0], DELANTE[1], DELANTE[2], DELANTE[3], x, y, z, t, color, luz);
+        cara(vc, p, DETRAS[1], DETRAS[0], DETRAS[3], DETRAS[2], x, y, z, t, color, luz);
+        for (int i = 0; i < 4; i++) {
+            int j = (i + 1) % 4;
+            cara(vc, p, MEDIO[i], MEDIO[j], DELANTE[j], DELANTE[i], x, y, z, Anatomia.FILO, color, luz);
+            cara(vc, p, DETRAS[i], DETRAS[j], MEDIO[j], MEDIO[i], x, y, z, Anatomia.FILO, color, luz);
+        }
+    }
+
+    /** Una puerta viva, con x hacia la derecha y el suelo en y = 0. Los bordes dicen cuántas puertas más hay a cada lado: izquierda, derecha, abajo y arriba. */
+    public static void puerta(VertexConsumer vc, PoseStack ms, int luz, Obra o, int[] bordes) {
+        PoseStack.Pose p = ms.last();
+        Anatomia.mira(p);
+        float t = o.tiempo, abre = o.avance, medio = Math.max(0.5f, (bordes[0] + bordes[1] + 1) / 2f);
+        // el canto de acero, solo por fuera
+        for (int i = 0; i < 4; i++) {
+            if (bordes[i] > 0)
+                continue;
+            float a = i == 0 ? -0.46f : 0.46f, y = i == 2 ? 0.04f : 0.96f;
+            for (int j = 0; j < 2; j++) {
+                float q = j * 0.5f - 0.25f;
+                placa(vc, p, i < 2 ? a : q, i < 2 ? q + 0.5f : y, 0, i < 2 ? 0.04f : 0.249f, i < 2 ? 0.249f : 0.04f, 0.19f, 0.012f, 0, Anatomia.CHAPA_B, metal(j + i + o.semilla, 0.95f), luz);
+            }
+        }
+        int n = 5;
+        for (int f = 0; f < n; f++)
+            for (int c = 0; c <= n; c++) {
+                boolean corrida = f % 2 == 1;
+                // en las filas corridas, la primera tapa la junta con la de al lado; la última solo hace falta en el borde
+                if (c == n && !(corrida && bordes[1] == 0))
+                    continue;
+                float u = corrida ? (float) c / n : (c + 0.5f) / n, v = (f + 0.5f) / n, ancho = 0.5f / n;
+                if (corrida && c == 0 && bordes[0] == 0) {
+                    u = 0.25f / n;
+                    ancho = 0.25f / n;
+                } else if (c == n) {
+                    u = 1 - 0.25f / n;
+                    ancho = 0.25f / n;
+                }
+                float izq = bordes[0] + u, der = bordes[1] + 1 - u, arr = bordes[3] + 1 - v, lejos = Math.min(Math.min(izq, der), arr * 1.25f);
+                // las del centro se apartan primero
+                float e = Mth.clamp(abre * 1.5f - 0.5f * (1 - Math.min(1, lejos / medio)), 0, 1);
+                e = e * e * (3 - 2 * e);
+                float x = u - 0.5f, y = v, z = 0, azar = Celulas.azar(c + f * 7 + o.semilla, 3) - 0.5f;
+                if (lejos == izq)
+                    x -= e * (izq - 0.07f);
+                else if (lejos == der)
+                    x += e * (der - 0.07f);
+                else
+                    y += e * (arr - 0.07f);
+                z += e * azar * 0.26f + Mth.sin(e * Mth.PI) * azar * 0.5f;
+                float k = Mth.lerp(e, 1, 0.34f), gira = Mth.sin(e * Mth.PI) * azar * 5, alto = (0.5f / n - 0.006f) * k, w = (ancho - 0.006f) * k;
+                float late = 0.5f + 0.5f * Mth.sin(t * 0.07f + (u + bordes[0]) * 2.4f + (v + bordes[2]) * 3.1f);
+                placa(vc, p, x, y, z, w, alto, 0.13f * k, 0.02f * k, gira, (c + f) % 3 == 0 ? Anatomia.CHAPA_B : Anatomia.CHAPA_A, metal(c + f * 5 + o.semilla, 0.82f + 0.12f * late), luz);
+                // la luz que se ve por las juntas
+                if (e < 0.6f)
+                    placa(vc, p, x, y, z, ancho * 0.97f * (1 - e), 0.485f / n * (1 - e), 0.085f, 0, gira, Anatomia.LUZ, Celulas.mezcla(o.color, 0.35f + 0.4f * late), Anatomia.BRILLO);
+                // el ojo de cada placa
+                if ((c * 3 + f * 2) % 4 == 0 && ancho > 0.06f)
+                    Celulas.caja(vc, p, x, y, z, 0.022f * k, 0.022f * k, 0.145f * k, 0, 0, Celulas.LUZ + 4, Celulas.mezcla(o.color, 0.5f + 0.5f * late), Anatomia.BRILLO, Anatomia.LIMPIO);
+            }
+        o.luz(0, 0.5f, 0, 0.9f * (1 - abre) * 0.5f, 0.1f, o.color);
+    }
+
+    /** Un trozo de muro para la pantalla del nido: dos por dos, creciendo bloque a bloque. */
+    public static void muro(VertexConsumer vc, PoseStack ms, int luz, Obra o) {
+        PoseStack.Pose p = ms.last();
+        Anatomia.mira(p);
+        int n = 4;
+        for (int b = 0; b < 4; b++) {
+            float k = Mth.clamp(o.k * 2.2f - b * 0.3f, 0, 1), bx = b % 2 - 1, by = b / 2;
+            for (int f = 0; f < n; f++)
+                for (int c = 0; c < n; c++)
+                    for (int d = 0; d < n; d++) {
+                        if (c > 0 && c < n - 1 && d > 0 && d < n - 1 && f > 0 && f < n - 1)
+                            continue;
+                        int i = b * 64 + f * 16 + c * 4 + d;
+                        float e = Mth.clamp(k * 1.8f - 0.8f * Celulas.azar(i, 5) * (0.4f + 0.6f * f / n), 0, 1), x = bx + (c + 0.5f) / n, y = by + (f + 0.5f) / n, z = (d + 0.5f) / n - 0.5f, m = 0.5f / n - 0.006f;
+                        if (e < 0.02f)
+                            continue;
+                        y = Mth.lerp(e, by * 0.6f, y);
+                        x = Mth.lerp(e, x * 1.4f, x);
+                        boolean luce = Celulas.azar(i, 7) > 0.86f;
+                        placa(vc, p, x, y, z, m * e, m * e, m * e, 0.02f * e, 0, luce ? Anatomia.LUZ : i % 3 == 0 ? Anatomia.CHAPA_B : Anatomia.CHAPA_A, luce ? Celulas.mezcla(o.color, 0.6f + 0.3f * Mth.sin(o.tiempo * 0.1f + i)) : metal(i, 0.86f), luce ? Anatomia.BRILLO : luz);
+                    }
+        }
+        o.luz(0, 1, 0, 1, 0.15f * o.k, o.color);
+    }
+
     // ------------------------------------------------------------------ las venas del manto
 
     /** Una vena medio enterrada, de una baldosa a otra, con los bultos que pasen por ella. */

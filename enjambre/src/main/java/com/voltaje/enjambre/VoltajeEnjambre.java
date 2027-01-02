@@ -36,6 +36,7 @@ public class VoltajeEnjambre {
                     .displayItems((params, sale) -> {
                         sale.accept(EnjambreItems.SEMILLA.asStack());
                         sale.accept(EnjambreItems.NANITES.asStack());
+                        sale.accept(EnjambreItems.FEROMONA.asStack());
                         sale.accept(EnjambreItems.MODULO.asStack());
                         sale.accept(EnjambreItems.NUCLEO_REINA.asStack());
                         for (var b : EnjambreBlocks.todos())

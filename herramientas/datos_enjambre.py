@@ -50,13 +50,18 @@ forma('modulo_cazador', ['HRH', 'CNC', 'HRH'], {'H': '#c:ingots/copper', 'R': '#
 for n in ('costra', 'vena'):
     receta(f'nanites_de_{n}', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I(n)], 'result': {'id': P('nanites'), 'count': 1 if n == 'costra' else 2}})
 
-EDIFICIOS = ['extractor', 'manantial', 'fabrica']
+EDIFICIOS = ['extractor', 'manantial', 'fabrica', 'estomago', 'hormiguero', 'tentaculo', 'escupidor']
+forma('feromona', [' N ', 'NAN', ' N '], {'N': 'nanites', 'A': 'minecraft:sugar'})
 # ------------------------------------------------------------ los edificios: el bloque no se ve (lo dibuja EdificioRenderer) y el objeto lo dibuja EdificioObjeto
 for n in EDIFICIOS:
     for ruta, d in ((f'blockstates/{n}', {'variants': {'': {'model': f'{MOD}:block/edificio'}}}), (f'models/item/{n}', {'parent': f'{MOD}:item/edificio'})):
         with open(os.path.join(LANG, '..', ruta + '.json'), 'w', encoding='utf-8') as f:
             json.dump(d, f, indent=2)
             f.write('\n')
+# la puerta también se dibuja aparte, pero su bloque tiene su propio estado (lo hace arte_enjambre.py)
+with open(os.path.join(LANG, '..', 'models/item/puerta_viva.json'), 'w', encoding='utf-8') as f:
+    json.dump({'parent': f'{MOD}:item/edificio'}, f, indent=2)
+    f.write('\n')
 V = lambda t, g, e: {'translation': t, 'rotation': g, 'scale': [e] * 3}
 for ruta, d in (('models/block/edificio', {'textures': {'particle': f'{MOD}:block/en_metal'}}),
                 ('models/item/edificio', {'parent': 'minecraft:builtin/entity', 'gui_light': 'front', 'textures': {'particle': f'{MOD}:block/en_metal'}, 'display': {
@@ -68,7 +73,7 @@ for ruta, d in (('models/block/edificio', {'textures': {'particle': f'{MOD}:bloc
         f.write('\n')
 
 # ------------------------------------------------------------ etiquetas y botín
-BLOQUES = ['capsula_estrellada', 'aleacion_viva', 'costra', 'vena', 'corazon_colmena', 'extractor', 'manantial', 'fabrica']
+BLOQUES = ['capsula_estrellada', 'aleacion_viva', 'costra', 'vena', 'corazon_colmena', *EDIFICIOS, 'muro_vivo', 'puerta_viva']
 SIN_BOTIN = ['nido', 'manto']   # el nido se lleva puesto lo que ha crecido, y del manto no queda nada
 etiqueta('minecraft/tags/block/mineable/pickaxe.json', *[P(b) for b in BLOQUES], P('nido'))
 etiqueta('voltaje/tags/item/no_replicable.json', *[P(x) for x in ('semilla_nanites', 'nido', 'nucleo_reina', 'corazon_colmena')])
@@ -134,6 +139,15 @@ LOGROS = [
     ('fabrica', 'edificio', 'fabrica', 'goal', ('Cuatro manos mejor que dos', 'Four Hands Are Better'), ('Planta una fábrica viva', 'Plant a living factory'), JUEGO),
     ('fabricar', 'fabrica', 'minecraft:crafting_table', 'task', ('Dicho y hecho', 'Said and Done'), ('Pide algo a la fábrica y que lo termine', 'Order something from the factory and have it finished'), JUEGO),
     ('fabricar_mucho', 'fabricar', 'create:precision_mechanism', 'challenge', ('De la piedra al mecanismo', 'From Stone to Mechanism'), ('Que la fábrica haga algo que lleve cinco pasos o más', 'Have the factory make something that takes five steps or more'), JUEGO),
+    ('estomago', 'edificio', 'estomago', 'task', ('Nada se tira', 'Nothing Goes to Waste'), ('Planta un estómago', 'Plant a stomach'), JUEGO),
+    ('digerir', 'estomago', 'minecraft:rotten_flesh', 'task', ('Buen provecho', 'Bon Appetit'), ('Que el estómago digiera algo', 'Have the stomach digest something'), JUEGO),
+    ('hormiguero', 'edificio', 'hormiguero', 'task', ('En fila india', 'Single File'), ('Planta un hormiguero', 'Plant an anthill'), JUEGO),
+    ('hormigas', 'hormiguero', 'feromona', 'goal', ('Así se trabaja', 'That Is How You Work'), ('Que tus hormigas lleven algo de un sitio a otro', 'Have your ants carry something from place to place'), JUEGO),
+    ('planta_tentaculo', 'edificio', 'tentaculo', 'task', ('No te acerques', 'Stay Back'), ('Planta un tentáculo que defienda la base', 'Plant a tentacle to defend the base'), JUEGO),
+    ('escupidor', 'planta_tentaculo', 'escupidor', 'goal', ('Escupitajo certero', 'Spitting Image'), ('Planta un escupidor', 'Plant a spitter'), JUEGO),
+    ('muro', 'nido', 'muro_vivo', 'task', ('Paredes con vida', 'Walls Alive'), ('Ten veinte trozos de muro vivo cerca del nido', 'Have twenty pieces of living wall near the nest'), JUEGO),
+    ('curar', 'muro', 'minecraft:tnt', 'goal', ('Aquí no ha pasado nada', 'Nothing Happened Here'), ('Que un muro vivo roto vuelva a crecer solo', 'Have a broken living wall grow back by itself'), JUEGO),
+    ('puerta', 'muro', 'puerta_viva', 'task', ('Ábrete, sésamo', 'Open Sesame'), ('Que una puerta viva se abra al verte llegar', 'Have a living door open when it sees you coming'), JUEGO),
     ('cazados', 'alien', 'minecraft:ender_eye', 'task', ('Nos han visto', 'They Have Seen Us'), ('Llama tanto la atención que vengan a por ti', 'Draw so much attention that they come for you'), JUEGO),
     ('cazador', 'cazados', 'modulo_cazador', 'task', ('El cazador cazado', 'The Hunter Hunted'), ('Acaba con un cazador', 'Defeat a hunter'), JUEGO),
     ('patrulla', 'cazador', 'minecraft:iron_helmet', 'goal', ('Patrulla perdida', 'Patrol Lost'), ('Acaba con una patrulla entera', 'Defeat a whole patrol'), JUEGO),
@@ -272,7 +286,13 @@ OTROS = {
 }
 
 # ------------------------------------------------------------ la base: edificios, despensa y fábrica
-_t = lambda grupo, d: OTROS.update({f'{grupo}.{MOD}.{k}': v for k, v in d.items()})
+def _t(grupo, d):
+    for k, v in d.items():
+        k = f'{grupo}.{MOD}.{k}'
+        assert k not in OTROS, k   # una clave repetida se come la de antes sin avisar
+        OTROS[k] = v
+
+
 OTROS.update({'block.extractor': ('Extractor de minerales', 'Mineral Extractor'), 'block.manantial': ('Manantial', 'Spring'), 'block.fabrica': ('Fábrica viva', 'Living Factory')})
 _t('edificio', {
     'extractor': ('Su raíz baja hasta el fondo y trae el mineral que elijas, sin dejar agujeros', 'Its root goes all the way down and brings up the mineral you choose, leaving no holes'),
@@ -304,6 +324,42 @@ _t('nido', {
     'levantados': ('Edificios: %s', 'Buildings: %s'), 'levantar': ('Hacer crecer', 'Grow it'), 'pide_nivel': ('Pide nido nivel %s', 'Needs nest level %s'), 'busca_cosa': ('Escribe para buscar', 'Type to search'), 'guardado': ('Guardado', 'Stored'),
     'guardar_todo': ('Guardar mi mochila', 'Store my backpack'), 'ajuste_refina': ('Refinar el mineral', 'Refine the ore'), 'ajuste_guarda': ('Guardar lo refinado', 'Store refined items'), 'ajuste_abierto': ('Abierta a los tubos', 'Pipes can take out'),
     'ajuste_crece': ('El manto se extiende', 'Carpet spreads'), 'nota_despensa': ('Clic: coge una pila. Clic derecho: uno.', 'Click: take a stack. Right-click: one.')})
+
+# ------------------------------------------------------------ la base, segunda parte: estómago, hormigas, defensas, muros, puertas y el mapa
+OTROS.update({'block.estomago': ('Estómago', 'Stomach'), 'block.hormiguero': ('Hormiguero', 'Anthill'), 'block.tentaculo': ('Tentáculo guardián', 'Guardian Tentacle'), 'block.escupidor': ('Escupidor', 'Spitter'),
+              'block.muro_vivo': ('Muro vivo', 'Living Wall'), 'block.puerta_viva': ('Puerta viva', 'Living Door'), 'item.feromona': ('Feromona', 'Pheromone')})
+_t('edificio', {
+    'estomago': ('Échale lo que no quieras: lo convierte en masa y energía para el nido, y en materias para ti', 'Throw in whatever you do not want: it becomes mass and power for the nest, and materials for you'),
+    'hormiguero': ('Filas de hormigas de nanites que llevan cosas entre cofres y máquinas, sin tubos', 'Rows of nanite ants that carry things between chests and machines, without pipes'),
+    'tentaculo': ('Sale del suelo y aplasta a los monstruos que se acerquen', 'Rises from the ground and crushes monsters that come close'),
+    'escupidor': ('Dispara desde lejos pegotes que hacen daño y frenan', 'Shoots blobs from afar that hurt and slow down'),
+    'muro': ('Duro como la obsidiana, y si lo rompen vuelve a crecer solo', 'As tough as obsidian, and it grows back by itself if broken'),
+    'puerta': ('Se abre solo para ti y para tus crías. Pon varias juntas y serán una puerta grande', 'Opens only for you and your spawnlings. Place several together for one big door'),
+    'parado': ('Parado por ti', 'Stopped by you'), 'parar': ('Parar', 'Stop'), 'seguir': ('Seguir', 'Resume')})
+_t('defensa', {'sin_masa': ('El nido no tiene masa', 'The nest is out of mass'), 'ataca': ('Atacando', 'Attacking'), 'vigila': ('Vigila a %s bloques', 'Guarding %s blocks'), 'nadie': ('Ningún enemigo', 'No enemies'), 'hay': ('Enemigos a tiro: %s', 'Enemies in range: %s'),
+    'alcance': ('Alcance', 'Reach'), 'bloques': ('%s bloques', '%s blocks'), 'dano': ('Daño', 'Damage'), 'cuesta': ('Cada golpe gasta', 'Each hit uses')})
+_t('estomago', {'vacio': ('Tiene hambre', 'It is hungry'), 'come': ('Digiere %s', 'Digesting %s'), 'dentro': ('Dentro', 'Inside'), 'masa': ('Masa para el nido', 'Mass for the nest'), 'energia': ('Energía para el nido', 'Power for the nest'),
+    'nota': ('Tira cosas encima o mételas con un tubo. Lo que da materias te las guarda a ti.', 'Drop things on it or pipe them in. Anything with materials gives them to you.'),
+    'traga': ('Tragar lo que caiga cerca', 'Swallow nearby items'), 'muerde': ('Morder a los monstruos', 'Bite monsters')})
+_t('hormiguero', {'sin_filas': ('Sin filas', 'No rows'), 'filas': ('Filas: %s de %s', 'Rows: %s of %s'), 'nueva': ('Nueva fila', 'New row'),
+    'nota': ('Te da una feromona: clic en el cofre de donde cogen y clic en donde lo dejan.', 'Gives you a pheromone: click the chest they take from, then where they drop it.'),
+    'vacio': ('Todavía no hay filas. Pulsa «Nueva fila» y marca dos cofres o máquinas: las hormigas buscan solas el camino.', 'No rows yet. Press "New row" and mark two chests or machines: the ants find the way by themselves.'),
+    'minuto': ('%s por minuto', '%s per minute'), 'parada': ('Parada', 'Stopped'), 'estado0': ('Andando', 'Walking'), 'estado1': ('Nada que llevar', 'Nothing to carry'), 'estado2': ('Destino lleno', 'Target full'), 'estado3': ('Camino cortado', 'Path blocked'),
+    'estado4': ('Falta un cofre', 'Chest missing'), 'girar': ('Darle la vuelta', 'Turn it around'), 'parar': ('Parar', 'Stop'), 'seguir': ('Seguir', 'Resume'), 'quitar': ('Quitar esta fila', 'Remove this row'), 'todo': ('Lleva de todo', 'Carries everything'),
+    'quitar_filtro': ('Clic derecho: que lleve de todo', 'Right-click: carry everything'), 'de': ('Coge de %s (%s, %s, %s)', 'Takes from %s (%s, %s, %s)'), 'a': ('Lo deja en %s (%s, %s, %s)', 'Drops it in %s (%s, %s, %s)'),
+    'que_llevan': ('Qué llevan', 'What they carry'), 'elige': ('Qué lleva la fila %s (clic para elegir)', 'What row %s carries (click to pick)')})
+_t('feromona', {'no_guarda': ('Ahí no se pueden guardar cosas', 'Nothing can be stored there'), 'desde': ('De aquí cogen. Ahora, clic en donde lo dejan', 'They take from here. Now click where they drop it'),
+    'sin_hormiguero': ('No hay ningún hormiguero tuyo cerca con sitio para otra fila', 'No anthill of yours nearby has room for another row'), 'llenas': ('Ese hormiguero ya no puede con más filas', 'That anthill cannot handle more rows'),
+    'mismo': ('Es el mismo sitio', 'That is the same place'), 'lejos': ('Demasiado lejos del hormiguero', 'Too far from the anthill'), 'sin_camino': ('No encuentran camino entre los dos sitios', 'They cannot find a way between the two places'),
+    'hecho': ('¡Las hormigas se ponen en marcha!', 'The ants are on the move!'), 'humano': ('Huele raro. Solo un enjambre sabe usarla', 'It smells odd. Only a swarm can use it'), 'marcado': ('Cogen de %s, %s, %s', 'They take from %s, %s, %s'),
+    'nota': ('Clic en el cofre de donde cogen y luego en donde lo dejan. Agachado y al aire, se borra', 'Click the chest they take from, then where they drop it. Sneak and click the air to clear')})
+_t('puerta', {'ajena': ('Esta puerta no es tuya', 'This door is not yours'), 'modo0': ('Se abre sola cuando llegas', 'Opens by itself when you arrive'), 'modo1': ('Siempre abierta', 'Always open'), 'modo2': ('Cerrada para todos', 'Closed to everyone')})
+_t('muro', {'lejos': ('Lejos del nido no se cura solo', 'Too far from the nest to heal')})
+_t('extractor', {'informe': ('%s, %s por minuto', '%s, %s per minute')})
+_t('manantial', {'informe': ('%s, %s cubos por minuto', '%s, %s buckets per minute'), 'lleno': ('%s: está lleno', '%s: full')})
+_t('fabrica', {'haciendo': ('Haciendo %s', 'Making %s'), 'esperando': ('Espera materiales', 'Waiting for materials')})
+_t('nido', {'hoja_mapa': ('Mapa', 'Map'), 'ajuste_puas': ('Pinchos en el manto', 'Carpet spikes'), 'mapa_hay': ('Edificios: %s · Muros: %s', 'Buildings: %s · Walls: %s'), 'mapa_lejos': ('Está lejos', 'Too far away'), 'mapa_abrir': ('Abrir', 'Open'),
+    'mapa_nota': ('Pulsa un edificio, aquí o en el mapa, para darle órdenes desde donde estés. La rueda acerca y aleja.', 'Click a building, here or on the map, to give it orders from wherever you are. The wheel zooms.')})
 
 for m, (n, q) in PIELES.items():
     OTROS[f'piel.{MOD}.{m}'] = n; OTROS[f'piel.{MOD}.{m}.que'] = tuple(x.replace('%', '%%') for x in q)

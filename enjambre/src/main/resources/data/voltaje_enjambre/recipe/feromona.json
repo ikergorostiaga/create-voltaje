@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "NAN",
+    " N "
+  ],
+  "key": {
+    "N": {
+      "item": "voltaje_enjambre:nanites"
+    },
+    "A": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "result": {
+    "id": "voltaje_enjambre:feromona",
+    "count": 1
+  }
+}

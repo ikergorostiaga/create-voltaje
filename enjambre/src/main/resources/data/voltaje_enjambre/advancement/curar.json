@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:muro",
+  "display": {
+    "icon": {
+      "id": "minecraft:tnt"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.curar.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.curar.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

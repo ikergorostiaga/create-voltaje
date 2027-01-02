@@ -342,6 +342,14 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
     }
 
     @Override
+    public Component informe() {
+        for (Encargo e : encargos)
+            if (e.estado == HACIENDO)
+                return Component.translatable("fabrica.voltaje_enjambre.haciendo", new ItemStack(e.que).getHoverName());
+        return Component.translatable(encargos.isEmpty() ? "fabrica.voltaje_enjambre.nada" : "fabrica.voltaje_enjambre.esperando");
+    }
+
+    @Override
     protected void gafas(List<Component> t) {
         if (encargos.isEmpty()) {
             t.add(Component.literal("    ").append(Component.translatable("fabrica.voltaje_enjambre.nada").withStyle(ChatFormatting.GRAY)));

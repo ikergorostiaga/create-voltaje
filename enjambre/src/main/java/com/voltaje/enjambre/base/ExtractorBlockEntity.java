@@ -182,6 +182,11 @@ public class ExtractorBlockEntity extends EdificioBlockEntity {
     }
 
     @Override
+    public Component informe() {
+        return !trabaja ? como() : Component.translatable("extractor.voltaje_enjambre.informe", mineral.texto(), 1_200 / Math.max(1, tarda()));
+    }
+
+    @Override
     protected void gafas(List<Component> t) {
         t.add(Component.literal("    ").append(Component.translatable("extractor.voltaje_enjambre.busca", mineral.texto()).withStyle(ChatFormatting.AQUA)));
         if (pega() == null)
