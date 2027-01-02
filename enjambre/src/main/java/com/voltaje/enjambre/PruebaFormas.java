@@ -191,6 +191,7 @@ final class PruebaFormas {
                 PruebaEnjambre.decir(l, true, "la prueba de las formas ha llegado al final");
                 PruebaColmena.empezar(l);
                 PruebaBase.empezar(l);
+                PruebaVida.empezar(l);
             }
             default -> {
             }

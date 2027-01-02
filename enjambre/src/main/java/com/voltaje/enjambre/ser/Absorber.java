@@ -7,6 +7,8 @@ import javax.annotation.Nullable;
 
 import com.voltaje.enjambre.EnjambreRegistro;
 import com.voltaje.enjambre.Logros;
+import com.voltaje.enjambre.base.MuroBlock;
+import com.voltaje.enjambre.base.PuertaBlock;
 import com.voltaje.enjambre.red.Red;
 import com.voltaje.item.ObjetoConEnergia;
 
@@ -134,7 +136,11 @@ public final class Absorber {
                 Alimento.Da d = Alimento.de(st);
                 if (st.is(BlockTags.LOGS))
                     troncos++;
+                // si es un trozo vivo de su base, que el nido no lo eche de menos. Y los de otro no dan nada: vuelven a crecer
+                boolean suyo = !(st.getBlock() instanceof MuroBlock || st.getBlock() instanceof PuertaBlock) || MuroBlock.quitar(l, x, p);
                 l.removeBlock(x, false);
+                if (!suyo)
+                    continue;
                 Evolucion.recibir(p, c, d, 1);
                 si.add(x);
                 que.add(Block.getId(st));

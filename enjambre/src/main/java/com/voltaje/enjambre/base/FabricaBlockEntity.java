@@ -97,7 +97,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
         return l;
     }
 
-    private void parar() {
+    private void dejarlo() {
         plan = null;
         actual = null;
         paso = vuelta = avance = salido = 0;
@@ -133,7 +133,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
             if (!x.sale && q > 1)
                 x = Plan.para(r, hay, liq, m, e.que, 1);
             if (x.sale && !x.pasos.isEmpty()) {
-                parar();
+                dejarlo();
                 plan = x;
                 actual = e;
                 e.estado = HACIENDO;
@@ -193,7 +193,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
         lleno = n.almacen.libre() < 64;
         if (encargos.isEmpty() || lleno) {
             if (plan != null)
-                parar();
+                dejarlo();
             sinEnergia = false;
             return false;
         }
@@ -211,7 +211,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
         if (avance == 0) {
             if (!coger(n, r, veces, false)) {
                 // alguien se lo ha llevado: a pensarlo otra vez
-                parar();
+                dejarlo();
                 return false;
             }
             espera = !beber(n, r, veces, false);
@@ -234,7 +234,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
             return true;
         avance = 0;
         if (!coger(n, r, veces, false) || !beber(n, r, veces, false)) {
-            parar();
+            dejarlo();
             return false;
         }
         coger(n, r, veces, true);
@@ -287,7 +287,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
         }
         if (!e.mantiene && e.hechos >= e.cuantos)
             encargos.remove(e);
-        parar();
+        dejarlo();
         setChanged();
         sendData();
     }
@@ -299,7 +299,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
             case QUITAR -> {
                 if (dato >= 0 && dato < encargos.size())
                     if (encargos.remove(dato) == actual)
-                        parar();
+                        dejarlo();
             }
             default -> {
             }
@@ -319,7 +319,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
                 if (e.cuantos == 0) {
                     encargos.remove(e);
                     if (e == actual)
-                        parar();
+                        dejarlo();
                 }
                 return true;
             }

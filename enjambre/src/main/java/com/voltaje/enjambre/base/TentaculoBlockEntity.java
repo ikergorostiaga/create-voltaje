@@ -29,7 +29,7 @@ public class TentaculoBlockEntity extends DefensaBlockEntity {
     }
 
     @Override
-    protected int pega() {
+    protected int daEn() {
         return 14;
     }
 

@@ -43,7 +43,7 @@ public class EscupidorBlockEntity extends DefensaBlockEntity {
     }
 
     @Override
-    protected int pega() {
+    protected int daEn() {
         return 10;
     }
 

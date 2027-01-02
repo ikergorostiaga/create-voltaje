@@ -84,7 +84,7 @@ public class MuroBlock extends Block {
     }
 
     /** Si lo quita su dueño, el nido se olvida de él. Si es otro, no se lleva nada. */
-    static boolean quitar(Level l, BlockPos q, Player p) {
+    public static boolean quitar(Level l, BlockPos q, Player p) {
         NidoBlockEntity n = NidoBlockEntity.recuerda(l, q);
         if (n == null)
             return true;

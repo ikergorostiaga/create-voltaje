@@ -667,6 +667,11 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             cosas.add(almacen.que(i));
             cuantas.add(almacen.cuanto(i));
         }
+        Red.base(p, worldPosition, resumen(), cosas, cuantas);
+    }
+
+    /** Lo que tiene alrededor: su manto, sus edificios, dónde está cada uno y cuántos muros cuida. */
+    public CompoundTag resumen() {
         CompoundTag t = new CompoundTag();
         t.putInt("Cabe", almacen.cabe());
         t.putInt("Baldosas", colonia.baldosas());
@@ -674,7 +679,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         t.putIntArray("Edificios", colonia.edificios.stream().mapToInt(x -> x.que().ordinal()).toArray());
         t.putLongArray("Sitios", colonia.edificios.stream().mapToLong(x -> x.getBlockPos().asLong()).toArray());
         t.putInt("Muros", muros.size());
-        Red.base(p, worldPosition, t, cosas, cuantas);
+        return t;
     }
 
     /** Dónde vuelve a nacer su dueño: el primer sitio libre de alrededor. */

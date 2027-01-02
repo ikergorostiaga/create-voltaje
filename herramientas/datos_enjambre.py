@@ -333,7 +333,7 @@ _t('edificio', {
     'hormiguero': ('Filas de hormigas de nanites que llevan cosas entre cofres y máquinas, sin tubos', 'Rows of nanite ants that carry things between chests and machines, without pipes'),
     'tentaculo': ('Sale del suelo y aplasta a los monstruos que se acerquen', 'Rises from the ground and crushes monsters that come close'),
     'escupidor': ('Dispara desde lejos pegotes que hacen daño y frenan', 'Shoots blobs from afar that hurt and slow down'),
-    'muro': ('Duro como la obsidiana, y si lo rompen vuelve a crecer solo', 'As tough as obsidian, and it grows back by itself if broken'),
+    'muro': ('Aguanta mucho, y si lo rompen vuelve a crecer solo', 'Very tough, and it grows back by itself if broken'),
     'puerta': ('Se abre solo para ti y para tus crías. Pon varias juntas y serán una puerta grande', 'Opens only for you and your spawnlings. Place several together for one big door'),
     'parado': ('Parado por ti', 'Stopped by you'), 'parar': ('Parar', 'Stop'), 'seguir': ('Seguir', 'Resume')})
 _t('defensa', {'sin_masa': ('El nido no tiene masa', 'The nest is out of mass'), 'ataca': ('Atacando', 'Attacking'), 'vigila': ('Vigila a %s bloques', 'Guarding %s blocks'), 'nadie': ('Ningún enemigo', 'No enemies'), 'hay': ('Enemigos a tiro: %s', 'Enemies in range: %s'),

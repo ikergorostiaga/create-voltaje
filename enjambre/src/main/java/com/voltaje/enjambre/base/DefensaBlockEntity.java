@@ -48,7 +48,7 @@ public abstract class DefensaBlockEntity extends EdificioBlockEntity {
     /** Lo que dura un ataque, el tick en el que pega y lo que espera hasta el siguiente. */
     public abstract int dura();
 
-    protected abstract int pega();
+    protected abstract int daEn();
 
     protected abstract int espera();
 
@@ -88,7 +88,7 @@ public abstract class DefensaBlockEntity extends EdificioBlockEntity {
     protected boolean trabajar(ServerLevel l, NidoBlockEntity n) {
         if (ataque >= 0) {
             ataque++;
-            if (ataque == pega() && l.getEntity(blanco) instanceof LivingEntity v && v.isAlive() && v.distanceToSqr(worldPosition.getCenter()) < (alcance() + 3) * (alcance() + 3))
+            if (ataque == daEn() && l.getEntity(blanco) instanceof LivingEntity v && v.isAlive() && v.distanceToSqr(worldPosition.getCenter()) < (alcance() + 3) * (alcance() + 3))
                 golpear(l, v);
             if (ataque < dura())
                 return true;
