@@ -29,7 +29,7 @@ public class ReplicaRenderer extends LivingEntityRenderer<ReplicaEntity, PlayerM
         Forma f = c.forma(e.level());
         float k = Mth.lerp(pt, c.charcoAntes, c.charco);
         if (k > 0.02f)
-            JugadorCliente.charco(e, c, ms, b, luz, pt, k);
+            JugadorCliente.charco(e, c, ms, b, luz, pt, k, false);
         if (c.nucleo > 0)
             CuerpoDibujo.nucleo(ms, b, luz, CuerpoDibujo.Vista.de(c, e, pt), (e.tickCount + pt) * 0.04f, 0);
         else if (k < 0.98f && (f == null || !Disfraz.dibujar(e, c, f, ms, b, luz, pt))) {
