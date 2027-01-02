@@ -642,10 +642,12 @@ public class NidoScreen extends PantallaEnjambre {
         var r = minecraft.getBlockEntityRenderDispatcher().getRenderer(n);
         if (r == null)
             return;
-        float talla = (n.nivel == 1 ? 27 : n.nivel == 2 ? 19 : n.nivel == 3 ? 18 : n.nivel == 4 ? 13.5f : 11) * (h < 150 ? 0.86f : 1), pt = minecraft.getTimer().getGameTimeDeltaPartialTick(false);
+        // con el botón de echar a andar debajo, todo un poco más arriba
+        int pie = h < 150 && n.nivel >= com.voltaje.enjambre.nido.AndanteEntity.NIVEL ? 19 : 0;
+        float talla = (pie > 0 ? 0.84f : 1) * (n.nivel == 1 ? 27 : n.nivel == 2 ? 19 : n.nivel == 3 ? 18 : n.nivel == 4 ? 13.5f : 11) * (h < 150 ? 0.86f : 1), pt = minecraft.getTimer().getGameTimeDeltaPartialTick(false);
         g.enableScissor(x + 1, y + 1, x + w - 1, y + h - 1);
         g.pose().pushPose();
-        g.pose().translate(x + w / 2f, y + h - (n.nivel >= 3 ? 30 : 50), 120);
+        g.pose().translate(x + w / 2f, y + h - pie - (n.nivel >= 3 ? 30 : 50), 120);
         g.pose().scale(talla, talla, -talla);
         g.pose().mulPose(new Quaternionf().rotateZ(Mth.PI).rotateX(-0.38f).rotateY((ticks + pt) * 0.012f));
         g.pose().translate(-0.5, 0, -0.5);
@@ -657,6 +659,6 @@ public class NidoScreen extends PantallaEnjambre {
         Lighting.setupFor3DItems();
         List<FormattedCharSequence> l = font.split(Component.translatable("nido.voltaje_enjambre.radio", n.radio()), w - 8);
         for (int i = 0; i < l.size(); i++)
-            g.drawCenteredString(font, l.get(i), x + w / 2, y + h - 3 - (l.size() - i) * 9, 0xFF8FA0AE);
+            g.drawCenteredString(font, l.get(i), x + w / 2, y + h - pie - 3 - (l.size() - i) * 9, 0xFF8FA0AE);
     }
 }

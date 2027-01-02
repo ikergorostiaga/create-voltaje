@@ -62,12 +62,12 @@ public class CorazonRenderer extends SafeBlockEntityRenderer<CorazonBlockEntity>
                     s *= 1 - 0.5f * sale;
                 }
                 boolean luce = i % 4 == 0;
-                Celulas.caja(vc, p, ax * g, y + ay * g, az * g, s / 2, s / 2, s / 2, a * 0.3f, 0.2f * v, (luce ? Celulas.LUZ : Celulas.METAL) + i % (luce ? 4 : 8), luce ? fuego : Celulas.mezcla(late ? 0xC8908A : 0x807878, 0.7f + 0.3f * Celulas.azar(i, 4)), luce && late ? LightTexture.FULL_BRIGHT : l, OverlayTexture.NO_OVERLAY);
+                Celulas.caja(vc, p, ax * g, y + ay * g, az * g, s / 2, s / 2, s / 2, a * 0.3f, 0.2f * v, (luce ? Celulas.LUZ : Celulas.METAL) + i % (luce ? 4 : 8), luce ? fuego : Celulas.mezcla(nuestro ? 0xA8B8C4 : late ? 0xC8908A : 0x807878, 0.7f + 0.3f * Celulas.azar(i, 4)), luce && late ? LightTexture.FULL_BRIGHT : l, OverlayTexture.NO_OVERLAY);
             }
             // las arterias que lo sujetan
             for (int i = 0; i < 3; i++) {
                 float a = i * 2.1f + 0.4f;
-                Celulas.palo(vc, p, Mth.cos(a) * 0.2f, y + 0.6f, Mth.sin(a) * 0.2f, Mth.cos(a) * 0.75f, y + 1.05f - 0.3f * sale, Mth.sin(a) * 0.75f, 0.16f, 0.16f, Celulas.METAL + i, Celulas.mezcla(0xC8908A, vivo), l, OverlayTexture.NO_OVERLAY);
+                Celulas.palo(vc, p, Mth.cos(a) * 0.2f, y + 0.6f, Mth.sin(a) * 0.2f, Mth.cos(a) * 0.75f, y + 1.05f - 0.3f * sale, Mth.sin(a) * 0.75f, 0.16f, 0.16f, Celulas.METAL + i, Celulas.mezcla(nuestro ? 0xA8B8C4 : 0xC8908A, vivo), l, OverlayTexture.NO_OVERLAY);
             }
         }
         if (late) {

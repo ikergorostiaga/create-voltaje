@@ -569,12 +569,12 @@ def nido():
 
 
 def corazon():
-    for n, viva in (('corazon_colmena', True), ('corazon_muerto', False)):
-        L = brilla('#luz_roja') if viva else '#sangre'
-        E = oct_y(sv, 8, 0, 3.4, '#costra') + oct_y(sv, 6.8, 3.4, 8, '#sangre') + oct_y(sv, 7.2, 8, 9.4, '#costra') + oct_y(sv, 5.4, 9.4, 12.6, '#sangre') + oct_y(sv, 6.95, 5, 6, L) + oct_y(sv, 4, 12.6, 13.2, L)
-        garras(E, '#costra', L, r0=8, alto=14)
-        modelo(n, E, particula='costra')
-    estado('corazon_colmena', {'variants': {'late=true': B('corazon_colmena'), 'late=false': B('corazon_muerto')}}); objeto('corazon_colmena', {'parent': N + 'corazon_colmena'})
+    # el de ellas, el que se ha quedado apagado y el que ya es nuestro
+    for n, costra, sangre, L in (('corazon_colmena', '#costra', '#sangre', brilla('#luz_roja')), ('corazon_muerto', '#costra', '#sangre', '#sangre'), ('corazon_nuestro', '#graf', '#metal', brilla('#luz'))):
+        E = oct_y(sv, 8, 0, 3.4, costra) + oct_y(sv, 6.8, 3.4, 8, sangre) + oct_y(sv, 7.2, 8, 9.4, costra) + oct_y(sv, 5.4, 9.4, 12.6, sangre) + oct_y(sv, 6.95, 5, 6, L) + oct_y(sv, 4, 12.6, 13.2, L)
+        garras(E, costra, L, r0=8, alto=14)
+        modelo(n, E, particula=costra[1:])
+    estado('corazon_colmena', {'variants': {'late=true,nuestro=false': B('corazon_colmena'), 'late=false,nuestro=false': B('corazon_muerto'), 'nuestro=true': B('corazon_nuestro')}}); objeto('corazon_colmena', {'parent': N + 'corazon_colmena'})
 
 
 def nucleo_reina():

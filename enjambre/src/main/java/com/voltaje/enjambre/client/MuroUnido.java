@@ -34,10 +34,12 @@ public final class MuroUnido extends ConnectedTextureBehaviour.Base {
     @Nullable
     @Override
     public CTSpriteShiftEntry getShift(BlockState st, Direction d, @Nullable TextureAtlasSprite s) {
-        if (s != null)
-            for (CTSpriteShiftEntry e : new CTSpriteShiftEntry[] { PIEL, LUZ, MEMBRANA, MEMBRANA_LUZ })
-                if (s == e.getOriginal())
-                    return e;
+        // sin textura, Create pregunta de qué tipo es la unión: todas son iguales
+        if (s == null)
+            return PIEL;
+        for (CTSpriteShiftEntry e : new CTSpriteShiftEntry[] { PIEL, LUZ, MEMBRANA, MEMBRANA_LUZ })
+            if (s == e.getOriginal())
+                return e;
         return null;
     }
 

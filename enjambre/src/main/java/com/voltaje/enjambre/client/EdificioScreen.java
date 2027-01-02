@@ -247,17 +247,17 @@ public class EdificioScreen extends PantallaEnjambre {
             g.fillGradient(x + 1, fy + 1, x + w - 1, fy + 31, 0xFF18222C, OSCURO);
             float pt = minecraft.getTimer().getGameTimeDeltaPartialTick(false), tt = ticks + pt;
             maqueta(g, x + 2, fy + 2, 34, 28, 21, 8, 0.7f + tt * 0.012f, ms -> Corte.hija(g.bufferSource().getBuffer(Celulas.tipo()), ms, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, tt, tt * 0.06f, s ? 1 : 0, e.color, casta, s ? 1 : 0));
-            g.drawString(font, t("trono:casta" + i), x + 40, fy + 4, 0xFFFFFFFF, false);
+            g.drawString(font, t("trono:casta" + i), x + 40, fy + 3, 0xFFFFFFFF, false);
             String l = t("trono:hace" + i);
-            Trazo.texto(g, font, l, x + 40, fy + 14, 0.75f, GRIS, false);
+            Trazo.texto(g, font, l, x + 40, fy + 23, 0.75f, GRIS, false);
             // las que hay y las que se le piden
             for (int k = 0; k < Math.max(e.quiere[i], e.hay[i]) && k < 13; k++)
-                Trazo.hexagono(g, x + 43 + k * 7, fy + 26, 2.8f, k < e.hay[i] ? luz : k == e.hay[i] && pone ? Celulas.mezcla(e.color, 0.4f + 0.3f * Mth.sin(ticks * 0.3f)) : 0xFF33404C);
+                Trazo.hexagono(g, x + 43 + k * 7, fy + 17, 2.8f, k < e.hay[i] ? luz : k == e.hay[i] && pone ? Celulas.mezcla(e.color, 0.4f + 0.3f * Mth.sin(ticks * 0.3f)) : 0xFF33404C);
             String n = "" + e.quiere[i];
-            g.drawCenteredString(font, n, x + w - 24, fy + 18, 0xFFFFFFFF);
-            if (chico(g, x + w - 44, fy + 15, "−", e.quiere[i] > 0, luz))
+            g.drawCenteredString(font, n, x + w - 24, fy + 6, 0xFFFFFFFF);
+            if (chico(g, x + w - 45, fy + 3, "−", e.quiere[i] > 0, luz))
                 pedir(com.voltaje.enjambre.base.TronoBlockEntity.QUIERE, i * 2);
-            if (chico(g, x + w - 17, fy + 15, "+", e.pedidas() < tope, luz))
+            if (chico(g, x + w - 17, fy + 3, "+", e.pedidas() < tope, luz))
                 pedir(com.voltaje.enjambre.base.TronoBlockEntity.QUIERE, i * 2 + 1);
         }
         int yy = y + 117;

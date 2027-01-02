@@ -171,8 +171,10 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
     @Override
     public void invalidate() {
         super.invalidate();
-        if (level != null)
-            VIVOS.getOrDefault(level, Set.of()).remove(this);
+        // (en el juego de cada uno no se apunta ninguno: ahí no hay lista de la que quitarlo)
+        Set<NidoBlockEntity> s = level == null ? null : VIVOS.get(level);
+        if (s != null)
+            s.remove(this);
         guerra.cerrar();
     }
 

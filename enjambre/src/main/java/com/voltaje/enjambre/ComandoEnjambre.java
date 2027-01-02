@@ -51,6 +51,12 @@ public final class ComandoEnjambre {
         return EntityArgument.getPlayer(c, "quien");
     }
 
+    /** El nido de ese jugador, aunque lo haya puesto otra orden y él no lo sepa. */
+    private static com.voltaje.enjambre.nido.NidoBlockEntity suyo(ServerPlayer p) {
+        var n = com.voltaje.enjambre.nido.NidoBlockEntity.suyo(p, Cuerpo.de(p));
+        return n != null ? n : com.voltaje.enjambre.nido.NidoBlockEntity.cerca(p.level(), p.blockPosition(), p, 64);
+    }
+
     private static int listo(ServerPlayer p, Cuerpo c) {
         c.avisar();
         return 1;
@@ -154,10 +160,11 @@ public final class ComandoEnjambre {
         })));
         // la guerra, sin esperar: que vengan ya, que planten un brote o quedarse con una colmena sin reina
         raiz.then(Commands.literal("guerra").then(Commands.argument("quien", EntityArgument.player()).then(Commands.literal("ataque").executes(c -> {
-            var n = com.voltaje.enjambre.nido.NidoBlockEntity.suyo(quien(c), Cuerpo.de(quien(c)));
-            return n == null ? 0 : n.guerra.empezar(quien(c).serverLevel(), quien(c));
+            // por el lado al que mira
+            var n = suyo(quien(c));
+            return n == null ? 0 : n.guerra.empezar(quien(c).serverLevel(), quien(c), Math.toRadians(quien(c).getYRot() + 90));
         })).then(Commands.literal("brote").executes(c -> {
-            var n = com.voltaje.enjambre.nido.NidoBlockEntity.suyo(quien(c), Cuerpo.de(quien(c)));
+            var n = suyo(quien(c));
             BlockPos q = n == null ? null : n.guerra.sembrar(quien(c).serverLevel(), quien(c));
             if (q == null)
                 return 0;
@@ -170,7 +177,7 @@ public final class ComandoEnjambre {
             String que = StringArgumentType.getString(c, "que");
             if (que.equals("plantar"))
                 return p.getVehicle() instanceof com.voltaje.enjambre.nido.AndanteEntity a && a.plantar(p) ? 1 : 0;
-            var n = com.voltaje.enjambre.nido.NidoBlockEntity.cerca(p.level(), p.blockPosition(), p, 64);
+            var n = suyo(p);
             if (n == null)
                 return 0;
             if (que.equals("andar"))

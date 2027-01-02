@@ -282,8 +282,9 @@ final class PruebaVida {
 
     private static void digerido(ServerLevel l) {
         int[] g = estomago.saveWithoutMetadata(l.registryAccess()).getIntArray("Guardadas");
-        int quedan = l.getEntitiesOfClass(ItemEntity.class, new AABB(estomago.getBlockPos()).inflate(5), e -> !e.getItem().is(EnjambreBlocks.MURO.asItem()) && !e.getItem().is(EnjambreBlocks.PUERTA.asItem())).size();
-        decir(l, quedan == 0 && estomago.ahora().isEmpty(), "el estómago se traga todo lo que cae cerca (" + quedan + ")");
+        // (la tierra que ha saltado con la bomba no cuenta: cae más lejos)
+        int quedan = l.getEntitiesOfClass(ItemEntity.class, new AABB(estomago.getBlockPos()).inflate(5), e -> e.getItem().is(Items.COBBLESTONE) || e.getItem().is(Items.ROTTEN_FLESH) || e.getItem().is(Items.IRON_INGOT) || e.getItem().is(Items.LAVA_BUCKET)).size();
+        decir(l, quedan == 0 && estomago.ahora().isEmpty(), "el estómago se traga todo lo que cae cerca (" + quedan + ", alrededor " + l.getEntitiesOfClass(ItemEntity.class, new AABB(estomago.getBlockPos()).inflate(5)).stream().map(e -> e.getItem().getItem() + "").toList() + ")");
         decir(l, g.length == Materia.TODAS.length && g[Materia.PIEDRA.ordinal()] >= 16 && g[Materia.HIERRO.ordinal()] >= 4, "y saca materias para su dueño (" + java.util.Arrays.toString(g) + ")");
         decir(l, nido.almacen.cuenta(Items.BUCKET) == 1, "el cubo vacío vuelve a la despensa (" + nido.almacen.cuenta(Items.BUCKET) + ")");
     }

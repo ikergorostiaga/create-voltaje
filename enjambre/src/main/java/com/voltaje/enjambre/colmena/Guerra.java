@@ -125,9 +125,13 @@ public final class Guerra {
 
     /** Sale la tropa: de los brotes que haya y del lado por donde queda su colmena. Dice cuántos vienen. */
     public int empezar(ServerLevel l, ServerPlayer p) {
+        return empezar(l, p, hacia(p, l.random));
+    }
+
+    /** Y por ese lado, en radianes. */
+    public int empezar(ServerLevel l, ServerPlayer p, double a) {
         RandomSource r = l.random;
         BlockPos o = nido.getBlockPos();
-        double a = hacia(p, r);
         List<BlockPos> de = new ArrayList<>();
         for (BlockPos q : brotes)
             if (l.isLoaded(q))

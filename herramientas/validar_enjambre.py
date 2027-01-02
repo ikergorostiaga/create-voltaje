@@ -92,7 +92,7 @@ def modelo(ref, donde):
 
 
 ESTADOS = {n: 1 for n in bloques} | {"muro_vivo": 4, "membrana_viva": 4}
-ESTADOS['corazon_colmena'] = 2
+ESTADOS['corazon_colmena'] = 3
 # el nido suelta lo suyo con lo que lleva dentro, el manto nada
 SIN_BOTIN = {'nido', 'manto', 'manto_rival', 'corazon_colmena'}
 for n in sorted(bloques):

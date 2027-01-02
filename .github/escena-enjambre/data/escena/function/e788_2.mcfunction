@@ -1,2 +1,2 @@
-execute as @a run voltaje_enjambre guerra @s ataque
-say P788b
+tp @a 84 -53 24 160 26
+say P788c
