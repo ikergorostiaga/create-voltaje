@@ -42,9 +42,11 @@ public class AndanteRenderer extends EntityRenderer<AndanteEntity> {
         Player p = Minecraft.getInstance().player;
         if (p == null)
             return;
-        boolean encima = p.getVehicle() == b;
-        l.playLocalSound(v.x, v.y, v.z, EnjambreRegistro.SON_MARTILLO.get(), SoundSource.NEUTRAL, fuerte ? 1 : 0.35f, (fuerte ? 0.6f : 0.75f) + l.random.nextFloat() * 0.15f, false);
-        Temblor.sumar(v, (fuerte ? 2.6f : 0.7f) * (encima ? 0.35f : 1), fuerte ? 14 : 7, fuerte ? 30 : 16);
+        boolean encima = p.getVehicle() == b, ayuda = !(l instanceof net.minecraft.client.multiplayer.ClientLevel);
+        if (!ayuda)
+            l.playLocalSound(v.x, v.y, v.z, EnjambreRegistro.SON_MARTILLO.get(), SoundSource.NEUTRAL, fuerte ? 1 : 0.35f, (fuerte ? 0.6f : 0.75f) + l.random.nextFloat() * 0.15f, false);
+        if (!ayuda)
+            Temblor.sumar(v, (fuerte ? 2.6f : 0.7f) * (encima ? 0.35f : 1), fuerte ? 14 : 7, fuerte ? 30 : 16);
         BlockPos q = BlockPos.containing(v.x, v.y - 0.2, v.z);
         BlockState st = l.getBlockState(q);
         if (st.isAir())

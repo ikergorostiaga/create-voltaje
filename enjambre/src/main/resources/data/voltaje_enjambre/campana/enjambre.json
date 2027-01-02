@@ -1063,7 +1063,7 @@
   {
    "id": "andante",
    "titulo": "La casa a cuestas",
-   "texto": "Pide nido de nivel 4 y está en su pestaña Base. WASD para andar y clic para dar un pisotón. Agachado y clic derecho, se planta. Los edificios vienen contigo con todo lo que llevan dentro.",
+   "texto": "Pide nido de nivel 4 y está en su pestaña Nido. WASD para andar y clic para dar un pisotón. Agachado y clic derecho, se planta. Los edificios vienen contigo con todo lo que llevan dentro.",
    "icono": "minecraft:saddle",
    "x": 6,
    "y": 6,
@@ -1162,7 +1162,7 @@
   {
    "id": "guerra",
    "titulo": "Primera oleada",
-   "texto": "La otra colmena no se queda quieta: ataca tu nido cada cierto tiempo y planta brotes cerca. En la pestaña Base pone cuándo viene el próximo ataque.",
+   "texto": "La otra colmena no se queda quieta: ataca tu nido cada cierto tiempo y planta brotes cerca. En la pestaña Nido pone cuándo viene el próximo ataque.",
    "icono": "minecraft:iron_sword",
    "x": 9,
    "y": 6,

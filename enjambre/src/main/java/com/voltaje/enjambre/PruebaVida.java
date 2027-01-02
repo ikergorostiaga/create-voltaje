@@ -282,7 +282,7 @@ final class PruebaVida {
 
     private static void digerido(ServerLevel l) {
         int[] g = estomago.saveWithoutMetadata(l.registryAccess()).getIntArray("Guardadas");
-        int quedan = l.getEntitiesOfClass(ItemEntity.class, new AABB(estomago.getBlockPos()).inflate(5)).size();
+        int quedan = l.getEntitiesOfClass(ItemEntity.class, new AABB(estomago.getBlockPos()).inflate(5), e -> !e.getItem().is(EnjambreBlocks.MURO.asItem()) && !e.getItem().is(EnjambreBlocks.PUERTA.asItem())).size();
         decir(l, quedan == 0 && estomago.ahora().isEmpty(), "el estómago se traga todo lo que cae cerca (" + quedan + ")");
         decir(l, g.length == Materia.TODAS.length && g[Materia.PIEDRA.ordinal()] >= 16 && g[Materia.HIERRO.ordinal()] >= 4, "y saca materias para su dueño (" + java.util.Arrays.toString(g) + ")");
         decir(l, nido.almacen.cuenta(Items.BUCKET) == 1, "el cubo vacío vuelve a la despensa (" + nido.almacen.cuenta(Items.BUCKET) + ")");

@@ -148,4 +148,31 @@ esc(784, 0, [*ALIEN, DIA, *BASE, *EDI(200), *VIDA, 'clear @a', HAB('todas', 9), 
     (40, f'tp @a 74.5 {Y} 23.4 0 20', CARGA, *COMIDA, DI('784b')), (46, *CARGAS), (50, f'tp @a 82.5 {Y} 23.4 0 20', CARGA, DI('784c')), (62, f'tp @a 74.5 {Y} 16.4 0 20', MALO(78.5, 16.5, 100), CARGA, DI('784d')), (72, f'tp @a 77.5 {Y} 16 180 0', CARGA, DI('784e'))), 7, 80)
 # sus dos ayudas
 esc(785, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'hormiguero', H + 'muro_vivo')], [], 3, 150)
+# --- la tercera parte: el trono y sus hijas, los dos últimos niveles del nido y sus pantallas
+NIDO5 = lambda n, masa=1200, mas='': [caja(64, Y, 10, 92, Y + 14, 46, 'air'), caja(64, Y + 15, 10, 92, Y + 20, 46, 'air'), caja(70, Y, 24, 86, Y, 40, H + 'manto'), caja(73, Y, 21, 83, Y, 43, H + 'manto'),
+    f'setblock 78 {Y} 32 {H}nido{{Nivel:{n},Masa:{masa}f,Energia:400000,Color:3991807,Ajustes:15{mas},Despensa:[{DESP}]}}', f'data modify block 78 {Y} 32 Dueno set from entity @p UUID']
+LLENO = f'data merge block 78 {Y} 32 {{Energia:400000,Masa:1500f}}'
+BAS = lambda q: O(f'base @s {q}')
+TRON = f'setblock 72 {Y} 28 {H}trono{{Crecido:200,Quiere:[I;2,2,2]}}'
+NADIE = ['kill @e[type=voltaje_enjambre:hija]', 'kill @e[type=voltaje_enjambre:rival]', 'kill @e[type=voltaje_enjambre:cria]', 'kill @e[type=voltaje_enjambre:base_andante]']
+esc(786, 0, [*ALIEN, DIA, *NADIE, *NIDO5(4), TRON, HAB('todas', 9), MAT('todas', 900), MASA(300), *[f'setblock {x} {Y - 3} {z} {b}' for x, z, b in ((70, 26, 'iron_ore'), (71, 26, 'gold_ore'), (72, 25, 'diamond_ore'), (73, 26, 'copper_ore'), (74, 27, 'iron_ore'))], N('spectator'), f'tp @a 72.5 {Y + 1.6} 22.4 0 4'],
+    pasos(786, (1, LLENO), (22, LLENO, f'tp @a 69 {Y + 2} 24 -40 16', DI('786b')), (38, LLENO, f'tp @a 76 {Y + 1.2} 24.5 30 12', DI('786b2')), (46, N('survival'), f'tp @a 72.5 {Y} 25.2 0 14', LLENO, DI('786c')), (56, N('spectator'), f'tp @a 78.5 {Y + 3} 22.5 0 8', LLENO, DI('786d')),
+        (62, f'data merge block 78 {Y} 32 {{Nivel:5,Masa:2900f}}', DI('786e')), (70, N('survival'), f'tp @a 78.5 {Y} 28.4 0 14', DI('786f')), (100, f'data merge block 78 {Y} 32 {{Nivel:5,Masa:2900f}}')), 6, 108)
+# la muralla y la colmena gigante: por fuera, por dentro y de noche; y las constructoras trabajando
+esc(787, 0, [*ALIEN, DIA, *NADIE, *NIDO5(5, 2900), TRON, HAB('todas', 9), MAT('todas', 900), MASA(300), f'tp @a 78.5 {Y} 28 0 4'], pasos(787, (1, BAS('muralla'), N('spectator'), f'tp @a 78.5 {Y + 12} 4 0 32', DI('787a')), (8, f'tp @a 78.5 {Y + 2} 10 0 6', DI('787b')),
+    (13, BAS('muralla'), BAS('cupula'), f'tp @a 62 {Y + 9} 12 -40 12', DI('787c')), (20, f'tp @a 78.5 {Y + 2} 13.5 0 -4', DI('787d')), (26, f'tp @a 78.5 {Y + 1.6} 22.6 0 -8', DI('787e')), (32, f'tp @a 86.5 {Y + 8.2} 32.5 90 20', DI('787f')), (38, f'tp @a 76 {Y + 4} 40 200 -14', DI('787g')),
+    (44, NOCHE, f'tp @a 78.5 {Y + 2} 22 0 -6', DI('787h')), (50, f'tp @a 60 {Y + 10} 12 -42 12', DI('787i')), (56, DIA, BAS('cupula'), N('survival'), f'tp @a 78.5 {Y} 28 0 4', O(f'materia @s todas 900')), (58, LLENO, f'data merge block 78 {Y} 32 {{Masa:2900f}}', DI('787j'))), 6, 84)
+# la guerra: el ataque con brutas, el brote y la colmena conquistada
+DEFI = [f'setblock 74 {Y} 24 {H}tentaculo{{Crecido:200}}', f'setblock 82 {Y} 24 {H}escupidor{{Crecido:200}}']
+esc(788, 0, [*ALIEN, TARDE, *NADIE, *NIDO5(4, 1500, ',Guerra:{Van:5,Falta:900}'), TRON, *DEFI, HAB('todas', 9), MASA(400), f'tp @a 78.5 {Y} 26 180 4'], pasos(788, (1, BAS('muralla'), LLENO), (14, f'tp @a 78.5 {Y} 27 180 2', LLENO), (17, O('guerra @s ataque'), DI('788b')), (26, N('spectator'), f'tp @a 78.5 {Y + 8} 24 180 24', DI('788c')),
+    (38, f'tp @a 74 {Y + 2} 22 -140 8', LLENO, DI('788d')), (48, 'kill @e[type=voltaje_enjambre:rival]', DIA, N('creative'), f'fill 40 {Y} 8 56 {Y + 6} 24 air', f'setblock 48 {Y} 14 {H}brote_rival{{Edad:900}}', f'tp @a 48.5 {Y} 9.4 0 12', DI('788e')), (76, f'tp @a 48.5 {Y + 1} 7.5 0 20', DI('788f')), (82, 'kill @e[type=voltaje_enjambre:rival]')), 6, 88)
+esc(789, 0, [N('spectator'), DIA, *NADIE, SER('alien ya'), f'voltaje_enjambre colmena 86 {Y} -26', f'tp @a 86.5 {Y + 15} 0.5 180 32'], pasos(789, (4, O(f'conquista @s 86 {Y} -26'), DI('789b')), (14, f'tp @a 86.5 {Y + 2} -8 180 2', DI('789c')), (18, f'tp @a 80.5 {Y + 3} -19 220 2', DI('789d')), (22, NOCHE, DI('789e'))), 7, 28)
+# la base andante: se levanta, anda, pisa, se echa y se planta
+esc(790, 0, [*ALIEN, DIA, *NADIE, *NIDO5(5, 2600), f'setblock 72 {Y} 32 {H}extractor{{Crecido:200}}', f'setblock 84 {Y} 32 {H}escupidor{{Crecido:200}}', f'setblock 78 {Y} 26 {H}fabrica{{Crecido:200}}', f'setblock 78 {Y} 38 {H}hormiguero{{Crecido:200}}', HAB('todas', 9), MASA(400), f'tp @a 78.5 {Y} 28.6 180 4'],
+    pasos(790, (3, BAS('andar'), DI('790a')), (24, *[f'summon husk {x} {Y} {z} {{Tags:["bicho"],NoAI:1b}}' for x, z in ((77, 2), (79.5, 1), (78.5, 4), (81, 2.5))], DI('790b')), (48, 'ride @a[limit=1] dismount', N('spectator'), DI('790c'))), 7, 84)
+esc(791, 0, [*ALIEN, DIA, *NADIE, *NIDO5(5, 2600), f'setblock 72 {Y} 32 {H}extractor{{Crecido:200}}', f'setblock 84 {Y} 32 {H}escupidor{{Crecido:200}}', f'setblock 78 {Y} 26 {H}trono{{Crecido:200}}', HAB('todas', 9), MASA(400), f'tp @a 78.5 {Y} 28.6 180 10'],
+    pasos(791, (2, BAS('andar')), (14, DI('791b')), (22, BAS('plantar'), N('spectator'), f'tp @a 78.5 {Y + 8} 14 0 28', DI('791c'))), 7, 34)
+# sus cuatro ayudas
+esc(792, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'trono', H + 'membrana_viva')], [], 3, 170)
+esc(793, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'brote_rival', H + 'nido')], [], 3, 190)
 print(len(os.listdir(D)), 'funciones')

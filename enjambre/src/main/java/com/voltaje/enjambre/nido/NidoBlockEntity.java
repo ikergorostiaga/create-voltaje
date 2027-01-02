@@ -370,6 +370,14 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         setChanged();
     }
 
+    /** La obra que tenga a medias, acabada ya: para las órdenes y las fotos. */
+    public void deGolpe() {
+        for (int i = 0; i < 20_000 && plano != Plano.NADA && level instanceof ServerLevel l; i++) {
+            masa = Math.max(masa, 100);
+            construir(l);
+        }
+    }
+
     private void poner(ServerLevel l, BlockPos q, byte que) {
         l.setBlockAndUpdate(q, Plano.estado(que));
         muros.put(q.asLong(), que);

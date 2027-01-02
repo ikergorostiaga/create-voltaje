@@ -135,3 +135,50 @@ for x, z, h in ((10, 4, 5), (3, 10, 6), (10, 10, 4)):
         b[(x, y, z)] = (P + ('vena' if y == h - 1 else 'costra'),)
 b[(10, 9, 10)] = AIRE
 build('reina', 10, b, lado=11)
+
+b = suelo(11, 'minecraft:stone', 'minecraft:stone_bricks')
+for x in range(11):
+    for z in range(11):
+        if (x - 5) ** 2 + (z - 5) ** 2 < 10 or (x - 8) ** 2 + (z - 8) ** 2 < 8:
+            b[(x, 1, z)] = MANTO
+b[(8, 1, 8)] = (P + 'nido', {}, {'id': P + 'nido', 'Nivel': 3, 'Masa': 600.0})
+b[(5, 1, 5)] = (P + 'trono', {}, {'id': P + 'trono'})
+b[(2, 1, 0)] = ('minecraft:iron_ore',)
+b[(10, 8, 10)] = AIRE
+build('trono', 9, b, lado=11)
+b = suelo(27, 'minecraft:grass_block', 'minecraft:grass_block')
+for x in range(27):
+    for z in range(27):
+        if (x - 13) ** 2 + (z - 13) ** 2 < 50:
+            b[(x, 1, z)] = MANTO
+b[(13, 1, 13)] = (P + 'nido', {}, {'id': P + 'nido', 'Nivel': 4, 'Masa': 1200.0})
+b[(26, 16, 26)] = AIRE
+build('gigante', 17, b, lado=27)
+b = suelo(13, 'minecraft:grass_block', 'minecraft:moss_block')
+for x in range(13):
+    for z in range(13):
+        if (x - 9) ** 2 + (z - 9) ** 2 < 10:
+            b[(x, 1, z)] = MANTO
+        if (x - 3) ** 2 + (z - 3) ** 2 < 8:
+            b[(x, 1, z)] = (P + 'manto_rival',)
+b[(9, 1, 9)] = (P + 'nido', {}, {'id': P + 'nido', 'Nivel': 3, 'Masa': 600.0})
+b[(3, 1, 3)] = (P + 'brote_rival', {}, {'id': P + 'brote_rival', 'Edad': 200})
+for x in range(2, 6):      # un trozo de la otra colmena, con el corazón apagado
+    for z in range(8, 12):
+        b[(x, 1, z)] = (P + ('vena' if x == 4 or z == 9 else 'costra'),)
+b[(4, 2, 9)] = (P + 'corazon_colmena', {'late': 'false', 'nuestro': 'false'}, {'id': P + 'corazon_colmena'})
+for x, z, h in ((2, 11, 6), (5, 11, 4), (2, 8, 4)):
+    for y in range(2, h):
+        b[(x, y, z)] = (P + ('vena' if y == h - 1 else 'costra'),)
+b[(12, 8, 12)] = AIRE
+build('guerra', 9, b, lado=13)
+b = suelo(23, 'minecraft:grass_block', 'minecraft:grass_block')
+for x in range(23):
+    for z in range(23):
+        if (x - 11) ** 2 + (z - 13) ** 2 < 34:
+            b[(x, 1, z)] = MANTO
+b[(11, 1, 13)] = (P + 'nido', {}, {'id': P + 'nido', 'Nivel': 4, 'Masa': 900.0})
+b[(7, 1, 13)] = (P + 'extractor', {}, {'id': P + 'extractor'})
+b[(15, 1, 13)] = (P + 'escupidor', {}, {'id': P + 'escupidor'})
+b[(22, 12, 22)] = AIRE
+build('andante', 13, b, lado=23)

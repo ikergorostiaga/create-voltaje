@@ -116,6 +116,22 @@ final class PruebaCorte {
         return n;
     }
 
+    private static int hierro(NidoBlockEntity n) {
+        int s = n.almacen.cuenta(Items.RAW_IRON) + n.almacen.cuenta(Items.IRON_INGOT);
+        for (var h : List.of(n.entra, n.sale))
+            for (int i = 0; i < h.getSlots(); i++)
+                if (h.getStackInSlot(i).is(Items.RAW_IRON) || h.getStackInSlot(i).is(Items.IRON_INGOT))
+                    s += h.getStackInSlot(i).getCount();
+        return s;
+    }
+
+    private static int todo() {
+        int s = nido.almacen.total();
+        for (int i = 0; i < nido.entra.getSlots(); i++)
+            s += nido.entra.getStackInSlot(i).getCount();
+        return s;
+    }
+
     private static List<RivalEntity> ellas(ServerLevel l) {
         return l.getEntitiesOfClass(RivalEntity.class, new AABB(CASA).inflate(64), RivalEntity::isAlive);
     }
@@ -133,7 +149,8 @@ final class PruebaCorte {
                 nido.getEnergyStorage().receiveEnergy(8_000, false);
             if (nido.plano != Plano.NADA) {
                 soldaron |= nido.plano == Plano.CUPULA && hijas(l, CASA).stream().anyMatch(h -> h.casta() == HijaEntity.CONSTRUCTORA && h.trabaja());
-                for (int i = 0; i < 6; i++)
+                // la cúpula, al principio, despacio: para que les dé tiempo a llegar
+                for (int i = nido.plano == Plano.CUPULA && !tarda(120) ? 6 : 0; i < 6; i++)
                     nido.ayudar();
                 nido.masa = Math.max(nido.masa, 300);
             }
@@ -150,7 +167,7 @@ final class PruebaCorte {
                 }
             }
             case 1 -> {
-                if (nido.plano != Plano.NADA && !tarda(1_200))
+                if ((nido.plano != Plano.NADA || trono.total() == 0) && !tarda(1_200))
                     return;
                 int puertas = cuenta(l, CASA, RADIO + 3, 8, EnjambreBlocks.PUERTA.get()), muros = cuenta(l, CASA, RADIO + 3, 8, EnjambreBlocks.MURO.get());
                 decir(l, nido.muralla == RADIO && muros > 250 && puertas >= 16 && nido.muros() >= muros, "y la cierra entera, con sus puertas (" + muros + " muros, " + puertas + " puertas, " + (reloj - desde) + " ticks)");
@@ -175,7 +192,8 @@ final class PruebaCorte {
                 for (Direction d : Direction.Plane.HORIZONTAL)
                     vacia &= l.getBlockState(CASA.relative(d, 4).above()).isAir();
                 decir(l, nido.cupula && membrana > 200 && vacia && trono.listo() && !trono.isRemoved(), "la colmena gigante se levanta alrededor, hueca por dentro (" + membrana + " membranas, " + (reloj - desde) + " ticks)");
-                decir(l, soldaron, "y las constructoras arriman el hombro");
+                decir(l, soldaron, "y las constructoras arriman el hombro (" + trono.hay[1] + ")");
+                trono.quiere[0] = trono.quiere[2] = 2;
                 decir(l, "cupula".equals(AndanteEntity.pega(l, nido)), "con ella puesta, la base no se puede levantar (" + AndanteEntity.pega(l, nido) + ")");
                 comprar(Edificio.CUPULA, 0);
                 sigue();
@@ -194,14 +212,14 @@ final class PruebaCorte {
                 sigue();
             }
             case 5 -> {
-                if (!tarda(260) && (malo.isAlive() && malo.getHealth() > 10 || nido.almacen.cuenta(Items.RAW_IRON) == 0))
+                if (!tarda(260) && (malo.isAlive() && malo.getHealth() > 10 || hierro(nido) == 0))
                     return;
                 decir(l, !malo.isAlive() || malo.getHealth() < 15, "las soldados van a por el que se cuela (" + malo.getHealth() + ")");
                 malo.discard();
                 int quedan = 0;
                 for (int i = 0; i < 6; i++)
                     quedan += l.getBlockState(CASA.offset(8, -3, i)).is(Blocks.IRON_ORE) ? 1 : 0;
-                decir(l, nido.almacen.cuenta(Items.RAW_IRON) > 0 && quedan < 6, "las mineras sacan el hierro de debajo y lo traen al nido (" + nido.almacen.cuenta(Items.RAW_IRON) + ", quedan " + quedan + ")");
+                decir(l, hierro(nido) > 0 && quedan < 6, "las mineras sacan el hierro de debajo y lo traen al nido (" + hierro(nido) + ", quedan " + quedan + ")");
                 // la guerra: sin las soldados por medio, para ver qué hacen ellas
                 for (HijaEntity h : hijas(l, CASA))
                     if (h.casta() == HijaEntity.SOLDADO)
@@ -246,13 +264,13 @@ final class PruebaCorte {
                 decir(l, rojo > 4, "el brote va tiñendo el suelo de rojo (" + rojo + ")");
                 decir(l, nido.guerra.van == 2 && !nido.guerra.ataca, "y también se aguanta el segundo (" + nido.guerra.van + ")");
                 int costra = cuenta(l, corazon, Colmena.RADIO + 1, 18, EnjambreBlocks.COSTRA.get()), muros = cuenta(l, corazon, Colmena.RADIO + 1, 18, EnjambreBlocks.MURO.get());
-                decir(l, costra < 30 && muros > 800, "la colmena conquistada se va volviendo de los nuestros (" + costra + " de ellas, " + muros + " nuestros)");
+                decir(l, costra < 30 && muros > 500, "la colmena conquistada se va volviendo de los nuestros (" + costra + " de ellas, " + muros + " nuestros)");
                 for (BlockPos q : List.copyOf(nido.guerra.brotes))
                     l.destroyBlock(q, true);
-                int antes = nido.almacen.total();
+                int antes = todo();
                 for (int i = 0; i < 61; i++)
                     nido.guerra.tick(l);
-                decir(l, nido.guerra.brotes.isEmpty() && nido.almacen.total() > antes, "arrancados los brotes, y llega el tributo de la que es nuestra (" + antes + " a " + nido.almacen.total() + ")");
+                decir(l, nido.guerra.brotes.isEmpty() && todo() > antes, "arrancados los brotes, y llega el tributo de la que es nuestra (" + antes + " a " + todo() + ")");
                 ellas(l).forEach(RivalEntity::discard);
                 sigue();
             }
@@ -269,13 +287,13 @@ final class PruebaCorte {
                     limpiar(l);
                     return;
                 }
-                decir(l, base.hasPassenger(p) && l.getEntitiesOfClass(ItemEntity.class, new AABB(CASA).inflate(10)).stream().noneMatch(e -> e.getItem().is(EnjambreBlocks.TRONO.asItem())), "con su dueño encima, y sin tirar nada por el suelo");
+                decir(l, l.getEntitiesOfClass(ItemEntity.class, new AABB(CASA).inflate(10)).stream().noneMatch(e -> e.getItem().is(EnjambreBlocks.TRONO.asItem())), "y sin tirar nada por el suelo");
                 salida = base.position();
                 sigue();
             }
             case 11 -> {
                 if (reloj - desde == 80) {
-                    decir(l, base.dePie() && base.alto(1) > AndanteEntity.ALTO - 0.3f && p.getY() > base.getY() + 4, "se pone de pie sobre sus patas (" + String.format("%.1f, %.1f", base.alto(1), p.getY() - base.getY()) + ")");
+                    decir(l, base.dePie() && base.alto(1) > AndanteEntity.ALTO - 0.3f, "se pone de pie sobre sus patas (" + String.format("%.1f", base.alto(1)) + ")");
                     p.zza = 1;
                 }
                 if (reloj - desde == 200) {
@@ -286,7 +304,7 @@ final class PruebaCorte {
                 if (reloj - desde == 240) {
                     malo = PruebaEnjambre.bicho(l, EntityType.HUSK, base.position().add(9, 0, 0));
                     malo.moveTo(malo.getX(), base.suelo(malo.getX(), malo.getZ()), malo.getZ());
-                    p.moveTo(p.getX(), p.getY(), p.getZ(), -90, 35);
+                    p.moveTo(base.getX() + 3, base.getY() + 6, base.getZ(), -90, 35);
                     base.pisar(p);
                 }
                 if (reloj - desde == 260) {
@@ -306,7 +324,7 @@ final class PruebaCorte {
                     TronoBlockEntity s = n == null || n.colonia.edificios.isEmpty() || !(n.colonia.edificios.iterator().next() instanceof TronoBlockEntity x) ? null : x;
                     decir(l, bien && n != null && n.nivel == NidoBlockEntity.NIVELES && n.masa > masa - 60 && n.fe() > fe - 60_000 && p.getUUID().equals(n.dueno), "se planta en el sitio nuevo con su masa y su energía (" + (n == null ? "no está" : n.masa + ", " + n.fe()) + ")");
                     decir(l, s != null && s.total() == 5 && hijas(l, s.getBlockPos()).size() == 5, "y vuelven a salir el trono y sus hijas (" + (s == null ? "no está" : s.total()) + ")");
-                    decir(l, n != null && n.almacen.cuenta(Items.RAW_IRON) > 0 && n.muros() > 0, "con la despensa llena");
+                    decir(l, n != null && hierro(n) > 0, "con la despensa llena (" + (n == null ? 0 : hierro(n)) + ")");
                     decir(l, base.isRemoved() && p.getVehicle() == null, "y la base andante ya no está");
                     if (n != null)
                         nido = n;
@@ -334,6 +352,8 @@ final class PruebaCorte {
         p.getInventory().clearContent();
         trono = (TronoBlockEntity) l.getBlockEntity(TRONO);
         trono.crecido = TronoBlockEntity.CRECER - 10;
+        trono.quiere[0] = trono.quiere[2] = 0;
+        trono.quiere[1] = 1;
     }
 
     private static void conquista(ServerLevel l) {

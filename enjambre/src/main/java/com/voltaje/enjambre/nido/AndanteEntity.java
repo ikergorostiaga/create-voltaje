@@ -386,6 +386,9 @@ public class AndanteEntity extends Entity {
 
     @Nullable
     private ServerPlayer piloto() {
+        // en las pruebas el jugador es de mentira, y esos no se montan
+        if (com.voltaje.enjambre.colmena.Guerra.ensayo != null && es(com.voltaje.enjambre.colmena.Guerra.ensayo))
+            return com.voltaje.enjambre.colmena.Guerra.ensayo;
         for (Entity e : getPassengers())
             if (e instanceof ServerPlayer p && es(p))
                 return p;

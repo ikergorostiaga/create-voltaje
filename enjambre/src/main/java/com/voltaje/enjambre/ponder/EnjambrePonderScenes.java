@@ -2,6 +2,13 @@ package com.voltaje.enjambre.ponder;
 
 import com.voltaje.enjambre.EnjambreBlocks;
 import com.voltaje.enjambre.base.DefensaBlockEntity;
+import com.voltaje.enjambre.base.Edificio;
+import com.voltaje.enjambre.base.TronoBlockEntity;
+import com.voltaje.enjambre.colmena.CorazonBlock;
+import com.voltaje.enjambre.colmena.RivalEntity;
+import com.voltaje.enjambre.nido.AndanteEntity;
+import com.voltaje.enjambre.nido.Plano;
+import com.voltaje.enjambre.ser.HijaEntity;
 import com.voltaje.enjambre.base.EstomagoBlockEntity;
 import com.voltaje.enjambre.base.HormigueroBlockEntity;
 import com.voltaje.enjambre.base.MuroBlock;
@@ -878,6 +885,266 @@ public class EnjambrePonderScenes {
         con(scene, e, x -> EfectosCliente.enEscena(x, Red.MARTILLO, new Vec3(5.6, 1, 5.7), 5));
         scene.idle(25);
         texto(scene, "Gasta masa todo el rato: cuando queda poca, vuelves a tu tamaño", util.vector().of(2.2, 4, 6.5), false);
+        scene.markAsFinished();
+    }
+
+    private static ElementLink<EntityElement> hija(CreateSceneBuilder scene, Vec3 donde, float giro, int casta) {
+        return scene.world().createEntity(l -> {
+            HijaEntity e = new HijaEntity(EnjambreRegistro.HIJA.get(), l);
+            e.setNoGravity(true);
+            e.casta(casta);
+            e.setPos(donde);
+            e.setOldPosAndRot();
+            girar(e, giro);
+            return e;
+        });
+    }
+
+    private static ElementLink<EntityElement> rival(CreateSceneBuilder scene, double x, double z, float giro, boolean bruta) {
+        return scene.world().createEntity(l -> {
+            RivalEntity e = new RivalEntity(EnjambreRegistro.RIVAL.get(), l);
+            e.setNoGravity(true);
+            if (bruta)
+                e.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE).setBaseValue(2.1);
+            e.setPos(x, 1, z);
+            e.setOldPosAndRot();
+            girar(e, giro);
+            return e;
+        });
+    }
+
+    private static void fuera(CreateSceneBuilder scene, ElementLink<EntityElement> e) {
+        scene.world().modifyEntity(e, x -> {
+            EfectosCliente.enEscena(x, Red.SALPICA, x.position().add(0, 0.5, 0), 1);
+            x.discard();
+        });
+    }
+
+    /** La reina propia y los tres oficios de sus hijas. */
+    public static void trono(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("trono", "Tu propia reina");
+        scene.configureBasePlate(0, 0, 11);
+        scene.scaleSceneView(0.68f);
+        BlockPos casa = util.grid().at(8, 1, 8), q = util.grid().at(5, 1, 5);
+        nivel(scene, casa, 3, 600);
+        edificio(scene, q, e -> {
+            e.crecido = 0;
+            e.camino = camino(q, q.south(), q.south(2), q.south(3), q.south(3).east(), q.south(3).east(2), casa);
+        });
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(80);
+        Vec3 ella = util.vector().of(5.5, 3.6, 5.5);
+        texto(scene, "El trono se compra en el nido. Pide un nido de nivel 3 y el núcleo de una reina vencida", ella, true);
+        scene.overlay().showControls(util.vector().of(5.5, 4.6, 5.5), Pointing.DOWN, 60).rightClick();
+        texto(scene, "En su pantalla le dices cuántas hijas quieres de cada oficio. Cada una gasta masa del nido", ella, false);
+        edificio(scene, q, e -> {
+            ((TronoBlockEntity) e).pone = HijaEntity.MINERA;
+            e.trabaja = true;
+        });
+        scene.idle(60);
+        edificio(scene, q, e -> ((TronoBlockEntity) e).puestas++);
+        ElementLink<EntityElement> a = hija(scene, util.vector().of(4.2, 1, 4.2), 150, HijaEntity.MINERA);
+        andar(scene, a, -1.4, -2.2, 24);
+        scene.world().modifyEntity(a, x -> ((CriaEntity) x).escena(CriaEntity.MINAR, false, util.grid().at(2, 1, 0), ItemStack.EMPTY));
+        scene.idle(30);
+        scene.world().setBlock(util.grid().at(2, 1, 0), Blocks.STONE.defaultBlockState(), true);
+        scene.world().modifyEntity(a, x -> ((CriaEntity) x).escena(CriaEntity.MINAR, false, null, new ItemStack(Items.RAW_IRON)));
+        texto(scene, "Las mineras buscan vetas debajo de la base y traen el mineral al nido", util.vector().of(2.8, 1.8, 2), true);
+        edificio(scene, q, e -> ((TronoBlockEntity) e).puestas++);
+        ElementLink<EntityElement> b = hija(scene, util.vector().of(6.8, 1, 4.2), 210, HijaEntity.CONSTRUCTORA);
+        andar(scene, b, 1, -1.6, 18);
+        for (int i = 0; i < 4; i++) {
+            int k = i;
+            for (int y = 1; y < 3; y++)
+                scene.world().setBlock(util.grid().at(9, y, 1), EnjambreBlocks.MURO.getDefaultState().setValue(MuroBlock.BROTE, k), false);
+            chispas(scene, util.vector().of(9.5, 2, 1.5), 6);
+            scene.idle(10);
+        }
+        texto(scene, "Las constructoras hacen crecer antes las obras y los edificios, y extienden el manto", util.vector().of(7.8, 1.6, 2.6), true);
+        edificio(scene, q, e -> {
+            ((TronoBlockEntity) e).puestas++;
+            e.trabaja = false;
+        });
+        ElementLink<EntityElement> c = hija(scene, util.vector().of(5.5, 1, 3.6), 180, HijaEntity.SOLDADO), malo = bicho(scene, EntityType.HUSK, util.vector().of(5.5, 1, 0.4), 0);
+        scene.idle(12);
+        andar(scene, c, 0, -1.9, 10);
+        scene.world().modifyEntity(malo, x -> ((LivingEntity) x).hurtTime = ((LivingEntity) x).hurtDuration = 10);
+        chispas(scene, util.vector().of(5.5, 2, 0.6), 12);
+        scene.idle(12);
+        scene.world().modifyEntity(malo, net.minecraft.world.entity.Entity::discard);
+        scene.effects().emitParticles(util.vector().of(5.5, 1.8, 0.4), scene.effects().simpleParticleEmitter(ParticleTypes.POOF, new Vec3(0, 0.05, 0)), 8, 3);
+        texto(scene, "Las soldados patrullan y se lanzan a por cualquier monstruo que se acerque", util.vector().of(5.5, 2, 1.8), true);
+        texto(scene, "Si cae alguna, la reina pone otra. Cuanto más nivel tenga el nido, más hijas caben", ella, false);
+        scene.markAsFinished();
+    }
+
+    private static void piezas(CreateSceneBuilder scene, java.util.List<Plano.Pieza> l, int cada) {
+        for (int i = 0; i < l.size(); i++) {
+            Plano.Pieza z = l.get(i);
+            BlockState st = Plano.estado(z.que());
+            if (z.que() != Plano.HUECO)
+                scene.world().setBlock(z.sitio(), st.hasProperty(MuroBlock.BROTE) ? st.setValue(MuroBlock.BROTE, 3) : st, false);
+            if (i % cada == cada - 1)
+                scene.idle(1);
+        }
+    }
+
+    /** El nido en sus últimos niveles, la colmena gigante por fuera y por dentro, y la muralla. */
+    public static void gigante(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("gigante", "La colmena gigante");
+        scene.configureBasePlate(0, 0, 27);
+        scene.scaleSceneView(0.34f);
+        scene.setSceneOffsetY(-3);
+        BlockPos casa = util.grid().at(13, 1, 13);
+        nivel(scene, casa, 4, 1_200);
+        scene.world().showSection(util.select().layersFrom(0), Direction.UP);
+        scene.idle(40);
+        texto(scene, "En el nivel 4 al nido le salen costillas, y en el 5 su corona. Caben hasta 3200 de masa", util.vector().of(13.5, 5, 13.5), true);
+        nivel(scene, casa, 5, 2_500);
+        scene.idle(50);
+        texto(scene, "Con el nivel 5, en la pestaña Edificios puedes levantar la colmena gigante", util.vector().of(13.5, 6, 13.5), false);
+        piezas(scene, Plano.cupula(casa), 18);
+        scene.idle(20);
+        texto(scene, "Crece ella sola, pieza a pieza, y va gastando masa. Con constructoras tarda mucho menos", util.vector().of(8, 11, 8), true);
+        ElementLink<EntityElement> e = alien(scene, util.vector().of(13.5, 1, -1.5), 0, true);
+        con(scene, e, x -> x.cuerpo.masa = 300);
+        scene.idle(20);
+        texto(scene, "Tiene cuatro puertas vivas, que solo se abren a los tuyos", util.vector().of(13.5, 3, 1), false);
+        scene.world().hideSection(util.select().fromTo(0, 1, 0, 26, 15, 9), Direction.UP);
+        andar(scene, e, 0, 7, 40);
+        scene.idle(10);
+        texto(scene, "Dentro hay sitio para vivir, con una rampa y una galería arriba. El nido y tus edificios se quedan en medio", util.vector().of(13.5, 4, 13.5), true);
+        texto(scene, "Es de muro vivo: si alguien la rompe, vuelve a crecer. Con el mismo botón se recoge", util.vector().of(20, 7, 12), false);
+        texto(scene, "La muralla se levanta igual, pero alrededor de toda la base. Tú eliges el radio, y pide nivel 2", util.vector().of(13.5, 3, 11), false);
+        scene.markAsFinished();
+    }
+
+    /** La guerra con la otra colmena: los ataques, las brutas, los brotes y la conquista. */
+    public static void guerra(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("guerra", "La guerra de las colmenas");
+        scene.configureBasePlate(0, 0, 13);
+        scene.scaleSceneView(0.58f);
+        BlockPos casa = util.grid().at(9, 1, 9), brote = util.grid().at(3, 1, 3), corazon = util.grid().at(4, 2, 9);
+        nivel(scene, casa, 3, 600);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(6, 1, 5, 12, 4, 12), Direction.DOWN);
+        scene.idle(30);
+        texto(scene, "Desde que encuentras la otra colmena, ella también sabe dónde vives, y cada cierto tiempo ataca tu nido", util.vector().of(9.5, 4, 9.5), true);
+        java.util.List<ElementLink<EntityElement>> van = new java.util.ArrayList<>();
+        for (int i = 0; i < 4; i++)
+            van.add(rival(scene, 1.2 + i * 1.5, 1 + i % 2, -35, false));
+        scene.idle(15);
+        for (int i = 0; i < 30; i++) {
+            for (ElementLink<EntityElement> v : van)
+                scene.world().modifyEntity(v, x -> {
+                    x.setOldPosAndRot();
+                    x.setPos(x.getX() + 0.1, x.getY(), x.getZ() + 0.12);
+                });
+            scene.idle(1);
+        }
+        for (ElementLink<EntityElement> v : van)
+            scene.world().modifyEntity(v, net.minecraft.world.entity.Entity::setOldPosAndRot);
+        texto(scene, "Suena una alarma un minuto antes. Vienen a comerse la masa del nido: si se la acaban, pierdes", util.vector().of(5.5, 2, 5), true);
+        ElementLink<EntityElement> s = hija(scene, util.vector().of(7.6, 1, 7.2), 140, HijaEntity.SOLDADO);
+        scene.idle(10);
+        andar(scene, s, -1, -1.2, 8);
+        for (ElementLink<EntityElement> v : van) {
+            fuera(scene, v);
+            scene.idle(9);
+        }
+        ElementLink<EntityElement> b = rival(scene, 2, 2.4, -40, true);
+        scene.idle(10);
+        andar(scene, b, 2, 2.3, 34);
+        texto(scene, "Desde el segundo ataque vienen brutas: son enormes y se comen los muros a bocados", util.vector().of(4.2, 3, 4.8), true);
+        fuera(scene, b);
+        scene.idle(20);
+        scene.world().showSection(util.select().fromTo(0, 1, 0, 5, 4, 5), Direction.DOWN);
+        scene.idle(25);
+        texto(scene, "Después plantan un brote cerca, que tiñe el suelo de rojo. Arráncalo: mientras viva, vendrán más", util.vector().of(3.5, 2.5, 3.5), true);
+        scene.world().destroyBlock(brote);
+        scene.idle(20);
+        scene.world().hideSection(util.select().fromTo(0, 1, 0, 5, 4, 5), Direction.DOWN);
+        scene.idle(15);
+        scene.world().showSection(util.select().fromTo(1, 1, 7, 5, 6, 12), Direction.DOWN);
+        scene.idle(25);
+        scene.overlay().showControls(util.vector().of(4.5, 4, 9.5), Pointing.DOWN, 60).rightClick();
+        texto(scene, "La guerra acaba en su casa. Vence a su reina y haz clic derecho en el corazón apagado", util.vector().of(4.5, 3, 9.5), true);
+        scene.world().modifyBlock(corazon, st -> st.setValue(CorazonBlock.LATE, true).setValue(CorazonBlock.NUESTRO, true), false);
+        scene.world().modifyBlockEntity(corazon, CorazonBlockEntity.class, x -> x.color = Cuerpo.COLORES[0]);
+        for (int r = 1; r < 7; r++) {
+            for (BlockPos p : BlockPos.betweenClosed(util.grid().at(1, 1, 7), util.grid().at(5, 6, 12))) {
+                BlockPos k = p.immutable();
+                if (Math.round(Math.sqrt(k.distSqr(corazon))) == r)
+                    scene.world().modifyBlock(k, st -> st.is(EnjambreBlocks.COSTRA.get()) ? EnjambreBlocks.MURO.getDefaultState() : st.is(EnjambreBlocks.VENA.get()) ? EnjambreBlocks.MEMBRANA.getDefaultState() : st, false);
+            }
+            chispas(scene, util.vector().of(4.5, 2.5, 9.5), 10);
+            scene.idle(7);
+        }
+        texto(scene, "Ahora es tuya. Cada minuto manda mineral, masa y energía a tu nido, estés donde estés", util.vector().of(4.5, 3, 9.5), true);
+        scene.markAsFinished();
+    }
+
+    /** La base que se levanta y anda. */
+    public static void andante(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("andante", "La base andante");
+        scene.configureBasePlate(0, 0, 23);
+        scene.scaleSceneView(0.4f);
+        scene.setSceneOffsetY(-2);
+        BlockPos casa = util.grid().at(11, 1, 13), ext = util.grid().at(7, 1, 13), esc = util.grid().at(15, 1, 13);
+        nivel(scene, casa, 4, 900);
+        for (BlockPos q : new BlockPos[] { ext, esc })
+            edificio(scene, q, e -> {
+                e.crecido = EdificioBlockEntity.CRECER;
+                e.camino = camino(q, casa);
+            });
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        ElementLink<net.createmod.ponder.api.element.WorldSectionElement> todo = scene.world().showIndependentSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(40);
+        texto(scene, "Con el nido en el nivel 4, su pantalla tiene un botón nuevo: Echar a andar", util.vector().of(11.5, 5, 13.5), true);
+        scene.world().hideIndependentSection(todo, Direction.UP);
+        ElementLink<EntityElement> b = scene.world().createEntity(l -> {
+            AndanteEntity x = new AndanteEntity(EnjambreRegistro.ANDANTE.get(), l);
+            x.setNoGravity(true);
+            x.setPos(11.5, 1, 13.5);
+            x.setYRot(180);
+            x.setOldPosAndRot();
+            x.escena(false, 4, Cuerpo.COLORES[0], Edificio.EXTRACTOR.ordinal(), Edificio.ESCUPIDOR.ordinal());
+            return x;
+        });
+        scene.idle(20);
+        scene.world().modifyEntity(b, x -> ((AndanteEntity) x).escena(true, 4, Cuerpo.COLORES[0], Edificio.EXTRACTOR.ordinal(), Edificio.ESCUPIDOR.ordinal()));
+        scene.idle(60);
+        texto(scene, "La base entera se sube a seis patas y te lleva encima, con todo lo que hay dentro de los edificios", util.vector().of(11.5, 8, 13.5), true);
+        andar(scene, b, 0, -5, 60);
+        scene.idle(15);
+        texto(scene, "Se mueve con las teclas de andar, y pasa por encima de casas, ríos y barrancos", util.vector().of(11.5, 7, 8.5), true);
+        ElementLink<EntityElement> malo = bicho(scene, EntityType.HUSK, util.vector().of(13.5, 1, 1.5), 0);
+        scene.idle(20);
+        scene.overlay().showControls(util.vector().of(13.5, 3.4, 1.5), Pointing.DOWN, 40).leftClick();
+        scene.idle(15);
+        scene.world().modifyEntity(b, x -> ((AndanteEntity) x).golpea(new Vec3(13.5, 1, 1.5)));
+        scene.idle(8);
+        scene.world().modifyEntity(malo, net.minecraft.world.entity.Entity::discard);
+        scene.effects().emitParticles(util.vector().of(13.5, 1.3, 1.5), scene.effects().simpleParticleEmitter(ParticleTypes.EXPLOSION, Vec3.ZERO), 2, 2);
+        scene.idle(15);
+        texto(scene, "Con un clic pega un pisotón donde miras. Los escupidores disparan y el extractor va sacando mineral", util.vector().of(13.5, 2, 1.5), true);
+        andar(scene, b, 0, 5, 60);
+        scene.world().modifyEntity(b, x -> ((AndanteEntity) x).escena(false, 4, Cuerpo.COLORES[0], Edificio.EXTRACTOR.ordinal(), Edificio.ESCUPIDOR.ordinal()));
+        scene.idle(55);
+        scene.overlay().showControls(util.vector().of(11.5, 6, 13.5), Pointing.DOWN, 50).rightClick().whileSneaking();
+        texto(scene, "Bájate, y con agachado y clic derecho se planta ahí mismo", util.vector().of(11.5, 4, 13.5), true);
+        scene.world().modifyEntity(b, net.minecraft.world.entity.Entity::discard);
+        scene.world().showSection(util.select().layersFrom(1), Direction.DOWN);
+        scene.idle(30);
+        texto(scene, "Andar gasta energía del nido y, si no hay, masa. La muralla no se viene: se queda donde estaba", util.vector().of(11.5, 5, 13.5), false);
         scene.markAsFinished();
     }
 }

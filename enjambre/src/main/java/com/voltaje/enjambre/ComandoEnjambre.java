@@ -164,6 +164,31 @@ public final class ComandoEnjambre {
             c.getSource().sendSuccess(() -> Component.literal("El brote está en " + q.toShortString()), true);
             return 1;
         }))));
+        // la base de quien sea, sin esperar: la muralla y la colmena gigante ya hechas (o recogidas), y que eche a andar
+        raiz.then(Commands.literal("base").then(Commands.argument("quien", EntityArgument.player()).then(Commands.argument("que", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("muralla", "cupula", "andar", "plantar"), b)).executes(c -> {
+            ServerPlayer p = quien(c);
+            String que = StringArgumentType.getString(c, "que");
+            if (que.equals("plantar"))
+                return p.getVehicle() instanceof com.voltaje.enjambre.nido.AndanteEntity a && a.plantar(p) ? 1 : 0;
+            var n = com.voltaje.enjambre.nido.NidoBlockEntity.cerca(p.level(), p.blockPosition(), p, 64);
+            if (n == null)
+                return 0;
+            if (que.equals("andar"))
+                return com.voltaje.enjambre.nido.AndanteEntity.levantar(p.serverLevel(), n, p) == null ? 0 : 1;
+            n.obra(que.equals("cupula") ? com.voltaje.enjambre.nido.Plano.CUPULA : com.voltaje.enjambre.nido.Plano.MURALLA, 14);
+            n.deGolpe();
+            return 1;
+        }))));
+        // quedarse con una colmena sin pelear con su reina
+        raiz.then(Commands.literal("conquista").then(Commands.argument("quien", EntityArgument.player()).then(Commands.argument("donde", BlockPosArgument.blockPos()).executes(c -> {
+            ServerPlayer p = quien(c);
+            for (BlockPos q : BlockPos.withinManhattan(BlockPosArgument.getLoadedBlockPos(c, "donde"), 6, 12, 6))
+                if (p.level().getBlockEntity(q) instanceof com.voltaje.enjambre.colmena.CorazonBlockEntity k) {
+                    com.voltaje.enjambre.colmena.Colmena.muere(p.serverLevel(), k.getBlockPos());
+                    return k.tomar(p) ? 1 : 0;
+                }
+            return 0;
+        }))));
         // el ataque que empieza la reina que esté más cerca
         raiz.then(Commands.literal("reina").then(Commands.argument("ataque", IntegerArgumentType.integer(0, 5)).executes(c -> {
             var v = c.getSource().getLevel().getEntitiesOfClass(com.voltaje.enjambre.colmena.ReinaEntity.class, net.minecraft.world.phys.AABB.ofSize(c.getSource().getPosition(), 80, 80, 80));

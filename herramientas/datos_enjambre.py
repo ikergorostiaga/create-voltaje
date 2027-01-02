@@ -526,6 +526,35 @@ INGLES = {
         'When she falls she drops her core. Absorb it with right-click and you can learn to be a titan',
         'With 160 mass, choose it on the C wheel. You grow to almost six metres and your blows lift the ground',
         'It spends mass all the time: when little is left, you return to your size']),
+    'trono': ('Your own queen', [
+        'The throne is bought in the nest. It needs a level 3 nest and the core of a defeated queen',
+        'On her screen you choose how many daughters of each trade you want. Each one uses mass from the nest',
+        'Miners look for veins under the base and bring the ore to the nest',
+        'Builders speed up works and growing buildings, and spread the carpet',
+        'Soldiers patrol and charge at any monster that comes near',
+        'If one falls, the queen lays another. The higher the nest level, the more daughters fit']),
+    'gigante': ('The giant hive', [
+        'At level 4 the nest grows ribs, and at level 5 its crown. It holds up to 3200 mass',
+        'At level 5, in the Buildings tab you can raise the giant hive',
+        'It grows by itself, piece by piece, using mass. With builders it takes much less time',
+        'It has four living doors that only open for your own',
+        'There is room to live inside, with a ramp and a gallery above. The nest and your buildings stay in the middle',
+        'It is made of living wall: if someone breaks it, it grows back. The same button takes it down',
+        'The great wall is raised the same way, but around the whole base. You choose the radius, and it needs level 2']),
+    'guerra': ('The war of the hives', [
+        'Once you find the other hive, it also knows where you live, and attacks your nest every so often',
+        'An alarm sounds a minute before. They come to eat the mass of the nest: if they finish it, you lose',
+        'From the second attack on, brutes come: they are huge and bite through walls',
+        'Afterwards they plant a sprout nearby, which turns the ground red. Tear it out: while it lives, more will come',
+        'The war ends at their home. Defeat their queen and right-click the dead heart',
+        'Now it is yours. Every minute it sends ore, mass and power to your nest, wherever you are']),
+    'andante': ('The walking base', [
+        'With a level 4 nest, its screen has a new button: Make it walk',
+        'The whole base climbs onto six legs and carries you, with everything inside its buildings',
+        'It moves with the walking keys, and steps over houses, rivers and ravines',
+        'Click to stomp where you look. Spitters shoot, and the extractor keeps bringing up ore',
+        'Get off, then sneak and right-click to plant it right there',
+        'Walking uses power from the nest or, if there is none, mass. The great wall stays where it was']),
 }
 ruta = os.path.join(JAVA, 'ponder', 'EnjambrePonderScenes.java')
 escenas = re.findall(r'scene\.title\("([a-z0-9_]+)", "([^"]*)"\);(.*?)\n    }\n', open(ruta, encoding='utf-8').read(), re.S)

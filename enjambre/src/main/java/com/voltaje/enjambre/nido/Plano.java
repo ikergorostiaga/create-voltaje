@@ -133,9 +133,19 @@ public final class Plano {
         List<Pieza> s = new ArrayList<>();
         it.unimi.dsi.fastutil.longs.LongOpenHashSet ya = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
         int vueltas = radio * 8;
-        for (int i = 0; i < vueltas; i++) {
+        List<int[]> anillo = new ArrayList<>();
+        for (int i = 0, px = radio, pz = 0; i <= vueltas; i++) {
             double a = i * Math.PI * 2 / vueltas;
             int x = (int) Math.round(Math.cos(a) * radio), z = (int) Math.round(Math.sin(a) * radio);
+            // de una esquina a otra, también la de en medio: que no quede ni una rendija
+            if (x != px && z != pz)
+                anillo.add(Math.abs(px) + Math.abs(z) > Math.abs(x) + Math.abs(pz) ? new int[] { px, z } : new int[] { x, pz });
+            anillo.add(new int[] { x, z });
+            px = x;
+            pz = z;
+        }
+        for (int[] xz : anillo) {
+            int x = xz[0], z = xz[1];
             BlockPos c = casa.offset(x, 0, z);
             if (!ya.add(c.asLong()) || !l.hasChunkAt(c))
                 continue;
