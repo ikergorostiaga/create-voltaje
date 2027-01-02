@@ -31,15 +31,17 @@ public final class JugadorCliente {
         if (!p.onGround())
             for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL)
                 if (p.level().getBlockCollisions(p, p.getBoundingBox().expandTowards(d.getStepX() * 0.12, 0, d.getStepZ() * 0.12)).iterator().hasNext()) {
-                    ms.translate(d.getStepX() * 0.34, mio ? -0.3 : 0.25, d.getStepZ() * 0.34);
+                    ms.translate(d.getStepX() * 0.34, mio ? -0.5 : 0.25, d.getStepZ() * 0.34);
                     // de pie sobre la pared: lo de arriba pasa a mirar hacia fuera
                     ms.mulPose(new org.joml.Quaternionf().rotationTo(0, 1, 0, -d.getStepX(), 0, -d.getStepZ()));
                     break;
                 }
+        // al moverse se estira hacia atrás, menos desde dentro, que se abriría por la mitad
+        float estira = mio ? 0.2f : 1;
         if (mio)
             ms.scale(1, 0.5f, 1);
         CuerpoDibujo.Vista v = CuerpoDibujo.Vista.de(c, p, pt);
-        CuerpoDibujo.charco(ms, b, luz, v, k, 1, net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot) * net.minecraft.util.Mth.DEG_TO_RAD, (float) (p.getX() - p.xo), (float) (p.getZ() - p.zo), !mio);
+        CuerpoDibujo.charco(ms, b, luz, v, k, 1, net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot) * net.minecraft.util.Mth.DEG_TO_RAD, (float) (p.getX() - p.xo) * estira, (float) (p.getZ() - p.zo) * estira, !mio);
         ms.popPose();
     }
 
