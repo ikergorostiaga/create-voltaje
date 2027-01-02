@@ -60,8 +60,8 @@ public class MantoBlock extends Block {
         if (NidoBlockEntity.hay(l, q, 14) || NidoBlockEntity.de(l, q) != null)
             return;
         // si el nido está lejos y sin cargar, no se sabe: se espera
-        int r = 66;
-        if (l.hasChunksAt(q.getX() - r, q.getZ() - r, q.getX() + r, q.getZ() + r))
+        int k = 66;
+        if (l.hasChunksAt(q.getX() - k, q.getZ() - k, q.getX() + k, q.getZ() + k))
             l.removeBlock(q, false);
     }
 }
