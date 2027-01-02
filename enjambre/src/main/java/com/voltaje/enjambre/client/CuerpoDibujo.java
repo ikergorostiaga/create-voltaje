@@ -44,6 +44,7 @@ public final class CuerpoDibujo {
             v.titan = Mth.lerp(pt, c.giganteAntes, c.gigante);
             v.prisa = Math.min(1.5f, c.andar.de(Andar.RITMO, pt)) * (0.5f + 0.5f * c.andar.de(Andar.CORRE, pt));
             v.furia = c.golpe > 0 || c.presa >= 0 || e.swinging || c.titan;
+            v.peto = !e.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).isEmpty();
             return v;
         }
     }
@@ -86,10 +87,10 @@ public final class CuerpoDibujo {
     // ------------------------------------------------------------------ cuando no tiene cuerpo
 
     /** El charco, con los ojos asomando por delante. Con el origen en el suelo y en bloques. */
-    public static void charco(PoseStack ms, MultiBufferSource b, int luz, Vista v, float k, float talla, float mira, float vx, float vz) {
+    public static void charco(PoseStack ms, MultiBufferSource b, int luz, Vista v, float k, float talla, float mira, float vx, float vz, boolean ojos) {
         if (k <= 0.02f)
             return;
-        float sx = -Mth.sin(mira), sz = Mth.cos(mira), cerca = Math.min(1, Celulas.fina(ms.last(), sx * 0.34f, 0.17f, sz * 0.34f) * 3);
+        float sx = -Mth.sin(mira), sz = Mth.cos(mira), cerca = !ojos ? 0 : Math.min(1, Celulas.fina(ms.last(), sx * 0.34f, 0.17f, sz * 0.34f) * 3);
         Metal.charco(b.getBuffer(Celulas.tipo()), ms.last(), luz, v, k, talla, mira, vx, vz, cerca);
         ms.pushPose();
         ms.translate(0, 0.1, 0);
@@ -125,7 +126,7 @@ public final class CuerpoDibujo {
         }
         ms.pushPose();
         m.body.translateAndRotate(ms);
-        ms.translate(0, 0.225, -0.2);
+        ms.translate(0, 0.225, -0.25);
         brillo(b, ms, 0.24f + 0.03f * Mth.sin(v.tiempo * 0.22f) + 0.35f * v.pulso, v.color, 0.5f + 0.4f * v.pulso);
         if (v.titan > 0.05f)
             brillo(b, ms, (0.52f + 0.06f * Mth.sin(v.tiempo * 0.12f)) * v.titan, v.color, 0.5f * v.titan);

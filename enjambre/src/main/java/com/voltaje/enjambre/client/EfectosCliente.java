@@ -228,7 +228,7 @@ public final class EfectosCliente {
                 Vec3 o = p.getPosition(pt);
                 ms.pushPose();
                 ms.translate(o.x, o.y - 0.04, o.z);
-                JugadorCliente.charco(p, c, ms, b, luz(l, o), pt, Mth.lerp(pt, c.charcoAntes, c.charco));
+                JugadorCliente.charco(p, c, ms, b, luz(l, o), pt, Mth.lerp(pt, c.charcoAntes, c.charco), true);
                 ms.popPose();
             }
             fuera(ms, b, l, p, c, pt);

@@ -67,6 +67,9 @@ public final class Anatomia {
         /** Lo deprisa que va, para que las piezas sueltas se queden atrás. */
         public float prisa = 0;
         public boolean furia = false;
+
+        /** Con un peto puesto, la columna no asoma por la espalda. */
+        public boolean peto = false;
         /** La materia que le cubre, la de antes, y por dónde va el cambio (de 0 a 1, del pecho a las puntas). */
         public Materia piel, pielAntes;
         public float muda = 1;
@@ -955,7 +958,7 @@ public final class Anatomia {
         }
         chapa(vc, p, luz, tinte, m, 0.1f, 0.9f, 10.1f, 11.7f, -0.3f, 0.9f, 0.5f * k, CHAPA_C, chapaColor(v, 90), 0, g);
         // la columna: una fila de vértebras con luz entre ellas
-        int cuantas = 6;
+        int cuantas = v.peto ? 0 : 6;
         for (int i = 0; i < cuantas; i++) {
             float y = 0.9f + i * 1.85f, mece = 0.12f * Mth.sin(t * 0.08f - i * 0.7f), h = (1 + 0.35f * v.denso / 5f + 1.9f * e * Mth.sin((i + 1) * Mth.PI / (cuantas + 1))) * k;
             corte(m, y);

@@ -57,7 +57,9 @@ final class Metal {
             boolean luce = i % 5 == 0;
             Celulas.nanite(vc, p, x, y, z, s, a + (gira > 0 ? Mth.HALF_PI : -Mth.HALF_PI), 0.25f * Mth.sin(t * 0.2f + i), luce, luce ? vena : v.piel != null ? Anatomia.base(v.piel) : Anatomia.tono(v, 1), luz);
         }
-        // los ojos, que miran hacia donde va
+        // los ojos, que miran hacia donde va (el propio no se los ve)
+        if (cerca <= 0)
+            return;
         float sx = -Mth.sin(mira), sz = Mth.cos(mira), abre = Mth.sin(t * 0.021f) > 0.985f ? 0.2f : 1, e = 0.19f * talla * cerca * Math.min(1, k * 1.3f);
         for (int i = -1; i <= 1; i += 2) {
             float x = sx * 0.36f * k * talla + sz * 0.1f * i * talla, z = sz * 0.36f * k * talla - sx * 0.1f * i * talla, y = 0.17f * talla + 0.015f * Mth.sin(t * 0.1f), bx = x + sz * i * e, bz = z - sx * i * e;

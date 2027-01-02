@@ -594,7 +594,7 @@ for n in $LISTA; do
     foto "${N}c"; xdotool key F5; sleep 0.4; foto "${N}d"; xdotool keydown d; sleep 0.7; for z in a b c d; do foto "${N}_2$z"; sleep 0.06; done; xdotool keyup d; xdotool click 1; for z in e f g; do foto "${N}_2$z"; sleep 0.04; done; esperar "NADA" 8
     xdotool key space; sleep 0.12; xdotool key space; sleep 0.1; xdotool keydown space; sleep 0.8; xdotool keyup space; sleep 1; foto "${N}e"; xdotool keydown w; sleep 1; for z in a b c; do foto "${N}_3$z"; sleep 0.1; done; xdotool keyup w; esperar "NADA" 9
     foto "${N}f"; xdotool key F5; sleep 0.4; foto "${N}g"; xdotool key F5; esperar "NADA" 9
-    xdotool key c; sleep 1.2; xdotool mousemove 792 630 click 1; sleep 0.8; foto "${N}h"; sleep 11; xdotool mousemove 792 630 click 1; sleep 0.5; foto "${N}i"; cerrar
+    xdotool key c; sleep 1.2; xdotool mousemove 740 546 click 1; sleep 0.8; foto "${N}h"; sleep 11; xdotool mousemove 740 546 click 1; sleep 0.5; foto "${N}i"; cerrar
   elif [ $n -eq 756 ]; then
     foto "$N"; xdotool key F5; sleep 0.5; foto "${N}b"; xdotool keydown w; sleep 0.9; foto "${N}c"; xdotool keyup w; xdotool key F5; sleep 0.5; foto "${N}d"; xdotool click 1; sleep 0.1; foto "${N}e"; sleep 5.5; rafaga 12 2.1; xdotool key F5
   elif [ $n -eq 757 ]; then

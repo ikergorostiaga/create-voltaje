@@ -25,19 +25,21 @@ public final class JugadorCliente {
     private JugadorCliente() {
     }
 
-    /** El charco, en el suelo o pegado a la pared por la que sube. */
-    static void charco(net.minecraft.world.entity.LivingEntity p, Cuerpo c, PoseStack ms, net.minecraft.client.renderer.MultiBufferSource b, int luz, float pt, float k) {
+    /** El charco, en el suelo o pegado a la pared por la que sube. Desde dentro va más bajo y más plano, para no tapar la vista. */
+    static void charco(net.minecraft.world.entity.LivingEntity p, Cuerpo c, PoseStack ms, net.minecraft.client.renderer.MultiBufferSource b, int luz, float pt, float k, boolean mio) {
         ms.pushPose();
         if (!p.onGround())
             for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL)
                 if (p.level().getBlockCollisions(p, p.getBoundingBox().expandTowards(d.getStepX() * 0.12, 0, d.getStepZ() * 0.12)).iterator().hasNext()) {
-                    ms.translate(d.getStepX() * 0.34, 0.25, d.getStepZ() * 0.34);
+                    ms.translate(d.getStepX() * 0.34, mio ? -0.3 : 0.25, d.getStepZ() * 0.34);
                     // de pie sobre la pared: lo de arriba pasa a mirar hacia fuera
                     ms.mulPose(new org.joml.Quaternionf().rotationTo(0, 1, 0, -d.getStepX(), 0, -d.getStepZ()));
                     break;
                 }
+        if (mio)
+            ms.scale(1, 0.5f, 1);
         CuerpoDibujo.Vista v = CuerpoDibujo.Vista.de(c, p, pt);
-        CuerpoDibujo.charco(ms, b, luz, v, k, 1, net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot) * net.minecraft.util.Mth.DEG_TO_RAD, (float) (p.getX() - p.xo), (float) (p.getZ() - p.zo));
+        CuerpoDibujo.charco(ms, b, luz, v, k, 1, net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot) * net.minecraft.util.Mth.DEG_TO_RAD, (float) (p.getX() - p.xo), (float) (p.getZ() - p.zo), !mio);
         ms.popPose();
     }
 
@@ -65,7 +67,7 @@ public final class JugadorCliente {
             return;
         }
         if (k > 0.02f) {
-            charco(p, c, ms, b, luz, pt, k);
+            charco(p, c, ms, b, luz, pt, k, false);
             if (k >= 0.98f) {
                 event.setCanceled(true);
                 return;
