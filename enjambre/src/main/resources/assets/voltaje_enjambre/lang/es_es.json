@@ -530,7 +530,7 @@
   "andante.voltaje_enjambre.titulo": "Base andante (%s)",
   "andante.voltaje_enjambre.tecla0": "Clic: pisotón",
   "andante.voltaje_enjambre.tecla1": "Mayús: bajarse",
-  "andante.voltaje_enjambre.tecla2": "Mayús+clic: plantar",
+  "andante.voltaje_enjambre.tecla2": "Abajo, Mayús+clic: plantar",
   "andante.voltaje_enjambre.ayuda": "WASD para andar, clic para pisar. Abajo, agachado y clic derecho, se planta",
   "andante.voltaje_enjambre.seca": "Sin energía ni masa no puede andar",
   "andante.voltaje_enjambre.no_sitio": "Aquí no hay sitio para plantarla",

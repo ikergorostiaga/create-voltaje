@@ -176,7 +176,7 @@ public final class ComandoEnjambre {
             ServerPlayer p = quien(c);
             String que = StringArgumentType.getString(c, "que");
             if (que.equals("plantar"))
-                return p.getVehicle() instanceof com.voltaje.enjambre.nido.AndanteEntity a && a.plantar(p) ? 1 : 0;
+                return p.level().getEntitiesOfClass(com.voltaje.enjambre.nido.AndanteEntity.class, p.getBoundingBox().inflate(40), a -> a.es(p)).stream().anyMatch(a -> a.plantar(p)) ? 1 : 0;
             var n = suyo(p);
             if (n == null)
                 return 0;

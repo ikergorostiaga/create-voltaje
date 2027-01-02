@@ -12,6 +12,7 @@ import com.voltaje.enjambre.nido.NidoBlockEntity;
 import com.voltaje.enjambre.red.Red;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -58,7 +59,8 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
     @Nullable
     private BlockPos veta;
     private double mejor = 999;
-    private int atasco = 0, espera = 0, muerde = 0, cargas = 0;
+    private static final Direction[] SALIDAS = { Direction.UP, Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST, Direction.DOWN };
+    private int atasco = 0, espera = 0, muerde = 0, cargas = 0, salida = 0;
     private float masa = 0;
     /** Está encima de otra. */
     private boolean junta = false;
@@ -197,12 +199,17 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
             getNavigation().stop();
             mejor = 999;
             atasco = 0;
+            salida = 0;
             return true;
         }
         getLookControl().setLookAt(a.x, a.y, a.z);
         if (nube()) {
             getNavigation().stop();
-            Vec3 v = a.subtract(position());
+            // si va a salir de la nube, no se mete dentro de lo que busca (un nido, un cofre): apunta a un lado libre, primero por encima
+            Direction s = SALIDAS[salida];
+            Vec3 v = (dentro ? a : a.add(Vec3.atLowerCornerOf(s.getNormal()).scale(Math.min(1.35, cerca * 0.75)))).subtract(position());
+            if (!dentro && v.length() < 0.05)
+                salida = (salida + 1) % SALIDAS.length;
             v = v.length() < 0.34 ? v : v.normalize().scale(0.34);
             if (pasa(position().add(v)))
                 setPos(position().add(v));

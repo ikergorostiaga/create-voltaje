@@ -315,7 +315,10 @@ public final class EnjambreHud {
 
     /** Cómo va la base andante: su masa, su energía y lo que se puede hacer desde la proa. */
     private static void andante(GuiGraphics g, Font f, com.voltaje.enjambre.nido.AndanteEntity b, int w, int h) {
-        int ancho = 112, x = w - ancho - 6, y = h / 2 - 34, luz = 0xFF000000 | b.color();
+        int ancho = 112;
+        for (int i = 0; i < 3; i++)
+            ancho = Math.max(ancho, f.width(Component.translatable("andante.voltaje_enjambre.tecla" + i)) + 13);
+        int x = w - ancho - 6, y = h / 2 - 34, luz = 0xFF000000 | b.color();
         g.fill(x, y, x + ancho, y + 72, 0xB0101418);
         g.fill(x, y, x + 2, y + 72, luz);
         g.drawString(f, Component.translatable("andante.voltaje_enjambre.titulo", b.edificios().length), x + 7, y + 4, 0xFFFFFFFF, true);

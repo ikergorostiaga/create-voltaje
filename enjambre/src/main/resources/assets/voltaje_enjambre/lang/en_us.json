@@ -530,7 +530,7 @@
   "andante.voltaje_enjambre.titulo": "Walking base (%s)",
   "andante.voltaje_enjambre.tecla0": "Click: stomp",
   "andante.voltaje_enjambre.tecla1": "Shift: get off",
-  "andante.voltaje_enjambre.tecla2": "Shift+click: plant",
+  "andante.voltaje_enjambre.tecla2": "On foot, Shift+click: plant",
   "andante.voltaje_enjambre.ayuda": "WASD to walk, click to stomp. On the ground, sneak and right-click to plant it",
   "andante.voltaje_enjambre.seca": "It cannot walk without power or mass",
   "andante.voltaje_enjambre.no_sitio": "There is no room to plant it here",

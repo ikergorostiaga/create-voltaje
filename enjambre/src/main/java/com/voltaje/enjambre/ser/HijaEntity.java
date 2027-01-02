@@ -323,6 +323,11 @@ public class HijaEntity extends CriaEntity {
 
     // ------------------------------------------------------------------ lo demás
 
+    /** Qué está haciendo, para las pruebas. */
+    public String cuenta() {
+        return "viajes " + viajes + ", tarea " + tarea + ", bolsa " + bolsa + ", en " + blockPosition() + (nube() ? " nube" : "");
+    }
+
     /** Lo que llevaba encima, que se queda quien la recoge. */
     public List<ItemStack> vaciar() {
         List<ItemStack> l = new ArrayList<>(bolsa);

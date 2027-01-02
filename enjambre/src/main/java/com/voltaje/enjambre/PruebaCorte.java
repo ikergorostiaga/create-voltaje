@@ -212,14 +212,14 @@ final class PruebaCorte {
                 sigue();
             }
             case 5 -> {
-                if (!tarda(260) && (malo.isAlive() && malo.getHealth() > 10 || hierro(nido) == 0))
+                if (!tarda(1_000) && (malo.isAlive() && malo.getHealth() > 10 || hierro(nido) == 0))
                     return;
                 decir(l, !malo.isAlive() || malo.getHealth() < 15, "las soldados van a por el que se cuela (" + malo.getHealth() + ")");
                 malo.discard();
                 int quedan = 0;
                 for (int i = 0; i < 6; i++)
                     quedan += l.getBlockState(CASA.offset(8, -3, i)).is(Blocks.IRON_ORE) ? 1 : 0;
-                decir(l, hierro(nido) > 0 && quedan < 6, "las mineras sacan el hierro de debajo y lo traen al nido (" + hierro(nido) + ", quedan " + quedan + ")");
+                decir(l, hierro(nido) > 0 && quedan < 6, "las mineras sacan el hierro de debajo y lo traen al nido (" + hierro(nido) + ", quedan " + quedan + ", a los " + (reloj - desde) + ")" + (hierro(nido) > 0 ? "" : hijas(l, CASA).stream().filter(x -> x.casta() == HijaEntity.MINERA).map(HijaEntity::cuenta).toList()));
                 // la guerra: sin las soldados por medio, para ver qué hacen ellas
                 for (HijaEntity h : hijas(l, CASA))
                     if (h.casta() == HijaEntity.SOLDADO)

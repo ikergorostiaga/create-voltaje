@@ -171,7 +171,7 @@ esc(789, 0, [N('spectator'), DIA, *NADIE, SER('alien ya'), f'voltaje_enjambre co
 esc(790, 0, [*ALIEN, DIA, *NADIE, *NIDO5(5, 2600), f'setblock 72 {Y} 32 {H}extractor{{Crecido:200}}', f'setblock 84 {Y} 32 {H}escupidor{{Crecido:200}}', f'setblock 78 {Y} 26 {H}fabrica{{Crecido:200}}', f'setblock 78 {Y} 38 {H}hormiguero{{Crecido:200}}', HAB('todas', 9), MASA(400), f'tp @a 78.5 {Y} 28.6 180 4'],
     pasos(790, (3, BAS('andar'), DI('790a')), (24, *[f'summon husk {x} {Y} {z} {{Tags:["bicho"],NoAI:1b}}' for x, z in ((77, 2), (79.5, 1), (78.5, 4), (81, 2.5))], DI('790b')), (48, 'ride @a[limit=1] dismount', N('spectator'), DI('790c'))), 7, 84)
 esc(791, 0, [*ALIEN, DIA, *NADIE, *NIDO5(5, 2600), f'setblock 72 {Y} 32 {H}extractor{{Crecido:200}}', f'setblock 84 {Y} 32 {H}escupidor{{Crecido:200}}', f'setblock 78 {Y} 26 {H}trono{{Crecido:200}}', HAB('todas', 9), MASA(400), f'tp @a 78.5 {Y} 28.6 180 10'],
-    pasos(791, (2, BAS('andar')), (14, DI('791b')), (22, BAS('plantar'), N('spectator'), f'tp @a 78.5 {Y + 8} 14 0 28', DI('791c'))), 7, 34)
+    pasos(791, (2, BAS('andar')), (14, DI('791b')), (22, N('spectator'), f'tp @a 78.5 {Y + 8} 14 0 28', BAS('plantar'), DI('791c'))), 7, 34)
 # sus cuatro ayudas
 esc(792, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'trono', H + 'membrana_viva')], [], 3, 170)
 esc(793, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'brote_rival', H + 'nido')], [], 3, 190)
