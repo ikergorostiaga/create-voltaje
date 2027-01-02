@@ -157,7 +157,18 @@ public class CriasScreen extends PantallaEnjambre {
         g.pose().scale(talla, talla, -talla);
         g.pose().mulPose(new Quaternionf().rotateZ(Mth.PI).rotateX(-0.42f).rotateY(t * 0.025f));
         Lighting.setupForEntityInInventory();
-        CriaRenderer.cuerpo(g.pose(), g.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, c.color, t, t * 0.02f, e == null ? 0 : e.nubosa, trabajo < 0 ? ticks / 60 % 4 : trabajo, true, false, e == null ? 3 : e.getId());
+        // mirando hacia fuera, como en el mundo
+        g.pose().mulPose(new Quaternionf().rotateY(Mth.PI));
+        int hace = trabajo < 0 ? ticks / 60 % 4 : trabajo;
+        float suelta = e == null ? 0 : e.nubosa;
+        if (suelta < 0.95f) {
+            g.pose().pushPose();
+            g.pose().scale(1 - suelta, 1 - suelta, 1 - suelta);
+            Corte.hija(g.bufferSource().getBuffer(Celulas.tipo()), g.pose(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, t, t * 0.02f, 1, c.color, CriaRenderer.casta(hace), 1);
+            g.pose().popPose();
+        }
+        if (suelta > 0.05f)
+            CriaRenderer.cuerpo(g.pose(), g.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, c.color, t, 0, suelta, hace, true, false, e.getId());
         g.flush();
         g.pose().popPose();
         Lighting.setupFor3DItems();

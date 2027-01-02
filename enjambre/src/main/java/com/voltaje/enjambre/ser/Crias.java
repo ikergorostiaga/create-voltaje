@@ -27,7 +27,7 @@ public final class Crias {
     /** Las que están cargadas en el mundo donde está. */
     public static List<CriaEntity> de(Player p) {
         Level l = p.level();
-        return l.getEntitiesOfClass(CriaEntity.class, p.getBoundingBox().inflate(160), x -> x.isAlive() && x.es(p));
+        return l.getEntitiesOfClass(CriaEntity.class, p.getBoundingBox().inflate(160), x -> x.getClass() == CriaEntity.class && x.isAlive() && x.es(p));
     }
 
     /** Las que puede tener: según lo que sepa, y una más por cada nivel de su nido. */
@@ -80,7 +80,7 @@ public final class Crias {
     }
 
     public static void una(ServerPlayer p, Cuerpo c, int dato) {
-        if (!(p.level().getEntity(dato >> 3) instanceof CriaEntity e) || !e.es(p) || !e.isAlive())
+        if (!(p.level().getEntity(dato >> 3) instanceof CriaEntity e) || e.getClass() != CriaEntity.class || !e.es(p) || !e.isAlive())
             return;
         int que = dato & 7;
         if (que == ADENTRO)

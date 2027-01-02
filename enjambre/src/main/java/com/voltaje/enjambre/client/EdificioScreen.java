@@ -104,6 +104,8 @@ public class EdificioScreen extends PantallaEnjambre {
             estomago(g, m, x + 106, y + 22, 178);
         else if (e instanceof DefensaBlockEntity m)
             defensa(g, m, x + 106, y + 22, 178);
+        else if (e instanceof com.voltaje.enjambre.base.TronoBlockEntity m)
+            trono(g, m, x + 106, y + 22, 178);
     }
 
     private static String t(String que, Object... a) {
@@ -230,6 +232,51 @@ public class EdificioScreen extends PantallaEnjambre {
             pedir(EstomagoBlockEntity.AJUSTE, EstomagoBlockEntity.TRAGA);
         if (interruptor(g, x, yy + 70, w, t("estomago:muerde"), e.ajuste(EstomagoBlockEntity.MUERDE), luz))
             pedir(EstomagoBlockEntity.AJUSTE, EstomagoBlockEntity.MUERDE);
+    }
+
+    /** La corte: cuántas crías de cada oficio quiere que ponga y cuántas hay. */
+    private void trono(GuiGraphics g, com.voltaje.enjambre.base.TronoBlockEntity e, int x, int y, int w) {
+        int luz = 0xFF000000 | e.color, tope = e.maximo();
+        g.drawString(font, t("trono:corte"), x, y, 0xFFFFFFFF, false);
+        String van = t("trono:van", e.total(), tope);
+        g.drawString(font, van, x + w - font.width(van), y, GRIS, false);
+        for (int i = 0; i < e.quiere.length; i++) {
+            int fy = y + 12 + i * 34, casta = i;
+            boolean pone = e.pone == i, s = sobre(x, fy, w, 32);
+            g.fill(x, fy, x + w, fy + 32, pone ? luz : s ? ACERO : SOMBRA);
+            g.fillGradient(x + 1, fy + 1, x + w - 1, fy + 31, 0xFF18222C, OSCURO);
+            float pt = minecraft.getTimer().getGameTimeDeltaPartialTick(false), tt = ticks + pt;
+            maqueta(g, x + 2, fy + 2, 34, 28, 21, 8, 0.7f + tt * 0.012f, ms -> Corte.hija(g.bufferSource().getBuffer(Celulas.tipo()), ms, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, tt, tt * 0.06f, s ? 1 : 0, e.color, casta, s ? 1 : 0));
+            g.drawString(font, t("trono:casta" + i), x + 40, fy + 4, 0xFFFFFFFF, false);
+            String l = t("trono:hace" + i);
+            Trazo.texto(g, font, l, x + 40, fy + 14, 0.75f, GRIS, false);
+            // las que hay y las que se le piden
+            for (int k = 0; k < Math.max(e.quiere[i], e.hay[i]) && k < 13; k++)
+                Trazo.hexagono(g, x + 43 + k * 7, fy + 26, 2.8f, k < e.hay[i] ? luz : k == e.hay[i] && pone ? Celulas.mezcla(e.color, 0.4f + 0.3f * Mth.sin(ticks * 0.3f)) : 0xFF33404C);
+            String n = "" + e.quiere[i];
+            g.drawCenteredString(font, n, x + w - 24, fy + 18, 0xFFFFFFFF);
+            if (chico(g, x + w - 44, fy + 15, "−", e.quiere[i] > 0, luz))
+                pedir(com.voltaje.enjambre.base.TronoBlockEntity.QUIERE, i * 2);
+            if (chico(g, x + w - 17, fy + 15, "+", e.pedidas() < tope, luz))
+                pedir(com.voltaje.enjambre.base.TronoBlockEntity.QUIERE, i * 2 + 1);
+        }
+        int yy = y + 117;
+        float q = e.pone < 0 ? 0 : Mth.clamp((float) e.avance / e.tarda(), 0, 1);
+        for (int k = 0; k < 29; k++) {
+            float ola = 0.7f + 0.3f * Mth.sin(ticks * 0.3f - k * 0.6f);
+            Trazo.hexagono(g, x + 4 + k * 6.05f, yy, 3, k < q * 29 ? Celulas.mezcla(e.color, ola) : 0xFF26303A);
+        }
+        g.drawString(font, e.informe(), x, yy + 7, e.pone < 0 ? GRIS : 0xFFD8E2EA, false);
+        parrafo(g, Component.translatable("trono.voltaje_enjambre.nota"), x, yy + 18, w, 0xFF7C8A96);
+    }
+
+    /** Un botón de un solo signo. */
+    private boolean chico(GuiGraphics g, int x, int y, String que, boolean puede, int luz) {
+        boolean s = sobre(x, y, 14, 14);
+        g.fill(x, y, x + 14, y + 14, puede && s ? luz : puede ? ACERO : SOMBRA);
+        g.fill(x + 1, y + 1, x + 13, y + 13, OSCURO);
+        g.drawCenteredString(font, que, x + 7, y + 3, puede ? 0xFFFFFFFF : 0xFF4A5662);
+        return s && puede && clic;
     }
 
     private void defensa(GuiGraphics g, DefensaBlockEntity e, int x, int y, int w) {

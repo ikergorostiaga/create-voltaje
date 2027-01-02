@@ -34,6 +34,10 @@ public class CorazonBlockEntity extends SmartBlockEntity implements BloqueConBE.
     @Nullable
     private UUID reina;
     private int perdida = 0;
+    /** La ola con la que pasa a ser nuestra (0, si no toca), de qué color y de quién. */
+    public static final int OLA = 70;
+    public int ola = 0, color = Cuerpo.COLORES[0];
+    private String nombre = "";
 
     public CorazonBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -52,10 +56,51 @@ public class CorazonBlockEntity extends SmartBlockEntity implements BloqueConBE.
         return reina != null;
     }
 
+    public boolean nuestro() {
+        return getBlockState().getValue(CorazonBlock.NUESTRO);
+    }
+
     @Override
     public void usar(Player p, boolean agachado) {
-        if (late())
+        if (nuestro())
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable("colmena.voltaje_enjambre.de", nombre), true);
+        else if (late())
             despertar(p);
+        else if (p instanceof net.minecraft.server.level.ServerPlayer s)
+            tomar(s);
+    }
+
+    /** Su reina ya no está: el corazón vuelve a latir, pero con nosotros. */
+    public boolean tomar(net.minecraft.server.level.ServerPlayer p) {
+        Cuerpo c = Cuerpo.alien(p);
+        if (c == null || nuestro() || late() || !Colmena.conquistar(p, worldPosition))
+            return false;
+        color = c.color;
+        nombre = p.getGameProfile().getName();
+        ola = 1;
+        level.setBlockAndUpdate(worldPosition, getBlockState().setValue(CorazonBlock.LATE, true).setValue(CorazonBlock.NUESTRO, true));
+        level.playSound(null, worldPosition, EnjambreRegistro.SON_TITAN.get(), SoundSource.BLOCKS, 2, 1);
+        Cuerpo.decir(p, "Ahora también es nuestra. Mandará mineral, masa y energía al nido cada minuto");
+        sendData();
+        return true;
+    }
+
+    /** La ola cambia lo que va pillando, de dentro afuera y de abajo arriba. */
+    private void cambiar(ServerLevel l) {
+        int r = Colmena.RADIO + 3;
+        double a = (double) (ola - 1) / OLA * 32, b = (double) ola / OLA * 32;
+        for (BlockPos q : BlockPos.betweenClosed(worldPosition.offset(-r, -7, -r), worldPosition.offset(r, 20, r))) {
+            double d = Math.sqrt(q.distSqr(worldPosition));
+            if (d < a || d >= b)
+                continue;
+            BlockState st = Colmena.nuestro(l.getBlockState(q));
+            if (st != null)
+                l.setBlock(q, st, 2);
+        }
+        if (ola % 10 == 1)
+            Red.efecto(l, Red.ONDA, null, worldPosition.getBottomCenter().add(0, -1.6, 0), 4 + ola * 0.2f, color);
+        ola = ola >= OLA ? 0 : ola + 1;
+        setChanged();
     }
 
     public void despertar(@Nullable Player p) {
@@ -79,6 +124,11 @@ public class CorazonBlockEntity extends SmartBlockEntity implements BloqueConBE.
         }
         if (!late() || !(level instanceof ServerLevel l))
             return;
+        if (nuestro()) {
+            if (ola > 0)
+                cambiar(l);
+            return;
+        }
         if (despierta > 0) {
             if (++despierta > SALE)
                 salir(l);
@@ -112,6 +162,7 @@ public class CorazonBlockEntity extends SmartBlockEntity implements BloqueConBE.
         ReinaEntity r = new ReinaEntity(EnjambreRegistro.REINA.get(), l);
         r.moveTo(worldPosition.getX() + 0.5, worldPosition.getY() + 1.1, worldPosition.getZ() + 0.5, l.random.nextFloat() * 360, 0);
         r.casa(worldPosition);
+        r.fuerza(Colmena.nivel(l, worldPosition));
         r.setTarget(Colmena.cerca(l, worldPosition, 40));
         // baja del trono de un salto
         r.atacar(ReinaEntity.SALTO);
@@ -136,6 +187,9 @@ public class CorazonBlockEntity extends SmartBlockEntity implements BloqueConBE.
     protected void write(CompoundTag t, HolderLookup.Provider r, boolean cliente) {
         super.write(t, r, cliente);
         t.putInt("Despierta", despierta);
+        t.putInt("Ola", ola);
+        t.putInt("Color", color);
+        t.putString("Nombre", nombre);
         if (reina != null)
             t.putUUID("Reina", reina);
     }
@@ -144,6 +198,9 @@ public class CorazonBlockEntity extends SmartBlockEntity implements BloqueConBE.
     protected void read(CompoundTag t, HolderLookup.Provider r, boolean cliente) {
         super.read(t, r, cliente);
         despierta = t.getInt("Despierta");
+        ola = t.getInt("Ola");
+        color = t.contains("Color") ? t.getInt("Color") : Cuerpo.COLORES[0];
+        nombre = t.getString("Nombre");
         reina = t.hasUUID("Reina") ? t.getUUID("Reina") : null;
     }
 }

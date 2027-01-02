@@ -24,6 +24,7 @@ public class EnjambreBlockEntities {
 
     public static final BlockEntityEntry<NidoBlockEntity> NIDO = VoltajeEnjambre.REGISTRATE.<NidoBlockEntity>blockEntity("nido", NidoBlockEntity::new).validBlocks(EnjambreBlocks.NIDO).renderer(() -> com.voltaje.enjambre.client.NidoRenderer::new).register();
     public static final BlockEntityEntry<CorazonBlockEntity> CORAZON = VoltajeEnjambre.REGISTRATE.<CorazonBlockEntity>blockEntity("corazon_colmena", CorazonBlockEntity::new).validBlocks(EnjambreBlocks.CORAZON).renderer(() -> com.voltaje.enjambre.client.CorazonRenderer::new).register();
+    public static final BlockEntityEntry<com.voltaje.enjambre.colmena.BroteBlockEntity> BROTE = VoltajeEnjambre.REGISTRATE.<com.voltaje.enjambre.colmena.BroteBlockEntity>blockEntity("brote_rival", com.voltaje.enjambre.colmena.BroteBlockEntity::new).validBlocks(EnjambreBlocks.BROTE).renderer(() -> com.voltaje.enjambre.client.BroteRenderer::new).register();
     public static final BlockEntityEntry<ExtractorBlockEntity> EXTRACTOR = VoltajeEnjambre.REGISTRATE.<ExtractorBlockEntity>blockEntity("extractor", ExtractorBlockEntity::new).validBlocks(EnjambreBlocks.EXTRACTOR)
             .renderer(() -> com.voltaje.enjambre.client.EdificioRenderer::new).register();
     public static final BlockEntityEntry<ManantialBlockEntity> MANANTIAL = VoltajeEnjambre.REGISTRATE.<ManantialBlockEntity>blockEntity("manantial", ManantialBlockEntity::new).validBlocks(EnjambreBlocks.MANANTIAL)
@@ -31,6 +32,8 @@ public class EnjambreBlockEntities {
     public static final BlockEntityEntry<FabricaBlockEntity> FABRICA = VoltajeEnjambre.REGISTRATE.<FabricaBlockEntity>blockEntity("fabrica", FabricaBlockEntity::new).validBlocks(EnjambreBlocks.FABRICA)
             .renderer(() -> com.voltaje.enjambre.client.EdificioRenderer::new).register();
     public static final BlockEntityEntry<EstomagoBlockEntity> ESTOMAGO = VoltajeEnjambre.REGISTRATE.<EstomagoBlockEntity>blockEntity("estomago", EstomagoBlockEntity::new).validBlocks(EnjambreBlocks.ESTOMAGO)
+            .renderer(() -> com.voltaje.enjambre.client.EdificioRenderer::new).register();
+    public static final BlockEntityEntry<com.voltaje.enjambre.base.TronoBlockEntity> TRONO = VoltajeEnjambre.REGISTRATE.<com.voltaje.enjambre.base.TronoBlockEntity>blockEntity("trono", com.voltaje.enjambre.base.TronoBlockEntity::new).validBlocks(EnjambreBlocks.TRONO)
             .renderer(() -> com.voltaje.enjambre.client.EdificioRenderer::new).register();
     public static final BlockEntityEntry<HormigueroBlockEntity> HORMIGUERO = VoltajeEnjambre.REGISTRATE.<HormigueroBlockEntity>blockEntity("hormiguero", HormigueroBlockEntity::new).validBlocks(EnjambreBlocks.HORMIGUERO)
             .renderer(() -> com.voltaje.enjambre.client.EdificioRenderer::new).register();

@@ -81,6 +81,14 @@ public class NidoRenderer extends SafeBlockEntityRenderer<NidoBlockEntity> {
                 }
             }
         }
+        float cuatro = crece(n, 3), cinco = crece(n, 4);
+        if (cuatro > 0) {
+            Obras.Obra o = EdificioRenderer.obra(t, 1, c);
+            Anatomia.cielo(null);
+            Corte.nido(vc, ms, l, t, cuatro, cinco, o);
+            EdificioRenderer.luces(ms, b, o);
+            vc = b.getBuffer(Celulas.tipo());
+        }
         // la masa que guarda: un remolino más gordo cuanta más hay, y el núcleo
         float y = 1.12f * uno + 0.04f * Mth.sin(t * 0.07f), nu = (0.15f + 0.04f * late) * uno;
         Celulas.caja(vc, p, 0, y, 0, nu, nu, nu, t * 0.03f, t * 0.021f, Celulas.LUZ + 4, Celulas.entre(c, 0xFFFFFF, 0.25f + 0.25f * late), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
@@ -137,6 +145,6 @@ public class NidoRenderer extends SafeBlockEntityRenderer<NidoBlockEntity> {
 
     @Override
     public AABB getRenderBoundingBox(NidoBlockEntity be) {
-        return new AABB(be.getBlockPos()).inflate(3, 6, 3);
+        return new AABB(be.getBlockPos()).inflate(4, 9, 4);
     }
 }

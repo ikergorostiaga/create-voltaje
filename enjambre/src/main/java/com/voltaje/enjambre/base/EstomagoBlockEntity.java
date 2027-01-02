@@ -94,7 +94,8 @@ public class EstomagoBlockEntity extends EdificioBlockEntity {
                 continue;
             Vec3 d = b.subtract(x.position());
             double plano = d.horizontalDistance();
-            if (plano < 0.75 && Math.abs(d.y) < 1.2) {
+            // a la que se queda dando vueltas por el borde la acaba atrapando
+            if (plano < 0.75 && Math.abs(d.y) < 1.2 || plano < 2.6 && ticks % 60 == 0) {
                 ItemStack r = ItemHandlerHelper.insertItem(entra, x.getItem().copy(), false);
                 l.playSound(null, worldPosition, EnjambreRegistro.SON_ABSORBER.get(), SoundSource.BLOCKS, 0.4f, 0.7f);
                 mordiscos++;
@@ -113,7 +114,7 @@ public class EstomagoBlockEntity extends EdificioBlockEntity {
     }
 
     private void morder(ServerLevel l, NidoBlockEntity n) {
-        for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(1.3, 2, 1.3), v -> v instanceof Enemy && v.isAlive() && !v.isInvulnerable() && !(v instanceof CriaEntity) && Cuerpo.alien(v) == null)) {
+        for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(1.3, 2, 1.3), v -> v instanceof Enemy && v.isAlive() && !v.isInvulnerable() && Cuerpo.alien(v) == null)) {
             v.invulnerableTime = 0;
             v.hurt(l.damageSources().stalagmite(), 6 + 3 * nivel);
             v.setDeltaMovement(worldPosition.getBottomCenter().subtract(v.position()).multiply(0.12, 0, 0.12).add(0, 0.25, 0));

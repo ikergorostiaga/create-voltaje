@@ -35,7 +35,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 /** La colmena rival: otro enjambre que cayó en otro sitio. Se busca desde el nido, aparece al acercarse y dentro espera su reina. */
 public final class Colmena {
 
-    public static final int SIN_HACER = 0, VIVA = 1, MUERTA = 2;
+    public static final int SIN_HACER = 0, VIVA = 1, MUERTA = 2, NUESTRA = 3;
     /** Lo ancha que es, desde el corazón. */
     public static final int RADIO = 17;
     private static final ResourceKey<LootTable> BOTIN = ResourceKey.create(Registries.LOOT_TABLE, VoltajeEnjambre.rl("colmena"));
@@ -49,11 +49,19 @@ public final class Colmena {
 
         private static final class Una {
             BlockPos sitio;
-            int como;
+            int como, nivel;
+            /** De quién es, si la han conquistado. */
+            @Nullable
+            java.util.UUID dueno;
 
-            Una(BlockPos q, int como) {
+            Una(BlockPos q, int como, int nivel) {
                 this.sitio = q;
                 this.como = como;
+                this.nivel = nivel;
+            }
+
+            boolean acabada() {
+                return como == MUERTA || como == NUESTRA;
             }
         }
 
@@ -67,7 +75,9 @@ public final class Colmena {
             Datos d = new Datos();
             for (Tag x : t.getList("Todas", Tag.TAG_COMPOUND)) {
                 CompoundTag k = (CompoundTag) x;
-                d.todas.add(new Una(BlockPos.of(k.getLong("Sitio")), k.getInt("Como")));
+                Una u = new Una(BlockPos.of(k.getLong("Sitio")), k.getInt("Como"), Math.max(1, k.getInt("Nivel")));
+                u.dueno = k.hasUUID("Dueno") ? k.getUUID("Dueno") : null;
+                d.todas.add(u);
             }
             return d;
         }
@@ -79,6 +89,9 @@ public final class Colmena {
                 CompoundTag x = new CompoundTag();
                 x.putLong("Sitio", u.sitio.asLong());
                 x.putInt("Como", u.como);
+                x.putInt("Nivel", u.nivel);
+                if (u.dueno != null)
+                    x.putUUID("Dueno", u.dueno);
                 k.add(x);
             }
             t.put("Todas", k);
@@ -111,15 +124,15 @@ public final class Colmena {
         }
         Datos d = Datos.de(l);
         Datos.Una ya = c.colmena == null ? null : d.en(c.colmena, 2);
-        if (ya != null && ya.como != MUERTA) {
+        if (ya != null && !ya.acabada()) {
             Cuerpo.decir(p, "Sigue ahí. La marca de arriba de la pantalla nos lleva hasta ella");
             return;
         }
         // alguna que ya esté encontrada, o una nueva
         for (Datos.Una u : d.todas)
-            if (u.como != MUERTA && Math.hypot(u.sitio.getX() - p.getX(), u.sitio.getZ() - p.getZ()) < LEJOS + 200)
+            if (!u.acabada() && Math.hypot(u.sitio.getX() - p.getX(), u.sitio.getZ() - p.getZ()) < LEJOS + 200)
                 ya = u;
-        if (ya == null || ya.como == MUERTA) {
+        if (ya == null || ya.acabada()) {
             RandomSource r = p.getRandom();
             BlockPos q = p.blockPosition();
             for (int i = 0; i < 24; i++) {
@@ -128,7 +141,8 @@ public final class Colmena {
                 if (tierra(l, q.getX(), q.getZ()) && tierra(l, q.getX() + 14, q.getZ()) && tierra(l, q.getX() - 14, q.getZ()) && tierra(l, q.getX(), q.getZ() + 14) && tierra(l, q.getX(), q.getZ() - 14))
                     break;
             }
-            ya = new Datos.Una(q, SIN_HACER);
+            // cada una que cae hace más fuerte a la siguiente
+            ya = new Datos.Una(q, SIN_HACER, 1 + (int) d.todas.stream().filter(Datos.Una::acabada).count());
             d.todas.add(ya);
             d.setDirty();
         }
@@ -143,7 +157,7 @@ public final class Colmena {
     public static BlockPos plantar(ServerLevel l, BlockPos en) {
         BlockPos q = hacer(l, en, l.getRandom());
         Datos d = Datos.de(l);
-        d.todas.add(new Datos.Una(q, VIVA));
+        d.todas.add(new Datos.Una(q, VIVA, 1));
         d.setDirty();
         return q;
     }
@@ -151,7 +165,7 @@ public final class Colmena {
     /** Una que se hará cuando alguien se acerque, como las que se encuentran desde el nido. */
     public static void apuntar(ServerLevel l, BlockPos en) {
         Datos d = Datos.de(l);
-        d.todas.add(new Datos.Una(en, SIN_HACER));
+        d.todas.add(new Datos.Una(en, SIN_HACER, 1));
         d.setDirty();
     }
 
@@ -182,11 +196,60 @@ public final class Colmena {
         }
         if (c != null && c.colmena != null) {
             Datos.Una u = d.en(c.colmena, 2);
-            if (u != null && u.como == MUERTA) {
+            if (u != null && u.acabada()) {
                 c.colmena = null;
                 c.avisar();
             }
         }
+    }
+
+    /** Sigue en guerra con nosotros, esté hecha ya o no. */
+    public static boolean enemiga(ServerLevel l, BlockPos q) {
+        Datos.Una u = Datos.de(l).en(q, 3);
+        return u != null && !u.acabada();
+    }
+
+    /** Lo fuerte que es la de ese sitio: la primera 1, y cada una que se encuentra después, más. */
+    public static int nivel(ServerLevel l, BlockPos q) {
+        Datos.Una u = Datos.de(l).en(q, 3);
+        return u == null ? 1 : u.nivel;
+    }
+
+    /** Cuántas ha conquistado ese jugador. */
+    public static int nuestras(ServerPlayer p) {
+        int n = 0;
+        for (ServerLevel l : p.server.getAllLevels())
+            for (Datos.Una u : Datos.de(l).todas)
+                if (u.como == NUESTRA && p.getUUID().equals(u.dueno))
+                    n++;
+        return n;
+    }
+
+    /** ¿Ha caído su reina y nadie se la ha quedado todavía? */
+    public static boolean libre(ServerLevel l, BlockPos q) {
+        Datos.Una u = Datos.de(l).en(q, 3);
+        return u != null && u.como == MUERTA;
+    }
+
+    /** Se queda con una que ya no tiene reina. El cambio lo va haciendo el corazón, de dentro afuera. */
+    public static boolean conquistar(ServerPlayer p, BlockPos q) {
+        Datos d = Datos.de(p.serverLevel());
+        Datos.Una u = d.en(q, 3);
+        if (u == null || u.como != MUERTA)
+            return false;
+        u.como = NUESTRA;
+        u.dueno = p.getUUID();
+        d.setDirty();
+        Logros.dar(p, "conquista");
+        if (nuestras(p) >= 3)
+            Logros.dar(p, "conquista3");
+        return true;
+    }
+
+    /** Si eso es de la colmena, lo que pasa a ser cuando es nuestra. */
+    @Nullable
+    static BlockState nuestro(BlockState st) {
+        return st.is(EnjambreBlocks.COSTRA.get()) ? EnjambreBlocks.MURO.getDefaultState() : st.is(EnjambreBlocks.VENA.get()) ? EnjambreBlocks.MEMBRANA.getDefaultState() : null;
     }
 
     private static boolean cargado(ServerLevel l, BlockPos q) {

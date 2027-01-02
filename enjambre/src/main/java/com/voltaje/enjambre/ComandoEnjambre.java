@@ -151,6 +151,18 @@ public final class ComandoEnjambre {
             c.getSource().sendSuccess(() -> Component.literal("El corazón está en " + q.toShortString()), true);
             return q.getY();
         })));
+        // la guerra, sin esperar: que vengan ya, que planten un brote o quedarse con una colmena sin reina
+        raiz.then(Commands.literal("guerra").then(Commands.argument("quien", EntityArgument.player()).then(Commands.literal("ataque").executes(c -> {
+            var n = com.voltaje.enjambre.nido.NidoBlockEntity.suyo(quien(c), Cuerpo.de(quien(c)));
+            return n == null ? 0 : n.guerra.empezar(quien(c).serverLevel(), quien(c));
+        })).then(Commands.literal("brote").executes(c -> {
+            var n = com.voltaje.enjambre.nido.NidoBlockEntity.suyo(quien(c), Cuerpo.de(quien(c)));
+            BlockPos q = n == null ? null : n.guerra.sembrar(quien(c).serverLevel(), quien(c));
+            if (q == null)
+                return 0;
+            c.getSource().sendSuccess(() -> Component.literal("El brote está en " + q.toShortString()), true);
+            return 1;
+        }))));
         // el ataque que empieza la reina que esté más cerca
         raiz.then(Commands.literal("reina").then(Commands.argument("ataque", IntegerArgumentType.integer(0, 5)).executes(c -> {
             var v = c.getSource().getLevel().getEntitiesOfClass(com.voltaje.enjambre.colmena.ReinaEntity.class, net.minecraft.world.phys.AABB.ofSize(c.getSource().getPosition(), 80, 80, 80));

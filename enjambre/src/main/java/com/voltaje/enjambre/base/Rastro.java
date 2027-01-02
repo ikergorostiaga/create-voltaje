@@ -23,16 +23,21 @@ public final class Rastro {
     private Rastro() {
     }
 
+    /** El mundo de las ayudas con dibujos dice que no tiene nada cargado. */
+    private static boolean hay(Level l, BlockPos q) {
+        return !(l instanceof net.minecraft.server.level.ServerLevel) || l.isLoaded(q);
+    }
+
     /** ¿Cabe una hormiga ahí? */
     public static boolean libre(Level l, BlockPos q) {
-        if (!l.isLoaded(q))
+        if (!hay(l, q))
             return false;
         BlockState st = l.getBlockState(q);
         return st.getFluidState().isEmpty() && st.getCollisionShape(l, q).isEmpty();
     }
 
     private static boolean firme(Level l, BlockPos q) {
-        return l.isLoaded(q) && !l.getBlockState(q).getCollisionShape(l, q).isEmpty();
+        return hay(l, q) && !l.getBlockState(q).getCollisionShape(l, q).isEmpty();
     }
 
     /** Lo que cuesta andar por ahí: poco por el suelo, más por una pared o un techo, y nada si no hay dónde agarrarse. */

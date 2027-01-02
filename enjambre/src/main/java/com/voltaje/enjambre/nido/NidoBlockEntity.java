@@ -57,14 +57,17 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 /** El nido: guarda masa, la fabrica con energía, refina minerales, recarga a su dueño, se defiende y crece. */
 public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usable, TieneEnergia, IHaveGoggleInformation {
 
-    public static final int NIVELES = 3, HUECOS = 6, FE_REFINAR = 1_200;
-    private static final int[] CABE = { 200, 400, 800 }, TARDA = { 100, 60, 35 };
-    private static final float[] SACA = { 2, 2.5f, 3 };
-    /** Lo que cuesta pasar al segundo y al tercer nivel: la masa del nido y las materias del dueño. */
-    public static final int[] MASA_CRECER = { 120, 300 };
-    public static final List<List<Coste>> CRECER = List.of(List.of(new Coste(Materia.HIERRO, 32), new Coste(Materia.CRISTAL, 16)), List.of(new Coste(Materia.ACERO, 24), new Coste(Materia.DIAMANTE, 6), new Coste(Materia.ENDER, 4)));
+    public static final int NIVELES = 5, HUECOS = 6, FE_REFINAR = 1_200;
+    private static final int[] CABE = { 200, 400, 800, 1_600, 3_200 }, TARDA = { 100, 60, 35, 22, 14 };
+    private static final float[] SACA = { 2, 2.5f, 3, 3, 3.5f };
+    /** Lo que cuesta pasar a cada nivel desde el anterior: la masa del nido y las materias del dueño. */
+    public static final int[] MASA_CRECER = { 120, 300, 600, 1_200 };
+    public static final List<List<Coste>> CRECER = List.of(List.of(new Coste(Materia.HIERRO, 32), new Coste(Materia.CRISTAL, 16)), List.of(new Coste(Materia.ACERO, 24), new Coste(Materia.DIAMANTE, 6), new Coste(Materia.ENDER, 4)),
+            List.of(new Coste(Materia.OBSIDIANA, 16), new Coste(Materia.ORO, 24), new Coste(Materia.DIAMANTE, 10)), List.of(new Coste(Materia.NETHERITA, 4), new Coste(Materia.ACERO, 48), new Coste(Materia.CRISTAL, 48)));
     /** Lo que se le puede pedir desde su pantalla. */
     public static final int DAR = 0, COGER = 1, METER = 2, SACAR = 3, SUBIR = 4, BUSCAR = 5;
+    /** Desde qué nivel nota dónde está la otra colmena. */
+    public static final int NOTA = 3;
     private static final Map<Level, Set<NidoBlockEntity>> VIVOS = new WeakHashMap<>();
 
     private final MotorEnergyStorage energia = new MotorEnergyStorage(200_000, 8_000);
@@ -84,15 +87,25 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             setChanged();
         }
     };
-    private static final int[] GUARDA_CABE = { 2_000, 8_000, 24_000 };
+    private static final int[] GUARDA_CABE = { 2_000, 8_000, 24_000, 64_000, 160_000 };
     /** Lo que se puede encender y apagar: refinar lo que trae el extractor, guardar lo refinado, dejar que los tubos saquen de la despensa, extenderse y sacar púas del manto. */
     public static final int REFINA = 1, GUARDA = 2, ABIERTO = 4, CRECE = 8, PUAS = 16, TODOS = 31;
     public int ajustes = TODOS;
     public final Almacen almacen = new Almacen(() -> GUARDA_CABE[Math.clamp(this.nivel, 1, NIVELES) - 1], this::setChanged);
     public final Colonia colonia = new Colonia(this);
+    public final com.voltaje.enjambre.colmena.Guerra guerra = new com.voltaje.enjambre.colmena.Guerra(this);
     /** Los muros y las puertas que tiene apuntados: dónde, y de qué clase (0 muro, 1 y 2 puerta según hacia dónde se cruza). */
     private final it.unimi.dsi.fastutil.longs.Long2ByteLinkedOpenHashMap muros = new it.unimi.dsi.fastutil.longs.Long2ByteLinkedOpenHashMap();
-    private static final int MUROS = 4_000;
+    private static final int MUROS = 6_000;
+    /** Lo que está levantando (o recogiendo), por qué pieza va, y si ya tiene su cúpula y su muralla. */
+    public int plano = Plano.NADA, radioMuralla = 20, muralla = 0, hecho = 0, piezas = 0;
+    public boolean cupula = false, retira = false, obraSinMasa = false;
+    @Nullable
+    private List<Plano.Pieza> lista;
+    /** Dónde estaba plantado cuando levantó lo que tiene. */
+    private BlockPos antes = BlockPos.ZERO;
+    /** Cuántas constructoras le están echando una mano en este momento. */
+    private int ayudas = 0;
     /** Por los tubos entra mineral y salen lingotes, y detrás va la despensa. */
     public final IItemHandler tubos = new IItemHandler() {
         @Override
@@ -160,6 +173,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         super.invalidate();
         if (level != null)
             VIVOS.getOrDefault(level, Set.of()).remove(this);
+        guerra.cerrar();
     }
 
     private static Iterable<NidoBlockEntity> vivos(Level l) {
@@ -215,7 +229,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
     public void recordar(BlockPos q, BlockState st, ServerPlayer p) {
         if (muros.size() >= MUROS)
             return;
-        muros.put(q.asLong(), (byte) (st.getBlock() instanceof com.voltaje.enjambre.base.PuertaBlock ? st.getValue(com.voltaje.enjambre.base.PuertaBlock.EJE) == net.minecraft.core.Direction.Axis.X ? 1 : 2 : 0));
+        muros.put(q.asLong(), st.getBlock() instanceof com.voltaje.enjambre.base.MembranaBlock ? Plano.MEMBRANA : (byte) (st.getBlock() instanceof com.voltaje.enjambre.base.PuertaBlock ? st.getValue(com.voltaje.enjambre.base.PuertaBlock.EJE) == net.minecraft.core.Direction.Axis.X ? 1 : 2 : 0));
         setChanged();
         if (muros.size() == 20)
             Logros.dar(p, "muro");
@@ -241,14 +255,14 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             BlockState st = l.getBlockState(q);
             if (st.getBlock() instanceof com.voltaje.enjambre.base.MuroBlock || st.getBlock() instanceof com.voltaje.enjambre.base.PuertaBlock || !st.canBeReplaced())
                 continue;
-            BlockState nuevo = que == 0 ? com.voltaje.enjambre.EnjambreBlocks.MURO.getDefaultState().setValue(com.voltaje.enjambre.base.MuroBlock.BROTE, 0)
+            BlockState nuevo = que == Plano.MEMBRANA ? Plano.estado(que) : que == 0 ? com.voltaje.enjambre.EnjambreBlocks.MURO.getDefaultState().setValue(com.voltaje.enjambre.base.MuroBlock.BROTE, 0)
                     : com.voltaje.enjambre.EnjambreBlocks.PUERTA.getDefaultState().setValue(com.voltaje.enjambre.base.PuertaBlock.EJE, que == 1 ? net.minecraft.core.Direction.Axis.X : net.minecraft.core.Direction.Axis.Z);
             if (masa < 2 || !l.isUnobstructed(nuevo, q, net.minecraft.world.phys.shapes.CollisionContext.empty()))
                 continue;
             masa -= 1;
             brotan++;
             l.setBlockAndUpdate(q, nuevo);
-            if (que != 0 && l.getBlockEntity(q) instanceof com.voltaje.enjambre.base.PuertaBlockEntity e) {
+            if ((que == 1 || que == 2) && l.getBlockEntity(q) instanceof com.voltaje.enjambre.base.PuertaBlockEntity e) {
                 e.dueno = dueno;
                 e.color = color;
                 e.sendData();
@@ -263,10 +277,134 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         }
     }
 
+    // ------------------------------------------------------------------ las obras: la cúpula y la muralla
+
+    /** Empieza a levantarla o, si ya está, a recogerla. */
+    public boolean obra(int que, int radio) {
+        if (plano != Plano.NADA || !(level instanceof ServerLevel))
+            return false;
+        retira = que == Plano.CUPULA ? cupula : muralla > 0;
+        plano = que;
+        if (que == Plano.MURALLA && !retira)
+            radioMuralla = Math.clamp(radio, Plano.MIN, Math.min(Plano.MAX, colonia.lejos()));
+        lista = null;
+        planear();
+        hecho = retira ? lista.size() : 0;
+        setChanged();
+        sendData();
+        return true;
+    }
+
+    private void planear() {
+        if (lista == null)
+            lista = plano == Plano.CUPULA ? Plano.cupula(worldPosition) : Plano.muralla(level, worldPosition, radioMuralla);
+        piezas = lista.size();
+    }
+
+    /** La pieza por la que va, para que las constructoras sepan dónde ponerse. */
+    @Nullable
+    public BlockPos obrando() {
+        return plano == Plano.NADA || lista == null || lista.isEmpty() ? null : lista.get(Math.clamp(hecho, 0, lista.size() - 1)).sitio();
+    }
+
+    public void ayudar() {
+        ayudas++;
+    }
+
+    private void construir(ServerLevel l) {
+        int ritmo = 1 + Math.min(6, ayudas);
+        ayudas = 0;
+        if (plano == Plano.NADA)
+            return;
+        planear();
+        boolean seca = !retira && masa < 25;
+        if (seca != obraSinMasa) {
+            obraSinMasa = seca;
+            sendData();
+        }
+        if (seca)
+            return;
+        // las que ya están bien no cuentan
+        for (int puestas = 0, vistas = 0; puestas < ritmo && vistas < 80; vistas++) {
+            if (retira ? hecho <= 0 : hecho >= lista.size()) {
+                acabar(l);
+                return;
+            }
+            Plano.Pieza z = lista.get(retira ? --hecho : hecho++);
+            BlockPos q = z.sitio();
+            if (!l.isLoaded(q)) {
+                hecho += retira ? 1 : -1;
+                return;
+            }
+            BlockState st = l.getBlockState(q);
+            if (retira) {
+                if (z.que() == Plano.HUECO || !Plano.puesta(st, z.que()))
+                    continue;
+                olvidar(q);
+                l.removeBlock(q, false);
+                masa = Math.min(cabe(), masa + 0.1f);
+            } else if (z.que() == Plano.HUECO) {
+                // lo de dentro: la tierra y la piedra, a la despensa. Lo demás no se toca
+                if (st.isAir() || st.is(com.voltaje.enjambre.EnjambreBlocks.MANTO.get()) || !Plano.natural(st))
+                    continue;
+                if (!st.canBeReplaced())
+                    for (ItemStack s : net.minecraft.world.level.block.Block.getDrops(st, l, q, null))
+                        almacen.mete(s, false);
+                l.removeBlock(q, false);
+            } else {
+                if (Plano.puesta(st, z.que())) {
+                    muros.put(q.asLong(), z.que());
+                    continue;
+                }
+                if (!Plano.natural(st) && !st.canBeReplaced() || !l.getEntitiesOfClass(Player.class, new AABB(q)).isEmpty())
+                    continue;
+                poner(l, q, z.que());
+                masa -= 0.25f;
+            }
+            puestas++;
+            if (ticks % 6 == 0 && puestas == 1) {
+                l.playSound(null, q, retira ? EnjambreRegistro.SON_ABSORBER.get() : EnjambreRegistro.SON_DEVORAR.get(), SoundSource.BLOCKS, 0.5f, 0.8f + l.random.nextFloat() * 0.4f);
+                l.sendParticles(EnjambreRegistro.CHISPA.get(), q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 8, 0.4, 0.3, 0.4, 0.03);
+            }
+        }
+        setChanged();
+    }
+
+    private void poner(ServerLevel l, BlockPos q, byte que) {
+        l.setBlockAndUpdate(q, Plano.estado(que));
+        muros.put(q.asLong(), que);
+        if (l.getBlockEntity(q) instanceof com.voltaje.enjambre.base.PuertaBlockEntity e) {
+            e.dueno = dueno;
+            e.color = color;
+            e.sendData();
+        }
+    }
+
+    private void acabar(ServerLevel l) {
+        ServerPlayer p = dueno == null ? null : l.getServer().getPlayerList().getPlayer(dueno);
+        if (plano == Plano.CUPULA)
+            cupula = !retira;
+        else
+            muralla = retira ? 0 : radioMuralla;
+        if (p != null && !retira) {
+            Cuerpo.decir(p, plano == Plano.CUPULA ? "La colmena está en pie. Entra" : "La muralla está cerrada");
+            Logros.dar(p, plano == Plano.CUPULA ? "cupula" : "muralla");
+        }
+        if (!retira) {
+            l.playSound(null, worldPosition, EnjambreRegistro.SON_TITAN.get(), SoundSource.BLOCKS, 2, 0.8f);
+            Red.efecto(l, Red.ONDA, p, worldPosition.getBottomCenter(), plano == Plano.CUPULA ? Plano.RADIO : 8, color);
+        }
+        plano = Plano.NADA;
+        lista = null;
+        hecho = piezas = 0;
+        setChanged();
+        sendData();
+    }
+
     /** Púas: cualquier enemigo que pise el manto, esté donde esté, se lleva un pinchazo. */
     private void pinchar(ServerLevel l) {
         int r = colonia.lejos(), n = 0;
-        for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(r, Math.min(r, 24), r), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && !(x instanceof com.voltaje.enjambre.ser.CriaEntity) && x.onGround())) {
+        for (LivingEntity v : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(r, Math.min(r, 24), r), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && x.getY() - Math.floor(x.getY()) < 0.3)) {
             if (masa < 8 || n >= 6)
                 return;
             if (Cuerpo.alien(v) != null || !l.getBlockState(v.blockPosition()).is(com.voltaje.enjambre.EnjambreBlocks.MANTO.get()) || !colonia.tiene(v.blockPosition()))
@@ -363,6 +501,14 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             p.displayClientMessage(Component.literal("Se queda quieto. Solo obedece a un enjambre").withStyle(ChatFormatting.DARK_AQUA), true);
             return;
         }
+        // si viene de otro sitio, lo que dejó levantado allí ya no es cosa suya
+        muros.keySet().removeIf(k -> !colonia.cabe(BlockPos.of(k)));
+        if (!worldPosition.equals(antes)) {
+            plano = Plano.NADA;
+            cupula = false;
+            muralla = 0;
+        }
+        antes = worldPosition;
         dueno = p.getUUID();
         nombre = p.getGameProfile().getName();
         color = c.color;
@@ -473,7 +619,10 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             pinchar(l);
         if (ticks % 5 == 0 && !muros.isEmpty())
             curar(l);
+        construir(l);
         colonia.tick(l);
+        if (ticks % 20 == 11)
+            guerra.tick(l);
         if (ticks % 10 == 0)
             ordenar();
         if (ticks % 20 == 0)
@@ -503,7 +652,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             return;
         LivingEntity v = null;
         double mejor = radio() * radio();
-        for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(radio(), 4, radio()), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && x.onGround()))
+        for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new AABB(worldPosition).inflate(radio(), 4, radio()), x -> x instanceof Enemy && x.isAlive() && !x.isInvulnerable() && x.getY() - Math.floor(x.getY()) < 0.3))
             if (x.distanceToSqr(worldPosition.getCenter()) < mejor) {
                 mejor = x.distanceToSqr(worldPosition.getCenter());
                 v = x;
@@ -587,12 +736,19 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
                 c.nido = nivel;
                 level.playSound(null, worldPosition, EnjambreRegistro.SON_NIDO.get(), SoundSource.BLOCKS, 1.3f, 0.8f);
                 Red.efecto((ServerLevel) level, Red.ONDA, p, worldPosition.getBottomCenter(), 5, color);
-                Cuerpo.decir(p, nivel == NIVELES ? "El nido está completo. Desde aquí notamos a otra colmena. Y no es amiga" : "El nido crece. Ahora también nos defiende, y volveremos aquí si morimos");
-                if (nivel == NIVELES)
+                Cuerpo.decir(p, switch (nivel) {
+                    case 2 -> "El nido crece. Ahora también nos defiende, y volveremos aquí si morimos";
+                    case 3 -> "La aguja está entera. Desde aquí notamos a otra colmena. Y no es amiga";
+                    case 4 -> "Ya no es un nido. La base puede levantarse y andar";
+                    default -> "Somos la colmena. Levantemos la cúpula";
+                });
+                if (nivel == NOTA)
                     Logros.dar(p, "nido_grande");
+                if (nivel == NIVELES)
+                    Logros.dar(p, "nido_gigante");
             }
             case BUSCAR -> {
-                if (nivel >= NIVELES)
+                if (nivel >= NOTA)
                     Colmena.buscar(p, c);
             }
             default -> {
@@ -615,24 +771,48 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         return true;
     }
 
+    /** ¿Lleva encima, o hay en la despensa, el núcleo de una reina? */
+    public static boolean lleva(Player p) {
+        return p.getInventory().hasAnyMatching(s -> s.is(com.voltaje.enjambre.EnjambreItems.NUCLEO_REINA.get()));
+    }
+
+    /** Si eso es una obra y ya está hecha, el botón la recoge. */
+    public boolean hecha(Edificio e) {
+        return e == Edificio.CUPULA ? cupula : e == Edificio.MURALLA && muralla > 0;
+    }
+
     /** Lo que se le pide de sus edificios y de su despensa. */
     public void pedir(ServerPlayer p, Cuerpo c, int que, int dato, ItemStack cosa) {
         if (!es(p) || p.distanceToSqr(worldPosition.getCenter()) > 10 * 10)
             return;
         switch (que) {
             case COMPRAR -> {
-                Edificio e = Edificio.TODOS[Math.clamp(dato, 0, Edificio.TODOS.length - 1)];
+                // en las obras, el número lleva detrás el radio
+                Edificio e = Edificio.TODOS[Math.floorMod(dato, 100) % Edificio.TODOS.length];
+                if (e.obra() && (plano != Plano.NADA || nivel < e.nivel))
+                    return;
+                if (hecha(e)) {
+                    obra(e == Edificio.CUPULA ? Plano.CUPULA : Plano.MURALLA, 0);
+                    break;
+                }
+                if (e.nucleo() && !p.hasInfiniteMaterials() && !lleva(p))
+                    return;
                 if (!p.hasInfiniteMaterials()) {
                     if (!alcanza(c, e))
                         return;
                     masa -= e.masa;
                     for (Coste k : e.cuesta)
                         c.materias[k.materia().ordinal()] -= k.cuanto();
+                    if (e.nucleo())
+                        p.getInventory().clearOrCountMatchingItems(s -> s.is(com.voltaje.enjambre.EnjambreItems.NUCLEO_REINA.get()), 1, p.inventoryMenu.getCraftSlots());
                     c.avisar();
                 }
                 level.playSound(null, worldPosition, EnjambreRegistro.SON_NIDO.get(), SoundSource.BLOCKS, 0.8f, 1.4f);
                 Red.efecto((ServerLevel) level, Red.TRAGA, p, worldPosition.getCenter().add(0, 0.6, 0), 0.6f, color);
-                com.voltaje.enjambre.ser.CuerpoEventos.dar(p, e.pila());
+                if (e.obra())
+                    obra(e == Edificio.CUPULA ? Plano.CUPULA : Plano.MURALLA, dato / 100);
+                else
+                    com.voltaje.enjambre.ser.CuerpoEventos.dar(p, e.pila());
             }
             case TOMAR -> {
                 ItemStack s = almacen.saca(x -> ItemStack.isSameItemSameComponents(x, cosa), Math.clamp(dato, 1, 64), false);
@@ -734,8 +914,19 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         t.put("Entra", entra.serializeNBT(r));
         t.put("Sale", sale.serializeNBT(r));
         t.putInt("Ajustes", ajustes);
-        if (cliente)
+        t.putInt("Plano", plano);
+        t.putInt("Hecho", hecho);
+        t.putInt("Piezas", piezas);
+        t.putInt("RadioMuralla", radioMuralla);
+        t.putInt("Muralla", muralla);
+        t.putBoolean("Cupula", cupula);
+        t.putBoolean("Retira", retira);
+        t.putLong("Antes", antes.asLong());
+        t.put("Guerra", guerra.guardar());
+        if (cliente) {
+            t.putBoolean("ObraSeca", obraSinMasa);
             return;
+        }
         t.put("Despensa", almacen.guardar(r));
         t.putLongArray("Muros", muros.keySet().toLongArray());
         t.putByteArray("MurosQue", muros.values().toByteArray());
@@ -754,6 +945,16 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         entra.deserializeNBT(r, t.getCompound("Entra"));
         sale.deserializeNBT(r, t.getCompound("Sale"));
         ajustes = t.contains("Ajustes") ? t.getInt("Ajustes") : TODOS;
+        plano = t.getInt("Plano");
+        hecho = t.getInt("Hecho");
+        piezas = t.getInt("Piezas");
+        radioMuralla = t.contains("RadioMuralla") ? t.getInt("RadioMuralla") : 20;
+        muralla = t.getInt("Muralla");
+        cupula = t.getBoolean("Cupula");
+        retira = t.getBoolean("Retira");
+        antes = BlockPos.of(t.getLong("Antes"));
+        guerra.leer(t.getCompound("Guerra"));
+        obraSinMasa = t.getBoolean("ObraSeca");
         if (cliente)
             return;
         almacen.leer(r, t.getList("Despensa", net.minecraft.nbt.Tag.TAG_COMPOUND));

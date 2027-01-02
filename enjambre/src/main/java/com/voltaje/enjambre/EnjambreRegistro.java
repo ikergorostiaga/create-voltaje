@@ -8,6 +8,7 @@ import com.voltaje.enjambre.caza.RedEntity;
 import com.voltaje.enjambre.colmena.ReinaEntity;
 import com.voltaje.enjambre.colmena.RivalEntity;
 import com.voltaje.enjambre.ser.CriaEntity;
+import com.voltaje.enjambre.ser.HijaEntity;
 import com.voltaje.enjambre.ser.Cuerpo;
 import com.voltaje.enjambre.ser.NubeEntity;
 import com.voltaje.enjambre.ser.ReplicaEntity;
@@ -37,7 +38,7 @@ public class EnjambreRegistro {
     /** Si a los jugadores nuevos se les pregunta qué quieren ser. */
     public static GameRules.Key<GameRules.BooleanValue> ELEGIR;
     /** Si vienen cazadores cuando un enjambre llama demasiado la atención. */
-    public static GameRules.Key<GameRules.BooleanValue> CAZADORES;
+    public static GameRules.Key<GameRules.BooleanValue> CAZADORES, GUERRA;
 
     /** Lo que es cada jugador. */
     public static final Supplier<AttachmentType<Cuerpo>> CUERPO = PEGADOS.register("cuerpo", () -> AttachmentType.builder(Cuerpo::new).serialize(Cuerpo.GUARDAR).copyOnDeath().build());
@@ -53,6 +54,7 @@ public class EnjambreRegistro {
             () -> EntityType.Builder.<NubeEntity>of(NubeEntity::new, MobCategory.MISC).sized(0.8f, 0.8f).clientTrackingRange(8).updateInterval(1).fireImmune().noSave().noSummon().build("nube"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<CriaEntity>> CRIA = ENTIDADES.register("cria", () -> EntityType.Builder.<CriaEntity>of(CriaEntity::new, MobCategory.MISC).sized(0.55f, 0.45f).eyeHeight(0.3f).clientTrackingRange(8).updateInterval(2).build("cria"));
+    public static final DeferredHolder<EntityType<?>, EntityType<HijaEntity>> HIJA = ENTIDADES.register("hija", () -> EntityType.Builder.<HijaEntity>of(HijaEntity::new, MobCategory.MISC).sized(0.6f, 0.5f).eyeHeight(0.35f).clientTrackingRange(8).updateInterval(2).build("hija"));
     public static final DeferredHolder<EntityType<?>, EntityType<RivalEntity>> RIVAL = ENTIDADES.register("rival", () -> EntityType.Builder.<RivalEntity>of(RivalEntity::new, MobCategory.MONSTER).sized(0.65f, 0.55f).eyeHeight(0.35f).clientTrackingRange(8).updateInterval(2).build("rival"));
     public static final DeferredHolder<EntityType<?>, EntityType<CazadorEntity>> CAZADOR = ENTIDADES.register("cazador",
             () -> EntityType.Builder.<CazadorEntity>of(CazadorEntity::new, MobCategory.MONSTER).sized(0.6f, 1.95f).eyeHeight(1.7f).clientTrackingRange(10).updateInterval(2).build("cazador"));
@@ -73,6 +75,7 @@ public class EnjambreRegistro {
 
     public static void register(IEventBus bus) {
         ELEGIR = GameRules.register("voltajeEnjambreElegir", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+        GUERRA = GameRules.register("voltajeEnjambreGuerra", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
         CAZADORES = GameRules.register("voltajeEnjambreCazadores", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
         ENTIDADES.register(bus);
         SONIDOS.register(bus);
@@ -81,6 +84,7 @@ public class EnjambreRegistro {
         bus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(REPLICA.get(), ReplicaEntity.atributos().build());
             e.put(CRIA.get(), CriaEntity.atributos().build());
+            e.put(HIJA.get(), HijaEntity.atributos().build());
             e.put(RIVAL.get(), RivalEntity.atributos().build());
             e.put(CAZADOR.get(), CazadorEntity.atributos().build());
             e.put(REINA.get(), ReinaEntity.atributos().build());

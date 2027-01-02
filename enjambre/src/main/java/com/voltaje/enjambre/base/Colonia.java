@@ -54,13 +54,17 @@ public final class Colonia {
 
     /** Pone una baldosa de manto si se puede. */
     public static boolean pon(ServerLevel l, BlockPos q) {
+        if (!cabeManto(l, q))
+            return false;
+        l.setBlockAndUpdate(q, EnjambreBlocks.MANTO.getDefaultState());
+        return true;
+    }
+
+    private static boolean cabeManto(ServerLevel l, BlockPos q) {
         if (!l.hasChunkAt(q))
             return false;
         BlockState st = l.getBlockState(q), m = EnjambreBlocks.MANTO.getDefaultState();
-        if (st.is(m.getBlock()) || !(st.isAir() || st.canBeReplaced() && st.getFluidState().isEmpty()) || !m.canSurvive(l, q) || es(l.getBlockState(q.below())))
-            return false;
-        l.setBlockAndUpdate(q, m);
-        return true;
+        return !st.is(m.getBlock()) && (st.isAir() || st.canBeReplaced() && st.getFluidState().isEmpty()) && m.canSurvive(l, q) && !es(l.getBlockState(q.below()));
     }
 
     public int lejos() {
@@ -93,6 +97,27 @@ public final class Colonia {
                 if (tiene(q.relative(d).above(y)))
                     return true;
         return false;
+    }
+
+    /** Una baldosa cualquiera, para quien pasee por ella. */
+    @Nullable
+    public BlockPos alguna(RandomSource r) {
+        return baldosas.isEmpty() ? null : BlockPos.of(baldosas.getLong(r.nextInt(baldosas.size())));
+    }
+
+    /** Un sitio junto al manto donde cabe otra baldosa, sin pasarse de esa distancia. Sale antes cuanto más cerca del nido. */
+    @Nullable
+    public BlockPos borde(ServerLevel l, int hasta) {
+        BlockPos mejor = null, casa = nido.getBlockPos();
+        for (int i = 0; i < 24 && !baldosas.isEmpty(); i++) {
+            BlockPos q = BlockPos.of(baldosas.getLong(l.random.nextInt(baldosas.size()))).relative(Direction.Plane.HORIZONTAL.getRandomDirection(l.random));
+            for (int y = 1; y >= -1; y--) {
+                BlockPos a = q.above(y);
+                if (dentro(a, casa, hasta) && cabeManto(l, a) && (mejor == null || a.distSqr(casa) < mejor.distSqr(casa)))
+                    mejor = a;
+            }
+        }
+        return mejor;
     }
 
     public int baldosas() {

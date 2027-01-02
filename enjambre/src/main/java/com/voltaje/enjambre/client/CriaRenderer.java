@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.voltaje.enjambre.colmena.RivalEntity;
 import com.voltaje.enjambre.ser.CriaEntity;
+import com.voltaje.enjambre.ser.HijaEntity;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -29,19 +30,11 @@ public class CriaRenderer extends EntityRenderer<CriaEntity> {
 
     @Override
     public void render(CriaEntity e, float yaw, float pt, PoseStack ms, MultiBufferSource b, int luz) {
-        boolean rival = e instanceof RivalEntity;
-        float gira = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot), cae = e.deathTime > 0 ? Mth.clamp((e.deathTime + pt) / 12, 0, 1) : 0;
-        float t = e.tickCount + pt + e.getId() * 11;
-        ms.pushPose();
-        if (rival)
-            ms.scale(1.25f, 1.25f, 1.25f);
-        ms.mulPose(Axis.YP.rotationDegrees(180 - gira));
-        cuerpo(ms, b, luz, e.hurtTime > 0 ? OverlayTexture.pack(0, 3) : OverlayTexture.NO_OVERLAY, e.color(), t, Mth.lerp(pt, e.andaAntes, e.anda), Math.max(cae, Mth.lerp(pt, e.nubosaAntes, e.nubosa)), e.trabajo(), e.masca() != null, rival, e.getId());
-        ms.popPose();
+        float talla = entera(e, pt, ms, b, luz), t = e.tickCount + pt + e.getId() * 11;
         ItemStack s = e.lleva();
         if (!s.isEmpty()) {
             ms.pushPose();
-            ms.translate(0, 0.52 + 0.03 * Mth.sin(t * 0.2f), 0);
+            ms.translate(0, 0.62 * talla + 0.03 * Mth.sin(t * 0.2f), 0);
             ms.mulPose(Axis.YP.rotationDegrees(t * 3));
             ms.scale(0.8f, 0.8f, 0.8f);
             Minecraft.getInstance().getItemRenderer().renderStatic(s, ItemDisplayContext.GROUND, luz, OverlayTexture.NO_OVERLAY, ms, b, e.level(), e.getId());
@@ -57,6 +50,43 @@ public class CriaRenderer extends EntityRenderer<CriaEntity> {
             ms.popPose();
         }
         super.render(e, yaw, pt, ms, b, luz);
+    }
+
+    /** Qué lleva puesto cada una según lo que hace, para {@link Corte#hija}. */
+    static int casta(int trabajo) {
+        return switch (trabajo) {
+            case CriaEntity.LUCHAR -> 2;
+            case CriaEntity.MINAR -> 0;
+            case CriaEntity.RECOGER -> 4;
+            default -> 3;
+        };
+    }
+
+    /** El cuerpo entero, de una pieza, y las piezas sueltas cuando se hace nube. Devuelve su tamaño. */
+    private static float entera(CriaEntity e, float pt, PoseStack ms, MultiBufferSource b, int luz) {
+        boolean rival = e instanceof RivalEntity;
+        int casta = rival ? 2 : e instanceof HijaEntity h ? h.casta() : casta(e.trabajo());
+        float talla = e.getScale() * (rival ? 1.2f : 1), cae = e.deathTime > 0 ? Mth.clamp((e.deathTime + pt) / 12, 0, 1) : 0, suelta = Math.max(cae, Mth.lerp(pt, e.nubosaAntes, e.nubosa)), t = e.tickCount + pt + e.getId() * 11, k = talla * (1 - suelta);
+        int tinte = e.hurtTime > 0 ? OverlayTexture.pack(0, 3) : OverlayTexture.NO_OVERLAY;
+        ms.pushPose();
+        ms.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot)));
+        if (k > 0.05f) {
+            ms.pushPose();
+            ms.scale(k, k, k);
+            Anatomia.cielo(null);
+            Corte.hija(b.getBuffer(Celulas.tipo()), ms, luz, tinte, t, Mth.lerp(pt, e.andaAntes, e.anda), Mth.clamp((e.anda - e.andaAntes) * 12, 0, 1), e.color(), casta, e.masca() != null || e instanceof HijaEntity h && (casta == HijaEntity.CONSTRUCTORA && h.trabaja() || casta == HijaEntity.SOLDADO && h.isAggressive()) ? 1 : 0, rival);
+            ms.popPose();
+        }
+        if (suelta > 0.02f) {
+            ms.pushPose();
+            ms.scale(talla * suelta, talla * suelta, talla * suelta);
+            cuerpo(ms, b, luz, tinte, e.color(), t, 0, 1, 0, false, rival, e.getId());
+            ms.popPose();
+        }
+        ms.translate(0, 0.3 * talla, 0);
+        LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), 0.36f * talla, (e.color() >> 16 & 255) / 255f, (e.color() >> 8 & 255) / 255f, (e.color() & 255) / 255f, 0.35f);
+        ms.popPose();
+        return talla;
     }
 
     /** Con el origen en el suelo y mirando hacia -z. */

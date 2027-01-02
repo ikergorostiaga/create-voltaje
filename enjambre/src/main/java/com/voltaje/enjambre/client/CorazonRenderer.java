@@ -18,7 +18,6 @@ import net.minecraft.world.phys.AABB;
 /** El corazón rival: late dentro de una garra. Al despertar, la garra se abre y la reina se forma encima, pieza a pieza. */
 public class CorazonRenderer extends SafeBlockEntityRenderer<CorazonBlockEntity> {
 
-    private static final int ROJO = RivalEntity.ROJO;
 
     public CorazonRenderer(BlockEntityRendererProvider.Context c) {
     }
@@ -27,10 +26,12 @@ public class CorazonRenderer extends SafeBlockEntityRenderer<CorazonBlockEntity>
     protected void renderSafe(CorazonBlockEntity be, float pt, PoseStack ms, MultiBufferSource b, int luz, int tapa) {
         int l = be.isVirtual() || be.getLevel() == null ? LightTexture.FULL_BRIGHT : LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos().above());
         float t = be.ticks + pt, sale = be.despierta > 0 ? Mth.clamp((be.despierta + pt) / CorazonBlockEntity.SALE, 0, 1) : 0;
-        boolean late = be.late(), vacio = be.vacio();
+        boolean late = be.late(), nuestro = be.nuestro(), vacio = be.vacio() && !nuestro;
+        int rojo = nuestro ? be.color : RivalEntity.ROJO;
+        float lr = (rojo >> 16 & 255) / 255f, lg = (rojo >> 8 & 255) / 255f, lb = (rojo & 255) / 255f;
         // dos golpes seguidos y una pausa, como un corazón de verdad
         float q = Mth.frac(t * (sale > 0 ? 0.07f : 0.032f)), golpe = late ? Math.max(pico(q, 0.1f), 0.7f * pico(q, 0.3f)) : 0, abre = vacio ? 1 : (float) Mth.smoothstep(Mth.clamp(sale * 2.2f, 0, 1)), vivo = late ? 1 : 0.25f;
-        int fuego = Celulas.mezcla(Celulas.entre(ROJO, 0xFFC080, 0.5f * golpe), late ? 0.75f + 0.25f * golpe : 0.3f);
+        int fuego = Celulas.mezcla(Celulas.entre(rojo, nuestro ? 0xFFFFFF : 0xFFC080, 0.5f * golpe), late ? 0.75f + 0.25f * golpe : 0.3f);
         ms.pushPose();
         ms.translate(0.5, 0, 0.5);
         if (sale > 0)
@@ -40,12 +41,12 @@ public class CorazonRenderer extends SafeBlockEntityRenderer<CorazonBlockEntity>
         // la garra
         for (int i = 0; i < 9; i++) {
             float a = i * Mth.TWO_PI / 9, h = 2.7f + 0.5f * (i % 2);
-            NidoRenderer.curva(vc, p, a, 1.5f, 0, 2.15f + 0.5f * abre, h * 0.65f, 0.55f + 1.7f * abre, h * (1 - 0.18f * abre), 9, 0.3f, 0.05f, late ? ROJO : 0x402020, t, l, i);
+            NidoRenderer.curva(vc, p, a, 1.5f, 0, 2.15f + 0.5f * abre, h * 0.65f, 0.55f + 1.7f * abre, h * (1 - 0.18f * abre), 9, 0.3f, 0.05f, late ? rojo : 0x402020, t, l, i);
         }
         // las raíces
         for (int i = 0; i < 7; i++) {
             float a = i * Mth.TWO_PI / 7 + 0.3f;
-            NidoRenderer.curva(vc, p, a, 0.5f, 0.7f, 1.6f, 0.75f, 2.7f + 0.5f * Celulas.azar(i, 2), 0.02f, 7, 0.26f, 0.12f, late ? ROJO : 0x402020, t, l, i + 30);
+            NidoRenderer.curva(vc, p, a, 0.5f, 0.7f, 1.6f, 0.75f, 2.7f + 0.5f * Celulas.azar(i, 2), 0.02f, 7, 0.26f, 0.12f, late ? rojo : 0x402020, t, l, i + 30);
         }
         if (!vacio) {
             // el corazón: dos lóbulos de piezas que se hinchan con cada latido y se deshacen al despertar
@@ -72,12 +73,12 @@ public class CorazonRenderer extends SafeBlockEntityRenderer<CorazonBlockEntity>
         if (late) {
             ms.pushPose();
             ms.translate(0, 1.7, 0);
-            LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), 1.5f + 0.6f * golpe + 1.6f * sale, 1, 0.22f, 0.13f, vacio ? 0.25f : 0.4f + 0.35f * golpe);
+            LuzEnjambre.cruz(b.getBuffer(LuzEnjambre.BRILLO), ms.last().pose(), 1.5f + 0.6f * golpe + 1.6f * sale, lr, lg, lb, vacio ? 0.25f : 0.4f + 0.35f * golpe);
             ms.popPose();
             ms.pushPose();
             ms.translate(0, 0.06, 0);
             float o = Mth.frac(q + 0.9f);
-            LuzEnjambre.aro(b.getBuffer(LuzEnjambre.ONDA), ms.last().pose(), 0.6f + 3.8f * o, 1, 0.22f, 0.14f, 0.55f * (1 - o) * (vacio ? 0.4f : 1));
+            LuzEnjambre.aro(b.getBuffer(LuzEnjambre.ONDA), ms.last().pose(), 0.6f + 3.8f * o, lr, lg, lb, 0.55f * (1 - o) * (vacio ? 0.4f : 1));
             ms.popPose();
         }
         if (sale > 0.3f) {

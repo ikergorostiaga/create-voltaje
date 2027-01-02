@@ -13,6 +13,7 @@ import com.voltaje.enjambre.base.EdificioBlockEntity;
 import com.voltaje.enjambre.base.ExtractorBlockEntity;
 import com.voltaje.enjambre.base.FabricaBlockEntity;
 import com.voltaje.enjambre.base.ManantialBlockEntity;
+import com.voltaje.enjambre.base.TronoBlockEntity;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -61,7 +62,11 @@ public class EdificioRenderer extends SafeBlockEntityRenderer<EdificioBlockEntit
             case HORMIGUERO -> Obras.hormiguero(vc, ms, luz, o);
             case TENTACULO -> Obras.tentaculo(vc, ms, luz, o);
             case ESCUPIDOR -> Obras.escupidor(vc, ms, luz, o);
+            case TRONO -> Corte.trono(vc, ms, luz, o);
             case MURO -> Obras.muro(vc, ms, luz, o);
+            case MEMBRANA -> Corte.membrana(vc, ms, luz, o);
+            case MURALLA -> Corte.muralla(vc, ms, luz, o);
+            case CUPULA -> Corte.cupula(vc, ms, luz, o);
             case PUERTA -> Obras.puerta(vc, ms, luz, o, SUELTA);
         }
     }
@@ -113,6 +118,11 @@ public class EdificioRenderer extends SafeBlockEntityRenderer<EdificioBlockEntit
         } else if (be instanceof EstomagoBlockEntity e) {
             o.tinta = 0xA8FF60;
             o.golpe = e.muerde > 9 ? 0 : Mth.sin(Mth.clamp((e.muerde + pt) / 10, 0, 1) * Mth.PI);
+        } else if (be instanceof TronoBlockEntity r) {
+            o.gira = giro(pt, r.giraAntes, r.gira);
+            o.avance = r.pone < 0 ? 0 : Mth.clamp((r.avance + pt) / r.tarda(), 0, 1);
+            o.semilla = r.puestas;
+            o.golpe = r.puso > 14 ? 0 : Mth.sin(Mth.clamp((r.puso + pt) / 14, 0, 1) * Mth.PI);
         } else if (be instanceof DefensaBlockEntity d) {
             o.golpe = d.golpe(pt);
             o.gira = giro(pt, d.giraAntes, d.gira);

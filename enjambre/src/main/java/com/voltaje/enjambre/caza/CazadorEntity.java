@@ -116,7 +116,7 @@ public class CazadorEntity extends Monster {
     }
 
     public static boolean presa(LivingEntity x) {
-        return x instanceof CriaEntity c && c.getClass() == CriaEntity.class || x instanceof Player p && Cuerpo.alien(p) != null && !p.isCreative() && !p.isSpectator();
+        return CriaEntity.mansa(x) || x instanceof Player p && Cuerpo.alien(p) != null && !p.isCreative() && !p.isSpectator();
     }
 
     @Override

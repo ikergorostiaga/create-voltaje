@@ -115,6 +115,6 @@ public class MuroBlock extends Block {
     @Override
     public void appendHoverText(ItemStack s, Item.TooltipContext c, List<Component> t, TooltipFlag f) {
         super.appendHoverText(s, c, t, f);
-        t.add(Component.translatable("edificio.voltaje_enjambre.muro").withStyle(ChatFormatting.GRAY));
+        t.add(Component.translatable(this instanceof MembranaBlock ? "edificio.voltaje_enjambre.membrana" : "edificio.voltaje_enjambre.muro").withStyle(ChatFormatting.GRAY));
     }
 }

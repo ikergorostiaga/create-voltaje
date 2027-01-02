@@ -88,6 +88,14 @@ public class ReinaEntity extends PathfinderMob implements Enemy {
         return entityData.get(FASE);
     }
 
+    /** Las de las colmenas de después aguantan y pegan más. */
+    void fuerza(int nivel) {
+        double k = Math.min(3, 1 + 0.25 * (nivel - 1));
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(400 * k);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(12 * (1 + (k - 1) * 0.5));
+        setHealth(getMaxHealth());
+    }
+
     void casa(BlockPos q) {
         casa = q;
     }
@@ -145,7 +153,7 @@ public class ReinaEntity extends PathfinderMob implements Enemy {
         if (!vale(t)) {
             t = Colmena.cerca(l, blockPosition(), 48);
             if (t == null)
-                t = l.getNearestEntity(CriaEntity.class, net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat().ignoreLineOfSight().selector(x -> x.getClass() == CriaEntity.class), this, getX(), getY(), getZ(), getBoundingBox().inflate(30));
+                t = l.getNearestEntity(CriaEntity.class, net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat().ignoreLineOfSight().selector(CriaEntity::mansa), this, getX(), getY(), getZ(), getBoundingBox().inflate(30));
             setTarget(t);
         }
         if (ataque() != NADA) {

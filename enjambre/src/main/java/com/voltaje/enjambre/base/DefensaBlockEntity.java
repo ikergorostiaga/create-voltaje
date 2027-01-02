@@ -62,7 +62,7 @@ public abstract class DefensaBlockEntity extends EdificioBlockEntity {
     protected abstract void golpear(ServerLevel l, LivingEntity v);
 
     protected boolean vale(LivingEntity v) {
-        return v instanceof Enemy && v.isAlive() && !v.isInvulnerable() && !(v instanceof CriaEntity) && Cuerpo.alien(v) == null;
+        return v instanceof Enemy && v.isAlive() && !v.isInvulnerable() && Cuerpo.alien(v) == null;
     }
 
     @Nullable

@@ -43,7 +43,10 @@ public class EdificioObjeto extends BlockEntityWithoutLevelRenderer {
             case HORMIGUERO -> 2.7f;
             case TENTACULO -> 3.6f;
             case ESCUPIDOR -> 2.6f;
-            case MURO -> 2.4f;
+            case MURO, MEMBRANA -> 2.4f;
+            case TRONO -> 3.9f;
+            case MURALLA -> 2.4f;
+            case CUPULA -> 3.1f;
             case PUERTA -> 1.3f;
         };
     }
@@ -59,8 +62,27 @@ public class EdificioObjeto extends BlockEntityWithoutLevelRenderer {
         o.tinta = e == Edificio.MANANTIAL ? 0x3F76E4 : 0xE8A27C;
     }
 
+    private static void brote(boolean gui, PoseStack ms, MultiBufferSource b, int luz) {
+        ms.pushPose();
+        ms.translate(0.5, 0, 0.5);
+        if (gui) {
+            Lighting.setupForFlatItems();
+            ms.mulPose(Axis.XP.rotationDegrees(18));
+        }
+        ms.scale(0.4f, 0.4f, 0.4f);
+        Obras.Obra o = EdificioRenderer.obra(gui || Minecraft.getInstance().level == null ? 30 : Minecraft.getInstance().level.getGameTime() % 24000, 1, com.voltaje.enjambre.colmena.RivalEntity.ROJO);
+        Corte.brote(b.getBuffer(Celulas.tipo()), ms, gui ? LightTexture.FULL_BRIGHT : luz, o);
+        if (!gui)
+            EdificioRenderer.luces(ms, b, o);
+        ms.popPose();
+    }
+
     @Override
     public void renderByItem(ItemStack s, ItemDisplayContext donde, PoseStack ms, MultiBufferSource b, int luz, int tapa) {
+        if (s.is(com.voltaje.enjambre.EnjambreBlocks.BROTE.get().asItem())) {
+            brote(donde == ItemDisplayContext.GUI, ms, b, luz);
+            return;
+        }
         Edificio e = s.getItem() instanceof EdificioItem i ? i.que() : s.is(com.voltaje.enjambre.EnjambreBlocks.PUERTA.get().asItem()) ? Edificio.PUERTA : null;
         if (e == null)
             return;

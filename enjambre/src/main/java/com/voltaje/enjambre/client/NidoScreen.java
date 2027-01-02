@@ -181,7 +181,19 @@ public class NidoScreen extends PantallaEnjambre {
             mapa(g, n, x, y, mio, luz);
             return;
         }
-        dibujo(g, n, x + 6, y + 22, 92, 168);
+        // desde el tercer nivel, debajo del dibujo va lo de la otra colmena
+        boolean nota = n.nivel >= NidoBlockEntity.NOTA;
+        dibujo(g, n, x + 6, y + 22, 92, nota ? 122 : 168);
+        if (nota) {
+            boolean sabe = c.colmena != null;
+            var gue = n.guerra;
+            String aviso = gue.ataca ? t("guerra_quedan", gue.quedan) : sabe ? t("guerra_falta", String.format("%d:%02d", Math.max(0, gue.falta) / 1_200, Math.max(0, gue.falta) / 20 % 60)) : "";
+            g.drawString(font, aviso.isEmpty() ? t("colmena") : aviso, x + 8, y + 149, gue.ataca && ticks / 5 % 2 == 0 ? 0xFFFFFFFF : 0xFFFF8A78, false);
+            if (!aviso.isEmpty() && sobre(x + 6, y + 146, 92, 24))
+                setTooltipForNextRenderPass(font.split(Component.translatable("nido.voltaje_enjambre.guerra_ayuda", gue.van, gue.brotes.size()), 190));
+            g.drawString(font, sabe ? "X " + c.colmena.getX() + "  Z " + c.colmena.getZ() : t("colmena_no"), x + 8, y + 160, sabe ? 0xFFFFFFFF : GRIS, false);
+            pide(g, x + 6, y + 173, 92, t(sabe ? "otra" : "buscar"), mio, NidoBlockEntity.BUSCAR, 0xFFFF5A48);
+        }
 
         // lo que guarda
         int px = x + 106, w = 126;
@@ -213,32 +225,25 @@ public class NidoScreen extends PantallaEnjambre {
         int cx = x + 242, cw = 124;
         g.fill(cx - 5, y + 20, cx - 4, y + alto() - 4, 0xFF2A343E);
         for (int i = 1; i <= NidoBlockEntity.NIVELES; i++) {
-            float hx = cx + 12 + (i - 1) * 50, hy = y + 34;
+            float paso = (cw - 24) / (NidoBlockEntity.NIVELES - 1f), hx = cx + 12 + (i - 1) * paso, hy = y + 34;
             if (i < NidoBlockEntity.NIVELES)
-                Trazo.linea(g, hx, hy, hx + 50, hy, 2, n.nivel > i ? luz : 0xFF333E48);
-            Trazo.hexagono(g, hx, hy, 12, n.nivel >= i ? luz : 0xFF333E48);
-            Trazo.hexagono(g, hx, hy, 10, n.nivel >= i ? 0xFF1C3038 : 0xFF141A22);
+                Trazo.linea(g, hx, hy, hx + paso, hy, 2, n.nivel > i ? luz : 0xFF333E48);
+            Trazo.hexagono(g, hx, hy, 10.5f, n.nivel >= i ? luz : 0xFF333E48);
+            Trazo.hexagono(g, hx, hy, 9, n.nivel >= i ? 0xFF1C3038 : 0xFF141A22);
             if (n.nivel == i)
-                Trazo.marcoHexagono(g, hx, hy, 13 + Mth.sin(ticks * 0.15f), 1, 0xFFFFFFFF);
+                Trazo.marcoHexagono(g, hx, hy, 11.2f + 0.8f * Mth.sin(ticks * 0.15f), 1, 0xFFFFFFFF);
             g.drawCenteredString(font, "" + i, (int) hx, (int) hy - 4, n.nivel >= i ? 0xFFFFFFFF : 0xFF5A646E);
         }
         int yy = y + 52;
         boolean arriba = n.nivel >= NidoBlockEntity.NIVELES;
         g.drawString(font, t(arriba ? "completo" : "siguiente"), cx, yy, arriba ? 0xFFFFE08A : 0xFFFFFFFF, false);
         yy += 11;
-        for (FormattedCharSequence s : font.split(Component.translatable("nido.voltaje_enjambre.gana" + (arriba ? 3 : n.nivel)), cw)) {
+        for (FormattedCharSequence s : font.split(Component.translatable("nido.voltaje_enjambre.gana" + (arriba ? NidoBlockEntity.NIVELES : n.nivel)), cw)) {
             g.drawString(font, s, cx, yy, 0xFFB8C4CE, false);
             yy += 9;
         }
-        if (arriba) {
-            boolean sabe = c.colmena != null;
-            pide(g, cx, y + 170, cw, t(sabe ? "otra" : "buscar"), mio, NidoBlockEntity.BUSCAR, 0xFFFF5A48);
-            if (sabe) {
-                g.drawString(font, t("colmena"), cx, y + 146, 0xFFFF8A78, false);
-                g.drawString(font, "X " + c.colmena.getX() + "   Z " + c.colmena.getZ(), cx, y + 156, 0xFFFFFFFF, false);
-            }
+        if (arriba)
             return;
-        }
         yy = y + 113;
         int pide = NidoBlockEntity.MASA_CRECER[n.nivel - 1];
         Trazo.hexagono(g, cx + 5, yy + 5, 4.5f, luz);
@@ -253,20 +258,26 @@ public class NidoScreen extends PantallaEnjambre {
 
     // ------------------------------------------------------------------ los edificios
 
+    private int radio = 20;
+
     private void edificios(GuiGraphics g, NidoBlockEntity n, Cuerpo c, int x, int y, boolean mio, int luz) {
         int px = x + 6;
         for (int i = 0; i < Edificio.TODOS.length; i++) {
             Edificio e = Edificio.TODOS[i];
-            int cx = px + i % 3 * 40, cy = y + 24 + i / 3 * 46;
-            boolean puesto = i == elegido, s = sobre(cx, cy, 38, 44), sabe = n.nivel >= e.nivel;
-            g.fill(cx, cy, cx + 38, cy + 44, puesto ? luz : s ? ACERO : SOMBRA);
-            g.fillGradient(cx + 1, cy + 1, cx + 37, cy + 43, puesto ? 0xFF2A3A48 : 0xFF18222C, OSCURO);
-            Trazo.objeto(g, e.pila(), cx + 3, cy + 3, 32);
+            int cx = px + i % 4 * 31, cy = y + 23 + i / 4 * 34;
+            boolean puesto = i == elegido, s = sobre(cx, cy, 30, 33), sabe = n.nivel >= e.nivel;
+            g.fill(cx, cy, cx + 30, cy + 33, puesto ? luz : s ? ACERO : SOMBRA);
+            g.fillGradient(cx + 1, cy + 1, cx + 29, cy + 32, puesto ? 0xFF2A3A48 : 0xFF18222C, OSCURO);
+            if (e.obra())
+                maqueta(g, cx + 1, cy + 1, 28, 24, 9, 5, 0.5f, ms -> EdificioRenderer.cuerpo(e, g.bufferSource().getBuffer(Celulas.tipo()), ms, LightTexture.FULL_BRIGHT, EdificioRenderer.obra(30, 1, n.color)));
+            else
+                Trazo.objeto(g, e.pila().copyWithCount(1), cx + 3, cy + 1, 24);
             String k = t("nivel_corto", e.nivel);
-            Trazo.texto(g, font, k, cx + 19 - font.width(k) * 0.35f, cy + 36, 0.7f, sabe ? 0xFFB8C4CE : ROJO, false);
+            Trazo.texto(g, font, k, cx + 15 - font.width(k) * 0.3f, cy + 26, 0.6f, sabe ? 0xFFB8C4CE : ROJO, false);
             int hay = hay(i);
-            if (hay > 0)
-                Trazo.texto(g, font, "x" + hay, cx + 27, cy + 3, 0.8f, VERDE, true);
+            String cuantos = n.hecha(e) ? "✓" : "x" + hay;
+            if (hay > 0 || n.hecha(e))
+                Trazo.texto(g, font, cuantos, cx + 28 - font.width(cuantos) * 0.7f, cy + 2, 0.7f, VERDE, true);
             if (s && clic) {
                 pulsar();
                 elegido = i;
@@ -283,7 +294,7 @@ public class NidoScreen extends PantallaEnjambre {
         vitrina(g, mx0, y + 24, mw, 166, ticks, n.color);
         float pt = minecraft.getTimer().getGameTimeDeltaPartialTick(false), t = ticks + pt;
         // crece una y otra vez, para que se vea cómo sale
-        float k = Mth.clamp((t % 300) / 70f, 0, 1);
+        float k = Mth.clamp((t % 300) / (Edificio.TODOS[elegido].obra() ? 140f : 70f), 0, 1);
         maqueta(g, mx0, y + 24, mw, 166, 92 / EdificioObjeto.alto(e), 42, t * 0.012f, ms -> {
             Obras.Obra o = EdificioRenderer.obra(t, k, n.color);
             EdificioObjeto.tinte(e, o);
@@ -311,9 +322,38 @@ public class NidoScreen extends PantallaEnjambre {
             Trazo.objeto(g, Trazo.de(q.materia()), cx, yy, 11);
             coste(g, cx, yy, cw, q.materia().texto().getString(), c.tiene(q.materia()), q.cuanto());
         }
-        boolean puede = mio && (n.alcanza(c, e) || minecraft.player.hasInfiniteMaterials());
-        if (boton(g, cx, y + 173, cw, n.nivel < e.nivel && !puede ? t("pide_nivel", e.nivel) : t("levantar"), puede, luz) && puede)
-            pedir(NidoBlockEntity.COMPRAR, elegido, ItemStack.EMPTY, true);
+        boolean gratis = minecraft.player.hasInfiniteMaterials(), nucleo = !e.nucleo() || NidoBlockEntity.lleva(minecraft.player);
+        if (e.nucleo()) {
+            yy += 13;
+            Trazo.objeto(g, com.voltaje.enjambre.EnjambreItems.NUCLEO_REINA.asStack(), cx, yy, 11);
+            coste(g, cx, yy, cw, com.voltaje.enjambre.EnjambreItems.NUCLEO_REINA.get().getDescription().getString(), nucleo ? 1 : 0, 1);
+        }
+        boolean puede = mio && (n.alcanza(c, e) && nucleo || gratis), ocupado = e.obra() && n.plano != 0, hecha = n.hecha(e);
+        if (e.obra())
+            puede = mio && !ocupado && n.nivel >= e.nivel && (hecha || puede);
+        if (e == Edificio.MURALLA && !hecha && !ocupado) {
+            // a qué distancia se levanta
+            int tope = Math.min(com.voltaje.enjambre.nido.Plano.MAX, n.colonia.lejos());
+            radio = Mth.clamp(radio, com.voltaje.enjambre.nido.Plano.MIN, tope);
+            String r = t("radio_muralla", radio);
+            g.drawCenteredString(font, r, mx0 + mw / 2, y + 176, 0xFFE0E8EE);
+            if (boton(g, mx0 + 4, y + 172, 16, "−", radio > com.voltaje.enjambre.nido.Plano.MIN, luz))
+                radio -= 2;
+            if (boton(g, mx0 + mw - 20, y + 172, 16, "+", radio < tope, luz))
+                radio += 2;
+        }
+        if (ocupado) {
+            // por dónde va la obra
+            float va = n.piezas == 0 ? 0 : Mth.clamp((float) n.hecho / n.piezas, 0, 1);
+            String que = t(n.obraSinMasa ? "obra_seca" : n.retira ? "obra_recoge" : "obra_va", Mth.floor((n.retira ? 1 - va : va) * 100));
+            g.fill(mx0 + 1, y + 170, mx0 + mw - 1, y + 189, 0xD00A1016);
+            g.drawCenteredString(font, que, mx0 + mw / 2, y + 173, n.obraSinMasa ? ROJO : 0xFFE0E8EE);
+            g.fill(mx0 + 6, y + 184, mx0 + mw - 6, y + 187, 0xFF26303A);
+            g.fill(mx0 + 6, y + 184, mx0 + 6 + (int) ((mw - 12) * va), y + 187, luz);
+        }
+        String texto = ocupado ? t("obra_ocupado") : hecha ? t("recoger") : n.nivel < e.nivel && !puede ? t("pide_nivel", e.nivel) : t("levantar");
+        if (boton(g, cx, y + 173, cw, texto, puede, hecha ? NARANJA : luz) && puede)
+            pedir(NidoBlockEntity.COMPRAR, elegido + (e == Edificio.MURALLA ? radio * 100 : 0), ItemStack.EMPTY, true);
         if (!puede)
             g.fill(cx, y + 173, cx + cw, y + 189, 0x90141A22);
     }
@@ -441,7 +481,7 @@ public class NidoScreen extends PantallaEnjambre {
             float ex = cx + (float) (Mth.lerp(pt, v.xo, v.getX()) - donde.getX() - 0.5) * k, ey = cy + (float) (Mth.lerp(pt, v.zo, v.getZ()) - donde.getZ() - 0.5) * k;
             if (ex < gx || ex > gx + lado || ey < gy || ey > gy + lado || !v.isAlive())
                 continue;
-            if (v instanceof com.voltaje.enjambre.ser.CriaEntity)
+            if (v instanceof com.voltaje.enjambre.ser.CriaEntity && !(v instanceof net.minecraft.world.entity.monster.Enemy))
                 Trazo.hexagono(g, ex, ey, 1.8f, luz);
             else if (v instanceof net.minecraft.world.entity.monster.Enemy)
                 Trazo.hexagono(g, ex, ey, 2.2f + 0.4f * Mth.sin(ticks * 0.4f), ROJO);
@@ -450,6 +490,20 @@ public class NidoScreen extends PantallaEnjambre {
                 Trazo.linea(g, ex - sx * 2, ey - sz * 2, ex + sx * 5, ey + sz * 5, 2, 0xFFFFFFFF);
                 Trazo.hexagono(g, ex, ey, 2.6f, 0xFFFFFFFF);
             }
+        }
+        // los brotes de la otra colmena: los que quedan fuera, en el borde
+        for (BlockPos q : n.guerra.brotes) {
+            float bx = (q.getX() - donde.getX()) * k, by = (q.getZ() - donde.getZ()) * k, tope = lado / 2f - 7, fuera = Math.max(Math.abs(bx), Math.abs(by)) / tope;
+            if (fuera > 1) {
+                bx /= fuera;
+                by /= fuera;
+            }
+            float l = 1 + 0.15f * Mth.sin(ticks * 0.2f);
+            Trazo.hexagono(g, cx + bx, cy + by, 5.5f * l, ROJO);
+            Trazo.hexagono(g, cx + bx, cy + by, 4f * l, OSCURO);
+            Trazo.hexagono(g, cx + bx, cy + by, 2.2f * l, ROJO);
+            if (sobre((int) (cx + bx) - 6, (int) (cy + by) - 6, 13, 13))
+                setTooltipForNextRenderPass(font.split(Component.translatable("nido.voltaje_enjambre.brote", q.getX(), q.getZ()), 190));
         }
         Trazo.hexagono(g, cx, cy, 6, luz);
         Trazo.hexagono(g, cx, cy, 4.2f, OSCURO);
@@ -488,7 +542,9 @@ public class NidoScreen extends PantallaEnjambre {
             String que = minecraft.level.getBlockEntity(BlockPos.of(sitios[i])) instanceof EdificioBlockEntity b ? (b.pega() != null ? b.pega() : b.informe()).getString() : t("mapa_lejos"), nombre = e.texto().getString();
             g.drawString(font, nombre, px + 18, fy + 3, este || s ? 0xFFFFFFFF : 0xFFD0DAE2, false);
             int libre = w - 26 - font.width(nombre);
-            Trazo.texto(g, font, font.plainSubstrByWidth(que, (int) (libre / 0.75f)), px + w - 3 - Math.min(libre, font.width(que) * 0.75f), fy + 4, 0.75f, tono(sitios[i]), false);
+            if (font.width(que) * 0.75f > libre)
+                que = font.plainSubstrByWidth(que, (int) (libre / 0.75f) - font.width("…")).strip() + "…";
+            Trazo.texto(g, font, que, px + w - 3 - Math.min(libre, font.width(que) * 0.75f), fy + 4, 0.75f, tono(sitios[i]), false);
             if (s && clic) {
                 pulsar();
                 mirado = sitios[i];
@@ -581,10 +637,10 @@ public class NidoScreen extends PantallaEnjambre {
         var r = minecraft.getBlockEntityRenderDispatcher().getRenderer(n);
         if (r == null)
             return;
-        float talla = n.nivel == 1 ? 27 : n.nivel == 2 ? 19 : 18, pt = minecraft.getTimer().getGameTimeDeltaPartialTick(false);
+        float talla = (n.nivel == 1 ? 27 : n.nivel == 2 ? 19 : n.nivel == 3 ? 18 : n.nivel == 4 ? 13.5f : 11) * (h < 150 ? 0.86f : 1), pt = minecraft.getTimer().getGameTimeDeltaPartialTick(false);
         g.enableScissor(x + 1, y + 1, x + w - 1, y + h - 1);
         g.pose().pushPose();
-        g.pose().translate(x + w / 2f, y + h - (n.nivel == 3 ? 34 : 50), 120);
+        g.pose().translate(x + w / 2f, y + h - (n.nivel >= 3 ? 30 : 50), 120);
         g.pose().scale(talla, talla, -talla);
         g.pose().mulPose(new Quaternionf().rotateZ(Mth.PI).rotateX(-0.38f).rotateY((ticks + pt) * 0.012f));
         g.pose().translate(-0.5, 0, -0.5);

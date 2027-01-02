@@ -265,6 +265,7 @@ final class PruebaColmena {
                     if (m instanceof CriaEntity || m instanceof CazadorEntity || m instanceof ReinaEntity || m instanceof IronGolem && m.getTags().contains("colmena"))
                         m.discard();
                 reloj = -1;
+                PruebaEnjambre.acaba(l);
                 decir(l, true, "la prueba de la colmena ha llegado al final");
             }
             default -> {

@@ -58,6 +58,16 @@ final class PruebaEnjambre {
         l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack(), "say " + (bien ? "OK " : "FALLO ") + que);
     }
 
+    /** Las tres últimas van a la vez: cuando acaba la que queda, ya no hay más que esperar. */
+    private static int acabadas = 0;
+
+    static void acaba(ServerLevel l) {
+        if (++acabadas == ULTIMAS)
+            decir(l, true, "ENJAMBRE TERMINADO");
+    }
+
+    private static final int ULTIMAS = 3;
+
     static <T extends Mob> T bicho(ServerLevel l, EntityType<T> t, Vec3 d) {
         T v = t.create(l);
         v.moveTo(d);

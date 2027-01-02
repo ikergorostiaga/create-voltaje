@@ -213,8 +213,8 @@ public final class Red {
         PacketDistributor.sendToPlayer(p, new Elegir(true));
     }
 
-    public static void efecto(ServerLevel l, int que, Entity quien, Vec3 a, float fuerza, int color) {
-        PacketDistributor.sendToPlayersNear(l, null, a.x, a.y, a.z, 96, new Efecto(que, quien.getId(), a, fuerza, color));
+    public static void efecto(ServerLevel l, int que, @javax.annotation.Nullable Entity quien, Vec3 a, float fuerza, int color) {
+        PacketDistributor.sendToPlayersNear(l, null, a.x, a.y, a.z, 96, new Efecto(que, quien == null ? -1 : quien.getId(), a, fuerza, color));
     }
 
     public static void devorado(ServerLevel l, Entity quien, List<BlockPos> donde, List<Integer> que) {

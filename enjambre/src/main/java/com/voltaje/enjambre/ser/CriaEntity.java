@@ -95,6 +95,17 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
         mandar(SEGUIR);
     }
 
+    /** Las de la reina son de quien sea su trono, esté conectado o no. */
+    protected void duena(@Nullable UUID de, int color) {
+        entityData.set(DUENO, Optional.ofNullable(de));
+        entityData.set(COLOR, color);
+    }
+
+    /** ¿Es una de las de alguien, y no de la colmena rival? */
+    public static boolean mansa(net.minecraft.world.entity.Entity e) {
+        return e instanceof CriaEntity c && !(c instanceof Enemy);
+    }
+
     @Nullable
     @Override
     public UUID getOwnerUUID() {
@@ -193,7 +204,8 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
             getNavigation().stop();
             Vec3 v = a.subtract(position());
             v = v.length() < 0.34 ? v : v.normalize().scale(0.34);
-            setPos(position().add(v));
+            if (pasa(position().add(v)))
+                setPos(position().add(v));
             return false;
         }
         if (tickCount % 8 == getId() % 8 || getNavigation().isDone())
@@ -207,6 +219,11 @@ public class CriaEntity extends PathfinderMob implements OwnableEntity {
             nube(true);
         }
         return false;
+    }
+
+    /** Hecha una nube, ¿puede meterse por ahí? Las nuestras, siempre. */
+    protected boolean pasa(Vec3 a) {
+        return true;
     }
 
     @Override

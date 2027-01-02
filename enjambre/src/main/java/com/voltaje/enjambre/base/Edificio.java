@@ -21,7 +21,12 @@ public enum Edificio {
     TENTACULO(1, 45, new Coste(Materia.HIERRO, 20), new Coste(Materia.SLIME, 6)),
     ESCUPIDOR(2, 80, new Coste(Materia.ACERO, 10), new Coste(Materia.SLIME, 10), new Coste(Materia.REDSTONE, 12)),
     MURO(1, 16, 16, new Coste(Materia.PIEDRA, 24), new Coste(Materia.HIERRO, 4)),
-    PUERTA(1, 12, 4, new Coste(Materia.HIERRO, 8), new Coste(Materia.REDSTONE, 4));
+    PUERTA(1, 12, 4, new Coste(Materia.HIERRO, 8), new Coste(Materia.REDSTONE, 4)),
+    MEMBRANA(1, 12, 16, new Coste(Materia.CRISTAL, 12), new Coste(Materia.SLIME, 4)),
+    TRONO(3, 300, new Coste(Materia.ORO, 32), new Coste(Materia.ORGANICO, 64), new Coste(Materia.NETHERITA, 2)),
+    // estas dos no se plantan: las levanta el nido él solo, pieza a pieza
+    MURALLA(2, 120, new Coste(Materia.PIEDRA, 160), new Coste(Materia.HIERRO, 40)),
+    CUPULA(5, 600, new Coste(Materia.ACERO, 64), new Coste(Materia.CRISTAL, 96), new Coste(Materia.PIEDRA, 200));
 
     public static final Edificio[] TODOS = values();
 
@@ -55,12 +60,25 @@ public enum Edificio {
             case ESCUPIDOR -> EnjambreBlocks.ESCUPIDOR.get();
             case MURO -> EnjambreBlocks.MURO.get();
             case PUERTA -> EnjambreBlocks.PUERTA.get();
+            case MEMBRANA, CUPULA -> EnjambreBlocks.MEMBRANA.get();
+            case TRONO -> EnjambreBlocks.TRONO.get();
+            case MURALLA -> EnjambreBlocks.MURO.get();
         };
     }
 
     /** Los muros y las puertas van sueltos: no crecen sobre el manto ni tienen vena. */
     public boolean suelto() {
-        return this == MURO || this == PUERTA;
+        return this == MURO || this == PUERTA || this == MEMBRANA;
+    }
+
+    /** Las que levanta el nido, sin nada que colocar. */
+    public boolean obra() {
+        return this == MURALLA || this == CUPULA;
+    }
+
+    /** Para sentar a una reina hace falta el núcleo de otra. */
+    public boolean nucleo() {
+        return this == TRONO;
     }
 
     public ItemStack pila() {
@@ -68,7 +86,7 @@ public enum Edificio {
     }
 
     public Component texto() {
-        return bloque().getName();
+        return obra() ? Component.translatable("edificio.voltaje_enjambre." + id() + ".nombre") : bloque().getName();
     }
 
     public Component cuenta() {
