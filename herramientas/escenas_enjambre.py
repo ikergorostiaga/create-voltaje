@@ -121,4 +121,29 @@ esc(781, 0, [*ALIEN, DIA, *BASE, *EDI(120), *mano(H + 'extractor', 'air'), HAB('
     (36, f'tp @a 70.5 {Y} 24.2 0 20', CARGA, DI('781d')), (46, f'tp @a 75.5 {Y} 20.5 -90 20', CARGA, DI('781e')), (56, f'tp @a 86.5 {Y} 24.2 0 20', CARGA, DI('781f'))), 6, 82)
 # las dos ayudas de la base
 esc(782, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'fabrica')], [], 3, 120)
+# --- la base, segunda parte: muros y puerta, defensas, estómago y hormigas; y sus pantallas
+def L(x, y, z):   # como guarda el juego una posición
+    k = (x & 0x3FFFFFF) << 38 | (z & 0x3FFFFFF) << 12 | (y & 0xFFF)
+    return k - (1 << 64) if k >> 63 else k
+MUROS = [(x, y, 14) for x in range(65, 92) for y in range(Y, Y + 3)] + [(x, y, z) for x in (65, 91) for z in range(15, 27) for y in range(Y, Y + 3)]
+PUERTAS = [(x, y, 14) for x in (77, 78, 79) for y in range(Y, Y + 3)]
+MUROS = [q for q in MUROS if q not in PUERTAS]
+COFRE = lambda x, y, z, *c: f'setblock {x} {y} {z} chest{{Items:[' + ','.join(f'{{Slot:{i}b,id:"{q}",count:64}}' for i, q in enumerate(c)) + ']}'
+FILA_H = lambda a, b: f'{{De:{L(*a)}L,A:{L(*b)}L,Cara:1b,CaraA:1b,MuestraDe:{{id:"minecraft:chest",count:1}},MuestraA:{{id:"minecraft:chest",count:1}},Activa:1b}}'
+VIDA = [caja(65, Y, 14, 91, Y + 2, 14, H + 'muro_vivo'), caja(65, Y, 15, 65, Y + 2, 26, H + 'muro_vivo'), caja(91, Y, 15, 91, Y + 2, 26, H + 'muro_vivo'), caja(77, Y, 14, 79, Y + 2, 14, H + 'puerta_viva[axis=z]'),
+    *[f'data modify block {x} {y} {z} Dueno set from entity @p UUID' for x, y, z in PUERTAS],
+    f'data merge block 78 {Y} 32 {{Muros:[L;' + ','.join(f'{L(*q)}L' for q in MUROS + PUERTAS) + '],MurosQue:[B;' + ','.join(['0b'] * len(MUROS) + ['2b'] * len(PUERTAS)) + ']}',
+    f'setblock 74 {Y} 26 {H}estomago{{Crecido:200}}', f'setblock 74 {Y} 19 {H}tentaculo{{Crecido:200}}', f'setblock 82 {Y} 19 {H}escupidor{{Crecido:200}}',
+    COFRE(74, Y, 41, 'raw_iron', 'raw_copper', 'coal', 'raw_gold'), COFRE(80, Y + 7, 47), COFRE(89, Y, 20, 'oak_log', 'cobblestone', 'wheat'), COFRE(89, Y, 38),
+    f'setblock 82 {Y} 26 {H}hormiguero{{Crecido:200,Filas:[{FILA_H((74, Y, 41), (80, Y + 7, 47))},{FILA_H((89, Y, 20), (89, Y, 38))}]}}']
+MALO = lambda x, z, vida=20: f'summon husk {x} {Y} {z} {{Tags:["bicho"],NoAI:1b,Health:{vida}f,Rotation:[180f,0f],attributes:[{{id:"minecraft:generic.max_health",base:{vida}}}]}}'
+COMIDA = [f'summon item {74.5 + a} {Y + 1} {26.5 + b} {{Item:{{id:"minecraft:{q}",count:{n}}}}}' for a, b, q, n in ((-2.4, 0.4, 'cobblestone', 48), (1.9, 1.8, 'rotten_flesh', 16), (-0.6, -2.6, 'iron_ingot', 8), (2.3, -1.2, 'oak_log', 32))]
+esc(783, 0, [*ALIEN, DIA, *BASE, *EDI(200), *VIDA, N('spectator'), f'tp @a 78.5 {Y + 9} 1 0 32'], pasos(783,
+    (6, f'tp @a 74.5 {Y + 1.4} 8 20 6', CARGA, DI('783b')), (14, f'summon tnt 70.5 {Y + 1} 13 {{fuse:1}}', DI('783c')), (27, f'tp @a 78.5 {Y} 9 0 2', N('survival'), 'clear @a', CARGA, DI('783d')), (30, f'tp @a 78.5 {Y} 11.9 0 2'),
+    (38, N('spectator'), f'tp @a 70.4 {Y + 1.2} 16.2 -62 8', CARGA, MALO(76.2, 17.3, 60), DI('783e')), (47, 'kill @e[tag=bicho]', f'tp @a 85.4 {Y + 1.4} 23 130 6', MALO(75.5, 16, 80), f'data merge block 74 {Y} 19 {{Parado:1b}}', CARGA, DI('783f')),
+    (56, 'kill @e[tag=bicho]', f'tp @a 75.4 {Y + 1.6} 22.6 15 34', CARGA, *COMIDA, DI('783g')), (66, f'tp @a 86.2 {Y + 0.6} 26 -50 22', CARGA, DI('783h')), (74, f'tp @a 76.2 {Y + 1} 41.2 -32 -8', CARGA, DI('783i')), (82, NOCHE, f'tp @a 78.5 {Y + 7} 3 0 26', CARGA, DI('783j'))), 7, 92)
+esc(784, 0, [*ALIEN, DIA, *BASE, *EDI(200), *VIDA, 'clear @a', HAB('todas', 9), MAT('todas', 90), MASA(300), MALO(76.5, 10.5), MALO(86.5, 8.5), f'tp @a 78.5 {Y} 29 0 20'], pasos(784, (1, CARGA),
+    (40, f'tp @a 74.5 {Y} 23.4 0 20', CARGA, *COMIDA, DI('784b')), (50, f'tp @a 82.5 {Y} 23.4 0 20', CARGA, DI('784c')), (62, f'tp @a 74.5 {Y} 16.4 0 20', MALO(78.5, 16.5, 100), CARGA, DI('784d')), (72, f'tp @a 77.5 {Y} 16 180 0', CARGA, DI('784e'))), 7, 80)
+# sus dos ayudas
+esc(785, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'hormiguero', H + 'muro_vivo')], [], 3, 150)
 print(len(os.listdir(D)), 'funciones')
