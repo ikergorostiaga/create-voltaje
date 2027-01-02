@@ -92,6 +92,7 @@ public final class Recetario {
     private static final Map<RecipeManager, Recetario> HECHOS = new WeakHashMap<>();
 
     private final Map<Item, List<Receta>> recetas = new HashMap<>();
+    private List<Receta> todas;
     private final Map<Item, Float> precios = new HashMap<>();
     private final Set<Item> basicos = new HashSet<>();
 
@@ -317,6 +318,13 @@ public final class Recetario {
     }
 
     // ------------------------------------------------------------------ preguntar
+
+    /** Todas las recetas, una detrás de otra. */
+    public List<Receta> todas() {
+        if (todas == null)
+            todas = recetas.values().stream().flatMap(List::stream).toList();
+        return todas;
+    }
 
     public List<Receta> para(Item i) {
         return recetas.getOrDefault(i, List.of());

@@ -58,7 +58,8 @@ public class ExtractorBlockEntity extends EdificioBlockEntity {
 
     /** Mira un trozo de chunk cada vez. */
     private void mirar(ServerLevel l) {
-        int lado = 2 * radio() + 1, pisos = l.getSectionsCount(), total = lado * lado * pisos;
+        // solo los trozos que tiene por debajo
+        int lado = 2 * radio() + 1, pisos = Math.clamp(l.getSectionIndex(worldPosition.getY()) + 1, 1, l.getSectionsCount()), total = lado * lado * pisos;
         if (mira >= total) {
             entero = true;
             descanso = 0;
@@ -68,7 +69,7 @@ public class ExtractorBlockEntity extends EdificioBlockEntity {
         int c = mira / pisos, piso = mira % pisos;
         mira++;
         int y0 = SectionPos.sectionToBlockCoord(l.getSectionYFromSectionIndex(piso));
-        if (y0 >= worldPosition.getY() || vetas.size() >= MAXIMO)
+        if (vetas.size() >= MAXIMO)
             return;
         int cx = SectionPos.blockToSectionCoord(worldPosition.getX()) + c % lado - radio(), cz = SectionPos.blockToSectionCoord(worldPosition.getZ()) + c / lado - radio();
         LevelChunk ch = l.getChunkSource().getChunkNow(cx, cz);

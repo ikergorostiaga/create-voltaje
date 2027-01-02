@@ -15,6 +15,8 @@ public final class Obras {
         public float tiempo = 0, k = 1, trabaja = 0, avance = 0, lleno = 0;
         /** La luz del nido, y el color de lo que maneja: el mineral, el líquido… */
         public int color = 0x3CE8FF, tinta = 0xE2DED6, semilla = 0, paso = 0;
+        /** A dónde apunta (desde el centro del suelo), cuánto lleva del golpe y hacia dónde mira. */
+        public float ax = 0, ay = 0, az = 0, golpe = 0, gira = 0, cabecea = 0;
         /** Lo que maneja da luz por sí solo, como la lava. */
         public boolean arde = false;
         /** Los resplandores que hay que poner luego: x, y, z, tamaño, fuerza y color. */
@@ -411,6 +413,247 @@ public final class Obras {
             Anatomia.tramo(vc, p, fx, fy, fz, fx + vx * 0.5f + ox * 1.5f, fy + vy * 0.5f + oy * 1.5f, fz + vz * 0.5f + oz * 1.5f, c, 0, -s, 0.045f, 0.04f, 0.035f, 0.03f, Anatomia.FILO, metal(i, 0.95f), luz, Anatomia.LIMPIO);
             Anatomia.tramo(vc, p, fx + vx * 0.5f + ox * 1.5f, fy + vy * 0.5f + oy * 1.5f, fz + vz * 0.5f + oz * 1.5f, fx + vx + ox * 0.5f, fy + vy + oy * 0.5f, fz + vz + oz * 0.5f, c, 0, -s, 0.035f, 0.03f, 0.006f, 0.006f, Anatomia.FILO, metal(i, 1), luz, Anatomia.LIMPIO);
         }
+    }
+
+    // ------------------------------------------------------------------ el estómago
+
+    /** La altura de la boca del estómago. */
+    public static final float BOCA = 1.5f;
+
+    public static void estomago(VertexConsumer vc, PoseStack ms, int luz, Obra o) {
+        PoseStack.Pose p = ms.last();
+        Anatomia.mira(p);
+        float t = o.tiempo, uno = sale(o.k, 0), tripa = sale(o.k, 0.2f), boca = sale(o.k, 0.5f), w = o.trabaja, masca = Mth.sin(t * 0.38f) * w;
+        zocalo(vc, p, luz, o, 9, 0.98f, 0.7f, 0.22f, uno);
+        // los intestinos, que dan la vuelta por el suelo
+        for (int i = 0; i < 3; i++) {
+            float a0 = i * Mth.TWO_PI / 3, ax = 0, ay = 0, az = 0, ag = 0;
+            for (int j = 0; j <= 9; j++) {
+                float q = uno * j / 9, a = a0 + q * 1.9f, r = 1.02f + 0.18f * Mth.sin(q * Mth.PI), d = Math.abs(Mth.frac(t * 0.012f * (0.3f + w) + i * 0.3f) * 1.3f - 0.15f - q) * 6, bulto = Math.max(0, 1 - d * d) * (0.3f + 0.7f * w), g = 0.1f + 0.06f * bulto;
+                float x = Mth.sin(a) * r, y = 0.1f + 0.16f * Mth.sin(q * Mth.PI), z = Mth.cos(a) * r;
+                if (j > 0)
+                    tubo(vc, p, ax, ay, az, ag, x, y, z, g, 0, 1, 0, j + i * 4, Celulas.entre(metal(i + j, 0.62f), o.tinta, 0.6f * bulto), Celulas.entre(o.color, o.tinta, bulto), luz);
+                ax = x;
+                ay = y;
+                az = z;
+                ag = g;
+            }
+        }
+        // la tripa: tres filas de placas que se hinchan y se encogen
+        float[] alto = { 0.14f, 0.56f, 1.02f, 1.4f }, ancho = { 0.56f, 0.9f, 0.88f, 0.6f };
+        int n = 10;
+        for (int f = 0; f < 3; f++)
+            for (int i = 0; i < n; i++) {
+                float a = (i + (f % 2) * 0.5f) * Mth.TWO_PI / n, late = 0.05f * Mth.sin(t * 0.13f - f * 1.3f) * (0.5f + w) + 0.05f * masca * (f == 1 ? 1 : -0.6f);
+                float r0 = (ancho[f] + (f > 0 ? late : 0)) * tripa, r1 = (ancho[f + 1] + (f < 2 ? late : 0)) * tripa;
+                duela(vc, p, a, Mth.PI / n * 0.94f, r0, alto[f] * tripa, r1, alto[f + 1] * tripa, 0.075f * tripa, f == 1 ? Anatomia.CHAPA_B : Anatomia.CHAPA_A, metal(i + f * 11, 0.8f + 0.05f * f), luz);
+                float b = a + Mth.PI / n, s = Mth.sin(b), c = Mth.cos(b);
+                Anatomia.tramo(vc, p, s * r0 * 0.99f, alto[f] * tripa, c * r0 * 0.99f, s * r1 * 0.99f, alto[f + 1] * tripa, c * r1 * 0.99f, c, 0, -s, 0.05f * tripa, 0.03f, 0.05f * tripa, 0.03f, Anatomia.VENA,
+                        Celulas.entre(Celulas.mezcla(o.color, 0.4f + 0.3f * Mth.sin(t * 0.13f - f * 1.3f)), o.tinta, 0.35f * w), Anatomia.BRILLO, Anatomia.LIMPIO);
+            }
+        // la baba de dentro
+        if (boca > 0.1f) {
+            bola(vc, p, 0, 1.24f, 0, 0.52f * boca, t, 0.03f + 0.03f * w, Celulas.entre(o.color, 0x8CFF4A, 0.55f), Anatomia.BRILLO);
+            o.luz(0, 1.45f, 0, 0.8f * boca, 0.35f + 0.25f * w, Celulas.entre(o.color, 0x8CFF4A, 0.5f));
+        }
+        // la boca: dos filas de dientes que se abren para tragar
+        float abre = Mth.clamp(0.62f + 0.12f * Mth.sin(t * 0.05f) + 0.5f * masca + 0.5f * o.golpe, 0, 1.25f);
+        for (int i = 0; i < 14 && boca > 0.05f; i++) {
+            float a = i * Mth.TWO_PI / 14, s = Mth.sin(a), c = Mth.cos(a);
+            boolean largo = i % 2 == 0;
+            float h = (largo ? 0.55f : 0.36f) * boca, r0 = 0.58f, r1 = r0 + 0.16f * abre, r2 = Mth.lerp(abre, 0.1f, 0.62f);
+            Anatomia.tramo(vc, p, s * r0, 1.36f, c * r0, s * r1, 1.38f + h * 0.55f, c * r1, c, 0, -s, 0.1f, 0.06f, 0.075f, 0.05f, largo ? Anatomia.CHAPA_C : Anatomia.FILO, metal(i, 0.95f), luz, Anatomia.LIMPIO);
+            Anatomia.tramo(vc, p, s * r1, 1.38f + h * 0.55f, c * r1, s * r2, 1.38f + h, c * r2, c, 0, -s, 0.075f, 0.05f, 0.006f, 0.006f, Anatomia.FILO, metal(i + 5, 1), luz, Anatomia.LIMPIO);
+        }
+        for (int i = 0; i < 18 && w > 0.05f; i++) {
+            // burbujas
+            float q = Mth.frac(t * 0.025f + Celulas.azar(i, 1)), a = Celulas.azar(i, 2) * Mth.TWO_PI + Mth.floor(t * 0.025f + Celulas.azar(i, 1)) * 2.4f, r = 0.36f * Celulas.azar(i, 3);
+            Celulas.caja(vc, p, Mth.sin(a) * r, 1.5f + 0.9f * q, Mth.cos(a) * r, 0.035f * (1 - q), 0.035f * (1 - q), 0.035f * (1 - q), t * 0.1f + i, 0.5f, Celulas.LUZ + 4, Celulas.entre(o.color, 0xA8FF6A, 0.6f), Anatomia.BRILLO, Anatomia.LIMPIO);
+        }
+        nace(vc, p, luz, o, 1.2f, 2);
+    }
+
+    // ------------------------------------------------------------------ las defensas
+
+    /** El tentáculo: se mece mirando alrededor y, cuando toca, cae de golpe donde apunta. */
+    public static void tentaculo(VertexConsumer vc, PoseStack ms, int luz, Obra o) {
+        PoseStack.Pose p = ms.last();
+        Anatomia.mira(p);
+        float t = o.tiempo, uno = sale(o.k, 0), crece = sale(o.k, 0.25f), g = o.golpe;
+        zocalo(vc, p, luz, o, 8, 0.78f, 0.44f, 0.3f, uno);
+        for (int i = 0; i < 8 && uno > 0.5f; i++) {
+            float a = (i + 0.5f) * Mth.PI / 4, s = Mth.sin(a), c = Mth.cos(a);
+            Anatomia.tramo(vc, p, s * 0.5f, 0.24f, c * 0.5f, s * (0.52f + 0.06f * Mth.sin(t * 0.07f + i)), 0.72f * uno, c * 0.52f, c, 0, -s, 0.1f, 0.06f, 0.01f, 0.01f, Anatomia.CHAPA_C, metal(i, 0.95f), luz, Anatomia.LIMPIO);
+        }
+        // de pie se enrosca un poco; al atacar se echa atrás y luego cae
+        float a = o.gira, sa = Mth.sin(a), ca = Mth.cos(a), mece = t * 0.045f + o.semilla;
+        float echa = g > 0 && g < 0.35f ? Mth.sin(g / 0.35f * Mth.HALF_PI) : 0, cae = g >= 0.35f ? Mth.sin(Mth.clamp((g - 0.35f) / 0.2f, 0, 1) * Mth.HALF_PI) * Mth.clamp((1 - g) / 0.3f, 0, 1) : 0;
+        float bx = sa * (0.5f - 1.3f * echa) + 0.28f * Mth.sin(mece), by = 3.1f + 0.5f * echa, bz = ca * (0.5f - 1.3f * echa) + 0.28f * Mth.cos(mece * 0.8f);
+        float tx = sa * (1.15f - 1.9f * echa) + 0.22f * Mth.sin(mece * 1.4f), ty = 2.35f + 0.9f * echa + 0.14f * Mth.sin(mece * 1.1f), tz = ca * (1.15f - 1.9f * echa) + 0.22f * Mth.cos(mece);
+        tx = Mth.lerp(cae, tx, o.ax);
+        ty = Mth.lerp(cae, ty, o.ay);
+        tz = Mth.lerp(cae, tz, o.az);
+        bx = Mth.lerp(cae, bx, o.ax * 0.45f);
+        by = Mth.lerp(cae, by, Math.max(2.2f, o.ay + 2));
+        bz = Mth.lerp(cae, bz, o.az * 0.45f);
+        int n = 16;
+        float px = 0, py = 0.1f, pz = 0, pg = 0.34f * uno;
+        for (int i = 1; i <= n && crece > 0.03f; i++) {
+            float q = crece * i / n, m = 1 - q, c0 = m * m * m, c1 = 3 * m * m * q, c2 = 3 * m * q * q, c3 = q * q * q;
+            float x = c1 * bx * 0.1f + c2 * bx + c3 * tx, y = c0 * 0.1f + c1 * 1.5f + c2 * by + c3 * ty, z = c1 * bz * 0.1f + c2 * bz + c3 * tz;
+            float late = Math.max(0, Mth.sin(q * 9 - t * 0.14f)), gordo = Mth.lerp(q, 0.3f, 0.09f) * (1 + 0.14f * late * late) * (i == n && crece < 1 ? 0.3f : 1);
+            tubo(vc, p, px, py, pz, pg, x, y, z, gordo, ca, 0, -sa, i, metal(i, 0.7f), Celulas.entre(o.color, 0xFFFFFF, 0.5f * late * late + 0.5f * echa), luz);
+            // púas por el lomo
+            if (i % 2 == 0 && i < n - 1) {
+                float dx = x - px, dy = y - py, dz = z - pz, l = Math.max(0.01f, Mth.sqrt(dx * dx + dy * dy + dz * dz)), ux = -sa * dy / l, uy = (sa * dx + ca * dz) / l, uz = -ca * dy / l;
+                Anatomia.tramo(vc, p, x + ux * gordo * 0.7f, y + uy * gordo * 0.7f, z + uz * gordo * 0.7f, x + ux * (gordo + 0.24f * (1 - q * 0.5f)) + dx * 0.3f, y + uy * (gordo + 0.24f) + dy * 0.3f, z + uz * (gordo + 0.24f * (1 - q * 0.5f)) + dz * 0.3f, ca, 0, -sa, 0.06f, 0.05f, 0.005f, 0.005f, Anatomia.FILO,
+                        metal(i, 1), luz, Anatomia.LIMPIO);
+            }
+            if (i == n && crece >= 0.99f) {
+                // la maza de la punta, con garfios
+                float dx = x - px, dy = y - py, dz = z - pz, l = Math.max(0.01f, Mth.sqrt(dx * dx + dy * dy + dz * dz));
+                dx /= l;
+                dy /= l;
+                dz /= l;
+                tubo(vc, p, x, y, z, 0.09f, x + dx * 0.16f, y + dy * 0.16f, z + dz * 0.16f, 0.17f, ca, 0, -sa, i + 1, metal(i, 0.9f), o.color, luz);
+                tubo(vc, p, x + dx * 0.16f, y + dy * 0.16f, z + dz * 0.16f, 0.17f, x + dx * 0.34f, y + dy * 0.34f, z + dz * 0.34f, 0.08f, ca, 0, -sa, i + 2, metal(i, 0.9f), o.color, luz);
+                float ux = ca, uz = -sa, vx = dy * uz, vy = dz * ux - dx * uz, vz = -dy * ux;
+                for (int k = 0; k < 4; k++) {
+                    float b = k * Mth.HALF_PI + 0.4f, sb = Mth.sin(b) * 0.2f, cb = Mth.cos(b) * 0.2f, ex = ux * sb + vx * cb, ey = vy * cb, ez = uz * sb + vz * cb;
+                    Anatomia.tramo(vc, p, x + dx * 0.2f + ex * 0.5f, y + dy * 0.2f + ey * 0.5f, z + dz * 0.2f + ez * 0.5f, x + dx * 0.56f + ex * 1.15f, y + dy * 0.56f + ey * 1.15f, z + dz * 0.56f + ez * 1.15f, ux, 0, uz, 0.06f, 0.05f, 0.006f, 0.006f, Anatomia.FILO, metal(k, 1), luz, Anatomia.LIMPIO);
+                }
+                o.luz(x + dx * 0.2f, y + dy * 0.2f, z + dz * 0.2f, 0.4f + 0.3f * echa, 0.35f + 0.4f * echa, o.color);
+            }
+            px = x;
+            py = y;
+            pz = z;
+            pg = gordo;
+        }
+        nace(vc, p, luz, o, 0.9f, 2.8f);
+    }
+
+    /** De dónde sale lo que dispara el escupidor. */
+    public static final float CUELLO = 1.55f;
+
+    /** El escupidor: un tallo con una flor de placas que gira, carga y dispara. */
+    public static void escupidor(VertexConsumer vc, PoseStack ms, int luz, Obra o) {
+        PoseStack.Pose p = ms.last();
+        Anatomia.mira(p);
+        float t = o.tiempo, uno = sale(o.k, 0), tallo = sale(o.k, 0.2f), flor = sale(o.k, 0.5f), g = o.golpe, atras = g > 0.5f ? (1 - g) * 0.5f : 0;
+        zocalo(vc, p, luz, o, 8, 0.76f, 0.4f, 0.26f, uno);
+        for (int i = 0; i < 4; i++)
+            arco(vc, p, luz, o, i * Mth.HALF_PI + 0.4f, 0.92f, -0.05f, 0.86f, 0.75f, 0.16f, 0.95f, 6, 0.09f, 0.07f, i * 3, uno);
+        float ax = 0, ay = 0.15f, az = 0;
+        for (int i = 1; i <= 6 && tallo > 0.05f; i++) {
+            float q = tallo * i / 6, x = 0.07f * Mth.sin(t * 0.05f + q * 3) * q, y = 0.15f + (CUELLO - 0.25f) * q, z = 0.07f * Mth.cos(t * 0.04f + q * 3) * q;
+            tubo(vc, p, ax, ay, az, Mth.lerp((i - 1) / 6f, 0.24f, 0.15f), x, y, z, Mth.lerp(i / 6f, 0.24f, 0.15f), 1, 0, 0, i, metal(i, 0.7f), o.color, luz);
+            ax = x;
+            ay = y;
+            az = z;
+        }
+        if (flor > 0.05f) {
+            ms.pushPose();
+            ms.translate(ax, CUELLO, az);
+            ms.mulPose(com.mojang.math.Axis.YP.rotation(o.gira));
+            ms.mulPose(com.mojang.math.Axis.XP.rotation(Mth.HALF_PI - o.cabecea));
+            ms.translate(0, -atras * 0.5f, 0);
+            ms.scale(flor, flor, flor);
+            PoseStack.Pose c = ms.last();
+            Anatomia.mira(c);
+            // la cabeza, tumbada: su +y es hacia donde mira
+            float carga = g > 0 && g <= 0.5f ? g * 2 : 0, abre = 0.25f + 0.2f * Mth.sin(t * 0.06f) * (1 - o.trabaja) + 0.55f * carga + (g > 0.5f ? (1 - g) * 1.6f : 0);
+            for (int i = 0; i < 8; i++) {
+                float a = i * Mth.PI / 4, m = Mth.PI / 8;
+                duela(vc, c, a, m * 0.95f, 0.1f, -0.42f, 0.34f, -0.2f, 0.06f, Anatomia.CHAPA_A, metal(i, 0.85f), luz);
+                duela(vc, c, a, m * 0.95f, 0.34f, -0.2f, 0.36f, 0.16f, 0.06f, i % 2 == 0 ? Anatomia.CHAPA_B : Anatomia.CHAPA_A, metal(i + 9, 0.9f), luz);
+                duela(vc, c, a, m * 0.8f, 0.36f, 0.16f, 0.3f + 0.3f * abre, 0.52f, 0.05f, Anatomia.CHAPA_C, metal(i + 18, 1), luz);
+                float s = Mth.sin(a), q = Mth.cos(a), r = 0.3f + 0.3f * abre;
+                Anatomia.tramo(vc, c, s * r, 0.5f, q * r, s * (r - 0.1f + 0.16f * abre), 0.76f, q * (r - 0.1f + 0.16f * abre), q, 0, -s, 0.07f, 0.04f, 0.006f, 0.006f, Anatomia.FILO, metal(i, 1), luz, Anatomia.LIMPIO);
+            }
+            float bo = 0.14f + 0.14f * carga;
+            bola(vc, c, 0, 0.18f, 0, bo, t, 0.06f, Celulas.entre(o.color, 0xFFFFFF, 0.3f * carga), Anatomia.BRILLO);
+            ms.popPose();
+            Anatomia.mira(p);
+            float ca = Mth.cos(o.cabecea), lx = Mth.sin(o.gira) * ca, ly = Mth.sin(o.cabecea), lz = Mth.cos(o.gira) * ca;
+            o.luz(ax + lx * 0.3f, CUELLO + ly * 0.3f, az + lz * 0.3f, 0.5f + 0.9f * carga, 0.35f + 0.5f * carga, o.color);
+        }
+        nace(vc, p, luz, o, 0.9f, 2.2f);
+    }
+
+    // ------------------------------------------------------------------ el hormiguero y sus porteadoras
+
+    public static void hormiguero(VertexConsumer vc, PoseStack ms, int luz, Obra o) {
+        PoseStack.Pose p = ms.last();
+        Anatomia.mira(p);
+        float t = o.tiempo, w = o.trabaja;
+        zocalo(vc, p, luz, o, 11, 1.1f, 0.86f, 0.24f, sale(o.k, 0));
+        float[] r = { 0.9f, 0.68f, 0.46f, 0.24f }, h = { 0.2f, 0.72f, 1.2f, 1.62f };
+        for (int f = 0; f < 3; f++) {
+            float k = sale(o.k, 0.12f + 0.16f * f);
+            int n = 9 - f * 2;
+            for (int i = 0; i < n && k > 0.03f; i++) {
+                float a = (i + f * 0.5f) * Mth.TWO_PI / n, m = Mth.PI / n, resp = 0.02f * Mth.sin(t * 0.06f + i + f * 2);
+                boolean hueco = (i + f) % 3 == 0;
+                duela(vc, p, a, m * 0.97f, r[f], h[f] * k, r[f + 1] + 0.07f + resp, h[f + 1] * k, 0.1f * k, i % 2 == 0 ? Anatomia.CHAPA_A : Anatomia.CHAPA_B, metal(i + f * 13, 0.74f + 0.07f * f), luz);
+                if (!hueco)
+                    continue;
+                // una boca redonda, con luz dentro: por ahí entran y salen
+                float s = Mth.sin(a), c = Mth.cos(a), rm = (r[f] + r[f + 1]) / 2 + 0.14f, y = (h[f] + h[f + 1]) / 2 * k, g = 0.13f * k;
+                for (int j = 0; j < 7; j++) {
+                    float b = j * Mth.TWO_PI / 7, b2 = (j + 1) * Mth.TWO_PI / 7;
+                    tubo(vc, p, s * (rm - Mth.sin(b) * 0.06f) + c * Mth.cos(b) * g, y + Mth.sin(b) * g, c * (rm - Mth.sin(b) * 0.06f) - s * Mth.cos(b) * g, 0.045f * k, s * (rm - Mth.sin(b2) * 0.06f) + c * Mth.cos(b2) * g, y + Mth.sin(b2) * g, c * (rm - Mth.sin(b2) * 0.06f) - s * Mth.cos(b2) * g, 0.045f * k, s, 0, c, j,
+                            metal(j, 0.95f), o.color, luz);
+                }
+                Anatomia.tramo(vc, p, s * (rm - 0.05f), y, c * (rm - 0.05f), s * (rm - 0.01f), y + 0.01f, c * (rm - 0.01f), c, 0, -s, g * 0.95f, g * 0.95f, g * 0.9f, g * 0.9f, Anatomia.LUZ, Celulas.mezcla(o.color, 0.35f + 0.25f * Mth.sin(t * 0.1f + i * 2)), Anatomia.BRILLO, Anatomia.LIMPIO);
+            }
+        }
+        float arriba = sale(o.k, 0.55f);
+        corona(vc, p, luz, o, 6, 1.58f, 0.24f, 0.4f + 0.05f * Mth.sin(t * 0.07f), 0.4f, arriba, Anatomia.CHAPA_A);
+        gema(vc, p, 0, 1.95f + 0.04f * Mth.sin(t * 0.08f), 0, 0.1f * arriba, 0.2f * arriba, o.color);
+        o.luz(0, 1.95f, 0, 0.6f * arriba, 0.4f + 0.3f * w, o.color);
+        // las que rondan por encima
+        for (int i = 0; i < 5 && o.k >= 1; i++) {
+            float a = i * 1.257f + t * 0.011f * (i % 2 == 0 ? 1 : -1) * (0.5f + w), q = 0.5f + 0.35f * Mth.sin(t * 0.013f + i * 2), rr = Mth.lerp(q, 1.12f, 0.62f) + 0.12f, y = Mth.lerp(q, 0.3f, 1.1f);
+            ms.pushPose();
+            ms.translate(Mth.sin(a) * rr, y, Mth.cos(a) * rr);
+            ms.mulPose(com.mojang.math.Axis.YP.rotation(a + (i % 2 == 0 ? Mth.HALF_PI : -Mth.HALF_PI)));
+            ms.mulPose(com.mojang.math.Axis.ZP.rotation(i % 2 == 0 ? 0.95f : -0.95f));
+            hormiga(vc, ms, luz, t + i * 7, o.color, 0.8f, false);
+            ms.popPose();
+        }
+        Anatomia.mira(p);
+        nace(vc, p, luz, o, 1.2f, 1.9f);
+    }
+
+    /** Una porteadora: mira hacia +z, con las patas en el suelo. Si lleva algo, levanta las pinzas. */
+    public static void hormiga(VertexConsumer vc, PoseStack ms, int luz, float t, int color, float talla, boolean lleva) {
+        ms.pushPose();
+        ms.scale(talla, talla, talla);
+        PoseStack.Pose p = ms.last();
+        Anatomia.mira(p);
+        float bota = 0.012f * Mth.sin(t * 1.3f), y = 0.15f + bota;
+        // abdomen, tórax y cabeza
+        Anatomia.tramo(vc, p, 0, y + 0.03f, -0.3f, 0, y + 0.05f, -0.16f, 1, 0, 0, 0.03f, 0.03f, 0.1f, 0.085f, Anatomia.CHAPA_B, 0xFFC8D0D8, luz, Anatomia.LIMPIO);
+        Anatomia.tramo(vc, p, 0, y + 0.05f, -0.16f, 0, y, -0.03f, 1, 0, 0, 0.1f, 0.085f, 0.035f, 0.035f, Anatomia.CHAPA_B, 0xFFE2E8EE, luz, Anatomia.LIMPIO);
+        Anatomia.tramo(vc, p, 0, y, -0.05f, 0, y + 0.02f, 0.13f, 1, 0, 0, 0.055f, 0.05f, 0.06f, 0.05f, Anatomia.CHAPA_A, 0xFFD2DAE2, luz, Anatomia.LIMPIO);
+        Anatomia.tramo(vc, p, 0, y + 0.02f, 0.12f, 0, y + 0.02f, 0.25f, 1, 0, 0, 0.075f, 0.06f, 0.04f, 0.035f, Anatomia.CHAPA_C, 0xFFF0F4F8, luz, Anatomia.LIMPIO);
+        Anatomia.tramo(vc, p, 0, y + 0.075f, -0.27f, 0, y + 0.125f, -0.15f, 1, 0, 0, 0.012f, 0.012f, 0.02f, 0.014f, Anatomia.LUZ, color, Anatomia.BRILLO, Anatomia.LIMPIO);
+        for (int s = -1; s <= 1; s += 2) {
+            Celulas.caja(vc, p, 0.05f * s, y + 0.05f, 0.2f, 0.018f, 0.018f, 0.018f, 0, 0, Celulas.LUZ + 4, Celulas.entre(color, 0xFFFFFF, 0.4f), Anatomia.BRILLO, Anatomia.LIMPIO);
+            // antenas y pinzas
+            float m = 0.03f * Mth.sin(t * 0.3f + s);
+            Anatomia.tramo(vc, p, 0.03f * s, y + 0.07f, 0.2f, 0.1f * s, y + 0.19f + m, 0.32f, 0, 0, 1, 0.008f, 0.008f, 0.004f, 0.004f, Anatomia.FILO, 0xFFDDE4EA, luz, Anatomia.LIMPIO);
+            if (lleva)
+                Anatomia.tramo(vc, p, 0.05f * s, y, 0.22f, 0.07f * s, y + 0.2f, 0.16f, 0, 0, 1, 0.02f, 0.02f, 0.008f, 0.008f, Anatomia.FILO, 0xFFDDE4EA, luz, Anatomia.LIMPIO);
+            else
+                Anatomia.tramo(vc, p, 0.04f * s, y, 0.23f, 0.015f * s, y - 0.02f, 0.36f, 0, 1, 0, 0.018f, 0.02f, 0.005f, 0.005f, Anatomia.FILO, 0xFFDDE4EA, luz, Anatomia.LIMPIO);
+            for (int i = 0; i < 3; i++) {
+                float paso = t * 0.65f + (i + (s > 0 ? 0 : 1)) % 2 * Mth.PI, av = 0.05f * Mth.sin(paso), alza = 0.05f * Math.max(0, Mth.cos(paso)), z = -0.04f + 0.08f * i, pz = z + (i - 1) * 0.12f + av;
+                Anatomia.tramo(vc, p, 0.05f * s, y, z, 0.17f * s, y + 0.07f + alza, (z + pz) / 2, 0, 0, 1, 0.014f, 0.014f, 0.012f, 0.012f, Anatomia.FILO, 0xFFB4BEC8, luz, Anatomia.LIMPIO);
+                Anatomia.tramo(vc, p, 0.17f * s, y + 0.07f + alza, (z + pz) / 2, 0.24f * s, alza, pz, 0, 0, 1, 0.012f, 0.012f, 0.004f, 0.004f, Anatomia.FILO, 0xFFD0D8E0, luz, Anatomia.LIMPIO);
+            }
+        }
+        ms.popPose();
     }
 
     // ------------------------------------------------------------------ las venas del manto

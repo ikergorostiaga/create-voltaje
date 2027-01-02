@@ -118,4 +118,6 @@ esc(780, 781, [*ALIEN, DIA, *BASE, N('spectator'), f'tp @a 78.5 {Y + 4.5} 11 0 2
     (48, f'tp @a 74.5 {Y + 1.5} 25.5 -20 40', DI('780e')), (54, NOCHE, f'tp @a 78.5 {Y + 5} 10 0 26', DI('780f'))), 5, 64)
 esc(781, 0, [*ALIEN, DIA, *BASE, *EDI(120), *mano(H + 'extractor', 'air'), HAB('todas', 9), MAT('todas', 90), MASA(300), f'tp @a 78.5 {Y} 23 0 32'], pasos(781, (6, f'tp @a 76.5 {Y} 44.5 0 30', DI('781b')), (11, 'item replace entity @a hotbar.0 with air', f'tp @a 78.5 {Y} 29 0 20', DI('781c')),
     (36, f'tp @a 70.5 {Y} 24.2 0 20', DI('781d')), (46, f'tp @a 75.5 {Y} 20.5 -90 20', DI('781e')), (56, f'tp @a 86.5 {Y} 24.2 0 20', DI('781f'))), 6, 82)
+# las dos ayudas de la base
+esc(782, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'fabrica')], [], 3, 120)
 print(len(os.listdir(D)), 'funciones')

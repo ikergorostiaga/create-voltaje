@@ -111,6 +111,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
         Recetario r = Recetario.de(l);
         Map<Item, Integer> hay = hay(n);
         Set<Fluid> liq = liquidos(n);
+        Map<Item, Integer> medida = null;
         for (Encargo e : List.copyOf(encargos)) {
             int q = e.mantiene ? e.cuantos - hay.getOrDefault(e.que, 0) : e.cuantos - e.hechos;
             e.falta.clear();
@@ -121,11 +122,16 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
                 continue;
             }
             q = Math.min(q, 64);
-            Plan p = Plan.para(r, hay, liq, e.que, q), x = p;
+            Map<Item, Integer> m = medida;
+            if (hay.getOrDefault(e.que, 0) > 0)
+                m = Plan.medida(r, hay, liq, e.que);
+            else if (m == null)
+                m = medida = Plan.medida(r, hay, liq, null);
+            Plan p = Plan.para(r, hay, liq, m, e.que, q), x = p;
             if (!x.sale && q > 4)
-                x = Plan.para(r, hay, liq, e.que, q / 4);
+                x = Plan.para(r, hay, liq, m, e.que, q / 4);
             if (!x.sale && q > 1)
-                x = Plan.para(r, hay, liq, e.que, 1);
+                x = Plan.para(r, hay, liq, m, e.que, 1);
             if (x.sale && !x.pasos.isEmpty()) {
                 parar();
                 plan = x;
@@ -192,7 +198,7 @@ public class FabricaBlockEntity extends EdificioBlockEntity {
             return false;
         }
         if (plan == null) {
-            if (ticks % 10 == 0)
+            if (ticks % 20 == 0)
                 buscar(l, n);
             if (plan == null)
                 return false;
