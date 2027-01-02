@@ -97,6 +97,11 @@ esc(774, 0, [*ALIEN, DIA, 'kill @e[type=voltaje_enjambre:reina]', 'kill @e[type=
     pasos(774, *[(4 + i * 3, f'execute positioned 78.5 {Y} 23 run voltaje_enjambre reina {q}') for i, q in enumerate((1, 2, 3, 4, 5))]), 4, 26)
 # --- el titán
 esc(775, 0, [*ALIEN, DIA, O('sabe titan @s'), 'kill @e[type=voltaje_enjambre:cazador]', f'tp @a 78.5 {Y} 16.5 0 6', HAB('todas', 9), MASA(500), *FILA], pasos(775, (2, ORDEN(16)), (12, MASA(500), *FILA), (20, 'kill @e[tag=bicho]', MASA(500), *[bicho('husk', 78.5 + a, 16.5 + b) for a, b in ((4, 2), (-4, 3), (1, 5))]), (28, f'tp @a 0.5 {Y} 12.5 0 6', MASA(500)), (38, ORDEN(16))), 4, 46)
+# --- cómo se mueve: andar, correr, saltar, agacharse, pegar; con armadura y espada; volando; montado; y la pantalla del titán sin el núcleo
+PISTA = f'tp @a 0.5 {Y} 2.5 0 4'
+esc(778, 779, [*ALIEN, DIA, PISTA, HAB('densidad', 3), HAB('filo', 2), MASA(200)], [f'schedule function escena:e778_0 7s', f'schedule function escena:e778_0 14s append', f'schedule function escena:e778_0 21s append', f'schedule function escena:e778_0 28s append'], 4, 40)
+f('e778_0', PISTA, MASA(200))
+esc(779, 0, [*ALIEN, DIA, PISTA, HAB('densidad', 5), HAB('filo', 2), HAB('pinchos', 1), MASA(300)], pasos(779, (12, PISTA, *mano('iron_sword'), *[f'item replace entity @a armor.{s} with iron_{q}' for s, q in (('head', 'helmet'), ('chest', 'chestplate'), ('legs', 'leggings'), ('feet', 'boots'))]), (22, 'clear @a', PISTA, N('creative')), (34, N('survival'), PISTA, f'summon pig 0.5 {Y} 2.5 {{Tags:["bicho"],NoAI:1b,Rotation:[0f,0f]}}', 'ride @a[limit=1] mount @e[type=pig,tag=bicho,limit=1]'), (42, 'ride @a[limit=1] dismount', 'kill @e[tag=bicho]', PISTA), (56, N('creative'))), 4, 70)
 esc(776, 777, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'semilla_nanites', H + 'nido', H + 'modulo_cazador', H + 'nucleo_reina', H + 'costra', H + 'vena')], [], 3, 170)
 esc(777, 0, [N('survival'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'semilla_nanites')], [], 3, 170)
 esc(764, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'semilla_nanites', H + 'nanites')], [], 3, 260)

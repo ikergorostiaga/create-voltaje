@@ -118,6 +118,7 @@ public class Cuerpo {
     public float charco = 0, charcoAntes = 0;
     public float brazo = 0, brazoAntes = 0, tira = 0, tiraAntes = 0, pulso = 0, pulsoAntes = 0, ve = AL_NACER, veAntes = AL_NACER;
     public int ataca = 0;
+    public final Andar andar = new Andar();
 
     public record Frase(int cuando, Component que) {
     }

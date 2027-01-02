@@ -27,7 +27,7 @@ public class CuerpoCapa<T extends LivingEntity, M extends HumanoidModel<T>> exte
         Cuerpo c = cuerpo(e);
         if (c == null || e.isInvisible())
             return;
-        CuerpoDibujo.Vista v = CuerpoDibujo.Vista.de(c, e, pt);
+        CuerpoDibujo.Vista v = PosturaCapa.de == e ? PosturaCapa.vista : CuerpoDibujo.Vista.de(c, e, pt);
         // el rojo de los golpes ya lo ponen las piezas al saltar: solo un poco
         CuerpoDibujo.dibujar(ms, b, luz, LivingEntityRenderer.getOverlayCoords(e, 0), getParentModel(), v);
         CuerpoDibujo.luces(ms, b, getParentModel(), v);

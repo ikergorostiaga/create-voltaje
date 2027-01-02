@@ -144,6 +144,7 @@ public final class EnjambreCliente {
         else
             c.pulso = Math.max(0, c.pulso - 0.07f);
         c.ve = Mth.lerp(0.25f, c.ve, c.masa);
+        c.andar.tick(e, c.talla());
     }
 
     /** Mientras se junta, la cámara se pone delante para verlo; luego vuelve a donde estaba. */

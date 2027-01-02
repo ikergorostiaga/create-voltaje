@@ -48,8 +48,10 @@ public final class EnjambreClient {
     @SubscribeEvent
     public static void capas(EntityRenderersEvent.AddLayers event) {
         for (var piel : event.getSkins())
-            if (event.getSkin(piel) instanceof PlayerRenderer r)
+            if (event.getSkin(piel) instanceof PlayerRenderer r) {
+                PosturaCapa.poner(r);
                 r.addLayer(new CuerpoCapa<>(r));
+            }
     }
 
     @SubscribeEvent

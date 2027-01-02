@@ -51,52 +51,132 @@ def brilla(tex):
 
 # ====================================================================== las piezas del cuerpo
 def celula(n, r, base, luz=False):
-    """Una ficha de 16x16: la cara de una nanite, con su bisel y un dibujo distinto cada una."""
+    """Una ficha de 16x16: la cara de una nanite, lisa y con las esquinas comidas, para que de lejos brille y de cerca se vea su lente."""
     t = Tex(); h = len(r) - 1; k = lambda v: R(r, max(0, min(h, v)))
     for y in range(16):
         for x in range(16):
-            t.px(x, y, k(base + 0.5 * (1 - (x + y) / 15) + (h2(x // 3, y // 2, n) - 0.5) * 0.5))
+            d = max(abs(x - 7.5), abs(y - 7.5), (abs(x - 7.5) + abs(y - 7.5)) * 0.72)
+            if luz:
+                t.px(x, y, k(h - 0.3 * max(0, d - 2.5)))
+                continue
+            # un bulto: claro por arriba a la izquierda y oscuro por abajo a la derecha, con el borde hundido
+            v = base + 0.095 * (15 - x - y) + (h2(x // 2, y // 2, n) - 0.5) * 0.35
+            if d > 7.3:
+                v = base - 2.7
+            elif d > 6.2:
+                v += 1.1 if x + y < 15 else -1.3
+            t.px(x, y, k(v))
     if luz:
-        for y in range(16):
-            for x in range(16):
-                d = max(abs(x - 7.5), abs(y - 7.5)); t.px(x, y, k(h - 0.34 * max(0, d - 2)))
-        t.border(0, 0, 15, 15, k(h - 3.6), k(h - 3.9))
+        t.border(0, 0, 15, 15, k(h - 3.0), k(h - 3.4))
         return t
-    for i, (a, b) in enumerate(((1.9, -2.4), (1.1, -1.5))):
-        t.border(i, i, 15 - i, 15 - i, k(base + a), k(base + b))
-    d = n % 8
-    osc, cla = k(base - 2), k(base + 2.1)
-    if d == 0:
-        for x, y in ((4, 4), (10, 4), (4, 10), (10, 10)):
-            t.rect(x, y, x + 1, y + 1, osc); t.px(x + 2, y + 2, cla)
-    elif d == 1:
-        t.rect(5, 5, 10, 10, osc); t.border(5, 5, 10, 10, k(base - 2.6), cla)
-    elif d == 2:
-        t.hline(3, 12, 7, osc); t.hline(3, 12, 8, cla); t.vline(7, 9, 12, osc)
-    elif d == 3:
-        for i in range(4, 12):
-            t.px(i, i, osc); t.px(i + 1, i, cla)
-    elif d == 4:
-        for y in (4, 7, 10):
-            t.hline(4, 11, y, osc); t.hline(4, 11, y + 1, cla)
-    elif d == 5:
-        for y in range(16):
-            for x in range(16):
+    d, osc, cla = n % 8, k(base - 1.7), k(base + 1.7)
+    if d in (0, 4):
+        # la lente
+        for y in range(4, 12):
+            for x in range(4, 12):
                 q = math.hypot(x - 7.5, y - 7.5)
-                if 2.6 < q < 3.9:
-                    t.px(x, y, osc)
-                elif q <= 1.4:
-                    t.px(x, y, cla)
+                if q < 3.4:
+                    t.px(x, y, k(base - 1.9 + 0.5 * (q < 2) + (1.9 if x + y < 14 and 1 < q < 2.4 else 0)))
+    elif d in (1, 5):
+        # la junta entre las dos mitades
+        t.hline(2, 13, 9, osc); t.hline(2, 13, 10, cla)
+    elif d == 2:
+        t.vline(5, 2, 13, osc); t.vline(6, 2, 13, cla)
     elif d == 6:
-        t.vline(5, 3, 12, osc); t.vline(6, 3, 12, cla); t.hline(7, 12, 6, osc); t.px(12, 7, cla)
+        t.vline(10, 2, 13, osc); t.vline(11, 2, 13, cla); t.px(5, 5, cla); t.px(5, 10, osc)
     return t
 
 
+def escamas(w, h, semilla):
+    """La piel: nanites encajadas como escamas en rombo, de 8x8 puntos, cada una con su brillo. Se repite cada 64."""
+    a = np.zeros((h, w)); rng = np.random.default_rng(semilla); tono = rng.random((8, 8, 2))
+    for y in range(h):
+        for x in range(w):
+            # de las dos rejillas de rombos, la que toque
+            mejor = None
+            for g in (0, 1):
+                fx, fy = (x + 4 * g) / 8, (y + 4 * g) / 8; cx, cy = int(fx), int(fy); dx, dy = (fx - cx) * 8 - 3.5, (fy - cy) * 8 - 3.5; d = abs(dx) + abs(dy)
+                if mejor is None or d < mejor[0]:
+                    mejor = (d, dx, dy, tono[cy % 8, cx % 8, g])
+            d, dx, dy, q = mejor
+            v = 150 + 40 * (q - 0.5) - 7 * dy - 3.5 * dx
+            if d > 3:
+                v = v - 46 if dy > 0 or dx > 0 and dy == 0 else v + 10
+            if q > 0.95 and d < 2:
+                v += 50
+            a[y, x] = v
+    return a
+
+
+def placa(semilla, dibujo):
+    """Una chapa de la armadura: lisa y con bisel; por abajo se deshace en las nanites de las que está hecha."""
+    n = 32; a = np.zeros((n, n)); e = escamas(n + 4, n + 4, semilla)
+    for y in range(n):
+        for x in range(n):
+            d = min(x, y, n - 1 - x, n - 1 - y); v = 196 - 2.1 * y + 16 * math.exp(-((x + 0.6 * y - 17) / 4.5) ** 2) + (h2(x, y, semilla) - 0.5) * 7
+            # las que se van soltando por el borde de abajo
+            suelta = max(0, (y - 20 - 6 * h2(x // 4, semilla, 2)) / 8)
+            v = v * (1 - 0.7 * min(1, suelta)) + (e[y, x] - 26) * 0.7 * min(1, suelta)
+            if d == 0:
+                v = 250 if y == 0 or x == 0 and y < 22 else 70
+            elif d == 1:
+                v += 26 if y == 1 or x == 1 else -30
+            a[y, x] = v
+    # una sola línea que sigue el borde, distinta en cada una
+    for i in range(5, 27):
+        if dibujo == 0 and 7 < i < 24:
+            a[6, i] = 104; a[7, i] = 228
+        elif dibujo == 1 and i < 20:
+            a[i, 6] = a[i, 25] = 92; a[i, 7] = a[i, 24] = 222
+    return a
+
+
+def garra_():
+    """El metal liso de las cuchillas: un brillo a lo largo."""
+    n = 32; y, x = np.mgrid[0:n, 0:n]; d = np.abs(x - 15.5) / 15.5
+    a = 196 - 92 * d + 50 * np.exp(-((x - 11) / 2.2) ** 2) - 0.6 * y
+    return a + 9 * np.sin(y * 1.1)
+
+
+def cubierta(que):
+    """Las pieles que no son de metal: roca, cristal, baba y madera."""
+    n = 32; a = np.zeros((n, n)); rng = np.random.default_rng(9 + que); p = rng.random((11 if que == 0 else 9, 2)) * n
+    for y in range(n):
+        for x in range(n):
+            if que in (0, 1):
+                d = sorted((math.hypot(min(abs(x - a_), n - abs(x - a_)), min(abs(y - b_), n - abs(y - b_))), i) for i, (a_, b_) in enumerate(p))
+                borde = d[1][0] - d[0][0]; t = h2(d[0][1], 3, que)
+                if que == 0:
+                    v = 66 if borde < 1.1 else 214 if borde < 2.1 and (x + y) % 3 else 140 + 46 * t + 22 * (h2(x, y, 5) - 0.5)
+                else:
+                    v = 250 if borde < 0.9 else 126 + 100 * t + 1.5 * ((x * 2 - y) % 11)
+            elif que == 2:
+                v = 176 + 40 * math.sin(x * 0.39 + 2 * math.sin(y * 0.196)) * math.cos(y * 0.39) + (52 if (x * 5 + y * 3) % 47 < 2 else 0)
+            else:
+                v = 150 + 46 * math.sin((x + 1.6 * math.sin(y * 0.39)) * 1.178) + 22 * (h2(x, y // 4, 8) - 0.5)
+            a[y, x] = v
+    return a
+
+
 def celulas():
-    im = Image.new('RGBA', (128, 128))
+    """Arriba, las fichas sueltas (ocho por fila: metal, claro y luz). Abajo, lo del cuerpo: piel, chapas, filos, cubiertas y luces."""
+    im = Image.new('RGBA', (128, 256))
     claro = ramp('#5c5c5c', '#787878', '#949494', '#aeaeae', '#c6c6c6', '#dcdcdc', '#f0f0f0', '#ffffff')
     for i in range(8):
         im.paste(celula(i, ACERO, 3.9).img(), (i * 16, 0)); im.paste(celula(i + 8, claro, 5.2).img(), (i * 16, 16)); im.paste(celula(i + 16, claro, 6, True).img(), (i * 16, 32))
+
+    def gris(a, x, y, r=0.97, g=0.985):
+        v = np.clip(a, 0, 255); im.paste(Image.fromarray(np.dstack((v * r, v * g, v, np.full_like(v, 255))).astype(np.uint8), 'RGBA'), (x, y))
+    gris(escamas(64, 64, 3), 0, 128, 0.8, 0.9)
+    for i in range(3):
+        gris(placa(20 + i, i), 64 + i % 2 * 32, 128 + i // 2 * 32, 0.86, 0.93)
+    gris(garra_(), 96, 160, 0.88, 0.94)
+    for i in range(4):
+        gris(cubierta(i), i * 32, 192)
+    y, x = np.mgrid[0:32, 0:32]; d = np.maximum(np.abs(x - 15.5), np.abs(y - 15.5)) / 15.5
+    gris(255 - 70 * d ** 2, 0, 224)
+    gris(255 - 150 * (np.abs(x - 15.5) / 15.5) ** 1.5, 32, 224)
+    gris(255 - 60 * np.hypot((x - 15.5) / 15.5, (y - 15.5) / 15.5), 64, 224)
     im.save(os.path.join(px.OUT, 'textures/entity/celulas.png'))
 
 

@@ -58,6 +58,9 @@ public final class Evolucion {
     /** Sube un nivel, si puede pagarlo. */
     public static boolean aprender(ServerPlayer p, Cuerpo c, Habilidad h) {
         int n = c.nivel(h);
+        // en creativo no hace falta haber vencido a una reina
+        if (h == Habilidad.TITAN && p.hasInfiniteMaterials() && (h.padre() == null || c.nivel(h.padre()) >= h.nivelPadre))
+            c.reina = true;
         if (n >= h.niveles() || !c.abierta(h) || !c.alcanza(h) && !p.hasInfiniteMaterials())
             return false;
         if (!p.hasInfiniteMaterials())

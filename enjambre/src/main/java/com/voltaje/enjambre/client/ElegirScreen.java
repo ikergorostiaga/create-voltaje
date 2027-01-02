@@ -32,6 +32,7 @@ public class ElegirScreen extends Screen {
         alien = l == null ? null : new ReplicaEntity(EnjambreRegistro.REPLICA.get(), l);
         if (alien != null) {
             alien.cuerpo.forma = 0;
+            alien.setOnGround(true);
             alien.cuerpo.ve = alien.cuerpo.veAntes = 100;
         }
     }

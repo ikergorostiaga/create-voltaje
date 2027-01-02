@@ -6,7 +6,6 @@ import net.minecraft.util.Mth;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.voltaje.enjambre.ser.ReplicaEntity;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -18,13 +17,8 @@ import net.minecraft.resources.ResourceLocation;
 public class ReplicaRenderer extends LivingEntityRenderer<ReplicaEntity, PlayerModel<ReplicaEntity>> {
 
     public ReplicaRenderer(EntityRendererProvider.Context c) {
-        super(c, new PlayerModel<>(c.bakeLayer(ModelLayers.PLAYER), false) {
-            @Override
-            public void setupAnim(ReplicaEntity e, float paso, float fuerza, float edad, float giro, float inclina) {
-                super.setupAnim(e, paso, fuerza, edad, giro, inclina);
-                Posturas.poner(this, e, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
-            }
-        }, 0.5f);
+        super(c, new PlayerModel<>(c.bakeLayer(ModelLayers.PLAYER), false), 0.5f);
+        addLayer(new PosturaCapa<>(this));
         addLayer(new CuerpoCapa<>(this));
     }
 
@@ -43,6 +37,7 @@ public class ReplicaRenderer extends LivingEntityRenderer<ReplicaEntity, PlayerM
             if (k > 0.02f)
                 ms.scale(1 + 0.35f * k, 1 - 0.97f * k, 1 + 0.35f * k);
             super.render(e, yaw, pt, ms, b, luz);
+            PosturaCapa.soltar(model);
             ms.popPose();
         }
         EfectosCliente.replica(ms, b, e, pt);

@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.voltaje.enjambre.EnjambreItems;
 import com.voltaje.enjambre.ser.Cuerpo;
 import com.voltaje.enjambre.ser.Habilidad;
 import com.voltaje.enjambre.ser.Materia;
@@ -211,7 +212,7 @@ public class EvolucionScreen extends PantallaEnjambre {
         if (h == null)
             return;
         int n = c.nivel(h);
-        boolean toda = n >= h.niveles(), abierta = c.abierta(h), gratis = minecraft.player.hasInfiniteMaterials();
+        boolean toda = n >= h.niveles(), gratis = minecraft.player.hasInfiniteMaterials(), padre = h.padre() == null || c.nivel(h.padre()) >= h.nivelPadre, abierta = c.abierta(h) || gratis && padre;
         g.drawString(font, h.texto(), x, y, 0xFFFFFFFF, false);
         String lv = n + "/" + h.niveles();
         g.drawString(font, lv, x + w - font.width(lv), y, toda ? 0xFFFFE08A : 0xFF000000 | c.color, false);
@@ -226,6 +227,15 @@ public class EvolucionScreen extends PantallaEnjambre {
         }
         List<Habilidad.Coste> k = h.coste(n);
         int cy = y + 78;
+        // al titán le hace falta además lo que solo sabe una reina
+        boolean reina = h == Habilidad.TITAN, encima = reina && minecraft.player.getInventory().contains(EnjambreItems.NUCLEO_REINA.asStack());
+        if (reina) {
+            Trazo.objeto(g, EnjambreItems.NUCLEO_REINA.asStack(), x, cy, 11);
+            g.drawString(font, EnjambreItems.NUCLEO_REINA.get().getDescription(), x + 14, cy + 2, c.reina ? 0xFFE0E8EE : 0xFF9AA8B4, false);
+            String t = (c.reina ? 1 : 0) + "/1";
+            g.drawString(font, t, x + w - font.width(t), cy + 2, c.reina ? VERDE : ROJO, false);
+            cy += 13;
+        }
         for (Habilidad.Coste q : k) {
             int hay = c.tiene(q.materia());
             boolean si = hay >= q.cuanto();
@@ -236,7 +246,7 @@ public class EvolucionScreen extends PantallaEnjambre {
             cy += 13;
         }
         boolean puede = abierta && (c.alcanza(h) || gratis);
-        Component t = !abierta ? Component.translatable("evolucion.voltaje_enjambre.antes", h.padre().texto(), h.nivelPadre) : Component.translatable(n == 0 ? "evolucion.voltaje_enjambre.aprender" : "evolucion.voltaje_enjambre.mejorar");
+        Component t = !abierta && padre ? Component.translatable(encima ? "evolucion.voltaje_enjambre.usa_nucleo" : "evolucion.voltaje_enjambre.falta_nucleo") : !abierta ? Component.translatable("evolucion.voltaje_enjambre.antes", h.padre().texto(), h.nivelPadre) : Component.translatable(n == 0 ? "evolucion.voltaje_enjambre.aprender" : "evolucion.voltaje_enjambre.mejorar");
         if (!abierta) {
             int ly = y + 120;
             for (FormattedCharSequence s : font.split(t, w)) {

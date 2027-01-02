@@ -4,12 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.voltaje.enjambre.ser.NubeEntity;
 
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -58,9 +56,9 @@ public class NubeRenderer extends EntityRenderer<NubeEntity> {
             float q = Celulas.azar(i, 1), cola = q * q * 3.2f, a = Celulas.azar(i, 2) * Mth.TWO_PI + t * (0.25f + 0.3f * Celulas.azar(i, 3)), r = gordo * (1 - 0.55f * q) * (0.35f + 0.65f * Celulas.azar(i, 4)), c = (Celulas.azar(i, 5) - 0.5f) * 2;
             float x = (float) (-va.x * cola) + Mth.cos(a) * r * Mth.sqrt(1 - c * c), y = (float) (-va.y * cola) + c * r + 0.06f * Mth.sin(t * 0.3f + i) + 0.4f, z = (float) (-va.z * cola) + Mth.sin(a) * r * Mth.sqrt(1 - c * c);
             boolean luce = i % 8 == 0, suyo = e.fase() == NubeEntity.VOLVER && i % 3 == 1;
-            float s = (0.025f + 0.022f * Celulas.azar(i, 6)) * (suyo ? 1.35f : 1) * Celulas.fina(p, x, y, z);
-            Celulas.caja(vc, p, x, y, z, s, s, s, a * 2, t * 0.2f + i, (luce ? Celulas.LUZ : suyo ? Celulas.CLARO : Celulas.METAL) + i % (luce ? 4 : 8), luce ? Celulas.mezcla(color, 1) : suyo ? Celulas.mezcla(0xB04438, 0.7f + 0.3f * q) : Celulas.mezcla(0xFFFFFF, 0.7f + 0.3f * q),
-                    luce ? LightTexture.FULL_BRIGHT : luz, OverlayTexture.NO_OVERLAY);
+            float s = (0.065f + 0.055f * Celulas.azar(i, 6)) * (suyo ? 1.35f : 1) * Celulas.fina(p, x, y, z);
+            // cada una mira hacia donde va: dando vueltas, y todas hacia delante
+            Celulas.vuela(vc, p, x, y, z, -Mth.sin(a) + (float) va.x * 4, 0.5f * Mth.cos(t * 0.3f + i) + (float) va.y * 4, Mth.cos(a) + (float) va.z * 4, s, luce, luce ? color : suyo ? Celulas.mezcla(0xC85448, 0.75f + 0.25f * q) : Celulas.mezcla(0xFFFFFF, 0.7f + 0.3f * q), luz);
         }
         ms.pushPose();
         ms.translate(0, 0.4, 0);

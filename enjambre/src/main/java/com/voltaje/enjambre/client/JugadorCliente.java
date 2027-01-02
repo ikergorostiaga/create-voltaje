@@ -4,7 +4,6 @@ import com.voltaje.enjambre.VoltajeEnjambre;
 import com.voltaje.enjambre.llegada.CapsulaEntity;
 import com.voltaje.enjambre.ser.Cuerpo;
 
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.neoforged.api.distmarker.Dist;
@@ -15,7 +14,7 @@ import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import com.voltaje.enjambre.ser.Forma;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-/** Un jugador alien: se esconde su cuerpo de siempre (la capa dibuja el de nanites) y se cambia de postura. */
+/** Un jugador alien: se esconde su cuerpo de siempre, y las capas lo colocan y dibujan el de nanites. */
 @EventBusSubscriber(modid = VoltajeEnjambre.MOD_ID, value = Dist.CLIENT)
 public final class JugadorCliente {
 
@@ -83,11 +82,6 @@ public final class JugadorCliente {
             ms.scale(1 + 0.35f * k, 1 - 0.97f * k, 1 + 0.35f * k);
         m.setAllVisible(false);
         dentro = true;
-        // con las manos ocupadas se queda la postura de siempre; si no, la suya
-        if (m.rightArmPose == HumanoidModel.ArmPose.EMPTY && m.leftArmPose == HumanoidModel.ArmPose.EMPTY || c.golpe > 0) {
-            m.rightArmPose = m.leftArmPose = Posturas.CUERPO.getValue();
-            Posturas.pendiente = true;
-        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -96,7 +90,9 @@ public final class JugadorCliente {
             return;
         dentro = false;
         event.getPoseStack().popPose();
-        if (event.getRenderer().getModel() instanceof PlayerModel<?> m)
+        if (event.getRenderer().getModel() instanceof PlayerModel<?> m) {
             m.setAllVisible(true);
+            PosturaCapa.soltar(m);
+        }
     }
 }

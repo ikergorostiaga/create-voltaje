@@ -271,8 +271,8 @@ public final class EfectosCliente {
         return p;
     }
 
-    private static void metal(VertexConsumer vc, PoseStack.Pose p, double x, double y, double z, float lado, int n, int luz) {
-        Celulas.caja(vc, p, (float) x, (float) y, (float) z, lado / 2, lado / 2, lado / 2, n * 0.7f, 0, Celulas.METAL + n % 8, Celulas.mezcla(0xFFFFFF, 0.72f + 0.28f * Celulas.azar(n, 5)), luz, OverlayTexture.NO_OVERLAY);
+    private static int acero(int n) {
+        return Celulas.mezcla(0xFFFFFF, 0.72f + 0.28f * Celulas.azar(n, 5));
     }
 
     private static void brillo(MultiBufferSource b, PoseStack.Pose p, float t, int color, float a) {
@@ -311,14 +311,15 @@ public final class EfectosCliente {
                 VertexConsumer vc = b.getBuffer(Celulas.tipo());
                 for (int i = 0; i < 64; i++) {
                     float a = i * Mth.TWO_PI / 64 + Celulas.azar(i, 1) * 0.2f, d = r * (0.72f + 0.28f * Celulas.azar(i, 2)), y = Mth.sin(k * Mth.PI) * (0.35f + 0.9f * Celulas.azar(i, 3));
-                    metal(vc, p, Mth.cos(a) * d, y, Mth.sin(a) * d, (0.1f + 0.14f * Celulas.azar(i, 4)) * Math.min(1, baja * 2), i, luz);
+                    boolean luce = i % 6 == 0;
+                    Celulas.vuela(vc, p, Mth.cos(a) * d, y, Mth.sin(a) * d, Mth.cos(a), Mth.cos(k * Mth.PI) * 0.8f, Mth.sin(a), (0.13f + 0.17f * Celulas.azar(i, 4)) * Math.min(1, baja * 2), luce, luce ? s.color : acero(i), luz);
                 }
             }
             case Red.SALPICA -> {
                 VertexConsumer vc = b.getBuffer(Celulas.tipo());
                 for (int i = 0; i < 46; i++) {
                     float a = i * 2.4f, d = (0.3f + 1.5f * s.fuerza * Celulas.azar(i, 2)) * Mth.sin(k * Mth.PI), y = 0.05f + 0.5f * Celulas.azar(i, 3) * Mth.sin(Math.min(1, k * 1.6f) * Mth.PI);
-                    metal(vc, p, Mth.cos(a) * d, y, Mth.sin(a) * d, 0.1f + 0.06f * Celulas.azar(i, 4), i, luz);
+                    Celulas.vuela(vc, p, Mth.cos(a) * d, y, Mth.sin(a) * d, Mth.cos(a), Mth.cos(k * Mth.PI), Mth.sin(a), 0.12f + 0.08f * Celulas.azar(i, 4), i % 5 == 0, i % 5 == 0 ? s.color : acero(i), luz);
                 }
                 aro(b, en(ms, s.a.add(0, 0.05, 0)), 2.2f * k, s.color, (1 - k) * 0.6f);
             }
@@ -406,14 +407,13 @@ public final class EfectosCliente {
     /** Piezas que dan vueltas alrededor de algo, cubriéndolo de arriba abajo. Con el origen en sus pies. */
     static void remolino(VertexConsumer vc, PoseStack.Pose p, float ancho, float alto, int cuantas, float fuerza, float t, int color, int luz) {
         for (int i = 0; i < cuantas; i++) {
-            float r1 = Celulas.azar(i, 1), y = alto * (Celulas.azar(i, 2) + 0.06f * Mth.sin(t * 0.2f + i)), a = Celulas.azar(i, 3) * Mth.TWO_PI + t * (0.1f + 0.22f * r1) * (i % 3 == 0 ? -1 : 1), q = (y / alto - 0.5f) * 2;
+            float r1 = Celulas.azar(i, 1), y = alto * (Celulas.azar(i, 2) + 0.06f * Mth.sin(t * 0.2f + i)), va = i % 3 == 0 ? -1 : 1, a = Celulas.azar(i, 3) * Mth.TWO_PI + t * (0.1f + 0.22f * r1) * va, q = (y / alto - 0.5f) * 2;
             // más ancho por el medio, como si lo envolviera
-            float r = ancho * (0.72f + 0.4f * Mth.sqrt(Math.max(0, 1 - q * q))) + 0.07f * Mth.sin(t * 0.3f + i * 2), s = (0.032f + 0.03f * Celulas.azar(i, 4)) * Math.min(1, fuerza * 1.5f);
+            float r = ancho * (0.72f + 0.4f * Mth.sqrt(Math.max(0, 1 - q * q))) + 0.07f * Mth.sin(t * 0.3f + i * 2), s = (0.08f + 0.075f * Celulas.azar(i, 4)) * Math.min(1, fuerza * 1.5f);
             if (Celulas.azar(i, 5) > 0.25f + 0.75f * fuerza)
                 continue;
             boolean luce = i % 7 == 0;
-            Celulas.caja(vc, p, Mth.cos(a) * r, y, Mth.sin(a) * r, s, s, s, -a + i, t * 0.15f + i, luce ? Celulas.LUZ + i % 4 : Celulas.METAL + i % 8, luce ? Celulas.mezcla(color, 1) : Celulas.mezcla(0xFFFFFF, 0.72f + 0.28f * r1), luce ? LightTexture.FULL_BRIGHT : luz,
-                    OverlayTexture.NO_OVERLAY);
+            Celulas.vuela(vc, p, Mth.cos(a) * r, y, Mth.sin(a) * r, -Mth.sin(a) * va, 0.5f * Mth.sin(t * 0.13f + i * 1.7f), Mth.cos(a) * va, s, luce, luce ? color : acero(i), luz);
         }
     }
 
@@ -437,9 +437,9 @@ public final class EfectosCliente {
                 z = Mth.lerp(e, z, (float) meta.z);
             }
             boolean luce = i % 8 == 0;
-            float gira = vuela < cae ? t * 0.5f * (Celulas.azar(i, 7) - 0.5f) : i;
-            Celulas.caja(vc, p, x, y, z, lado, lado, lado, gira + e * 6, vuela < cae ? t * 0.4f : 0, luce ? Celulas.LUZ + i % 4 : Celulas.METAL + i % 8, luce ? Celulas.mezcla(s.color, 1) : Celulas.mezcla(0xFFFFFF, 0.7f + 0.3f * Celulas.azar(i, 8)), luce ? LightTexture.FULL_BRIGHT : luz,
-                    OverlayTexture.NO_OVERLAY);
+            // en el aire da tumbos; en el suelo queda tendida; y al volver corre hacia el núcleo
+            float gira = e > 0 ? (float) Mth.atan2(meta.x - x, meta.z - z) + 0.4f * Mth.sin(t * 0.9f + i) : vuela < cae ? t * 0.5f * (Celulas.azar(i, 7) - 0.5f) : i;
+            Celulas.nanite(vc, p, x, y, z, lado * 2.5f, gira, vuela < cae ? t * 0.4f : 0, luce, luce ? s.color : acero(i), luz);
         }
         if (t < 14) {
             brillo(b, p, 2.4f * (1 - t / 14), s.color, 1 - t / 14);
@@ -455,15 +455,13 @@ public final class EfectosCliente {
     private static void pincho(VertexConsumer vc, PoseStack.Pose p, float x, float z, float talla, float sube, int n, int color, int luz) {
         if (sube <= 0.01f)
             return;
-        float alto = 2.3f * talla * sube;
-        int trozos = 8;
-        for (int i = 0; i < trozos; i++) {
-            float q = (i + 0.5f) / trozos, w = (0.03f + 0.27f * talla * (1 - q)) * Math.min(1, sube * 1.3f), y = alto * q, se = alto * alto * 0.03f * q * (Celulas.azar(n, 3) - 0.5f);
-            Celulas.caja(vc, p, x + se, y, z + se * 0.6f, w, alto / trozos * 0.62f, w, n + i * 0.28f, 0, Celulas.METAL + (n + i) % 8, Celulas.mezcla(0xFFFFFF, 0.75f + 0.25f * q), luz, OverlayTexture.NO_OVERLAY);
-            if (i % 2 == 1)
-                Celulas.caja(vc, p, x + se, y, z + se * 0.6f, w * 1.12f, alto / trozos * 0.16f, w * 1.12f, n + i * 0.28f, 0, Celulas.LUZ + i % 4, Celulas.mezcla(color, 0.95f), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        float alto = 2.45f * talla * sube;
+        Metal.pua(vc, p, x, -0.06f, z, x * 0.35f + 0.1f * alto * (Celulas.azar(n, 4) - 0.5f), alto, z * 0.35f + 0.1f * alto * (Celulas.azar(n, 5) - 0.5f), (0.05f + 0.27f * talla) * Math.min(1, sube * 1.3f), 0.1f * (Celulas.azar(n, 3) - 0.5f), n, color, luz);
+        // las nanites que trepan por ella
+        for (int i = 0; i < 7; i++) {
+            float q = Mth.frac(Celulas.azar(n + i, 6) + sube * 0.8f), a = Celulas.azar(n + i, 7) * Mth.TWO_PI, r = (0.06f + 0.26f * talla) * (1 - q * 0.85f) * 0.8f;
+            Celulas.nanite(vc, p, x * (1 + 0.35f * q) + Mth.cos(a) * r, alto * q, z * (1 + 0.35f * q) + Mth.sin(a) * r, 0.1f, a, -1.3f, i % 3 == 0, i % 3 == 0 ? color : acero(n + i), luz);
         }
-        Celulas.caja(vc, p, x, alto, z, 0.025f, 0.16f * talla, 0.025f, n, 0, Celulas.LUZ + 4, Celulas.entre(color, 0xFFFFFF, 0.5f), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
     }
 
     /** Un montón de piezas que van de un sitio a otro en curva, cada una a su aire. */
@@ -476,8 +474,8 @@ public final class EfectosCliente {
                 continue;
             double x = d.x * e + Mth.cos(an) * (ancho * f * Celulas.azar(i, 3) + arco * 0.4f), y = d.y * e + (Celulas.azar(i, 4) - 0.5f) * 2 * ancho * f + arco, z = d.z * e + Mth.sin(an) * (ancho * f * Celulas.azar(i, 3) + arco * 0.4f);
             boolean suyo = i % 3 == 0;
-            float h = lado / 2 * Celulas.fina(p, (float) x, (float) y, (float) z);
-            Celulas.caja(vc, p, (float) x, (float) y, (float) z, h, h, h, an, q * 6, (suyo ? Celulas.CLARO : Celulas.METAL) + i % 8, suyo ? Celulas.mezcla(color, 1) : Celulas.mezcla(0xFFFFFF, 0.9f), luz, OverlayTexture.NO_OVERLAY);
+            float h = lado * 1.3f * Celulas.fina(p, (float) x, (float) y, (float) z);
+            Celulas.vuela(vc, p, (float) x, (float) y, (float) z, (float) d.x - 0.4f * Mth.sin(an), (float) d.y + 0.5f * Mth.cos(e * Mth.PI), (float) d.z + 0.4f * Mth.cos(an), h, false, suyo ? Celulas.mezcla(color, 1) : acero(i), luz);
         }
     }
 
@@ -500,8 +498,12 @@ public final class EfectosCliente {
                     double x = ((i + 0.5f) * celda - 0.5f) * f + d.x * e + Mth.cos(an) * arco, y = ((j + 0.5f) * celda - 0.5f) * f + d.y * e + arco * 0.7f, z = ((q + 0.5f) * celda - 0.5f) * f + d.z * e + Mth.sin(an) * arco;
                     float l = celda * (0.98f - 0.72f * Math.min(1, k * 1.6f)) / 2;
                     boolean suyo = n % 2 == 0;
-                    Celulas.caja(vc, p, (float) x, (float) y, (float) z, l, l, l, k * 5 * Celulas.azar(n, 3), k * 4, (suyo ? Celulas.CLARO : Celulas.METAL) + n % 8, suyo ? Celulas.mezcla(s.color, 1) : Celulas.mezcla(0xFFFFFF, 0.9f), luz,
-                            OverlayTexture.NO_OVERLAY);
+                    if (k < 0.2f)
+                        Celulas.caja(vc, p, (float) x, (float) y, (float) z, l, l, l, k * 5 * Celulas.azar(n, 3), k * 4, (suyo ? Celulas.CLARO : Celulas.METAL) + n % 8, suyo ? Celulas.mezcla(s.color, 1) : Celulas.mezcla(0xFFFFFF, 0.9f), luz, OverlayTexture.NO_OVERLAY);
+                    else
+                        // y se parte en dos nanites que salen volando
+                        for (int g = 0; g < 2; g++)
+                            Celulas.vuela(vc, p, (float) x + g * 0.07f * Mth.cos(an), (float) y + g * 0.05f, (float) z + g * 0.07f * Mth.sin(an), (float) d.x - 0.5f * Mth.sin(an), (float) d.y + 0.6f * Mth.cos(e * Mth.PI), (float) d.z + 0.5f * Mth.cos(an), l * 1.9f, false, suyo ? Celulas.mezcla(s.color, 1) : acero(n), luz);
                 }
     }
 
@@ -562,8 +564,16 @@ public final class EfectosCliente {
                     float cuando = 0.55f * lejos + 0.3f * Mth.clamp((float) Math.sqrt(dx * dx + dy * dy + dz * dz) / 1.9f, 0, 1) + 0.12f * r, k = Mth.clamp((q - cuando * 0.85f) * 7, 0, 1);
                     if (k <= 0)
                         continue;
-                    float late = 0.5f + 0.5f * Mth.sin(t * 0.5f + r * 9 + a * 4), s = celda * (0.3f + 0.66f * k) / 2, sale = 0.01f + 0.035f * late * k, g = 0.05f;
+                    float late = 0.5f + 0.5f * Mth.sin(t * 0.5f + r * 9 + a * 4), s = celda * (0.35f + 0.62f * Mth.clamp(k * 2.2f - 1.2f, 0, 1)) / 2, sale = 0.01f + 0.035f * late * k, g = 0.05f;
                     boolean brilla = r > 0.86f;
+                    if (k < 0.55f) {
+                        // todavía van corriendo por la cara hacia su sitio
+                        float f = 1 - k / 0.55f, ex = d.getAxis() == Direction.Axis.X ? 0 : (float) -dx * 0.5f * f, ey = d.getAxis() == Direction.Axis.Y ? 0 : (float) -dy * 0.5f * f, ez = d.getAxis() == Direction.Axis.Z ? 0 : (float) -dz * 0.5f * f, w = 0.07f * Mth.sin(t * 0.8f + n);
+                        for (int g = 0; g < 2; g++)
+                            Celulas.vuela(vc, p, px + ex + d.getStepX() * 0.03f + (g == 0 ? w : -w) * (d.getAxis() == Direction.Axis.X ? 0 : 1), py + ey + d.getStepY() * 0.03f, pz + ez + d.getStepZ() * 0.03f + (g == 0 ? -w : w) * (d.getAxis() == Direction.Axis.Z ? 0 : 1), -ex + w, -ey, -ez + w * 0.7f, 0.5f * celda, brilla && g == 0,
+                                    brilla && g == 0 ? c.color : acero(n + g), luz);
+                        continue;
+                    }
                     Celulas.caja(vc, p, px + d.getStepX() * sale, py + d.getStepY() * sale, pz + d.getStepZ() * sale, d.getAxis() == Direction.Axis.X ? g : s, d.getAxis() == Direction.Axis.Y ? g : s, d.getAxis() == Direction.Axis.Z ? g : s, 0, 0,
                             brilla ? Celulas.LUZ + n % 4 : Celulas.METAL + n % 8, brilla ? Celulas.mezcla(c.color, 0.6f + 0.4f * late) : Celulas.mezcla(0xFFFFFF, 0.7f + 0.3f * r), brilla ? LightTexture.FULL_BRIGHT : luz, OverlayTexture.NO_OVERLAY);
                 }
@@ -581,8 +591,7 @@ public final class EfectosCliente {
             float q = Mth.frac(t * 0.055f * (0.8f + 0.4f * Celulas.azar(i, 1)) + Celulas.azar(i, 2)), ab = Mth.sin(q * Mth.PI), an = q * 9 + Celulas.azar(i, 3) * 6.3f + t * 0.05f, r = ab * (0.05f + 0.16f * Celulas.azar(i, 4));
             float lado = (0.05f + 0.06f * Celulas.azar(i, 5)) * (1 - 0.45f * q) * Math.min(1, q * 8) * fuerza;
             boolean suyo = luz || i % 2 == 0;
-            Celulas.caja(vc, p, (float) (d.x * q) + Mth.cos(an) * r, (float) (d.y * q) + Mth.sin(an) * r + ab * 0.12f, (float) (d.z * q) + Mth.sin(an + 1) * r, lado / 2, lado / 2, lado / 2, an, q * 7, luz ? Celulas.LUZ + 4 : (suyo ? Celulas.CLARO : Celulas.METAL) + i % 8,
-                    suyo ? Celulas.mezcla(color, 1) : Celulas.mezcla(0xFFFFFF, 0.95f), luz ? LightTexture.FULL_BRIGHT : claro, OverlayTexture.NO_OVERLAY);
+            Celulas.vuela(vc, p, (float) (d.x * q) + Mth.cos(an) * r, (float) (d.y * q) + Mth.sin(an) * r + ab * 0.12f, (float) (d.z * q) + Mth.sin(an + 1) * r, (float) d.x - Mth.sin(an) * r * 6, (float) d.y + Mth.cos(an) * r * 6, (float) d.z + Mth.cos(an + 1) * r * 6, lado * 1.3f, luz, suyo ? Celulas.mezcla(color, 1) : acero(i), claro);
         }
     }
 
@@ -596,31 +605,36 @@ public final class EfectosCliente {
         if (largo < 0.1)
             return;
         Vec3 u = d.scale(1 / largo), lado = Math.abs(u.y) > 0.95 ? new Vec3(1, 0, 0) : u.cross(new Vec3(0, 1, 0)).normalize(), alto = lado.cross(u);
-        int n = Mth.clamp((int) (largo * 7), 8, 130);
+        int n = Mth.clamp((int) (largo * 5), 8, 70);
         PoseStack.Pose p = en(ms, de);
         VertexConsumer vc = b.getBuffer(Celulas.tipo());
-        float gira = (float) Mth.atan2(u.x, u.z), cabecea = (float) -Math.asin(Mth.clamp(u.y, -1, 1));
+        float lx = (float) lado.x, ly = (float) lado.y, lz = (float) lado.z, hx = (float) alto.x, hy = (float) alto.y, hz = (float) alto.z, ga = 0;
+        Vec3 antes = null;
+        int canto = Celulas.entre(0xC8D8E8, c.color, 0.4f);
         for (int i = 0; i <= n; i++) {
             float q = (float) i / n, suelto = Mth.sin(q * Mth.PI), w = suelto * (0.22f + 0.3f * (1 - cuanto)), s1 = Mth.sin(q * 9 - t * 0.7f) * w, s2 = Mth.cos(q * 7 - t * 0.55f) * w;
             Vec3 x = d.scale(q).add(lado.scale(s1)).add(alto.scale(s2));
-            float g = (0.125f - 0.06f * q + 0.02f * Mth.sin(q * 30 - t * 1.4f)) * fino(de.add(x));
-            int luz = i % 6 == 0 ? luz(l, de.add(x)) : ultima;
+            // se estrecha hacia la punta, y lo que traga va pasando en bultos hacia el brazo
+            float traga = Math.max(0, Mth.sin(q * 16 + t * 0.55f)), g = (0.13f - 0.065f * q + 0.035f * traga * traga * traga) * fino(de.add(x));
+            int luz = i % 4 == 0 ? luz(l, de.add(x)) : ultima;
             ultima = luz;
-            boolean junta = i % 5 == 2;
-            Celulas.caja(vc, p, (float) x.x, (float) x.y, (float) x.z, g, g, (float) largo / n * 0.72f, gira, cabecea, junta ? Celulas.LUZ + i % 4 : Celulas.METAL + i % 8, junta ? Celulas.mezcla(c.color, 0.95f) : Celulas.mezcla(0xFFFFFF, 0.72f + 0.28f * Celulas.azar(i, 5)),
-                    junta ? LightTexture.FULL_BRIGHT : luz, OverlayTexture.NO_OVERLAY);
-            if (i % 2 == 0)
-                for (int k = 0; k < 2; k++) {
-                    float an = i * 1.9f + k * Mth.PI - t * 0.25f, r = g + 0.05f;
-                    Vec3 o = x.add(lado.scale(Mth.cos(an) * r)).add(alto.scale(Mth.sin(an) * r));
-                    metal(vc, p, o.x, o.y, o.z, 0.08f, i + k, luz);
-                }
+            if (antes != null)
+                Metal.tubo(vc, p, (float) antes.x, (float) antes.y, (float) antes.z, ga, (float) x.x, (float) x.y, (float) x.z, g, lx, ly, lz, hx, hy, hz, i, Celulas.mezcla(0xFFFFFF, 0.62f + 0.12f * (i % 2)), canto, Celulas.mezcla(c.color, 0.7f + 0.3f * Mth.sin(q * 16 + t * 0.55f)), i * 0.38f, luz);
+            antes = x;
+            ga = g;
+            if (i % 2 == 0) {
+                float an = i * 1.9f - t * 0.25f, r = g * 1.15f;
+                Vec3 o = x.add(lado.scale(Mth.cos(an) * r)).add(alto.scale(Mth.sin(an) * r));
+                Celulas.vuela(vc, p, (float) o.x, (float) o.y, (float) o.z, (float) -u.x, (float) -u.y, (float) -u.z, 0.11f * Math.min(1, g * 9), i % 6 == 0, i % 6 == 0 ? c.color : acero(i), luz);
+            }
         }
-        // la garra del final
-        for (int i = 0; i < 4; i++) {
-            float an = i * Mth.HALF_PI + t * 0.1f;
-            Vec3 o = d.add(lado.scale(Mth.cos(an) * 0.17)).add(alto.scale(Mth.sin(an) * 0.17)).add(u.scale(0.1));
-            Celulas.caja(vc, p, (float) o.x, (float) o.y, (float) o.z, 0.05f, 0.05f, 0.2f, gira, cabecea, Celulas.METAL + i, 0xFFFFFFFF, ultima, OverlayTexture.NO_OVERLAY);
+        // la garra del final: tres garfios que se cierran
+        float abre = 0.13f + 0.03f * Mth.sin(t * 0.3f);
+        for (int i = 0; i < 3; i++) {
+            float an = i * Mth.TWO_PI / 3 + t * 0.06f;
+            Vec3 f = lado.scale(Mth.cos(an)).add(alto.scale(Mth.sin(an))), o = d.add(f.scale(0.04)), m = d.add(f.scale(abre)).add(u.scale(0.12)), z = d.add(f.scale(0.03)).add(u.scale(0.3)), tg = u.cross(f);
+            Anatomia.tramo(vc, p, (float) o.x, (float) o.y, (float) o.z, (float) m.x, (float) m.y, (float) m.z, (float) tg.x, (float) tg.y, (float) tg.z, 0.05f, 0.03f, 0.045f, 0.028f, Anatomia.FILO, 0xFFE4E8F0, ultima, OverlayTexture.NO_OVERLAY);
+            Anatomia.tramo(vc, p, (float) m.x, (float) m.y, (float) m.z, (float) z.x, (float) z.y, (float) z.z, (float) tg.x, (float) tg.y, (float) tg.z, 0.045f, 0.028f, 0.004f, 0.004f, Anatomia.FILO, 0xFFF0F4FA, ultima, OverlayTexture.NO_OVERLAY);
         }
         brillo(b, en(ms, de.add(d)), 0.35f + punta * 0.3f, c.color, 0.4f);
     }
@@ -631,13 +645,16 @@ public final class EfectosCliente {
     private static void enroscado(PoseStack ms, MultiBufferSource b, Level l, LivingEntity v, Cuerpo c, float pt) {
         PoseStack.Pose p = en(ms, v.getPosition(pt));
         VertexConsumer vc = b.getBuffer(Celulas.tipo());
-        int luz = luz(l, v.position()), n = Mth.clamp((int) (v.getBbWidth() * 60), 30, 110);
-        float r = v.getBbWidth() * 0.62f + 0.06f, t = v.tickCount + pt;
-        for (int i = 0; i < n; i++) {
-            float q = (float) i / n, a = q * Mth.TWO_PI * 2.6f + t * 0.06f, y = v.getBbHeight() * (0.28f + 0.5f * q);
-            boolean brilla = i % 6 == 3;
-            Celulas.caja(vc, p, Mth.cos(a) * r, y, Mth.sin(a) * r, 0.07f, 0.075f, 0.07f, -a, 0, brilla ? Celulas.LUZ + i % 4 : Celulas.METAL + i % 8, brilla ? Celulas.mezcla(c.color, 1) : Celulas.mezcla(0xFFFFFF, 0.8f), brilla ? LightTexture.FULL_BRIGHT : luz,
-                    OverlayTexture.NO_OVERLAY);
+        int luz = luz(l, v.position()), n = Mth.clamp((int) (v.getBbWidth() * 45), 28, 80), canto = Celulas.entre(0xC8D8E8, c.color, 0.4f);
+        float r = v.getBbWidth() * 0.62f + 0.06f, t = v.tickCount + pt, ax = 0, ay = 0, az = 0, ga = 0;
+        for (int i = 0; i <= n; i++) {
+            float q = (float) i / n, a = q * Mth.TWO_PI * 2.6f + t * 0.06f, s = Mth.sin(a), k = Mth.cos(a), y = v.getBbHeight() * (0.28f + 0.5f * q), g = 0.085f * (1 - 0.75f * q * q) * (1 + 0.15f * Mth.sin(i * 0.6f - t * 0.5f)), rr = r + 0.03f * Mth.sin(t * 0.25f);
+            if (i > 0)
+                Metal.tubo(vc, p, ax, ay, az, ga, k * rr, y, s * rr, g, k, 0, s, 0, 1, 0, i, Celulas.mezcla(0xFFFFFF, 0.62f + 0.12f * (i % 2)), canto, Celulas.mezcla(c.color, 0.95f), i * 0.38f, luz);
+            ax = k * rr;
+            ay = y;
+            az = s * rr;
+            ga = g;
         }
     }
 }

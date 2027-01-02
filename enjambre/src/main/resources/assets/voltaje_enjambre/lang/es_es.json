@@ -128,6 +128,8 @@
   "evolucion.voltaje_enjambre.moverse": "MOVERSE",
   "evolucion.voltaje_enjambre.completa": "Completa",
   "evolucion.voltaje_enjambre.antes": "Antes necesitas %s %s",
+  "evolucion.voltaje_enjambre.falta_nucleo": "Vence a una reina y absorbe su núcleo: clic derecho con él en la mano",
+  "evolucion.voltaje_enjambre.usa_nucleo": "Ya tienes el núcleo: cógelo en la mano y haz clic derecho",
   "evolucion.voltaje_enjambre.aprender": "Aprender",
   "evolucion.voltaje_enjambre.mejorar": "Mejorar",
   "jei.voltaje_enjambre.absorber": "Absorber",
