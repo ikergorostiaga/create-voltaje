@@ -601,10 +601,10 @@ for n in $LISTA; do
     foto "$N"; sleep 2; for z in a b c d e f g h; do foto "${N}_1$z"; sleep 0.7; done; esperar "P780b" 40; sleep 1.5; for z in a b c d e f; do foto "${N}_2$z"; sleep 0.5; done; esperar "P780c" 40; sleep 1.5; for z in a b c; do foto "${N}_3$z"; sleep 0.8; done
     esperar "P780d" 40; sleep 1; for z in a b c d e f g h i j k l; do foto "${N}_4$z"; sleep 0.6; done; esperar "P780e" 40; sleep 1; for z in a b c d; do foto "${N}_5$z"; sleep 0.3; done; esperar "P780f" 40; sleep 1.5; foto "${N}_6a"; sleep 2; foto "${N}_6b"
   elif [ $n -eq 781 ]; then
-    foto "$N"; esperar "P781b" 40; sleep 1; foto "${N}b"; esperar "P781c" 40; sleep 1; xdotool click 3; sleep 1.2; foto "${N}c"; xdotool mousemove 534 90 click 1; sleep 2.5; foto "${N}d"; xdotool mousemove 352 200 click 1; sleep 4; foto "${N}e"
-    xdotool mousemove 696 90 click 1; sleep 1.5; foto "${N}f"; xdotool type --delay 60 "ingot"; sleep 0.5; foto "${N}g"; cerrar
-    esperar "P781d" 40; sleep 1; xdotool click 3; sleep 1.5; foto "${N}h"; xdotool mousemove 610 200; sleep 0.5; foto "${N}i"; cerrar; esperar "P781e" 40; sleep 1; xdotool click 3; sleep 1.5; foto "${N}j"; cerrar
-    esperar "P781f" 40; sleep 1; xdotool click 3; sleep 1.5; foto "${N}k"; sleep 2; foto "${N}l"; xdotool type --delay 60 "piston"; sleep 0.5; xdotool mousemove 128 225 click 1; sleep 0.5; xdotool mousemove 700 430 click 1; sleep 1.5; foto "${N}m"; cerrar
+    foto "$N"; esperar "P781b" 40; sleep 1; foto "${N}b"; esperar "P781c" 40; sleep 1; xdotool click 3; sleep 1.2; foto "${N}c"; xdotool mousemove 560 189 click 1; sleep 2.5; foto "${N}d"; xdotool mousemove 478 264 click 1; sleep 4; foto "${N}e"
+    xdotool mousemove 672 189 click 1; sleep 1.5; foto "${N}f"; xdotool type --delay 60 "lingote"; sleep 0.5; foto "${N}g"; cerrar
+    esperar "P781d" 40; sleep 1; xdotool click 3; sleep 1.5; foto "${N}h"; xdotool mousemove 740 285; sleep 0.5; foto "${N}i"; cerrar; esperar "P781e" 40; sleep 1; xdotool click 3; sleep 1.5; foto "${N}j"; cerrar
+    esperar "P781f" 40; sleep 1; xdotool click 3; sleep 1.5; foto "${N}k"; sleep 2; foto "${N}l"; xdotool type --delay 60 "piston"; sleep 0.5; xdotool mousemove 284 274 click 1; sleep 0.5; foto "${N}m0"; xdotool mousemove 717 323 click 1; sleep 1.5; foto "${N}m"; cerrar
   elif [ $n -eq 756 ]; then
     foto "$N"; xdotool key F5; sleep 0.5; foto "${N}b"; xdotool keydown w; sleep 0.9; foto "${N}c"; xdotool keyup w; xdotool key F5; sleep 0.5; foto "${N}d"; xdotool click 1; sleep 0.1; foto "${N}e"; sleep 5.5; rafaga 12 2.1; xdotool key F5
   elif [ $n -eq 757 ]; then

@@ -2,7 +2,6 @@ package com.voltaje.enjambre.client;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import com.voltaje.enjambre.base.FabricaBlockEntity;
 import com.voltaje.enjambre.base.FabricaBlockEntity.Encargo;
@@ -13,7 +12,6 @@ import com.voltaje.enjambre.ser.Cuerpo;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
@@ -43,9 +41,9 @@ public class FabricaScreen extends PantallaEnjambre {
     private void filtrar() {
         salen.clear();
         fila = 0;
-        String q = busca.toLowerCase(Locale.ROOT).trim();
+        String q = llano(busca);
         for (Item i : todo)
-            if (q.isEmpty() || (q.startsWith("@") ? BuiltInRegistries.ITEM.getKey(i).getNamespace().contains(q.substring(1)) : new ItemStack(i).getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)))
+            if (casa(new ItemStack(i), q))
                 salen.add(i);
     }
 

@@ -111,13 +111,14 @@ DESP = ','.join(f'{{Que:{{id:"{i}",count:1}},N:{n}}}' for i, n in (('minecraft:i
     ('minecraft:redstone', 1450), ('minecraft:cobblestone', 2300), ('minecraft:lapis_lazuli', 88), ('create:zinc_ingot', 75), ('minecraft:andesite', 200), ('voltaje:lingote_acero', 48), ('minecraft:emerald', 6), ('minecraft:glass', 64)))
 BASE = [caja(64, Y, 10, 92, Y + 6, 46, 'air'), caja(69, Y, 22, 88, Y, 38, H + 'manto'), caja(72, Y, 18, 85, Y, 21, H + 'manto'), *[caja(a, Y, c, b, Y, d, 'air') for a, b, c, d in ((69, 70, 34, 38), (86, 88, 35, 38), (69, 72, 37, 38), (72, 73, 18, 18), (84, 85, 18, 19))],
     f'setblock 78 {Y} 32 {H}nido{{Nivel:3,Masa:760f,Energia:200000,Color:3991807,Ajustes:15,Despensa:[{DESP}]}}', f'data modify block 78 {Y} 32 Dueno set from entity @p UUID', f'setblock 78 {Y} 19 create:fluid_tank']
+CARGA = f'data merge block 78 {Y} 32 {{Energia:200000,Masa:760f}}'
 EDI = lambda k: [f'setblock 70 {Y} 27 {H}extractor{{Crecido:{k},Mineral:0}}', f'setblock 78 {Y} 20 {H}manantial{{Crecido:{k},Liquido:1}}',
     f'setblock 86 {Y} 27 {H}fabrica{{Crecido:{k},Encargos:[{{Que:"create:precision_mechanism",N:16}},{{Que:"minecraft:beacon",N:1}},{{Que:"minecraft:torch",N:64,Mantiene:1b}},{{Que:"create:mechanical_press",N:2}}]}}']
 DI = lambda q: f'say P{q}'
-esc(780, 781, [*ALIEN, DIA, *BASE, N('spectator'), f'tp @a 78.5 {Y + 4.5} 11 0 24'], pasos(780, (2, *EDI(0)), (16, f'tp @a 70.5 {Y + 1} 21.6 0 8', DI('780b')), (24, f'tp @a 75.2 {Y + 1} 16.4 -42 14', DI('780c')), (32, f'tp @a 86.5 {Y + 1.4} 21.4 0 14', DI('780d')),
-    (48, f'tp @a 74.5 {Y + 1.5} 25.5 -20 40', DI('780e')), (54, NOCHE, f'tp @a 78.5 {Y + 5} 10 0 26', DI('780f'))), 5, 64)
-esc(781, 0, [*ALIEN, DIA, *BASE, *EDI(120), *mano(H + 'extractor', 'air'), HAB('todas', 9), MAT('todas', 90), MASA(300), f'tp @a 78.5 {Y} 23 0 32'], pasos(781, (6, f'tp @a 76.5 {Y} 44.5 0 30', DI('781b')), (11, 'item replace entity @a hotbar.0 with air', f'tp @a 78.5 {Y} 29 0 20', DI('781c')),
-    (36, f'tp @a 70.5 {Y} 24.2 0 20', DI('781d')), (46, f'tp @a 75.5 {Y} 20.5 -90 20', DI('781e')), (56, f'tp @a 86.5 {Y} 24.2 0 20', DI('781f'))), 6, 82)
+esc(780, 781, [*ALIEN, DIA, *BASE, N('spectator'), f'tp @a 78.5 {Y + 4.5} 11 0 24'], pasos(780, (2, *EDI(0)), (16, f'tp @a 70.5 {Y + 1} 21.6 0 8', CARGA, DI('780b')), (24, f'tp @a 75.2 {Y + 1} 16.4 -42 14', CARGA, DI('780c')), (32, f'tp @a 86.5 {Y + 1.4} 21.4 0 14', CARGA, DI('780d')),
+    (48, f'tp @a 74.5 {Y + 1.5} 25.5 -20 40', CARGA, DI('780e')), (54, NOCHE, f'tp @a 78.5 {Y + 5} 10 0 26', CARGA, DI('780f'))), 5, 64)
+esc(781, 0, [*ALIEN, DIA, *BASE, *EDI(120), *mano(H + 'extractor', 'air'), HAB('todas', 9), MAT('todas', 90), MASA(300), f'tp @a 78.5 {Y} 23 0 32'], pasos(781, (6, f'tp @a 76.5 {Y} 44.5 0 30', CARGA, DI('781b')), (11, 'item replace entity @a hotbar.0 with air', f'tp @a 78.5 {Y} 29 0 20', CARGA, DI('781c')),
+    (36, f'tp @a 70.5 {Y} 24.2 0 20', CARGA, DI('781d')), (46, f'tp @a 75.5 {Y} 20.5 -90 20', CARGA, DI('781e')), (56, f'tp @a 86.5 {Y} 24.2 0 20', CARGA, DI('781f'))), 6, 82)
 # las dos ayudas de la base
 esc(782, 0, [N('survival'), SER('humano'), DIA, f'tp @a 0.5 {Y} 6.5 180 5', *mano(H + 'fabrica')], [], 3, 120)
 print(len(os.listdir(D)), 'funciones')

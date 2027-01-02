@@ -293,13 +293,13 @@ public class NidoScreen extends PantallaEnjambre {
 
     private void despensa(GuiGraphics g, NidoBlockEntity n, int x, int y, boolean mio, int luz) {
         int gx = x + 6, gw = COLS * 18, px = x + 236, w = 130;
-        buscador(g, gx, y + 21, gw + 6, busca, t("buscar"), ticks);
+        buscador(g, gx, y + 21, gw + 6, busca, t("busca_cosa"), ticks);
         java.util.List<Integer> salen = new java.util.ArrayList<>();
         int total = 0;
         if (base != null)
             for (int i = 0; i < base.cosas().size(); i++) {
                 total += base.cuantas().get(i);
-                if (busca.isBlank() || base.cosas().get(i).getHoverName().getString().toLowerCase(java.util.Locale.ROOT).contains(busca.toLowerCase(java.util.Locale.ROOT).trim()))
+                if (casa(base.cosas().get(i), llano(busca)))
                     salen.add(i);
             }
         salen.sort((a, b) -> base.cuantas().get(b) - base.cuantas().get(a));

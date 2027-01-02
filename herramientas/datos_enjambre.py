@@ -301,7 +301,7 @@ _t('fabrica', {
     'falta': ('Falta en la despensa:', 'Missing in the pantry:'), 'paso': ('Paso %s de %s', 'Step %s of %s'), 'toca': ('Esperando su turno', 'Waiting its turn'), 'cumplido': ('Ya hay de sobra', 'Plenty in stock'), 'espera': ('Espera líquido', 'Waiting for fluid')})
 _t('nido', {
     'hoja_nido': ('Nido', 'Nest'), 'hoja_edificios': ('Edificios', 'Buildings'), 'hoja_despensa': ('Despensa', 'Pantry'), 'nivel_corto': ('Nivel %s', 'Level %s'), 'baldosas': ('Manto: %s', 'Carpet: %s'), 'lejos': ('Llega a %s bloques', 'Reaches %s blocks'),
-    'levantados': ('Edificios: %s', 'Buildings: %s'), 'levantar': ('Hacer crecer', 'Grow it'), 'pide_nivel': ('Pide nido nivel %s', 'Needs nest level %s'), 'buscar': ('Escribe para buscar', 'Type to search'), 'guardado': ('Guardado', 'Stored'),
+    'levantados': ('Edificios: %s', 'Buildings: %s'), 'levantar': ('Hacer crecer', 'Grow it'), 'pide_nivel': ('Pide nido nivel %s', 'Needs nest level %s'), 'busca_cosa': ('Escribe para buscar', 'Type to search'), 'guardado': ('Guardado', 'Stored'),
     'guardar_todo': ('Guardar mi mochila', 'Store my backpack'), 'ajuste_refina': ('Refinar el mineral', 'Refine the ore'), 'ajuste_guarda': ('Guardar lo refinado', 'Store refined items'), 'ajuste_abierto': ('Los tubos sacan de aquí', 'Pipes can take out'),
     'ajuste_crece': ('El manto se extiende', 'Carpet spreads'), 'nota_despensa': ('Clic: coge una pila. Clic derecho: uno.', 'Click: take a stack. Right-click: one.')})
 

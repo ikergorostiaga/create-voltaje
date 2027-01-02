@@ -148,6 +148,19 @@ abstract class PantallaEnjambre extends Screen {
         return s && clic;
     }
 
+    /** En minúsculas y sin acentos, para que "piston" encuentre el pistón. */
+    protected static String llano(String s) {
+        return java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(java.util.Locale.ROOT).trim();
+    }
+
+    /** ¿Casa esa cosa con lo que se ha escrito? Vale el nombre, el nombre en inglés de dentro y, con una @, el mod. */
+    protected static boolean casa(ItemStack s, String q) {
+        if (q.isEmpty())
+            return true;
+        var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());
+        return q.startsWith("@") ? id.getNamespace().contains(q.substring(1)) : llano(s.getHoverName().getString()).contains(q) || id.getPath().replace('_', ' ').contains(q);
+    }
+
     /** La caja de buscar. */
     protected void buscador(GuiGraphics g, int x, int y, int w, String texto, String vacio, int ticks) {
         g.fill(x, y, x + w, y + 14, SOMBRA);

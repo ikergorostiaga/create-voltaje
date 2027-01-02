@@ -40,7 +40,7 @@ public class EdificioScreen extends PantallaEnjambre {
 
     @Override
     protected int alto() {
-        return 170;
+        return 178;
     }
 
     @Override
@@ -90,7 +90,7 @@ public class EdificioScreen extends PantallaEnjambre {
         EdificioBlockEntity e = edificio();
         if (e == null)
             return;
-        modelo(g, e, x + 6, y + 22, 92, 142);
+        modelo(g, e, x + 6, y + 22, 92, alto() - 28);
         if (e instanceof ExtractorBlockEntity m)
             extractor(g, m, x + 106, y + 22, 178);
         else if (e instanceof ManantialBlockEntity m)
@@ -160,7 +160,14 @@ public class EdificioScreen extends PantallaEnjambre {
             boolean puesto = e.liquido == q, puede = e.nivel >= q.nivel, s = sobre(cx, cy, 58, 30);
             g.fill(cx, cy, cx + 58, cy + 30, puesto ? luz : s && puede ? ACERO : SOMBRA);
             g.fill(cx + 1, cy + 1, cx + 57, cy + 29, puesto ? 0xFF2A3A48 : OSCURO);
-            g.renderItem(new ItemStack(q.fluido().getBucket()), cx + 21, cy + 2);
+            if (q.fluido().getBucket() != net.minecraft.world.item.Items.AIR)
+                g.renderItem(new ItemStack(q.fluido().getBucket()), cx + 21, cy + 2);
+            else {
+                // no tiene cubo: una gota de él
+                g.fill(cx + 20, cy + 2, cx + 38, cy + 18, 0xFF6A7682);
+                var ver = net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions.of(q.fluido());
+                g.blit(cx + 21, cy + 3, 0, 16, 14, minecraft.getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(ver.getStillTexture()));
+            }
             String n = puede ? q.texto().getString() : t("edificio:pide_nivel", q.nivel);
             Trazo.texto(g, font, n, cx + 29 - font.width(n) * 0.4f, cy + 20, 0.8f, puede ? 0xFFFFFFFF : ROJO, false);
             if (!puede)
