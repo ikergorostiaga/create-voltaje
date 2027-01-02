@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      pruebas:
+        description: Probar también el servidor (se puede quitar si solo cambia el dibujo)
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -23,6 +28,7 @@ jobs:
       - name: Compilar con Gradle
         run: ./gradlew build --no-daemon --stacktrace
       - name: Probar que un servidor arranca con el mod
+        if: github.event_name != 'workflow_dispatch' || inputs.pruebas
         run: .github/scripts/probar-servidor.sh
       - name: Guardar el log del servidor
         if: always()
