@@ -302,7 +302,7 @@ _t('fabrica', {
 _t('nido', {
     'hoja_nido': ('Nido', 'Nest'), 'hoja_edificios': ('Edificios', 'Buildings'), 'hoja_despensa': ('Despensa', 'Pantry'), 'nivel_corto': ('Nivel %s', 'Level %s'), 'baldosas': ('Manto: %s', 'Carpet: %s'), 'lejos': ('Llega a %s bloques', 'Reaches %s blocks'),
     'levantados': ('Edificios: %s', 'Buildings: %s'), 'levantar': ('Hacer crecer', 'Grow it'), 'pide_nivel': ('Pide nido nivel %s', 'Needs nest level %s'), 'busca_cosa': ('Escribe para buscar', 'Type to search'), 'guardado': ('Guardado', 'Stored'),
-    'guardar_todo': ('Guardar mi mochila', 'Store my backpack'), 'ajuste_refina': ('Refinar el mineral', 'Refine the ore'), 'ajuste_guarda': ('Guardar lo refinado', 'Store refined items'), 'ajuste_abierto': ('Los tubos sacan de aquí', 'Pipes can take out'),
+    'guardar_todo': ('Guardar mi mochila', 'Store my backpack'), 'ajuste_refina': ('Refinar el mineral', 'Refine the ore'), 'ajuste_guarda': ('Guardar lo refinado', 'Store refined items'), 'ajuste_abierto': ('Abierta a los tubos', 'Pipes can take out'),
     'ajuste_crece': ('El manto se extiende', 'Carpet spreads'), 'nota_despensa': ('Clic: coge una pila. Clic derecho: uno.', 'Click: take a stack. Right-click: one.')})
 
 for m, (n, q) in PIELES.items():
