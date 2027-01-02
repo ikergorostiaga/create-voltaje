@@ -915,7 +915,8 @@ public class EnjambrePonderScenes {
 
     private static void fuera(CreateSceneBuilder scene, ElementLink<EntityElement> e) {
         scene.world().modifyEntity(e, x -> {
-            EfectosCliente.enEscena(x, Red.SALPICA, x.position().add(0, 0.5, 0), 1);
+            for (int i = 0; i < 14; i++)
+                x.level().addParticle(i % 3 == 0 ? ParticleTypes.POOF : EnjambreRegistro.CHISPA.get(), x.getX() + Math.cos(i * 2.4) * 0.4, x.getY() + 0.3 + i * 0.04, x.getZ() + Math.sin(i * 2.4) * 0.4, Math.cos(i * 2.4) * 0.06, 0.05, Math.sin(i * 2.4) * 0.06);
             x.discard();
         });
     }
