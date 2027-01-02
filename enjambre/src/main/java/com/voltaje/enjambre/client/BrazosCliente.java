@@ -23,6 +23,9 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
 @EventBusSubscriber(modid = VoltajeEnjambre.MOD_ID, value = Dist.CLIENT)
 public final class BrazosCliente {
 
+    /** La última vez que se dibujó la garra y desde cuándo se ve seguida. */
+    private static float ultima = 0, desde = 0;
+
     private BrazosCliente() {
     }
 
@@ -82,7 +85,13 @@ public final class BrazosCliente {
         d.tajo = event.getSwingProgress();
         PoseStack ms = event.getPoseStack();
         ms.pushPose();
-        Postura.desdeDentro(ms, v, d, event.getEquipProgress());
+        // sube al soltar lo que se llevaba; lo del juego no vale, porque también baja la mano cada vez que se pega
+        float ahora = p.tickCount + pt;
+        if (ahora < ultima - 1 || ahora - ultima > 4)
+            desde = ahora;
+        ultima = ahora;
+        float falta = 1 - Math.min(1, (ahora - desde) / 6);
+        Postura.desdeDentro(ms, v, d, falta * falta);
         brazo(ms, event.getMultiBufferSource(), event.getPackedLight(), v, true);
         float luz = Math.max(v.come, v.tira);
         if (c.golpe <= 0 && luz > 0.02f) {

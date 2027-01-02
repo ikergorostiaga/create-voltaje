@@ -520,8 +520,6 @@ public final class Postura {
             float q = d.tajo, arma = tramo(q, 0, 0.15f), corta = tramo(q, 0.13f, 0.48f), fin = 1 - tramo(q, 0.6f, 1);
             gesto(ARMA, arma * fin);
             gesto(CORTA, corta * fin);
-            // el juego baja la mano al pegar, hasta que recarga: la garra espera a acabar el tajo
-            equipa *= 1 - fin;
         }
         gesto(AGARRA, tira);
         gesto(TIENDE, come);

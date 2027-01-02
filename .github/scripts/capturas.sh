@@ -590,7 +590,7 @@ for n in $LISTA; do
     xdotool key F5; sleep 0.5; foto "${N}b"; for z in a b c d e f; do [ $z = a ] && xdotool click 1; foto "${N}_4$z"; sleep 0.03; done; sleep 0.5; xdotool keydown Shift_L; sleep 0.8; foto "${N}_5a"; xdotool keydown d; sleep 0.6; for z in b c d e; do foto "${N}_5$z"; sleep 0.1; done; xdotool keyup d; xdotool keyup Shift_L; xdotool keydown space; sleep 0.15; for z in a b c d e; do foto "${N}_6$z"; sleep 0.05; done; xdotool keyup space; xdotool key F5
   elif [ $n -eq 779 ]; then
     # desde los ojos: quieto, andando y pegando; con armadura y espada; volando; montado; y la pantalla
-    foto "$N"; sleep 1.5; foto "${N}b"; xdotool keydown w; sleep 0.5; for z in a b c; do foto "${N}_1$z"; sleep 0.15; done; xdotool keyup w; for v in 1 2; do xdotool click 1; for z in d e f g h; do foto "${N}_1$z$v"; sleep 0.02; done; sleep 0.6; done; esperar "NADA" 7
+    foto "$N"; sleep 1.5; foto "${N}b"; xdotool keydown w; sleep 0.5; for z in a b c; do foto "${N}_1$z"; sleep 0.15; done; xdotool keyup w; for v in 1 2 3 4; do xdotool click 1; sleep 0.0$((v * 2)); for z in d e f; do foto "${N}_1$z$v"; done; sleep 0.8; done; esperar "NADA" 7
     foto "${N}c"; xdotool key F5; sleep 0.4; foto "${N}d"; xdotool keydown d; sleep 0.7; for z in a b c d; do foto "${N}_2$z"; sleep 0.06; done; xdotool keyup d; xdotool click 1; for z in e f g; do foto "${N}_2$z"; sleep 0.04; done; esperar "NADA" 8
     xdotool key space; sleep 0.12; xdotool key space; sleep 0.1; xdotool keydown space; sleep 0.8; xdotool keyup space; sleep 1; foto "${N}e"; xdotool keydown w; sleep 1; for z in a b c; do foto "${N}_3$z"; sleep 0.1; done; xdotool keyup w; esperar "NADA" 9
     foto "${N}f"; xdotool key F5; sleep 0.4; foto "${N}g"; xdotool key F5; esperar "NADA" 9
