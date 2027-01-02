@@ -441,7 +441,7 @@ public class NidoScreen extends PantallaEnjambre {
             float ex = cx + (float) (Mth.lerp(pt, v.xo, v.getX()) - donde.getX() - 0.5) * k, ey = cy + (float) (Mth.lerp(pt, v.zo, v.getZ()) - donde.getZ() - 0.5) * k;
             if (ex < gx || ex > gx + lado || ey < gy || ey > gy + lado || !v.isAlive())
                 continue;
-            if (v instanceof com.voltaje.enjambre.ser.CriaEntity)
+            if (v instanceof com.voltaje.enjambre.ser.CriaEntity && !(v instanceof net.minecraft.world.entity.monster.Enemy))
                 Trazo.hexagono(g, ex, ey, 1.8f, luz);
             else if (v instanceof net.minecraft.world.entity.monster.Enemy)
                 Trazo.hexagono(g, ex, ey, 2.2f + 0.4f * Mth.sin(ticks * 0.4f), ROJO);
