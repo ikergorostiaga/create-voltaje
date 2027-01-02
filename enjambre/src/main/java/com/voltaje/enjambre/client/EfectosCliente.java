@@ -569,9 +569,9 @@ public final class EfectosCliente {
                     if (k < 0.55f) {
                         // todavía van corriendo por la cara hacia su sitio
                         float f = 1 - k / 0.55f, ex = d.getAxis() == Direction.Axis.X ? 0 : (float) -dx * 0.5f * f, ey = d.getAxis() == Direction.Axis.Y ? 0 : (float) -dy * 0.5f * f, ez = d.getAxis() == Direction.Axis.Z ? 0 : (float) -dz * 0.5f * f, w = 0.07f * Mth.sin(t * 0.8f + n);
-                        for (int g = 0; g < 2; g++)
-                            Celulas.vuela(vc, p, px + ex + d.getStepX() * 0.03f + (g == 0 ? w : -w) * (d.getAxis() == Direction.Axis.X ? 0 : 1), py + ey + d.getStepY() * 0.03f, pz + ez + d.getStepZ() * 0.03f + (g == 0 ? -w : w) * (d.getAxis() == Direction.Axis.Z ? 0 : 1), -ex + w, -ey, -ez + w * 0.7f, 0.5f * celda, brilla && g == 0,
-                                    brilla && g == 0 ? c.color : acero(n + g), luz);
+                        for (int par = 0; par < 2; par++)
+                            Celulas.vuela(vc, p, px + ex + d.getStepX() * 0.03f + (par == 0 ? w : -w) * (d.getAxis() == Direction.Axis.X ? 0 : 1), py + ey + d.getStepY() * 0.03f, pz + ez + d.getStepZ() * 0.03f + (par == 0 ? -w : w) * (d.getAxis() == Direction.Axis.Z ? 0 : 1), -ex + w, -ey, -ez + w * 0.7f, 0.5f * celda, brilla && par == 0,
+                                    brilla && par == 0 ? c.color : acero(n + par), luz);
                         continue;
                     }
                     Celulas.caja(vc, p, px + d.getStepX() * sale, py + d.getStepY() * sale, pz + d.getStepZ() * sale, d.getAxis() == Direction.Axis.X ? g : s, d.getAxis() == Direction.Axis.Y ? g : s, d.getAxis() == Direction.Axis.Z ? g : s, 0, 0,
