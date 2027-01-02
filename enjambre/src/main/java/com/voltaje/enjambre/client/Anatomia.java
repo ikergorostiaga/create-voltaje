@@ -375,7 +375,7 @@ public final class Anatomia {
     }
 
     /** Una caja con las esquinas comidas (un prisma de ocho lados) entre dos alturas, con tapas. Para manos, pies, rodilleras y martillos. */
-    private static void bloque(VertexConsumer vc, PoseStack.Pose p, float x, float y0, float z, float w0, float d0, float x1, float y1, float z1, float w1, float d1, float c, Tela t, int color, int luz, int tinte) {
+    static void bloque(VertexConsumer vc, PoseStack.Pose p, float x, float y0, float z, float w0, float d0, float x1, float y1, float z1, float w1, float d1, float c, Tela t, int color, int luz, int tinte) {
         for (int i = 0; i < 8; i++) {
             esquina(OCHO_A[i], i, x, y0, z, w0, d0, c);
             esquina(OCHO_B[i], i, x1, y1, z1, w1, d1, c);

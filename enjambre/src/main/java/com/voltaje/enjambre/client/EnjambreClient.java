@@ -2,6 +2,7 @@ package com.voltaje.enjambre.client;
 
 import com.voltaje.enjambre.EnjambreRegistro;
 import com.voltaje.enjambre.VoltajeEnjambre;
+import com.voltaje.enjambre.base.Edificio;
 import com.voltaje.enjambre.ponder.EnjambrePonderPlugin;
 
 import net.createmod.ponder.foundation.PonderIndex;
@@ -12,6 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -57,6 +59,12 @@ public final class EnjambreClient {
     @SubscribeEvent
     public static void particulas(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(EnjambreRegistro.CHISPA.get(), NaniteParticle.Fabrica::new);
+    }
+
+    @SubscribeEvent
+    public static void objetos(RegisterClientExtensionsEvent event) {
+        for (Edificio e : Edificio.TODOS)
+            event.registerItem(EdificioObjeto.EXTENSION, e.bloque().asItem());
     }
 
     @SubscribeEvent

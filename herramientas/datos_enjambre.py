@@ -50,8 +50,25 @@ forma('modulo_cazador', ['HRH', 'CNC', 'HRH'], {'H': '#c:ingots/copper', 'R': '#
 for n in ('costra', 'vena'):
     receta(f'nanites_de_{n}', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [I(n)], 'result': {'id': P('nanites'), 'count': 1 if n == 'costra' else 2}})
 
+EDIFICIOS = ['extractor', 'manantial', 'fabrica']
+# ------------------------------------------------------------ los edificios: el bloque no se ve (lo dibuja EdificioRenderer) y el objeto lo dibuja EdificioObjeto
+for n in EDIFICIOS:
+    for ruta, d in ((f'blockstates/{n}', {'variants': {'': {'model': f'{MOD}:block/edificio'}}}), (f'models/item/{n}', {'parent': f'{MOD}:item/edificio'})):
+        with open(os.path.join(LANG, '..', ruta + '.json'), 'w', encoding='utf-8') as f:
+            json.dump(d, f, indent=2)
+            f.write('\n')
+V = lambda t, g, e: {'translation': t, 'rotation': g, 'scale': [e] * 3}
+for ruta, d in (('models/block/edificio', {'textures': {'particle': f'{MOD}:block/en_metal'}}),
+                ('models/item/edificio', {'parent': 'minecraft:builtin/entity', 'gui_light': 'front', 'textures': {'particle': f'{MOD}:block/en_metal'}, 'display': {
+                    'gui': V([0, 0, 0], [0, 0, 0], 1), 'ground': V([0, 2, 0], [0, 0, 0], 0.5), 'fixed': V([0, 0, 0], [0, 0, 0], 0.9), 'head': V([0, 10, 0], [0, 0, 0], 1),
+                    'thirdperson_righthand': V([0, 1.5, 0], [70, 45, 0], 0.5), 'thirdperson_lefthand': V([0, 1.5, 0], [70, 45, 0], 0.5),
+                    'firstperson_righthand': V([0, 2, 0], [0, 45, 0], 0.55), 'firstperson_lefthand': V([0, 2, 0], [0, 45, 0], 0.55)}})):
+    with open(os.path.join(LANG, '..', ruta + '.json'), 'w', encoding='utf-8') as f:
+        json.dump(d, f, indent=2)
+        f.write('\n')
+
 # ------------------------------------------------------------ etiquetas y botín
-BLOQUES = ['capsula_estrellada', 'aleacion_viva', 'costra', 'vena', 'corazon_colmena']
+BLOQUES = ['capsula_estrellada', 'aleacion_viva', 'costra', 'vena', 'corazon_colmena', 'extractor', 'manantial', 'fabrica']
 SIN_BOTIN = ['nido', 'manto']   # el nido se lleva puesto lo que ha crecido, y del manto no queda nada
 etiqueta('minecraft/tags/block/mineable/pickaxe.json', *[P(b) for b in BLOQUES], P('nido'))
 etiqueta('voltaje/tags/item/no_replicable.json', *[P(x) for x in ('semilla_nanites', 'nido', 'nucleo_reina', 'corazon_colmena')])
@@ -111,6 +128,12 @@ LOGROS = [
     ('nido', 'cria', 'nido', 'task', ('Hogar, pegajoso hogar', 'Home, Sticky Home'), ('Planta tu nido', 'Plant your nest'), JUEGO),
     ('refinar', 'nido', 'minecraft:raw_iron', 'task', ('Digestión de minerales', 'Ore Digestion'), ('Refina un mineral en el nido', 'Refine an ore in the nest'), JUEGO),
     ('nido_grande', 'nido', 'minecraft:beacon', 'challenge', ('La torre viva', 'The Living Tower'), ('Haz crecer el nido hasta el tercer nivel', 'Grow the nest to level three'), JUEGO),
+    ('edificio', 'nido', 'manto', 'task', ('Esto crece solo', 'It Grows by Itself'), ('Haz crecer un edificio sobre el manto del nido', 'Grow a building on the nest carpet'), JUEGO),
+    ('extractor', 'edificio', 'extractor', 'task', ('Raíces profundas', 'Deep Roots'), ('Planta un extractor', 'Plant an extractor'), JUEGO),
+    ('manantial', 'edificio', 'manantial', 'task', ('Agua va', 'Here Comes the Water'), ('Planta un manantial', 'Plant a spring'), JUEGO),
+    ('fabrica', 'edificio', 'fabrica', 'goal', ('Cuatro manos mejor que dos', 'Four Hands Are Better'), ('Planta una fábrica viva', 'Plant a living factory'), JUEGO),
+    ('fabricar', 'fabrica', 'minecraft:crafting_table', 'task', ('Dicho y hecho', 'Said and Done'), ('Pide algo a la fábrica y que lo termine', 'Order something from the factory and have it finished'), JUEGO),
+    ('fabricar_mucho', 'fabricar', 'create:precision_mechanism', 'challenge', ('De la piedra al mecanismo', 'From Stone to Mechanism'), ('Que la fábrica haga algo que lleve cinco pasos o más', 'Have the factory make something that takes five steps or more'), JUEGO),
     ('cazados', 'alien', 'minecraft:ender_eye', 'task', ('Nos han visto', 'They Have Seen Us'), ('Llama tanto la atención que vengan a por ti', 'Draw so much attention that they come for you'), JUEGO),
     ('cazador', 'cazados', 'modulo_cazador', 'task', ('El cazador cazado', 'The Hunter Hunted'), ('Acaba con un cazador', 'Defeat a hunter'), JUEGO),
     ('patrulla', 'cazador', 'minecraft:iron_helmet', 'goal', ('Patrulla perdida', 'Patrol Lost'), ('Acaba con una patrulla entera', 'Defeat a whole patrol'), JUEGO),
@@ -247,6 +270,41 @@ OTROS = {
     f'nido.{MOD}.gana1': ('Pincha a los monstruos, vuelves aquí al morir, caben 400 de masa y una cría más', 'Spikes monsters, you return here when you die, holds 400 mass and one more spawnling'), f'nido.{MOD}.gana2': ('Refina casi el doble de rápido, caben 800 de masa y encuentra la colmena rival', 'Refines almost twice as fast, holds 800 mass and finds the rival hive'),
     f'nido.{MOD}.gana3': ('Ya no puede crecer más. Desde aquí notas dónde está la otra colmena. Ve preparado: su reina es muy fuerte', 'It cannot grow further. From here you can sense the other hive. Go prepared: its queen is very strong'),
 }
+
+# ------------------------------------------------------------ la base: edificios, despensa y fábrica
+_t = lambda grupo, d: OTROS.update({f'{grupo}.{MOD}.{k}': v for k, v in d.items()})
+OTROS.update({'block.extractor': ('Extractor de minerales', 'Mineral Extractor'), 'block.manantial': ('Manantial', 'Spring'), 'block.fabrica': ('Fábrica viva', 'Living Factory')})
+_t('edificio', {
+    'extractor': ('Su raíz baja hasta el fondo y trae el mineral que elijas, sin dejar agujeros', 'Its root goes all the way down and brings up the mineral you choose, leaving no holes'),
+    'manantial': ('Saca agua, lava o petróleo de debajo de la tierra y llena los tanques y tuberías que toque', 'Draws water, lava or oil from underground and fills any tanks and pipes it touches'),
+    'fabrica': ('Pídele un objeto y lo hace entero, con todos sus pasos. También los de Create', 'Ask for an item and it makes it from scratch, with every step. Create ones too'),
+    'sobre_manto': ('Se planta sobre el manto del nido', 'Plant it on the nest carpet'), 'creciendo': ('Creciendo: %s%%', 'Growing: %s%%'), 'suelto': ('El manto no llega al nido', 'The carpet does not reach the nest'),
+    'sin_energia': ('El nido no tiene energía', 'The nest is out of power'), 'lleno': ('La despensa está llena', 'The pantry is full'), 'trabajando': ('Trabajando', 'Working'), 'quieto': ('Parado', 'Idle'),
+    'gasta': ('Gasta', 'Uses'), 'pide_nivel': ('Nido nivel %s', 'Nest level %s')})
+_t('extractor', {
+    'elige': ('¿Qué traemos?', 'What shall we bring?'), 'busca': ('Busca: %s', 'Looking for: %s'), 'mirando': ('Buscando vetas', 'Looking for veins'), 'honda': ('Raíz honda', 'Deep root'), 'vetas': ('Vetas cerca: %s', 'Veins nearby: %s'),
+    'no_hay': ('Aquí no hay de eso', 'None of that here'), 'cada': ('Tarda', 'Takes'), 'alcance': ('Alcance', 'Reach'),
+    'nota': ('Se lleva las vetas que tiene debajo y deja roca en su sitio.', 'Takes the veins below it and leaves rock in their place.'),
+    'nota_honda': ('No quedan vetas cerca: lo saca de lo más hondo, más despacio. No se acaba.', 'No veins left nearby: it pulls from the very deep, slower. It never runs out.')})
+_t('mineral', {'todo': ('Lo que salga', 'Anything'), 'piedra': ('Piedra', 'Stone'), 'carbon': ('Carbón', 'Coal'), 'cobre': ('Cobre', 'Copper'), 'hierro': ('Hierro', 'Iron'), 'zinc': ('Zinc', 'Zinc'), 'redstone': ('Redstone', 'Redstone'),
+    'lapis': ('Lapislázuli', 'Lapis Lazuli'), 'oro': ('Oro', 'Gold'), 'litio': ('Litio', 'Lithium'), 'uranio': ('Uranio', 'Uranium'), 'esmeralda': ('Esmeralda', 'Emerald'), 'diamante': ('Diamante', 'Diamond'), 'cuarzo': ('Cuarzo', 'Quartz'),
+    'netherita': ('Restos ancestrales', 'Ancient Debris')})
+_t('liquido', {'agua': ('Agua', 'Water'), 'lava': ('Lava', 'Lava'), 'petroleo': ('Petróleo', 'Oil')})
+_t('manantial', {'elige': ('¿Qué bebemos?', 'What shall we drink?'), 'dentro': ('Cubos', 'Buckets'), 'saca': ('Cubos por segundo', 'Buckets per second'),
+    'nota': ('Llena solo lo que tenga pegado. También puedes llenar un cubo con clic derecho.', 'Fills whatever touches it. You can also fill a bucket with right-click.')})
+_t('modo', {'mesa': ('Montando', 'Crafting'), 'horno': ('Fundiendo', 'Smelting'), 'prensa': ('Prensando', 'Pressing'), 'mezcla': ('Mezclando', 'Mixing'), 'corte': ('Cortando', 'Cutting'), 'tritura': ('Triturando', 'Crushing'), 'lava': ('Lavando', 'Washing'),
+    'monta': ('Colocando piezas', 'Deploying'), 'grande': ('Montando en grande', 'Mechanical crafting'), 'serie': ('Montando en serie', 'Sequenced assembly')})
+_t('fabrica', {
+    'buscar': ('Escribe para buscar', 'Type to search'), 'cuantos': ('¿Cuántos?', 'How many?'), 'elige': ('Elige a la izquierda lo que quieres.', 'Pick what you want on the left.'), 'hacer': ('Hacer %s', 'Make %s'), 'mantener': ('Mantener %s', 'Keep %s'),
+    'mantener_que': ('Hace más cada vez que bajen de ahí en la despensa', 'Makes more whenever the pantry drops below that'), 'encargos': ('Encargos %s/%s', 'Orders %s/%s'), 'nada': ('Sin encargos', 'No orders'),
+    'nada_largo': ('No hay encargos. Trabaja con lo que haya en la despensa del nido y guarda allí lo que hace.', 'No orders. It works with what is in the nest pantry and stores what it makes there.'),
+    'falta': ('Falta en la despensa:', 'Missing in the pantry:'), 'paso': ('Paso %s de %s', 'Step %s of %s'), 'toca': ('Esperando su turno', 'Waiting its turn'), 'cumplido': ('Ya hay de sobra', 'Plenty in stock'), 'espera': ('Espera líquido', 'Waiting for fluid')})
+_t('nido', {
+    'hoja_nido': ('Nido', 'Nest'), 'hoja_edificios': ('Edificios', 'Buildings'), 'hoja_despensa': ('Despensa', 'Pantry'), 'nivel_corto': ('Nivel %s', 'Level %s'), 'baldosas': ('Manto: %s', 'Carpet: %s'), 'lejos': ('Llega a %s bloques', 'Reaches %s blocks'),
+    'levantados': ('Edificios: %s', 'Buildings: %s'), 'levantar': ('Hacer crecer', 'Grow it'), 'pide_nivel': ('Pide nido nivel %s', 'Needs nest level %s'), 'buscar': ('Escribe para buscar', 'Type to search'), 'guardado': ('Guardado', 'Stored'),
+    'guardar_todo': ('Guardar mi mochila', 'Store my backpack'), 'ajuste_refina': ('Refinar el mineral', 'Refine the ore'), 'ajuste_guarda': ('Guardar lo refinado', 'Store refined items'), 'ajuste_abierto': ('Los tubos sacan de aquí', 'Pipes can take out'),
+    'ajuste_crece': ('El manto se extiende', 'Carpet spreads'), 'nota_despensa': ('Clic: coge una pila. Clic derecho: uno.', 'Click: take a stack. Right-click: one.')})
+
 for m, (n, q) in PIELES.items():
     OTROS[f'piel.{MOD}.{m}'] = n; OTROS[f'piel.{MOD}.{m}.que'] = tuple(x.replace('%', '%%') for x in q)
 for d, n in DONES.items():
@@ -322,6 +380,19 @@ INGLES = {
         'It refines ore: two ingots from each, and three once it has grown. Pipes can feed and empty it',
         'Open it to make it grow. At level two it defends itself with spikes, and you come back here if you die',
         'And once complete it senses where the other hive is hiding']),
+    'base': ('A living base', [
+        'The nest spreads its carpet over the ground. Whatever you plant on it is connected, without cables or pipes',
+        'To take it further, right-click with Nanites on the edge',
+        'Buildings are bought in the nest, in the Buildings tab. Plant one on the carpet and it grows by itself',
+        'The extractor sends its root down and brings up the mineral you choose. It reaches the nest through the vein',
+        'The nest refines it and stores it in its pantry. Everything uses the power of the nest',
+        'The spring draws water, lava or oil, and fills the tanks and pipes it touches']),
+    'fabrica': ('The living factory', [
+        'The living factory makes whatever you ask for with what is in the nest pantry',
+        'Open it, find the item and say how many. It works out every step by itself: smelting, pressing, mixing, assembling',
+        'It also knows the Create recipes. If one needs water or lava, plant a spring nearby',
+        'If something is missing, it tells you in red what and how many. What it makes is stored in the nest',
+        'With Keep, it makes more whenever you run low']),
     'cazadores': ('The hunters', [
         'The more you eat, the more you are noticed: that is the eye next to your mass. Underground you are noticed less',
         'When it fills up, hunters drop from the sky. Their weapons are electric, and that is what hurts us most',

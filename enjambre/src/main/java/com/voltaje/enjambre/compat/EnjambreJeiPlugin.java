@@ -39,6 +39,8 @@ public class EnjambreJeiPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration r) {
         r.addRecipes(AbsorberCategoria.TIPO, AbsorberCategoria.todos());
         info(r, EnjambreItems.SEMILLA.get(), "Mantén pulsado el clic derecho y te conviertes en un enjambre de nanites. Úsala otra vez para volver a ser humano: lo aprendido no se olvida. No se gasta.");
+        for (com.voltaje.enjambre.base.Edificio e : com.voltaje.enjambre.base.Edificio.TODOS)
+            info(r, e.bloque(), e.cuenta().getString() + ". Se compra en la pantalla del nido, en la pestaña Edificios (nido de nivel " + e.nivel + "), y se planta sobre el manto.");
         info(r, EnjambreItems.NANITES.get(), "Un puñado de nanites dormidas. Sirven para hacer Aleación viva y la Semilla. Si eres un enjambre, mantén la R para absorberlas.");
         info(r, EnjambreBlocks.ALEACION.get(), "El metal de la nave. Aparece en el cráter donde cae la cápsula. Al absorberlo se aprende la materia Aleación, con la que empieza el árbol de evolución.");
         info(r, EnjambreBlocks.CAPSULA.get(), "La cápsula en la que llega el alien. Guarda hasta 200 de masa: con la mano vacía se coge. Si le llega energía por cable, fabrica 1 de masa por cada 1.000 FE.");

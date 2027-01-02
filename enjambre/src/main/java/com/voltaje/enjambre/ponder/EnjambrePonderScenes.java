@@ -1,5 +1,16 @@
 package com.voltaje.enjambre.ponder;
 
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
+import com.voltaje.enjambre.base.EdificioBlockEntity;
+import com.voltaje.enjambre.base.ExtractorBlockEntity;
+import com.voltaje.enjambre.base.FabricaBlockEntity;
+import com.voltaje.enjambre.base.ManantialBlockEntity;
+import com.voltaje.enjambre.base.Mineral;
+import com.voltaje.enjambre.base.Recetario;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import com.voltaje.enjambre.EnjambreItems;
 import com.voltaje.enjambre.EnjambreRegistro;
@@ -451,6 +462,128 @@ public class EnjambrePonderScenes {
         nivel(scene, q, 3, 700);
         scene.idle(60);
         texto(scene, "Y completo nota dónde se esconde la otra colmena", util.vector().of(4.5, 5, 5.5), true);
+        scene.markAsFinished();
+    }
+
+    /** Lo cambia en un edificio de la escena. */
+    private static void edificio(CreateSceneBuilder scene, BlockPos q, java.util.function.Consumer<EdificioBlockEntity> que) {
+        scene.world().modifyBlockEntity(q, EdificioBlockEntity.class, que);
+    }
+
+    private static long[] camino(BlockPos... q) {
+        return java.util.Arrays.stream(q).mapToLong(BlockPos::asLong).toArray();
+    }
+
+    /** La base: el manto que une, los edificios que crecen, el extractor y el manantial. */
+    public static void base(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("base", "Una base viva");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(0.8f);
+        BlockPos casa = util.grid().at(6, 1, 6), mina = util.grid().at(2, 1, 6), fuente = util.grid().at(6, 1, 2), tanque = util.grid().at(7, 1, 2);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        nivel(scene, casa, 1, 160);
+        scene.world().showSection(util.select().position(casa), Direction.DOWN);
+        scene.idle(55);
+        scene.world().showSection(util.select().fromTo(5, 1, 5, 7, 1, 7).substract(util.select().position(casa)), Direction.UP);
+        scene.idle(12);
+        scene.world().showSection(util.select().fromTo(4, 1, 4, 8, 1, 8).substract(util.select().fromTo(5, 1, 5, 7, 1, 7)), Direction.UP);
+        texto(scene, "El nido extiende su manto por el suelo. Lo que plantes encima queda unido, sin cables ni tuberías", util.vector().topOf(4, 0, 5), true);
+        scene.overlay().showControls(util.vector().of(3.5, 1.2, 6.5), Pointing.DOWN, 60).rightClick().withItem(EnjambreItems.NANITES.asStack());
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 5, 3, 1, 7).substract(util.select().position(mina)), Direction.EAST);
+        texto(scene, "Para llevarlo más lejos, haz clic derecho con Nanites en el borde", util.vector().topOf(2, 0, 6), false);
+        edificio(scene, mina, e -> {
+            e.crecido = 0;
+            e.camino = camino(mina, mina.east(), mina.east(2), mina.east(3), casa);
+            ((ExtractorBlockEntity) e).mineral = ((ExtractorBlockEntity) e).ahora = Mineral.HIERRO;
+        });
+        scene.world().showSection(util.select().position(mina), Direction.DOWN);
+        texto(scene, "Los edificios se compran en el nido, en la pestaña Edificios. Plántalo en el manto y crece solo", util.vector().of(2.5, 2.5, 6.5), true);
+        scene.idle(30);
+        edificio(scene, mina, e -> e.trabaja = true);
+        for (int i = 0; i < 3; i++) {
+            edificio(scene, mina, e -> e.llega(Mineral.HIERRO.color, true));
+            scene.idle(14);
+        }
+        for (int i = 0; i < 6; i++) {
+            scene.idle(1);
+            edificio(scene, mina, e -> e.llega(Mineral.HIERRO.color, true));
+        }
+        texto(scene, "El extractor baja su raíz y trae el mineral que elijas. Llega al nido por la vena", util.vector().of(2.5, 2, 6.5), true);
+        scene.world().modifyBlockEntity(casa, NidoBlockEntity.class, be -> {
+            be.entra.setStackInSlot(0, new ItemStack(Items.RAW_IRON, 8));
+            be.avance = 1;
+        });
+        texto(scene, "El nido lo refina y lo guarda en su despensa. Todo gasta la energía del nido", util.vector().of(6.5, 2.2, 6.5), false);
+        scene.world().modifyBlockEntity(casa, NidoBlockEntity.class, be -> {
+            be.entra.setStackInSlot(0, ItemStack.EMPTY);
+            be.avance = 0;
+        });
+        edificio(scene, fuente, e -> {
+            e.crecido = 0;
+            e.camino = camino(fuente, fuente.south(), fuente.south(2), fuente.south(3), casa);
+            ((ManantialBlockEntity) e).tanque.setFluid(FluidStack.EMPTY);
+        });
+        scene.world().showSection(util.select().fromTo(5, 1, 1, 6, 1, 3), Direction.DOWN);
+        scene.world().showSection(util.select().position(tanque), Direction.WEST);
+        scene.idle(100);
+        edificio(scene, fuente, e -> {
+            e.trabaja = true;
+            ((ManantialBlockEntity) e).tanque.setFluid(new FluidStack(Fluids.WATER, 14_000));
+        });
+        scene.idle(15);
+        scene.world().modifyBlockEntity(tanque, FluidTankBlockEntity.class, be -> be.getTankInventory().setFluid(new FluidStack(Fluids.WATER, 7_000)));
+        texto(scene, "El manantial saca agua, lava o petróleo, y llena los tanques y tuberías que toque", util.vector().of(6.5, 2, 2.5), true);
+        scene.markAsFinished();
+    }
+
+    private static void fabricando(CreateSceneBuilder scene, BlockPos q, Recetario.Modo modo, ItemStack sale, ItemStack... entra) {
+        scene.world().modifyBlockEntity(q, FabricaBlockEntity.class, f -> {
+            f.pasos.clear();
+            f.pasos.add(new FabricaBlockEntity.Vista(sale, 1, modo));
+            f.paso = f.avance = 0;
+            f.tarda = 50;
+            f.mesa.clear();
+            f.mesa.add(sale);
+            f.mesa.addAll(java.util.List.of(entra));
+            f.trabaja = true;
+        });
+        scene.idle(50);
+    }
+
+    /** La fábrica viva: pedir, los pasos, los líquidos y lo que falta. */
+    public static void fabrica(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("fabrica", "La fábrica viva");
+        scene.configureBasePlate(0, 0, 9);
+        scene.scaleSceneView(0.8f);
+        BlockPos q = util.grid().at(3, 1, 3), casa = util.grid().at(7, 1, 7);
+        Vec3 mesa = util.vector().of(3.5, 2.2, 3.5);
+        nivel(scene, casa, 2, 300);
+        edificio(scene, q, e -> {
+            e.crecido = 0;
+            e.camino = camino(q, q.south(), q.south(2), q.south(3), q.south(4), q.south(4).east(), q.south(4).east(2), q.south(4).east(3), casa);
+        });
+        scene.world().showSection(util.select().layersFrom(0), Direction.UP);
+        scene.idle(70);
+        texto(scene, "La fábrica viva hace lo que le pidas con lo que haya en la despensa del nido", mesa, true);
+        scene.overlay().showControls(util.vector().of(3.5, 4.2, 3.5), Pointing.DOWN, 50).rightClick();
+        edificio(scene, q, e -> e.llega(0xFFFFFF, false));
+        texto(scene, "Ábrela, busca el objeto y di cuántos. Ella sola saca los pasos: fundir, prensar, mezclar, montar", mesa, true);
+        fabricando(scene, q, Recetario.Modo.HORNO, new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.RAW_GOLD));
+        fabricando(scene, q, Recetario.Modo.PRENSA, AllItems.GOLDEN_SHEET.asStack(), new ItemStack(Items.GOLD_INGOT));
+        fabricando(scene, q, Recetario.Modo.SERIE, AllItems.PRECISION_MECHANISM.asStack(), AllItems.GOLDEN_SHEET.asStack(), AllBlocks.COGWHEEL.asStack(), AllBlocks.LARGE_COGWHEEL.asStack(), new ItemStack(Items.IRON_NUGGET));
+        edificio(scene, q, e -> e.llega(0xFFD84A, true));
+        fabricando(scene, q, Recetario.Modo.MEZCLA, new ItemStack(AllItems.BRASS_INGOT.get(), 2), new ItemStack(Items.COPPER_INGOT), AllItems.ZINC_INGOT.asStack());
+        edificio(scene, q, e -> e.trabaja = false);
+        texto(scene, "También se sabe las recetas de Create. Si alguna pide agua o lava, planta un manantial cerca", mesa, true);
+        scene.overlay().showControls(util.vector().of(3.5, 4.2, 3.5), Pointing.DOWN, 60).withItem(new ItemStack(Items.NETHER_STAR));
+        texto(scene, "Si le falta algo, te dice en rojo qué y cuánto. Lo que hace lo guarda en el nido", mesa, true);
+        fabricando(scene, q, Recetario.Modo.MESA, new ItemStack(Items.TORCH), new ItemStack(Items.COAL), new ItemStack(Items.STICK));
+        edificio(scene, q, e -> e.trabaja = false);
+        texto(scene, "Con Mantener, hace más cada vez que queden pocos", mesa, false);
         scene.markAsFinished();
     }
 

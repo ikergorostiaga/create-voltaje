@@ -3,6 +3,7 @@ package com.voltaje.enjambre.client;
 import java.util.List;
 
 import com.mojang.blaze3d.platform.Lighting;
+import com.voltaje.enjambre.base.Edificio;
 import com.voltaje.enjambre.nido.NidoBlockEntity;
 import com.voltaje.enjambre.red.Red;
 import com.voltaje.enjambre.ser.Cuerpo;
@@ -22,8 +23,13 @@ import org.joml.Quaternionf;
 /** La pantalla del nido: cómo está de crecido, la masa y la energía, lo que refina y lo que pide para crecer. */
 public class NidoScreen extends PantallaEnjambre {
 
+    private static final int COLS = 12, FILAS = 5;
+    private static int hoja = 0;
+
     private final BlockPos donde;
-    private int ticks = 0;
+    private int ticks = 0, elegido = 0, fila = 0;
+    private String busca = "";
+    private Red.Base base;
 
     public NidoScreen(BlockPos donde) {
         super(Component.translatable("nido.voltaje_enjambre.titulo"));
@@ -63,6 +69,8 @@ public class NidoScreen extends PantallaEnjambre {
     @Override
     public void tick() {
         ticks++;
+        if (hoja > 0 && ticks % 10 == 1)
+            pedir(NidoBlockEntity.VER, 0, ItemStack.EMPTY, false);
         NidoBlockEntity n = nido();
         if (n == null || Cuerpo.alien(minecraft.player) == null || minecraft.player.distanceToSqr(donde.getCenter()) > 10 * 10)
             onClose();
@@ -71,6 +79,42 @@ public class NidoScreen extends PantallaEnjambre {
     private void pedir(int que) {
         pulsar();
         PacketDistributor.sendToServer(new Red.PideNido(donde, que));
+    }
+
+    /** Ha llegado lo que hay en la despensa. */
+    void base(Red.Base b) {
+        if (b.donde().equals(donde))
+            base = b;
+    }
+
+    private void pedir(int que, int dato, ItemStack cosa, boolean suena) {
+        if (suena)
+            pulsar();
+        PacketDistributor.sendToServer(new Red.PideBase(donde, que, dato, cosa));
+    }
+
+    @Override
+    public boolean charTyped(char c, int mods) {
+        if (hoja == 2 && c >= ' ' && busca.length() < 22) {
+            busca += c;
+            fila = 0;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean keyPressed(int tecla, int scan, int mods) {
+        if (hoja != 2 || tecla == 256)
+            return super.keyPressed(tecla, scan, mods);
+        if (tecla == 259 && !busca.isEmpty())
+            busca = busca.substring(0, busca.length() - 1);
+        return true;
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        fila = Math.max(0, fila - (int) Math.signum(dy));
+        return true;
     }
 
     /** Un botón que, si no se puede pulsar, se ve apagado. */
@@ -89,7 +133,23 @@ public class NidoScreen extends PantallaEnjambre {
         if (n == null || c == null)
             return;
         boolean mio = n.es(minecraft.player);
-        int luz = 0xFF000000 | n.color;
+        int luz = 0xFF000000 | n.color, sx = x + 14 + font.width(title);
+        String[] hojas = { "hoja_nido", "hoja_edificios", "hoja_despensa" };
+        for (int i = 0; i < hojas.length; i++) {
+            int cual = i;
+            sx = solapa(g, sx, y + 2, t(hojas[i]), hoja == i, luz, () -> {
+                hoja = cual;
+                ticks = 0;
+            });
+        }
+        if (hoja == 1) {
+            edificios(g, n, c, x, y, mio, luz);
+            return;
+        }
+        if (hoja == 2) {
+            despensa(g, n, x, y, mio, luz);
+            return;
+        }
         dibujo(g, n, x + 6, y + 22, 92, 168);
 
         // lo que guarda
@@ -158,6 +218,151 @@ public class NidoScreen extends PantallaEnjambre {
             coste(g, cx, yy, cw, k.materia().texto().getString(), c.tiene(k.materia()), k.cuanto());
         }
         pide(g, cx, y + 170, cw, t("crecer"), mio && (n.alcanza(c) || minecraft.player.hasInfiniteMaterials()), NidoBlockEntity.SUBIR, luz);
+    }
+
+    // ------------------------------------------------------------------ los edificios
+
+    private void edificios(GuiGraphics g, NidoBlockEntity n, Cuerpo c, int x, int y, boolean mio, int luz) {
+        int px = x + 6;
+        for (int i = 0; i < Edificio.TODOS.length; i++) {
+            Edificio e = Edificio.TODOS[i];
+            int cx = px + i % 3 * 40, cy = y + 24 + i / 3 * 46;
+            boolean puesto = i == elegido, s = sobre(cx, cy, 38, 44), sabe = n.nivel >= e.nivel;
+            g.fill(cx, cy, cx + 38, cy + 44, puesto ? luz : s ? ACERO : SOMBRA);
+            g.fillGradient(cx + 1, cy + 1, cx + 37, cy + 43, puesto ? 0xFF2A3A48 : 0xFF18222C, OSCURO);
+            Trazo.objeto(g, e.pila(), cx + 3, cy + 3, 32);
+            String k = t("nivel_corto", e.nivel);
+            Trazo.texto(g, font, k, cx + 19 - font.width(k) * 0.35f, cy + 36, 0.7f, sabe ? 0xFFB8C4CE : ROJO, false);
+            int hay = hay(i);
+            if (hay > 0)
+                Trazo.texto(g, font, "x" + hay, cx + 27, cy + 3, 0.8f, VERDE, true);
+            if (s && clic) {
+                pulsar();
+                elegido = i;
+            }
+        }
+        if (base != null) {
+            int by = y + alto() - 34;
+            g.drawString(font, t("baldosas", base.que().getInt("Baldosas")), px, by, GRIS, false);
+            g.drawString(font, t("lejos", base.que().getInt("Lejos")), px, by + 10, GRIS, false);
+            g.drawString(font, t("levantados", base.que().getIntArray("Edificios").length), px, by + 20, GRIS, false);
+        }
+        Edificio e = Edificio.TODOS[elegido];
+        int mx0 = x + 130, mw = 106;
+        vitrina(g, mx0, y + 24, mw, 166, ticks, n.color);
+        float pt = minecraft.getTimer().getGameTimeDeltaPartialTick(false), t = ticks + pt;
+        // crece una y otra vez, para que se vea cómo sale
+        float k = Mth.clamp((t % 300) / 70f, 0, 1);
+        maqueta(g, mx0, y + 24, mw, 166, 92 / EdificioObjeto.alto(e), 42, t * 0.012f, ms -> {
+            Obras.Obra o = EdificioRenderer.obra(t, k, n.color);
+            EdificioObjeto.tinte(e, o);
+            o.trabaja = Mth.clamp((t % 300 - 90) / 30f, 0, 1);
+            o.paso = (int) (t / 300) % 6;
+            EdificioRenderer.cuerpo(e, g.bufferSource().getBuffer(Celulas.tipo()), ms, LightTexture.FULL_BRIGHT, o);
+            EdificioRenderer.luces(ms, g.bufferSource(), o);
+        });
+        int cx = x + 244, cw = 122, yy = y + 24;
+        g.drawString(font, e.texto(), cx, yy, 0xFFFFFFFF, false);
+        yy = parrafo(g, e.cuenta(), cx, yy + 12, cw, 0xFFB8C4CE);
+        yy = Math.max(yy + 4, y + 96);
+        Trazo.hexagono(g, cx + 5, yy + 5, 4.5f, luz);
+        coste(g, cx, yy, cw, t("masa_nido"), Mth.floor(n.masa), e.masa);
+        for (Coste q : e.cuesta) {
+            yy += 13;
+            Trazo.objeto(g, Trazo.de(q.materia()), cx, yy, 11);
+            coste(g, cx, yy, cw, q.materia().texto().getString(), c.tiene(q.materia()), q.cuanto());
+        }
+        boolean puede = mio && (n.alcanza(c, e) || minecraft.player.hasInfiniteMaterials());
+        if (boton(g, cx, y + 173, cw, n.nivel < e.nivel && !puede ? t("pide_nivel", e.nivel) : t("levantar"), puede, luz) && puede)
+            pedir(NidoBlockEntity.COMPRAR, elegido, ItemStack.EMPTY, true);
+        if (!puede)
+            g.fill(cx, y + 173, cx + cw, y + 189, 0x90141A22);
+    }
+
+    /** Cuántos hay ya levantados de esos. */
+    private int hay(int cual) {
+        int n = 0;
+        if (base != null)
+            for (int i : base.que().getIntArray("Edificios"))
+                if (i == cual)
+                    n++;
+        return n;
+    }
+
+    // ------------------------------------------------------------------ la despensa
+
+    private void despensa(GuiGraphics g, NidoBlockEntity n, int x, int y, boolean mio, int luz) {
+        int gx = x + 6, gw = COLS * 18, px = x + 236, w = 130;
+        buscador(g, gx, y + 21, gw + 6, busca, t("buscar"), ticks);
+        java.util.List<Integer> salen = new java.util.ArrayList<>();
+        int total = 0;
+        if (base != null)
+            for (int i = 0; i < base.cosas().size(); i++) {
+                total += base.cuantas().get(i);
+                if (busca.isBlank() || base.cosas().get(i).getHoverName().getString().toLowerCase(java.util.Locale.ROOT).contains(busca.toLowerCase(java.util.Locale.ROOT).trim()))
+                    salen.add(i);
+            }
+        salen.sort((a, b) -> base.cuantas().get(b) - base.cuantas().get(a));
+        fila = Math.min(fila, Math.max(0, Math.ceilDiv(salen.size(), COLS) - FILAS));
+        ItemStack encima = ItemStack.EMPTY;
+        int cuantos = 0;
+        for (int i = 0; i < COLS * FILAS; i++) {
+            int k = i + fila * COLS, cx = gx + i % COLS * 18, cy = y + 38 + i / COLS * 18;
+            ItemStack s = k < salen.size() ? base.cosas().get(salen.get(k)) : ItemStack.EMPTY;
+            celda(g, cx, cy, s, s.isEmpty() ? 0 : base.cuantas().get(salen.get(k)), false, luz);
+            if (s.isEmpty() || !sobre(cx, cy, 18, 18))
+                continue;
+            encima = s;
+            cuantos = base.cuantas().get(salen.get(k));
+            if (mio && (clic || otro))
+                pedir(NidoBlockEntity.TOMAR, otro ? 1 : s.getMaxStackSize(), s, true);
+        }
+        int filas = Math.max(FILAS, Math.ceilDiv(salen.size(), COLS)), bh = FILAS * 18, h = Math.max(8, bh * FILAS / filas);
+        g.fill(gx + gw + 2, y + 38, gx + gw + 6, y + 38 + bh, OSCURO);
+        int by = y + 38 + (filas == FILAS ? 0 : (bh - h) * fila / (filas - FILAS));
+        g.fill(gx + gw + 3, by, gx + gw + 5, by + h, ACERO);
+        // lo que lleva encima
+        var inv = minecraft.player.getInventory().items;
+        int ix = gx + 27, iy = y + 132;
+        for (int i = 0; i < 36; i++) {
+            int cx = ix + i % 9 * 18, cy = i < 9 ? iy + 45 : iy + (i / 9 - 1) * 15;
+            ItemStack s = inv.get(i);
+            boolean e = sobre(cx, cy, 17, 14);
+            g.fill(cx, cy, cx + 17, cy + 14, e ? ACERO : i < 9 ? 0xFF3A4652 : 0xFF2A343E);
+            g.fill(cx + 1, cy + 1, cx + 16, cy + 13, OSCURO);
+            if (s.isEmpty())
+                continue;
+            Trazo.objeto(g, s, cx + 2, cy + 1, 12);
+            if (s.getCount() > 1) {
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 200);
+                Trazo.texto(g, font, "" + s.getCount(), cx + 16 - font.width("" + s.getCount()) * 0.55f, cy + 8, 0.55f, 0xFFFFFFFF, true);
+                g.pose().popPose();
+            }
+            if (e) {
+                encima = s;
+                cuantos = 0;
+                if (mio && clic)
+                    pedir(NidoBlockEntity.GUARDAR, i, ItemStack.EMPTY, true);
+            }
+        }
+        // cuánto cabe y lo que hace sola
+        int cabe = base == null ? 1 : base.que().getInt("Cabe");
+        barra(g, px, y + 22, w, t("guardado"), Trazo.corto(total) + " / " + Trazo.corto(cabe), (float) total / cabe, luz);
+        if (boton(g, px, y + 44, w, t("guardar_todo"), mio, luz) && mio)
+            pedir(NidoBlockEntity.GUARDAR, -1, ItemStack.EMPTY, true);
+        String[] a = { "ajuste_refina", "ajuste_guarda", "ajuste_abierto", "ajuste_crece" };
+        for (int i = 0; i < a.length; i++)
+            if (interruptor(g, px, y + 68 + i * 14, w, t(a[i]), n.ajuste(1 << i), luz) && mio)
+                pedir(NidoBlockEntity.AJUSTE, 1 << i, ItemStack.EMPTY, true);
+        parrafo(g, Component.translatable("nido.voltaje_enjambre.nota_despensa"), px, y + 130, w, 0xFF7C8A96);
+        if (!encima.isEmpty()) {
+            java.util.List<Component> l = new java.util.ArrayList<>();
+            l.add(encima.getHoverName());
+            if (cuantos > 0)
+                l.add(Component.literal(num(cuantos)).withStyle(net.minecraft.ChatFormatting.GRAY));
+            g.renderComponentTooltip(font, l, mx, my);
+        }
     }
 
     private void coste(GuiGraphics g, int x, int y, int w, String que, int hay, int pide) {

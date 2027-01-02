@@ -631,6 +631,135 @@
    "grande": true
   },
   {
+   "id": "edificio",
+   "titulo": "Esto crece solo",
+   "texto": "En la pantalla del nido, pestaña Edificios. Se planta sobre el manto y se queda unido sin cables. Con Nanites en la mano alargas el manto.",
+   "icono": "voltaje_enjambre:manto",
+   "x": 3,
+   "y": 6,
+   "requiere": [
+    "nido"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:edificio",
+     "texto": "Haz crecer un edificio"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:extractor",
+     "texto": "Planta un extractor"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje_enjambre:nanites",
+     "cantidad": 24
+    },
+    {
+     "id": "minecraft:iron_ingot",
+     "cantidad": 24
+    }
+   ],
+   "xp": 500,
+   "grande": true
+  },
+  {
+   "id": "manantial",
+   "titulo": "Agua va",
+   "texto": "Saca agua, lava o petróleo y llena los tanques y tuberías que tenga pegados.",
+   "icono": "voltaje_enjambre:manantial",
+   "x": 3,
+   "y": 7.5,
+   "requiere": [
+    "edificio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:manantial",
+     "texto": "Planta un manantial"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:bucket",
+     "cantidad": 4
+    },
+    {
+     "id": "minecraft:lava_bucket",
+     "cantidad": 2
+    }
+   ],
+   "xp": 300
+  },
+  {
+   "id": "fabrica",
+   "titulo": "Dicho y hecho",
+   "texto": "Pide nido de nivel 2. Pídele algo y lo hace con lo que haya en la despensa del nido. Si le falta algo, lo pone en rojo.",
+   "icono": "voltaje_enjambre:fabrica",
+   "x": 4.5,
+   "y": 7.5,
+   "requiere": [
+    "edificio"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:fabrica",
+     "texto": "Planta una fábrica viva"
+    },
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:fabricar",
+     "texto": "Que termine un encargo"
+    }
+   ],
+   "premios": [
+    {
+     "id": "voltaje:circuito",
+     "cantidad": 12
+    },
+    {
+     "id": "minecraft:diamond",
+     "cantidad": 4
+    }
+   ],
+   "xp": 700,
+   "grande": true
+  },
+  {
+   "id": "fabricar_mucho",
+   "titulo": "De la piedra al mecanismo",
+   "texto": "Prueba con un Mecanismo de precisión: cinco vueltas de montaje en serie, y ni tienes que mirar.",
+   "icono": "minecraft:clock",
+   "x": 6,
+   "y": 7.5,
+   "requiere": [
+    "fabrica"
+   ],
+   "tareas": [
+    {
+     "tipo": "logro",
+     "id": "voltaje_enjambre:fabricar_mucho",
+     "texto": "Algo de cinco pasos o más"
+    }
+   ],
+   "premios": [
+    {
+     "id": "minecraft:netherite_scrap",
+     "cantidad": 2
+    },
+    {
+     "id": "voltaje_enjambre:aleacion_viva",
+     "cantidad": 8
+    }
+   ],
+   "xp": 900,
+   "grande": true
+  },
+  {
    "id": "nido_grande",
    "titulo": "La torre viva",
    "texto": "Pide masa del nido y materias tuyas. Con el segundo nivel se defiende solo y, si mueres, vuelves a nacer aquí.",

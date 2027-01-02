@@ -18,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -133,6 +134,60 @@ public final class Red {
         }
     }
 
+    /** Algo que va por la vena de un edificio. */
+    public record Bulto(BlockPos donde, int color, boolean sale) implements CustomPacketPayload {
+        public static final Type<Bulto> TYPE = new Type<>(VoltajeEnjambre.rl("bulto"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Bulto> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Bulto::donde, ByteBufCodecs.INT, Bulto::color, ByteBufCodecs.BOOL, Bulto::sale, Bulto::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Un botón de la base: del nido (sus edificios y su despensa) o de uno de los edificios. */
+    public record PideBase(BlockPos donde, int que, int dato, ItemStack cosa) implements CustomPacketPayload {
+        public static final Type<PideBase> TYPE = new Type<>(VoltajeEnjambre.rl("pide_base"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, PideBase> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, PideBase::donde, ByteBufCodecs.VAR_INT, PideBase::que, ByteBufCodecs.VAR_INT, PideBase::dato,
+                ItemStack.OPTIONAL_STREAM_CODEC, PideBase::cosa, PideBase::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Lo que hay en la despensa de un nido y en su red. */
+    public record Base(BlockPos donde, CompoundTag que, List<ItemStack> cosas, List<Integer> cuantas) implements CustomPacketPayload {
+        public static final Type<Base> TYPE = new Type<>(VoltajeEnjambre.rl("base"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Base> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Base::donde, ByteBufCodecs.TRUSTED_COMPOUND_TAG, Base::que, ItemStack.OPTIONAL_LIST_STREAM_CODEC, Base::cosas,
+                ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), Base::cuantas, Base::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public static void bulto(ServerLevel l, BlockPos q, int color, boolean sale) {
+        PacketDistributor.sendToPlayersTrackingChunk(l, new net.minecraft.world.level.ChunkPos(q), new Bulto(q, color, sale));
+    }
+
+    public static void base(ServerPlayer p, BlockPos q, CompoundTag que, List<ItemStack> cosas, List<Integer> cuantas) {
+        if (p.connection != null)
+            PacketDistributor.sendToPlayer(p, new Base(q, que, cosas, cuantas));
+    }
+
+    private static void pedirBase(ServerPlayer p, PideBase m) {
+        if (Cuerpo.alien(p) == null || !p.level().isLoaded(m.donde()) || p.distanceToSqr(m.donde().getCenter()) > 10 * 10)
+            return;
+        var be = p.level().getBlockEntity(m.donde());
+        if (be instanceof com.voltaje.enjambre.nido.NidoBlockEntity n)
+            n.pedir(p, Cuerpo.de(p), m.que(), m.dato(), m.cosa());
+        else if (be instanceof com.voltaje.enjambre.base.EdificioBlockEntity e && e.es(p))
+            e.pedir(p, m.que(), m.dato(), m.cosa());
+    }
+
     public static void nido(ServerPlayer p, BlockPos q) {
         if (p.connection != null)
             PacketDistributor.sendToPlayer(p, new AbreNido(q));
@@ -177,6 +232,15 @@ public final class Red {
                 .playToServer(PideNido.TYPE, PideNido.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
                     if (ctx.player() instanceof ServerPlayer p && Cuerpo.alien(p) != null && p.level().isLoaded(msg.donde()) && p.level().getBlockEntity(msg.donde()) instanceof com.voltaje.enjambre.nido.NidoBlockEntity n)
                         n.pedir(p, Cuerpo.de(p), msg.que());
+                }))
+                .playToServer(PideBase.TYPE, PideBase.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof ServerPlayer p)
+                        pedirBase(p, msg);
+                }))
+                .playToClient(Base.TYPE, Base.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> com.voltaje.enjambre.client.PantallasEnjambre.base(msg)))
+                .playToClient(Bulto.TYPE, Bulto.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player().level().getBlockEntity(msg.donde()) instanceof com.voltaje.enjambre.base.EdificioBlockEntity e)
+                        e.llega(msg.color(), msg.sale());
                 }))
                 .playToClient(AbreNido.TYPE, AbreNido.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> com.voltaje.enjambre.client.PantallasEnjambre.nido(msg.donde())))
                 .playToClient(Estado.TYPE, Estado.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {

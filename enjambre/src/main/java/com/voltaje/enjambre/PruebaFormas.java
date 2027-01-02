@@ -190,6 +190,7 @@ final class PruebaFormas {
                 reloj = -1;
                 PruebaEnjambre.decir(l, true, "la prueba de las formas ha llegado al final");
                 PruebaColmena.empezar(l);
+                PruebaBase.empezar(l);
             }
             default -> {
             }

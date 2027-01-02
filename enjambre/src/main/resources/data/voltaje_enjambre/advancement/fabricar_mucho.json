@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:fabricar",
+  "display": {
+    "icon": {
+      "id": "create:precision_mechanism"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.fabricar_mucho.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.fabricar_mucho.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

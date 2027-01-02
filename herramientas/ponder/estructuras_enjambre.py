@@ -59,6 +59,32 @@ for x in range(9):
             b[(x, 1, z)] = (P + 'manto',)
 b[(8, 7, 8)] = AIRE
 build('nido', 8, b, lado=9)
+b = suelo(9, 'minecraft:stone', 'minecraft:stone_bricks')
+MANTO = (P + 'manto',)
+for x in range(4, 9):
+    for z in range(4, 9):
+        if (x, z) not in ((4, 4), (8, 8), (4, 8), (8, 4)):
+            b[(x, 1, z)] = MANTO
+for x in range(1, 4):
+    for z in range(5, 8):
+        b[(x, 1, z)] = MANTO
+for z in range(1, 4):
+    b[(5, 1, z)] = b[(6, 1, z)] = MANTO
+b[(6, 1, 6)] = (P + 'nido', {}, {'id': P + 'nido', 'Nivel': 1, 'Masa': 160.0})
+b[(2, 1, 6)] = (P + 'extractor', {}, {'id': P + 'extractor'})
+b[(6, 1, 2)] = (P + 'manantial', {}, {'id': P + 'manantial'})
+b[(7, 1, 2)] = ('create:fluid_tank', {'bottom': 'true', 'top': 'true', 'shape': 'window', 'light_level': '0'}, {'id': 'create:fluid_tank'})
+b[(8, 7, 8)] = AIRE
+build('base', 8, b, lado=9)
+b = suelo(9, 'minecraft:stone', 'minecraft:stone_bricks')
+for x in range(9):
+    for z in range(9):
+        if (x - 3) ** 2 + (z - 3) ** 2 < 11 or (x - 7) ** 2 + (z - 7) ** 2 < 6 or (z in (6, 7) and 2 < x < 8):
+            b[(x, 1, z)] = MANTO
+b[(7, 1, 7)] = (P + 'nido', {}, {'id': P + 'nido', 'Nivel': 2, 'Masa': 300.0})
+b[(3, 1, 3)] = (P + 'fabrica', {}, {'id': P + 'fabrica'})
+b[(8, 7, 8)] = AIRE
+build('fabrica', 8, b, lado=9)
 b = suelo(9, 'minecraft:grass_block', 'minecraft:moss_block')
 b[(8, 7, 8)] = AIRE
 build('cazadores', 8, b, lado=9)

@@ -15,7 +15,7 @@ abstract class PantallaEnjambre extends Screen {
             VERDE = 0xFF6FE08A, NARANJA = 0xFFFFB84A, ROJO = 0xFFFF5A4A;
 
     protected int mx, my;
-    protected boolean clic;
+    protected boolean clic, otro;
 
     protected PantallaEnjambre(Component titulo) {
         super(titulo);
@@ -60,7 +60,7 @@ abstract class PantallaEnjambre extends Screen {
         String e = estado();
         g.drawString(font, e, x + W - 8 - font.width(e), y + 4, colorEstado(), false);
         dibujar(g, x, y);
-        clic = false;
+        clic = otro = false;
     }
 
     // ------------------------------------------------------------------ piezas
@@ -110,6 +110,99 @@ abstract class PantallaEnjambre extends Screen {
         return sobre && clic;
     }
 
+    /** Una solapa de la propia pantalla: la que se está viendo, encendida. */
+    protected int solapa(GuiGraphics g, int x, int y, String texto, boolean puesta, int color, Runnable alPulsar) {
+        int w = font.width(texto) + 10;
+        boolean sobre = mx >= x && mx < x + w && my >= y && my < y + 14;
+        g.fill(x, y, x + w, y + 14, puesta ? 0xFF2F4250 : sobre ? 0xFF2A3642 : 0xFF1A222C);
+        g.fill(x, y, x + w, y + 1, puesta ? color : SOMBRA);
+        g.drawString(font, texto, x + 5, y + 3, puesta ? 0xFFFFFFFF : sobre ? 0xFFD8E2EA : GRIS, false);
+        if (sobre && clic && !puesta) {
+            pulsar();
+            alPulsar.run();
+        }
+        return x + w + 2;
+    }
+
+    protected boolean sobre(int x, int y, int w, int h) {
+        return mx >= x && mx < x + w && my >= y && my < y + h;
+    }
+
+    /** Un texto partido en líneas. Devuelve dónde acaba. */
+    protected int parrafo(GuiGraphics g, Component c, int x, int y, int w, int color) {
+        for (var s : font.split(c, w)) {
+            g.drawString(font, s, x, y, color, false);
+            y += 9;
+        }
+        return y;
+    }
+
+    /** Un interruptor con su nombre al lado. Dice si lo acaban de pulsar. */
+    protected boolean interruptor(GuiGraphics g, int x, int y, int w, String texto, boolean puesto, int color) {
+        boolean s = sobre(x, y, w, 11);
+        g.fill(x, y + 1, x + 18, y + 10, SOMBRA);
+        g.fill(x + 1, y + 2, x + 17, y + 9, puesto ? Celulas.mezcla(color, 0.45f) : OSCURO);
+        int q = puesto ? x + 10 : x + 2;
+        g.fill(q, y + 3, q + 6, y + 8, puesto ? 0xFFFFFFFF : ACERO);
+        g.drawString(font, texto, x + 22, y + 2, s ? 0xFFFFFFFF : puesto ? 0xFFD8E2EA : GRIS, false);
+        return s && clic;
+    }
+
+    /** La caja de buscar. */
+    protected void buscador(GuiGraphics g, int x, int y, int w, String texto, String vacio, int ticks) {
+        g.fill(x, y, x + w, y + 14, SOMBRA);
+        g.fill(x + 1, y + 1, x + w - 1, y + 13, OSCURO);
+        g.fill(x + 5, y + 4, x + 9, y + 5, GRIS);
+        g.fill(x + 5, y + 7, x + 9, y + 8, GRIS);
+        g.fill(x + 4, y + 4, x + 5, y + 8, GRIS);
+        g.fill(x + 9, y + 4, x + 10, y + 8, GRIS);
+        g.fill(x + 10, y + 8, x + 12, y + 10, GRIS);
+        g.drawString(font, texto.isEmpty() ? vacio : texto + (ticks / 8 % 2 == 0 ? "_" : ""), x + 15, y + 3, texto.isEmpty() ? 0xFF5A6672 : 0xFFFFFFFF, false);
+    }
+
+    /** Un objeto con su número en pequeño, en una casilla de 18. */
+    protected void celda(GuiGraphics g, int x, int y, net.minecraft.world.item.ItemStack s, int cuantos, boolean puesta, int color) {
+        boolean e = sobre(x, y, 18, 18);
+        g.fill(x, y, x + 18, y + 18, puesta ? color : 0xFF2A343E);
+        g.fill(x + 1, y + 1, x + 17, y + 17, e ? 0xFF26323E : OSCURO);
+        if (s.isEmpty())
+            return;
+        g.renderItem(s, x + 1, y + 1);
+        if (cuantos > 1) {
+            String n = Trazo.corto(cuantos);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            Trazo.texto(g, font, n, x + 17 - font.width(n) * 0.6f, y + 12, 0.6f, 0xFFFFFFFF, true);
+            g.pose().popPose();
+        }
+    }
+
+    /** El fondo oscuro de una maqueta, con nanites subiendo. */
+    protected void vitrina(GuiGraphics g, int x, int y, int w, int h, int ticks, int color) {
+        g.fill(x, y, x + w, y + h, OSCURO);
+        g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF16222C, 0xFF0A1016);
+        for (int i = 0; i < 24; i++) {
+            float t = ticks * (0.1f + 0.3f * Celulas.azar(i, 1)) + 200 * Celulas.azar(i, 2);
+            Trazo.hexagono(g, x + 4 + (w - 8) * Celulas.azar(i, 3), y + h - 4 - t % (h - 8), 0.8f + 1.3f * Celulas.azar(i, 4), 0x60000000 | color & 0xFFFFFF);
+        }
+        g.flush();
+    }
+
+    /** Dibuja algo en tres dimensiones dentro de una vitrina, dando vueltas. */
+    protected void maqueta(GuiGraphics g, int x, int y, int w, int h, float talla, int abajo, float giro, java.util.function.Consumer<com.mojang.blaze3d.vertex.PoseStack> que) {
+        g.enableScissor(x + 1, y + 1, x + w - 1, y + h - 1);
+        g.pose().pushPose();
+        g.pose().translate(x + w / 2f, y + h - abajo, 120);
+        g.pose().scale(talla, talla, -talla);
+        g.pose().mulPose(new org.joml.Quaternionf().rotateZ(net.minecraft.util.Mth.PI).rotateX(-0.38f).rotateY(giro));
+        com.mojang.blaze3d.platform.Lighting.setupForEntityInInventory();
+        que.accept(g.pose());
+        g.flush();
+        g.pose().popPose();
+        g.disableScissor();
+        com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
+    }
+
     /** Si acaban de hacer clic, esté donde esté el ratón. */
     protected boolean tocado() {
         return clic;
@@ -123,6 +216,7 @@ abstract class PantallaEnjambre extends Screen {
     @Override
     public boolean mouseClicked(double x, double y, int boton) {
         clic = boton == 0;
+        otro = boton == 1;
         return true;
     }
 

@@ -1,6 +1,9 @@
 package com.voltaje.enjambre;
 
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
+import com.voltaje.enjambre.base.ExtractorBlockEntity;
+import com.voltaje.enjambre.base.FabricaBlockEntity;
+import com.voltaje.enjambre.base.ManantialBlockEntity;
 import com.voltaje.enjambre.colmena.CorazonBlockEntity;
 import com.voltaje.enjambre.llegada.CapsulaBlockEntity;
 import com.voltaje.enjambre.nido.NidoBlockEntity;
@@ -16,6 +19,12 @@ public class EnjambreBlockEntities {
 
     public static final BlockEntityEntry<NidoBlockEntity> NIDO = VoltajeEnjambre.REGISTRATE.<NidoBlockEntity>blockEntity("nido", NidoBlockEntity::new).validBlocks(EnjambreBlocks.NIDO).renderer(() -> com.voltaje.enjambre.client.NidoRenderer::new).register();
     public static final BlockEntityEntry<CorazonBlockEntity> CORAZON = VoltajeEnjambre.REGISTRATE.<CorazonBlockEntity>blockEntity("corazon_colmena", CorazonBlockEntity::new).validBlocks(EnjambreBlocks.CORAZON).renderer(() -> com.voltaje.enjambre.client.CorazonRenderer::new).register();
+    public static final BlockEntityEntry<ExtractorBlockEntity> EXTRACTOR = VoltajeEnjambre.REGISTRATE.<ExtractorBlockEntity>blockEntity("extractor", ExtractorBlockEntity::new).validBlocks(EnjambreBlocks.EXTRACTOR)
+            .renderer(() -> com.voltaje.enjambre.client.EdificioRenderer::new).register();
+    public static final BlockEntityEntry<ManantialBlockEntity> MANANTIAL = VoltajeEnjambre.REGISTRATE.<ManantialBlockEntity>blockEntity("manantial", ManantialBlockEntity::new).validBlocks(EnjambreBlocks.MANANTIAL)
+            .renderer(() -> com.voltaje.enjambre.client.EdificioRenderer::new).register();
+    public static final BlockEntityEntry<FabricaBlockEntity> FABRICA = VoltajeEnjambre.REGISTRATE.<FabricaBlockEntity>blockEntity("fabrica", FabricaBlockEntity::new).validBlocks(EnjambreBlocks.FABRICA)
+            .renderer(() -> com.voltaje.enjambre.client.EdificioRenderer::new).register();
 
     /** Se llama desde la clase principal para que Java cargue esta clase. */
     public static void register() {
@@ -25,5 +34,6 @@ public class EnjambreBlockEntities {
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, CAPSULA.get(), (be, cara) -> be.getEnergyStorage());
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, NIDO.get(), (be, cara) -> be.getEnergyStorage());
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, NIDO.get(), (be, cara) -> be.tubos);
+        e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, MANANTIAL.get(), (be, cara) -> be.tubos);
     }
 }

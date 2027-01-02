@@ -13,9 +13,11 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.voltaje.TieneEnergia;
-import com.voltaje.enjambre.EnjambreBlocks;
 import com.voltaje.enjambre.EnjambreRegistro;
 import com.voltaje.enjambre.Logros;
+import com.voltaje.enjambre.base.Almacen;
+import com.voltaje.enjambre.base.Colonia;
+import com.voltaje.enjambre.base.Edificio;
 import com.voltaje.enjambre.colmena.Colmena;
 import com.voltaje.enjambre.red.Red;
 import com.voltaje.enjambre.ser.Absorber;
@@ -82,26 +84,32 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             setChanged();
         }
     };
-    /** Por los tubos entra mineral y salen lingotes. */
+    private static final int[] GUARDA_CABE = { 2_000, 8_000, 24_000 };
+    /** Lo que se puede encender y apagar: refinar lo que trae el extractor, guardar lo refinado, dejar que los tubos saquen de la despensa y extenderse. */
+    public static final int REFINA = 1, GUARDA = 2, ABIERTO = 4, CRECE = 8;
+    public int ajustes = REFINA | GUARDA | ABIERTO | CRECE;
+    public final Almacen almacen = new Almacen(() -> GUARDA_CABE[Math.clamp(this.nivel, 1, NIVELES) - 1], this::setChanged);
+    public final Colonia colonia = new Colonia(this);
+    /** Por los tubos entra mineral y salen lingotes, y detrás va la despensa. */
     public final IItemHandler tubos = new IItemHandler() {
         @Override
         public int getSlots() {
-            return HUECOS * 2;
+            return HUECOS * 2 + almacen.getSlots();
         }
 
         @Override
         public ItemStack getStackInSlot(int i) {
-            return i < HUECOS ? entra.getStackInSlot(i) : sale.getStackInSlot(i - HUECOS);
+            return i < HUECOS ? entra.getStackInSlot(i) : i < HUECOS * 2 ? sale.getStackInSlot(i - HUECOS) : ajuste(ABIERTO) ? almacen.getStackInSlot(i - HUECOS * 2) : ItemStack.EMPTY;
         }
 
         @Override
         public ItemStack insertItem(int i, ItemStack s, boolean prueba) {
-            return i < HUECOS ? entra.insertItem(i, s, prueba) : s;
+            return i < HUECOS ? entra.insertItem(i, s, prueba) : i < HUECOS * 2 || ajuste(REFINA) && refina(s) ? s : almacen.mete(s, prueba);
         }
 
         @Override
         public ItemStack extractItem(int i, int n, boolean prueba) {
-            return i < HUECOS ? ItemStack.EMPTY : sale.extractItem(i - HUECOS, n, prueba);
+            return i < HUECOS ? ItemStack.EMPTY : i < HUECOS * 2 ? sale.extractItem(i - HUECOS, n, prueba) : ajuste(ABIERTO) ? almacen.extractItem(i - HUECOS * 2, n, prueba) : ItemStack.EMPTY;
         }
 
         @Override
@@ -111,7 +119,7 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
 
         @Override
         public boolean isItemValid(int i, ItemStack s) {
-            return i < HUECOS && refina(s);
+            return i < HUECOS ? refina(s) : i >= HUECOS * 2 && !(ajuste(REFINA) && refina(s));
         }
     };
     @Nullable
@@ -160,6 +168,35 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             if (!n.isRemoved() && n.worldPosition.distSqr(q) < lejos * lejos)
                 return true;
         return false;
+    }
+
+    /** El nido que tiene ese sitio en su red, o que toca su manto. */
+    @Nullable
+    public static NidoBlockEntity de(Level l, BlockPos q) {
+        for (NidoBlockEntity n : vivos(l))
+            if (!n.isRemoved() && n.colonia.toca(q))
+                return n;
+        return null;
+    }
+
+    public boolean ajuste(int cual) {
+        return (ajustes & cual) != 0;
+    }
+
+    /** Gasta esa energía si la hay. */
+    public boolean gastar(int fe) {
+        if (energia.getEnergyStored() < fe)
+            return false;
+        energia.consume(fe);
+        setChanged();
+        return true;
+    }
+
+    /** Lo que traen sus edificios: el mineral, a refinar si puede, y lo demás a la despensa. */
+    public void recibe(ItemStack s) {
+        if (ajuste(REFINA) && refina(s))
+            s = ItemHandlerHelper.insertItemStacked(entra, s, false);
+        almacen.mete(s, false);
     }
 
     /** El nido de ese jugador, si está a menos de esa distancia. */
@@ -325,8 +362,9 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             recargar(l);
         if (nivel >= 2 && ticks % 25 == 0)
             defender(l);
-        if (ticks % 50 == 0)
-            extender(l);
+        colonia.tick(l);
+        if (ticks % 10 == 0)
+            ordenar();
         if (ticks % 20 == 0)
             sendData();
     }
@@ -369,23 +407,14 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         l.playSound(null, v.blockPosition(), EnjambreRegistro.SON_PINCHO.get(), SoundSource.BLOCKS, 0.8f, 1);
     }
 
-    /** El manto se va extendiendo por el suelo, una baldosa cada vez. */
-    private void extender(ServerLevel l) {
-        int r = 1 + 2 * nivel;
-        double a = l.random.nextDouble() * Math.PI * 2, d = 1 + Math.sqrt(l.random.nextDouble()) * (r - 0.5);
-        BlockPos q = worldPosition.offset((int) Math.round(Math.cos(a) * d), 2, (int) Math.round(Math.sin(a) * d));
-        BlockState m = EnjambreBlocks.MANTO.getDefaultState();
-        for (int i = 0; i < 5; i++, q = q.below()) {
-            BlockState st = l.getBlockState(q);
-            if (st.is(m.getBlock()))
-                return;
-            if ((st.isAir() || st.canBeReplaced() && st.getFluidState().isEmpty()) && m.canSurvive(l, q)) {
-                l.setBlockAndUpdate(q, m);
-                return;
-            }
-            if (!st.isAir() && !st.canBeReplaced())
-                return;
-        }
+    /** Con edificios a su cargo, guarda lo refinado en la despensa, y lo que quedó sin refinar vuelve a la cola. */
+    private void ordenar() {
+        if (ajuste(GUARDA) && !colonia.edificios.isEmpty())
+            for (int i = 0; i < HUECOS; i++)
+                if (!sale.getStackInSlot(i).isEmpty())
+                    sale.setStackInSlot(i, almacen.mete(sale.getStackInSlot(i), false));
+        if (ajuste(REFINA) && almacen.tipos() > 0 && entra.getStackInSlot(0).isEmpty() && energia.getEnergyStored() > FE_REFINAR * 4)
+            entra.setStackInSlot(0, almacen.saca(x -> refina(x) && !refinado(level, x, 1).isEmpty(), 16, false));
     }
 
     // ------------------------------------------------------------------ lo que se le pide
@@ -463,6 +492,78 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         sendData();
     }
 
+    public static final int VER = 0, COMPRAR = 1, TOMAR = 2, GUARDAR = 3, AJUSTE = 4;
+
+    /** ¿Le llega para levantar eso? */
+    public boolean alcanza(Cuerpo c, Edificio e) {
+        if (nivel < e.nivel || masa < e.masa)
+            return false;
+        for (Coste k : e.cuesta)
+            if (c.tiene(k.materia()) < k.cuanto())
+                return false;
+        return true;
+    }
+
+    /** Lo que se le pide de sus edificios y de su despensa. */
+    public void pedir(ServerPlayer p, Cuerpo c, int que, int dato, ItemStack cosa) {
+        if (!es(p) || p.distanceToSqr(worldPosition.getCenter()) > 10 * 10)
+            return;
+        switch (que) {
+            case COMPRAR -> {
+                Edificio e = Edificio.TODOS[Math.clamp(dato, 0, Edificio.TODOS.length - 1)];
+                if (!p.hasInfiniteMaterials()) {
+                    if (!alcanza(c, e))
+                        return;
+                    masa -= e.masa;
+                    for (Coste k : e.cuesta)
+                        c.materias[k.materia().ordinal()] -= k.cuanto();
+                    c.avisar();
+                }
+                level.playSound(null, worldPosition, EnjambreRegistro.SON_NIDO.get(), SoundSource.BLOCKS, 0.8f, 1.4f);
+                Red.efecto((ServerLevel) level, Red.TRAGA, p, worldPosition.getCenter().add(0, 0.6, 0), 0.6f, color);
+                com.voltaje.enjambre.ser.CuerpoEventos.dar(p, e.pila());
+            }
+            case TOMAR -> {
+                ItemStack s = almacen.saca(x -> ItemStack.isSameItemSameComponents(x, cosa), Math.clamp(dato, 1, 64), false);
+                while (!s.isEmpty()) {
+                    ItemStack q = s.split(s.getMaxStackSize());
+                    com.voltaje.enjambre.ser.CuerpoEventos.guardar(p, q);
+                    if (!q.isEmpty())
+                        almacen.mete(q, false);
+                }
+            }
+            case GUARDAR -> {
+                // -1, todo menos lo de la barra; si no, esa casilla
+                var l = p.getInventory().items;
+                for (int i = dato < 0 ? 9 : Math.min(dato, l.size() - 1); i < (dato < 0 ? l.size() : Math.min(dato, l.size() - 1) + 1); i++)
+                    l.set(i, almacen.mete(l.get(i), false));
+            }
+            case AJUSTE -> ajustes ^= dato & 15;
+            default -> {
+            }
+        }
+        setChanged();
+        if (que != VER)
+            sendData();
+        contar(p);
+    }
+
+    /** Le cuenta a su pantalla lo que hay en la despensa y en la red. */
+    public void contar(ServerPlayer p) {
+        List<ItemStack> cosas = new java.util.ArrayList<>();
+        List<Integer> cuantas = new java.util.ArrayList<>();
+        for (int i = 0; i < almacen.tipos(); i++) {
+            cosas.add(almacen.que(i));
+            cuantas.add(almacen.cuanto(i));
+        }
+        CompoundTag t = new CompoundTag();
+        t.putInt("Cabe", almacen.cabe());
+        t.putInt("Baldosas", colonia.baldosas());
+        t.putInt("Lejos", colonia.lejos());
+        t.putIntArray("Edificios", colonia.edificios.stream().mapToInt(x -> x.que().ordinal()).toArray());
+        Red.base(p, worldPosition, t, cosas, cuantas);
+    }
+
     /** Dónde vuelve a nacer su dueño: el primer sitio libre de alrededor. */
     @Nullable
     public Vec3 sitio(ServerPlayer p) {
@@ -514,6 +615,9 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
             t.putUUID("Dueno", dueno);
         t.put("Entra", entra.serializeNBT(r));
         t.put("Sale", sale.serializeNBT(r));
+        t.putInt("Ajustes", ajustes);
+        if (!cliente)
+            t.put("Despensa", almacen.guardar(r));
     }
 
     @Override
@@ -528,5 +632,8 @@ public class NidoBlockEntity extends SmartBlockEntity implements BloqueConBE.Usa
         dueno = t.hasUUID("Dueno") ? t.getUUID("Dueno") : null;
         entra.deserializeNBT(r, t.getCompound("Entra"));
         sale.deserializeNBT(r, t.getCompound("Sale"));
+        ajustes = t.contains("Ajustes") ? t.getInt("Ajustes") : REFINA | GUARDA | ABIERTO | CRECE;
+        if (!cliente)
+            almacen.leer(r, t.getList("Despensa", net.minecraft.nbt.Tag.TAG_COMPOUND));
     }
 }

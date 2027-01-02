@@ -1,0 +1,28 @@
+{
+  "parent": "voltaje_enjambre:edificio",
+  "display": {
+    "icon": {
+      "id": "voltaje_enjambre:fabrica"
+    },
+    "title": {
+      "translate": "advancements.voltaje_enjambre.fabrica.title"
+    },
+    "description": {
+      "translate": "advancements.voltaje_enjambre.fabrica.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "hecho"
+    ]
+  ]
+}

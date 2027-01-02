@@ -5,6 +5,9 @@
     "voltaje_enjambre:costra",
     "voltaje_enjambre:vena",
     "voltaje_enjambre:corazon_colmena",
+    "voltaje_enjambre:extractor",
+    "voltaje_enjambre:manantial",
+    "voltaje_enjambre:fabrica",
     "voltaje_enjambre:nido"
   ]
 }
